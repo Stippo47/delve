@@ -67,8 +67,10 @@ function nodeSvg(save, id, n, st, sel) {
       <circle r="${r}" class="rim"/></g>`;
   }
   if (n.kind === 'tier' || n.kind === 'ability') {
-    shape = `<rect x="${-r}" y="${-r}" width="${2 * r}" height="${2 * r}" rx="${r * 0.42}" class="body"/>`;
-    const ic = icon('ability', n.ability || n.id).replace('<svg ', `<svg x="${-r * 0.66}" y="${-r * 0.66}" width="${r * 1.32}" height="${r * 1.32}" `);
+    const ic0 = icon('ability', n.ability || n.id), tile = ic0.includes(' abt '); // round 19 (icons-abil): a tile fills the node, the body shows round it
+    const rb = tile ? r + 3 : r, ri = tile ? r : r * 0.66;
+    shape = `<rect x="${-rb}" y="${-rb}" width="${2 * rb}" height="${2 * rb}" rx="${rb * 0.42}" class="body"/>`;
+    const ic = ic0.replace('<svg ', `<svg x="${-ri}" y="${-ri}" width="${ri * 2}" height="${ri * 2}" `);
     inner = ic + (n.tier ? `<g transform="translate(${r * 0.72} ${-r * 0.72})"><circle r="11" class="tierdot"/><text y="4" class="tiert">${roman(n.tier)}</text></g>` : '');
   } else if (n.kind === 'keystone') {
     shape = `<rect x="${-r * 0.8}" y="${-r * 0.8}" width="${r * 1.6}" height="${r * 1.6}" rx="7" transform="rotate(45)" class="body"/>`;

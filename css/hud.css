@@ -56,6 +56,14 @@
   background: conic-gradient(rgba(8,10,20,.78) calc(var(--p, 0) * 360deg), rgba(8,10,20,0) 0deg); }
 .ab.ready { box-shadow: inset 0 0 0 2px var(--ac), 0 0 8px var(--ac); }
 .ab.off { opacity: .3; filter: grayscale(1); box-shadow: inset 0 0 0 1.5px var(--line2); }
+/* round 19 (icons-abil, ?icons=r19): the ability is a square tile with its own border; on cooldown the dark clock wipe
+   (round 14's style A) sweeps over the picture's window only and the picture loses some colour, the border stays */
+.icons-r19 .ab { border-radius: 22%; background: none; box-shadow: none; }
+.icons-r19 .ab .ico { left: 0; top: 0; width: 100%; height: 100%; }
+.icons-r19 .ab::after { inset: 11.9%; border-radius: 17%; background: conic-gradient(rgba(8,10,20,.72) calc(var(--p, 0) * 360deg), rgba(8,10,20,0) 0deg); }
+.icons-r19 .ab:not(.ready):not(.off) .ico { filter: saturate(.55); }
+.icons-r19 .ab.ready { box-shadow: 0 0 7px var(--ac); }
+.icons-r19 .ab.off { opacity: .38; filter: grayscale(1) brightness(.8); box-shadow: none; }
 .hc-st { position: absolute; left: 4px; right: 4px; top: -15px; height: 24px; display: block; text-align: left; line-height: 0; pointer-events: none; }
 .sring { position: relative; display: inline-block; vertical-align: top; margin-right: 1px; }
 .sring svg { position: absolute; left: 0; top: 0; }
@@ -106,6 +114,7 @@ body.paused #dock { display: none; }
 .ip-tier { display: inline-block; padding: 0 6px; border-radius: 8px; background: var(--gold); color: var(--gold-ink); font-style: normal; font-size: 11px; font-weight: 900; margin-right: 4px; }
 .ip-list .ab.big { flex: none; width: 34px; height: 34px; }
 .ip-list .ab.big .ico { left: 5px; top: 5px; width: 24px; height: 24px; }
+.icons-r19 .ip-list .ab.big .ico { left: 0; top: 0; width: 100%; height: 100%; }
 .ip-list .it.big { flex: none; display: block; width: 34px; height: 34px; padding: 3px; border-radius: 10px; background: var(--surf2); }
 .ip-list .it.big .ico { display: block; width: 100%; height: 100%; }
 .ip-p { font-size: 13px; font-weight: 600; color: var(--quiet); margin-bottom: 4px; }

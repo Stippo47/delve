@@ -3,6 +3,7 @@
 //   icon(kind, id, cls)   kind: 'trinket' | 'potion' | 'status' | 'ability'  -> '<svg ...>' markup
 // Anything without a drawing falls back to a gem in the item's colour, so new trinkets still show.
 import { GLYPH2 } from './heroes2.js';
+import { ABILITY_ICON_IDS } from './ability-icons.js';
 const INK = '#2B2230';
 const O = `stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" paint-order="stroke"`;
 const H = 'stroke="none"'; // highlights: no outline
@@ -271,6 +272,15 @@ export const ABILITY_COLOR = { shield: '#5B8CDB', sun: '#F2C84A', dash: '#C8C0B0
   bubble: '#9FE0FF', dome: '#5DB7E0', jet: '#5DB7E0' }; // (round 17, lane water17: the Water Mage's three)
 export const abilityGlyph = (id) => ABILITY_GLYPH[id] || GLYPH2[id] || 'burst';
 
+// ---------------------------------------------------------------- the ability tiles (round 19, icons-abil)
+// Every hero ability's own picture (art/icons/abilities/<id>.svg, drawn by tools/icons-abil/): round 14's scene
+// medallion in a square border in the hero's role colour. On by default (?icons=old brings back the glyphs above;
+// ?icons=r19 was the switch while they were judged); the html gets the class icons-r19 so the HUD, the skill web and
+// the Book frame them as tiles.
+export const ABILITY_TILES = (() => { try { return typeof location === 'undefined' || new URLSearchParams(location.search).get('icons') !== 'old'; } catch { return true; } })();
+if (ABILITY_TILES && typeof document !== 'undefined') document.documentElement.classList.add('icons-r19');
+const abilityTile = (id, cls = '') => `<svg class="ico abt ${cls}" viewBox="0 0 64 64" aria-hidden="true"><image href="art/icons/abilities/${id}.svg" width="64" height="64"/></svg>`;
+
 // ---------------------------------------------------------------- the one entry point
 const gemFallback = (color = '#9B7BD6') => `<path d="M16 3l11 9-11 17L5 12z" fill="${color}"/><path d="M16 3l11 9H5z" fill="#FFFFFF" opacity=".45" ${H}/>`;
 export function icon(kind, id, cls = '', color) {
@@ -278,7 +288,7 @@ export function icon(kind, id, cls = '', color) {
   if (kind === 'trinket') inner = TRINKET[id] || gemFallback(color);
   else if (kind === 'potion') inner = POTION[id] || POTION.heal;
   else if (kind === 'status') inner = STATUS[id] || STATUS.buff;
-  else if (kind === 'ability') inner = G[abilityGlyph(id)] || G.burst;
+  else if (kind === 'ability') { if (ABILITY_TILES && ABILITY_ICON_IDS.has(id)) return abilityTile(id, cls); inner = G[abilityGlyph(id)] || G.burst; }
   else inner = gemFallback(color);
   return wrap(tidy(inner), cls);
 }
