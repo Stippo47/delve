@@ -5,6 +5,7 @@
 //        [--slow STEP | auto] (half speed for the second before that sim step: the killing blow; auto, the default,
 //        is the step the fight ended on)
 //        [--check] (no pictures: replay it drawn, and say whether it ended exactly as the search's run did)
+//        [--speed 1.5] (the fight played faster: a long one fits a short clip; the killing blow still slows)
 //        [--max 75] (seconds of fight at most) [--card 0] [--labels 0]
 //        [--names <path>] (a commenters' names file from the private comment tool, "delve-names/1": read from where it
 //        is and handed to the page; never copied into this repo. Each row's name goes over a unit of its kind)
@@ -62,7 +63,7 @@ if (opt('find')) {
 const [ref] = await runIn([seed]);
 console.log(`seed ${seed}: ${ref.winner === 'a' ? 'blue' : ref.winner === 'b' ? 'red' : ref.winner} wins at ${ref.t}s, step ${ref.endStep}, drama ${ref.drama}`);
 let slow = opt('slow', 'auto'); slow = slow === 'auto' ? ref.endStep : +slow;
-await page.evaluate((slow) => { import('./js/video.js').then((V) => { V.VIDEO.slow = slow; }); }, slow);
+await page.evaluate(([slow, speed]) => import('./js/video.js').then((V) => { V.VIDEO.slow = slow; V.VIDEO.speed = speed; }), [slow, +opt('speed', 1)]);
 await page.waitForTimeout(100);
 const names = opt('names') ? JSON.parse(fs.readFileSync(opt('names'), 'utf8')) : null;
 if (names && names.format && names.format !== 'delve-names/1') console.log('names file: unknown format', names.format);

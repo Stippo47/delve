@@ -16,7 +16,7 @@ export const SCENARIOS = [
   { id: 'rats-paladin', q: 'Can one Paladin outlast a hundred rats closing in from every side?', arena: 'sewers', size: L,
     blue: [H('paladin', 3)], red: [F('rat', 100)], form: { blue: 'centre', red: 'ring' } }, // (100 is already even)
   { id: 'berserker-ring', q: 'A Berserker gets stronger as he bleeds: does he break the hobgoblin ring?', arena: 'warren', size: L,
-    blue: [H('berserker', 3)], red: [F('hobgoblin', 8)], form: { blue: 'centre', red: 'ring' }, tune: 'red' },
+    blue: [H('berserker', 1)], red: [F('hobgoblin', 8)], form: { blue: 'centre', red: 'ring' }, tune: 'red' },
   { id: 'haymaker-bandits', q: 'The farmer on his hay bale against a whole bandit camp.', arena: 'wildwood', size: L,
     blue: [H('haymaker', 3)], red: [F('bandit', 4), F('banditDagger', 4), F('banditSpear', 2)], form: { blue: 'centre', red: 'ring' }, tune: 'red' },
   { id: 'werewolf-pack', q: 'Is the Werewolf the pack leader, or the pack\'s dinner?', arena: 'wildwood', size: L,
@@ -31,8 +31,8 @@ export const SCENARIOS = [
     blue: [F('villager', 40)], red: [F('sandWurm', 1)], tune: 'blue' },
 
   // ---- David and Goliath
-  { id: 'monk-ogre', q: 'Bare fists against a Major Ogre.', arena: 'warren', size: S,
-    blue: [H('monk', 3)], red: [F('ogre', 1, 2)], tune: 'blue' },
+  { id: 'monk-ogre', q: 'One Monk, bare fists, against elite ogres.', arena: 'warren', size: S,
+    blue: [H('monk', 3)], red: [F('ogre', 1, 1)], tune: 'red' },
   { id: 'archers-troll', q: 'Can three archers kite a troll before it reaches them?', arena: 'warren', size: TALL,
     blue: [H('archer', 2, 3)], red: [F('troll', 1, 2)], form: { blue: 'far', red: 'far' } },
   { id: 'titans', q: 'Major Yeti against Major Troll: who\'s the bigger beast?', arena: 'frost', size: S,
@@ -56,9 +56,19 @@ export const SCENARIOS = [
   { id: 'tanks-vs-casters', q: 'A wall of tanks walks into a storm of spells.', arena: 'frost', size: L,
     blue: [H('paladin'), H('oldguard'), H('dame')], red: [H('pyromancer'), H('frost'), H('storm')], form: { blue: 'far', red: 'far' } },
 
+  // ---- odd one-on-ones viewers would bet on (tools/show20/pairs.mjs: random hero pairs that come out even)
+  { id: 'farmer-bandit', q: 'The farmer finally catches the Bandit who robs him.', arena: 'wildwood', size: S,
+    blue: [H('haymaker')], red: [H('rogueBandit')] },
+  { id: 'falcon-potions', q: 'A Falconer\'s bird against an Alchemist\'s bottles.', arena: 'warren', size: S,
+    blue: [H('falconer')], red: [H('alchemist')] },
+  { id: 'farmer-witch', q: 'The farmer against the Witch: pitchfork or curse?', arena: 'wildwood', size: S,
+    blue: [H('haymaker')], red: [H('witch')] },
+  { id: 'bear-digger', q: 'Bearskin against the Digger, who fights from under the ground.', arena: 'dunes', size: S,
+    blue: [H('bearskin')], red: [H('digger')] },
+
   // ---- chain reactions
-  { id: 'slime-split', q: 'Every slime the Pyromancer pops splits in two.', arena: 'sewers', size: L,
-    blue: [H('pyromancer', 3), H('paladin', 2)], red: [F('slimeBig', 6)], tune: 'red' },
+  { id: 'slime-split', q: 'Every sludge slime the Pyromancer pops splits apart: can she burn faster than they multiply?', arena: 'sewers', size: L,
+    blue: [H('pyromancer', 2)], red: [F('slimeSludge', 4)], tune: 'red' },
   { id: 'bomb-rush', q: 'A goblin bomb squad charges four heroes.', arena: 'warren', size: L,
     blue: [H('paladin'), H('archer'), H('cleric'), H('frost')], red: [F('goblinSuicide', 10), F('goblinBomber', 4)], tune: 'red' },
   { id: 'necro-snowball', q: 'Every bandit the Necromancer kills gets back up on his side.', arena: 'crypt', size: L,

@@ -3,6 +3,7 @@
 //   ?video=1&scnj=<base64url JSON>                         the scenario in the address itself
 //   &slow=STEP   the fight slows to half speed for the second before that sim step (the killing blow: the step the
 //                fight ended on, found headless by tools/show20/scan.mjs --best)
+//   &vspeed=1.5  the fight played faster (a long one), the slow killing blow and the end as they are
 //   &card=0 &labels=0 &tags=0    no title card / side labels / name tags (a scenario's own card and labels win if set)
 // No HUD, no buttons: the camera frames the fight by itself. The only words are unit names (and a commenter's name
 // over a unit, from the scenario's tags). The title card counts 3, 2, 1 in shapes; the end shows the winning side's
@@ -16,7 +17,7 @@ import { step } from './sim.js';
 import { setSeed } from './util.js';
 
 const P = new URLSearchParams(typeof location !== 'undefined' ? location.search : '');
-export const VIDEO = { on: P.get('video') === '1', slow: +P.get('slow') || 0, card: P.get('card') !== '0', labels: P.get('labels') !== '0', tags: P.get('tags') !== '0' };
+export const VIDEO = { on: P.get('video') === '1', slow: +P.get('slow') || 0, speed: +P.get('vspeed') || 1, card: P.get('card') !== '0', labels: P.get('labels') !== '0', tags: P.get('tags') !== '0' };
 const CARD_T = 3.4;          // the title card: 1.4 s of the line-up, then 3, 2, 1 (two thirds of a second each)
 const END_T = 3.2;           // the crown, after the last blow
 const FONT = '"Trebuchet MS", "Segoe UI", system-ui, sans-serif';
@@ -53,7 +54,7 @@ export function videoClock(run, dt) {
   const s = run.show; s.vt += dt;
   if (s.card && s.vt < CARD_T) return 0;
   if (VIDEO.slow && s.steps >= VIDEO.slow - 70 && s.steps < VIDEO.slow + 20) return dt * 0.5;
-  return dt;
+  return run.phase === 'fight' ? dt * VIDEO.speed : dt; // (&vspeed=1.5: a long fight played faster; the end at its own pace)
 }
 // After the fight: the room goes on moving (the winners stand about) under the crown, without the battle's rules.
 export function videoTail(run, dt) { if (run.phase !== 'fight' && run.endT >= 1.6) step(run.world, dt); }
@@ -90,6 +91,8 @@ export function videoCamera(run, dt) {
   const base = view.base || 1, cw = view.cw || 360, ch = view.ch || 640;
   const scale = Math.min(cw / (2 * ey), (ch - 2 * LABEL_SPACE) / (2 * ex));
   const zoom = Math.max(0.42, Math.min(1.3, scale / base));
+  // after the last blow the winners sit a little above the middle, clear of the winner's face below them
+  if (run.phase !== 'fight') { if (view.rot) tx -= (ch * 0.1) / (base * zoom); else ty += (ch * 0.1) / (base * zoom); }
   if (!s.cam) s.cam = { x: tx, y: ty, z: zoom };
   const k = 1 - Math.exp(-dt / 0.55), kz = 1 - Math.exp(-dt / 1.0);
   s.cam.x += (tx - s.cam.x) * k; s.cam.y += (ty - s.cam.y) * k;
@@ -127,24 +130,29 @@ const nameOf = (x) => (DEFS[x.k] ? (x.rank === 2 ? 'Major ' : x.rank === 1 ? 'El
 
 // A side's label: its faces and names, how many are still up, and a bar of its strength left.
 function sideLabel(g, run, sd, cw, ch, fade, top) {
-  const col = SIDES[sd].color, list = kindsOf(run, sd).slice(0, 3);
+  const col = SIDES[sd].color, all = kindsOf(run, sd), list = all.slice(0, 4);
   const up = standing(run, sd).length, st = strength(run, sd), H = 74, y0 = top ? 14 : ch - H - 14;
   const win = run.phase !== 'fight' && run.winner === sd, lose = run.phase !== 'fight' && run.winner && run.winner !== sd;
   g.save(); g.globalAlpha = fade * (lose ? 0.55 : 1);
   g.fillStyle = 'rgba(16,14,26,0.62)'; rr(g, 12, y0, cw - 24, H, 18); g.fill();
   g.fillStyle = col; rr(g, 12, top ? y0 + H - 7 : y0, (cw - 24), 7, 4); g.globalAlpha *= 0.25; g.fill(); g.globalAlpha = fade * (lose ? 0.55 : 1);
   g.fillStyle = col; rr(g, 12, top ? y0 + H - 7 : y0, (cw - 24) * st, 7, 4); g.fill();
-  let x = 26;
-  const cy = y0 + (top ? H / 2 - 3 : H / 2 + 3);
-  list.forEach((s, i) => { face(g, s.k, x + 24, cy, 24, col); x += 54; if (i === list.length - 1) x += 4; });
-  const label = list.length === 1 ? nameOf(list[0]) : list.map((s) => DEFS[s.k] ? DEFS[s.k].name : s.k).join(' + ');
-  const size = label.length > 22 ? 17 : 22;
-  text(g, label, x, cy - 11, size, '#FFF6E6', 'left');
-  // how many are up (a little figure per unit when few, a number when many)
-  const total = run.start[sd] + (run.show.waveAt.length ? 0 : 0);
+  const cy = y0 + (top ? H / 2 - 3 : H / 2 + 3), right = cw - (win ? 84 : 26);
+  // faces: one big with its name; several smaller, overlapping, with the names only if they fit
+  const fr = list.length === 1 ? 24 : 21, step = list.length === 1 ? 0 : fr * 1.55;
+  let x = 26 + fr;
+  list.forEach((s, i) => face(g, s.k, x + i * step, cy, fr, col));
+  x += (list.length - 1) * step + fr + 12;
+  const label = list.length === 1 ? nameOf(list[0]) : list.map((s) => (DEFS[s.k] ? DEFS[s.k].name : s.k)).join(' + ');
+  let size = 22; g.font = `800 ${size}px ${FONT}`; while (size > 15 && g.measureText(label).width > right - x) { size--; g.font = `800 ${size}px ${FONT}`; }
+  const named = g.measureText(label).width <= right - x;
+  if (named) text(g, label, x, cy - 11, size, '#FFF6E6', 'left');
+  // how many are up (a dot per unit when few, a number when many)
+  const total = run.start[sd], dy = named ? cy + 15 : cy;
   g.fillStyle = col;
-  if (total <= 12) { for (let i = 0; i < total; i++) { g.globalAlpha = fade * (i < up ? 1 : 0.22) * (lose ? 0.55 : 1); g.beginPath(); g.arc(x + 7 + i * 17, cy + 15, 6.5, 0, Math.PI * 2); g.fill(); } g.globalAlpha = fade; }
-  else text(g, `×${up}`, x, cy + 15, 20, col, 'left', 900);
+  const dot = Math.min(17, (right - x) / Math.max(1, total));
+  if (total <= 12) { for (let i = 0; i < total; i++) { g.globalAlpha = fade * (i < up ? 1 : 0.22) * (lose ? 0.55 : 1); g.beginPath(); g.arc(x + 7 + i * dot, dy, Math.min(6.5, dot * 0.4), 0, Math.PI * 2); g.fill(); } g.globalAlpha = fade; }
+  else text(g, `×${up}`, x, dy, named ? 20 : 24, col, 'left', 900);
   if (win) crown(g, cw - 52, cy, 22, 1);
   g.restore();
 }
@@ -162,13 +170,13 @@ function titleCard(g, run, cw, ch) {
   g.fillStyle = 'rgba(12,10,22,0.78)'; g.fillRect(0, 0, cw, ch);
   const row = (sd, y, from) => {
     const list = kindsOf(run, sd), col = SIDES[sd].color, a = ease((t - from) / 0.45), n = list.length;
-    const r = n === 1 ? 70 : n === 2 ? 56 : 44, gap = r * 2 + 22, x0 = cw / 2 - ((n - 1) * gap) / 2;
+    const r = Math.min(n === 1 ? 70 : n === 2 ? 56 : 44, (cw - 24 - (n - 1) * 14) / (2 * n)), gap = r * 2 + 14, x0 = cw / 2 - ((n - 1) * gap) / 2;
     g.save(); g.globalAlpha *= a; g.translate((1 - a) * (sd === 'b' ? -cw : cw) * 0.4, 0);
     list.forEach((s, i) => {
       const x = x0 + i * gap;
       face(g, s.k, x, y, r, col);
       if (s.n > 1) text(g, `×${s.n}`, x + r * 0.72, y + r * 0.78, Math.round(r * 0.5), '#FFF6E6', 'center', 900);
-      text(g, nameOf(s), x, y + r + 24, n > 2 ? 17 : 22, col);
+      text(g, nameOf(s), x, y + r + 22, n > 3 ? 14 : n > 2 ? 17 : 22, col);
     });
     g.restore();
   };
@@ -210,12 +218,13 @@ function endCard(g, run, cw, ch) {
   // a crown over each winner still standing (a few), so the eye goes to them; the side's face above
   const ups = standing(run, sd);
   if (ups.length <= 8) for (const u of ups) { const [ux, uy] = toScreen(u.x, u.y), r = (u.vr || u.r) * view.scale; crown(g, ux, uy - r * 1.35 - (u.nameTag ? 52 : 18) - 6 * Math.sin(t * 4), 15, a); }
-  const cx = cw / 2, cy = ch * 0.27, s = 0.6 + 0.4 * ease((t - 0.9) / 0.45);
-  const list = kindsOf(run, sd); const k = list[0];
-  g.globalAlpha = a; g.fillStyle = SIDES[sd].color; g.globalAlpha = a * 0.25; g.beginPath(); g.arc(cx, cy, 92 * s, 0, Math.PI * 2); g.fill(); g.globalAlpha = a;
-  face(g, k.k, cx, cy, 60 * s, SIDES[sd].color);
-  crown(g, cx, cy - 76 * s, 28 * s, 1);
-  text(g, nameOf(k), cx, cy + 60 * s + 24, 24, SIDES[sd].color);
+  const cx = cw / 2, cy = ch * 0.68, s = 0.6 + 0.4 * ease((t - 0.9) / 0.45);
+  // the winning side's faces (one, or a row of its kinds) under a crown; a name only for a side of one kind
+  const list = kindsOf(run, sd).slice(0, 4), n = list.length, r = (n === 1 ? 60 : Math.min(40, (cw - 60) / (2.3 * n))) * s, gap = r * 2.2;
+  g.globalAlpha = a * 0.25; g.fillStyle = SIDES[sd].color; rr(g, cx - (n - 1) * gap / 2 - r - 30 * s, cy - r - 30 * s, (n - 1) * gap + 2 * r + 60 * s, 2 * r + 60 * s, r + 30 * s); g.fill(); g.globalAlpha = a;
+  list.forEach((k, i) => face(g, k.k, cx + (i - (n - 1) / 2) * gap, cy, r, SIDES[sd].color));
+  crown(g, cx, cy - r - 18 * s, 28 * s, 1);
+  if (n === 1) text(g, nameOf(list[0]), cx, cy + r + 20, 22, SIDES[sd].color);
   g.restore();
 }
 export function videoOverlay(ctx, run) {
