@@ -1,10 +1,16 @@
-# Round 20, lane tourney20: tournaments and role tests (measured on 0.45.0)
+# Round 20, lane tourney20: tournaments and role tests (0.45.0, re-run on 0.48.0)
 
 The designer asked, word for word: "Also run the tournaments to see the best hero's. As well as ones that test the same
 unit type (caster, tank, support, skirmishes, etc) in different situations. Example which healer keeps an ally alive the
 longest."
 
-Measurement only: nothing in `js/` was changed. 55,444 fights in battle mode (all 60 heroes), 22 minutes on 7 threads.
+Measurement only: nothing in `js/` was changed. 55,444 fights in battle mode (all 60 heroes), 22 minutes on 7 threads,
+first on 0.45.0, then the same events and seeds on 0.48.0 (agile20 merged: misses, sidesteps, landed damage x1.6, heals
+x1.3), 11 minutes. The sections below are the 0.45.0 run; **"0.45.0 against 0.48.0: what moved"** is the re-run.
+
+- Side by side: `docs/tourney20/compare-0.45.0-0.48.0.md`; the 0.48.0 tables: `docs/tourney20/results-0.48.0.md`, page
+  `docs/tourney20/0.48.0.html` (with a "Was" column against 0.45.0); the 0.45.0 page stays as `docs/tourney20/0.45.0.html`.
+  `index.html` is the latest run (0.48.0).
 
 - Full tables, every hero, every test: `docs/tourney20/results-0.45.0.md`
 - The same as a page with sortable tables and a role filter: `docs/tourney20/index.html` (open it from the worktree
@@ -180,12 +186,73 @@ Two game bugs found (not fixed: measurement only; for the lead):
    `omenHit`; the Warlock's demon (kits2.js ~1372, `hit`) and the Seer's omen (~1607) then fire again on the totem, whose
    burst lands back on the covered friend, and so on. Fix: carry `proc: o.proc, omenHit: o.omenHit` (or all of `o`)
    into the redirected blow. Those 14 fights are left out of the tables (a few percent of three pairs).
+   **On 0.48.0** agile20 already carries `proc` over (kits2.js ~2807), so Shaman v Warlock no longer loops (0 crashes
+   in 120 tries); Shaman v Seer still does (4 crashes in 2v2): `omenHit` is still dropped.
 2. **Negative radius in the wind-up mark** (render.js ~line 981, `drawOverlay`): when a foe's wind-up runs past its
    length (`u.act.t > u.act.max`; it threw while filming the Clockmaker against the Bone King, so most likely a wind-up under the Clockmaker's slowed time) the mark's scale goes
    negative and `roundRect`/`arc` throw. The game loop survives (requestAnimationFrame is asked first) but the rest of
    that frame isn't drawn. Fix: clamp `k` to 0..1. film.mjs clamps the radius for its own clips only.
 
-## Matchups worth filming (for show20)
+## 0.45.0 against 0.48.0: what moved
+
+Same events, same seeds. Fights are shorter, as agile20 meant (seconds a fight, 0.45.0 -> 0.48.0): 1v1 III 42 -> 37,
+2v2 78 -> 56, alone against three majors 56 -> 38, bosses at tier II 96 -> 72. Fewer 4-minute stand-offs (2v2 8.2% ->
+4.5%, bosses II 7.7% -> 2.5%). Fights that threw: 14 -> 4.
+
+The best heroes, averaged over the same six brackets:
+
+| # | Hero | Role | 0.48.0 | 0.45.0 |
+|---|---|---|---|---|
+| 1 | Javelin Huntress | ranged | 81% | 81% |
+| 2 | Digger | melee | 80% | 84% |
+| 3 | Telekinetic | caster | 79% | 72% |
+| 4 | Grenadier | ranged | 79% | 74% |
+| 5 | Crossbowman | ranged | 77% | 81% |
+| 6 | Slinger | ranged | 75% | 72% |
+| 7 | Harpooner | ranged | 74% | 68% |
+| 8 | Clockmaker | support | 73% | 68% |
+| 9 | Shade | skirmish | 73% | 80% |
+| 10 | Archer | ranged | 72% | 75% |
+| ... | | | | |
+| 56 | Bard | support | 18% | 17% |
+| 57 | Quartermaster | support | 18% | 25% |
+| 58 | Dame | tank | 17% | 25% |
+| 59 | Griffon | tank | 13% | 14% |
+| 60 | Valkyrie | support | 2% | 5% |
+
+By role (average over the six): ranged 65 -> 67, caster 52 -> 56, melee 63 -> 57, skirmish 66 -> 58, support 33 -> 34,
+tank 31 -> 26. Misses hurt the close fighters and help the shooters and casters.
+
+Cups: tier I Shade again (7-0 over the Javelin Huntress); tier II **Telekinetic** (7-0 over the Monk; was the Shade);
+tier III **Digger** (5-2 over the Telekinetic; was the Telekinetic over the Mob). The tier III final's games now last 7-14 s
+(they were 9-28 s).
+
+What moved most:
+- **Storm Mage** climbs in every bracket: +37 points in 1v1 at tier I (29% -> 66%), +24 at II, +14 at III, +19 in 2v2.
+  Witch, Air Mage, Beekeeper, Pyromancer and Enchantress also rise.
+- **Monk** falls hardest: alone against three majors 92% -> 40% (-52), 2v2 -15, 1v1 III -12. Twinfang, Werewolf, Jester,
+  Samurai and Berserker each lose about 30 points against groups: close fighters swinging into crowds now miss.
+- **Paladin and the tanks** drop: Paladin -21 in 1v1 at tier I, -17 against bosses at tier II; Dame 25% -> 17% overall.
+- **Shade** keeps the tier I cup but falls in 2v2 (22% -> 10%) and survives a dive far shorter (135 s -> 48 s).
+- **Crossbowman** -14 in 1v1 at tiers II and III.
+- Still dead: Valkyrie (0-8% everywhere but bosses at III), Griffon, Bard; Twinfang and Quartermaster join the bottom five at tier III.
+
+Role tests on 0.48.0 (best of the role; 0.45.0 in brackets):
+- Healers: damage went up more than healing (x1.6 against x1.3), so every Paladin falls sooner: alone against the Bone
+  King 29 s -> 17 s. **The Clockmaker is still the best healer** (Bone King 221 s, Golems 240 s, now also poison 157 s,
+  and lifts the fixed party to **100%**). The one change at the top: against the swarm **Grandpa Sickle** leads (143 s;
+  the Clockmaker drops out of the top three). Classic healers fall back: Cleric against the Bone King 119 s -> 62 s,
+  Enchantress 164 s -> under 50 s, Shaman against poison 200 s -> out of the top three.
+- Tanks: Old Guard still stands longest alone (123 s, was 189); guarding the Archer, the **Warden** now leads (74 s; Old
+  Guard 59 s, was 111). The Archer alone lasts longer (27 s -> 39 s: the Archer now sidesteps).
+- Damage: everyone is faster. Pyromancer still clears the pack first of the casters (13 s); the Telekinetic still helps
+  most against the big Golem (33 s, was 56); Samurai still the outlier at 8 s.
+- Skirmishers: Bandit reaches the back line first (17 s); Shade still survives the dive best (48 s), but the casters
+  now reach the back line fastest of all (Telekinetic, Storm Mage, Harpooner 9 s).
+
+Matchups worth filming on 0.48.0 are in `results-0.48.0.md` and the page's "For video" tab, the same three lists.
+
+## Matchups worth filming (for show20, from 0.45.0)
 
 Taken from the 1v1 III and 2v2 brackets (fights that mostly ran out of time left out: stand-offs are dull):
 
@@ -211,8 +278,14 @@ Every list is in `results-0.45.0.md` ("Matchups worth filming") and on the page'
 - `cup3-final-game7-mob-v-telekinetic.mp4` (24 s): the deciding game of the tier III cup final. 0-3 s the Mob closes in
   and the Telekinetic's beams pull at all four; 10-17 s the beams pin them one at a time; 20.9 s the last peasant falls. The
   Telekinetic is never hit (the Mob won the games where it started as Blue: 9-13 s each).
-- `heal-court-paladin-alone.mp4`: the baseline, a Paladin alone against the Bone King and two major Mace Skeletons.
-- `heal-court-clockmaker-4x.mp4`: the winning healer's test, the same fight and seed with the Clockmaker, at 4x speed.
+- `heal-court-paladin-alone.mp4` (30 s): the baseline, a Paladin alone against the Bone King and two major Mace
+  Skeletons (never finished); surrounded from 4 s, he falls at 27.5 s.
+- `heal-court-clockmaker-4x.mp4` (60 s, 4x speed): the winning healer's test, the same fight and seed with the
+  Clockmaker. The battle clock (top) runs to 4:00; the Paladin is still up at the end (the fight ran out of time).
+
+- `v048-cup3-final-game6-digger-v-telekinetic.mp4`: 0.48.0's tier III final, game 6 (the longest and closest of the
+  seven, 14 s): 0-3 s the Telekinetic's beams catch the Digger and drag a boulder; 5-9 s he tunnels under to the Telekinetic
+  (the dirt trail); 12-14 s he comes up beside the Telekinetic and wins with 16% of his health left.
 
 Each clip was filmed in the game (headless Edge) from the tournament's own seed, and the filmed fight was checked against
 the headless one (same winner, same second).
@@ -227,7 +300,7 @@ the headless one (same winner, same second).
   healer, Samurai as a damage dealer, Old Guard and Witch as guards).
 - "Hold a choke": battle arenas have no chokes, so the tank test is "keep the Archer behind you untouched".
 
-## Checks
+## Checks (on 0.48.0 after the merge)
 
 `node --check` on every js file: clean. `node tools/preview-check.mjs`: 0 / 0 / 0. `node tools/battles.mjs`: 538 battles,
 0 problems, 9 ran out of time. No game file changed; no file the game loads was added.
