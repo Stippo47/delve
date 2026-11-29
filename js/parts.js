@@ -9,6 +9,7 @@
 // a hero's and a bee's half; the gaper's data-line made up for it by hand). The art files carry no outline of their own.
 //
 // Coordinates: everything here is in SVG units, the sprite's own frame (220 box, centre 100,100, front = +y).
+import { swingWind } from './agile.js'; // (round 20, lane agile20)
 import { INK, OUTLINE, OUTLINES, OLCOL, inkRGB, inkFor, shadePixels, clamp, wrapAngle } from './util.js'; // (round 19, lane looks19: OLCOL, inkRGB, inkFor: the outline's own colour)
 import { parseVariantUrl, recolorSvgText } from './recolor.js';
 import { isFolkUrl, parseFolkKey, folkSvg } from './folk.js'; // (round 19, lane bases19: figures built from layers in code)
@@ -472,7 +473,7 @@ function readyTarget(u) {
   const gap = Math.hypot(t.x - u.x, t.y - u.y) - u.r - t.r;
   const ranged = (d.role === 'ranged' || d.role === 'caster' || d.keep) && (d.range || 0) > 80;
   if (ranged) return gap + t.r + u.r <= d.range + 10 ? clamp(1 - u.atkT / 0.55, 0, 1) : 0;
-  if (d.windup) return 0; // its wind-up plays inside the anim (the sim's windup)
+  if (d.windup || swingWind(u)) return 0; // its wind-up plays inside the anim (the sim's windup) (round 20, lane agile20: every plain blow's, with agile on)
   return gap <= (d.range || 20) + 34 ? clamp(1 - u.atkT / 0.2, 0, 1) : 0;
 }
 
@@ -517,7 +518,7 @@ export function poseFor(u, w, dt) {
     const a = u.anim, big = a.kind === 'ability' || a.big ? 1.45 : 1; // (round 19: a.big, a plain blow swung bigger: the Monk's third)
     const Wb = scaleP(W, big), Sb = scaleP(S, big);
     // when the blow lands: after the sim's wind-up (enemies), at a third of an ability, or at once (heroes)
-    const at = a.kind === 'ability' ? a.dur * 0.32 : Math.max(0, Math.min(a.dur - 0.12, d.windup && a.kind === (d.attackAnim || a.kind) ? d.windup : 0));
+    const at = a.kind === 'ability' ? a.dur * 0.32 : Math.max(0, Math.min(a.dur - 0.12, a.wind || (d.windup && a.kind === (d.attackAnim || a.kind) ? d.windup : 0))); // (round 20, lane agile20: a.wind, a plain blow's own wind-up)
     const t = a.t, st = mv.strike * (big > 1 ? 1.3 : 1), hold = mv.hold;
     const from = at > 0 ? ZERO : scaleP(Wb, Math.max(u._from ?? 0, 0));
     if (t < at) main = mixP(from, Wb, sm(t / at));
