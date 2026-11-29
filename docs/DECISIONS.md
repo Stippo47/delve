@@ -1667,3 +1667,33 @@ Designer, word for word: "How hard to get mobile multiplayer with twin stick con
 - Rock troll keeps its run behind its boulder (BOWL.charge stays as troll19b left it, 0.15). Riffle card r19-troll19b/run handled.
 - New troll variant that rides its boulder like the Haymaker rides his hay bale: lane rider19 (worktree ~/Dev/delve-wt/rider19).
 - Multiplayer: a question only, answered in chat with an estimate; nothing built until the designer says go.
+
+## Round 20 (2026-11-29): video-first autobattler, misses and agility, tournaments, survivors mode, hero colours, comment names
+
+Designer, word for word:
+"The troll rider should just be a normal looking troll with different details.... at no point have we made a variant that drastic. Maybe lava/hell themed
+
+My main goal for you is to go through witg plan to make this an autobattler we can make entertaining video of (no dialogue), think up interesting scenarios to watch
+
+Maybe balance it more to be a shorter ttk for hits that land but maybe make them more agile? I want abilities and attacks to miss.
+
+Also run the tournaments to see the best hero's. As well as ones that test the same unit type (caster, tank, support, skirmishes, etc) in different situations. Example which healer keeps an ally alive the longest.
+
+Also make a vampire survivors like mode. Endless open room, endless waves of many weaker enemies (that gradually scale to stronger ones). The hero (or heroes) will pick up gold which will make them upgrade something on their skilltree automatically.
+Give them slow passive healing
+
+Get an agent on being able change the colour of any hero. Hair, skin, primary equipment colour and secondary equipment colour. For equipment the brightness value should stay pretty constant. A dark purple hood can turn into a dark red or green cloak but not a bright white yellow. Pure blacks and whites can be tinted slightly so you can get off faint pink or yellow or blue from white, the overall brightness should stay similar.
+
+Also get an agent working on being to read comments for yt, Instagram, and maybe TikTok. If it detects a unit name it will save the commenter ID and unit name to be entered for the next possible video."
+
+The lead's lanes (Opus, worktrees ~/Dev/delve-wt/, rules in COMMON-r20.md; usage 37% of the week at start):
+- show20: the video plan. Scenario list, a video mode (no UI, follow camera, name tags), filmed samples.
+- agile20: shorter time-to-kill for blows that land, more agile units, attacks and abilities that can miss.
+- tourney20: tournaments (1v1 brackets by tier, 2v2) plus role tests (which healer keeps an ally alive longest, tanks,
+  casters, supports, skirmishers in set situations); measured on 0.45.0 now and re-run after agile20 merges.
+- survive20: survivors mode (endless open room, scaling waves, gold auto-buys skill tree upgrades, slow regen).
+- lava20: the Tumble Troll becomes a normal troll with different details, lava/hell themed (riding behaviour kept).
+- tint20 (starts when a slot frees): hair, skin, primary and secondary equipment colour per hero, brightness kept.
+- comments20: a private tool outside the public repo (~/Dev/delve-comments): reads YouTube / Instagram / TikTok
+  comments through official APIs with the designer's own keys, finds unit names, queues commenter + unit for the
+  next video. Commenter data never goes into the public repo.
