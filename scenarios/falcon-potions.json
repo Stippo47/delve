@@ -1,0 +1,23 @@
+{
+ "id": "falcon-potions",
+ "q": "A Falconer's bird against an Alchemist's bottles.",
+ "arena": "warren",
+ "size": [
+  960,
+  480
+ ],
+ "blue": [
+  {
+   "k": "falconer",
+   "n": 1,
+   "tier": 2
+  }
+ ],
+ "red": [
+  {
+   "k": "alchemist",
+   "n": 1,
+   "tier": 2
+  }
+ ]
+}

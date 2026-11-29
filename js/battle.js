@@ -88,13 +88,14 @@ export function cleanSetup(save, setup) {
   const R = battleRoster(save), ok = new Set(R.heroes);
   for (const d of R.dungeons) if (d.open) for (const k of [...d.kinds, ...d.bosses]) ok.add(k);
   const fix = (list) => (Array.isArray(list) ? list : []).filter((s) => s && ok.has(s.k) && s.n > 0)
-    .map((s) => ({ k: s.k, n: Math.min(STACK_MAX, Math.floor(s.n)), rank: canRank(s.k) ? Math.max(0, Math.min(2, s.rank | 0)) : 0,
+    .map((s) => ({ k: s.k, n: Math.min(setup && setup.show ? 400 : STACK_MAX, Math.floor(s.n)), /* (round 20, lane show20: a staged video fight, show.js, has no stack cap) */ rank: canRank(s.k) ? Math.max(0, Math.min(2, s.rank | 0)) : 0,
       tier: isHero(s.k) && s.tier != null && s.tier >= 0 && s.tier <= 3 ? s.tier | 0 : null, ...(s.tint != null ? { tint: s.tint } : {}) })); // (round 20, lane tint20: tint, the stack's colours: js/tint.js)
   const arena = setup && THEMES[setup.arena] && (devOpen(save) || DUNGEON_ORDER.indexOf(setup.arena) <= 0 || dungeonState(save, setup.arena).open) ? setup.arena : DUNGEON_ORDER.find((id) => THEMES[id]);
   // scaled (the designer: "Both. Toggles scaled stats on and off."): on, a monster is as strong as on its own dungeon's
   // first floor; off, every monster is at the first dungeon's strength, so kinds can be compared like for like.
   return { arena, size: setup && SIZES[setup.size] ? setup.size : 'l', scaled: !setup || setup.scaled !== false, a: fix(setup && setup.a), b: fix(setup && setup.b),
-    ...(setup && setup.tints ? { tints: setup.tints } : {}) }; // (round 20, lane tint20: tints { a, b }: a whole side's colours, a team kit for a video)
+    ...(setup && setup.tints ? { tints: setup.tints } : {}), // (round 20, lane tint20: tints { a, b }: a whole side's colours, a team kit for a video)
+    ...(setup && setup.show ? { show: setup.show } : {}) }; // (round 20, lane show20: a staged fight's room size, props, time limit, js/show.js)
 }
 
 // ---------------------------------------------------------------- the fight
@@ -107,8 +108,8 @@ export function newBattle(save, setupIn) {
   const teamOf = { [bossSide]: 'enemy', [bossSide === 'a' ? 'b' : 'a']: 'hero' };
   const boss = [...setup.a, ...setup.b].find((s) => isBoss(s.k) && DEFS[s.k].arena);
   const most = Math.max(countOf(setup.a), countOf(setup.b));
-  const sz = SIZES[setup.size] || SIZES.l;
-  const w = battleRoom(setup.arena, { arena: boss ? DEFS[boss.k].arena : null, W: sz.w, H: sz.h, obstacles: Math.round(2 * sz.w * sz.h / (960 * 480)) });
+  const sh = setup.show || {}, sz = sh.W ? { w: sh.W, h: sh.H } : SIZES[setup.size] || SIZES.l; // (round 20, lane show20: show.js sets the room's size and props)
+  const w = battleRoom(setup.arena, { arena: boss ? DEFS[boss.k].arena : null, W: sz.w, H: sz.h, obstacles: sh.obstacles != null ? sh.obstacles : Math.round(2 * sz.w * sz.h / (960 * 480)) });
   w.battle = { side: { [teamOf.a]: 'a', [teamOf.b]: 'b' } };
   w.stats = battleStats([...setup.a.map((s) => keyOf('a', s)), ...setup.b.map((s) => keyOf('b', s))]);
   w.on.kill = (u) => { if (u.def.onDeath) u.def.onDeath(w, u); };
@@ -175,9 +176,9 @@ export function updateBattle(run, dt) {
   w.stale = run.t > 75;  // a stand-off (a shooter kiting something that regrows): everyone presses in, nothing mends or flees
   const a = standing(run, 'a').length, b = standing(run, 'b').length;
   // (something still on its way in: bones pulling themselves together, a lobbed slimelet)
-  const coming = w.danger.some((z) => z.spawns && !z.done) || w.fx.some((f) => f.spawns && !f.done);
+  const coming = w.danger.some((z) => z.spawns && !z.done) || w.fx.some((f) => f.spawns && !f.done) || (run.hold && run.hold(a, b)); // (round 20, lane show20: run.hold, a staged fight's next wave still to come, js/show.js)
   if ((!a || !b) && !coming) end(run, a ? 'a' : b ? 'b' : 'draw');
-  else if (run.t > TIME_LIMIT) { const ha = healthOf(run, 'a'), hb = healthOf(run, 'b'); end(run, Math.abs(ha - hb) < 0.02 ? 'draw' : ha > hb ? 'a' : 'b', true); }
+  else if (run.t > (run.limit || TIME_LIMIT)) { /* (round 20, lane show20: run.limit, a staged fight's own) */ const ha = healthOf(run, 'a'), hb = healthOf(run, 'b'); end(run, Math.abs(ha - hb) < 0.02 ? 'draw' : ha > hb ? 'a' : 'b', true); }
 }
 // Round 18: the downed bleed out; a revive (kits2.js Valkyrie's Call, kits3.js Rewind: u.revivedByKit) is noted.
 function downedTick(run, dt) {

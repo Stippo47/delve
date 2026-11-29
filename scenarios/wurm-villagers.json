@@ -1,0 +1,25 @@
+{
+ "id": "wurm-villagers",
+ "q": "The Sand Wurm against a village of 80: can numbers bring it down?",
+ "arena": "dunes",
+ "size": [
+  1760,
+  1440
+ ],
+ "blue": [
+  {
+   "k": "villager",
+   "n": 80,
+   "rank": 0
+  }
+ ],
+ "red": [
+  {
+   "k": "sandWurm",
+   "n": 1,
+   "rank": 0
+  }
+ ],
+ "tune": "blue",
+ "tuned": 1.993
+}

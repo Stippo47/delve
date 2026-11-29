@@ -17,6 +17,8 @@ import { initBattleUI, openSetup, buildBattleDock, updateBattleDock, showBattleR
 // lane C (convoy): the wagon mode
 import { newConvoy, updateConvoy, turnBack, applyConvoy, buy as convoyBuy, autoShop, setOff } from './convoy.js';
 import { initConvoyUI, openSetOut, openRoadside, convoyHud, hideConvoyHud, showConvoyResult } from './convoy-ui.js';
+import { VIDEO, loadScenario, startShowRun, warmVideo, videoClock, videoTail, videoCamera, videoOverlay, videoPage } from './video.js'; // (round 20, lane show20: video mode)
+import { updateShow } from './show.js'; // (round 20, lane show20)
 import { initInspect, openInspect, closeInspect, inspecting, selected, select, unitAt, drawSelection, panelHeight, refreshInspect } from './inspect.js';
 
 const $ = (id) => document.getElementById(id);
@@ -84,7 +86,7 @@ function endBattle() {
 
 // ---------------------------------------------------------------- the wagon (lane C: convoy.js, convoy-ui.js)
 const isConvoy = () => !!run && run.mode === 'convoy';
-const stepOf = (r) => (r.mode === 'battle' ? updateBattle : r.mode === 'convoy' ? updateConvoy : update);
+const stepOf = (r) => (r.show ? updateShow : r.mode === 'battle' ? updateBattle : /* (round 20, lane show20: a staged fight, show.js) */ r.mode === 'convoy' ? updateConvoy : update);
 function openConvoy() { run = null; openSetOut(); show('convoy'); }
 function startConvoy(opts = {}) { // (opts: tools only, e.g. { stretch: 2 } to start up the road)
   run = newConvoy(save, opts);
@@ -332,9 +334,13 @@ let recording = false;
 function drawRun(dt, live) {
   {
     if (run.world !== lastWorld) { lastWorld = run.world; snapCamera(); }
+    const vid = VIDEO.on && !!run.show; // (round 20, lane show20: video mode, js/video.js: the whole screen, its own camera and clock)
+    if (vid) { videoCamera(run, dt); layout(canvas, run.world, 0, 0, 0); dt = videoClock(run, dt); videoTail(run, dt); }
+    else {
     const hud = $('hud').getBoundingClientRect();
     const bottom = paused ? panelHeight() : view.ch - $('dock').getBoundingClientRect().top;
     layout(canvas, run.world, Math.round(hud.bottom) + 6, Math.max(10, Math.round(bottom) + 6));
+    }
     if (!paused) {
       if (live && save.speed < 1) { // slow motion (round 19): a smaller step every frame, so it stays smooth, not 15 a second
         const h = Math.min(STEP, dt * save.speed); acc = 0;
@@ -345,11 +351,13 @@ function drawRun(dt, live) {
       if (acc > STEP * 16) acc = 0;
     }
     draw(ctx, run.world);
+    if (vid) videoOverlay(ctx, run); // (round 20, lane show20)
     if (paused) drawSelection(ctx, performance.now() / 1000);
     if (run.phase === 'transition' || run.fade > 0) {
       const a = run.phase === 'transition' ? run.fadeOut : run.fade;
       ctx.setTransform(view.dpr, 0, 0, view.dpr, 0, 0); ctx.fillStyle = `rgba(14,17,32,${Math.min(1, a)})`; ctx.fillRect(0, 0, view.cw, view.ch);
     }
+    if (vid) return; // (round 20, lane show20: no HUD, no result page: the clip ends on the crown)
     hudT -= dt; if (hudT <= 0) { hudT = 0.1; updateHud(); }
     if (live && run.mode === 'battle') { if (run.summary) endBattle(); }
     else if (live && run.mode === 'convoy') { if (run.summary) endConvoy(); else if (run.phase === 'roadside') roadside(); } // lane C
@@ -372,6 +380,12 @@ window.GAME = {
   // debug: change the camp's save while testing, e.g. GAME.cheat({ gold: 999 })
   cheat(o) { Object.assign(save, o); writeSave(save); if (state === 'camp') showCamp(); },
   ask: () => askLeave(),
+  // round 20 (lane show20): a staged fight for a video (js/show.js, js/video.js); tools/show20/film.mjs films it
+  startShow(scn, seed, names) {
+    run = startShowRun(save, scn, seed, names);
+    battleZoomWas = null; warmArt(run.world); warmVideo(run); snapCamera(); show('run');
+    return run;
+  },
 };
 
 (async function boot() {
@@ -387,4 +401,5 @@ window.GAME = {
   requestAnimationFrame(frame);
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
   if (params.has('auto')) { save.speed = 4; startRun(+params.get('auto') || 1); }
+  if (VIDEO.on) { videoPage(); save.speed = 1; const scn = await loadScenario(); if (scn) window.GAME.startShow(scn, params.get('seed') ? +params.get('seed') : 1); } // (round 20, lane show20: ?video=1&scn=...)
 })();

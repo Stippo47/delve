@@ -1,0 +1,23 @@
+{
+ "id": "titans",
+ "q": "Major Yeti against Major Troll: who's the bigger beast?",
+ "arena": "frost",
+ "size": [
+  960,
+  480
+ ],
+ "blue": [
+  {
+   "k": "yeti",
+   "n": 1,
+   "rank": 1
+  }
+ ],
+ "red": [
+  {
+   "k": "troll",
+   "n": 1,
+   "rank": 2
+  }
+ ]
+}

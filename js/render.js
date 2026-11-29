@@ -57,9 +57,10 @@ export function layout(canvas, w, topPad, bottomPad = 10, sidePad = 10) {
   let tx = w.W / 2, ty = w.H / 2;
   if (heroes.length) { tx = ty = 0; for (const h of heroes) { tx += h.x; ty += h.y; } tx /= heroes.length; ty /= heroes.length; }
   const halfX = along / (2 * s), halfY = across / (2 * s);
-  const fit = (v, half, size) => { const lo = half - pad, hi = size - half + pad; return lo > hi ? size / 2 : clamp(v, lo, hi); };
+  const slack = (view.camSlack || 0) / s; // (round 20, lane show20: video mode lets the camera past the wall by its labels' height, so a unit by the wall isn't under one)
+  const fit = (v, half, size, sl = 0) => { const lo = half - pad - sl, hi = size - half + pad + sl; return lo > hi ? size / 2 : clamp(v, lo, hi); };
   if (w.camAt) { tx = w.camAt.x; ty = w.camAt.y; } // lane C (convoy.js): the camera rides with the wagon
-  tx = fit(tx, halfX, w.W); ty = fit(ty, halfY, w.H);
+  tx = fit(tx, halfX, w.W, view.rot ? slack : slack * 0.6); ty = fit(ty, halfY, w.H, view.rot ? slack * 0.6 : slack); // (round 20, lane show20: less slack across the screen: a fight by a side wall stays nearer the middle, with a strip of wall)
   // the player's drag wins for a while, then the camera eases back to the party
   const now = performance.now(), fdt = Math.min(0.1, (now - (view.lastT || now)) / 1000); view.lastT = now;
   if (view.manualT > 0) {

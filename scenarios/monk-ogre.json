@@ -1,0 +1,25 @@
+{
+ "id": "monk-ogre",
+ "q": "One Monk, bare fists, against elite ogres.",
+ "arena": "warren",
+ "size": [
+  960,
+  480
+ ],
+ "blue": [
+  {
+   "k": "monk",
+   "n": 1,
+   "tier": 3
+  }
+ ],
+ "red": [
+  {
+   "k": "ogre",
+   "n": 3,
+   "rank": 1
+  }
+ ],
+ "tune": "red",
+ "tuned": 2.688
+}
