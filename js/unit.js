@@ -31,15 +31,18 @@ import { heroSheet, foeSheet, placesOf, PLACES, placeName, floorName } from './u
 import { THEMES } from './themes.js';
 import { quietly } from './numbers.js';
 import { setSeed } from './util.js';
+import { mountTintPicker } from './tint-ui.js'; // (round 20, lane tint20: the hero's own colours)
+import { heroArtUrl } from './tint.js';
+import { prepareUiArt } from './sprites.js';
 
-const HERO_TABS = [{ id: 'main', name: 'Main' }, { id: 'upgrades', name: 'Upgrades' }, { id: 'preview', name: 'Preview' }, { id: 'stats', name: 'Stats' }];
+const HERO_TABS = [{ id: 'main', name: 'Main' }, { id: 'upgrades', name: 'Upgrades' }, { id: 'preview', name: 'Preview' }, { id: 'stats', name: 'Stats' }, { id: 'colours', name: 'Colours' }]; // (round 20, lane tint20: Colours, js/tint-ui.js)
 const FOE_TABS = [{ id: 'overview', name: 'Overview' }, { id: 'preview', name: 'Preview' }, { id: 'stats', name: 'Stats' }];
 const RANKS = ['Base', 'Elite', 'Major'];
 export const MAJOR_WORDS = { quake: 'A slam that shakes the floor all round it.', volley: 'A ring of shots out all round.',
   charge: 'A long charge with a short tell.', call: 'Calls help from its dungeon\'s own roster.' };
 export const STATUS_WORDS = { burn: 'fire', chill: 'cold', poison: 'poison', shock: 'lightning', wet: 'water', curse: 'curses', radiance: 'holy light', entangle: 'roots', stagger: 'staggering', charm: 'charm', confuse: 'confusion', sleepy: 'drowsiness', bleed: 'bleeding', fear: 'fear', shackle: 'shackles' };
 
-let el = null, save = null, onBack = null, acts = null, pager = null, player = null, tree = null;
+let el = null, save = null, onBack = null, acts = null, pager = null, player = null, tree = null, tintPick = null; // (round 20, lane tint20: tintPick)
 const st = { kind: null, id: null, tier: 0, move: 'attack', rank: 0, fmove: null, place: 0 };
 const treeSel = {};
 
@@ -74,7 +77,7 @@ export function refreshUnit(s) {
   if (s) save = s;
   if (!unitOpen()) return;
   bar();
-  if (st.kind === 'hero') { heroMain(); heroStats(); if (tree) tree.refresh(save); previewUi(false); respecUi(); }
+  if (st.kind === 'hero') { heroMain(); heroStats(); if (tree) tree.refresh(save); previewUi(false); respecUi(); if (tintPick) tintPick.refresh(save); } // (round 20, lane tint20: tintPick)
   else { foeOverview(); foeStats(); }
 }
 // for the test tools
@@ -103,6 +106,7 @@ function build(page) {
     pager.page('stats').innerHTML = '<div class="un-scroll"></div>';
     pager.page('upgrades').innerHTML = '<div class="treehost" data-noswipe></div><div class="up-respec"></div>';
     heroMain(); heroStats(); mountWeb(); respecUi();
+    tintPick = mountTintPicker(pager.page('colours'), { save, id: st.id, onChange: () => { const h = HEROES[st.id]; prepareUiArt(heroArtUrl(st.id, h.portrait || h.art)).then(() => { bar(); heroMain(); }); } }); // (round 20, lane tint20: the faces redrawn once the new colours' picture is made)
   } else {
     pager.page('overview').innerHTML = '<div class="un-scroll fo"></div>';
     pager.page('stats').innerHTML = '<div class="un-scroll"></div><div class="fs-place"></div>';

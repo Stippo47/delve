@@ -1,4 +1,5 @@
-import { loadSprites, uiArt } from './sprites.js';
+import { loadSprites, uiArt, prepareUiArt } from './sprites.js';
+import { bindTints, heroArtUrl } from './tint.js'; // (round 20, lane tint20)
 import { layout, draw, view, snapCamera, setZoom, warmArt } from './render.js';
 import { newRun, update, retreat, summarize, FLOORS } from './dungeon.js';
 import { loadSave, writeSave } from './save.js';
@@ -25,6 +26,7 @@ const params = new URLSearchParams(location.search);
 if (params.get('seed')) setSeed(+params.get('seed'));
 
 let save = loadSave();
+bindTints(() => save); // (round 20, lane tint20: every drawing reads the heroes' chosen colours from the save in use)
 let state = 'camp';
 let run = null;
 const speedLabel = (v) => (v === 0.25 ? '¼×' : v === 0.5 ? '½×' : v + '×');
@@ -120,7 +122,7 @@ function endConvoy() {
 }
 
 const members = (r) => [...r.party, ...(r.hired || [])];
-const artOf = (k) => uiArt((DEFS[k] && (DEFS[k].portrait || DEFS[k].art)) || (MERCS.find((m) => m.kind === k) || {}).art || `art/${k}.svg`); // (round 19, lane outline19: uiArt)
+const artOf = (k) => uiArt(heroArtUrl(k, (DEFS[k] && (DEFS[k].portrait || DEFS[k].art)) || (MERCS.find((m) => m.kind === k) || {}).art || `art/${k}.svg`)); // (round 19, lane outline19: uiArt) (round 20, lane tint20: heroArtUrl)
 // The hero cards live in the dock along the bottom (hud.js); tapping one pauses and inspects that hero.
 function buildChips() {
   if (isBattle()) { buildBattleDock(run, (u) => { if (inspecting() && selected() === u) setPaused(false); else setPaused(true, u); }); return; }
@@ -379,6 +381,7 @@ window.GAME = {
   initAudio();
   initInspect(() => setPaused(false));
   await Promise.all([loadSprites(), loadThemes()]);
+  await Promise.all(Object.keys(save.heroes || {}).filter((k) => save.heroes[k].tint && DEFS[k]).map((k) => prepareUiArt(heroArtUrl(k, DEFS[k].portrait || DEFS[k].art)))); // (round 20, lane tint20: the chosen colours' faces, before the camp shows them)
   show('camp');
   window.GAME.ready = true; // tools/clip.mjs waits for this before starting a run
   requestAnimationFrame(frame);
