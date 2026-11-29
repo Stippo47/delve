@@ -26,7 +26,7 @@ function one(party, seed) {
     }
   } catch (e) { err = e; }
   const sum = run.summary || S.summarizeSurvive(run);
-  return { gold: `${run.gold}/${dropped}`, party, seed, time: sum.time, kills: sum.kills, ups: sum.heroes.map((h) => h.n), peak, ms: ms / steps, slow, err };
+  return { bosses: sum.bosses.map((b) => b.k + "@" + Math.round(b.t)).join(" "), gold: `${run.gold}/${dropped}`, party, seed, time: sum.time, kills: sum.kills, ups: sum.heroes.map((h) => h.n), peak, ms: ms / steps, slow, err };
 }
 const runs = [];
 const sweep = +opt('sweep', 0);
@@ -41,6 +41,6 @@ else if (sweep) {
   for (let s = 1; s <= +opt('n', 3); s++) runs.push(one(party, s));
 }
 const mmss = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
-for (const r of runs) console.log(`${r.party.join(',').padEnd(40)} seed ${r.seed} ${mmss(r.time)} kills ${r.kills} ups ${r.ups.join('/')} gold ${r.gold} peak ${r.peak} step ${r.ms.toFixed(2)}ms slow ${r.slow}${r.err ? ' ERROR ' + (r.err.stack || r.err) : ''}`);
+for (const r of runs) console.log(`${r.party.join(',').padEnd(40)} seed ${r.seed} ${mmss(r.time)} kills ${r.kills} ups ${r.ups.join('/')} gold ${r.gold} peak ${r.peak} bosses [${r.bosses}] step ${r.ms.toFixed(2)}ms slow ${r.slow}${r.err ? ' ERROR ' + (r.err.stack || r.err) : ''}`);
 const ts = runs.map((r) => r.time).sort((a, b) => a - b);
 console.log(`median ${mmss(ts[Math.floor(ts.length / 2)])}  min ${mmss(ts[0])}  max ${mmss(ts[ts.length - 1])}  errors ${runs.filter((r) => r.err).length}`);

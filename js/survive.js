@@ -45,8 +45,8 @@ const PULSE = { every: 40, len: 7, mul: 2 };  // every 40 s, 7 s of a wave twice
 // elites and majors, by time: a chance per foe, rising
 export const eliteAt = (t) => clamp((t - 150) / 450, 0, 1) * 0.16;
 export const majorAt = (t) => clamp((t - 300) / 600, 0, 1) * 0.07;
-// a named boss every BOSS_EVERY seconds (the floors' mini-bosses that need no hall of their own), in this order
-export const BOSS_EVERY = 300;
+// a named boss at BOSS_FIRST seconds and every BOSS_EVERY after (the floors' mini-bosses that need no hall of their own), in this order
+export const BOSS_FIRST = 180, BOSS_EVERY = 240;
 const BOSSES = ['banditChief', 'alpha', 'graveWarden', 'pitLord', 'heraldLight'];
 const BOSS_HP = [0.6, 0.9, 1.15, 1.4];      // x its health, by party size (a lone hero meets a lighter one)
 // What comes, by time (s): each kind joins the mix at its time with its weight; older kinds stay in it, thinning
@@ -81,7 +81,7 @@ export function newSurvive(save, opts = {}) {
   w.looseGap = 120;
   w.stats = newStats(party);
   const run = { mode: 'survive', theme: 'wildwood', floor: 1, depth: 1, party, hired: [], heroes: {}, world: w, phase: 'fight', t: 0, fade: 1,
-    coins: 0, gems: 0, save, banner: null, summary: null, kills: 0, gold: 0, bank: 4, nextBoss: BOSS_EVERY, bossN: 0, bosses: [],
+    coins: 0, gems: 0, save, banner: null, summary: null, kills: 0, gold: 0, bank: 4, nextBoss: BOSS_FIRST, bossN: 0, bosses: [],
     view: { x: 640, y: 320 }, ups: [], spawnT: 0, strayT: 0, log: [] };
   w.survive = run;
   w.drawGround = drawSurviveGround;

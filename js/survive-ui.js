@@ -40,7 +40,7 @@ function render() {
     <header class="sv-bar"><div role="button" class="top-back" data-sv="close" aria-label="back">${I.back}</div><h1 class="top-title sm">The Horde</h1></header>
     <div class="sv-body">
       <div class="sv-pitch"><p>An open field with no walls and no end. The horde comes from every side and never stops: more of them,
-        then tougher ones, then elites, and a boss every five minutes. Your heroes start fresh at level 1. Gold they walk over
+        then tougher ones, then elites, and now and then a boss. Your heroes start fresh at level 1. Gold they walk over
         levels them up and buys their skills on its own. They mend slowly. How long can they last?</p></div>
       <div class="sv-party"><span class="cap">The party · ${picked.length} of ${PARTY_MAX}</span>
         <div class="sv-chosen">${picked.map((k) => face(k, 'md')).join('') || '<span class="quiet small">Pick up to four heroes below.</span>'}</div>
