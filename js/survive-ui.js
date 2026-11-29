@@ -70,7 +70,7 @@ function onClick(e) {
 // the level the gold has bought (hud.js draws the cards; this sets those two parts after it).
 export function hordeHud(run) {
   document.getElementById("where").textContent = hordeTitle(run);
-  document.getElementById('hCoins').textContent = run.gold;
+  document.getElementById('hCoins').textContent = Math.floor(run.gold);
   for (const k of run.party) {
     const el = document.getElementById('hc-' + k); if (!el) continue;
     const hs = run.heroes[k], need = priceOf(hs.lv);

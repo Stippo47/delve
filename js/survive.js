@@ -45,7 +45,10 @@ const START_MULT = 0.3; // (the rats at the start are about half the Wildwood's:
 // How much comes a second, in prices.js cost points (rats are 1, a bandit 3, a troll 8), for one hero; the party's size
 // scales it (PARTY_RATE). A pulse every so often brings a thicker wave.
 export const rateAt = (t) => 1.5 + t * 0.009 + Math.pow(t / 300, 2) * 1.1;
-const PARTY_RATE = [1, 1.45, 1.85, 2.2];
+const PARTY_RATE = [1, 1.3, 1.6, 1.85];
+// a coin is worth more in a party: the crowd is held to MAX_FOES, so four heroes share about the kills one would
+// make, and with one purse each would level at a quarter of the pace (they fell no later than a hero alone)
+const PARTY_GOLD = [1, 1.6, 2.1, 2.5];
 const PULSE = { every: 40, len: 7, mul: 2 };  // every 40 s, 7 s of a wave twice as thick ("waves thickening")
 // elites and majors, by time: a chance per foe, rising
 export const eliteAt = (t) => clamp((t - 150) / 450, 0, 1) * 0.16;
@@ -107,7 +110,7 @@ export function newSurvive(save, opts = {}) {
   w.pick = (u, o) => { const c = run.mid; if (!c || run.party.length < 2) return 0; const d = dist(o.x, o.y, c.x, c.y); return d > TETHER ? null : -d / 700; };
   // gold: in a party it goes into one purse that levels whoever is furthest behind (a shooter or a healer at the back
   // picks up little, and would never grow); ?hordegold=own: each hero keeps what it walks over
-  w.on.coin = (p, h) => { const k = ownerHero(run, h), v = p.v || 1; run.gold += v; if (!k) return; run.heroes[k].picked += v; const to = OWN_GOLD ? k : behind(run) || k; run.heroes[to].gold += v; };
+  w.on.coin = (p, h) => { const k = ownerHero(run, h), v = (p.v || 1) * PARTY_GOLD[run.party.length - 1]; run.gold += v; if (!k) return; run.heroes[k].picked += v; const to = OWN_GOLD ? k : behind(run) || k; run.heroes[to].gold += v; };
   w.on.kill = (u) => { if (u.team === 'enemy' || u.trueTeam === 'enemy') { run.kills++; if (u.svBoss) run.bosses.push({ k: u.kind, t: run.t }); } if (u.def.onDeath) u.def.onDeath(w, u); };
   w.on.heroDown = (u) => { run.log.push({ t: run.t, ev: 'down', k: u.kind }); };
   // the first trickle right away, just off screen
@@ -145,6 +148,10 @@ export function updateSurvive(run, dt) {
   // the anchor, a little toward the field's middle, so a lull draws the party back in, never off toward an edge
   { const a = run.mid, dx = MID - a.x, dy = MID - a.y, l = Math.hypot(dx, dy) || 1, k = Math.min(l, 140) / l; w.wp = { x: a.x + dx * k, y: a.y + dy * k }; }
   together(run, heroes);
+  // the camera (render.js w.camAt) on the biggest knot of heroes, not their middle: two heroes cut apart would leave
+  // it on empty grass between them
+  { let best = null, bn = -1; for (const u of heroes) { let n = 0, x = 0, y = 0; for (const o of heroes) if (dist(u.x, u.y, o.x, o.y) < 420) { n++; x += o.x; y += o.y; } if (n > bn || (n === bn && u === run.mid.u)) { bn = n; best = { x: x / n, y: y / n }; } }
+    const c = w.camAt || (w.camAt = { x: best.x, y: best.y }); c.x = best.x; c.y = best.y; }
   horde(run, heroes, dt);
   for (const p of w.pickups) if (p.type === 'coin' && !p.sv) { p.sv = 1; p.life = COIN_LIFE; } // (sim.js gives a coin 25 s; here it lies longer, as a crowd keeps the heroes busy)
   for (const k of run.party) shop(run, k);
@@ -166,7 +173,7 @@ function together(run, heroes) {
   for (const u of heroes) {
     if (u === c.u) { if (u.forcedGoal && u.forcedGoal.sv) u.forcedGoal = null; continue; }
     const d = dist(u.x, u.y, c.x, c.y), g = u.forcedGoal;
-    if (g && g.sv) { if (d < STRAY * 0.5 || heroes.length < 2) u.forcedGoal = null; else { g.x = c.x; g.y = c.y; } }
+    if (g && g.sv) { if (d < STRAY * 0.5 || heroes.length < 2) u.forcedGoal = null; else { g.x = c.x; g.y = c.y; u.passUntil = run.world.time + 0.05; } } // (it slips through the crowd on its way: the horde's bodies walled a hero off from the rest)
     else if (!g && heroes.length > 1 && d > STRAY) u.forcedGoal = { x: c.x, y: c.y, sv: true };
   }
 }
@@ -323,8 +330,8 @@ export function summarizeSurvive(run) {
   if (run.summary) return run.summary;
   const S = run.world.stats;
   const heroes = run.party.map((k) => { const hs = run.heroes[k], st = (S && S.heroes[k]) || {};
-    return { k, bought: hs.bought.slice(), n: hs.n, lv: hs.lv, picked: hs.picked, dmg: Math.round(st.dmg || 0), heal: Math.round(st.heal || 0), kills: st.kills || 0, nodes: { ...hs.nodes } }; });
-  run.summary = { survive: true, time: run.t, kills: run.kills, gold: run.gold, ups: heroes.reduce((a, h) => a + h.n, 0), heroes, bosses: run.bosses.slice(), gaveUp: !!run.gaveUp, party: run.party.slice() };
+    return { k, bought: hs.bought.slice(), n: hs.n, lv: hs.lv, picked: Math.floor(hs.picked), dmg: Math.round(st.dmg || 0), heal: Math.round(st.heal || 0), kills: st.kills || 0, nodes: { ...hs.nodes } }; });
+  run.summary = { survive: true, time: run.t, kills: run.kills, gold: Math.floor(run.gold), ups: heroes.reduce((a, h) => a + h.n, 0), heroes, bosses: run.bosses.slice(), gaveUp: !!run.gaveUp, party: run.party.slice() };
   return run.summary;
 }
 // The best run on this save, kept (nothing else is): by party size.

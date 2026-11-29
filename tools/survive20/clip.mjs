@@ -60,7 +60,13 @@ const n = Math.round(secs * fps);
 for (let i = 0; i < n; i++) {
   await page.evaluate((dt) => GAME.recFrame(dt), speed / fps);
   await page.screenshot({ path: path.join(frames, `f${String(i).padStart(5, '0')}.png`) });
-  if (await page.evaluate(() => GAME.state !== 'run')) { await page.waitForTimeout(1200); await page.screenshot({ path: path.join(frames, `f${String(i + 1).padStart(5, '0')}.png`) }); break; }
+  // the run over: the field a moment more, then the result card held for two seconds (the live loop opens it)
+  if (await page.evaluate(() => !!(GAME.run && GAME.run.summary) || GAME.state !== 'run')) {
+    for (let k = 1; k <= fps; k++) { await page.evaluate((dt) => GAME.recFrame(dt), 1 / fps); await page.screenshot({ path: path.join(frames, `f${String(i + k).padStart(5, '0')}.png`) }); }
+    await page.evaluate(() => GAME.record(false)); await page.waitForFunction(() => GAME.state === 'result', null, { timeout: 20000 }); await page.waitForTimeout(1500);
+    for (let k = 1; k <= fps * 2; k++) await page.screenshot({ path: path.join(frames, `f${String(i + fps + k).padStart(5, '0')}.png`) });
+    break;
+  }
 }
 await edge.close();
 execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(fps), '-i', path.join(frames, 'f%05d.png'), '-vf', 'scale=trunc(iw/2)*2:trunc(ih/2)*2', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '24', '-movflags', '+faststart', out]);
