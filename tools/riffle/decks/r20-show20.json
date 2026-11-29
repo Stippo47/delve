@@ -1,0 +1,61 @@
+{
+ "title": "Fights worth filming",
+ "topic": "builds",
+ "stack": "r20",
+ "order": 1,
+ "cards": [
+  {
+   "id": "clips",
+   "kind": "report",
+   "rarity": "epic",
+   "title": "Six phone-shaped clips",
+   "text": "Wordless vertical clips, each a fight that stayed close to the end. Mark the ones you'd post.",
+   "why": "You asked for an autobattler we can make entertaining video of, no dialogue. Each clip: faces and 3, 2, 1, the fight framed by itself, the last blow at half speed, a closer replay of it, then a crown. Seeds found by searching 30 to 40 runs for the closest one.",
+   "videos": ["../../../docs/clips/show20/berserker-ring.mp4"],
+   "parts": [
+    { "id": "berserker-ring", "title": "Berserker in a ring", "text": "One Berserker, six hobgoblins around him. Both on a sliver at the end.", "videos": ["../../../docs/clips/show20/berserker-ring.mp4"] },
+    { "id": "wurm-villagers", "title": "Sand Wurm vs 80", "text": "Eighty villagers against the Sand Wurm. Two left standing when it falls.", "videos": ["../../../docs/clips/show20/wurm-villagers.mp4"] },
+    { "id": "rats-paladin", "title": "73 rats vs a Paladin", "text": "A ring of rats closes on one Paladin. He wins with almost nothing left.", "videos": ["../../../docs/clips/show20/rats-paladin.mp4"] },
+    { "id": "peasant-revolt", "title": "Villagers vs a Brute", "text": "Six villagers against a Major Bandit Brute. The last one almost has him.", "videos": ["../../../docs/clips/show20/peasant-revolt.mp4"] },
+    { "id": "samurai-waves", "title": "Samurai vs waves", "text": "One Samurai, wave after wave, each meaner. Does he clear the last?", "videos": ["../../../docs/clips/show20/samurai-waves.mp4"] },
+    { "id": "frost-shatter", "title": "Frost mages vs spears", "text": "Three Frost Mages freeze 31 charging spearmen. The last one, on a sliver, gets through.", "videos": ["../../../docs/clips/show20/frost-shatter.mp4"] }
+   ]
+  },
+  {
+   "id": "list",
+   "kind": "report",
+   "rarity": "rare",
+   "title": "42 fights, ranked",
+   "text": "Every fight run 24 times and ranked by how often it stays in doubt to the end. Full list in the notes.",
+   "why": "A fight scores high only if both sides really win sometimes AND a typical run is close late. Counts were tuned until each side won about half. Measured with the new misses.",
+   "details": "Top ten: Samurai vs waves, Berserker ring, two heal-off rounds, Sand Wurm vs village, goblin bomb rush, the Mob vs goblins, frost mages vs spearmen, villagers vs Brute, the farmer vs a bandit camp. One-sided whatever the count: archers vs troll, the gladiator's gauntlet, twinfangs vs bulwarks. The full table with every set-up is in docs/show20.md."
+  },
+  {
+   "id": "names",
+   "kind": "report",
+   "rarity": "uncommon",
+   "title": "Names over units",
+   "text": "A commenter's name can float over any unit. It reads the comment tool's file and never keeps it.",
+   "why": "For your plan to put commenters in the next video. Each name goes on a unit of the kind they named. Test shown with made-up names.",
+   "images": ["../../../docs/clips/show20/names-test.png"]
+  },
+  {
+   "id": "next",
+   "kind": "question",
+   "rarity": "rare",
+   "title": "What to add next?",
+   "text": "Sound is the biggest gap: the clips are silent. Then series videos like the heal-off, one round each.",
+   "why": "Short videos live on sound. The game has its sounds; they'd be rendered from the fight's own hits and mixed in. Series (which healer lasts longest, a bracket) need a tool that films each round and joins them with a tally of faces.",
+   "pick": "Sound first, then the series tool for the heal-off, then a one-second hook at the start."
+  },
+  {
+   "id": "team-colours",
+   "kind": "question",
+   "rarity": "uncommon",
+   "title": "Team colours always?",
+   "text": "Mirror fights put Blue's heroes in blue and Red's in red. Do that in every fight, or only mirrors?",
+   "why": "In a mirror it is the only way to tell the sides apart. Elsewhere it would recolour heroes you know by their colours, like the red Pyromancer on Blue's side.",
+   "pick": "Only in mirrors, as now. Rings and labels already say the side."
+  }
+ ]
+}

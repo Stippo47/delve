@@ -131,7 +131,7 @@ const nameOf = (x) => (DEFS[x.k] ? (x.rank === 2 ? 'Major ' : x.rank === 1 ? 'El
 // A side's label: its faces and names, how many are still up, and a bar of its strength left.
 function sideLabel(g, run, sd, cw, ch, fade, top) {
   const col = SIDES[sd].color, all = kindsOf(run, sd), list = all.slice(0, 4);
-  const up = standing(run, sd).length, st = strength(run, sd), H = 74, y0 = top ? 14 : ch - H - 14;
+  let up = standing(run, sd).length; const st = strength(run, sd), H = 74, y0 = top ? 14 : ch - H - 14;
   const win = run.phase !== 'fight' && run.winner === sd, lose = run.phase !== 'fight' && run.winner && run.winner !== sd;
   g.save(); g.globalAlpha = fade * (lose ? 0.55 : 1);
   g.fillStyle = 'rgba(16,14,26,0.62)'; rr(g, 12, y0, cw - 24, H, 18); g.fill();
@@ -148,7 +148,11 @@ function sideLabel(g, run, sd, cw, ch, fade, top) {
   const named = g.measureText(label).width <= right - x;
   if (named) text(g, label, x, cy - 11, size, '#FFF6E6', 'left');
   // how many are up (a dot per unit when few, a number when many)
-  const total = run.start[sd], dy = named ? cy + 15 : cy;
+  // (waves still to come count: dots for everyone the side will field, lit while up or still to come)
+  const pend = run.show.waves.filter((wv) => (wv.side === 'blue' ? 'a' : wv.side === 'red' ? 'b' : wv.side) === sd).reduce((t, wv) => t + (wv.n || 1), 0);
+  const sent = (run.show.scn.waves || []).filter((wv) => (wv.side === 'blue' ? 'a' : wv.side === 'red' ? 'b' : wv.side) === sd).reduce((t, wv) => t + (wv.n || 1), 0);
+  const total = run.start[sd] + sent, dy = named ? cy + 15 : cy;
+  up += pend;
   g.fillStyle = col;
   const dot = Math.min(17, (right - x) / Math.max(1, total));
   if (total <= 12) { for (let i = 0; i < total; i++) { g.globalAlpha = fade * (i < up ? 1 : 0.22) * (lose ? 0.55 : 1); g.beginPath(); g.arc(x + 7 + i * dot, dy, Math.min(6.5, dot * 0.4), 0, Math.PI * 2); g.fill(); } g.globalAlpha = fade; }
@@ -176,7 +180,10 @@ function titleCard(g, run, cw, ch) {
       const x = x0 + i * gap;
       face(g, s.k, x, y, r, col);
       if (s.n > 1) text(g, `×${s.n}`, x + r * 0.72, y + r * 0.78, Math.round(r * 0.5), '#FFF6E6', 'center', 900);
-      text(g, nameOf(s), x, y + r + 22, n > 3 ? 14 : n > 2 ? 17 : 22, col);
+      // the name, as big as fits its own column (a long one shrinks; none at all if it still won't fit)
+      let fs = n > 2 ? 17 : 22; const nm = nameOf(s); g.font = `800 ${fs}px ${FONT}`;
+      while (fs > 11 && g.measureText(nm).width > gap - 6) { fs--; g.font = `800 ${fs}px ${FONT}`; }
+      if (g.measureText(nm).width <= gap - 6 || n === 1) text(g, nm, x, y + r + 22, fs, col);
     });
     g.restore();
   };

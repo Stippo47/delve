@@ -13,7 +13,27 @@ phone-shaped clip; six finished clips.
 headless on many seeds and the counts tuned so each side has a real chance; the ranked table is below.
 
 **"make this an autobattler we can make entertaining video of (no dialogue)"**: a video mode (`?video=1`), a seed
-search that finds a scenario's most dramatic run, and a film tool. The six clips are in `docs/clips/show20/`.
+search that finds a scenario's most dramatic run, and a film tool. The six clips are in `docs/clips/show20/`
+(berserker-ring.mp4 shows all of it: card 0 to 3.4 s, framed fight, the half-speed last blow at about 34 s, the replay,
+the crown).
+
+The lead's brief, part by part:
+- Scenarios with a question, an exact set-up, a length and how often it's close, run many times headless and ranked:
+  the table below (42 scenarios, 24 seeds each, on 0.48.0).
+- Features that don't exist yet are marked for later (below the table). Name tags were built here (the comment tool's
+  file plugs in); misses arrived with 0.48.0 and the ranking was re-measured on it; survivors mode is left to survive20.
+- Video mode: 9:16, no HUD; a camera that frames the fight; side labels (faces, names, dots or a count, a strength bar)
+  and a title card in pictures and digits only; an optional name tag over any unit, from the scenario or a names file.
+  Seeds replay exactly (checked on every clip); `film.mjs --find` searches seeds headless for the most dramatic run and
+  films it.
+- Six clips, 33 to 60 s, watched frame by frame (start, middle, last blow, replay, crown); three others filmed and not
+  kept, with the reason.
+
+New files the game loads: `js/show.js`, `js/video.js` (only imported by main.js; video mode is off unless `?video=1`).
+Shared files touched, each line marked `(round 20, lane show20: ...)`: js/battle.js (no stack cap, room size, props and
+time limit for a staged fight; `run.hold` keeps a fight going while a wave is still to come), js/main.js (video mode
+hooks in drawRun, `GAME.startShow`), js/render.js (`view.camSlack`, only set in video mode). `scenarios/*.json` are
+fetched only in video mode.
 
 ## The drama measure
 
@@ -103,7 +123,25 @@ on its own; the series' question is how long each lasts, which wants the montage
 
 ## The clips (docs/clips/show20/)
 
-CLIPS
+Six kept, out of nine filmed (all 1080x1920, 30 fps, silent). Each: title card 0 to 3.4 s, the fight, the last
+second before the killing blow at half speed, a closer replay of the last 2.5 s at half speed (rewind sign top right,
+dark bars), then the crown. Every one "replays exactly" (the filmed fight ended on the same sim step as the searched one,
+and the replay on that same step again). Found with `--find 30-40` on 0.48.0.
+
+| Clip | Length | Seed | What happens (seconds in the clip) |
+|---|---|---|---|
+| berserker-ring.mp4 | 45.7 s | 4026 | A Berserker (tier 1) in a ring of six hobgoblins. Both sides go down together; at 32 s he is on a sliver against two on slivers; the last blow at about 34 s; replay 35 to 41 s; crown. Blue won, drama 0.85. |
+| wurm-villagers.mp4 | 59.5 s | 9020 | Eighty villagers against the Sand Wurm. The crowd melts (x20 by 25 s), the Wurm is on a sliver by 44 s with three villagers left; two left when it falls (about 48 s); replay to 55 s. Blue won, drama 0.82. |
+| rats-paladin.mp4 | 32.9 s | 2036 | 73 rats in a ring close on a Paladin (tier 3). He wins with almost no health left: last rat at about 21 s, replay 22 to 28 s. Blue won, drama 0.84. |
+| peasant-revolt.mp4 | 44.6 s | 5027 | Six villagers against a Major Bandit Brute, who burns. Three left at 30 s, the Brute low; he takes the last one at about 33 s; the replay (34 to 40 s) shows one villager against him alone. Red won, drama 0.80. |
+| samurai-waves.mp4 | 50.1 s | 10031 | A Samurai (tier 1) against waves that come when the last is down: goblins, bandits, a greatsword bandit, an elite Bandit Brute. He falls to the Brute in the last wave (about 38 s). Red won, drama 0.78. The label's dots count the waves still to come. |
+| frost-shatter.mp4 | 49.6 s | 11038 | Three Frost Mages against 31 spear bandits charging from the far end: ice walls and freezes thin them (x26 at 12 s, x13 at 30 s) but the last spear bandit, on a sliver, takes the last mage (about 38 s). Red won, drama 0.81. |
+
+Not kept (in `not-kept/`): mirror-party (good chaos, but on 0.48 it ranks 23rd: many runs end one-sided), farmer-bandit
+(on 0.48 the Bandit wins 23 of 24: no longer a fair bet), mob-goblins (the Mob and the goblins are small and sparse on
+screen: reads weak), necro-snowball (before 0.48: the two heroes vanish under a pile of bandits; nothing to see).
+`names-test.png` is a still of the name tags (made-up names from a test file, not from the comment tool).
+
 
 ## How to use it
 
