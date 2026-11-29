@@ -12,6 +12,7 @@
 import { INK, OUTLINE, OUTLINES, OLCOL, inkRGB, inkFor, shadePixels, clamp, wrapAngle } from './util.js'; // (round 19, lane looks19: OLCOL, inkRGB, inkFor: the outline's own colour)
 import { parseVariantUrl, recolorSvgText } from './recolor.js';
 import { isFolkUrl, parseFolkKey, folkSvg } from './folk.js'; // (round 19, lane bases19: figures built from layers in code)
+import { parseTintUrl, tintSvgText } from './tint.js'; // (round 20, lane tint20: a hero in its own colours)
 
 const LINE = 6;            // outline radius in SVG units when the caller doesn't say how big it draws the figure (about OUTLINE at hero size)
 const B0 = -24, BOX = 248; // the raster box: the 220 box plus room for the outline
@@ -24,6 +25,9 @@ export function loadArt(url) {
   arts.set(url, e);
   // (round 19, lane bases19: a folk url, 'folk:<its layers>', is no file: js/folk.js writes its SVG, split like any other)
   if (isFolkUrl(url)) { e.promise = Promise.resolve().then(() => { e.rig = splitSvg(folkSvg(parseFolkKey(url))); }).catch(() => { e.rig = null; e.failed = true; }); return e.promise; }
+  // (round 20, lane tint20: a hero's own colours, 'file#t=<key>': the file with its channels turned, js/tint.js; a rig of its own)
+  const T = parseTintUrl(url);
+  if (T) { e.promise = fetch(T.file).then((r) => r.text()).then((text) => { e.rig = splitSvg(tintSvgText(text, T.file, T.tint)); }).catch(() => { e.rig = null; e.failed = true; }); return e.promise; }
   // a variant (recolor.js): the base file, its colours turned before it is split into parts
   const { file, spec } = parseVariantUrl(url);
   e.promise = fetch(file).then((r) => r.text()).then((text) => { e.rig = splitSvg(recolorSvgText(text, spec)); }).catch(() => { e.rig = null; e.failed = true; });

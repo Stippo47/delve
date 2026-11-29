@@ -5,6 +5,7 @@ import { INK, OUTLINE, OUTLINES, OLCOL, OLKEY, inkFor, inkRGB } from './util.js'
 import { DEFS } from './units.js';
 import { loadArt, growInk, growOwn, domOf } from './parts.js';
 import { recolorCanvas } from './recolor.js';
+import { parseTintUrl, tintSvgText } from './tint.js'; // (round 20, lane tint20: a hero's portrait in its own colours)
 
 // (the skeleton kind is drawn from parts now, in the Rattler's art: units.js)
 const SVG_KINDS = { archer: 'art/archer.svg', knight: 'art/knight.svg', rogue: 'art/rogue.svg', boss: 'art/boss.svg' };
@@ -35,20 +36,25 @@ export async function loadSprites() {
 const UI_FILTER = `<filter id="ui-outline" x="-25%" y="-25%" width="150%" height="150%"><feMorphology in="SourceAlpha" operator="dilate" radius="6 2.5" result="a"/><feMorphology in="SourceAlpha" operator="dilate" radius="2.5 6" result="b"/><feMorphology in="SourceAlpha" operator="dilate" radius="4.6" result="c"/><feMerge result="d"><feMergeNode in="a"/><feMergeNode in="b"/><feMergeNode in="c"/></feMerge><feFlood flood-color="${INK}"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
 const uiUrls = new Map(), uiAsked = new Map();
 const fileOf = (url) => String(url).split('#')[0].split('?')[0];
+// (round 20, lane tint20: a tinted hero's picture, 'file#t=<key>', is its own picture: keyed by the whole address)
+const uiKey = (url) => (String(url).includes('#t=') ? String(url) : fileOf(url));
 export function prepareUiArt(url) {
-  const f = fileOf(url); if (!f.endsWith('.svg')) return Promise.resolve();
-  if (!uiAsked.has(f)) uiAsked.set(f, fetch(f).then((r) => r.text()).then((t) => {
+  const f = uiKey(url), T = parseTintUrl(f); if (!fileOf(url).endsWith('.svg')) return Promise.resolve();
+  if (!uiAsked.has(f)) uiAsked.set(f, fetch(fileOf(url)).then((r) => r.text()).then((t) => { if (T) t = tintSvgText(t, T.file, T.tint);
     if (!/id="sprite"/.test(t)) return; // (a file with no #sprite is shown as it is)
-    const o = t.replace(/<g([^>]*)\sid="sprite"([^>]*)>/, (m, x, y) => `<g${x} id="sprite"${y.replace(/\sfilter="[^"]*"/, '')} filter="url(#ui-outline)">`)
-      .replace(/<defs>/, '<defs>' + UI_FILTER);
-    const t2 = /<defs>/.test(t) ? o : o.replace(/(<svg[^>]*>)/, `$1<defs>${UI_FILTER}</defs>`);
-    uiUrls.set(f, URL.createObjectURL(new Blob([t2], { type: 'image/svg+xml' })));
+    uiUrls.set(f, URL.createObjectURL(new Blob([withUiOutline(t)], { type: 'image/svg+xml' })));
   }).catch(() => {}));
   return uiAsked.get(f);
 }
+// an SVG's text with the pages' outline round its #sprite (round 20, lane tint20: exported for the colour picker's picture)
+export function withUiOutline(t) {
+  const o = t.replace(/<g([^>]*)\sid="sprite"([^>]*)>/, (m, x, y) => `<g${x} id="sprite"${y.replace(/\sfilter="[^"]*"/, '')} filter="url(#ui-outline)">`)
+    .replace(/<defs>/, '<defs>' + UI_FILTER);
+  return /<defs>/.test(t) ? o : o.replace(/(<svg[^>]*>)/, `$1<defs>${UI_FILTER}</defs>`);
+}
 export function uiArt(url) {
   if (!url || typeof url !== 'string' || url.startsWith('data:') || url.startsWith('blob:')) return url;
-  const u = uiUrls.get(fileOf(url)); if (u) return u;
+  const u = uiUrls.get(uiKey(url)); if (u) return u;
   prepareUiArt(url); return url;
 }
 
