@@ -12,6 +12,7 @@ import { tallyHurt, tallyHeal, tallyDown, noteStatus, tallyBlock, AUDIT } from '
 import { bodiesCollide, anchored, heldFast, softPush, softRock, pushCap } from './layers.js'; // (round 19, lane physics19: collision layers and soft separation in one place; it was height.js bodiesMeet)
 import { dash, dashStep } from './dashes.js'; // round 18 (lane dash18): the six dashes
 import { isBall, ballPass, bodyOutOfWalls, ballTarget } from './boulders.js'; // (round 19, lane troll19: a troll's boulder and a yeti's snowball are solid bodies; lane troll19b: with health, and who goes for them)
+import { MV, retargetCtx, retargetBonus, holdTarget, crowdMove } from './move20.js'; // (round 20, lane move20: heroes retarget and move out of crowds: docs/move20.md)
 import { AG, swingWind, shotAim, shotReach, sidestep, stepTick, dodgeShown, swingMissed, missWord, strafeIn, dmgScale, healScale } from './agile.js'; // (round 20, lane agile20: misses you can see, quicker feet, shorter time to kill: docs/agile20.md)
 import { tagRes, douseRate, DOUSE, hasTag, kindledBuff, KINDLED, hitKinds, hitType, reaches, layerOf, anyHitRes, hitResOf, isArmed, isDisarmed, FOE_WEAPON_ABILITY } from './tags.js'; // round 17 (lane tags17): tags; docs/tags17.md
 
@@ -333,6 +334,7 @@ function chooseTarget(w, u) {
   const k = roleAlias(u);
   let best = null, bestS = -Infinity;
   const mates = allies(w, u);
+  const rc = retargetCtx(w, u, opp, mates); let curS = null; // (round 20, lane move20: what the fight looks like now, for retargetBonus)
   const pick = w.pick && u.team === 'hero' ? w.pick : null; // lane W (round 14, convoy.js): each hero keeps to its own side of the wagon
   for (const o of opp) {
     const d = dist(u.x, u.y, o.x, o.y);
@@ -364,13 +366,16 @@ function chooseTarget(w, u) {
     else if (k === 'rat') { s += o.kind === 'archer' ? 0.35 : 0; }
     if ((u.team === 'enemy' || w.battle) && u.tauntT > 0 && u.tauntBy === o) s += 0.85; // the knight drew its attention
     if (u.focusT > 0 && u.focus === o) s += 1.2; // round 9: a howl (wolves) or a call turns a pack onto one hero
+    if (rc) s += retargetBonus(w, u, rc, o, d); // (round 20, lane move20: a foe it can finish, one left open, one on a hurt friend or on itself, a crowd in the way)
     if (o === u.target) s += 0.35; // stickiness
     if (u.st.charm > 0 && u.stBy && u.stBy.charm === o) s -= 3;        // round 13: it won't go for whoever is charming it
     if (u.hunting && o.def.heroRole === 'support') s += u.def.hunter; // round 13: healer hunters go for the party's healer (round 14: only while the mood is on it: think)
     if (u.def.charmBonus && (o.st.charm > 0 || o.flipKind === 'charm')) s += 0.8; // the Succubus goes for the charmed
     if (u.outOfReach && u.outOfReach.get(o) > w.time) s -= REACH_PENALTY; // round 14 (lane L): one it couldn't get at (reachCheck)
+    if (o === u.target) curS = s; // (round 20, lane move20)
     if (s > bestS) { bestS = s; best = o; }
   }
+  if (rc) best = holdTarget(w, u, rc, best, bestS, curS, !!(u.target && u.outOfReach && u.outOfReach.get(u.target) > w.time)); // (round 20, lane move20: a while on a target, and a clearly better one to change)
   u.target = ballTarget(w, u, best) || best; // (round 19, lane troll19b: or the boulder standing between it and that pick: boulders.js)
 }
 // Round 14, lane L (rooms that dragged on for minutes): a unit that gets no nearer to its target, and can't hit it from
@@ -840,6 +845,7 @@ function movement(w, u, dt) {
       }
       case 'retreat': gx = -tx; gy = -ty; side = u.strafeSign; mult = d < 260 ? 0.7 : 0.9; break; // backpedalling is slower
     }
+    if (MV.crowd) { const c = crowdMove(w, u, t, gx, gy, mult, side, dt, clearance); if (c) [gx, gy, mult, side] = c; } // (round 20, lane move20: shooters kite round a crowd's edge, fighters take the pack's edge)
   }
   // round 15 (the Mob, "They are strongly attracted to each other"): a body further than MOB.leash from the middle of
   // the others leans back towards them, harder the further it is (past MOB.far it runs back: the branch above).
