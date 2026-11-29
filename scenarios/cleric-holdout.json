@@ -21,7 +21,7 @@
  "red": [
   {
    "k": "goblinSpear",
-   "n": 4,
+   "n": 7,
    "rank": 0
   }
  ],
@@ -29,28 +29,29 @@
   {
    "side": "red",
    "k": "goblinSpear",
-   "n": 6,
+   "n": 10,
    "at": 12
   },
   {
    "side": "red",
    "k": "hobgoblin",
-   "n": 4,
+   "n": 7,
    "at": 25
   },
   {
    "side": "red",
    "k": "orc",
-   "n": 2,
+   "n": 3,
    "at": 40
   },
   {
    "side": "red",
    "k": "ogre",
-   "n": 1,
+   "n": 2,
    "rank": 1,
    "at": 55
   }
  ],
- "tune": "red"
+ "tune": "red",
+ "tuned": 1.716
 }

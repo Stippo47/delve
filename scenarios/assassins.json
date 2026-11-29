@@ -1,6 +1,6 @@
 {
  "id": "assassins",
- "q": "Three Shades hunt three Archers: do the archers see them coming?",
+ "q": "Three Shades hunt seven Archers: do the archers see them coming?",
  "arena": "ember",
  "size": [
   1280,
@@ -16,10 +16,10 @@
  "red": [
   {
    "k": "archer",
-   "n": 9,
+   "n": 7,
    "tier": 2
   }
  ],
  "tune": "red",
- "tuned": 2.96
+ "tuned": 2.315
 }

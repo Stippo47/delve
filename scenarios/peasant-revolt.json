@@ -1,6 +1,6 @@
 {
  "id": "peasant-revolt",
- "q": "Twenty villagers with pitchforks against a Major Bandit Brute.",
+ "q": "Six villagers with pitchforks against a Major Bandit Brute.",
  "arena": "wildwood",
  "size": [
   1280,
@@ -21,5 +21,5 @@
   }
  ],
  "tune": "blue",
- "tuned": 0.291
+ "tuned": 0.285
 }

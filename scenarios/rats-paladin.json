@@ -1,6 +1,6 @@
 {
  "id": "rats-paladin",
- "q": "Can one Paladin outlast a hundred rats closing in from every side?",
+ "q": "Can one Paladin outlast a ring of 73 rats closing in from every side?",
  "arena": "sewers",
  "size": [
   1280,
@@ -16,12 +16,14 @@
  "red": [
   {
    "k": "rat",
-   "n": 100,
+   "n": 73,
    "rank": 0
   }
  ],
  "form": {
   "blue": "centre",
   "red": "ring"
- }
+ },
+ "tune": "red",
+ "tuned": 0.726
 }

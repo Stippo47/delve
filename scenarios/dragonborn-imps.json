@@ -16,7 +16,7 @@
  "red": [
   {
    "k": "imp",
-   "n": 24,
+   "n": 8,
    "rank": 0
   }
  ],
@@ -24,5 +24,6 @@
   "blue": "centre",
   "red": "ring"
  },
- "tune": "red"
+ "tune": "red",
+ "tuned": 0.331
 }

@@ -17,7 +17,7 @@ import { step } from './sim.js';
 import { setSeed } from './util.js';
 
 const P = new URLSearchParams(typeof location !== 'undefined' ? location.search : '');
-export const VIDEO = { on: P.get('video') === '1', slow: +P.get('slow') || 0, speed: +P.get('vspeed') || 1, card: P.get('card') !== '0', labels: P.get('labels') !== '0', tags: P.get('tags') !== '0' };
+export const VIDEO = { on: P.get('video') === '1', slow: +P.get('slow') || 0, speed: +P.get('vspeed') || 1, replay: false, card: P.get('card') !== '0', labels: P.get('labels') !== '0', tags: P.get('tags') !== '0' };
 const CARD_T = 3.4;          // the title card: 1.4 s of the line-up, then 3, 2, 1 (two thirds of a second each)
 const END_T = 3.2;           // the crown, after the last blow
 const FONT = '"Trebuchet MS", "Segoe UI", system-ui, sans-serif';
@@ -53,7 +53,7 @@ export function warmVideo(run) { for (const s of [...run.setup.a, ...run.setup.b
 export function videoClock(run, dt) {
   const s = run.show; s.vt += dt;
   if (s.card && s.vt < CARD_T) return 0;
-  if (VIDEO.slow && s.steps >= VIDEO.slow - 70 && s.steps < VIDEO.slow + 20) return dt * 0.5;
+  if (VIDEO.slow && s.steps >= (VIDEO.replay ? 0 : VIDEO.slow - 70) && s.steps < VIDEO.slow + 20) return dt * 0.5; // (a replay: all of it, up to just after the blow)
   return run.phase === 'fight' ? dt * VIDEO.speed : dt; // (&vspeed=1.5: a long fight played faster; the end at its own pace)
 }
 // After the fight: the room goes on moving (the winners stand about) under the crown, without the battle's rules.
@@ -90,7 +90,7 @@ export function videoCamera(run, dt) {
   // portrait: the room's x runs up the screen (render.js layout), so its x fits the frame's height, its y the width
   const base = view.base || 1, cw = view.cw || 360, ch = view.ch || 640;
   const scale = Math.min(cw / (2 * ey), (ch - 2 * LABEL_SPACE) / (2 * ex));
-  const zoom = Math.max(0.42, Math.min(1.3, scale / base));
+  const zoom = Math.max(0.42, Math.min(VIDEO.replay ? 1.5 : 1.3, (scale / base) * (VIDEO.replay ? 1.3 : 1))); // (a replay looks closer)
   // after the last blow the winners sit a little above the middle, clear of the winner's face below them
   if (run.phase !== 'fight') { if (view.rot) tx -= (ch * 0.1) / (base * zoom); else ty += (ch * 0.1) / (base * zoom); }
   if (!s.cam) s.cam = { x: tx, y: ty, z: zoom };
@@ -227,11 +227,23 @@ function endCard(g, run, cw, ch) {
   if (n === 1) text(g, nameOf(list[0]), cx, cy + r + 20, 22, SIDES[sd].color);
   g.restore();
 }
+// The replay (tools/show20/film.mjs re-steps the fight to two and a half seconds before the last blow and shows it again
+// at half speed, closer): bars top and bottom and a pulsing rewind sign, no words.
+function rewindMark(g, run, cw, ch) {
+  g.save();
+  g.fillStyle = 'rgba(8,6,14,0.85)'; g.fillRect(0, 0, cw, 26); g.fillRect(0, ch - 26, cw, 26);
+  g.globalAlpha = 0.65 + 0.35 * Math.sin(run.show.vt * 6);
+  const x = cw - 64, y = 150, s = 13;
+  g.fillStyle = '#FFF6E6'; g.strokeStyle = '#2B2230'; g.lineWidth = 4; g.lineJoin = 'round';
+  for (const dx of [0, s * 1.5]) { g.beginPath(); g.moveTo(x + dx + s, y - s); g.lineTo(x + dx, y); g.lineTo(x + dx + s, y + s); g.closePath(); g.stroke(); g.fill(); }
+  g.restore();
+}
 export function videoOverlay(ctx, run) {
   const g = ctx, cw = view.cw, ch = view.ch, s = run.show;
   g.save(); g.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
   const carding = s.card && s.vt < CARD_T;
   if (VIDEO.tags && !carding) nameTags(g, run);
+  if (VIDEO.replay && run.phase === 'fight') rewindMark(g, run, cw, ch);
   if (run.phase !== 'fight') veil(g, run, cw, ch);
   if (s.labels && !carding) { const f = s.card ? ease((s.vt - CARD_T) / 0.5) : 1; sideLabel(g, run, 'b', cw, ch, f, true); sideLabel(g, run, 'a', cw, ch, f, false); }
   if (carding) titleCard(g, run, cw, ch);

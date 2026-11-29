@@ -10,13 +10,13 @@
   {
    "k": "frost",
    "n": 3,
-   "tier": 2
+   "tier": 1
   }
  ],
  "red": [
   {
    "k": "banditSpear",
-   "n": 8,
+   "n": 31,
    "rank": 0
   }
  ],
@@ -24,5 +24,6 @@
   "blue": "far",
   "red": "far"
  },
- "tune": "red"
+ "tune": "red",
+ "tuned": 3.907
 }

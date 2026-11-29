@@ -26,15 +26,15 @@
  "red": [
   {
    "k": "spiderMomma",
-   "n": 3,
+   "n": 2,
    "rank": 2
   },
   {
    "k": "spiderHunter",
-   "n": 15,
+   "n": 14,
    "rank": 0
   }
  ],
  "tune": "red",
- "tuned": 2.53
+ "tuned": 2.315
 }

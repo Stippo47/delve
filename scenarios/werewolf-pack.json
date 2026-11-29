@@ -10,13 +10,13 @@
   {
    "k": "werewolf",
    "n": 1,
-   "tier": 3
+   "tier": 1
   }
  ],
  "red": [
   {
-   "k": "wolf",
-   "n": 12,
+   "k": "direWolf",
+   "n": 13,
    "rank": 0
   }
  ],
@@ -24,5 +24,6 @@
   "blue": "centre",
   "red": "ring"
  },
- "tune": "red"
+ "tune": "red",
+ "tuned": 3.364
 }

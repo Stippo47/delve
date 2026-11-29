@@ -10,26 +10,26 @@
   {
    "k": "necromancer",
    "n": 1,
-   "tier": 3
+   "tier": 1
   },
   {
    "k": "paladin",
    "n": 1,
-   "tier": 2
+   "tier": 1
   }
  ],
  "red": [
   {
    "k": "bandit",
-   "n": 62,
+   "n": 14,
    "rank": 0
   },
   {
    "k": "banditAxe",
-   "n": 21,
+   "n": 5,
    "rank": 0
   }
  ],
  "tune": "red",
- "tuned": 10.296
+ "tuned": 2.315
 }

@@ -10,13 +10,13 @@
   {
    "k": "gladiator",
    "n": 1,
-   "tier": 3
+   "tier": 1
   }
  ],
  "red": [
   {
    "k": "hellhound",
-   "n": 3,
+   "n": 1,
    "rank": 0
   }
  ],
@@ -24,7 +24,7 @@
   {
    "side": "red",
    "k": "hellhound",
-   "n": 2,
+   "n": 1,
    "rank": 1,
    "when": "cleared"
   },
@@ -43,5 +43,6 @@
    "when": "cleared"
   }
  ],
- "tune": "red"
+ "tune": "red",
+ "tuned": 0.331
 }

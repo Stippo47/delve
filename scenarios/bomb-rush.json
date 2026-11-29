@@ -10,36 +10,36 @@
   {
    "k": "paladin",
    "n": 1,
-   "tier": 2
+   "tier": 1
   },
   {
    "k": "archer",
    "n": 1,
-   "tier": 2
+   "tier": 1
   },
   {
    "k": "cleric",
    "n": 1,
-   "tier": 2
+   "tier": 1
   },
   {
    "k": "frost",
    "n": 1,
-   "tier": 2
+   "tier": 1
   }
  ],
  "red": [
   {
    "k": "goblinSuicide",
-   "n": 147,
+   "n": 38,
    "rank": 0
   },
   {
    "k": "goblinBomber",
-   "n": 59,
+   "n": 15,
    "rank": 0
   }
  ],
  "tune": "red",
- "tuned": 14.706
+ "tuned": 3.764
 }

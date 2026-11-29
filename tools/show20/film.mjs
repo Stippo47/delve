@@ -5,6 +5,7 @@
 //        [--slow STEP | auto] (half speed for the second before that sim step: the killing blow; auto, the default,
 //        is the step the fight ended on)
 //        [--check] (no pictures: replay it drawn, and say whether it ended exactly as the search's run did)
+//        [--noreplay] (by default, after the last blow the clip shows its last 2.5 s again, at half speed and closer)
 //        [--speed 1.5] (the fight played faster: a long one fits a short clip; the killing blow still slows)
 //        [--max 75] (seconds of fight at most) [--card 0] [--labels 0]
 //        [--names <path>] (a commenters' names file from the private comment tool, "delve-names/1": read from where it
@@ -72,13 +73,30 @@ await page.evaluate(([scn, seed, names]) => { GAME.record(true); GAME.startShow(
 await page.waitForTimeout(800);
 const frames = check ? null : fs.mkdtempSync(path.join(path.dirname(out), '.frames-'));
 const maxF = Math.round((+opt('max', 75) + 8) * fps);
+const replay = !args.includes('--noreplay') && !check;
 let i = 0;
+// the fight; with a replay, it cuts away just after the last blow, and the crown comes at the end of the replay
 for (; i < maxF; i++) {
-  const done = await page.evaluate((dt) => { GAME.recFrame(dt); const r = GAME.run; return r.phase !== 'fight' && (r.endT || 0) > 3.2; }, 1 / fps);
+  const done = await page.evaluate(([dt, replay]) => { GAME.recFrame(dt); const r = GAME.run; return r.phase !== 'fight' && (r.endT || 0) > (replay ? 0.7 : 3.2); }, [1 / fps, replay]);
   if (!check) await page.screenshot({ path: path.join(frames, `f${String(i).padStart(4, '0')}.jpg`), type: 'jpeg', quality: 92 });
-  if (done) break;
+  if (done) { i++; break; }
 }
 const got = await page.evaluate(() => { const r = GAME.run; return { winner: r.winner, t: +r.t.toFixed(1), endStep: r.show.endStep }; });
+// --noreplay: none. The replay: the same seed stepped again (no drawing) to 2.5 s before the last blow, then shown at half
+// speed and closer up to just after it, then the crown. Same steps, so it is the same blow.
+if (replay) {
+  await page.evaluate(async ([scn, seed, names, from]) => {
+    const V = await import('./js/video.js'); V.VIDEO.card = false; V.VIDEO.replay = true;
+    GAME.startShow(scn, seed, names); GAME.fastForward(from / 60);
+  }, [scn, seed, names, Math.max(0, ref.endStep - 150)]);
+  for (let k = 0; k < 14 * fps; k++, i++) {
+    const done = await page.evaluate((dt) => { GAME.recFrame(dt); const r = GAME.run; return r.phase !== 'fight' && (r.endT || 0) > 3.2; }, 1 / fps);
+    await page.screenshot({ path: path.join(frames, `f${String(i).padStart(4, '0')}.jpg`), type: 'jpeg', quality: 92 });
+    if (done) { i++; break; }
+  }
+  const again = await page.evaluate(() => GAME.run.show.endStep);
+  console.log(`replay: ended on step ${again}${again === ref.endStep ? ', the same blow' : ' (NOT the same step)'}`);
+}
 await edge.close();
 const same = got.winner === ref.winner && got.endStep === ref.endStep;
 console.log(`filmed: ${got.winner} at ${got.t}s, step ${got.endStep}: ${same ? 'replays exactly' : 'DIFFERENT from the search'}`);
@@ -86,7 +104,7 @@ if (!check) {
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(fps), '-i', path.join(frames, 'f%04d.jpg'),
     '-vf', 'scale=trunc(iw/2)*2:trunc(ih/2)*2', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-preset', 'medium', '-movflags', '+faststart', out]);
   fs.rmSync(frames, { recursive: true, force: true });
-  console.log(`${(i + 1) / fps}s ->`, out);
+  console.log(`${i / fps}s ->`, out);
 }
 console.log(errors.length ? 'page errors:\n' + errors.join('\n') : 'no page errors');
 process.exit(same ? 0 : 3);

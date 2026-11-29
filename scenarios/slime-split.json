@@ -10,15 +10,16 @@
   {
    "k": "pyromancer",
    "n": 1,
-   "tier": 2
+   "tier": 1
   }
  ],
  "red": [
   {
    "k": "slimeSludge",
-   "n": 4,
+   "n": 9,
    "rank": 0
   }
  ],
- "tune": "red"
+ "tune": "red",
+ "tuned": 2.315
 }

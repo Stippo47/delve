@@ -1,6 +1,6 @@
 {
  "id": "wurm-villagers",
- "q": "The Sand Wurm against a village: how many does it take?",
+ "q": "The Sand Wurm against a village of 80: can numbers bring it down?",
  "arena": "dunes",
  "size": [
   1760,
@@ -9,7 +9,7 @@
  "blue": [
   {
    "k": "villager",
-   "n": 40,
+   "n": 80,
    "rank": 0
   }
  ],
@@ -20,5 +20,6 @@
    "rank": 0
   }
  ],
- "tune": "blue"
+ "tune": "blue",
+ "tuned": 1.993
 }

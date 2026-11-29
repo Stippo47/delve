@@ -1,6 +1,6 @@
 {
  "id": "glass-cannons",
- "q": "Six Marksmen against three walls of shield: do they shoot through before the shields arrive?",
+ "q": "Two Marksmen against three walls of shield: do they shoot through before the shields arrive?",
  "arena": "spire",
  "size": [
   1500,
@@ -9,7 +9,7 @@
  "blue": [
   {
    "k": "marksman",
-   "n": 6,
+   "n": 2,
    "tier": 1
   }
  ],
@@ -24,5 +24,6 @@
   "blue": "far",
   "red": "far"
  },
- "tune": "blue"
+ "tune": "blue",
+ "tuned": 0.331
 }

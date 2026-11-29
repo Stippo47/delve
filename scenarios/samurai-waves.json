@@ -10,13 +10,13 @@
   {
    "k": "samurai",
    "n": 1,
-   "tier": 3
+   "tier": 1
   }
  ],
  "red": [
   {
    "k": "goblin",
-   "n": 19,
+   "n": 2,
    "rank": 0
   }
  ],
@@ -24,29 +24,29 @@
   {
    "side": "red",
    "k": "goblin",
-   "n": 32,
+   "n": 3,
    "when": "cleared"
   },
   {
    "side": "red",
    "k": "bandit",
-   "n": 26,
+   "n": 2,
    "when": "cleared"
   },
   {
    "side": "red",
    "k": "banditGreat",
-   "n": 13,
+   "n": 1,
    "when": "cleared"
   },
   {
    "side": "red",
    "k": "banditBrute",
-   "n": 6,
+   "n": 1,
    "rank": 1,
    "when": "cleared"
   }
  ],
  "tune": "red",
- "tuned": 6.449
+ "tuned": 0.602
 }
