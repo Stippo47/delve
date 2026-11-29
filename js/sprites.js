@@ -175,7 +175,7 @@ export const headR = (kind) => HEAD_R[kind] || (DEFS[kind] && DEFS[kind].headR) 
 const PROPS = ['chest-closed', 'chest-locked', 'chest-open', 'door-open', 'door-shut', 'door-open-boss', 'door-open-choice',
   'door-open-elite', 'door-open-fight', 'door-open-fountain', 'door-open-hazard', 'door-open-treasure', 'fountain', 'fountain-used',
   'hazard-oil', 'obstacle-crates', 'obstacle-pillar', 'obstacle-rock', 'pedestal', 'trap-spikes-down', 'trap-spikes-up',
-  'crate', 'barrel', 'brazier', 'rock-1', 'rock-2', 'rock-3', 'rock-4', 'troll-boulder', 'yeti-snowball'];
+  'crate', 'barrel', 'brazier', 'rock-1', 'rock-2', 'rock-3', 'rock-4', 'troll-boulder', 'yeti-snowball', 'magma-boulder' /* (round 20, lane lava20) */];
 const NO_INK = new Set(['hazard-oil']);
 const propText = {};
 const propCache = new Map();

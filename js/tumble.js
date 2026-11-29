@@ -55,7 +55,8 @@ import { ART2 } from './looks2.js';
 //           tools/rider19/winrate.mjs); down: stunned this long after falling off
 export const RIDE = { top: 205, acc: 260, brake: 240, turn: 1.55, turnSlow: 4.2, brakeAt: 0.55, brakeSpan: 1.0, low: 0.28,
   hit: { full: 230, dmg: 9, stagger: 30, min: 95, side: 0.95 }, again: 0.9, crash: 80, teeter: 0.9, chip: 0.1, blocked: 0.45,
-  hop: 24, bob: 2.5, stride: 44, through: 0.7, out: 0.9, ballHp: 0.7, ballHpElite: 0.95, down: 0.8, lead: 0.35, jam: 2.2 };
+  hop: 24, bob: 2.5, stride: 44, through: 0.7, out: 0.9, ballHp: 0.7, ballHpElite: 0.95, down: 0.8, lead: 0.35, jam: 2.2,
+  armsOut: 1.1, riderScale: 0.75 }; // (round 20, lane lava20: riderScale, drawing only: its size up on the ball against on foot) // (round 20, lane lava20: armsOut, drawing only: how far its arms are held out to its sides on the ball, rad)
 if (globalThis.RIDE19) Object.assign(RIDE, globalThis.RIDE19); // (for the tools: a test's own numbers)
 
 // The ball under it, made the first time it thinks: a troll's boulder (foes9.js boulderOf) that is ridden, not held.
@@ -64,11 +65,12 @@ function ballOf(w, u) {
   const fresh = u.bould === undefined, b = boulderOf(w, u);
   if (fresh && b) {
     b.held = false; b.pull = false; b.grip = 0; b.rider = u; b.vx = b.vy = 0;
+    b.prop = 'magma-boulder'; // (round 20, lane lava20: a molten, ember-veined ball, art/props/magma-boulder.svg; its trail scorched: boulder-roll.js)
     ballSweep(w, b, u.x, u.y); // (boulderOf put it in front of its fists: it goes under the troll's feet)
     if (b.body) { b.body.maxHp = b.body.hp = Math.max(1, Math.round(u.maxHp * (u.elite ? RIDE.ballHpElite : RIDE.ballHp))); b.hp = b.maxHp = b.body.maxHp; }
     b.rollTick = (w2, dt2) => roll(w2, u, b, dt2, false); // (stunned, frozen, asleep: the ball rolls on and slows; boulders.js)
     b.onBlocked = (w2, b2, sp) => { boulderHits(w2, u, b2, sp, Math.atan2(b2.vy, b2.vx), RIDE.hit); const R = rideOf(u); R.sp = 0; R.teeter = Math.max(R.teeter, RIDE.blocked); }; // (a body that couldn't give way: boulders.js)
-    b.onBreak = (w2, b2) => { breakBoulder(w2, u, b2); fallOff(w2, u, b2); };
+    b.onBreak = (w2, b2) => { breakBoulder(w2, u, b2); embers(w2, b2); fallOff(w2, u, b2); };
     b.afterPass = (w2, b2) => { if (u.bould === b2 && alive(u)) seat(u, b2); };
     const R = rideOf(u); R.head = u.facing; R.sp = 0;
   }
@@ -128,6 +130,11 @@ function crash(w, u, b, sp) {
   w.telegraphs.push({ type: 'blast', thud: true, x: fx0, y: fy0, r: 34, t: 0.25, max: 0.25, color: '#D8CCB0' }); // (the boom: audio.js)
   for (let i = 0; i < 6; i++) { const q = R.head + Math.PI + rrange(-1.1, 1.1), v = rrange(120, 260); w.particles.push({ x: fx0, y: fy0, vx: Math.cos(q) * v, vy: Math.sin(q) * v, life: 0.5, max: 0.5, size: rrange(4, 7), color: i % 2 ? '#8C8270' : '#B9AE9C' }); }
   if (b.body && alive(b.body)) hurt(w, b.body, b.body.maxHp * RIDE.chip * clamp(sp / RIDE.top, 0.5, 1.2), null, { noDodge: true }); // (a wall slam: as sim.js wallHit)
+}
+
+// (round 20, lane lava20) The magma ball bursting: the rock's burst (breakBoulder) and hot embers thrown out of it.
+function embers(w, b) {
+  for (let k = 0; k < 10; k++) { const a = rand() * TAU, v = rrange(90, 230); w.particles.push({ x: b.x + Math.cos(a) * b.r * 0.3, y: b.y + Math.sin(a) * b.r * 0.3, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0.8, max: 0.8, size: rrange(3, 6), color: k % 3 ? '#FF8A2E' : '#FFC24A' }); }
 }
 
 // The ball gone under it: thrown off forwards, down in a heap a moment, then on foot.
@@ -192,7 +199,7 @@ ART2.tumbleTroll = {
     if (!R || !u.bould) { // on foot: its feet step under it as it walks
       const k = clamp(u.spd / 40, 0, 1), ph = u.bob * 1.6;
       pose['foot-l'] = { dy: 14 * k * sn(ph) }; pose['foot-r'] = { dy: -14 * k * sn(ph) };
-      pose['top-braid'] = { r: 0.25 * k * sn(ph * 0.5) };
+      pose['top-tuft'] = { r: 0.25 * k * sn(ph * 0.5) }; // (round 20, lane lava20: the braid is gone; a tuft if the picture has one)
       const q = 1 - clamp((T - (u.offAt ?? -9)) / FALL, 0, 1); // (thrown off: arms flung up as it drops)
       if (q > 0) { pose['arm-l'] = { r: 1.1 * q }; pose['arm-r'] = { r: -1.1 * q }; }
       return;
@@ -204,8 +211,10 @@ ART2.tumbleTroll = {
     const turn = clamp((R.turnV || 0) / RIDE.turn, -1, 1);
     let al = 0.12 * sn(T * 2.3 + u.id) - 0.35 * turn, ar = -0.12 * sn(T * 2.1 + u.id * 1.7) - 0.35 * turn;
     if (R.teeter > 0) { const q = clamp(R.teeter / RIDE.teeter, 0, 1), m = sn(T * 19) * 1.0 * q; al += m * (R.spin || 1); ar += m * (R.spin || 1); }
-    pose['arm-l'] = { r: al, dy: 2 * sn(ph) }; pose['arm-r'] = { r: ar, dy: -2 * sn(ph) };
-    pose['top-braid'] = { r: 0.3 * turn + 0.12 * sn(ph * 0.5) + (R.teeter > 0 ? 0.5 * sn(T * 13) : 0) };
+    // (round 20, lane lava20: the troll's own arms hang forward to hold a boulder; up on the ball they are held out to its
+    // sides for balance, RIDE.armsOut from where the picture has them)
+    pose['arm-l'] = { r: al + RIDE.armsOut, dy: 2 * sn(ph) }; pose['arm-r'] = { r: ar - RIDE.armsOut, dy: -2 * sn(ph) };
+    pose['top-tuft'] = { r: 0.3 * turn + 0.12 * sn(ph * 0.5) + (R.teeter > 0 ? 0.5 * sn(T * 13) : 0) };
   },
   // leaning into a turn, back to brake, wobbling when it teeters (in its own frame: +y its front)
   frame(ctx, u, w) {
@@ -218,6 +227,7 @@ ART2.tumbleTroll = {
     }
     const turn = clamp((R.turnV || 0) / RIDE.turn, -1, 1);
     ctx.rotate(-0.08 * turn + (R.teeter > 0 ? 0.22 * clamp(R.teeter / RIDE.teeter, 0, 1) * sn(R.teeter * 22) : 0));
+    ctx.scale(RIDE.riderScale, RIDE.riderScale); // (round 20, lane lava20: drawn smaller up on the ball, so the ball shows round it; on foot its own size)
   },
 };
 
@@ -228,7 +238,10 @@ Object.assign(ELITES, {
 
 export const TUMBLE = {
   // A lean troll that rides its boulder (js/tumble.js above); on foot once the boulder is broken.
-  tumbleTroll: { team: 'enemy', name: 'Tumble Troll', art: 'art/enemies/tumble-troll.svg', headR: 66, r: 30, vr: 31, turn: 3.4, accel: 240, face: 3.4, mass: 3.2, hp: 115, speed: 64,
-    role: 'melee', range: 28, atkCd: 1.25, windup: 0.3, dmg: 10, knock: 160, arc: 2.2, temp: 0.3, commit: 1, xp: 30, coins: [6, 12], attackAnim: 'swing', res: { burn: 1.4 },
+  // (round 20, lane lava20: the Magma Troll: the troll's own picture with lava details, art/enemies/magma-troll.svg, drawn
+  // smaller than a troll (headR 66 -> 84, and RIDE.riderScale 0.75 up on the ball) so the ball shows round it; at home in the Ember Deep: fire-tagged like the
+  // Deep's others (tags.js: burning boosts it, water hurts it), res burn 1.4 -> 1 (set aside by the tag), chill 1.3. The kind's id stays tumbleTroll so saves and other code keep working.)
+  tumbleTroll: { team: 'enemy', name: 'Magma Troll', art: 'art/enemies/magma-troll.svg', headR: 84, r: 30, vr: 31, turn: 3.4, accel: 240, face: 3.4, mass: 3.2, hp: 115, speed: 64,
+    role: 'melee', range: 28, atkCd: 1.25, windup: 0.3, dmg: 10, knock: 160, arc: 2.2, temp: 0.3, commit: 1, xp: 30, coins: [6, 12], attackAnim: 'swing', res: { burn: 1, chill: 1.3 },
     brain: tumbleBrain, onDeath: (w, u) => dropBoulder(w, u) },
 };
