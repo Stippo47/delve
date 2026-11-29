@@ -1,0 +1,56 @@
+{
+ "id": "cleric-holdout",
+ "q": "A Cleric keeps one Old Guard standing as the horde keeps coming.",
+ "arena": "warren",
+ "size": [
+  1280,
+  960
+ ],
+ "blue": [
+  {
+   "k": "oldguard",
+   "n": 1,
+   "tier": 2
+  },
+  {
+   "k": "cleric",
+   "n": 1,
+   "tier": 3
+  }
+ ],
+ "red": [
+  {
+   "k": "goblinSpear",
+   "n": 4,
+   "rank": 0
+  }
+ ],
+ "waves": [
+  {
+   "side": "red",
+   "k": "goblinSpear",
+   "n": 6,
+   "at": 12
+  },
+  {
+   "side": "red",
+   "k": "hobgoblin",
+   "n": 4,
+   "at": 25
+  },
+  {
+   "side": "red",
+   "k": "orc",
+   "n": 2,
+   "at": 40
+  },
+  {
+   "side": "red",
+   "k": "ogre",
+   "n": 1,
+   "rank": 1,
+   "at": 55
+  }
+ ],
+ "tune": "red"
+}

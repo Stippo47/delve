@@ -1,0 +1,23 @@
+{
+ "id": "speed-vs-armour",
+ "q": "Three quick Twinfangs against two Bulwarks: speed or steel?",
+ "arena": "warren",
+ "size": [
+  960,
+  480
+ ],
+ "blue": [
+  {
+   "k": "twinfang",
+   "n": 3,
+   "tier": 2
+  }
+ ],
+ "red": [
+  {
+   "k": "bulwark",
+   "n": 3,
+   "tier": 2
+  }
+ ]
+}

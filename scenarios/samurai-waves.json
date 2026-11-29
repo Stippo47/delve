@@ -1,0 +1,51 @@
+{
+ "id": "samurai-waves",
+ "q": "How many waves can one Samurai clear?",
+ "arena": "spire",
+ "size": [
+  1280,
+  960
+ ],
+ "blue": [
+  {
+   "k": "samurai",
+   "n": 1,
+   "tier": 3
+  }
+ ],
+ "red": [
+  {
+   "k": "goblin",
+   "n": 3,
+   "rank": 0
+  }
+ ],
+ "waves": [
+  {
+   "side": "red",
+   "k": "goblin",
+   "n": 5,
+   "when": "cleared"
+  },
+  {
+   "side": "red",
+   "k": "bandit",
+   "n": 4,
+   "when": "cleared"
+  },
+  {
+   "side": "red",
+   "k": "banditGreat",
+   "n": 2,
+   "when": "cleared"
+  },
+  {
+   "side": "red",
+   "k": "banditBrute",
+   "n": 1,
+   "rank": 1,
+   "when": "cleared"
+  }
+ ],
+ "tune": "red"
+}

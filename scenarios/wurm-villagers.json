@@ -1,0 +1,24 @@
+{
+ "id": "wurm-villagers",
+ "q": "The Sand Wurm against a village: how many does it take?",
+ "arena": "dunes",
+ "size": [
+  1760,
+  1440
+ ],
+ "blue": [
+  {
+   "k": "villager",
+   "n": 40,
+   "rank": 0
+  }
+ ],
+ "red": [
+  {
+   "k": "sandWurm",
+   "n": 1,
+   "rank": 0
+  }
+ ],
+ "tune": "blue"
+}

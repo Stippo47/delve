@@ -1,0 +1,30 @@
+{
+ "id": "heal-cleric",
+ "series": "heal-off",
+ "q": "Which healer keeps the same Old Guard alive longest against a Major Ogre?",
+ "arena": "warren",
+ "size": [
+  960,
+  480
+ ],
+ "blue": [
+  {
+   "k": "oldguard",
+   "n": 1,
+   "tier": 1
+  },
+  {
+   "k": "cleric",
+   "n": 1,
+   "tier": 2
+  }
+ ],
+ "red": [
+  {
+   "k": "ogre",
+   "n": 1,
+   "rank": 2
+  }
+ ],
+ "limit": 240
+}

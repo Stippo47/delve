@@ -1,0 +1,27 @@
+{
+ "id": "archers-troll",
+ "q": "Can three archers kite a troll before it reaches them?",
+ "arena": "warren",
+ "size": [
+  1500,
+  700
+ ],
+ "blue": [
+  {
+   "k": "archer",
+   "n": 3,
+   "tier": 2
+  }
+ ],
+ "red": [
+  {
+   "k": "troll",
+   "n": 1,
+   "rank": 2
+  }
+ ],
+ "form": {
+  "blue": "far",
+  "red": "far"
+ }
+}

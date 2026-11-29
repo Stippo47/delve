@@ -1,0 +1,28 @@
+{
+ "id": "berserker-ring",
+ "q": "A Berserker gets stronger as he bleeds: does he break the hobgoblin ring?",
+ "arena": "warren",
+ "size": [
+  1280,
+  960
+ ],
+ "blue": [
+  {
+   "k": "berserker",
+   "n": 1,
+   "tier": 3
+  }
+ ],
+ "red": [
+  {
+   "k": "hobgoblin",
+   "n": 8,
+   "rank": 0
+  }
+ ],
+ "form": {
+  "blue": "centre",
+  "red": "ring"
+ },
+ "tune": "red"
+}

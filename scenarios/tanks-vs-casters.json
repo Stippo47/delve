@@ -1,0 +1,47 @@
+{
+ "id": "tanks-vs-casters",
+ "q": "A wall of tanks walks into a storm of spells.",
+ "arena": "frost",
+ "size": [
+  1280,
+  960
+ ],
+ "blue": [
+  {
+   "k": "paladin",
+   "n": 1,
+   "tier": 2
+  },
+  {
+   "k": "oldguard",
+   "n": 1,
+   "tier": 2
+  },
+  {
+   "k": "dame",
+   "n": 1,
+   "tier": 2
+  }
+ ],
+ "red": [
+  {
+   "k": "pyromancer",
+   "n": 1,
+   "tier": 2
+  },
+  {
+   "k": "frost",
+   "n": 1,
+   "tier": 2
+  },
+  {
+   "k": "storm",
+   "n": 1,
+   "tier": 2
+  }
+ ],
+ "form": {
+  "blue": "far",
+  "red": "far"
+ }
+}

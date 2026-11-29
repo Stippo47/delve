@@ -1,0 +1,28 @@
+{
+ "id": "glass-cannons",
+ "q": "Six Marksmen against three walls of shield: do they shoot through before the shields arrive?",
+ "arena": "spire",
+ "size": [
+  1500,
+  700
+ ],
+ "blue": [
+  {
+   "k": "marksman",
+   "n": 6,
+   "tier": 1
+  }
+ ],
+ "red": [
+  {
+   "k": "bulwark",
+   "n": 3,
+   "tier": 1
+  }
+ ],
+ "form": {
+  "blue": "far",
+  "red": "far"
+ },
+ "tune": "blue"
+}

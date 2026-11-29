@@ -1,0 +1,29 @@
+{
+ "id": "slime-split",
+ "q": "Every slime the Pyromancer pops splits in two.",
+ "arena": "sewers",
+ "size": [
+  1280,
+  960
+ ],
+ "blue": [
+  {
+   "k": "pyromancer",
+   "n": 1,
+   "tier": 3
+  },
+  {
+   "k": "paladin",
+   "n": 1,
+   "tier": 2
+  }
+ ],
+ "red": [
+  {
+   "k": "slimeBig",
+   "n": 6,
+   "rank": 0
+  }
+ ],
+ "tune": "red"
+}

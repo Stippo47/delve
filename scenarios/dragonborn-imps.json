@@ -1,0 +1,28 @@
+{
+ "id": "dragonborn-imps",
+ "q": "A Major Dragonborn against a cloud of imps.",
+ "arena": "ember",
+ "size": [
+  1280,
+  960
+ ],
+ "blue": [
+  {
+   "k": "dragonborn",
+   "n": 1,
+   "rank": 2
+  }
+ ],
+ "red": [
+  {
+   "k": "imp",
+   "n": 24,
+   "rank": 0
+  }
+ ],
+ "form": {
+  "blue": "centre",
+  "red": "ring"
+ },
+ "tune": "red"
+}

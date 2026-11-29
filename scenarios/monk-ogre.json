@@ -1,0 +1,24 @@
+{
+ "id": "monk-ogre",
+ "q": "Bare fists against a Major Ogre.",
+ "arena": "warren",
+ "size": [
+  960,
+  480
+ ],
+ "blue": [
+  {
+   "k": "monk",
+   "n": 1,
+   "tier": 3
+  }
+ ],
+ "red": [
+  {
+   "k": "ogre",
+   "n": 1,
+   "rank": 2
+  }
+ ],
+ "tune": "blue"
+}

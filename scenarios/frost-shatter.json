@@ -1,0 +1,28 @@
+{
+ "id": "frost-shatter",
+ "q": "Three Frost Mages freeze the skeletons: shatter them before they arrive?",
+ "arena": "frost",
+ "size": [
+  1500,
+  700
+ ],
+ "blue": [
+  {
+   "k": "frost",
+   "n": 3,
+   "tier": 2
+  }
+ ],
+ "red": [
+  {
+   "k": "banditSpear",
+   "n": 8,
+   "rank": 0
+  }
+ ],
+ "form": {
+  "blue": "far",
+  "red": "far"
+ },
+ "tune": "red"
+}
