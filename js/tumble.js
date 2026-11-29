@@ -56,7 +56,7 @@ import { ART2 } from './looks2.js';
 export const RIDE = { top: 205, acc: 260, brake: 240, turn: 1.55, turnSlow: 4.2, brakeAt: 0.55, brakeSpan: 1.0, low: 0.28,
   hit: { full: 230, dmg: 9, stagger: 30, min: 95, side: 0.95 }, again: 0.9, crash: 80, teeter: 0.9, chip: 0.1, blocked: 0.45,
   hop: 24, bob: 2.5, stride: 44, through: 0.7, out: 0.9, ballHp: 0.7, ballHpElite: 0.95, down: 0.8, lead: 0.35, jam: 2.2,
-  armsOut: 1.1 }; // (round 20, lane lava20: armsOut, drawing only: how far its arms are held out to its sides on the ball, rad)
+  armsOut: 1.1, riderScale: 0.75 }; // (round 20, lane lava20: riderScale, drawing only: its size up on the ball against on foot) // (round 20, lane lava20: armsOut, drawing only: how far its arms are held out to its sides on the ball, rad)
 if (globalThis.RIDE19) Object.assign(RIDE, globalThis.RIDE19); // (for the tools: a test's own numbers)
 
 // The ball under it, made the first time it thinks: a troll's boulder (foes9.js boulderOf) that is ridden, not held.
@@ -227,6 +227,7 @@ ART2.tumbleTroll = {
     }
     const turn = clamp((R.turnV || 0) / RIDE.turn, -1, 1);
     ctx.rotate(-0.08 * turn + (R.teeter > 0 ? 0.22 * clamp(R.teeter / RIDE.teeter, 0, 1) * sn(R.teeter * 22) : 0));
+    ctx.scale(RIDE.riderScale, RIDE.riderScale); // (round 20, lane lava20: drawn smaller up on the ball, so the ball shows round it; on foot its own size)
   },
 };
 
@@ -238,9 +239,9 @@ Object.assign(ELITES, {
 export const TUMBLE = {
   // A lean troll that rides its boulder (js/tumble.js above); on foot once the boulder is broken.
   // (round 20, lane lava20: the Magma Troll: the troll's own picture with lava details, art/enemies/magma-troll.svg, drawn
-  // smaller than a troll (headR 66 -> 112) so the ball shows round it; at home in the Ember Deep: fire-tagged like the
+  // smaller than a troll (headR 66 -> 84, and RIDE.riderScale 0.75 up on the ball) so the ball shows round it; at home in the Ember Deep: fire-tagged like the
   // Deep's others (tags.js: burning boosts it, water hurts it), res burn 1.4 -> 1 (set aside by the tag), chill 1.3. The kind's id stays tumbleTroll so saves and other code keep working.)
-  tumbleTroll: { team: 'enemy', name: 'Magma Troll', art: 'art/enemies/magma-troll.svg', headR: 112, r: 30, vr: 31, turn: 3.4, accel: 240, face: 3.4, mass: 3.2, hp: 115, speed: 64,
+  tumbleTroll: { team: 'enemy', name: 'Magma Troll', art: 'art/enemies/magma-troll.svg', headR: 84, r: 30, vr: 31, turn: 3.4, accel: 240, face: 3.4, mass: 3.2, hp: 115, speed: 64,
     role: 'melee', range: 28, atkCd: 1.25, windup: 0.3, dmg: 10, knock: 160, arc: 2.2, temp: 0.3, commit: 1, xp: 30, coins: [6, 12], attackAnim: 'swing', res: { burn: 1, chill: 1.3 },
     brain: tumbleBrain, onDeath: (w, u) => dropBoulder(w, u) },
 };
