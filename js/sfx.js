@@ -29,12 +29,13 @@ const snap = (u) => ({
   downed: u.downed, dead: u.dead, frozen: u.frozenT > 0, ko: u.koT > 0, root: u.rootT > 0, sleep: u.sleepT > 0,
   slip: !!(u.act && u.act.type === 'slip'), drink: !!(u.act && u.act.type === 'drink'), potions: u.potions,
   st: STATUS.map((s) => u.st[s] || 0), phase: u.k && u.k.phase, aggro: u.aggro, level: u.level,
+  hp: u.hp, // (round 20, lane sound20: a heal landing is a jump in health)
 });
 
 // Mark everything in a new room as already heard (no burst of sound for what was set up before the first frame).
 function baseline(w) {
   W = w; units.clear(); flying.clear();
-  for (const list of [w.projectiles, w.fx, w.telegraphs, w.corpses, w.texts, w.danger]) for (const o of list || []) seen.add(o);
+  for (const list of [w.projectiles, w.fx, w.telegraphs, w.corpses, w.texts, w.danger, w.bfx]) for (const o of list || []) seen.add(o); // (round 20, lane sound20: w.bfx, a boss's own moves)
   for (const u of w.units) units.set(u.id, snap(u));
 }
 
@@ -78,6 +79,7 @@ export function watchRun(run) {
   for (const t of w.telegraphs) if (!seen.has(t)) { seen.add(t); cue('tele', t); }
   for (const c of w.corpses) if (!seen.has(c)) { seen.add(c); cue('death', c); }
   for (const t of w.texts) if (!seen.has(t)) { seen.add(t); cue('word', t); }
+  for (const f of w.bfx || []) if (!seen.has(f)) { seen.add(f); cue('bfx', f); } // (round 20, lane sound20: roars, crashes, bursts: audio20.js)
   for (const z of w.danger) {
     if (!seen.has(z)) { seen.add(z); cue('tell', z); }
     if (z.done && !struck.has(z)) { struck.add(z); if (!z.cancelled) cue('strike', z); }
@@ -97,6 +99,7 @@ export function watchRun(run) {
       if (s.potions < p.potions || (p.drink && !s.drink && s.potions < p.potions)) cue('drink', u);
     }
     if (s.downed || s.dead) continue;
+    if (s.hp - p.hp >= Math.max(5, u.maxHp * 0.06) && !p.downed && !s.drink && !p.drink) cue('healed', u, s.hp - p.hp); // (round 20, lane sound20: a heal landing)
     for (let i = 0; i < STATUS.length; i++) if (s.st[i] > 0.5 && p.st[i] <= 0.5) cue('status', u, STATUS[i]);
     if (s.st[2] < p.st[2] - 45 && !s.dead) cue('rot', u);           // poison tipping over: 100 -> 30
     if (s.frozen && !p.frozen) cue('freeze', u);

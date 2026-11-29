@@ -89,3 +89,36 @@ The limiter keeps every peak under 0 dBFS. Nothing clips.
   every effect in a row and lists each one's level. Needs the dev server.
 - `node tools/sound-smoke.mjs [--secs 20]`: the real page in Edge. It taps to unlock, waits for the effects to be
   ready, opens the settings sheet, plays a run, and reports what played and any errors.
+
+## Round 20 (lane sound20): the fight sound pass, sound for the films, music by other artists
+New effects live in `js/audio20.js` (made the same way: recipes rendered once to buffers). audio.js merges them in and
+asks `soundsFor20()` first; the hooks in audio.js, sfx.js and sim.js are marked `(round 20, lane sound20)`.
+| sound | made of | when |
+|---|---|---|
+| slash, bite, spark, clonk | a short layer over a hit by what struck (tags.js hitType): a blade's high slice with a faint ring; a beast's teeth and claws (crunchy clicks); magic (two quick rising blips and a hiss); a club or hammer, or any blunt blow of 10+ (a wood-block knock) | every blow that lands (sim.js now hands the blow to the cue) |
+| shield | a wooden thunk with a small ring; the blow's own hit plays softer under it | a shield took part of a blow (a full block, 3 damage or less, keeps the old clang) |
+| whiff | a quick falling swish | agile20's "miss" (a swing or shot that went by) |
+| dash, blink, parry, warcry, dirt | a rising whoosh; a shimmer; a bright metal ting; a growled two-voice shout over a drum; an earthy thud with grit | dashes, shadow steps, PARRY, rallies and war cries, a spade, clods, mounds |
+| gun, xbow, hex, javelin | a crack and pop; a wooden thunk and whoosh; a dark wobbling whirl; a heavy whoosh | bullets, crossbow bolts, spirit and hex bolts, javelins and bolas (icicles and frost bolts now use the frost bolt; sparks the zap) |
+| mend | three soft high notes and a rising tone | a heal landing (a unit's health jumping by 6% or 5+ in a frame, not from a potion) |
+| rock_thud, rock_break, snow_thud | a stone knock with gravel; a crack, a thump and a scatter of gravel; a soft whump | a troll's boulder hitting a body; breaking; a yeti's snowball (they borrowed the explosion before) |
+| roar, crash, inhale | three detuned growling saws through a closing filter; a deep thump with debris; rising breath | a boss's own moves (boss-kit.js bfx, now watched): roars, slams, crashes, breaches; dazed (the KO sound), breaks, bursts, dives |
+| crowd | one 4 s seamless loop of murmur, grunts, clinks, scuffles and far thuds | under big fights: silent at 8 or fewer fighting someone close, full at about 44; counted 10 times a second |
+| count, go, riser, impact, rewind, sparkle | a tock with a bell; a clash of blades; a rising hiss; a deep boom with low brass; a tape zip; a bell arpeggio | the films only (below) |
+
+The mix: sounds that matter little (prio 1: hits, swings, layers) go through their own bus, which dips to half for a
+quarter second under every boom, boss move and stinger. New group caps: edge 10/s, miss 6/s, heal 5/s; the voice
+limit stays 18. `node tools/sound20/coverage.mjs [ids]` runs the staged fights in Node and lists every cue that makes no
+sound (left now: damage numbers, ability signatures, the dash ribbons and landings) and what played, through the caps.
+
+**Music tracks in fights** (settings, off by default): a fight plays a track from `music/` (docs/MUSIC.md) instead of
+the made-up fight layer, streamed through an `<audio>` element into the music bus; the calm layers and the camp are as
+before. The files are not in the offline cache: offline, a fight keeps the made-up music.
+
+**Sound for the films**: `node tools/show20/film.mjs <id> --seed N --sound [--music <name>|auto|game|none]
+[--sting <name>] [--musicvol 0.26]`. The filming page runs the game's own engine on an OfflineAudioContext, one sound
+frame per filmed frame at the clip's own time (tools/sound20/film-audio.js), adds the music bed shaped by the film's
+beats (muffled under the title card and its 3-2-1 tocks, a clash as the fight starts, muffled with a riser in the slow
+last second, cut with an impact on the killing blow, a rewind, the bed back two semitones up for the replay, cut again,
+the victory sting and a sparkle under the crown), writes `<clip>.sound.wav` and `<clip>.sound.json` (every sound and
+its time, and the beats) and muxes it at -14 LUFS. `tools/sound20/film-all.sh` re-makes the six show20 clips.

@@ -12,10 +12,11 @@
 // Main loop: audioFrame({ state, run, speed, quiet, project }) once per animation frame.
 import { listen, drain, watchRun, cue } from './sfx.js';
 import { DEFS } from './units.js';
+import { SOUNDS20, GROUP_CAP20, soundsFor20, edgeLayer, engaged, crowdLevel, seamless, TrackBed, trackFor } from './audio20.js'; // (round 20, lane sound20: the fight sound pass)
 
 // ---------------------------------------------------------------- settings
 const KEY = 'delve-audio';
-export const settings = { master: 0.8, sfx: 0.8, music: 0.5, mute: false };
+export const settings = { master: 0.8, sfx: 0.8, music: 0.5, mute: false, tracks: false }; // (round 20, lane sound20: tracks, the open-licence music in fights, off by default)
 try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); for (const k in settings) if (typeof s[k] === typeof settings[k]) settings[k] = s[k]; } catch (e) { /* no storage */ }
 function keep() { try { localStorage.setItem(KEY, JSON.stringify(settings)); } catch (e) { /* no storage */ } }
 
@@ -195,6 +196,8 @@ export const SOUNDS = {
   boss_wake: [2.4, (c, o, t) => { for (const f of [55, 82.4, 110]) brass(c, o, t, f, 1.6, 0.12, 1300); thump(c, o, t, 70, 32, 0.9, 0.9); N(c, o, t, { ft: 'lowpass', f: 400, f2: 80, dur: 2.0, a: 0.05, v: 0.6, color: 'brown' }); }, { lvl: 0.7, cap: 1, prio: 3, pv: 0, duck: 1 }],
   boss_phase: [2.2, (c, o, t) => { T(c, o, t, { type: 'sawtooth', f: 95, f2: 60, dur: 1.2, a: 0.08, v: 0.35, lp: 900, q: 3, vib: 8, vibF: 11 }); T(c, o, t, { type: 'sawtooth', f: 142, f2: 88, dur: 1.1, a: 0.08, v: 0.2, lp: 1300, q: 3, vib: 10, vibF: 13 }); thump(c, o, t, 65, 30, 0.9, 0.9); N(c, o, t + 0.05, { ft: 'highpass', f: 3200, dur: 1.8, a: 0.01, v: 0.25 }); N(c, o, t, { ft: 'lowpass', f: 300, dur: 1.5, a: 0.05, v: 0.6, color: 'brown' }); }, { lvl: 0.75, cap: 1, prio: 3, pv: 0, duck: 1 }],
 };
+Object.assign(SOUNDS, SOUNDS20); // (round 20, lane sound20: blows by weapon, misses, shots, heals, boulders, boss moves, the crowd, the films' stings: js/audio20.js)
+export { T, N, B, clicks, thump, whoosh, brass, pluck, mtof, material }; // (round 20, lane sound20: the building blocks, for js/audio20.js)
 const META = (n) => SOUNDS[n][2];
 
 // ---------------------------------------------------------------- what each cue sounds like
@@ -232,6 +235,7 @@ const at = (o) => o ? { x: o.x ?? o.x1, y: o.y ?? o.y1 } : {};
 // Turn one cue into the sounds to play: [[name, { x, y, vol, rate, delay }], ...]
 export function soundsFor(ev) {
   const { name, a, b, c } = ev;
+  const x20 = soundsFor20(ev); if (x20) return x20; // (round 20, lane sound20)
   switch (name) {
     case 'hit': {
       const u = a, o = c || {}; if (!u) return [];
@@ -239,6 +243,7 @@ export function soundsFor(ev) {
       const heavy = o.heavy || o.crit || o.amt >= 14;
       const out = [[`hit_${material(u)}_${heavy ? 'h' : 'l'}`, { ...at(u), vol: heavy ? 1 : 0.55 + Math.min(0.45, (o.amt || 4) / 14 * 0.45), rate: Math.max(0.75, Math.min(1.25, 30 / (u.r || 30))) }]];
       if (o.crit) out.push(['crit', at(u)]);
+      out.push(...edgeLayer(u, b, o)); // (round 20, lane sound20: a layer by what struck: blade, teeth, magic, club)
       return out;
     }
     case 'shot': {
@@ -293,7 +298,7 @@ export function soundsFor(ev) {
 
 // ---------------------------------------------------------------- how often things may play
 // Pure bookkeeping (no WebAudio), so the Node test tool can run it too.
-export const GROUP_CAP = { hit: 12, swing: 6, shot: 9, spell: 6, status: 7, death: 7, boom: 5, tell: 4 };
+export const GROUP_CAP = { hit: 12, swing: 6, shot: 9, spell: 6, status: 7, death: 7, boom: 5, tell: 4, ...GROUP_CAP20 }; // (round 20, lane sound20: edge, miss, heal)
 export const MAX_VOICES = 18;
 export class Gate {
   constructor() { this.times = {}; this.voices = []; }
@@ -486,6 +491,7 @@ export class Engine {
     const lim = c.createDynamicsCompressor(); lim.threshold.value = -8; lim.knee.value = 4; lim.ratio.value = 12; lim.attack.value = 0.003; lim.release.value = 0.2;
     this.master.connect(lim).connect(c.destination);
     this.sfxBus = c.createGain(); this.sfxBus.connect(this.master);
+    this.smallBus = c.createGain(); this.smallBus.connect(this.sfxBus); this.rateMul = 1; this.crowdN = 0; this.crowdF = 0; // (round 20, lane sound20: the small sounds dip under the big ones; a rate for slow motion (the films); the crowd)
     this.duck = c.createGain(); this.duck.connect(this.master);
     this.musicBus = c.createGain(); this.musicBus.connect(this.duck);
     this.music = new Music(c, this.musicBus);
@@ -530,16 +536,17 @@ export class Engine {
     const src = this.c.createBufferSource(); src.buffer = bufs[Math.floor(Math.random() * bufs.length)];
     let rate = (o.rate || 1) * (1 + R(-1, 1) * (m.pv ?? 0.05));
     if (o.coin) { this.coinN = t - this.coinT < 0.6 ? Math.min(9, this.coinN + 1) : 0; this.coinT = t; rate = Math.pow(2, this.coinN / 12); }
-    src.playbackRate.value = rate;
+    src.playbackRate.value = rate * this.rateMul; // (round 20, lane sound20: rateMul, slow motion plays lower)
     const g = this.c.createGain(); g.gain.value = (o.vol ?? 1) * (1 + R(-0.12, 0.12));
     let out = g;
     if (m.pos && o.x != null && project) {
       const p = project(o.x, o.y);
       if (p) { g.gain.value *= p.gain; if (this.c.createStereoPanner) { const pn = this.c.createStereoPanner(); pn.pan.value = p.pan; g.connect(pn); out = pn; } }
     }
-    src.connect(g); out.connect(this.sfxBus);
+    src.connect(g); out.connect((m.prio || 1) < 2 ? this.smallBus : this.sfxBus); // (round 20, lane sound20)
+    if ((m.prio || 1) >= 3 || m.group === 'boom') { const d = this.smallBus.gain; hold(d, t); d.setTargetAtTime(0.5, t, 0.02); d.setTargetAtTime(1, t + 0.25, 0.25); } // (round 20, lane sound20: hits and swings duck under a boom, a boss move or a stinger)
     src.start(t);
-    const dur = src.buffer.duration / rate;
+    const dur = src.buffer.duration / (rate * this.rateMul);
     this.gate.voice({ prio: m.prio || 1, start: t, end: t + dur, stop: (at) => { try { g.gain.setTargetAtTime(0, at, 0.015); src.stop(at + 0.08); } catch (e) { /* already stopped */ } } });
     if (m.duck) { const d = this.duck.gain; hold(d, t); d.setTargetAtTime(0.45, t, 0.08); d.setTargetAtTime(1, t + Math.min(2.5, dur * 0.8), 0.6); }
     return true;
@@ -557,6 +564,7 @@ export class Engine {
         this.play(name, o, when, info.project);
       }
     }
+    this.crowdFrame(info, when); // (round 20, lane sound20)
     // music: the place, and whether there's a fight on
     let place = 'camp', root = null;
     const run = info.run, w = run && run.world;
@@ -573,10 +581,26 @@ export class Engine {
     if (info.state === 'result') { this.resultT = (this.resultT || 0) + dt; if (this.resultT < 3) place = null; } else this.resultT = 0;
     this.music.setPlace(place, root, when, place === 'boss' ? 1.2 : 2.5);
     this.lastPlace = place;
-    this.music.setFight(place === 'boss' || this.fightHold > 0, when);
+    const fightOn = place === 'boss' || this.fightHold > 0;
+    if (settings.tracks && !this.quiet && typeof document !== 'undefined') { // (round 20, lane sound20: a music/ track for the fight instead of the made-up fight layer)
+      if (!this.bed) this.bed = new TrackBed(this.c, this.musicBus);
+      this.bed.set(fightOn && place ? trackFor(place, run && run.theme) : null, when); this.music.setFight(false, when);
+    } else { if (this.bed) this.bed.set(null, when); this.music.setFight(fightOn, when); }
     this.music.schedule(when + 0.35);
   }
 }
+// (round 20, lane sound20) A big fight's crowd: one looped voice, as loud as how many are in the thick of it (8 or
+// fewer: nothing; about 44: all of it). Counted a few times a second.
+Engine.prototype.crowdFrame = function (info, when) {
+  const w = info.state === 'run' && info.run && info.run.world;
+  if (!this.crowd && this.buffers.crowd) {
+    const s = this.c.createBufferSource(); s.buffer = seamless(this.c, this.buffers.crowd[0]); s.loop = true;
+    const g = this.c.createGain(); g.gain.value = 0; s.connect(g).connect(this.sfxBus); s.start(when); this.crowd = g;
+  }
+  if (!this.crowd) return;
+  if (++this.crowdF % 6 === 0) this.crowdN = w && info.run.phase !== 'won' && info.run.phase !== 'lost' && !this.quiet ? engaged(w) : 0;
+  this.crowd.gain.setTargetAtTime(crowdLevel(this.crowdN) * (this.speed >= 4 ? 0 : 0.8), when, 0.8);
+};
 function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 
 // ---------------------------------------------------------------- in the page
@@ -611,6 +635,8 @@ export function initAudio() {
   });
   document.addEventListener('change', (e) => { if (e.target.dataset && e.target.dataset.snd === 'sfx') cue('coin'); });
   document.addEventListener('click', (e) => {
+    const tr = e.target.closest && e.target.closest('[data-snd="tracks"]'); // (round 20, lane sound20)
+    if (tr) { settings.tracks = !settings.tracks; keep(); tr.classList.toggle('on', settings.tracks); return; }
     const el = e.target.closest && e.target.closest('[data-snd="mute"]'); if (!el) return;
     settings.mute = !settings.mute; keep(); el.classList.toggle('on', !settings.mute); if (eng) eng.apply();
     for (const r of document.querySelectorAll('.snd-row')) r.classList.toggle('off', settings.mute);
@@ -625,7 +651,9 @@ export function soundSettingsHtml() {
   const row = (k, label) => `<label class="snd-row ${settings.mute ? 'off' : ''}"><span>${label}</span><input type="range" min="0" max="100" step="1" value="${Math.round(settings[k] * 100)}" data-snd="${k}"></label>`;
   return `<h3 class="set-h">Sound</h3>
     <button class="merc-toggle ${settings.mute ? '' : 'on'}" data-snd="mute"><span class="merc-text"><b>Sound on</b><span class="muted">Effects and music. Your phone's silent switch mutes it too.</span></span><span class="switch"><i></i></span></button>
-    ${row('master', 'Volume')}${row('sfx', 'Effects')}${row('music', 'Music')}`;
+    ${row('master', 'Volume')}${row('sfx', 'Effects')}${row('music', 'Music')}
+    <button class="merc-toggle ${settings.tracks ? 'on' : ''}" data-snd="tracks"><span class="merc-text"><b>Music tracks in fights</b><span class="muted">Free battle music by other artists. Needs a connection the first time.</span></span><span class="switch"><i></i></span></button>
+    <p class="muted" style="font-size:12px;margin:4px 6px">Music: "Tiny Swords Duel" by Alexandr Zhelanov (CC BY 4.0); "Fighting is not an option" by Cleyton Kauffman, "Toy Soldiers" by Zane Little Music, "Battle Theme A" by cynicmusic, "Medieval: Battle" by RandomMind, "Great Boss" by Spring Spring, "Epic Boss Battle" by Juhani Junkala (all CC0). From OpenGameArt.org.</p>`; // (round 20, lane sound20)
 }
 
 // Once per animation frame from main.js. project(x, y) -> { pan, gain } places a sound in the room.
