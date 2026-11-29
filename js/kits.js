@@ -49,7 +49,7 @@ function withAb(u, ab, f) {
   return (...args) => { const k = u.kit, prev = k.using; k.using = ab; try { return f(...args); } finally { k.using = prev; } };
 }
 // (round 11: a role can heal less or more across the board: heroes.js ROLE_TUNE[role].heal)
-const roleHeal = (src) => { const h = src && src.kit && HEROES[src.kit.hero], t = h && ROLE_TUNE[h.role]; return (t && t.heal) || 1; };
+const roleHeal = (src) => { const h = src && src.kit && HEROES[src.kit.hero], t = h && ROLE_TUNE[h.role]; return ((t && t.heal) || 1) * ((h && h.stats.healMul) || 1); }; // (round 20b, lane herobal20: and the hero's own, herotune.js heal)
 const healMul = (src) => (src && src.kit && src.kit.mods ? (1 + src.kit.mods.heal + abMod(src, 'abHeal')) * roleHeal(src) : 1);
 const statusMul = (src, ab) => (src && src.kit && src.kit.mods ? 1 + src.kit.mods.status + abMod(src, 'abStatus', ab) : 1);
 const heal = (w, t, amt, src) => simHeal(w, t, amt * healMul(src), src);
