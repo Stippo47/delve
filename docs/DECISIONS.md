@@ -1697,3 +1697,14 @@ The lead's lanes (Opus, worktrees ~/Dev/delve-wt/, rules in COMMON-r20.md; usage
 - comments20: a private tool outside the public repo (~/Dev/delve-comments): reads YouTube / Instagram / TikTok
   comments through official APIs with the designer's own keys, finds unit names, queues commenter + unit for the
   next video. Commenter data never goes into the public repo.
+
+## Round 20b (2026-11-29): heroes balanced to one strength; retargeting and strafing away from crowds
+
+Designer, word for word: "You have permission to balance the hero's as you see fit so they all sit around the same strength (but obviously have some situations they are better at. The overall win rate should be around the same on average for many different situations).
+
+Hero's should be able to retarget and strafe away from large parties."
+
+The lead: two Opus lanes. move20 (heroes retarget sensibly and strafe or back away from crowds; behaviour, no numbers) and
+herobal20 (balance all 60 heroes with tools/tourney20 so each hero's win rate averaged over many situations sits near
+the same value, each keeping situations it's best at). herobal20 builds its plan and first passes now, merges move20
+when that lands, and does its final passes on top of it.
