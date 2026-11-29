@@ -131,7 +131,7 @@ export const THEMES = {
         ['goblinBomber', 0.8], ['goblinSpear', 0.8]], mini: 'orc',
         hazards: [['oil', 2], ['fire', 1.5], ['snare', 1.5]], mood: { fog: 'rgba(56,18,8,', fogK: 0.5, tint: 'rgba(255,90,40,0.105)' },
         props: [['firepit', 1], ['planks', 1.2], ['straw', 1.2], ['bonepile', 0.5]] },
-      { name: 'The Pit', enemies: [['orc', 3], ['orcShaman', 1.4], ['frostShaman', 1], ['troll', 1.3], ['rockTroll', 1], ['tumbleTroll', 0.9] /* (round 19, lane rider19) */, ['hobgoblin', 1.5], ['goblin', 1.5], ['drummer', 0.8],
+      { name: 'The Pit', enemies: [['orc', 3], ['orcShaman', 1.4], ['frostShaman', 1], ['troll', 1.3], ['rockTroll', 1], /* (round 20, lane lava20: the Magma Troll (tumbleTroll) moved to the Ember Deep) */ ['hobgoblin', 1.5], ['goblin', 1.5], ['drummer', 0.8],
         ['goblinSuicide', 0.8], ['ogre', 0.6]],
         hazards: [['spikes', 3], ['fire', 1.2], ['snare', 1]], mood: { fog: 'rgba(30,14,8,', fogK: 0.62, tint: 'rgba(160,60,30,0.144)' },
         props: [['bonepile', 1.4], ['rubble', 1.6], ['crack', 1], ['firepit', 0.4]] },
@@ -184,11 +184,11 @@ export const THEMES = {
     kinds: { fight: 48, hazard: 16, treasure: 11, fountain: 8, decision: 11, elite: 6 },
     floors: [
       // round 10 (lane R): the ash wastes: imps, cinder bats, hellhounds, fire slimes, burning ground
-      { name: 'The Ash Wastes', enemies: [['imp', 3.5], ['cinderBat', 2.4], ['fireSlime', 2.4], ['hellhound', 1.8], ['spiritFire', 0.5]], mini: 'fireSlime',
+      { name: 'The Ash Wastes', enemies: [['imp', 3.5], ['cinderBat', 2.4], ['fireSlime', 2.4], ['hellhound', 1.8], ['spiritFire', 0.5], ['tumbleTroll', 0.8] /* (round 20, lane lava20: the Magma Troll, from the Pit: open ash to roll on) */], mini: 'fireSlime',
         hazards: [['fire', 3], ['oil', 0.8]], mood: { fog: 'rgba(48,12,6,', fogK: 0.5, tint: 'rgba(255,90,30,0.06)' },
         props: [['crack', 2], ['rubble', 1]] },
       // the forges: devils, dragonborn, fire spiders, hellhounds; the Pit Lord (tuned up: a fire whip, rifts that spit imps)
-      { name: 'The Forges', enemies: [['devil', 2.6], ['imp', 2], ['dragonborn', 1.8], ['spiderFire', 2], ['hellhound', 1.4], ['fireSlime', 0.8], ['spiritFire', 0.7], ['succubus', 1.2]], mini: 'pitLord', // (round 13: the Succubus)
+      { name: 'The Forges', enemies: [['devil', 2.6], ['imp', 2], ['dragonborn', 1.8], ['spiderFire', 2], ['hellhound', 1.4], ['fireSlime', 0.8], ['spiritFire', 0.7], ['succubus', 1.2], ['tumbleTroll', 0.9] /* (round 20, lane lava20: the Magma Troll) */], mini: 'pitLord', // (round 13: the Succubus)
         hazards: [['oil', 2], ['fire', 2], ['spikes', 1]], mood: { fog: 'rgba(60,24,4,', fogK: 0.58, tint: 'rgba(255,150,40,0.12)' },
         props: [['firepit', 1], ['crack', 1.5], ['rubble', 1.2]] },
       { name: 'The Ash Throne', enemies: [['demon', 2.5], ['dragonborn', 2.4], ['devil', 1.8], ['hellhound', 1.6], ['spiderFire', 1.2], ['spiritFire', 1.1], ['cinderBat', 1.2], ['imp', 1], ['succubus', 1.4]],

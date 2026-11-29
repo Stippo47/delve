@@ -61,7 +61,7 @@ export const KIND_TAGS = {
     'iceTotem', 'warDrum', 'teslaCoil'],                                                  // enemy totems and drums
   stationary: ['torcher', 'tesla', 'snowMortar', 'medbay', 'barricade', 'crate', 'pavise', 'beehive', 'bigBomb', 'totem', 'cauldron',
     'iceTotem', 'warDrum', 'teslaCoil', 'seraphHorn', 'engineValve'],
-  fire: ['imp', 'warlockImp', 'fireSlime', 'hellhound', 'cinderBat', 'spiritFire', 'spiderFire', 'cinder', 'drakeSegment', 'drakeTail'],
+  fire: ['imp', 'warlockImp', 'fireSlime', 'hellhound', 'cinderBat', 'spiritFire', 'spiderFire', 'cinder', 'drakeSegment', 'drakeTail', 'tumbleTroll' /* (round 20, lane lava20: the Magma Troll) */],
   ice: ['snowman', 'frostWolf', 'slimeIce', 'spiderFrost', 'yeti', 'frostWraith', 'spiritFrost', 'iceTotem', 'frostGiant', 'winterQueen', 'queenImage', 'frostShaman'],
   plant: ['sproutling', 'ent', 'elderEnt', 'haybale'],
   undead: ['skeleton', 'boss', 'rattler', 'rattlerBow', 'rattlerSpear', 'rattlerMace', 'rattlerGold', 'rattlerHarrow', 'gaper', 'brute', 'ghost', 'banshee',
