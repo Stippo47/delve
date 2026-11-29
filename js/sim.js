@@ -1135,7 +1135,7 @@ export function hurt(w, u, amount, src, o = {}) {
   if (u.act && u.act.type === 'drink' && !o.dot) u.act = null;
   if (src && !o.dot && src.buffs && src.buffs.some((b) => b.blind) && chance(0.6)) { textU(w, u.x, u.y, u.r, 'miss', '#CFE8FF', 0.8); blockedBy(w, u, src, amount, o); return 0; } // blinded (kits2: Digger's dirt, Bandit's smoke)
   if (!o.dot && !o.noDodge && u.def.dodge && chance(u.def.dodge)) { textU(w, u.x, u.y, u.r, 'dodge', '#CFE8FF', 0.8); if (AG.step) dodgeShown(w, u, src, o); if (AUDIT.on) AUDIT.on('dodge', w, u, src, amount, o); blockedBy(w, u, src, amount, o); return 0; } // (round 20, lane agile20: the dodge seen as a step)
-  let amt = amount * dmgScale(o); // (round 20, lane agile20: what lands, lands harder)
+  let amt = amount * dmgScale(o, src || o.by); // (round 20, lane agile20: what lands, lands harder)
   if (src && alive(src)) { for (const h of hooksOf(src)) if (h.dealt) amt = h.dealt(w, src, u, amt, o); amt *= blowMul(src); }
   if (AUDIT.on && src && alive(src)) AUDIT.on('dealt', w, u, src, amt, o); // (round 16: tools/audit: the blow after src's own buffs)
   if (u.st.curse > 0) amt *= 1 + CURSE.taken * fillOf(u, 'curse');             // cursed: blows land harder

@@ -1,0 +1,1295 @@
+{
+ "q": "",
+ "bySet": {
+  "duel": {
+   "swing": [
+    1413,
+    1055
+   ],
+   "shot": [
+    2254,
+    1347
+   ]
+  },
+  "pair": {
+   "swing": [
+    3146,
+    2356
+   ],
+   "shot": [
+    5846,
+    3609
+   ]
+  },
+  "crowds": {
+   "swing": [
+    12918,
+    9194
+   ],
+   "shot": [
+    7974,
+    6601
+   ]
+  }
+ },
+ "swing": {
+  "hero": [
+   9239,
+   7632
+  ],
+  "foe": [
+   8238,
+   4973
+  ]
+ },
+ "shot": {
+  "hero": [
+   14475,
+   10716
+  ],
+  "foe": [
+   1599,
+   841
+  ]
+ },
+ "ab": [
+  7439,
+  5138
+ ],
+ "abAll": {
+  "impale": {
+   "n": 41,
+   "hit": 35,
+   "dmg": 737.7522913280003
+  },
+  "anchorDrop": {
+   "n": 27,
+   "hit": 21,
+   "dmg": 2376.1790073934126
+  },
+  "reelIn": {
+   "n": 32,
+   "hit": 29,
+   "dmg": 1717.5881655255587
+  },
+  "looseFalcon": {
+   "n": 26,
+   "hit": 26,
+   "dmg": 1942.5390191039996
+  },
+  "waterCannon": {
+   "n": 10,
+   "hit": 9,
+   "dmg": 314.98118783999996
+  },
+  "waterDome": {
+   "n": 9,
+   "hit": 0,
+   "dmg": 0
+  },
+  "smite": {
+   "n": 708,
+   "hit": 77,
+   "dmg": 254.3203111679993
+  },
+  "runningThrow": {
+   "n": 32,
+   "hit": 26,
+   "dmg": 1688.4981020263892
+  },
+  "sanctuary": {
+   "n": 288,
+   "hit": 124,
+   "dmg": 1068.1572470916121
+  },
+  "prey": {
+   "n": 31,
+   "hit": 24,
+   "dmg": 2190.4833446400016
+  },
+  "heartbreak": {
+   "n": 20,
+   "hit": 18,
+   "dmg": 514.9206015999994
+  },
+  "heartstring": {
+   "n": 23,
+   "hit": 0,
+   "dmg": 0
+  },
+  "caltrops": {
+   "n": 19,
+   "hit": 14,
+   "dmg": 211.2074752000002
+  },
+  "shurikenFan": {
+   "n": 24,
+   "hit": 12,
+   "dmg": 169.81603840000005
+  },
+  "stunStone": {
+   "n": 46,
+   "hit": 15,
+   "dmg": 543.3084057599991
+  },
+  "ramCharge": {
+   "n": 28,
+   "hit": 26,
+   "dmg": 1009.3121930582628
+  },
+  "gravel": {
+   "n": 29,
+   "hit": 0,
+   "dmg": 0
+  },
+  "mock": {
+   "n": 35,
+   "hit": 0,
+   "dmg": 0
+  },
+  "juggle": {
+   "n": 41,
+   "hit": 33,
+   "dmg": 2050.233167719623
+  },
+  "skullSplitter": {
+   "n": 14,
+   "hit": 13,
+   "dmg": 1116.9655287972319
+  },
+  "warHorn": {
+   "n": 10,
+   "hit": 9,
+   "dmg": 1168.1384562784128
+  },
+  "thunderBlow": {
+   "n": 16,
+   "hit": 14,
+   "dmg": 743.8988155990041
+  },
+  "royalJelly": {
+   "n": 53,
+   "hit": 0,
+   "dmg": 0
+  },
+  "rejuvenate": {
+   "n": 20,
+   "hit": 0,
+   "dmg": 0
+  },
+  "sweetheart": {
+   "n": 11,
+   "hit": 0,
+   "dmg": 0
+  },
+  "shockMine": {
+   "n": 67,
+   "hit": 0,
+   "dmg": 0
+  },
+  "hook": {
+   "n": 20,
+   "hit": 20,
+   "dmg": 1143.909162634204
+  },
+  "tinker": {
+   "n": 70,
+   "hit": 0,
+   "dmg": 0
+  },
+  "reap": {
+   "n": 19,
+   "hit": 19,
+   "dmg": 1617.7287274200667
+  },
+  "frogHex": {
+   "n": 35,
+   "hit": 31,
+   "dmg": 446.1308461346355
+  },
+  "broomRide": {
+   "n": 19,
+   "hit": 18,
+   "dmg": 1786.359526701489
+  },
+  "pointBlank": {
+   "n": 35,
+   "hit": 31,
+   "dmg": 1303.0534947621297
+  },
+  "grog": {
+   "n": 15,
+   "hit": 0,
+   "dmg": 0
+  },
+  "pickpocket": {
+   "n": 21,
+   "hit": 19,
+   "dmg": 1317.219190874647
+  },
+  "smokeBomb": {
+   "n": 21,
+   "hit": 18,
+   "dmg": 199.48437785215629
+  },
+  "riposte": {
+   "n": 46,
+   "hit": 26,
+   "dmg": 532.2037760000002
+  },
+  "disarm": {
+   "n": 41,
+   "hit": 34,
+   "dmg": 272.70761600000014
+  },
+  "updraft": {
+   "n": 22,
+   "hit": 20,
+   "dmg": 523.9475890250154
+  },
+  "gale": {
+   "n": 23,
+   "hit": 23,
+   "dmg": 547.6903282931469
+  },
+  "deathMark": {
+   "n": 18,
+   "hit": 0,
+   "dmg": 0
+  },
+  "cyclone": {
+   "n": 11,
+   "hit": 11,
+   "dmg": 653.2004664026621
+  },
+  "shadowWalk": {
+   "n": 25,
+   "hit": 25,
+   "dmg": 1513.4806671802885
+  },
+  "blackout": {
+   "n": 13,
+   "hit": 1,
+   "dmg": 20.966828988522295
+  },
+  "oldTales": {
+   "n": 23,
+   "hit": 0,
+   "dmg": 0
+  },
+  "harvest": {
+   "n": 27,
+   "hit": 24,
+   "dmg": 668.1489809387322
+  },
+  "breadToss": {
+   "n": 27,
+   "hit": 0,
+   "dmg": 0
+  },
+  "chainLightning": {
+   "n": 22,
+   "hit": 21,
+   "dmg": 747.04708752
+  },
+  "stormCloud": {
+   "n": 19,
+   "hit": 15,
+   "dmg": 464.05820940800004
+  },
+  "maul": {
+   "n": 28,
+   "hit": 24,
+   "dmg": 1377.4722374232113
+  },
+  "hibernate": {
+   "n": 15,
+   "hit": 0,
+   "dmg": 0
+  },
+  "bearRoar": {
+   "n": 23,
+   "hit": 20,
+   "dmg": 826.9349539839998
+  },
+  "spikeChain": {
+   "n": 34,
+   "hit": 32,
+   "dmg": 1080.6697684454673
+  },
+  "soulCandle": {
+   "n": 10,
+   "hit": 9,
+   "dmg": 153.60275200000004
+  },
+  "ritualCircle": {
+   "n": 11,
+   "hit": 3,
+   "dmg": 110.43501100231592
+  },
+  "acidFlask": {
+   "n": 25,
+   "hit": 20,
+   "dmg": 592.5432279999922
+  },
+  "lifeDrain": {
+   "n": 31,
+   "hit": 30,
+   "dmg": 1834.1648884627048
+  },
+  "elixir": {
+   "n": 26,
+   "hit": 0,
+   "dmg": 0
+  },
+  "boneSpear": {
+   "n": 39,
+   "hit": 27,
+   "dmg": 1056.6737020667206
+  },
+  "premonition": {
+   "n": 19,
+   "hit": 19,
+   "dmg": 231.35106048000006
+  },
+  "foresight": {
+   "n": 31,
+   "hit": 0,
+   "dmg": 0
+  },
+  "flare": {
+   "n": 87,
+   "hit": 50,
+   "dmg": 825.5509763009579
+  },
+  "resupply": {
+   "n": 64,
+   "hit": 0,
+   "dmg": 0
+  },
+  "aimedShot": {
+   "n": 24,
+   "hit": 18,
+   "dmg": 2411.361308601526
+  },
+  "whirl": {
+   "n": 182,
+   "hit": 177,
+   "dmg": 32315.85896417542
+  },
+  "bayonet": {
+   "n": 11,
+   "hit": 8,
+   "dmg": 368.2989265840424
+  },
+  "forkCharge": {
+   "n": 18,
+   "hit": 12,
+   "dmg": 828.0509929237274
+  },
+  "toss": {
+   "n": 15,
+   "hit": 12,
+   "dmg": 527.4675200000001
+  },
+  "greatSweep": {
+   "n": 41,
+   "hit": 33,
+   "dmg": 1141.0763211199999
+  },
+  "pommelStrike": {
+   "n": 38,
+   "hit": 22,
+   "dmg": 425.9379741714075
+  },
+  "rallyCry": {
+   "n": 3,
+   "hit": 0,
+   "dmg": 0
+  },
+  "spadeBat": {
+   "n": 26,
+   "hit": 24,
+   "dmg": 1111.4010282466638
+  },
+  "dirtFling": {
+   "n": 29,
+   "hit": 28,
+   "dmg": 602.9177865721128
+  },
+  "manacle": {
+   "n": 34,
+   "hit": 33,
+   "dmg": 292.9138112
+  },
+  "nullify": {
+   "n": 21,
+   "hit": 0,
+   "dmg": 0
+  },
+  "charge": {
+   "n": 171,
+   "hit": 115,
+   "dmg": 5500.643969415563
+  },
+  "fireball": {
+   "n": 26,
+   "hit": 14,
+   "dmg": 781.49965568
+  },
+  "inferno": {
+   "n": 7,
+   "hit": 6,
+   "dmg": 314.7402449066671
+  },
+  "hammerThrow": {
+   "n": 54,
+   "hit": 43,
+   "dmg": 1429.6635563782688
+  },
+  "shieldBash": {
+   "n": 477,
+   "hit": 440,
+   "dmg": 9254.814821610795
+  },
+  "wingShield": {
+   "n": 22,
+   "hit": 21,
+   "dmg": 318.1786861986504
+  },
+  "iaido": {
+   "n": 24,
+   "hit": 18,
+   "dmg": 1124.1515583052803
+  },
+  "focus": {
+   "n": 14,
+   "hit": 0,
+   "dmg": 0
+  },
+  "crescentCut": {
+   "n": 17,
+   "hit": 14,
+   "dmg": 1262.2645543479478
+  },
+  "pavise": {
+   "n": 17,
+   "hit": 0,
+   "dmg": 0
+  },
+  "crankUp": {
+   "n": 15,
+   "hit": 13,
+   "dmg": 765.8785471367556
+  },
+  "deployTurret": {
+   "n": 47,
+   "hit": 0,
+   "dmg": 0
+  },
+  "pinBolt": {
+   "n": 21,
+   "hit": 15,
+   "dmg": 841.9106126215399
+  },
+  "hotMeal": {
+   "n": 17,
+   "hit": 0,
+   "dmg": 0
+  },
+  "eldritchBeam": {
+   "n": 30,
+   "hit": 29,
+   "dmg": 4118.802303117284
+  },
+  "darkBargain": {
+   "n": 9,
+   "hit": 2,
+   "dmg": 108.44476995679138
+  },
+  "levitate": {
+   "n": 27,
+   "hit": 24,
+   "dmg": 1121.42117632
+  },
+  "hurl": {
+   "n": 33,
+   "hit": 30,
+   "dmg": 1337.6336514800025
+  },
+  "palmStrike": {
+   "n": 35,
+   "hit": 28,
+   "dmg": 463.79085056000025
+  },
+  "rewind": {
+   "n": 28,
+   "hit": 0,
+   "dmg": 0
+  },
+  "timeBubble": {
+   "n": 30,
+   "hit": 0,
+   "dmg": 0
+  },
+  "flurry": {
+   "n": 36,
+   "hit": 35,
+   "dmg": 1276.6993534433852
+  },
+  "stopClock": {
+   "n": 24,
+   "hit": 0,
+   "dmg": 0
+  },
+  "innerPeace": {
+   "n": 19,
+   "hit": 10,
+   "dmg": 106.13733642177964
+  },
+  "stickyBomb": {
+   "n": 23,
+   "hit": 21,
+   "dmg": 1275.2400669760004
+  },
+  "bigBomb": {
+   "n": 9,
+   "hit": 7,
+   "dmg": 756.1625452211078
+  },
+  "blastOff": {
+   "n": 8,
+   "hit": 7,
+   "dmg": 217.04221496227217
+  },
+  "challenge": {
+   "n": 13,
+   "hit": 0,
+   "dmg": 0
+  },
+  "bubbleShield": {
+   "n": 8,
+   "hit": 0,
+   "dmg": 20.528640000000003
+  },
+  "pounce": {
+   "n": 23,
+   "hit": 21,
+   "dmg": 703.8320108434592
+  },
+  "bound": {
+   "n": 15,
+   "hit": 11,
+   "dmg": 563.5576960000001
+  },
+  "leeches": {
+   "n": 8,
+   "hit": 0,
+   "dmg": 0
+  },
+  "unstoppable": {
+   "n": 83,
+   "hit": 0,
+   "dmg": 0
+  },
+  "healTotem": {
+   "n": 39,
+   "hit": 0,
+   "dmg": 0
+  },
+  "brace": {
+   "n": 28,
+   "hit": 28,
+   "dmg": 692.6996310197619
+  },
+  "burrow": {
+   "n": 19,
+   "hit": 16,
+   "dmg": 1344.5239872000004
+  },
+  "turnWolf": {
+   "n": 8,
+   "hit": 0,
+   "dmg": 0
+  },
+  "lowBlow": {
+   "n": 7,
+   "hit": 0,
+   "dmg": 0
+  },
+  "iceShard": {
+   "n": 40,
+   "hit": 21,
+   "dmg": 655.3090560000002
+  },
+  "pileOn": {
+   "n": 50,
+   "hit": 49,
+   "dmg": 6564.4781836543525
+  },
+  "consecrate": {
+   "n": 204,
+   "hit": 198,
+   "dmg": 39313.093511355524
+  },
+  "shieldRush": {
+   "n": 35,
+   "hit": 22,
+   "dmg": 1958.9243314815992
+  },
+  "netThrow": {
+   "n": 30,
+   "hit": 26,
+   "dmg": 1739.739908489244
+  },
+  "shockwave": {
+   "n": 199,
+   "hit": 196,
+   "dmg": 58434.877693076975
+  },
+  "iceWall": {
+   "n": 11,
+   "hit": 0,
+   "dmg": 0
+  },
+  "frostNova": {
+   "n": 13,
+   "hit": 8,
+   "dmg": 180.29145600000004
+  },
+  "rainDance": {
+   "n": 33,
+   "hit": 0,
+   "dmg": 0
+  },
+  "summonImp": {
+   "n": 14,
+   "hit": 12,
+   "dmg": 1415.7326789262183
+  },
+  "bangFlask": {
+   "n": 8,
+   "hit": 0,
+   "dmg": 0
+  },
+  "frostArrow": {
+   "n": 654,
+   "hit": 528,
+   "dmg": 16147.265143386407
+  },
+  "barrage": {
+   "n": 797,
+   "hit": 747,
+   "dmg": 42028.859160744105
+  },
+  "roll": {
+   "n": 348,
+   "hit": 0,
+   "dmg": 0
+  },
+  "stoneWall": {
+   "n": 9,
+   "hit": 3,
+   "dmg": 47.67610910719999
+  },
+  "mindShield": {
+   "n": 15,
+   "hit": 3,
+   "dmg": 184.12416000000005
+  },
+  "shieldWall": {
+   "n": 16,
+   "hit": 0,
+   "dmg": 0
+  },
+  "entangle": {
+   "n": 19,
+   "hit": 0,
+   "dmg": 0
+  },
+  "callWolf": {
+   "n": 13,
+   "hit": 0,
+   "dmg": 0
+  },
+  "jawTrap": {
+   "n": 22,
+   "hit": 16,
+   "dmg": 474.10881679360006
+  },
+  "snareNet": {
+   "n": 18,
+   "hit": 16,
+   "dmg": 378.90696028160016
+  },
+  "fanOfKnives": {
+   "n": 224,
+   "hit": 205,
+   "dmg": 14144.390839272151
+  },
+  "dash": {
+   "n": 393,
+   "hit": 110,
+   "dmg": 1366.0179228367706
+  },
+  "flock": {
+   "n": 11,
+   "hit": 11,
+   "dmg": 670.3248000000002
+  },
+  "flameWall": {
+   "n": 7,
+   "hit": 0,
+   "dmg": 0
+  },
+  "foodFight": {
+   "n": 10,
+   "hit": 10,
+   "dmg": 172.88454400000003
+  },
+  "miasma": {
+   "n": 5,
+   "hit": 2,
+   "dmg": 16.4736
+  },
+  "cure": {
+   "n": 4,
+   "hit": 0,
+   "dmg": 0
+  },
+  "earthquake": {
+   "n": 7,
+   "hit": 7,
+   "dmg": 539.7112288000002
+  },
+  "spiritLink": {
+   "n": 32,
+   "hit": 0,
+   "dmg": 0
+  },
+  "holdTheLine": {
+   "n": 91,
+   "hit": 0,
+   "dmg": 0
+  },
+  "groundPound": {
+   "n": 67,
+   "hit": 65,
+   "dmg": 3962.8127238404213
+  },
+  "backstab": {
+   "n": 221,
+   "hit": 213,
+   "dmg": 18639.39614141529
+  },
+  "keenEye": {
+   "n": 13,
+   "hit": 0,
+   "dmg": 0
+  },
+  "showboat": {
+   "n": 10,
+   "hit": 0,
+   "dmg": 0
+  },
+  "broadside": {
+   "n": 10,
+   "hit": 8,
+   "dmg": 825.5300480000001
+  },
+  "thunderclap": {
+   "n": 9,
+   "hit": 9,
+   "dmg": 700.6496915200001
+  },
+  "honeyPot": {
+   "n": 49,
+   "hit": 0,
+   "dmg": 0
+  },
+  "rogueWave": {
+   "n": 11,
+   "hit": 11,
+   "dmg": 932.2036407111052
+  },
+  "swarm": {
+   "n": 57,
+   "hit": 54,
+   "dmg": 874.6800127999983
+  },
+  "leap": {
+   "n": 18,
+   "hit": 15,
+   "dmg": 1029.0481361343059
+  },
+  "rage": {
+   "n": 16,
+   "hit": 0,
+   "dmg": 0
+  },
+  "swoop": {
+   "n": 12,
+   "hit": 11,
+   "dmg": 333.90781696000005
+  },
+  "mend": {
+   "n": 504,
+   "hit": 57,
+   "dmg": 193.78011806207962
+  },
+  "guard": {
+   "n": 162,
+   "hit": 0,
+   "dmg": 0
+  },
+  "encore": {
+   "n": 10,
+   "hit": 0,
+   "dmg": 0
+  },
+  "warSong": {
+   "n": 12,
+   "hit": 0,
+   "dmg": 0
+  },
+  "cursedBrew": {
+   "n": 16,
+   "hit": 15,
+   "dmg": 838.011129704038
+  },
+  "cleave": {
+   "n": 8,
+   "hit": 8,
+   "dmg": 1044.1462231184526
+  },
+  "surround": {
+   "n": 25,
+   "hit": 23,
+   "dmg": 7527.317588842507
+  },
+  "chainGang": {
+   "n": 13,
+   "hit": 0,
+   "dmg": 0
+  },
+  "scatter": {
+   "n": 18,
+   "hit": 0,
+   "dmg": 0
+  },
+  "starfall": {
+   "n": 7,
+   "hit": 0,
+   "dmg": 0
+  },
+  "greaseFire": {
+   "n": 3,
+   "hit": 3,
+   "dmg": 44.74304000000001
+  },
+  "tripwire": {
+   "n": 11,
+   "hit": 0,
+   "dmg": 0
+  },
+  "spearThrow": {
+   "n": 9,
+   "hit": 2,
+   "dmg": 26.944307200000004
+  },
+  "pitchHay": {
+   "n": 4,
+   "hit": 0,
+   "dmg": 0
+  },
+  "oilBlades": {
+   "n": 35,
+   "hit": 0,
+   "dmg": 0
+  },
+  "skyDive": {
+   "n": 2,
+   "hit": 2,
+   "dmg": 127.00385280000003
+  },
+  "ricochet": {
+   "n": 4,
+   "hit": 2,
+   "dmg": 227.24713672005694
+  },
+  "bloodPact": {
+   "n": 5,
+   "hit": 0,
+   "dmg": 0
+  },
+  "raiseDead": {
+   "n": 1,
+   "hit": 0,
+   "dmg": 0
+  },
+  "valkyrieCall": {
+   "n": 1,
+   "hit": 0,
+   "dmg": 0
+  },
+  "lullaby": {
+   "n": 4,
+   "hit": 0,
+   "dmg": 0
+  }
+ },
+ "dodges": 517,
+ "ttk": {
+  "mean": 14.495847489618537,
+  "median": 9.566666666666924,
+  "blows": 15.649301623254058,
+  "n": 2649
+ },
+ "secs": {
+  "duel": 17.09,
+  "pair": 25.74,
+  "foes": 46.09
+ },
+ "role": {
+  "ranged": [
+   178,
+   121
+  ],
+  "tank": [
+   126,
+   50
+  ],
+  "support": [
+   190,
+   56
+  ],
+  "melee": [
+   191,
+   95
+  ],
+  "skirmish": [
+   83,
+   52
+  ],
+  "caster": [
+   192,
+   106
+  ]
+ },
+ "hero": {
+  "harpooner": [
+   4,
+   4
+  ],
+  "bulwark": [
+   8,
+   6
+  ],
+  "falconer": [
+   5,
+   5
+  ],
+  "waterMage": [
+   6,
+   0
+  ],
+  "huntress": [
+   10,
+   9
+  ],
+  "cleric": [
+   3,
+   0
+  ],
+  "enchantress": [
+   4,
+   2
+  ],
+  "ninja": [
+   7,
+   5
+  ],
+  "valkyrie": [
+   10,
+   1
+  ],
+  "slinger": [
+   2,
+   2
+  ],
+  "warhelm": [
+   4,
+   4
+  ],
+  "jester": [
+   9,
+   7
+  ],
+  "bard": [
+   5,
+   1
+  ],
+  "beekeeper": [
+   7,
+   4
+  ],
+  "plague": [
+   7,
+   3
+  ],
+  "druid": [
+   4,
+   0
+  ],
+  "engineer": [
+   3,
+   1
+  ],
+  "granny": [
+   4,
+   0
+  ],
+  "witch": [
+   9,
+   7
+  ],
+  "pirate": [
+   7,
+   4
+  ],
+  "rogueBandit": [
+   5,
+   4
+  ],
+  "dame": [
+   6,
+   1
+  ],
+  "shade": [
+   5,
+   5
+  ],
+  "airMage": [
+   6,
+   0
+  ],
+  "grandpa": [
+   7,
+   0
+  ],
+  "storm": [
+   3,
+   3
+  ],
+  "bearskin": [
+   9,
+   5
+  ],
+  "cultist": [
+   3,
+   2
+  ],
+  "earthMage": [
+   8,
+   3
+  ],
+  "trapper": [
+   2,
+   1
+  ],
+  "necromancer": [
+   6,
+   2
+  ],
+  "alchemist": [
+   6,
+   2
+  ],
+  "seer": [
+   3,
+   1
+  ],
+  "quartermaster": [
+   6,
+   2
+  ],
+  "berserker": [
+   7,
+   2
+  ],
+  "marksman": [
+   11,
+   8
+  ],
+  "haymaker": [
+   4,
+   0
+  ],
+  "oldguard": [
+   6,
+   0
+  ],
+  "digger": [
+   6,
+   5
+  ],
+  "warden": [
+   3,
+   2
+  ],
+  "tower": [
+   5,
+   1
+  ],
+  "pyromancer": [
+   7,
+   4
+  ],
+  "paladin": [
+   6,
+   1
+  ],
+  "griffon": [
+   6,
+   2
+  ],
+  "samurai": [
+   7,
+   5
+  ],
+  "crossbowman": [
+   4,
+   4
+  ],
+  "chef": [
+   3,
+   0
+  ],
+  "warlock": [
+   7,
+   6
+  ],
+  "telekinetic": [
+   3,
+   2
+  ],
+  "monk": [
+   7,
+   4
+  ],
+  "clockwork": [
+   4,
+   3
+  ],
+  "grenadier": [
+   5,
+   3
+  ],
+  "werewolf": [
+   5,
+   0
+  ],
+  "shaman": [
+   2,
+   0
+  ],
+  "frost": [
+   2,
+   0
+  ],
+  "mob": [
+   6,
+   4
+  ],
+  "gladiator": [
+   6,
+   4
+  ],
+  "archer": [
+   4,
+   4
+  ],
+  "twinfang": [
+   1,
+   0
+  ]
+ },
+ "foeSets": {
+  "foes:bat*10": {
+   "n": 12,
+   "partyWon": 7,
+   "secs": 374.8333333333274
+  },
+  "foes:ghost*5,banshee*2": {
+   "n": 12,
+   "partyWon": 3,
+   "secs": 562.0999999999835
+  },
+  "foes:wisp*8,wolf*8": {
+   "n": 12,
+   "partyWon": 8,
+   "secs": 683.2166666666434
+  },
+  "foes:cherub*6,angel*4": {
+   "n": 12,
+   "partyWon": 4,
+   "secs": 674.8833333333105
+  },
+  "foes:cinderBat*8,imp*8": {
+   "n": 12,
+   "partyWon": 10,
+   "secs": 520.2499999999858
+  },
+  "foes:bee*10,wasp*6": {
+   "n": 12,
+   "partyWon": 12,
+   "secs": 278.0499999999995
+  },
+  "foes:spiritFrost*4,spiritFire*4,spiritPoison*3": {
+   "n": 12,
+   "partyWon": 12,
+   "secs": 107.36666666666721
+  },
+  "foes:rattler*12,rattlerSpear*5": {
+   "n": 12,
+   "partyWon": 4,
+   "secs": 378.8499999999938
+  },
+  "foes:goblin*10,orc*4,ogre*2": {
+   "n": 12,
+   "partyWon": 11,
+   "secs": 616.616666666647
+  },
+  "foes:sandSerpent*3": {
+   "n": 12,
+   "partyWon": 7,
+   "secs": 365.2166666666613
+  },
+  "foes:chainCrawler*3": {
+   "n": 12,
+   "partyWon": 1,
+   "secs": 754.9166666666392
+  },
+  "foes:golem*3,gildedGolem": {
+   "n": 12,
+   "partyWon": 10,
+   "secs": 1374.6666666666579
+  },
+  "foes:slime*10,slimeBig*5": {
+   "n": 12,
+   "partyWon": 12,
+   "secs": 473.23333333332187
+  },
+  "foes:orc*6,ogre*2,wolfRider*3": {
+   "n": 12,
+   "partyWon": 6,
+   "secs": 698.3166666666425
+  },
+  "foes:rattler*10,brute*2": {
+   "n": 12,
+   "partyWon": 0,
+   "secs": 433.2999999999908
+  }
+ },
+ "timeUps": 0
+}

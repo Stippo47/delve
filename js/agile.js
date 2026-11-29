@@ -39,7 +39,7 @@ export const AG = {
   giveUp: 0.8, stepT: 0.3, stepPeak: [190, 300], stepOfSpeed: 2.8, react: 0.06, stepCd: [0.6, 1.1], look: 0.1,
   strafe: 0.32,                      // drifting round a foe, of its walk
   // time to kill for blows that land
-  dmgMul: 1.6, healMul: 1.3,
+  dmgMul: 1.6, healMul: 1.3, bossDmgMul: 1.2,
 };
 
 // ---------------------------------------------------------------- the swing
@@ -167,5 +167,7 @@ export function strafeIn(w, u, t, tx, ty, gap) {
 }
 
 // ---------------------------------------------------------------- time to kill
-export const dmgScale = (o) => (AG.dmg ? AG.dmgMul : 1);
+const bossy = (s) => !!s && !!(s.def.boss || (s.partOf && s.partOf.def && s.partOf.def.boss) || (s.linkTo && s.linkTo.def && s.linkTo.def.boss));
+// (a boss's own blows go up less: its are telegraphed and already stepped out of, and a party's heals are up only 1.3)
+export const dmgScale = (o, src) => (AG.dmg ? (bossy(src) ? AG.bossDmgMul : AG.dmgMul) : 1);
 export const healScale = () => (AG.dmg ? AG.healMul : 1);
