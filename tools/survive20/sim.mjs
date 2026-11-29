@@ -21,7 +21,7 @@ function one(party, seed) {
       const a = performance.now(); S.updateSurvive(run, DT); const d = performance.now() - a; ms += d; steps++; if (d > 16) slow++;
       t += DT;
       for (const p of run.world.pickups) if (p.type === 'coin' && !p._seen) { p._seen = 1; dropped++; }
-      if (steps % 60 === 0) { const hs = party.map((k) => run.heroes[k].unit); for (const u of hs) drift = Math.max(drift, Math.hypot(u.x - 7000, u.y - 7000)); const n = run.world.units.filter((u) => !u.dead && u.team === 'enemy').length; peak = Math.max(peak, n);
+      if (steps % 60 === 0) { const hs = party.map((k) => run.heroes[k].unit); for (const u of hs) drift = Math.max(drift, Math.hypot(u.x - 16000, u.y - 16000)); const n = run.world.units.filter((u) => !u.dead && u.team === 'enemy').length; peak = Math.max(peak, n);
         if (v && steps % 900 === 0) console.log(`  ${Math.round(run.t)}s foes ${n} kills ${run.kills} bank ${run.bank.toFixed(1)} mult ${run.world.mult.toFixed(2)} ups ${party.map((k) => run.heroes[k].n + '/' + run.heroes[k].gold).join(' ')} mid ${run.mid ? Math.round(run.mid.x) + "," + Math.round(run.mid.y) : ""} hp ${party.map((k) => { const u = run.heroes[k].unit; return u.downed ? 'down' : Math.round(u.hp) + '/' + u.maxHp; }).join(' ')} ${(ms / steps).toFixed(2)}ms`); }
     }
   } catch (e) { err = e; }

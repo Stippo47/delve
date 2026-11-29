@@ -22,7 +22,9 @@ import { drawSurviveGround, drawSurviveOver } from './survive-art.js';
 
 // ---------------------------------------------------------------- the numbers (tools/survive20/sim.mjs tunes them)
 export const PARTY_MAX = 4;
-const WORLD = 14000;               // the field: so big the party never comes near its rim (the camera shows ~1300 of it)
+const WORLD = 32000;               // the field: so big the party never comes near its rim (the camera shows ~1300 of it; a lone shooter kiting
+                                   // the crowd drifts ~3000 a minute, so ~5 minutes of nothing but running away would reach it). sim.js
+                                   // builds its path grid over it only when a wall is raised (~20 ms here)
 const MID = WORLD / 2;
 export const REGEN = 0.006;        // of its health a second, every hero standing (a full mend in under three minutes)
 // on the field at once: past it, the horde waits (and its budget keeps). 100 keeps a step near 3 ms on this PC with a
@@ -37,12 +39,13 @@ const BANK_MAX = 60;               // budget points the horde can save up while 
 export const strengthAt = (t) => START_MULT + t * 0.006 + Math.pow(t / 300, 2) * 0.3;
 // and how hard its blows land, apart from that (a dungeon's weak foes still hit at two thirds: a sea of them would bite
 // a hero to bits; here the first rats nip, and the bite grows with the clock)
-export const hitAt = (t) => 0.35 + 0.5 * Math.min(1, t / 360) + t / 1500;
+export const hitAt = (t) => (0.35 + 0.5 * Math.min(1, t / 360) + t / 1500) * HIT_K;
+const HIT_K = 0.72; // (0.48.0, agile20: a blow that lands hits 1.6x as hard; the horde's bite set back by about that, less what the misses take off)
 const START_MULT = 0.3; // (the rats at the start are about half the Wildwood's: one blow each, a sea to plough through)
 // How much comes a second, in prices.js cost points (rats are 1, a bandit 3, a troll 8), for one hero; the party's size
 // scales it (PARTY_RATE). A pulse every so often brings a thicker wave.
 export const rateAt = (t) => 1.5 + t * 0.009 + Math.pow(t / 300, 2) * 1.1;
-const PARTY_RATE = [1, 1.5, 1.95, 2.35];
+const PARTY_RATE = [1, 1.45, 1.85, 2.2];
 const PULSE = { every: 40, len: 7, mul: 2 };  // every 40 s, 7 s of a wave twice as thick ("waves thickening")
 // elites and majors, by time: a chance per foe, rising
 export const eliteAt = (t) => clamp((t - 150) / 450, 0, 1) * 0.16;
@@ -102,12 +105,21 @@ export function newSurvive(save, opts = {}) {
   // the party keeps together (else four heroes chase the horde four ways, and the camera, at their middle, shows
   // empty grass): a hero takes on only foes near the party's anchor, the nearer the better (sim.js chooseTarget w.pick)
   w.pick = (u, o) => { const c = run.mid; if (!c || run.party.length < 2) return 0; const d = dist(o.x, o.y, c.x, c.y); return d > TETHER ? null : -d / 700; };
-  w.on.coin = (p, h) => { const k = ownerHero(run, h); const v = p.v || 1; run.gold += v; if (k) { run.heroes[k].gold += v; run.heroes[k].picked += v; } };
+  // gold: in a party it goes into one purse that levels whoever is furthest behind (a shooter or a healer at the back
+  // picks up little, and would never grow); ?hordegold=own: each hero keeps what it walks over
+  w.on.coin = (p, h) => { const k = ownerHero(run, h), v = p.v || 1; run.gold += v; if (!k) return; run.heroes[k].picked += v; const to = OWN_GOLD ? k : behind(run) || k; run.heroes[to].gold += v; };
   w.on.kill = (u) => { if (u.team === 'enemy' || u.trueTeam === 'enemy') { run.kills++; if (u.svBoss) run.bosses.push({ k: u.kind, t: run.t }); } if (u.def.onDeath) u.def.onDeath(w, u); };
   w.on.heroDown = (u) => { run.log.push({ t: run.t, ev: 'down', k: u.kind }); };
   // the first trickle right away, just off screen
   for (let i = 0; i < 2; i++) sendGroup(run, 'rat', rint(4, 6), 0);
   return run;
+}
+const OWN_GOLD = (() => { try { return new URLSearchParams(location.search).get('hordegold') === 'own'; } catch { return false; } })();
+// The standing hero furthest behind: the lowest level, counting the gold it has toward the next.
+function behind(run) {
+  let best = null, bs = Infinity;
+  for (const k of run.party) { const hs = run.heroes[k], u = hs.unit; if (!u || u.dead || u.downed) continue; const s = hs.lv + hs.gold / priceOf(hs.lv); if (s < bs) { bs = s; best = k; } }
+  return best;
 }
 // The hero whose purse a coin goes into: a pet's or summon's pickup is its owner's.
 function ownerHero(run, h) {
@@ -129,6 +141,9 @@ export function updateSurvive(run, dt) {
   // the slow mend
   for (const u of heroes) if (u.hp < u.maxHp) u.hp = Math.min(u.maxHp, u.hp + u.maxHp * REGEN * dt);
   run.mid = anchorOf(heroes);
+  // with nothing to fight a hero walks to the room's waypoint (sim.js; in a dungeon, on through the room): here a spot by
+  // the anchor, a little toward the field's middle, so a lull draws the party back in, never off toward an edge
+  { const a = run.mid, dx = MID - a.x, dy = MID - a.y, l = Math.hypot(dx, dy) || 1, k = Math.min(l, 140) / l; w.wp = { x: a.x + dx * k, y: a.y + dy * k }; }
   together(run, heroes);
   horde(run, heroes, dt);
   for (const p of w.pickups) if (p.type === 'coin' && !p.sv) { p.sv = 1; p.life = COIN_LIFE; } // (sim.js gives a coin 25 s; here it lies longer, as a crowd keeps the heroes busy)
@@ -198,12 +213,12 @@ function rollKind(t) {
 }
 const packOf = (k) => { const e = COMING.find((c) => c[1] === k); return (e && e[3]) || [1, 1]; };
 // Just off screen, all round: a spot on the ring the screen's corners make round the party's middle, a bit past it.
-// Now and then a spot ahead of where the party drifts to keeps it near the middle of the field (it never sees an edge).
+// Now and then a spot on the party's far side from the field's middle keeps it near the middle (it never sees an edge).
 function edgeSpot(run, m, r = 20) {
   const hx = run.view.x + 70 + r, hy = run.view.y + 70 + r;
   let a = rand() * TAU;
   const off = dist(m.x, m.y, MID, MID);
-  if (off > 600 && chance(clamp((off - 600) / 1500, 0, 0.85))) a = Math.atan2(MID - m.y, MID - m.x) + rrange(-0.8, 0.8);
+  if (off > 600 && chance(clamp((off - 600) / 1500, 0, 0.85))) a = Math.atan2(m.y - MID, m.x - MID) + rrange(-0.9, 0.9); // (from the far side: a crowd pressing on a party shoves it back toward the middle; from the near side it shoved it away)
   // the point where the ray from the middle leaves the screen's box, pushed out a little
   const cx = Math.cos(a), cy = Math.sin(a), k = Math.min(Math.abs(cx) > 1e-6 ? hx / Math.abs(cx) : 1e9, Math.abs(cy) > 1e-6 ? hy / Math.abs(cy) : 1e9);
   return { x: clamp(m.x + cx * k, 80, WORLD - 80), y: clamp(m.y + cy * k, 80, WORLD - 80), a };
