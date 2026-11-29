@@ -21,9 +21,10 @@
  "red": [
   {
    "k": "hobgoblin",
-   "n": 6,
+   "n": 48,
    "rank": 0
   }
  ],
- "tune": "red"
+ "tune": "red",
+ "tuned": 8.058
 }

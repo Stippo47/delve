@@ -21,14 +21,15 @@
  "red": [
   {
    "k": "bandit",
-   "n": 6,
+   "n": 62,
    "rank": 0
   },
   {
    "k": "banditAxe",
-   "n": 2,
+   "n": 21,
    "rank": 0
   }
  ],
- "tune": "red"
+ "tune": "red",
+ "tuned": 10.296
 }

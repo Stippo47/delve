@@ -31,14 +31,15 @@
  "red": [
   {
    "k": "goblinSuicide",
-   "n": 10,
+   "n": 147,
    "rank": 0
   },
   {
    "k": "goblinBomber",
-   "n": 4,
+   "n": 59,
    "rank": 0
   }
  ],
- "tune": "red"
+ "tune": "red",
+ "tuned": 14.706
 }

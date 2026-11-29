@@ -1,0 +1,23 @@
+{
+ "id": "bear-digger",
+ "q": "Bearskin against the Digger, who fights from under the ground.",
+ "arena": "dunes",
+ "size": [
+  960,
+  480
+ ],
+ "blue": [
+  {
+   "k": "bearskin",
+   "n": 1,
+   "tier": 2
+  }
+ ],
+ "red": [
+  {
+   "k": "digger",
+   "n": 1,
+   "tier": 2
+  }
+ ]
+}

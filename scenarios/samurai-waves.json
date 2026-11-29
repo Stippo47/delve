@@ -16,7 +16,7 @@
  "red": [
   {
    "k": "goblin",
-   "n": 3,
+   "n": 19,
    "rank": 0
   }
  ],
@@ -24,28 +24,29 @@
   {
    "side": "red",
    "k": "goblin",
-   "n": 5,
+   "n": 32,
    "when": "cleared"
   },
   {
    "side": "red",
    "k": "bandit",
-   "n": 4,
+   "n": 26,
    "when": "cleared"
   },
   {
    "side": "red",
    "k": "banditGreat",
-   "n": 2,
+   "n": 13,
    "when": "cleared"
   },
   {
    "side": "red",
    "k": "banditBrute",
-   "n": 1,
+   "n": 6,
    "rank": 1,
    "when": "cleared"
   }
  ],
- "tune": "red"
+ "tune": "red",
+ "tuned": 6.449
 }

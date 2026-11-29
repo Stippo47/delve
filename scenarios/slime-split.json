@@ -1,6 +1,6 @@
 {
  "id": "slime-split",
- "q": "Every slime the Pyromancer pops splits in two.",
+ "q": "Every sludge slime the Pyromancer pops splits apart: can she burn faster than they multiply?",
  "arena": "sewers",
  "size": [
   1280,
@@ -10,18 +10,13 @@
   {
    "k": "pyromancer",
    "n": 1,
-   "tier": 3
-  },
-  {
-   "k": "paladin",
-   "n": 1,
    "tier": 2
   }
  ],
  "red": [
   {
-   "k": "slimeBig",
-   "n": 6,
+   "k": "slimeSludge",
+   "n": 4,
    "rank": 0
   }
  ],

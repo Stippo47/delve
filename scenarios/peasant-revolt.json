@@ -9,7 +9,7 @@
  "blue": [
   {
    "k": "villager",
-   "n": 20,
+   "n": 6,
    "rank": 0
   }
  ],
@@ -20,5 +20,6 @@
    "rank": 2
   }
  ],
- "tune": "blue"
+ "tune": "blue",
+ "tuned": 0.291
 }

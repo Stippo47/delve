@@ -16,9 +16,10 @@
  "red": [
   {
    "k": "archer",
-   "n": 3,
+   "n": 9,
    "tier": 2
   }
  ],
- "tune": "red"
+ "tune": "red",
+ "tuned": 2.96
 }

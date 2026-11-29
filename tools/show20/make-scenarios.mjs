@@ -25,7 +25,7 @@ export const SCENARIOS = [
     blue: [H('mob', 3)], red: [F('goblinSpear', 14)], tune: 'red' },
   { id: 'dragonborn-imps', q: 'A Major Dragonborn against a cloud of imps.', arena: 'ember', size: L,
     blue: [F('dragonborn', 1, 2)], red: [F('imp', 24)], form: { blue: 'centre', red: 'ring' }, tune: 'red' },
-  { id: 'peasant-revolt', q: 'Twenty villagers with pitchforks against a Major Bandit Brute.', arena: 'wildwood', size: L,
+  { id: 'peasant-revolt', q: 'Six villagers with pitchforks against a Major Bandit Brute.', arena: 'wildwood', size: L,
     blue: [F('villager', 20)], red: [F('banditBrute', 1, 2)], tune: 'blue' },
   { id: 'wurm-villagers', q: 'The Sand Wurm against a village: how many does it take?', arena: 'dunes', size: XL,
     blue: [F('villager', 40)], red: [F('sandWurm', 1)], tune: 'blue' },

@@ -1,0 +1,23 @@
+{
+ "id": "farmer-witch",
+ "q": "The farmer against the Witch: pitchfork or curse?",
+ "arena": "wildwood",
+ "size": [
+  960,
+  480
+ ],
+ "blue": [
+  {
+   "k": "haymaker",
+   "n": 1,
+   "tier": 2
+  }
+ ],
+ "red": [
+  {
+   "k": "witch",
+   "n": 1,
+   "tier": 2
+  }
+ ]
+}
