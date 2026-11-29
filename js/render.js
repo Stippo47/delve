@@ -14,6 +14,7 @@ import { heartPath, drawStatusMarks, bleedFlash, bleedLook } from './fx-status.j
 import { drawMarks3 } from './fx3.js'; // round 15 (lane N): Shackled's irons
 import './fx-dash.js'; // round 18 (lane dash18): the six dashes' looks (it fills fx2.js's table)
 import './fx-melee.js'; // round 19 (lane melee19): the knights' and brutes' looks (it fills fx2.js's tables)
+import './fx-solo.js'; // (round 20, lane solo20: the solo forms' shaft of light and Valhalla's small glow; it fills fx2.js's table)
 import './fx-rogue19.js'; // round 19 (lane rogue19): the Bandit's, Shade's, Monk's and Cultist's looks, Disarmed and Anti-heal
 import './fx-hit-r19.js'; // round 19 (lane art-hitfx): trial looks for hits, deaths, heals, pickups... (only with ?hitfx=; it fills fxkit.js HIT_OWN)
 import { WALL2, ART2 } from './looks2.js';
