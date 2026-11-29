@@ -1,0 +1,143 @@
+{
+ "title": "Art: hero colours",
+ "topic": "art",
+ "stack": "r20",
+ "order": 20,
+ "cards": [
+  {
+   "id": "report",
+   "kind": "report",
+   "rarity": "rare",
+   "title": "Hero colours",
+   "text": "Every hero can change hair, skin, main and second colour. Equipment keeps its lightness.",
+   "why": "You asked for hair, skin, main and second equipment colour on any hero, with brightness kept: a dark purple hood can go dark red or green but never bright yellow, and whites only take a faint tint. Each part below is one thing to check. Pin what looks off.",
+   "pick": "Keep it: the Colours page on every hero, saved per hero, shown in fights, camp, Book and faces.",
+   "images": [
+    "../../../docs/clips/tint20/ways-necromancer.png"
+   ],
+   "parts": [
+    {
+     "id": "dark",
+     "title": "Dark hood",
+     "text": "Necromancer: the dark purple hood as dark red, green, teal, blue and rust. Lightness kept.",
+     "images": [
+      "../../../docs/clips/tint20/ways-necromancer.png"
+     ]
+    },
+    {
+     "id": "white",
+     "title": "White robe",
+     "text": "Cleric: the white robe only takes faint pink, cream, mint or sky. It never gets darker.",
+     "images": [
+      "../../../docs/clips/tint20/ways-cleric.png"
+     ]
+    },
+    {
+     "id": "hair",
+     "title": "Hair",
+     "text": "Wildmane: natural hair colours and dyes. Hair may change lightness (blonde from black).",
+     "images": [
+      "../../../docs/clips/tint20/ways-wildmane.png"
+     ]
+    },
+    {
+     "id": "skin",
+     "title": "Skin",
+     "text": "Huntress: the villagers' seven skins, then moss, slate and grey.",
+     "images": [
+      "../../../docs/clips/tint20/ways-huntress.png"
+     ]
+    },
+    {
+     "id": "both",
+     "title": "Main and second",
+     "text": "Pyromancer: hood and flame collar changed together.",
+     "images": [
+      "../../../docs/clips/tint20/ways-pyromancer.png"
+     ]
+    },
+    {
+     "id": "all",
+     "title": "All four at once",
+     "text": "Grenadier: coat, cap, moustache and skin.",
+     "images": [
+      "../../../docs/clips/tint20/ways-grenadier.png"
+     ]
+    },
+    {
+     "id": "page",
+     "title": "The Colours page",
+     "text": "A fifth tab on the hero page: swatches, a hue slider, Reset per row and for all.",
+     "images": [
+      "../../../docs/clips/tint20/picker-phone.png"
+     ]
+    },
+    {
+     "id": "fight",
+     "title": "Red against blue",
+     "text": "Five against five, the same heroes, one side in red, the other in blue.",
+     "videos": [
+      "../../../docs/clips/tint20/red-vs-blue.mp4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "equip-row",
+   "kind": "question",
+   "rarity": "uncommon",
+   "title": "Equipment swatch row",
+   "text": "Twelve hues at the piece's own lightness, plus grey. Is that the right row?",
+   "why": "The dots are worked out per hero: each one is the hero's main colour at a new hue, same lightness and strength, so a dull cloak's row is dull and a bright jester's row is bright. The slider gives any hue in between. A shorter row of eight would be easier to tap.",
+   "pick": "Keep twelve hues and grey: red, rust, orange, gold, olive, green, teal, sky, blue, violet, plum, rose.",
+   "images": [
+    "../../../docs/clips/tint20/picker-phone.png"
+   ]
+  },
+  {
+   "id": "faint-row",
+   "kind": "question",
+   "rarity": "uncommon",
+   "title": "Faint tints for whites",
+   "text": "White and black pieces get plain, rose, peach, cream, mint, sky and lilac, all faint.",
+   "why": "You said whites and blacks may only take a faint tint. The faint tints are about as strong as a cream next to pure white. Stronger would read better from far off in a fight, but starts to look like a coloured robe rather than a tinted white one.",
+   "pick": "Keep them this faint. A white robe should still read as white.",
+   "images": [
+    "../../../docs/clips/tint20/ways-cleric.png"
+   ]
+  },
+  {
+   "id": "hair-row",
+   "kind": "question",
+   "rarity": "uncommon",
+   "title": "Hair swatch row",
+   "text": "The villagers' nine hair colours, then crimson, pink, violet, blue, teal and green dyes.",
+   "why": "Natural first, matching the plain villagers, then six dyes for fantasy looks. Hair may get lighter or darker, unlike equipment, so black to blonde works.",
+   "pick": "Keep nine natural and six dyes.",
+   "images": [
+    "../../../docs/clips/tint20/ways-wildmane.png"
+   ]
+  },
+  {
+   "id": "skin-row",
+   "kind": "question",
+   "rarity": "uncommon",
+   "title": "Skin swatch row",
+   "text": "The villagers' seven skins, then moss, slate, ash, ember and grey.",
+   "why": "These are the same skins the plain villagers use, so a hero in Deep matches a Deep villager. The five fantasy ones come after. Ash is a pale lilac and ember a warm red.",
+   "pick": "Keep all twelve, natural first.",
+   "images": [
+    "../../../docs/clips/tint20/ways-huntress.png"
+   ]
+  },
+  {
+   "id": "metal",
+   "kind": "question",
+   "rarity": "common",
+   "title": "Metal heroes",
+   "text": "Steel, gold trim and wood stay as drawn. Warhelm's main colour is his steel, painted.",
+   "why": "A few heroes wear no cloth at all. Rather than give them no main colour, their steel takes it, like lacquered armour. Everyone else's metal never changes.",
+   "pick": "Keep it: painted steel only where a hero has no cloth."
+  }
+ ]
+}

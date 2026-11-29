@@ -23,12 +23,16 @@ export const STEP = 1 / 60;
 // a hero stack without a tier gets this one (a set build, the same in Node and in the browser, whatever the save holds)
 const DEFAULT_TIER = 2;
 
-const stack = (s) => ({ k: s.k, n: s.n || 1, rank: s.rank || 0, tier: isHero(s.k) ? (s.tier ?? DEFAULT_TIER) : null });
+const stack = (s) => ({ k: s.k, n: s.n || 1, rank: s.rank || 0, tier: isHero(s.k) ? (s.tier ?? DEFAULT_TIER) : null, ...(s.tint != null ? { tint: s.tint } : {}) });
 
 export function scenarioSetup(scn) {
   const [W, H] = Array.isArray(scn.size) ? scn.size : SIZE[scn.size || 'l'];
+  // team colours (js/tint.js, lane tint20): the scenario's own "tints", else, when a hero kind fights on both sides
+  // (a mirror), Blue's in blue and Red's in red so the sides can be told apart; otherwise everyone as drawn
+  const ka = new Set((scn.blue || []).map((s) => s.k)), both = (scn.red || []).some((s) => ka.has(s.k) && isHero(s.k));
+  const tints = scn.tints !== undefined ? scn.tints : both ? { a: 'blue', b: 'red' } : null;
   return { arena: scn.arena || 'crypt', scaled: scn.scaled !== false, a: (scn.blue || []).map(stack), b: (scn.red || []).map(stack),
-    show: { W, H, obstacles: scn.obstacles ?? 0 } };
+    ...(tints ? { tints } : {}), show: { W, H, obstacles: scn.obstacles ?? 0 } };
 }
 
 // One unit for a side mid-fight (a wave), set up as newBattle sets up its own.
@@ -40,6 +44,7 @@ function addUnit(run, side, s, x, y) {
   u.team = team; u.aggro = true; u.adopt = false;
   u.facing = u.mvA = side === 'a' ? 0 : Math.PI;
   u.bkey = keyOf(side, stack(s)); u.home = { x, y };
+  { const t = s.tint != null ? s.tint : run.setup.tints && run.setup.tints[side]; if (t != null) u.tint = t || false; } // (as battle.js does for the first line-up)
   if (!w.stats.rows[u.bkey]) w.stats.rows[u.bkey] = { dmg: 0, taken: 0, blocked: 0, heal: 0, kills: 0, lost: 0 };
   run.sides[side].push(u);
   return u;

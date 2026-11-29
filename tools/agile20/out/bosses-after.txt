@@ -1,0 +1,11 @@
+ikSpider      sewers   L25  sewers  won 14/20 lost 6 stuck 0 err 0| avg 109s 1 rooms
+stiltIdol     sewers   L25  sewers  won 16/20 lost 4 stuck 0 err 0| avg 128s 1 rooms
+greatOoze     sewers   L25  sewers  won 8/20 lost 12 stuck 0 err 0| avg 121s 1 rooms
+cinder        ember    L44  ember   won 2/20 lost 18 stuck 0 err 0| avg 85s 1 rooms
+sandWurm      dunes    L51  dunes   won 7/20 lost 13 stuck 0 err 0| avg 86s 1 rooms
+greatEngine   foundry  L56  foundry won 7/20 lost 13 stuck 0 err 0| avg 88s 1 rooms
+boneKing      crypt    L33  crypt   won 10/20 lost 10 stuck 0 err 0| avg 115s 1 rooms
+winterQueen   frost    L36  frost   won 13/20 lost 7 stuck 0 err 0| avg 104s 1 rooms
+gildedSeraph  spire    L48  spire   won 16/20 lost 4 stuck 0 err 0| avg 95s 1 rooms
+chieftain     warren   L13  warren  won 10/20 lost 10 stuck 0 err 0| avg 69s 1 rooms
+elderEnt      wildwood L6   wildwood won 20/20 lost 0 stuck 0 err 0| avg 54s 1 rooms

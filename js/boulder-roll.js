@@ -48,6 +48,7 @@ export const art = {};
 const KIND = {
   'troll-boulder': { snow: false },
   'yeti-snowball': { snow: true },
+  'magma-boulder': { snow: false, lava: true }, // (round 20, lane lava20: the magma troll's ball, js/tumble.js: drawn as the troll's, its trail scorched)
 };
 function rasterSvg(text) {
   return new Promise((res) => {
@@ -298,7 +299,7 @@ export function drawRolled(ctx, p, w, name, look = p.look19 || BOULDER_LOOK) {
     // drawn here so a growing snowball never shows another size's picture standing in with its thicker ring)
     // (looks19's inkFor(fill) gives the outline its own colour: the lead wires it at merge; INK as every prop had)
     const k = Rr / A.Rsvg; ctx.save(); ctx.scale(k, k); ctx.translate(-100, -100);
-    ctx.fillStyle = ctx.strokeStyle = inkFor(p.prop === 'yeti-snowball' ? '#d8e3ec' : '#8a847c'); ctx.lineJoin = 'round'; ctx.lineWidth = OUTLINE * 2 / k; ctx.fill(A.path); ctx.stroke(A.path); ctx.restore(); // (lead, merge: outline colour via inkFor)
+    ctx.fillStyle = ctx.strokeStyle = inkFor(p.prop === 'yeti-snowball' ? '#d8e3ec' : p.prop === 'magma-boulder' ? '#8a4a34' : '#8a847c'); /* (round 20, lane lava20: magma-boulder) */ ctx.lineJoin = 'round'; ctx.lineWidth = OUTLINE * 2 / k; ctx.fill(A.path); ctx.stroke(A.path); ctx.restore(); // (lead, merge: outline colour via inkFor)
   }
   ctx.drawImage(s.cv, -b.half * f, -b.half * f, b.S * f, b.S * f);
   ctx.restore();
@@ -328,10 +329,12 @@ function paint(b, tile, s, look, flash) {
 // nothing standing still. Behind the ball: puffs of dust (inked like the game's other dust, fxkit.js dustPuffs), small
 // clods flung back and up that land and fade, faint scuffs pressed into the floor (no outline: ground marks never have
 // one). A snowball: spray and clumps of snow, no scuffs (it leaves its own track, foe-draw.js).
+// (round 20, lane lava20: the magma ball's trail: soot for dust, embers for clods, a scorch that glows a moment then goes black)
+const SOOT = ['#6E6468', '#5A5054', '#7E7276'], EMBER = ['#FF8A2E', '#FFC24A', '#E8542A'];
 const DUST = ['#E2D6BE', '#EDE5D4', '#D3C6AC'], CLOD = ['#8C8270', '#6C645C', '#7A6A55'], SNOWP = ['#F4FAFF', '#FFFFFF', '#E2EEF8'], SNOWC = ['#EEF6FF', '#D8E8F6'];
 let seq = 1;
 function laySoil(w, p, s, L, dt, name) {
-  const snow = KIND[name] && KIND[name].snow, list = w._dirt19 || (w._dirt19 = []);
+  const snow = KIND[name] && KIND[name].snow, lava = KIND[name] && KIND[name].lava, list = w._dirt19 || (w._dirt19 = []); // (round 20, lane lava20: lava)
   const k = clamp((s.sp - 30) / 260, 0, 1), Rr = ballR(p, name), sz = Rr / 40;
   s.k = k;
   if (s.sp < 12) return;
@@ -346,19 +349,19 @@ function laySoil(w, p, s, L, dt, name) {
     if (h(2) < 0.1 + 0.65 * k) {
       const off = side * Rr * 0.38, out = (8 + 26 * k) * (0.5 + 0.5 * h(3)), back = 6 + 16 * k;
       list.push({ type: 'puff', x: bx + px * off, y: by + py * off, vx: -s.ux * back + px * side * out, vy: -s.uy * back + py * side * out, z: 0, vz: 5 + 10 * k,
-        t: 0, max: 0.3 + 0.38 * k + 0.12 * h(4), s: (4.5 + 8.5 * k) * (0.7 + 0.3 * h(5)) * sz * (snow ? 1.05 : 1), col: (snow ? SNOWP : DUST)[Math.floor(h(6) * 3)], n });
+        t: 0, max: 0.3 + 0.38 * k + 0.12 * h(4), s: (4.5 + 8.5 * k) * (0.7 + 0.3 * h(5)) * sz * (snow ? 1.05 : 1), col: (snow ? SNOWP : lava ? SOOT : DUST)[Math.floor(h(6) * 3)], n }); // (round 20, lane lava20: SOOT)
     }
     // a clod: only rolling, not pushed at a walk
     if (k > 0.2 && h(7) < 0.32 * k) {
       const a = Math.atan2(-s.uy, -s.ux) + (h(8) - 0.5) * 1.9, sp = 50 + 120 * k * h(9);
       list.push({ type: 'clod', x: p.x - s.ux * Rr * 0.6 + px * side * Rr * 0.4, y: p.y - s.uy * Rr * 0.6 + py * side * Rr * 0.4, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, z: 2, vz: 70 + 110 * k * h(10),
-        t: 0, max: 0.7 + 0.4 * h(11), s: (1.6 + 1.6 * h(12)) * sz * (snow ? 1.3 : 1), col: (snow ? SNOWC : CLOD)[Math.floor(h(13) * (snow ? 2 : 3))], spin: (h(14) - 0.5) * 16, n, bounced: false });
+        t: 0, max: 0.7 + 0.4 * h(11), s: (1.6 + 1.6 * h(12)) * sz * (snow ? 1.3 : 1), col: (snow ? SNOWC : lava ? EMBER : CLOD)[Math.floor(h(13) * (snow ? 2 : 3))], /* (round 20, lane lava20: EMBER) */ spin: (h(14) - 0.5) * 16, n, bounced: false });
     }
     // a scuff in the floor where it pressed (stone dust), the dirt ball only
     if (!snow && k > 0.08 && h(15) < 0.5 + 0.4 * k) {
       const off = side * Rr * 0.3;
       list.push({ type: 'scuff', x: p.x - s.ux * Rr * 0.15 + px * off, y: p.y - s.uy * Rr * 0.15 + py * off, a: Math.atan2(s.uy, s.ux) + (h(16) - 0.5) * 0.4, len: (7 + 9 * k) * sz, wd: (2 + 2.5 * h(17)) * sz,
-        t: 0, max: 1.4 + 0.8 * k, al: 0.07 + 0.12 * k, n });
+        t: 0, max: (1.4 + 0.8 * k) * (lava ? 1.6 : 1), al: (0.07 + 0.12 * k) * (lava ? 2.2 : 1), lava, n }); // (round 20, lane lava20: a scorch, darker and longer, glowing at first)
     }
   }
   if (list.length > 260) list.splice(0, list.length - 260);
@@ -385,9 +388,10 @@ export function drawSoilGround(ctx, w) {
   for (const q of list) {
     if (q.type !== 'scuff') continue;
     const e = q.t / q.max, a = q.al * (e < 0.1 ? e / 0.1 : 1 - (e - 0.1) / 0.9);
-    ctx.strokeStyle = `rgba(70,56,44,${a})`; ctx.lineWidth = q.wd;
+    ctx.strokeStyle = q.lava ? `rgba(28,18,16,${a})` : `rgba(70,56,44,${a})`; ctx.lineWidth = q.wd; // (round 20, lane lava20: a scorch)
     const cx = Math.cos(q.a) * q.len / 2, cy = Math.sin(q.a) * q.len / 2;
     ctx.beginPath(); ctx.moveTo(q.x - cx, q.y - cy); ctx.lineTo(q.x + cx, q.y + cy); ctx.stroke();
+    if (q.lava && e < 0.3) { ctx.strokeStyle = `rgba(255,138,46,${0.85 * (1 - e / 0.3)})`; ctx.lineWidth = q.wd * 0.45; ctx.stroke(); } // (round 20, lane lava20: still hot a moment)
   }
   ctx.restore();
 }

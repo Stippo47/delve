@@ -1,0 +1,165 @@
+{
+ "title": "Magma Troll",
+ "topic": "art",
+ "stack": "r20",
+ "order": 5,
+ "priority": 1,
+ "cards": [
+  {
+   "id": "options",
+   "kind": "question",
+   "rarity": "rare",
+   "title": "Lava troll: which details",
+   "text": "The normal troll's own body, shape for shape. Only the details change. Three takes; A is in the game now.",
+   "why": "You asked for a normal troll with different details, lava or hell themed. A: moss turned to black crust with glowing cracks, like the Ember Deep's pit lord. B: red skin, small horns, glowing eyes. C: moss burnt black, burning at the edges, a flame on its head. B's red vanishes on the red ball.",
+   "pick": "A, cracked crust: the troll's shape reads first, and it stands out on its glowing ball.",
+   "images": [
+    "../../../docs/clips/lava20/svg-a.png",
+    "../../../docs/clips/lava20/svg-b.png",
+    "../../../docs/clips/lava20/svg-c.png",
+    "../../../docs/clips/lava20/svg-troll.png"
+   ],
+   "parts": [
+    {
+     "id": "a",
+     "title": "A: cracked crust (pick)",
+     "text": "Dark ash skin, its moss turned to black crust with glowing cracks; cracks on its knuckles.",
+     "images": [
+      "../../../docs/clips/lava20/svg-a.png",
+      "../../../docs/clips/lava20/ride-a.png"
+     ]
+    },
+    {
+     "id": "b",
+     "title": "B: hell-horned",
+     "text": "Deep red skin, a black mane with embers, two short horns, glowing eyes.",
+     "images": [
+      "../../../docs/clips/lava20/svg-b.png",
+      "../../../docs/clips/lava20/ride-b.png"
+     ]
+    },
+    {
+     "id": "c",
+     "title": "C: smouldering moss",
+     "text": "Ash grey skin, its moss burnt black and burning at the edges, a flame on its head.",
+     "images": [
+      "../../../docs/clips/lava20/svg-c.png",
+      "../../../docs/clips/lava20/ride-c.png"
+     ]
+    },
+    {
+     "id": "troll",
+     "title": "The troll, for comparison",
+     "text": "The plain troll the three are made from.",
+     "images": [
+      "../../../docs/clips/lava20/svg-troll.png"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "report",
+   "kind": "report",
+   "rarity": "rare",
+   "title": "Magma Troll on its ball",
+   "text": "The boulder rider is now the Magma Troll: the troll's body, lava details, a red-hot ball, a scorched trail.",
+   "why": "You said: \"The troll rider should just be a normal looking troll with different details.... at no point have we made a variant that drastic. Maybe lava/hell themed\". Its riding is as before. Mark any part that is off.",
+   "videos": [
+    "../../../docs/clips/lava20/across-close.mp4"
+   ],
+   "images": [
+    "../../../docs/clips/lava20/ride-a.png"
+   ],
+   "parts": [
+    {
+     "id": "ride",
+     "title": "Riding across a room",
+     "text": "Game size: it rolls over and runs a paladin down. Its feet step on top, arms out.",
+     "videos": [
+      "../../../docs/clips/lava20/across.mp4"
+     ]
+    },
+    {
+     "id": "close",
+     "title": "Up close",
+     "text": "The same, closer. The troll sits smaller on the ball now so the ball shows round it.",
+     "videos": [
+      "../../../docs/clips/lava20/across-close.mp4"
+     ]
+    },
+    {
+     "id": "heroes",
+     "title": "Rolling through heroes",
+     "text": "Four heroes in a row: the ball throws them aside and rolls on.",
+     "videos": [
+      "../../../docs/clips/lava20/line.mp4",
+      "../../../docs/clips/lava20/line-close.mp4"
+     ]
+    },
+    {
+     "id": "ball",
+     "title": "The ball and its trail",
+     "text": "Hot red rock with glowing veins and a black crust; soot, embers and scorch marks behind.",
+     "images": [
+      "../../../docs/clips/lava20/svg-ball.png"
+     ],
+     "videos": [
+      "../../../docs/clips/lava20/across-close.mp4"
+     ]
+    },
+    {
+     "id": "break",
+     "title": "Ball broken",
+     "text": "The ball bursts with embers; it falls off and fights on foot, at its full size.",
+     "videos": [
+      "../../../docs/clips/lava20/break-close.mp4"
+     ]
+    },
+    {
+     "id": "fight",
+     "title": "A whole fight",
+     "text": "Nothing staged: three heroes against it on the Ember Deep's floor.",
+     "videos": [
+      "../../../docs/clips/lava20/fight.mp4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "where",
+   "kind": "question",
+   "rarity": "uncommon",
+   "title": "Moved to the Ember Deep",
+   "text": "Out of the goblins' Pit, into the Ember Deep's first two floors: the Ash Wastes and the Forges.",
+   "why": "A lava troll belongs with the imps, hellhounds and fire spiders, and the Deep had no big brute that charges. The Ash Wastes are open, so it gets run-ups. The Pit keeps the troll and the rock troll.",
+   "pick": "Ash Wastes and Forges, a bit rarer than the imps.",
+   "videos": [
+    "../../../docs/clips/lava20/fight.mp4"
+   ]
+  },
+  {
+   "id": "fire",
+   "kind": "question",
+   "rarity": "uncommon",
+   "title": "Fire makes it stronger",
+   "text": "It counts as a fire creature now, like the hellhound: burning speeds it up, water hurts it.",
+   "why": "Every other lava creature works this way, so a lava troll that burns easily would be the odd one out. Before, fire hurt it extra. Its riding is not changed.",
+   "pick": "Keep it a fire creature.",
+   "videos": [
+    "../../../docs/clips/lava20/fight.mp4"
+   ]
+  },
+  {
+   "id": "name",
+   "kind": "question",
+   "rarity": "common",
+   "title": "Name: Magma Troll",
+   "text": "Renamed from Tumble Troll. Cinder is taken by the drake boss and the Cinder Bat.",
+   "why": "Magma says hot rock and fits the ball. Other names that are free: Brimstone Troll, Slag Troll.",
+   "pick": "Magma Troll.",
+   "images": [
+    "../../../docs/clips/lava20/svg-a.png"
+   ]
+  }
+ ]
+}

@@ -18,6 +18,7 @@ import './fx-rogue19.js'; // round 19 (lane rogue19): the Bandit's, Shade's, Mon
 import './fx-hit-r19.js'; // round 19 (lane art-hitfx): trial looks for hits, deaths, heals, pickups... (only with ?hitfx=; it fills fxkit.js HIT_OWN)
 import { WALL2, ART2 } from './looks2.js';
 import { HEROES } from './heroes.js';
+import { artOf } from './tint.js'; // (round 20, lane tint20: a hero drawn in its own colours: the save's, or a scenario's u.tint)
 import { paintFloor, drawWallThemed, drawPillarThemed, drawThemeHazard, drawArena, drawDanger, drawSpikeFx, drawMood, voidColor } from './scenery.js';
 import { drawFoeGround, snowRoll, drawFoe } from './foe-draw.js';
 import { drawRolled, noteRoll, drawSoilGround, drawSoil } from './boulder-roll.js'; // (round 19, lane boulder19: boulders and snowballs drawn rolling, and their dirt trail)
@@ -760,7 +761,7 @@ function drawUnit(ctx, u, w) {
 const WEAPON_PART = /^arm-[lr]-(hammer|club|axe|sword|spear|blade|weapon)$/;
 export function drawHeldWeapon(ctx, u, k = 1) {
   if (!u || !u.def || !u.def.art) return false;
-  const sizeU = u.vr * 220 / (u.def.headR || headR(u.kind)), set = getRig(u.def.art, sizeU * view.scale * view.dpr * 1.04 * k, sizeU * k * bigOf(u));
+  const sizeU = u.vr * 220 / (u.def.headR || headR(u.kind)), set = getRig(artOf(u), sizeU * view.scale * view.dpr * 1.04 * k, sizeU * k * bigOf(u)); // (round 20, lane tint20: artOf)
   if (!set) return false;
   const want = u.def.style && u.def.style.weaponPart, L = set.layers.find((l) => (want ? l.id === want : WEAPON_PART.test(l.id)));
   if (!L) return false;
@@ -775,7 +776,7 @@ export function drawHeldWeapon(ctx, u, k = 1) {
 const RH = { drawUnit, unitFrame: (ctx, u, w) => unitFrame(ctx, u, w), washesOf: (u, w) => washesOf(u, w) };
 // Ask for every unit's art at its current size, so it's ready by the time the room fades in.
 export function warmArt(w) {
-  for (const u of w.units) if (u.def.art) { const sizeU = u.vr * 220 / (u.def.headR || headR(u.kind)); getRig(u.def.art, sizeU * view.scale * view.dpr * 1.04, sizeU * bigOf(u)); }
+  for (const u of w.units) if (u.def.art) { const sizeU = u.vr * 220 / (u.def.headR || headR(u.kind)); getRig(artOf(u), sizeU * view.scale * view.dpr * 1.04, sizeU * bigOf(u)); }
   // round 15 (lane E): and what the party's heroes can call up or put down (their summons are art now), so a totem's
   // rise out of the floor isn't missed while its picture renders
   for (const u of w.units) { const F = HEROES[u.kind] && HEROES[u.kind].forms; if (F) for (const a of F) getRig(a, u.vr * 220 / 56 * view.scale * view.dpr * 1.04, u.vr * 220 / 56); } // (a form he can take: the Warlock's demon)
@@ -789,7 +790,7 @@ const isOurs = (u) => !!(u.summon && u.team === 'hero' && !u.ethereal && !u.part
 function drawPartsUnit(ctx, u, w) {
   const X = ART2[u.kind]; // round 15 (lane E): what a summon's code drawing did that its picture doesn't (looks2.js, fx2.js)
   if (X && u.bornT == null) u.bornT = w.time; // (when it was first drawn, whether or not its picture is ready yet: the totem rises from then)
-  const url = (X && X.art && X.art(u)) || u.def.art;
+  const url = (X && X.art && X.art(u)) || artOf(u); // (round 20, lane tint20: artOf, its own colours)
   const sizeU = u.vr * 220 / (u.def.headR || headR(u.kind)); // def.headR: the head's radius in the art's SVG units
   const set = getRig(url, sizeU * view.scale * view.dpr * 1.04, sizeU * bigOf(u)); // (round 19, lane outline19: sizeU, so the outline is OUTLINE whatever its size)
   if (set && X && X.under) X.under(ctx, u, w);

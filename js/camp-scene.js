@@ -11,6 +11,7 @@
 import { HEROES, HERO_IDS } from './heroes.js';
 import { DEFS } from './units.js';
 import { getRig, drawRig, poseFor, LIMP } from './parts.js';
+import { heroArtUrl } from './tint.js'; // (round 20, lane tint20: the heroes at the fire in their own colours)
 import { headR } from './sprites.js';
 import { INK, OUTLINE, OUTLINES, OLKEY, inkFor } from './util.js'; // (round 19, lane looks19: OLKEY, inkFor)
 import * as P from './progress.js';
@@ -462,7 +463,7 @@ export function makeScene(canvas, api) {
     const looked = mode === 'focus' && focus && focus.type === 'hero' && focus.id === f.id;
     const fine = looked || (mode === 'fire' && (f.state === 'sit' || f.goalKind === 'sit'));
     // (asked for at the zoom the camera is heading to, not each size it passes through on the way)
-    const set = getRig(def.art, sizeU * (fine ? want.k : Math.min(want.k, s0 * 1.25)) * dpr * 1.04, sizeU * OUTLINE / CAMP_LINE); if (!set) return;
+    const set = getRig(heroArtUrl(f.id || id, def.art), sizeU * (fine ? want.k : Math.min(want.k, s0 * 1.25)) * dpr * 1.04, sizeU * OUTLINE / CAMP_LINE); if (!set) return;
     const lying = f.state === 'rest';
     const pose = lying ? LIMP : poseFor(fu, {}, 1 / 60);
     g.save(); g.translate(fx, fy);
