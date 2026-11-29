@@ -2,6 +2,7 @@
 // No state of its own.
 import { uiArt } from './sprites.js'; // round 19 (lane outline19): pictures in pages get their outline here
 import { HEROES } from './heroes.js';
+import { heroArtUrl } from './tint.js'; // (round 20, lane tint20: a hero's face in its own colours)
 import { uiIcon } from './icons.js'; // round 19 (icons-misc lane): painted UI pictures behind the icon switch
 
 const svg = (d, extra = '') => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ${extra}>${d}</svg>`;
@@ -44,7 +45,7 @@ export const roman = (n) => ['', 'I', 'II', 'III', 'IV', 'V', 'VI'][n] || String
 export const mmss = (ms) => { const s = Math.ceil(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 export const face = (id, size, extra = '') => {
   const h = HEROES[id];
-  return `<span class="face" style="width:${size}px;height:${size}px;--rc:${ROLE_COL[h.role]}" ${extra}><img src="${uiArt(h.portrait || h.art)}" alt=""></span>`;
+  return `<span class="face" style="width:${size}px;height:${size}px;--rc:${ROLE_COL[h.role]}" ${extra}><img src="${uiArt(heroArtUrl(id, h.portrait || h.art))}" alt=""></span>`; // (round 20, lane tint20: heroArtUrl, its own colours)
 };
 // A theme's colours for its little pictures (palettes give [light, dark] pairs).
 export function themeColors(t) {

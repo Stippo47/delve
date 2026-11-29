@@ -54,15 +54,18 @@ const spend = !args.includes('--nospend'); // (round 15, lane E: see the header)
 // progress.js autoSpend, as runs.mjs buildSave does
 const SPEND = `async (s, ids) => { const P = await import('./js/progress.js'); for (const id of ids) { const h = s.heroes[id]; if (!h) continue; h.points = Math.max(0, P.START_POINTS + h.level - 1 - P.spentPoints(s, id)); P.autoSpend(s, id); } }`;
 if (battle) {
-  await page.evaluate(async ([b, arena, nodes, spend, SPEND]) => {
-    const parse = (s) => s.split(',').filter(Boolean).map((x) => { const [kn, rank] = x.split('@'), [k, n] = kn.split('*'); return { k, n: +n || 1, rank: +rank || 0 }; });
+  await page.evaluate(async ([b, arena, nodes, spend, SPEND, teams]) => {
+    // (round 20, lane tint20: kind*count@rank~colours, colours 'red' (both equipment colours) or 'pri=red+sec=gold+hair=blonde+skin=deep': js/tint.js)
+    const tintOf = (t) => (!t ? undefined : t.includes('=') ? Object.fromEntries(t.split('+').map((p) => p.split('='))) : t);
+    const parse = (s) => s.split(',').filter(Boolean).map((x) => { const [x0, tint] = x.split('~'), [kn, rank] = x0.split('@'), [k, n] = kn.split('*'); return { k, n: +n || 1, rank: +rank || 0, ...(tint ? { tint: tintOf(tint) } : {}) }; });
     const [red, blue] = b.split('|');
     GAME.save.cheat = true;
     const named = new Set();
     for (const part of (nodes || '').split(',').filter(Boolean)) { const [h, list] = part.split(':'); if (GAME.save.heroes[h]) { GAME.save.heroes[h].nodes = Object.fromEntries(list.split('+').map((n) => [n, 1])); named.add(h); } }
     if (spend) { const ids = [...new Set([...parse(red), ...parse(blue)].map((s) => s.k))].filter((k) => GAME.save.heroes[k] && !named.has(k)); for (const k of ids) GAME.save.heroes[k].owned = true; await (0, eval)(SPEND)(GAME.save, ids); }
-    GAME.record(true); GAME.startBattle({ arena, a: parse(blue), b: parse(red) });
-  }, [battle, opt('arena', 'crypt'), opt('nodes', ''), spend, SPEND]);
+    const [tr, tb] = (teams || '').split(','); // (round 20, lane tint20: --teams red,blue: every hero on Red, then on Blue, in those colours)
+    GAME.record(true); GAME.startBattle({ arena, a: parse(blue), b: parse(red), ...(teams ? { tints: { a: tintOf(tb), b: tintOf(tr) } } : {}) });
+  }, [battle, opt('arena', 'crypt'), opt('nodes', ''), spend, SPEND, opt('teams', '')]);
 } else if (args.includes('--convoy')) {
   // --convoy [--party paladin,archer,cleric] [--level 5] [--stretch 0-2] [--lands wildwood,warren]: the wagon mode
   // (js/convoy.js); at a roadside camp it shops as convoys.mjs does (or buys --pick repair|potion|trinket|sellsword first)

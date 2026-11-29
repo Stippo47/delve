@@ -23,6 +23,7 @@ import {
   stun, heal as simHeal, addBuff, fx, zone as simZone, cleanse, wallRect, offFloor, taunt,
 } from './sim.js';
 import { lineClear } from './path.js';
+import { AG, aimedStrike } from './agile.js'; // (round 20, lane agile20)
 import { dash } from './dashes.js'; // round 18 (lane dash18): the six dashes
 import { threatened, attackers } from './threat.js'; // round 16 fixes: what is about to land on a unit, who is on it
 import { cue } from './sfx.js';
@@ -553,8 +554,10 @@ export const ABILITIES = {
     score: (w, u, t) => (t && dist(u.x, u.y, t.x, t.y) < 260 && !blocked(w, u.x, u.y, t.x, t.y) ? 0.35 + (isUndead(t) ? 0.3 : 0) : 0),
     use(w, u, t, tier) {
       cast(u, 'cast', 0.45);
+      const blow = (e) => hurt(w, e, dmgOf(u, tier >= 2 ? 2.8 : 2) * (tier >= 3 && isUndead(e) ? 3 : 1), u, { noDodge: true, stagger: 50, radiance: 35, omni: true });
+      if (AG.lob) { aimedStrike(w, u, t.x, t.y, 34, 0.42, (x, y, hit) => { fx(w, { type: 'pillar', x, y, r: 30, kind: 'holy', max: 0.45 }); hit.slice(0, 1).forEach(blow); }); return; } // (round 20, lane agile20: the light comes down where she called it, a beat later: out of it in time, it misses)
       fx(w, { type: 'pillar', x: t.x, y: t.y, r: 30, kind: 'holy', max: 0.45 });
-      hurt(w, t, dmgOf(u, tier >= 2 ? 2.8 : 2) * (tier >= 3 && isUndead(t) ? 3 : 1), u, { noDodge: true, stagger: 50, radiance: 35, omni: true });
+      blow(t);
     },
   },
   // ----- Bard
