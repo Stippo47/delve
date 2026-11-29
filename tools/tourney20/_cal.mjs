@@ -1,3 +1,5 @@
+// Calibration (round 20, tourney20): a Paladin (and an ally) against candidate pressures; seconds until the Paladin falls.
+//   node tools/tourney20/_cal.mjs "boneKing;rattler:8:1" none,cleric,druid [hpMul]
 import { fight } from './lib.mjs';
 const cands = process.argv[2].split(';');
 const allies = (process.argv[3]||'none,cleric,druid,bard').split(',');

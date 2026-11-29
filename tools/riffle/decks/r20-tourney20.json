@@ -1,0 +1,84 @@
+{
+  "title": "Round 20: tournaments and role tests",
+  "topic": "balance",
+  "stack": "r20",
+  "cards": [
+    {
+      "id": "report",
+      "kind": "report",
+      "rarity": "epic",
+      "title": "Tournaments: who's best",
+      "text": "55,000 fights on 0.45.0, all 60 heroes: 1v1 at tiers I-III, 2v2 with Paladins, groups, bosses, 16 role tests.",
+      "why": "Your ask: the best heroes, and the same kind of hero tested in the same situation. Nothing in the game was changed. The same run can be repeated on any later version with one command.",
+      "details": "Best over all brackets: Digger 84%, Javelin Huntress 81%, Crossbowman 81%, Shade 80%, Monk 79%. Worst: Valkyrie 5%, Griffon 14%, Bard 17%, Tower 21%, Druid 21%.\n\nCups (top 16, best of 7): tier I and II won by the Shade, tier III by the Telekinetic over the Mob, 4-3.\n\nFull tables: docs/tourney20.md, and a page with sortable tables: docs/tourney20/index.html.",
+      "videos": ["../../../docs/clips/tourney20/cup3-final-game7-mob-v-telekinetic.mp4"],
+      "parts": [
+        {
+          "id": "final",
+          "title": "Tier III final",
+          "text": "The Mob against the Telekinetic, 4-3 to the Telekinetic. Each game is one-sided, but which way flips. The decider: the beams pin the four peasants one at a time.",
+          "videos": ["../../../docs/clips/tourney20/cup3-final-game7-mob-v-telekinetic.mp4"]
+        },
+        {
+          "id": "healer",
+          "title": "Best healer",
+          "text": "A Paladin against the Bone King and two Mace Skeletons that never die. Alone he falls at 29 s. With the Clockmaker he is still up at 4 minutes in 7 of 8 fights. Cleric: 119 s.",
+          "videos": ["../../../docs/clips/tourney20/heal-court-paladin-alone.mp4", "../../../docs/clips/tourney20/heal-court-clockmaker-4x.mp4"]
+        },
+        {
+          "id": "healers-more",
+          "title": "Healers, other fights",
+          "text": "The Clockmaker is also best against a swarm and against heavy hitters (never lets the Paladin fall). The Shaman is best against poison. Chef, Beekeeper and Druid are near the bottom every time."
+        },
+        {
+          "id": "tanks",
+          "title": "Tanks",
+          "text": "Old Guard stands longest alone (189 s; the next tank 116) and guards an Archer best. Griffon takes the most blows for a party (94%) but is the weakest tank at everything else."
+        },
+        {
+          "id": "damage",
+          "title": "Casters and damage",
+          "text": "Clearing a pack: Pyromancer fastest of the casters (16 s). One big foe: Telekinetic. Samurai and a Paladin kill a major Golem in 10 s; the next hero takes 32 s, the Paladin alone can't in 4 minutes."
+        },
+        {
+          "id": "skirm",
+          "title": "Skirmishers",
+          "text": "Reaching the back line: Jester and Bandit (20 s), Twinfang far behind (53 s). Surviving a dive: Shade 135 s, the others 18-75."
+        },
+        {
+          "id": "dead",
+          "title": "Dead heroes",
+          "text": "Valkyrie wins almost nothing anywhere (0% in 1v1 at tiers II and III). Griffon, Bard, Druid and Shaman are next. Necromancer is the weakest caster in every damage test."
+        },
+        {
+          "id": "strong",
+          "title": "Too strong",
+          "text": "Clockmaker (best healer, lifts a party from 0% to 94%, beats three majors alone 98%). Digger and Telekinetic at tier III (95-96% in 1v1 and 2v2). Every tier III hero beats most bosses alone."
+        },
+        {
+          "id": "bugs",
+          "title": "Two bugs found",
+          "text": "Shaman against Warlock or Seer can lock the game in an endless loop (14 fights crashed). A foe's wind-up mark can stop part of a frame drawing. Causes and fixes noted for the lead."
+        }
+      ]
+    },
+    {
+      "id": "clockmaker",
+      "kind": "question",
+      "rarity": "rare",
+      "title": "Clockmaker too strong?",
+      "text": "The Clockmaker is the best healer by far and lifts any party more than any other hero. Trim him?",
+      "why": "He keeps a Paladin standing 4 minutes where the Cleric manages 2, with little healing: Rewind and Stop the Clock undo and freeze damage. The misses and agility change this round may shift it, so the tournament will be re-run on it first.",
+      "pick": "Wait for the re-run on the new hit-and-miss version, then trim Rewind or Stop the Clock if he is still on top."
+    },
+    {
+      "id": "valkyrie",
+      "kind": "question",
+      "rarity": "rare",
+      "title": "Valkyrie is dead",
+      "text": "Valkyrie wins 0-6% in every bracket. Her revive goes off once in eight fights. Rework her?",
+      "why": "Since round 13 she is a support, but in these fights she lifts no one: her revive needs a fallen friend first. Raising her numbers alone would only make a weak fighter a little less weak.",
+      "pick": "Give her a support ability that works every fight (a shield or rally), keep the revive as her big moment."
+    }
+  ]
+}

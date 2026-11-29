@@ -31,6 +31,7 @@ const H = await imp('js/heroes.js');
 const ST = await imp('js/stats.js');
 export const { HEROES, HERO_IDS, ROLE_TUNE } = H;
 export const DEFS = (await imp('js/units.js')).DEFS;
+export const ABILITIES = (await imp('js/kits.js')).ABILITIES || {};
 export const homeOf = B.homeOf;
 export function version() { try { return /VERSION = '([^']+)'/.exec(readFileSync(resolve(ROOT, 'sw.js'), 'utf8'))[1]; } catch { return '?'; } }
 const DT = 1 / 60;

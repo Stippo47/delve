@@ -44,7 +44,7 @@ for (const [id, P] of Object.entries(PRESSURES)) TESTS.push({
   q: `Which healer keeps a Paladin alive longest against ${P.name}?`,
   how: `A tier III Paladin and the hero against ${P.name}, the foes given 5x health and healed back to full below half, so they are never finished; seconds until the Paladin first goes down (240 = never). A Paladin alone falls first.`,
   spec: (h, seed) => ({ a: [hero('paladin'), hero(h)], b: S(P.b), seed, endless: 'b', stop: { s: 'a', st: 0 } }),
-  measure: (r) => ({ score: firstDown(r, 'a', 0), heal: unit(r, 'a', 1).heal, self: firstDown(r, 'a', 1) }),
+  measure: (r) => ({ score: firstDown(r, 'a', 0), heal: unit(r, 'a', 1).heal }),
   base: { label: 'Paladin alone', spec: (seed) => ({ a: [hero('paladin')], b: S(P.b), seed, endless: 'b', stop: { s: 'a', st: 0 } }), measure: (r) => ({ score: firstDown(r, 'a', 0) }) },
 });
 TESTS.push(

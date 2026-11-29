@@ -1,3 +1,5 @@
+// Calibration: a sample of heroes (tier TIER, default 3) with optional fixed allies against candidate foe groups; win rates.
+//   TIER=2 node tools/tourney20/_calg.mjs "golem:1:2;jackal:2:2" [paladin,archer]
 import { fight } from './lib.mjs';
 const heroes='paladin,archer,pyromancer,cleric,twinfang,berserker,storm,necromancer,bard,shade,monk,engineer'.split(',');
 const pre=process.argv[3]?process.argv[3].split(','):[];

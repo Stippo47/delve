@@ -1,3 +1,5 @@
+// Calibration: every role test on a sample of 15 heroes, 3 seeds each (a quick look at each test's spread).
+//   node tools/tourney20/_calt.mjs [test ids]
 import { fight } from './lib.mjs';
 import { TESTS } from './events.mjs';
 import { seedOf } from './lib.mjs';

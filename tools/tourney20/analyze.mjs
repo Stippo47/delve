@@ -1,5 +1,5 @@
 // Round 20, lane tourney20: turning run.mjs's fights into tables. Pure functions over the results JSON.
-import { HEROES } from './lib.mjs';
+import { HEROES, ABILITIES } from './lib.mjs';
 import { TESTS, TEST, GROUPS, BOSSES } from './events.mjs';
 export const nameOf = (k) => (HEROES[k] ? HEROES[k].name : k);
 export const roleOf = (k) => (HEROES[k] ? HEROES[k].role : '?');
@@ -58,7 +58,7 @@ export function testTable(OUT, id) {
   for (const [k, , w, m, t, up, lead, me, fd] of OUT.fights[id] || []) {
     const r = H[k] || (H[k] = { k, scores: [], extra: {}, foesDone: 0 });
     r.scores.push(me.score); r.foesDone += fd || 0;
-    for (const [x, v] of Object.entries(me)) if (x !== 'score' && v != null) (r.extra[x] || (r.extra[x] = [])).push(v);
+    for (const [x, v] of Object.entries(me)) if (x !== 'score' && x !== 'self' && v != null) (r.extra[x] || (r.extra[x] = [])).push(v);
   }
   const base = H._base ? { score: mean(H._base.scores), se: se(H._base.scores), extra: Object.fromEntries(Object.entries(H._base.extra).map(([x, v]) => [x, mean(v)])) } : null;
   delete H._base;
@@ -78,7 +78,7 @@ export function abilityUse(OUT, evs) {
     const dmg = Object.values(src).reduce((a, b) => a + b, 0), heal = Object.values(hsrc).reduce((a, b) => a + b, 0);
     for (const ab of HEROES[k].abilities) {
       const id = ab.id, d = src['ab:' + id] || 0, h = hsrc['ab:' + id] || 0;
-      out.push({ k, hero: nameOf(k), id, name: ab.name, fights: n, perFight: n ? (casts[id] || 0) / n : 0, dmgShare: dmg ? d / dmg : 0, healShare: heal ? h / heal : 0 });
+      out.push({ k, hero: nameOf(k), id, name: ab.name, passive: !!(ABILITIES[id] && ABILITIES[id].passiveTier), fights: n, perFight: n ? (casts[id] || 0) / n : 0, dmgShare: dmg ? d / dmg : 0, healShare: heal ? h / heal : 0 });
     }
   }
   return out;
@@ -88,8 +88,9 @@ export function abilityUse(OUT, evs) {
 export function videoPicks(OUT, ev, table) {
   const rank = Object.fromEntries(table.map((r) => [r.k, r.rank]));
   const P = pairs(OUT, ev).map((P) => ({ ...P, wr: P.wp / P.n, absM: mean(P.margins.map(Math.abs)), lead: P.lead / P.n, t: P.t / P.n, gap: rank[P.p] - rank[P.q] }));
-  const close = P.filter((x) => x.wr >= 0.34 && x.wr <= 0.66 && x.t > 20).sort((x, y) => x.absM - y.absM).slice(0, 12);
-  const swingy = P.filter((x) => x.t > 15).sort((x, y) => y.lead - x.lead || x.absM - y.absM).slice(0, 12);
+  const ok = (x) => x.up / x.n < 0.34; // (mostly fights that ran out of time: a stand-off, dull to watch)
+  const close = P.filter((x) => ok(x) && x.wr >= 0.34 && x.wr <= 0.66 && x.t > 20).sort((x, y) => x.absM - y.absM).slice(0, 12);
+  const swingy = P.filter((x) => ok(x) && x.t > 15).sort((x, y) => y.lead - x.lead || x.absM - y.absM).slice(0, 12);
   const upsets = P.map((x) => { const under = x.gap > 0 ? x.p : x.q, over = under === x.p ? x.q : x.p, uw = under === x.p ? x.wr : 1 - x.wr; return { ...x, under, over, uw, gapAbs: Math.abs(x.gap) }; })
     .filter((x) => x.uw >= 0.66 && x.gapAbs >= 20).sort((x, y) => y.gapAbs * y.uw - x.gapAbs * x.uw).slice(0, 12);
   return { close, swingy, upsets };

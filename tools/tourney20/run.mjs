@@ -30,7 +30,8 @@ const J = jobs({ quick, only, heroes: heroList });
 // heavy fights first (more units), so the threads finish together
 const weight = (j) => (j.spec.a.length + j.spec.b.reduce((n, s) => n + (s.n || 1), 0)) * (j.spec.endless ? 2 : 1);
 J.sort((p, q) => weight(q) - weight(p));
-console.error(`${J.length} fights on ${nJobs} threads -> ${outFile}`);
+const shown = `docs/tourney20/data/${label}.json`; // (no folder names in the log)
+console.error(`${J.length} fights on ${nJobs} threads -> ${shown}`);
 
 const OUT = { label, version: version(), date: new Date().toISOString(), quick, heroes: heroList, fights: {}, work: {}, problems: [] };
 // work[ev][kind]: the tested hero's casts per ability, damage and healing by source, summed over its fights
@@ -93,6 +94,6 @@ for (const t of [1, 2, 3]) {
 }
 
 writeFileSync(outFile, JSON.stringify(OUT));
-console.error(`-> ${outFile}`);
+console.error(`-> ${shown}`);
 const { report } = await import('./report.mjs');
 report(label, opt('compare', null));

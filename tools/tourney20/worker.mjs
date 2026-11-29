@@ -15,7 +15,7 @@ parentPort.on('message', (batch) => {
   const out = [];
   for (const job of batch) {
     let r, err = null;
-    try { r = fight({ ...job.spec, sources: true }); } catch (e) { err = String(e && e.stack || e).split('\n').slice(0, 3).join(' / '); }
+    try { r = fight({ ...job.spec, sources: true }); } catch (e) { err = String(e && e.stack || e).split('\n').slice(0, 3).join(' / ').replace(/\(?file:\/\/\/[^) ]*?\/(js|tools)\//g, '$1/'); } // (no folder names in the results)
     if (err) { out.push({ ev: job.ev, key: job.key, s: job.s, err }); continue; }
     const T = TEST[job.ev];
     let m = null;

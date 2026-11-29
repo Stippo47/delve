@@ -28,20 +28,38 @@ const page = await ctx.newPage(); const errors = []; page.on('pageerror', (e) =>
 for (let i = 0; ; i++) { try { if (i) await page.reload(); else await page.goto(`http://localhost:${port}/?seed=1`); await page.waitForFunction(() => window.GAME && GAME.state === 'camp' && GAME.ready, null, { timeout: 30000, polling: 200 }); break; } catch (e) { if (i >= 4) throw e; } }
 await page.evaluate(async ([setup, seed, endless]) => {
   GAME.save.cheat = true;
+  // (film only, not the game: render.js's windup mark can ask for a negative corner radius and dot radius when a wind-up runs past its
+  // length, e.g. under the Clockmaker's slowed time, and the canvas throws; reported in docs/tourney20.md)
+  const rr = CanvasRenderingContext2D.prototype.roundRect;
+  CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) { return rr.call(this, x, y, Math.max(0, w), Math.max(0, h), typeof r === 'number' ? Math.max(0, r) : r); };
+  const arc = CanvasRenderingContext2D.prototype.arc;
+  CanvasRenderingContext2D.prototype.arc = function (x, y, r, a0, a1, ccw) { return arc.call(this, x, y, Math.max(0, r), a0, a1, ccw); };
   (await import('./js/util.js')).setSeed(seed >>> 0);
   GAME.record(true); GAME.startBattle(setup);
   const run = GAME.run;
   if (endless) for (const u of run.sides[endless]) { u.maxHp = Math.round(u.maxHp * 5); u.hp = u.maxHp; }
-  window.__t20 = { endless, downs: {} };
+  // The game steps the fight itself (GAME.recFrame, 1/60 s steps, as the tournament did); the drawing after the steps
+  // rolls dice too, so the fight's dice are taken aside when the drawing starts (w.drawBodies is the first thing drawn)
+  // and put back before the next frame's steps: the filmed fight is the one the tournament played.
+  const U = await import('./js/util.js');
+  const T = window.__t20 = { U, dice: U.getSeed(), endless };
+  const w = run.world, drawBodies = w.drawBodies;
+  w.drawBodies = (ctx) => { if (T.take) { T.dice = U.getSeed(); T.take = false; } return drawBodies(ctx, w); };
+  // the never-finished foes are refilled once a step, where battle.js sets w.stale (after the step, before the end check)
+  if (endless) { let st = false; Object.defineProperty(w, 'stale', { get: () => st, set: (v) => { st = v; for (const u of run.sides[endless]) if (!u.dead && !u.downed && u.hp < u.maxHp * 0.5) u.hp = u.maxHp; } }); }
 }, [setup, seed, endless]);
-if (opt('zoom')) await page.evaluate(async (z) => { (await import('./js/render.js')).setZoom(+z); }, opt('zoom'));
+await page.evaluate(async (z) => { (await import('./js/render.js')).setZoom(+z); }, opt('zoom', '0.85'));
 let stopAt = null; const n = Math.round(secs * fps / speed);
 let i = 0;
 for (; i < n; i++) {
   const st = await page.evaluate(([dt, until]) => {
     const run = GAME.run, T = window.__t20;
-    if (T.endless) for (const u of run.sides[T.endless]) if (!u.dead && !u.downed && u.hp < u.maxHp * 0.5) u.hp = u.maxHp;
+    T.U.setSeed(T.dice); T.take = true;
     GAME.recFrame(dt);
+    if (T.take) T.dice = T.U.getSeed(); // (nothing drawn: keep the dice as the steps left them)
+    // the camera on the middle of whoever is still fighting
+    const live = run.world.units.filter((u) => !u.dead && !u.downed && run.sides.a.concat(run.sides.b).includes(u));
+    if (live.length) { const c = run.world._cam || (run.world._cam = { x: live[0].x, y: live[0].y }); const mx = live.reduce((a, u) => a + u.x, 0) / live.length, my = live.reduce((a, u) => a + u.y, 0) / live.length; c.x += (mx - c.x) * 0.1; c.y += (my - c.y) * 0.1; run.world.camAt = c; }
     let hit = false;
     if (until) { const [, s, st] = until.split(':'); const key = run.setup[s][+st]; const us = run.sides[s].filter((u) => u.kind === key.k); if (us.some((u) => u.downed || u.dead)) hit = true; }
     return { t: run.t, phase: run.phase, hit, winner: run.winner };

@@ -7,6 +7,7 @@ import { pathToFileURL } from 'node:url';
 import { ROOT } from './lib.mjs';
 import { rankDuel, rankVs, testTable, abilityUse, videoPicks, nameOf, roleOf, TESTS, GROUPS, BOSSES } from './analyze.mjs';
 
+export const XL = { heal: 'healing done', share: 'share taken', win: 'win', margin: 'margin', time: 'seconds', dmg: 'damage' };
 const pct = (x) => (x == null || Number.isNaN(x) ? '' : Math.round(100 * x) + '%');
 const f1 = (x) => (x == null || Number.isNaN(x) ? '' : (Math.round(x * 10) / 10).toString());
 const f2 = (x) => (x == null || Number.isNaN(x) ? '' : x.toFixed(2));
@@ -49,17 +50,18 @@ export function markdown(S) {
     L.push(`## ${R.group}: ${R.q}`, '', R.how, '');
     if (R.base) L.push(`Baseline (${TESTS.find((t) => t.id === R.id).base.label}): ${score(R, R.base.score)}.`, '');
     const extras = [...new Set(R.list.flatMap((r) => Object.keys(r.extra)))];
-    const head = (rows, label) => { L.push(`${label}`, '', '| # | Hero | Role | Score | ± | ' + extras.join(' | ') + (extras.length ? ' |' : ''), '|---|---|---|---|---|' + extras.map(() => '---|').join('')); for (const r of rows) L.push(`| ${r.rank} | ${r.name} | ${r.role} | ${score(R, r.score)} | ${R.unit === 's' || R.unit === '%' ? Math.round(r.se) : Math.round(r.se)} | ` + extras.map((x) => (x === 'share' ? pct(r.extra[x]) : x === 'win' ? pct(r.extra[x]) : x === 'margin' ? f2(r.extra[x]) : Math.round(r.extra[x] || 0))).join(' | ') + (extras.length ? ' |' : '')); L.push(''); };
+    const head = (rows, label) => { L.push(`${label}`, '', '| # | Hero | Role | Score | ± | ' + extras.map((x) => XL[x] || x).join(' | ') + (extras.length ? ' |' : ''), '|---|---|---|---|---|' + extras.map(() => '---|').join('')); for (const r of rows) L.push(`| ${r.rank} | ${r.name} | ${r.role} | ${score(R, r.score)} | ${R.unit === 's' || R.unit === '%' ? Math.round(r.se) : Math.round(r.se)} | ` + extras.map((x) => (x === 'share' ? pct(r.extra[x]) : x === 'win' ? pct(r.extra[x]) : x === 'margin' ? f2(r.extra[x]) : Math.round(r.extra[x] || 0))).join(' | ') + (extras.length ? ' |' : '')); L.push(''); };
     head(R.list.filter((r) => r.role === R.role), `The ${R.role}s:`);
     head(R.list.slice(0, 10), 'Best ten of all heroes:');
     const fd = R.list.reduce((a, r) => a + (r.foesDone || 0), 0); if (fd) L.push(`(${fd} fights where the never-finished foes were finished after all; counted as held out to 240 s.)`, '');
   }
   L.push('## Abilities', '', 'Casts per fight over every bracket and test the hero played as the tested hero, and the ability\'s share of the hero\'s own damage and healing.', '');
-  const never = S.abilities.filter((a) => a.perFight === 0), rare = S.abilities.filter((a) => a.perFight > 0 && a.perFight < 0.15);
+  const never = S.abilities.filter((a) => !a.passive && a.perFight === 0), rare = S.abilities.filter((a) => !a.passive && a.perFight > 0 && a.perFight < 0.15);
+  L.push('Passive abilities (they work through a hook, not a cast, so casts are not counted for them): ' + S.abilities.filter((a) => a.passive).map((a) => `${a.hero}'s ${a.name}`).join(', ') + '.', '');
   L.push('Never cast: ' + (never.length ? never.map((a) => `${a.hero}'s ${a.name}`).join(', ') : 'none') + '.', '');
   L.push('Cast less than once in seven fights: ' + (rare.length ? rare.map((a) => `${a.hero}'s ${a.name} (${f2(a.perFight)})`).join(', ') : 'none') + '.', '');
   L.push('| Hero | Ability | Casts a fight | Damage share | Healing share |', '|---|---|---|---|---|');
-  for (const a of S.abilities) L.push(`| ${a.hero} | ${a.name} | ${f2(a.perFight)} | ${pct(a.dmgShare)} | ${pct(a.healShare)} |`);
+  for (const a of S.abilities) L.push(`| ${a.hero} | ${a.name} | ${a.passive ? 'passive' : f2(a.perFight)} | ${pct(a.dmgShare)} | ${pct(a.healShare)} |`);
   L.push('');
   for (const [ev, V] of Object.entries(S.videos)) {
     L.push(`## Matchups worth filming (${TITLE[ev]})`, '');
@@ -113,11 +115,11 @@ function show(id){[...nav.children].forEach(b=>b.classList.toggle('on',b.dataset
   card.innerHTML='<div class="q">'+R.q+'</div><div class="how">'+R.how+(R.base?' Baseline: '+sc(R.base.score)+'.':'')+' Highlighted: the '+R.role+'s.</div>';
   const ex=[...new Set(R.list.flatMap(r=>Object.keys(r.extra)))];const max=Math.max(...R.list.map(r=>Math.abs(r.score)));
   const cols=[{h:'#',v:r=>r.rank},{h:'In role',v:r=>r.roleRank??null,f:r=>r.roleRank??''},{h:'Hero',v:r=>r.name},{h:'Role',v:r=>r.role},{h:'Score',v:r=>r.score,f:r=>sc(r.score)+bar(Math.abs(r.score),max)},{h:'±',v:r=>r.se,f:r=>Math.round(r.se)}];
-  for(const x of ex)cols.push({h:x,v:r=>r.extra[x],f:r=>x==='share'||x==='win'?pct(r.extra[x]):x==='margin'?f2(r.extra[x]):Math.round(r.extra[x]??0)});
+  const XL=${JSON.stringify({ heal: 'healing done', share: 'share taken', win: 'win', margin: 'margin', time: 'seconds', dmg: 'damage' })};for(const x of ex)cols.push({h:XL[x]||x,v:r=>r.extra[x],f:r=>x==='share'||x==='win'?pct(r.extra[x]):x==='margin'?f2(r.extra[x]):Math.round(r.extra[x]??0)});
   if(R.list.some(r=>r.was!=null))cols.push({h:'Was',v:r=>r.was,f:r=>sc(r.was)});
   card.appendChild(table(cols,R.list,r=>r.role===R.role));
  } else if(id==='abilities'){card.innerHTML='<div class="q">Every ability</div><div class="how">Casts per fight over every bracket and test, and its share of the hero\\'s own damage and healing. Sort by casts to find the ones that never go off.</div>';
-  card.appendChild(table([{h:'Hero',v:r=>r.hero},{h:'Ability',v:r=>r.name},{h:'Casts a fight',v:r=>r.perFight,f:r=>f2(r.perFight)},{h:'Damage share',v:r=>r.dmgShare,f:r=>pct(r.dmgShare)},{h:'Healing share',v:r=>r.healShare,f:r=>pct(r.healShare)},{h:'Fights',v:r=>r.fights}],S.abilities));
+  card.appendChild(table([{h:'Hero',v:r=>r.hero},{h:'Ability',v:r=>r.name},{h:'Casts a fight',v:r=>r.passive?null:r.perFight,f:r=>r.passive?'passive':f2(r.perFight)},{h:'Damage share',v:r=>r.dmgShare,f:r=>pct(r.dmgShare)},{h:'Healing share',v:r=>r.healShare,f:r=>pct(r.healShare)},{h:'Fights',v:r=>r.fights}],S.abilities));
  } else if(id==='videos'){card.innerHTML='<div class="q">Matchups worth filming</div><div class="how">Close: an even split and small margins. Swingy: the health lead changes hands most. Upsets: a hero 20+ places lower winning two in three or more.</div>';
   for(const [ev,V] of Object.entries(S.videos)){const c=document.createElement('div');c.className='card';c.innerHTML='<div class="q">'+T[ev]+'</div>';
    c.appendChild(document.createTextNode('Close'));c.appendChild(table([{h:'Pair',v:x=>x.p+' v '+x.q},{h:'First wins',v:x=>x.wr,f:x=>pct(x.wr)},{h:'Margin',v:x=>x.absM,f:x=>f2(x.absM)},{h:'Seconds',v:x=>x.t,f:x=>Math.round(x.t)}],V.close));
