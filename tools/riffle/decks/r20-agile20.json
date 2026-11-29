@@ -1,0 +1,33 @@
+{
+ "title": "Misses and quicker feet",
+ "topic": "balance",
+ "stack": "r20",
+ "order": 2,
+ "cards": [
+  {
+   "id": "report",
+   "kind": "report",
+   "rarity": "rare",
+   "title": "Blows can miss now",
+   "text": "Swings wind up, shots can be dodged, aimed spells land on the spot. Hits hit harder, fights are shorter.",
+   "why": "You asked for a shorter time to kill for hits that land, more agile units, and attacks and abilities that miss. The misses come from what you see, not hidden dice. Mark any part that looks off. All of it can be turned off with ?agile=0 to compare.",
+   "videos": ["../../../docs/clips/agile20/busy-after.mp4"],
+   "parts": [
+    { "id": "melee", "title": "A swing that whiffs", "text": "Each blow winds up and commits. Step out in time and it cuts air. At 3.9 s the orc swings at nobody.", "videos": ["../../../docs/clips/agile20/melee-whiff.mp4"] },
+    { "id": "shots", "title": "Arrows that go past", "text": "Shots hit the drawn body only, not always led. At 1.6 to 2.4 s most of the fan flies past the archer.", "videos": ["../../../docs/clips/agile20/archer-duel.mp4", "../../../docs/clips/agile20/archer-duel-before.mp4"] },
+    { "id": "area", "title": "Smite lands on the spot", "text": "A gold circle where she aimed, the light falls 0.4 s later. At 2.3 to 2.8 s the Twinfang walks out of it.", "videos": ["../../../docs/clips/agile20/area-aimed.mp4"] },
+    { "id": "feet", "title": "Side-steps and drifting", "text": "Units step out of what's coming and drift round their foe between blows. Same fight before and after.", "videos": ["../../../docs/clips/agile20/busy-before.mp4", "../../../docs/clips/agile20/busy-after.mp4"] },
+    { "id": "numbers", "title": "Shorter fights", "text": "Duels: melee lands 75% (was 99%), shots 60% (was 88%). Hits do 1.6x. Fights 20 to 25% shorter." }
+   ]
+  },
+  {
+   "id": "more-aimed",
+   "kind": "question",
+   "rarity": "uncommon",
+   "title": "Aim more abilities?",
+   "text": "Only Smite became an aimed strike. Other spells that lock onto one foe still always land. Turn more of them?",
+   "why": "Abilities landed 80% before, 69% now, mostly from shots and lobs that can be dodged. Spells that hit one foe at once (beams, bolts placed on them) can't miss yet. Each one turned is a small change of its own and a look to check.",
+   "pick": "Yes, the five most used locked-on spells next, each with a floor circle a beat before it lands, like Smite."
+  }
+ ]
+}

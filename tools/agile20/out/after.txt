@@ -1,0 +1,9 @@
+settings (default)
+melee blows landed: heroes 82.6% of 9239, foes 60.4% of 8238
+shots landed:       heroes 74.0% of 14475, foes 52.6% of 1599
+by set: duel melee 74.7% of 1413, shots 59.8% of 2254; pair melee 74.9% of 3146, shots 61.7% of 5846; crowds melee 71.2% of 12918, shots 82.8% of 7974
+abilities landed:   69.1% of 7439 (abilities that hurt anyone)   hidden dodges 517
+time to kill (first landed blow to fall): mean 14.50 s, median 9.57 s, 15.6 blows, 2649 kills
+fight length: duel 17.09 s, pair 25.74 s, foes 46.09 s   out of time 0
+win rate by role (duels and pairs): ranged 68%, tank 40%, support 29%, melee 50%, skirmish 63%, caster 55%
+party won: 107 of 180

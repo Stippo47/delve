@@ -1,0 +1,699 @@
+{
+"_all": {
+"#1A1030": "fixed",
+"#2B2230": "fixed"
+},
+"art/heroes/paladin.svg": {
+"#E3E7ED": "fixed",
+"#3D6CC0": "sec",
+"#1F3F7A": "sec",
+"#6F9BE6": "sec"
+},
+"art/heroes/tower.svg": {
+"#9A2A26": "pri",
+"#D24C42": "pri",
+"#5A1416": "pri",
+"#E3E7ED": "sec",
+"#FFFFFF": "sec",
+"#D8D2C8": "sec",
+"#F2F4F8": "sec",
+"#D3D9E2": "fixed",
+"#232030": "fixed",
+"#252A36": "fixed",
+"_anchor": {
+"pri": "#D24C42",
+"sec": "#E3E7ED"
+}
+},
+"art/heroes/archer.svg": {
+"#FFF8E8": "fixed",
+"#E3D8C2": "fixed",
+"#E2E6EB": "fixed"
+},
+"art/heroes/wildmane.svg": {
+"#74665F": "fixed",
+"#BFAE88": "pri",
+"#E6D98C": "pri",
+"#EEF1F4": "pri"
+},
+"art/heroes/berserker.svg": {
+"#2C2232": "hair",
+"#4A3A4C": "hair",
+"#2B2034": "hair",
+"#463747": "hair",
+"#382A3E": "hair",
+"#6E5568": "hair",
+"#444357": "hair",
+"#3E3D52": "hair",
+"#C0303A": "pri",
+"#7A1C2C": "pri",
+"#EE5A44": "pri",
+"_anchor": {
+"hair": "#4A3A4C",
+"pri": "#C0303A"
+}
+},
+"art/heroes/pyromancer.svg": {
+"#FF7A2A": "sec",
+"#FF9A3A": "sec",
+"#E8401E": "sec",
+"#C8301E": "sec",
+"#FF9A7A": "sec",
+"#3A2A30": "fixed",
+"#2A2430": "fixed",
+"_anchor": {
+"pri": "#B8322A",
+"sec": "#FF7A2A"
+}
+},
+"art/heroes/frost.svg": {
+"#FFFFFF": "sec",
+"#F2FDFF": "sec",
+"#E8F8FF": "sec",
+"#F2F7FB": "sec",
+"#F4F8FB": "sec",
+"#2F8FE0": "fixed",
+"_anchor": {
+"sec": "#FFFFFF"
+}
+},
+"art/heroes/storm.svg": {
+"#7E88A0": "sec",
+"#E8ECF4": "sec",
+"#E6ECF2": "sec",
+"#FFFFFF": "fixed",
+"_anchor": {
+"sec": "#7E88A0"
+}
+},
+"art/heroes/cleric.svg": {
+"#855902": "fixed",
+"#FFF6C8": "fixed"
+},
+"art/heroes/bard.svg": {
+"#A95630": "hair",
+"#6B1610": "hair",
+"#F3B0A0": "fixed",
+"#C92D23": "fixed",
+"#DD5A51": "fixed",
+"#CB7523": "fixed",
+"#DE9753": "fixed",
+"#482211": "fixed",
+"#4A2A18": "fixed",
+"#F0B26A": "fixed",
+"#7A4A28": "fixed",
+"#6B3F21": "fixed",
+"#673E23": "fixed",
+"#267A75": "sec",
+"#339A93": "sec",
+"#13413E": "sec",
+"#41B3AC": "sec",
+"#184C48": "sec",
+"#318E88": "sec",
+"_anchor": {
+"hair": "#A95630",
+"sec": "#267A75"
+}
+},
+"art/heroes/druid.svg": {
+"#4C6623": "pri",
+"#4E7F26": "pri",
+"#9CCB55": "pri",
+"#8DA843": "pri",
+"#B39A70": "fixed",
+"#F1E2C2": "fixed",
+"_anchor": {
+"hair": "#9C6236",
+"pri": "#4E7F26"
+}
+},
+"art/heroes/necromancer.svg": {
+"#C4B898": "sec",
+"#E8DEC4": "sec",
+"#FBF6E8": "sec",
+"#F0E6D2": "sec",
+"#F4ECD6": "sec",
+"#B4A684": "fixed",
+"#8B98E0": "fixed",
+"#2E3A2A": "fixed",
+"_anchor": {
+"pri": "#5A4478",
+"sec": "#E8DEC4"
+}
+},
+"art/heroes/plague.svg": {
+"#302940": "pri",
+"#3E3551": "pri",
+"#40293D": "pri",
+"#6A6284": "pri",
+"#A12625": "sec",
+"#CA3533": "sec",
+"#561312": "sec",
+"_anchor": {
+"pri": "#332C3E",
+"sec": "#A12625"
+}
+},
+"art/heroes/oldguard.svg": {
+"#C8473F": "pri",
+"#8E2A28": "pri",
+"#5A1416": "pri",
+"#7A2222": "pri",
+"#BDB6AC": "hair",
+"#F4F1EC": "hair",
+"#D8D2C8": "hair",
+"#FFF3E2": "hair",
+"#FFFFFF": "hair",
+"#6C665E": "hair",
+"_anchor": {
+"pri": "#C8473F",
+"hair": "#BDB6AC"
+},
+"#EDBF97": "skin",
+"#D49A74": "skin",
+"#CE9671": "skin",
+"#E3E7ED": "fixed"
+},
+"art/heroes/dame.svg": {
+"#7E3218": "hair",
+"#B4532E": "hair",
+"#4A1A0C": "hair",
+"#D27447": "hair",
+"#8A3A18": "hair",
+"#A86A16": "fixed",
+"_anchor": {
+"hair": "#B4532E"
+}
+},
+"art/heroes/griffon.svg": {
+"#D8C59E": "fixed"
+},
+"art/heroes/r12/bulwark.svg": {
+"#E6AE62": "sec",
+"#A8692C": "sec",
+"#9A5E26": "sec",
+"#4A2A12": "sec",
+"_anchor": {
+"sec": "#A8692C"
+}
+},
+"art/heroes/r12/warhelm.svg": {
+"#8A5528": "hair",
+"#7C4E2A": "hair",
+"#C4844A": "hair",
+"#5A3A2F": "hair",
+"#D9995C": "hair",
+"#825A30": "hair",
+"#7A4A26": "hair",
+"#A86A36": "hair",
+"#A3AB88": "fixed",
+"#D3D9E2": "pri",
+"#7A8496": "pri",
+"#525166": "pri",
+"#A3ABB8": "pri",
+"#C2C9D3": "pri",
+"#EEF1F5": "pri",
+"#CDB98A": "fixed",
+"#BFA978": "fixed",
+"#F3E7C8": "fixed",
+"#E4D6B2": "fixed",
+"#3E4458": "fixed",
+"#D5DBE4": "fixed",
+"#5E6878": "fixed",
+"_anchor": {
+"hair": "#8A5528",
+"pri": "#A3ABB8"
+}
+},
+"art/heroes/bandit.svg": {
+"#74472B": "hair",
+"#4A2A18": "hair",
+"#8A5A33": "sec",
+"#B07A4A": "sec",
+"#5A3620": "sec",
+"_anchor": {
+"hair": "#74472B",
+"sec": "#8A5A33",
+"pri": "#A23035"
+},
+"#A23035": "pri",
+"#D8463F": "pri",
+"#962B2F": "pri",
+"#C23B3B": "pri",
+"#7E1F26": "pri",
+"#D24A44": "pri"
+},
+"art/heroes/shade.svg": {
+"#F1F0F7": "sec",
+"#BDB8D4": "sec",
+"#D3D8E0": "sec",
+"_anchor": {
+"sec": "#F1F0F7"
+}
+},
+"art/heroes/haymaker.svg": {
+"#4D70A6": "sec",
+"#6F93C9": "sec",
+"#B4BAC4": "sec",
+"#A8352B": "fixed",
+"#D9503F": "fixed",
+"_anchor": {
+"sec": "#4D70A6"
+}
+},
+"art/heroes/digger.svg": {
+"#4A2A18": "hair",
+"#684128": "hair",
+"#C9BBA0": "fixed",
+"#CDBFA4": "fixed",
+"#45291A": "hair",
+"#5A3A26": "hair",
+"_anchor": {
+"sec": "#77532F",
+"hair": "#684128"
+}
+},
+"art/heroes/grandpa.svg": {
+"#D3CEC4": "hair",
+"#FBFAF6": "hair",
+"#DAD5CB": "hair",
+"#FFFFFF": "hair",
+"#F4F6F9": "hair",
+"#FFF0DC": "hair",
+"#5E6B3C": "pri",
+"#8D9A62": "pri",
+"#EAC266": "sec",
+"#F4CF68": "sec",
+"#E6B850": "sec",
+"#C8933A": "sec",
+"#C8902E": "sec",
+"_anchor": {
+"hair": "#D3CEC4",
+"pri": "#5E6B3C",
+"sec": "#EAC266"
+}
+},
+"art/heroes/alchemist.svg": {
+"#5A3A22": "pri",
+"#704524": "pri",
+"#B07A48": "fixed",
+"#C08A4E": "fixed",
+"#FFFFFF": "hair",
+"#D2D6DE": "hair",
+"#F4FAFA": "hair",
+"#C2C6D0": "hair",
+"#6FCFC0": "fixed",
+"_anchor": {
+"hair": "#D2D6DE",
+"pri": "#704524"
+},
+"#6A4022": "fixed"
+},
+"art/heroes/alchemist-monster.svg": {
+"#5A3A22": "pri",
+"#704524": "pri",
+"#B07A48": "fixed",
+"#C08A4E": "fixed",
+"#FFFFFF": "hair",
+"#D2D6DE": "hair",
+"#F4FAFA": "hair",
+"#C2C6D0": "hair",
+"#6A4022": "fixed",
+"_drop": [
+"skin"
+],
+"_anchor": {
+"hair": "#D2D6DE",
+"pri": "#704524"
+}
+},
+"art/heroes/shaman.svg": {
+"#2FB3A4": "pri",
+"#1C6F67": "pri",
+"#1E7A70": "pri",
+"#38B0A2": "pri",
+"#A8481E": "sec",
+"#E5824A": "sec",
+"#E07A44": "sec",
+"#D7713C": "sec",
+"#D9532B": "sec",
+"#F4EEDC": "fixed",
+"_anchor": {
+"pri": "#2FB3A4",
+"sec": "#E5824A",
+"hair": "#3E2618"
+}
+},
+"art/heroes/witch.svg": {
+"#24452E": "hair",
+"#4E8A5C": "hair",
+"#4E8A2A": "sec",
+"#9CD45A": "sec",
+"_anchor": {
+"hair": "#4E8A5C",
+"sec": "#4E8A2A"
+}
+},
+"art/heroes/enchantress.svg": {
+"#24452E": "hair",
+"#4E8A5C": "hair",
+"#4E8A2A": "sec",
+"#9CD45A": "sec",
+"_anchor": {
+"hair": "#4E8A5C",
+"sec": "#4E8A2A"
+}
+},
+"art/heroes/warlock.svg": {
+"#33224A": "hair",
+"#2E2240": "hair",
+"#6E4C8E": "hair",
+"#6A4A48": "pri",
+"#56406E": "pri",
+"#3A0E2A": "pri",
+"#E0388E": "sec",
+"#E8389A": "sec",
+"#B0186A": "sec",
+"#C9B49A": "fixed",
+"#F4ECDC": "fixed",
+"_anchor": {
+"hair": "#6E4C8E",
+"pri": "#56406E",
+"sec": "#E0388E"
+}
+},
+"art/heroes/r12/warlock-demon.svg": {
+"_drop": [
+"skin"
+]
+},
+"art/heroes/cultist.svg": {
+"#F4F6F9": "fixed"
+},
+"art/heroes/monk.svg": {
+"#9A6435": "fixed",
+"#BD804B": "fixed",
+"#52341A": "fixed"
+},
+"art/heroes/seer.svg": {
+"#8BEFE0": "fixed",
+"#2FA7B4": "fixed",
+"#E9FFFB": "fixed",
+"#562C9E": "sec",
+"#5C348C": "sec",
+"#7645B0": "sec",
+"#512A98": "sec",
+"#69399D": "sec",
+"#301A4A": "sec",
+"#4C2A8C": "sec",
+"_anchor": {
+"sec": "#562C9E",
+"hair": "#B89FE2"
+}
+},
+"art/heroes/chef.svg": {
+"#E6E0C5": "pri",
+"#FAF9F4": "pri",
+"#D7D1C2": "pri",
+"#F9F8F6": "pri",
+"#DDD7CB": "pri",
+"#F9F8F5": "pri",
+"#D9D1BD": "pri",
+"#2F2C35": "fixed",
+"#3D3943": "fixed",
+"#4E4A56": "fixed",
+"#827553": "pri",
+"#41271C": "hair",
+"#D74E47": "sec",
+"#B82C25": "sec",
+"_anchor": {
+"pri": "#E6E0C5",
+"hair": "#513325",
+"sec": "#D74E47"
+},
+"#513325": "hair",
+"#22140E": "hair",
+"#201E23": "fixed",
+"#9F8C41": "pri",
+"#89764B": "pri",
+"#BB2C25": "sec"
+},
+"art/heroes/beekeeper.svg": {
+"#444049": "fixed",
+"#57535E": "fixed",
+"#8C8890": "fixed",
+"#524331": "fixed",
+"#FFFFFF": "sec",
+"#FFFBEA": "sec",
+"_anchor": {
+"pri": "#CDBE86",
+"sec": "#FFFFFF"
+}
+},
+"art/heroes/quartermaster.svg": {
+"#347A76": "pri",
+"#449A96": "pri",
+"#1A413F": "pri",
+"#B8761E": "sec",
+"#C4801F": "sec",
+"#DD9F45": "sec",
+"#69430E": "sec",
+"#A97645": "fixed",
+"#865C34": "fixed",
+"#47301A": "fixed",
+"#8B5E35": "fixed",
+"#5E3820": "fixed",
+"#6E4928": "fixed",
+"#A13C2F": "fixed",
+"#C55446": "fixed",
+"#D86A58": "fixed",
+"#561E17": "fixed",
+"#B46732": "fixed",
+"#7E4A26": "fixed",
+"#CD8959": "fixed",
+"#CCA95F": "fixed",
+"#DFCAA0": "fixed",
+"#B89A62": "fixed",
+"#E4CEA0": "fixed",
+"#603618": "fixed",
+"#3A2614": "fixed",
+"#8E7448": "fixed",
+"#FBF9F3": "fixed",
+"_anchor": {
+"pri": "#347A76",
+"sec": "#B8761E"
+}
+},
+"art/heroes/crossbowman.svg": {
+"#DBDFE6": "fixed",
+"#E8ECF2": "fixed",
+"#F3EDE0": "fixed",
+"#EEF1F5": "fixed",
+"#C23B35": "sec",
+"_anchor": {
+"sec": "#C23B35"
+}
+},
+"art/heroes/falconer.svg": {
+"#5D3F2B": "hair",
+"#765138": "hair",
+"#312116": "fixed",
+"#657793": "fixed",
+"#353C4C": "fixed",
+"#8A6A40": "sec",
+"#6A4A2C": "sec",
+"#8A6421": "sec",
+"_anchor": {
+"hair": "#765138",
+"sec": "#8A6A40"
+}
+},
+"art/heroes/grenadier.svg": {
+"#EAA418": "fixed",
+"#E0CDA2": "fixed",
+"#FBF8F3": "fixed",
+"#FF9E0E": "fixed",
+"#794627": "hair",
+"#985A35": "hair",
+"#9A7930": "hair",
+"_anchor": {
+"hair": "#985A35"
+}
+},
+"art/heroes/harpooner.svg": {
+"#D6A214": "pri",
+"#E9BD42": "pri",
+"#F2B90C": "pri",
+"#725608": "pri",
+"#826204": "pri",
+"#D8C08A": "pri",
+"#8E7A50": "pri",
+"#B8A06A": "pri",
+"#E1CEA5": "pri",
+"#AFABA4": "hair",
+"#DCDAD7": "hair",
+"#E2DFDC": "hair",
+"#EDEFF2": "hair",
+"#B5AFA7": "hair",
+"_anchor": {
+"pri": "#D6A214",
+"hair": "#AFABA4"
+}
+},
+"art/heroes/huntress.svg": {
+"#C98925": "sec",
+"#DCA755": "sec",
+"#7A4A22": "sec",
+"#6B4811": "sec",
+"_anchor": {
+"sec": "#C98925",
+"pri": "#E87764",
+"skin": "#AF7550"
+},
+"#E87764": "pri",
+"#E33C21": "pri",
+"#7B1C0D": "pri",
+"#865B33": "sec",
+"#A97544": "sec",
+"#47301A": "sec"
+},
+"art/heroes/slinger.svg": {
+"#8A6040": "sec",
+"#885B32": "sec",
+"#6A462D": "sec",
+"#865F3A": "sec",
+"#504432": "sec",
+"_anchor": {
+"sec": "#8A6040"
+}
+},
+"art/heroes/r12/trapper.svg": {
+"#414853": "fixed"
+},
+"art/heroes/r12/valkyrie.svg": {
+"#F2B53A": "hair",
+"#F2B320": "hair",
+"#917A47": "hair",
+"#8A6305": "hair",
+"#F2CA6B": "hair",
+"#F4D07A": "hair",
+"#F4C056": "hair",
+"#F5A80D": "hair",
+"_anchor": {
+"hair": "#F2B53A"
+}
+},
+"art/heroes/engineer.svg": {
+"#24463A": "fixed",
+"#5E9A84": "fixed"
+},
+"art/heroes/werewolf-beast.svg": {
+"#9C7E8C": "fixed",
+"_drop": [
+"skin"
+]
+},
+"art/heroes/standin/mob-torch.svg": {
+"#171026": "fixed"
+},
+"art/heroes/standin/clockwork.svg": {
+"#24463A": "fixed",
+"#5E9A84": "fixed"
+},
+"art/heroes/standin/airMage.svg": {
+"#AFC7CF": "sec",
+"#BDC4C7": "sec",
+"#86909D": "sec",
+"#FFFFFF": "fixed",
+"#F5F9FB": "fixed",
+"#3E5D68": "pri",
+"_anchor": {
+"sec": "#AFC7CF"
+}
+},
+"art/heroes/standin/warden.svg": {
+"#2E3033": "fixed",
+"#3E4043": "fixed",
+"#2E3032": "fixed",
+"#FAFAFA": "sec",
+"#D2CDC4": "sec",
+"_anchor": {
+"sec": "#FAFAFA"
+}
+},
+"art/heroes/standin/telekinetic.svg": {
+"#8BEFE0": "fixed",
+"#2FA7B4": "fixed",
+"#E9FFFB": "fixed",
+"#9F2B97": "sec",
+"#A11F98": "sec",
+"#822FA9": "sec",
+"#581654": "sec",
+"#C53ABC": "sec",
+"#AE1EA5": "sec",
+"#CD4FC5": "sec",
+"_anchor": {
+"sec": "#9F2B97",
+"hair": "#EC9FE7"
+}
+},
+"art/heroes/standin/earthMage.svg": {
+"#160F27": "fixed",
+"#AC946D": "fixed",
+"#ECDDBC": "fixed",
+"#493522": "pri",
+"#5E4328": "pri",
+"#876645": "pri",
+"#B3814E": "pri",
+"#BF8553": "pri",
+"_anchor": {
+"hair": "#905E38",
+"pri": "#5E4328"
+}
+},
+"art/heroes/waterMage.svg": {
+"#A8E4EC": "sec",
+"#FFFFFF": "sec",
+"#F2FBFF": "sec",
+"#E6FAF7": "sec",
+"#F2F8FE": "sec",
+"#2F8FE0": "fixed",
+"#163E9A": "fixed",
+"#2F7FB8": "fixed",
+"_anchor": {
+"sec": "#FFFFFF"
+}
+},
+"art/heroes/standin/mob-pitchfork.svg": {
+"#170F26": "fixed",
+"#506D99": "sec",
+"#6F8FBF": "sec",
+"#B0B5BE": "sec",
+"_anchor": {
+"sec": "#506D99"
+}
+},
+"art/heroes/standin/mob-dagger.svg": {
+"#140E23": "fixed",
+"#64412C": "hair",
+"#3B2417": "hair",
+"#795335": "hair",
+"#4B3020": "hair",
+"#794A37": "hair",
+"#3E668A": "pri",
+"#4E8ABE": "pri",
+"#385E7F": "pri",
+"#4C7CA7": "pri",
+"#5289BA": "pri",
+"_anchor": {
+"hair": "#64412C",
+"pri": "#3E668A"
+},
+"#2A4B68": "pri"
+},
+"art/heroes/standin/mob.svg": {
+"#140E23": "fixed",
+"#170F26": "fixed",
+"#171026": "fixed"
+}
+}

@@ -13,6 +13,7 @@ import { foesNear, friendsNear, hurtMost, dmgOf, ang, ring, cast, heal, addStatu
 import { threatened, attackers } from './threat.js'; // round 16 fixes: what is about to land on a unit, who is on it
 import { dash } from './dashes.js'; // round 18 (lane dash18): the six dashes
 import { AUDIT } from './stats.js'; // (round 16: tools/audit)
+import { AG, missWord } from './agile.js'; // (round 20, lane agile20: lobs at foes land where they were thrown)
 import { hasTag, isArmed, hitType } from './tags.js'; // round 17 (lane tags17): the Engineer's wrench mends constructs
 
 // ---------------------------------------------------------------- helpers
@@ -2582,6 +2583,13 @@ function blast(w, u, x, y, r, k, o, ab, under) {
 // shadow: height.js projZ, render.js drawShadows.
 function lob(w, u, x, y, kind, color, land, opts) {
   const to = (opts && opts.at) || w.units.find((o) => o.x === x && o.y === y && !o.dead) || null;
+  // (round 20, lane agile20: a lob at a foe lands where it was thrown, sometimes where the foe was going (sim.js no longer
+  // steers it after them); one that does its work on that foe alone (land takes no spot: a pot, a stone) misses if the foe
+  // has gone from there: a puff and "miss". Lobs to friends follow them as before.)
+  if (AG.lob && to && to.team !== u.team && !to.dead) {
+    if (rand() < AG.lobLead) { const ft = Math.max(30, dist(u.x, u.y, x, y)) / Math.max(260, dist(u.x, u.y, x, y) * 1.6); x += (to.vx || 0) * ft; y += (to.vy || 0) * ft; }
+    if (!land.length) { const f = land; land = () => { const d = dist(x, y, to.x, to.y); if (d <= (to.vr || to.r) + 10) f(); else { puff(w, x, y, '#D9CDB0', 6, 70, 4, 0.4); if (alive(to)) missWord(w, to, textU); } }; }
+  }
   const d0 = Math.max(30, dist(u.x, u.y, x, y)), a = angleTo(u.x, u.y, x, y), sp = Math.max(260, d0 * 1.6), s0 = Math.min(u.r, d0 * 0.4), d = d0 - s0;
   const p = { kind, x: u.x + Math.cos(a) * s0, y: u.y + Math.sin(a) * s0, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: 6, team: u.team, owner: u, dmg: 0, o: {}, life: d / sp, life0: d / sp, a, noHit: true, color,
     lob: {}, lobTo: to, lobV: sp, land: (q) => (to && q ? land(q.x, q.y) : land(x, y)) }; // (life0 and lob: height.js projZ arcs it)
@@ -2796,7 +2804,7 @@ BRAINS.totem = function (w, s2, dt) {
     // (round 19: "When an entity is hit a light orb should home from hero to totem to be absorbed": the blow is drawn off
     // as an orb of light that leaves the friend, curls round to the totem and sinks into it; the blow lands on the totem
     // as the orb is sent, so the numbers are as they were)
-    onUnit(w, a, 'totemCover', 0.15, { taken(w2, u2, src, amt, o) { if (!alive(s2) || o.redirected || o.dot) return amt; hurt(w2, s2, amt, src, { noDodge: true, redirected: true, knock: 0 });
+    onUnit(w, a, 'totemCover', 0.15, { taken(w2, u2, src, amt, o) { if (!alive(s2) || o.redirected || o.dot) return amt; hurt(w2, s2, amt, src, { noDodge: true, redirected: true, knock: 0, proc: o.proc }); /* (round 20, lane agile20: a proc stays a proc on the totem: the Warlock's demon burst and the totem fed each other for ever) */
       if (!(u2.orbT > w2.time)) { u2.orbT = w2.time + 0.12; k2(w2, { draw: 'totemOrb', x: u2.x, y: u2.y, from: u2, to: s2, side: rand() < 0.5 ? -1 : 1, max: 0.55 }); } return 0; } });
     if (s2.acc >= 0.5 && !a.summon) heal(w, a, a.maxHp * 0.008, u);
     if (s2.tier >= 3 && s2.cl >= 1.5 && !a.summon) { const bad = (a.st.burn + a.st.poison + a.st.chill + (a.st.curse || 0) + (a.st.bleed || 0) + (a.st.stagger || 0)) > 20; if (bad) { cleanse(a); k2(w, { draw: 'splash', x: a.x, y: a.y, r: 26, col: '#7FE0D0', max: 0.5 }); } }

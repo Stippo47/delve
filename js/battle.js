@@ -89,11 +89,12 @@ export function cleanSetup(save, setup) {
   for (const d of R.dungeons) if (d.open) for (const k of [...d.kinds, ...d.bosses]) ok.add(k);
   const fix = (list) => (Array.isArray(list) ? list : []).filter((s) => s && ok.has(s.k) && s.n > 0)
     .map((s) => ({ k: s.k, n: Math.min(STACK_MAX, Math.floor(s.n)), rank: canRank(s.k) ? Math.max(0, Math.min(2, s.rank | 0)) : 0,
-      tier: isHero(s.k) && s.tier != null && s.tier >= 0 && s.tier <= 3 ? s.tier | 0 : null }));
+      tier: isHero(s.k) && s.tier != null && s.tier >= 0 && s.tier <= 3 ? s.tier | 0 : null, ...(s.tint != null ? { tint: s.tint } : {}) })); // (round 20, lane tint20: tint, the stack's colours: js/tint.js)
   const arena = setup && THEMES[setup.arena] && (devOpen(save) || DUNGEON_ORDER.indexOf(setup.arena) <= 0 || dungeonState(save, setup.arena).open) ? setup.arena : DUNGEON_ORDER.find((id) => THEMES[id]);
   // scaled (the designer: "Both. Toggles scaled stats on and off."): on, a monster is as strong as on its own dungeon's
   // first floor; off, every monster is at the first dungeon's strength, so kinds can be compared like for like.
-  return { arena, size: setup && SIZES[setup.size] ? setup.size : 'l', scaled: !setup || setup.scaled !== false, a: fix(setup && setup.a), b: fix(setup && setup.b) };
+  return { arena, size: setup && SIZES[setup.size] ? setup.size : 'l', scaled: !setup || setup.scaled !== false, a: fix(setup && setup.a), b: fix(setup && setup.b),
+    ...(setup && setup.tints ? { tints: setup.tints } : {}) }; // (round 20, lane tint20: tints { a, b }: a whole side's colours, a team kit for a video)
 }
 
 // ---------------------------------------------------------------- the fight
@@ -144,6 +145,7 @@ export function newBattle(save, setupIn) {
       u.team = teamOf[side]; u.aggro = true; u.adopt = false;
       u.facing = u.mvA = dir > 0 ? 0 : Math.PI;
       u.bkey = keyOf(side, s); u.home = { x, y };
+      { const t = s.tint != null ? s.tint : setup.tints && setup.tints[side]; if (t != null) u.tint = t || false; } // (round 20, lane tint20: the stack's or the side's colours; false: as drawn)
       run.sides[side].push(u);
     });
   }

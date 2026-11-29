@@ -1,0 +1,77 @@
+duel win % (before -> after, fights):
+  harpooner      100 -> 100  (4)
+  falconer        80 -> 100  (5)
+  slinger        100 -> 100  (2)
+  warhelm         75 -> 100  (4)
+  shade           80 -> 100  (5)
+  storm          100 -> 100  (3)
+  crossbowman    100 -> 100  (4)
+  archer         100 -> 100  (4)
+  huntress        90 ->  90  (10)
+  warlock         57 ->  86  (7)
+  digger          67 ->  83  (6)
+  rogueBandit     80 ->  80  (5)
+  jester         100 ->  78  (9)
+  witch           44 ->  78  (9)
+  bulwark         50 ->  75  (8)
+  clockwork       50 ->  75  (4)
+  marksman        73 ->  73  (11)
+  ninja           57 ->  71  (7)
+  samurai         86 ->  71  (7)
+  cultist         67 ->  67  (3)
+  warden         100 ->  67  (3)
+  telekinetic     33 ->  67  (3)
+  mob             83 ->  67  (6)
+  gladiator       83 ->  67  (6)
+  grenadier       60 ->  60  (5)
+  beekeeper       43 ->  57  (7)
+  pirate          57 ->  57  (7)
+  pyromancer      71 ->  57  (7)
+  monk           100 ->  57  (7)
+  bearskin        44 ->  56  (9)
+  enchantress     50 ->  50  (4)
+  trapper        100 ->  50  (2)
+  plague          29 ->  43  (7)
+  earthMage       38 ->  38  (8)
+  engineer        67 ->  33  (3)
+  necromancer     17 ->  33  (6)
+  alchemist       17 ->  33  (6)
+  seer             0 ->  33  (3)
+  quartermaster   33 ->  33  (6)
+  griffon         17 ->  33  (6)
+  berserker       29 ->  29  (7)
+  bard             0 ->  20  (5)
+  tower           40 ->  20  (5)
+  dame            33 ->  17  (6)
+  paladin         50 ->  17  (6)
+  valkyrie        20 ->  10  (10)
+  waterMage        0 ->   0  (6)
+  cleric           0 ->   0  (3)
+  druid            0 ->   0  (4)
+  granny          25 ->   0  (4)
+  airMage          0 ->   0  (6)
+  grandpa          0 ->   0  (7)
+  haymaker         0 ->   0  (4)
+  oldguard         0 ->   0  (6)
+  chef            33 ->   0  (3)
+  werewolf        20 ->   0  (5)
+  shaman           0 ->   0  (2)
+  frost           50 ->   0  (2)
+  twinfang       100 ->   0  (1)
+spread (sd of duel win %): 34.1 -> 34.7
+party sets (party won, secs):
+  bat*10                                       6/12 40s -> 7/12 31s
+  ghost*5,banshee*2                            4/12 78s -> 3/12 47s
+  wisp*8,wolf*8                                4/12 68s -> 8/12 57s
+  cherub*6,angel*4                             10/12 71s -> 4/12 56s
+  cinderBat*8,imp*8                            12/12 36s -> 10/12 43s
+  bee*10,wasp*6                                12/12 29s -> 12/12 23s
+  spiritFrost*4,spiritFire*4,spiritPoison*3    12/12 14s -> 12/12 9s
+  rattler*12,rattlerSpear*5                    3/12 52s -> 4/12 32s
+  goblin*10,orc*4,ogre*2                       10/12 86s -> 11/12 51s
+  sandSerpent*3                                12/12 47s -> 7/12 30s
+  chainCrawler*3                               0/12 78s -> 1/12 63s
+  golem*3,gildedGolem                          6/12 131s -> 10/12 115s
+  slime*10,slimeBig*5                          12/12 48s -> 12/12 39s
+  orc*6,ogre*2,wolfRider*3                     5/12 71s -> 6/12 58s
+  rattler*10,brute*2                           3/12 73s -> 0/12 36s
