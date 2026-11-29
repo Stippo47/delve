@@ -15,18 +15,18 @@ const DT = 1 / 60, MAX = +opt('max', 1500), v = args.includes('--v');
 function one(party, seed) {
   setSeed(seed);
   const run = S.newSurvive(save, { party });
-  let dropped = 0, t = 0, ms = 0, steps = 0, peak = 0, slow = 0, err = null, marks = [];
+  let drift = 0, dropped = 0, t = 0, ms = 0, steps = 0, peak = 0, slow = 0, err = null, marks = [];
   try {
     while (!run.summary && t < MAX) {
       const a = performance.now(); S.updateSurvive(run, DT); const d = performance.now() - a; ms += d; steps++; if (d > 16) slow++;
       t += DT;
       for (const p of run.world.pickups) if (p.type === 'coin' && !p._seen) { p._seen = 1; dropped++; }
-      if (steps % 60 === 0) { const n = run.world.units.filter((u) => !u.dead && u.team === 'enemy').length; peak = Math.max(peak, n);
-        if (v && steps % 900 === 0) console.log(`  ${Math.round(run.t)}s foes ${n} kills ${run.kills} bank ${run.bank.toFixed(1)} mult ${run.world.mult.toFixed(2)} ups ${party.map((k) => run.heroes[k].n + '/' + run.heroes[k].gold).join(' ')} hp ${party.map((k) => { const u = run.heroes[k].unit; return u.downed ? 'down' : Math.round(u.hp) + '/' + u.maxHp; }).join(' ')} ${(ms / steps).toFixed(2)}ms`); }
+      if (steps % 60 === 0) { const hs = party.map((k) => run.heroes[k].unit); for (const u of hs) drift = Math.max(drift, Math.hypot(u.x - 7000, u.y - 7000)); const n = run.world.units.filter((u) => !u.dead && u.team === 'enemy').length; peak = Math.max(peak, n);
+        if (v && steps % 900 === 0) console.log(`  ${Math.round(run.t)}s foes ${n} kills ${run.kills} bank ${run.bank.toFixed(1)} mult ${run.world.mult.toFixed(2)} ups ${party.map((k) => run.heroes[k].n + '/' + run.heroes[k].gold).join(' ')} mid ${run.mid ? Math.round(run.mid.x) + "," + Math.round(run.mid.y) : ""} hp ${party.map((k) => { const u = run.heroes[k].unit; return u.downed ? 'down' : Math.round(u.hp) + '/' + u.maxHp; }).join(' ')} ${(ms / steps).toFixed(2)}ms`); }
     }
   } catch (e) { err = e; }
   const sum = run.summary || S.summarizeSurvive(run);
-  return { bosses: sum.bosses.map((b) => b.k + "@" + Math.round(b.t)).join(" "), gold: `${run.gold}/${dropped}`, party, seed, time: sum.time, kills: sum.kills, ups: sum.heroes.map((h) => h.n), peak, ms: ms / steps, slow, err };
+  return { drift: Math.round(drift), bosses: sum.bosses.map((b) => b.k + "@" + Math.round(b.t)).join(" "), gold: `${run.gold}/${dropped}`, party, seed, time: sum.time, kills: sum.kills, ups: sum.heroes.map((h) => h.n), peak, ms: ms / steps, slow, err };
 }
 const runs = [];
 const sweep = +opt('sweep', 0);
@@ -41,6 +41,6 @@ else if (sweep) {
   for (let s = 1; s <= +opt('n', 3); s++) runs.push(one(party, s));
 }
 const mmss = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
-for (const r of runs) console.log(`${r.party.join(',').padEnd(40)} seed ${r.seed} ${mmss(r.time)} kills ${r.kills} ups ${r.ups.join('/')} gold ${r.gold} peak ${r.peak} bosses [${r.bosses}] step ${r.ms.toFixed(2)}ms slow ${r.slow}${r.err ? ' ERROR ' + (r.err.stack || r.err) : ''}`);
+for (const r of runs) console.log(`${r.party.join(',').padEnd(40)} seed ${r.seed} ${mmss(r.time)} kills ${r.kills} ups ${r.ups.join('/')} gold ${r.gold} peak ${r.peak} bosses [${r.bosses}] drift ${r.drift} step ${r.ms.toFixed(2)}ms slow ${r.slow}${r.err ? ' ERROR ' + (r.err.stack || r.err) : ''}`);
 const ts = runs.map((r) => r.time).sort((a, b) => a - b);
 console.log(`median ${mmss(ts[Math.floor(ts.length / 2)])}  min ${mmss(ts[0])}  max ${mmss(ts[ts.length - 1])}  errors ${runs.filter((r) => r.err).length}`);

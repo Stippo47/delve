@@ -69,7 +69,7 @@ function onClick(e) {
 // The top bar: the clock and the kills; the hero cards: the XP bar shows the gold toward the next level, the badge
 // the level the gold has bought (hud.js draws the cards; this sets those two parts after it).
 export function hordeHud(run) {
-  document.getElementById('where').textContent = `${mmss(run.t)} · ${run.kills} kills`;
+  document.getElementById("where").textContent = hordeTitle(run);
   document.getElementById('hCoins').textContent = run.gold;
   for (const k of run.party) {
     const el = document.getElementById('hc-' + k); if (!el) continue;
@@ -81,7 +81,7 @@ export function hordeHud(run) {
     if (lv && lv.textContent !== String(hs.lv)) { if (lv.textContent) { lv.classList.remove('up'); void lv.offsetWidth; lv.classList.add('up'); } lv.textContent = hs.lv; }
   }
 }
-export const hordeTitle = (run) => `${mmss(run.t)} · ${run.kills} kills`;
+export const hordeTitle = (run) => `${mmss(run.t)} · ${run.kills} kill${run.kills === 1 ? "" : "s"}`;
 
 // ================================================================ the result
 let resultActs = null;

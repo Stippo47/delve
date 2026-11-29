@@ -28,6 +28,8 @@ export const REGEN = 0.006;        // of its health a second, every hero standin
 // on the field at once: past it, the horde waits (and its budget keeps). 100 keeps a step near 3 ms on this PC with a
 // party of four (tools/survive20/sim.mjs); ?hordecap=N tries another.
 export const MAX_FOES = (() => { try { const q = +new URLSearchParams(location.search).get('hordecap'); return q > 0 ? q : 100; } catch { return 100; } })();
+const TETHER = 430;                // a hero of a party fights only foes this near the party's middle
+const STRAY = 330;                 // and walks back to the others when it is this far from the middle (back to half of it)
 const FAR = 1500;                  // a foe this far from the party is a straggler: it is brought round to come in again
 const COIN_LIFE = 60;              // seconds a coin lies before it fades
 const BANK_MAX = 60;               // budget points the horde can save up while at its cap
@@ -40,7 +42,7 @@ const START_MULT = 0.3; // (the rats at the start are about half the Wildwood's:
 // How much comes a second, in prices.js cost points (rats are 1, a bandit 3, a troll 8), for one hero; the party's size
 // scales it (PARTY_RATE). A pulse every so often brings a thicker wave.
 export const rateAt = (t) => 1.5 + t * 0.009 + Math.pow(t / 300, 2) * 1.1;
-const PARTY_RATE = [1, 1.6, 2.2, 2.7];
+const PARTY_RATE = [1, 1.5, 1.95, 2.35];
 const PULSE = { every: 40, len: 7, mul: 2 };  // every 40 s, 7 s of a wave twice as thick ("waves thickening")
 // elites and majors, by time: a chance per foe, rising
 export const eliteAt = (t) => clamp((t - 150) / 450, 0, 1) * 0.16;
@@ -48,7 +50,7 @@ export const majorAt = (t) => clamp((t - 300) / 600, 0, 1) * 0.07;
 // a named boss at BOSS_FIRST seconds and every BOSS_EVERY after (the floors' mini-bosses that need no hall of their own), in this order
 export const BOSS_FIRST = 180, BOSS_EVERY = 240;
 const BOSSES = ['banditChief', 'alpha', 'graveWarden', 'pitLord', 'heraldLight'];
-const BOSS_HP = [0.6, 0.9, 1.15, 1.4];      // x its health, by party size (a lone hero meets a lighter one)
+const BOSS_HP = [0.6, 0.85, 1, 1.15];      // x its health, by party size (a lone hero meets a lighter one)
 // What comes, by time (s): each kind joins the mix at its time with its weight; older kinds stay in it, thinning
 // (their weight halves every FADE seconds past their time, down to a floor), so the sea of rats never quite dries up.
 const FADE = 240, FLOOR_W = 0.2;
@@ -97,6 +99,9 @@ export function newSurvive(save, opts = {}) {
     const hs = { level: 1, xp: 0, gold: 0, picked: 0, n: 0, nodes, bought: [], lv: 1, points: 0, want: null, unit: u };
     run.heroes[k] = hs;
   });
+  // the party keeps together (else four heroes chase the horde four ways, and the camera, at their middle, shows
+  // empty grass): a hero takes on only foes near the party's anchor, the nearer the better (sim.js chooseTarget w.pick)
+  w.pick = (u, o) => { const c = run.mid; if (!c || run.party.length < 2) return 0; const d = dist(o.x, o.y, c.x, c.y); return d > TETHER ? null : -d / 700; };
   w.on.coin = (p, h) => { const k = ownerHero(run, h); const v = p.v || 1; run.gold += v; if (k) { run.heroes[k].gold += v; run.heroes[k].picked += v; } };
   w.on.kill = (u) => { if (u.team === 'enemy' || u.trueTeam === 'enemy') { run.kills++; if (u.svBoss) run.bosses.push({ k: u.kind, t: run.t }); } if (u.def.onDeath) u.def.onDeath(w, u); };
   w.on.heroDown = (u) => { run.log.push({ t: run.t, ev: 'down', k: u.kind }); };
@@ -123,6 +128,8 @@ export function updateSurvive(run, dt) {
   if (!heroes.length) { run.phase = 'over'; run.endT = 0; return; }
   // the slow mend
   for (const u of heroes) if (u.hp < u.maxHp) u.hp = Math.min(u.maxHp, u.hp + u.maxHp * REGEN * dt);
+  run.mid = anchorOf(heroes);
+  together(run, heroes);
   horde(run, heroes, dt);
   for (const p of w.pickups) if (p.type === 'coin' && !p.sv) { p.sv = 1; p.life = COIN_LIFE; } // (sim.js gives a coin 25 s; here it lies longer, as a crowd keeps the heroes busy)
   for (const k of run.party) shop(run, k);
@@ -130,6 +137,24 @@ export function updateSurvive(run, dt) {
   if (run.ups.length && run.ups[0].t > 2.2) run.ups = run.ups.filter((f) => f.t <= 2.2);
 }
 
+// The party's anchor: the sturdiest hero standing (a front-liner before a shooter). The others keep near it, so a
+// shooter kiting back from the crowd doesn't drag the whole party across the field (the front-liner holds its ground).
+const FRONT = { tank: 0, melee: 1, skirmish: 2 };
+function anchorOf(heroes) {
+  let best = null, bs = -Infinity;
+  for (const u of heroes) { const r = u.def.heroRole || u.def.role, s = -(FRONT[r] ?? 3) * 1000 + u.maxHp; if (s > bs) { bs = s; best = u; } }
+  return { x: best.x, y: best.y, u: best };
+}
+// A hero that strays too far from the others walks back to them (and is let go once it is among them again).
+function together(run, heroes) {
+  const c = run.mid;
+  for (const u of heroes) {
+    if (u === c.u) { if (u.forcedGoal && u.forcedGoal.sv) u.forcedGoal = null; continue; }
+    const d = dist(u.x, u.y, c.x, c.y), g = u.forcedGoal;
+    if (g && g.sv) { if (d < STRAY * 0.5 || heroes.length < 2) u.forcedGoal = null; else { g.x = c.x; g.y = c.y; } }
+    else if (!g && heroes.length > 1 && d > STRAY) u.forcedGoal = { x: c.x, y: c.y, sv: true };
+  }
+}
 // The party's middle, and how far the screen reaches round it (main.js keeps run.view up to date from the camera).
 function middle(heroes) { let x = 0, y = 0; for (const u of heroes) { x += u.x; y += u.y; } return { x: x / heroes.length, y: y / heroes.length }; }
 const foeCount = (w) => { let n = 0; for (const u of w.units) if (!u.dead && (u.trueTeam || u.team) === 'enemy') n++; return n; };
@@ -178,7 +203,7 @@ function edgeSpot(run, m, r = 20) {
   const hx = run.view.x + 70 + r, hy = run.view.y + 70 + r;
   let a = rand() * TAU;
   const off = dist(m.x, m.y, MID, MID);
-  if (off > 1800 && chance(clamp((off - 1800) / 2000, 0, 0.7))) a = Math.atan2(MID - m.y, MID - m.x) + rrange(-0.8, 0.8);
+  if (off > 600 && chance(clamp((off - 600) / 1500, 0, 0.85))) a = Math.atan2(MID - m.y, MID - m.x) + rrange(-0.8, 0.8);
   // the point where the ray from the middle leaves the screen's box, pushed out a little
   const cx = Math.cos(a), cy = Math.sin(a), k = Math.min(Math.abs(cx) > 1e-6 ? hx / Math.abs(cx) : 1e9, Math.abs(cy) > 1e-6 ? hy / Math.abs(cy) : 1e9);
   return { x: clamp(m.x + cx * k, 80, WORLD - 80), y: clamp(m.y + cy * k, 80, WORLD - 80), a };

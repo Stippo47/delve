@@ -29,9 +29,9 @@ const finish = async () => { await edge.close(); console.log(errors.length ? 'pa
 if (has('camp')) { await page.waitForTimeout(1500); await page.screenshot({ path: out }); await finish(); process.exit(0); }
 if (has('page')) { await page.evaluate(() => GAME.openHorde()); await page.waitForTimeout(800); await page.screenshot({ path: out }); await finish(); process.exit(0); }
 await page.evaluate(([p, rec]) => { if (rec) GAME.record(true); GAME.startHorde(p); }, [party, !has('perf')]);
-if (skip) await page.evaluate((s) => { const n = Math.round(s * 60); for (let i = 0; i < n && !GAME.run.summary; i++) GAME.recFrame && GAME.fastForward(1 / 60); GAME.recFrame(0); }, skip);
+if (skip) await page.evaluate(async (s) => { const n = Math.round(s * 60); for (let i = 0; i < n && !GAME.run.summary; i++) GAME.fastForward(1 / 60); (await import('./js/render.js')).snapCamera(); GAME.recFrame(0); }, skip); // (the camera snapped to the party: it eases, and was left where the skip began)
 if (has('upsoon')) await page.evaluate(async () => { const S = await import('./js/survive.js'); const r = GAME.run; // on till a hero is a breath short of its next level
-  for (let i = 0; i < 60 * 120; i++) { if (r.party.some((h) => r.heroes[h].gold >= S.priceOf(r.heroes[h].lv) * 0.9 && !r.heroes[h].unit.downed)) break; GAME.fastForward(1 / 60); } });
+  for (let i = 0; i < 60 * 120; i++) { if (r.party.some((h) => r.heroes[h].gold >= S.priceOf(r.heroes[h].lv) * 0.9 && !r.heroes[h].unit.downed)) break; GAME.fastForward(1 / 60); } (await import('./js/render.js')).snapCamera(); });
 if (opt('zoom')) await page.evaluate(async (z) => { (await import('./js/render.js')).setZoom(+z); }, opt('zoom'));
 if (opt('eval')) await page.evaluate((js) => { (0, eval)(js); }, opt('eval'));
 if (has('result')) {
