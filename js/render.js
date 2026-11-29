@@ -252,11 +252,14 @@ function drawScene(ctx, w) {
   const tf = [d * m[0], d * m[1], d * m[2], d * m[3], d * (m[4] + sh), d * (m[5] + sv)];
   if (view.pixel) { const ex = Math.round(tf[4]), fy = Math.round(tf[5]); PXL.snap = [ex - Math.round(d * m[4]), fy - Math.round(d * m[5])]; tf[4] = ex; tf[5] = fy; } // (round 19, lane looks19: the camera on whole pixels)
   ctx.setTransform(...tf);
-  const fl = floor(w);
   const s = view.scale;
+  if (w.drawGround) w.drawGround(ctx, w, view); // (round 20, lane survive20: an endless ground drawn round the camera each frame, survive-art.js; no cached floor)
+  else {
+  const fl = floor(w);
   if (view.pixel && floorCache.exact) ctx.imageSmoothingEnabled = false; // (round 19, lane looks19: the floor at its own pixels)
   ctx.drawImage(fl, -floorCache.pad, -floorCache.pad, fl.width / floorCache.s, fl.height / floorCache.s);
   if (view.pixel) ctx.imageSmoothingEnabled = !NEAREST;
+  }
   const dt = Math.min(0.05, Math.max(0, w.time - (w._lastDraw ?? w.time))); // (round 19, lane corpses19: up here, as the downed are drawn now; w._dt is still set where it was, as the arena's drawing reads it)
   drawBodies(ctx, w, dt); // (round 19, lane corpses19: the bodies first, on the bare floor, under everything)
   drawDoors(ctx, w);
