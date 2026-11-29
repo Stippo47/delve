@@ -975,7 +975,7 @@ function drawOverlay(ctx, u, dt = 0) {
   upright(ctx, u.x, u.y, () => {
     if (u.team === 'enemy' || w_battle || u.barAlways) drawEnemyHp(ctx, u, dt); // hpstyle.js: only once it's hurt, in the player's chosen style
     if (u.team !== 'hero' && u.act && (u.act.type === 'windup' || u.act.type === 'slam')) {
-      const k = 1 - u.act.t / u.act.max;
+      const k = clamp(1 - u.act.t / u.act.max, 0, 1); // (round 20, lead: a wind-up run past its length drew a negative radius and threw)
       // a warning mark drawn as a shape (no text in the arena): a bar and a dot over the head. Only on the enemy's
       // side: a raised skeleton of ours winds up the same way, but the red mark read as a threat (round 7)
       const s = 1 + 0.35 * k, y0 = -u.vr - (u.hp < u.maxHp ? 34 : 14); // over the health bar (round 9: it sits over the head now)

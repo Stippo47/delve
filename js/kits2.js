@@ -2804,7 +2804,7 @@ BRAINS.totem = function (w, s2, dt) {
     // (round 19: "When an entity is hit a light orb should home from hero to totem to be absorbed": the blow is drawn off
     // as an orb of light that leaves the friend, curls round to the totem and sinks into it; the blow lands on the totem
     // as the orb is sent, so the numbers are as they were)
-    onUnit(w, a, 'totemCover', 0.15, { taken(w2, u2, src, amt, o) { if (!alive(s2) || o.redirected || o.dot) return amt; hurt(w2, s2, amt, src, { noDodge: true, redirected: true, knock: 0, proc: o.proc }); /* (round 20, lane agile20: a proc stays a proc on the totem: the Warlock's demon burst and the totem fed each other for ever) */
+    onUnit(w, a, 'totemCover', 0.15, { taken(w2, u2, src, amt, o) { if (!alive(s2) || o.redirected || o.dot) return amt; hurt(w2, s2, amt, src, { noDodge: true, redirected: true, knock: 0, proc: o.proc, omenHit: o.omenHit }); /* (round 20, lead: the Seer's omen stays an omen on the totem; tourney20 found it looping) */ /* (round 20, lane agile20: a proc stays a proc on the totem: the Warlock's demon burst and the totem fed each other for ever) */
       if (!(u2.orbT > w2.time)) { u2.orbT = w2.time + 0.12; k2(w2, { draw: 'totemOrb', x: u2.x, y: u2.y, from: u2, to: s2, side: rand() < 0.5 ? -1 : 1, max: 0.55 }); } return 0; } });
     if (s2.acc >= 0.5 && !a.summon) heal(w, a, a.maxHp * 0.008, u);
     if (s2.tier >= 3 && s2.cl >= 1.5 && !a.summon) { const bad = (a.st.burn + a.st.poison + a.st.chill + (a.st.curse || 0) + (a.st.bleed || 0) + (a.st.stagger || 0)) > 20; if (bad) { cleanse(a); k2(w, { draw: 'splash', x: a.x, y: a.y, r: 26, col: '#7FE0D0', max: 0.5 }); } }
