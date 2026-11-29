@@ -106,6 +106,7 @@ function build(page) {
     pager.page('stats').innerHTML = '<div class="un-scroll"></div>';
     pager.page('upgrades').innerHTML = '<div class="treehost" data-noswipe></div><div class="up-respec"></div>';
     heroMain(); heroStats(); mountWeb(); respecUi();
+    { const h = HEROES[st.id], id = st.id; prepareUiArt(heroArtUrl(id, h.portrait || h.art)).then(() => { if (st.id === id) { bar(); heroMain(); } }); } // (round 20, lane tint20: its face in its own colours)
     tintPick = mountTintPicker(pager.page('colours'), { save, id: st.id, onChange: () => { const h = HEROES[st.id]; prepareUiArt(heroArtUrl(st.id, h.portrait || h.art)).then(() => { bar(); heroMain(); }); } }); // (round 20, lane tint20: the faces redrawn once the new colours' picture is made)
   } else {
     pager.page('overview').innerHTML = '<div class="un-scroll fo"></div>';
