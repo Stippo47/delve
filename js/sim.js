@@ -12,6 +12,7 @@ import { tallyHurt, tallyHeal, tallyDown, noteStatus, tallyBlock, AUDIT } from '
 import { bodiesCollide, anchored, heldFast, softPush, softRock, pushCap } from './layers.js'; // (round 19, lane physics19: collision layers and soft separation in one place; it was height.js bodiesMeet)
 import { dash, dashStep } from './dashes.js'; // round 18 (lane dash18): the six dashes
 import { isBall, ballPass, bodyOutOfWalls, ballTarget } from './boulders.js'; // (round 19, lane troll19: a troll's boulder and a yeti's snowball are solid bodies; lane troll19b: with health, and who goes for them)
+import { AG, swingWind, shotAim, shotReach, sidestep, stepTick, dodgeShown, swingMissed, missWord, strafeIn, dmgScale, healScale } from './agile.js'; // (round 20, lane agile20: misses you can see, quicker feet, shorter time to kill: docs/agile20.md)
 import { tagRes, douseRate, DOUSE, hasTag, kindledBuff, KINDLED, hitKinds, hitType, reaches, layerOf, anyHitRes, hitResOf, isArmed, isDisarmed, FOE_WEAPON_ABILITY } from './tags.js'; // round 17 (lane tags17): tags; docs/tags17.md
 
 let NEXT_ID = 1;
@@ -251,6 +252,7 @@ export function heal(w, u, amount, src, o) {
   amount *= buffMul(u, 'healTaken');                                               // a wound that won't close (round 13: healers' counters)
   if (AUDIT.on) AUDIT.on('healCut', w, u, src, amount, o || {});
   if (amount <= 0) return 0;
+  amount *= healScale(); // (round 20, lane agile20: heals a little more, as blows land harder)
   if (u.def.cargo) amount /= 3; // lane C (convoy.js): heals mend the wagon at a third
   const before = u.hp; u.hp = Math.min(u.maxHp, u.hp + amount);
   if (w.stats) tallyHeal(w, u, src, u.hp - before, o);
@@ -807,7 +809,7 @@ function movement(w, u, dt) {
           if (u.def.role === 'ranged' && blocked(w, u.x, u.y, t.x, t.y, u.team)) {
             if (clearance(w, u, -ty * u.strafeSign, tx * u.strafeSign, 60) < 40) u.strafeSign = -u.strafeSign;
             gx = -ty * u.strafeSign + tx * 0.25; gy = tx * u.strafeSign + ty * 0.25; mult = 0.8;
-          } else { gx = gy = 0; }
+          } else { const sf = strafeIn(w, u, t, tx, ty, gap); if (sf) { gx = sf[0]; gy = sf[1]; mult = sf[2]; } else gx = gy = 0; } // (round 20, lane agile20: waiting on its next blow, it drifts round its foe)
         }
         else if (u.def.role === 'melee') mult = clamp(gap / 70, 0.35, 1); // ease in, so speed doesn't carry it through
         break;
@@ -1038,7 +1040,7 @@ function updateFacing(u, dt) {
   }
   u.turnW = 0;
   if (want === null) return;
-  const rate = (u.def.face || 5) * dt;
+  const rate = (u.def.face || 5) * dt * (u.act && u.act.agile ? AG.windFace : 1); // (round 20, lane agile20: a blow winding up is committed: it hardly turns)
   const diff = wrapAngle(want - u.facing);
   u.facing = wrapAngle(u.facing + clamp(diff, -rate, rate));
 }
@@ -1132,8 +1134,8 @@ export function hurt(w, u, amount, src, o = {}) {
   }
   if (u.act && u.act.type === 'drink' && !o.dot) u.act = null;
   if (src && !o.dot && src.buffs && src.buffs.some((b) => b.blind) && chance(0.6)) { textU(w, u.x, u.y, u.r, 'miss', '#CFE8FF', 0.8); blockedBy(w, u, src, amount, o); return 0; } // blinded (kits2: Digger's dirt, Bandit's smoke)
-  if (!o.dot && !o.noDodge && u.def.dodge && chance(u.def.dodge)) { textU(w, u.x, u.y, u.r, 'dodge', '#CFE8FF', 0.8); blockedBy(w, u, src, amount, o); return 0; }
-  let amt = amount;
+  if (!o.dot && !o.noDodge && u.def.dodge && chance(u.def.dodge)) { textU(w, u.x, u.y, u.r, 'dodge', '#CFE8FF', 0.8); if (AG.step) dodgeShown(w, u, src, o); if (AUDIT.on) AUDIT.on('dodge', w, u, src, amount, o); blockedBy(w, u, src, amount, o); return 0; } // (round 20, lane agile20: the dodge seen as a step)
+  let amt = amount * dmgScale(o); // (round 20, lane agile20: what lands, lands harder)
   if (src && alive(src)) { for (const h of hooksOf(src)) if (h.dealt) amt = h.dealt(w, src, u, amt, o); amt *= blowMul(src); }
   if (AUDIT.on && src && alive(src)) AUDIT.on('dealt', w, u, src, amt, o); // (round 16: tools/audit: the blow after src's own buffs)
   if (u.st.curse > 0) amt *= 1 + CURSE.taken * fillOf(u, 'curse');             // cursed: blows land harder
@@ -1545,25 +1547,29 @@ function killNow(w, u, src) {
 }
 
 // ---------------------------------------------------------------- attacks & abilities
-function inMeleeArc(u, o, extra = 0) {
+function inMeleeArc(u, o, extra = 0, slack = 0.2) {
   const d = dist(u.x, u.y, o.x, o.y) - u.r - o.r;
   if (d > (u.def.range + extra)) return false;
-  return angleDiff(angleTo(u.x, u.y, o.x, o.y), u.facing) < (u.def.arc || 1.5) / 2 + 0.2;
+  return angleDiff(angleTo(u.x, u.y, o.x, o.y), u.facing) < (u.def.arc || 1.5) / 2 + slack;
 }
 
-function meleeSwing(w, u, single) {
+function meleeSwing(w, u, single, plain) { // (round 20, lane agile20: plain, a unit's own blow from tryAttack: counted, and a whiff seen)
   const d = u.def;
   if (d.aoe) { // a blow that lands on the ground in front: everything in a small circle there (round 9: the Berserker's flail)
     const fw = u.r + d.range * (d.aoeAt || 0.55), cx = u.x + Math.cos(u.facing) * fw, cy = u.y + Math.sin(u.facing) * fw; // (round 19: def.aoeAt, how far out in front it lands: the warhammers further)
     u.lungeT = 0.18;
     w.telegraphs.push({ type: 'swing', x: u.x, y: u.y, r: u.r + d.range + 10, a: u.facing, arc: d.arc || 1.5, t: 0.16, max: 0.16, src: u, aoe: { x: cx, y: cy, r: d.aoe } });
-    for (const o of w.units) if (alive(o) && o.team !== u.team && !o.ethereal && dist(cx, cy, o.x, o.y) < d.aoe + o.r)
-      hurt(w, o, d.dmg * u.dmgMul * rrange(0.9, 1.1), u, { knock: d.knock || 40, kAngle: angleTo(cx, cy, o.x, o.y), heavy: d.heavy });
+    let n = 0;
+    for (const o of w.units) if (alive(o) && o.team !== u.team && !o.ethereal && dist(cx, cy, o.x, o.y) < d.aoe + o.r) {
+      hurt(w, o, d.dmg * u.dmgMul * rrange(0.9, 1.1), u, { knock: d.knock || 40, kAngle: angleTo(cx, cy, o.x, o.y), heavy: d.heavy }); n++; }
+    if (plain) { if (AUDIT.on) AUDIT.on('swing', w, u, u.target, 0, { n }); if (!n && AG.swing) swingMissed(w, u, u.target, textU); } // (round 20, lane agile20: a blow that met nobody)
     return;
   }
   const wild = u.addledT > 0; // addled (round 13): the blow lands on friends as well
-  const targets = single && !wild ? (u.target && inMeleeArc(u, u.target, 6) ? [u.target] : []) : w.units.filter((o) => alive(o) && o !== u && !o.ethereal && (o.team !== u.team || wild) && inMeleeArc(u, o, 6));
+  const ex = plain && AG.swing ? AG.reachSlack : 6, sl = plain && AG.swing ? AG.arcSlack : 0.2; // (round 20, lane agile20: a plain blow reaches what its arc and reach say, no more)
+  const targets = single && !wild ? (u.target && inMeleeArc(u, u.target, ex, sl) ? [u.target] : []) : w.units.filter((o) => alive(o) && o !== u && !o.ethereal && (o.team !== u.team || wild) && inMeleeArc(u, o, ex, sl));
   u.lungeT = 0.18;
+  if (plain) { if (AUDIT.on) AUDIT.on('swing', w, u, u.target, 0, { n: targets.length }); if (!targets.length && AG.swing) swingMissed(w, u, u.target, textU); } // (round 20, lane agile20: a blow that met nobody)
   w.telegraphs.push({ type: 'swing', x: u.x, y: u.y, r: u.r + d.range + 10, a: u.facing, arc: d.arc || 1.5, t: 0.16, max: 0.16, color: u.team === 'hero' ? '#FFFFFF' : '#FFD2C2', src: u });
   const sx = d.style && d.style.stabX, a = u.facing; // round 19 (melee19): a spear held off to one side meets the foe on its line
   for (const o of targets) { const b = blowOf(d); if (sx) { const f = (o.x - u.x) * Math.cos(a) + (o.y - u.y) * Math.sin(a), l = -(o.x - u.x) * Math.sin(a) + (o.y - u.y) * Math.cos(a), lc = clamp(sx, l - o.r * 0.8, l + o.r * 0.8), fc = f - Math.sqrt(Math.max(0, o.r * o.r * 0.7 - (lc - l) * (lc - l)));
@@ -1603,18 +1609,22 @@ function tryAttack(w, u) {
   if (def.role === 'ranged') {
     if (mirrorFront(w, u, t)) return; // (round 14: round to its side first: the mirror sends the shot back)
     if (d <= def.range && face < 0.35 && !blocked(w, u.x, u.y, t.x, t.y, u.team)) {
-      const lead = d / 520;
-      const aim = angleTo(u.x, u.y, t.x + t.vx * lead, t.y + t.vy * lead) + rrange(-0.04, 0.04);
-      if (!(u.kit && heroAttack(w, u, t, aim))) fireArrow(w, u, aim); // kits.js: a hero's own attack (round 9), else a plain shot
+      const aim = shotAim(u, t, d); // (round 20, lane agile20: a shot led only sometimes; ?agileAim=0: always led, as before)
+      const n0 = w.projectiles.length;
+      if (!(u.kit && heroAttack(w, u, t, aim))) fireArrow(w, u, aim);
+      for (let i = n0; i < w.projectiles.length; i++) w.projectiles[i].plain = true; // (counted as a plain shot: tools/agile20) // kits.js: a hero's own attack (round 9), else a plain shot
       setAnim(u, def.attackAnim || 'draw', 0.32);
       u.atkT = def.atkCd * rrange(0.9, 1.1); u.lastAttackT = w.time;
     }
     return;
   }
   if (d - u.r - t.r <= def.range + 2 && face < 0.6) {
-    if (def.windup) { u.act = { type: 'windup', t: def.windup, max: def.windup }; }
-    else meleeSwing(w, u, def.role === 'skirmish');
-    setAnim(u, def.attackAnim || (def.role === 'skirmish' ? 'thrust' : 'swing'), (def.windup || 0) + 0.28);
+    const aw = swingWind(u); // (round 20, lane agile20: a plain blow winds up and is committed: out of its arc in time, it whiffs)
+    if (def.windup) { u.act = { type: 'windup', t: def.windup, max: def.windup, plain: true }; }
+    else if (aw) u.act = { type: 'windup', t: aw, max: aw, single: def.role === 'skirmish', plain: true, agile: true };
+    else meleeSwing(w, u, def.role === 'skirmish', true);
+    setAnim(u, def.attackAnim || (def.role === 'skirmish' ? 'thrust' : 'swing'), (def.windup || aw || 0) + 0.28);
+    if (aw) u.anim.wind = aw;
     u.atkT = def.atkCd * rrange(0.9, 1.1); u.lastAttackT = w.time;
   }
 }
@@ -1724,11 +1734,12 @@ function useAbility(w, u) {
 const WIND_ACTS = new Set(['windup', 'chargeTell', 'slam']);
 function runAction(w, u, dt) {
   const a = u.act;
+  if (a.type === 'step') { stepTick(w, u, a, dt); return; } // (round 20, lane agile20: a sidestep)
   if (a.dv) { dashStep(w, u, a, dt); return; } // round 18 (lane dash18): one of the six dashes (dashes.js runs it)
   if (WIND_ACTS.has(a.type)) { u.winding = true; a.t -= dt / windMul(u); } else a.t -= dt; // round 14: sleepy, every wind-up runs slower
   if (a.type === 'windup') {
     u.dvx = u.dvy = 0;
-    if (a.t <= 0) { u.act = null; meleeSwing(w, u, false); }
+    if (a.t <= 0) { u.act = null; meleeSwing(w, u, !!a.single, a.plain); }
   } else if (a.type === 'charge') {
     const sp = u.def.speed * 1.9; // def.speed is already the round-6 (fast) walking speed
     u.dvx = Math.cos(a.a) * sp; u.dvy = Math.sin(a.a) * sp; u.vx = u.dvx; u.vy = u.dvy;
@@ -2017,14 +2028,15 @@ function projectiles(w, dt) {
     }
     // round 9 shot behaviours: home (turns towards a unit), accel (speeds up), drag (slows), grow (radius/s), fall (damage
     // lost per second, the necromancer's dart)
-    if (p.home && alive(p.home) && p.turn) { const a = Math.atan2(p.vy, p.vx), want = angleTo(p.x, p.y, p.home.x, p.home.y), sp = Math.hypot(p.vx, p.vy), na = a + clamp(wrapAngle(want - a), -p.turn * dt, p.turn * dt); p.vx = Math.cos(na) * sp; p.vy = Math.sin(na) * sp; }
+    if (p.home && alive(p.home) && p.turn) { const a = Math.atan2(p.vy, p.vx), want = angleTo(p.x, p.y, p.home.x, p.home.y), sp = Math.hypot(p.vx, p.vy), tr = p.turn * (AG.aim ? AG.homeTurn : 1) /* (round 20, lane agile20: homing turns less) */, na = a + clamp(wrapAngle(want - a), -tr * dt, tr * dt); p.vx = Math.cos(na) * sp; p.vy = Math.sin(na) * sp; }
     if (p.accel) { const m = 1 + p.accel * dt; p.vx *= m; p.vy *= m; }
     if (p.drag) { const m = Math.exp(-p.drag * dt); p.vx *= m; p.vy *= m; }
     if (p.grow) p.r = Math.max(2, p.r + p.grow * dt);
     if (p.fall) p.dmg *= Math.exp(-p.fall * dt);
     // round 19 (lane sys19): a lob thrown to someone (kits2.js lob, p.lobTo) lands on their middle wherever they have got
     // to: what is left of its flight is turned each step to end where they are now (no faster than twice its throw)
-    if (p.lobTo && !p.landed && (alive(p.lobTo) || p.lobTo.downed)) { const L = p.lobTo, t = Math.max(p.life + dt, dt), vx = (L.x - p.x) / t, vy = (L.y - p.y) / t, v = Math.hypot(vx, vy), cap = (p.lobV || 400) * 2, m = v > cap ? cap / v : 1; p.vx = vx * m; p.vy = vy * m; }
+    if (p.lobTo && !p.landed && (alive(p.lobTo) || p.lobTo.downed) && !(AG.lob && p.lobTo.team !== p.team)) { // (round 20, lane agile20: only a lob to a friend follows them; one at a foe lands where it was thrown)
+      const L = p.lobTo, t = Math.max(p.life + dt, dt), vx = (L.x - p.x) / t, vy = (L.y - p.y) / t, v = Math.hypot(vx, vy), cap = (p.lobV || 400) * 2, m = v > cap ? cap / v : 1; p.vx = vx * m; p.vy = vy * m; }
     p.x += p.vx * dt; p.y += p.vy * dt;
     if (p.x < 0 || p.y < 0 || p.x > w.W || p.y > w.H) p.life = 0;
     for (const pl of w.pillars) if (dist(p.x, p.y, pl.x, pl.y) < pl.r && p.life > 0) {
@@ -2043,7 +2055,9 @@ function projectiles(w, dt) {
         continue;
       }
       if (p.hitSet && p.hitSet.has(u)) continue;
-      if (u.def.hitAt ? u.def.hitAt(u, p.x, p.y, p.r) : dist(p.x, p.y, u.x, u.y) < u.r + p.r) { // (round 13, lane E: def.hitAt, a body that isn't round: the sun blade)
+      const pd = u.def.hitAt ? 0 : dist(p.x, p.y, u.x, u.y), reach = u.def.hitAt ? 0 : shotReach(u, p); // (round 20, lane agile20: a shot hits what it touches on the sprite, not the wider spacing body)
+      if (!u.def.hitAt && pd < reach + 26 && pd >= reach && !p.near) p.near = u; // (it went close by: seen as a miss if it hits nothing)
+      if (u.def.hitAt ? u.def.hitAt(u, p.x, p.y, p.r) : pd < reach) { // (round 13, lane E: def.hitAt, a body that isn't round: the sun blade)
         // round 10, the gilded golem: a shot that hits its front bounces back at whoever shot it
         if (u.def.mirror && !p.noMirror && angleDiff(Math.atan2(-p.vy, -p.vx), u.facing) < (u.def.mirror || 1.2)) {
           const back = p.owner && alive(p.owner) ? angleTo(p.x, p.y, p.owner.x, p.owner.y) : Math.atan2(-p.vy, -p.vx), sp = Math.hypot(p.vx, p.vy);
@@ -2057,7 +2071,7 @@ function projectiles(w, dt) {
         if (friendly) { for (const k of ['chill', 'burn', 'poison']) if (o[k]) o[k] *= 0.4; }
         const mul = p.owner && p.owner.nextShotMul && !p.hitSet ? p.owner.nextShotMul : 1;
         if (mul > 1) p.owner.nextShotMul = 0;
-        hurt(w, u, p.dmg * (friendly ? 0.4 : 1) * mul, p.owner, o);
+        hurt(w, u, p.dmg * (friendly ? 0.4 : 1) * mul, p.owner, o); p.hitAny = true;
         if (p.onHit) p.onHit(w, p, u); // a projectile with an effect of its own (water that soaks, a fireball that bursts)
         if (p.hitSet && p.pierce > 0) { p.hitSet.add(u); p.pierce--; continue; }
         p.life = 0;
@@ -2069,6 +2083,10 @@ function projectiles(w, dt) {
     }
   }
   for (const p of w.projectiles) if (p.life <= 0 && p.land && !p.landed) { p.landed = true; actAs(w, p.owner, () => p.land(p)); }
+  for (const p of w.projectiles) if (p.life <= 0 && !p.noHit) { // (round 20, lane agile20: a shot that hit nobody: a miss seen by whoever it went by; and counted for tools/agile20)
+    if (!p.hitAny && p.near && AG.aim && alive(p.near) && p.near.team !== p.team) missWord(w, p.near, textU);
+    if (AUDIT.on) AUDIT.on('shotEnd', w, p.near || null, p.owner, 0, { hit: !!p.hitAny, plain: !!p.plain, ab: p.o && p.o.ab, pab: p.ab, near: !!p.near });
+  }
   w.projectiles = w.projectiles.filter((p) => p.life > 0);
 }
 
@@ -2202,6 +2220,7 @@ export function step(w, dt) {
     if (u.target && !alive(u.target)) u.target = null;
     u.thinkT -= dt;
     if (u.thinkT <= 0) { u.thinkT = 0.4 + rand() * 0.08; think(w, u); }
+    if (u.act && u.act.agile && !body && sidestep(w, u, dt)) continue; // (round 20, lane agile20: a blow it is winding up given up for a sidestep)
     if (u.act) { const charging = u.act.type === 'charge' || u.act.type === 'dash'; if (u.act.type !== 'dash') u.spd *= Math.exp(-dt * 10); if (u.act.type === 'charge') { u.mvA = u.act.a; u.spd = u.def.speed * 1.5; } runAction(w, u, dt); if (!charging) updateFacing(u, dt); continue; }
     // (round 19, lane troll19: u.carryAt, a troll with its boulder in its fists walks as the boulder lets it, round it
     // or behind it, its face to it: foes9.js carry has set its steps this tick)
@@ -2248,6 +2267,7 @@ export function step(w, dt) {
       let near = Infinity; for (const o of opponents(w, u)) near = Math.min(near, dist(u.x, u.y, o.x, o.y) - o.r);
       if (near > 150 && chance(dt * 3)) { u.act = { type: 'drink', t: 1, max: 1 }; }
     }
+    if (!u.act && !radiant && !body && sidestep(w, u, dt)) continue; // (round 20, lane agile20: a sidestep from what is coming)
     if (!u.act && !radiant && !u.def.hops) tryAttack(w, u); // (round 16: a slime's blow is its landing, slimeHop)
   }
   w.actor = null;
