@@ -986,7 +986,8 @@ export function kitSetBack(u, frac) {
 export function cooldownOf(u, ab) {
   const k = u.kit, m = k.mods || { haste: 0, ab: {} };
   const tc = HEROES[k.hero] && HEROES[k.hero].stats.tierCd != null ? HEROES[k.hero].stats.tierCd : TIER_CD; // (round 20b, lane herobal20: a hero's own step, herotune.js POWER t)
-  return ab.cd * (1 - tc * Math.max(0, (k.tiers[ab.id] || 1) - 1)) * Math.max(0.5, 1 - m.haste - abMod(u, 'abCd', ab.id));
+  const k2 = (k.tiers[ab.id] || 1) === 2 && HEROES[k.hero] && HEROES[k.hero].stats.cdTier2 || 1; // (round 20b, lane herobal20: a hero's tier II cooldowns, herotune.js POWER k)
+  return ab.cd * k2 * (1 - tc * Math.max(0, (k.tiers[ab.id] || 1) - 1)) * Math.max(0.5, 1 - m.haste - abMod(u, 'abCd', ab.id));
 }
 // The hook objects active on a unit: its trait, Old Bones if it has it, and its trinkets' hooks.
 export function hooksOf(u) {
