@@ -145,7 +145,7 @@ function laneRoom(w, u, a, clearance) {
 // The crowd move for a hero with a target (sim.js movement), or null for its usual one. gx, gy, mult, side: what its
 // usual move wanted; the answer is blended in and out over MV.ease so a hero never snaps between the two.
 export function crowdMove(w, u, t, gx, gy, mult, side, dt, clearance) {
-  if (!MV.crowd || !heroic(w, u) || !plain(u) || !t) return null;
+  if (!MV.crowd || !heroic(w, u) || !plain(u) || !t || u.staleBoost) return null; // (a stand-off gone on too long: everyone presses in, as sim.js kite)
   const R = roleOf(u);
   if (R === 'tank') return null; // tanks stand to shield the others
   const s = u.m20 || (u.m20 = { on: false, k: 0, lastT: -9, lookT: 0, n: 0, nNear: 0, inReach: 0, cx: u.x, cy: u.y, lane: null, laneT: 0, spotA: null, spotT: 0, gx: 0, gy: 0 });
@@ -181,6 +181,9 @@ function kite(w, u, s, clearance) {
     let fx = 0, fy = 0, fn = 0;
     for (const a of w.units) if (a !== u && a.team === u.team && alive(a) && !a.summon && !a.ethereal && !a.def.rig && !a.def.cargo) { const k = a.def.heroRole === 'tank' ? 2 : 1; fx += a.x * k; fy += a.y * k; fn += k; }
     const toF = fn ? angleTo(u.x, u.y, fx / fn, fy / fn) : null, fd = fn ? dist(u.x, u.y, fx / fn, fy / fn) : 0;
+    // foes quicker than it can't be outrun: then falling back on its friends counts for more than open floor
+    let sp = 0, sn = 0; for (const o of foes) if (!shooter(o) && dist(o.x, o.y, u.x, u.y) < 300) { sp += o.def.speed || 60; sn++; }
+    const quick = sn ? clamp((sp / sn / (u.def.speed || 70) - 0.9) / 0.3, 0, 1) : 0, fw = 0.35 + 0.9 * quick;
     let best = null, bv = -Infinity;
     for (let i = 0; i < MV.lanes; i++) {
       const a = i / MV.lanes * TAU, dx = Math.cos(a), dy = Math.sin(a), c2 = clearance(w, u, dx, dy, run * 2.2), c = Math.min(c2, run);
@@ -188,7 +191,7 @@ function kite(w, u, s, clearance) {
       const safeAt = (px, py) => { let sf = Infinity; for (const o of foes) { const k = shooter(o) ? 0.5 : 1; sf = Math.min(sf, (dist(px, py, o.x, o.y) - o.r - u.r) / k); } return sf; };
       const safe = safeAt(u.x + dx * c, u.y + dy * c) * 0.55 + safeAt(u.x + dx * c2, u.y + dy * c2) * 0.45;
       let v = clamp(safe / 220, -0.5, 1) * 2.0 + laneRoom(w, u, a, clearance) * 0.9 + (c2 / (run * 2.2)) * 0.6;
-      if (toF != null && fd > 80) v += 0.35 * Math.max(0, Math.cos(a - toF)) * clamp(fd / 250, 0.3, 1);
+      if (toF != null && fd > 80) v += fw * Math.max(0, Math.cos(a - toF)) * clamp(fd / 250, 0.3, 1);
       if (t && alive(t) && dist(u.x + dx * c, u.y + dy * c, t.x, t.y) > (u.def.range || 200) * 0.95) v -= 0.4; // (its mark out of shot)
       if (s.lane != null) v += MV.laneKeep * Math.cos(a - s.lane);
       if (v > bv) { bv = v; best = a; }

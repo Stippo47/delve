@@ -1,0 +1,27 @@
+move20 retarget on, crowd off   (136 s)
+
+== groups: party won 110 of 180
+tank      alive   66.1 min  surrounded  35.4%  taken/min 1407.7  switches/min  5.94 (useful 55%, flicker 1%)  overkill 4.1%  missed shots -%  won 64% of 156  crowd-move 0%
+melee     alive   31.3 min  surrounded  15.6%  taken/min 1261.2  switches/min  8.60 (useful 39%, flicker 3%)  overkill 1.2%  missed shots -%  won 46% of 84  crowd-move 0%
+skirmish  alive   41.6 min  surrounded   9.6%  taken/min  710.1  switches/min  7.21 (useful 44%, flicker 14%)  overkill 7.1%  missed shots -%  won 57% of 60  crowd-move 0%
+ranged    alive   94.3 min  surrounded   1.9%  taken/min  189.7  switches/min  7.16 (useful 63%, flicker 5%)  overkill 4.8%  missed shots 11%  won 67% of 132  crowd-move 0%
+support   alive  119.3 min  surrounded   1.9%  taken/min  280.1  switches/min  7.48 (useful 45%, flicker 4%)  overkill 1.3%  missed shots 3%  won 56% of 144  crowd-move 0%
+all       alive  352.6 min  surrounded  10.3%  taken/min  605.3  switches/min  7.17 (useful 51%, flicker 5%)  overkill 3.6%  missed shots 9%  won 59% of 576  crowd-move 0%
+
+== swarms: party won 98 of 120
+tank      alive   13.2 min  surrounded  32.1%  taken/min 1045.8  switches/min  8.09 (useful 69%, flicker 1%)  overkill 4.1%  missed shots -%  won 87% of 45  crowd-move 0%
+melee     alive   12.9 min  surrounded  11.8%  taken/min  797.6  switches/min  6.73 (useful 78%, flicker 3%)  overkill 19.0%  missed shots -%  won 85% of 52  crowd-move 0%
+skirmish  alive    8.2 min  surrounded  16.9%  taken/min  632.6  switches/min 13.91 (useful 50%, flicker 8%)  overkill 16.3%  missed shots -%  won 89% of 27  crowd-move 0%
+ranged    alive   15.8 min  surrounded   5.2%  taken/min  326.0  switches/min 10.95 (useful 65%, flicker 9%)  overkill 10.4%  missed shots 25%  won 87% of 53  crowd-move 0%
+caster    alive   20.8 min  surrounded   3.0%  taken/min  384.4  switches/min 10.04 (useful 62%, flicker 8%)  overkill 5.8%  missed shots 19%  won 80% of 66  crowd-move 0%
+support   alive   18.9 min  surrounded   8.7%  taken/min  590.7  switches/min 11.92 (useful 56%, flicker 7%)  overkill 2.9%  missed shots 25%  won 73% of 59  crowd-move 0%
+all       alive   89.8 min  surrounded  11.4%  taken/min  597.0  switches/min 10.18 (useful 62%, flicker 7%)  overkill 9.5%  missed shots 24%  won 82% of 302  crowd-move 0%
+
+== mixed: party won 62 of 120
+tank      alive   21.1 min  surrounded  31.3%  taken/min 1227.5  switches/min  8.00 (useful 51%, flicker 1%)  overkill 3.0%  missed shots -%  won 57% of 47  crowd-move 0%
+melee     alive   23.7 min  surrounded  14.3%  taken/min 1155.7  switches/min  6.71 (useful 53%, flicker 2%)  overkill 8.6%  missed shots -%  won 46% of 57  crowd-move 0%
+skirmish  alive   12.7 min  surrounded  17.9%  taken/min  805.9  switches/min 14.67 (useful 47%, flicker 6%)  overkill 6.7%  missed shots -%  won 45% of 29  crowd-move 0%
+ranged    alive   27.6 min  surrounded   3.8%  taken/min  328.9  switches/min  8.65 (useful 57%, flicker 5%)  overkill 6.9%  missed shots 19%  won 50% of 44  crowd-move 0%
+caster    alive   33.7 min  surrounded   4.1%  taken/min  278.2  switches/min  8.82 (useful 52%, flicker 4%)  overkill 3.5%  missed shots 14%  won 65% of 57  crowd-move 0%
+support   alive   46.6 min  surrounded   4.3%  taken/min  417.7  switches/min  9.21 (useful 49%, flicker 5%)  overkill 1.3%  missed shots 19%  won 43% of 69  crowd-move 0%
+all       alive  165.5 min  surrounded  10.1%  taken/min  613.4  switches/min  8.95 (useful 51%, flicker 4%)  overkill 4.9%  missed shots 18%  won 51% of 303  crowd-move 0%
