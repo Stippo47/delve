@@ -1,5 +1,5 @@
 // Keeps the whole game on the phone so it opens with no signal. Bump VERSION on every release.
-const VERSION = '0.59.0';
+const VERSION = '0.60.0';
 const CACHE = `delve-${VERSION}`;
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png',
   'icons/icon-512.png', 'js/agile.js', 'js/armour.js', 'js/audio.js', 'js/audio20.js', 'js/audio21.js',
@@ -24,10 +24,10 @@ const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-180.png',
   'js/render.js', 'js/save.js', 'js/scenery.js', 'js/sfx.js', 'js/sfx21-list.js', 'js/sfx21-trim.js', 'js/show.js',
   'js/sim.js', 'js/skilltree.js', 'js/solo-text.js', 'js/solo.js', 'js/sprites.js', 'js/stats-ui.js', 'js/stats.js',
   'js/statuses.js', 'js/stock.js', 'js/survive-art.js', 'js/survive-ui.js', 'js/survive.js', 'js/tags.js',
-  'js/themes.js', 'js/threat.js', 'js/tint-map.js', 'js/tint-ui.js', 'js/tint.js', 'js/trinkets.js', 'js/tumble.js',
-  'js/ui-kit.js', 'js/unit-stats.js', 'js/unit.js', 'js/units.js', 'js/util.js', 'js/video.js', 'js/wildwood.js',
-  'css/base.css', 'css/battle.css', 'css/book.css', 'css/camp.css', 'css/convoy.css', 'css/hud.css',
-  'css/survive.css', 'css/tree.css', 'css/unit.css', 'art/archer.svg', 'art/boss.svg',
+  'js/tells.js', 'js/themes.js', 'js/threat.js', 'js/tint-map.js', 'js/tint-ui.js', 'js/tint.js', 'js/trinkets.js',
+  'js/tumble.js', 'js/ui-kit.js', 'js/unit-stats.js', 'js/unit.js', 'js/units.js', 'js/util.js', 'js/video.js',
+  'js/wildwood.js', 'css/base.css', 'css/battle.css', 'css/book.css', 'css/camp.css', 'css/convoy.css',
+  'css/hud.css', 'css/survive.css', 'css/tree.css', 'css/unit.css', 'art/archer.svg', 'art/boss.svg',
   'art/bosses/biblical-angel.svg', 'art/bosses/bone-king.svg', 'art/bosses/choir-singer.svg',
   'art/bosses/gilded-seraph-fallen.svg', 'art/bosses/gilded-seraph.svg', 'art/bosses/goblin-chieftain.svg',
   'art/bosses/winter-queen.svg', 'art/enemies/alpha.svg', 'art/enemies/automaton.svg', 'art/enemies/bandit-axe.svg',
