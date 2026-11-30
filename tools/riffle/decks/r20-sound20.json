@@ -1,0 +1,78 @@
+{
+ "title": "Builds: sound and music",
+ "topic": "builds",
+ "stack": "r20",
+ "order": 30,
+ "cards": [
+  {
+   "id": "films",
+   "kind": "report",
+   "rarity": "epic",
+   "title": "The six films, with sound",
+   "text": "The show clips again, with the fight's own sounds and a music bed. Tap each sound clip: films play muted here.",
+   "why": "You said: \"U can work on sound and find open source music.\" The films are made frame by frame in a hidden browser that records no sound, so the game's own sound engine now renders each clip's sound beside it, from the same fight, and lays free music under it.",
+   "pick": "Keep it: every film made with sound and music from now on.",
+   "videos": ["../../../docs/clips/sound20/berserker-ring.mp4"],
+   "audio": [{ "src": "../../../docs/clips/sound20/audio/berserker-ring.m4a", "label": "Berserker ring: the sound" }],
+   "parts": [
+    { "id": "berserker", "title": "Berserker ring", "text": "Retro battle music. Listen for the 3-2-1 tocks, the clash, the riser into the last blow, the rewind.", "videos": ["../../../docs/clips/sound20/berserker-ring.mp4"], "audio": [{ "src": "../../../docs/clips/sound20/audio/berserker-ring.m4a", "label": "sound" }] },
+    { "id": "rats", "title": "Rats and Paladin", "text": "A cute march. The rats' bites and squeaks, the crowd under the swarm, a light fanfare for the crown.", "videos": ["../../../docs/clips/sound20/rats-paladin.mp4"], "audio": [{ "src": "../../../docs/clips/sound20/audio/rats-paladin.m4a", "label": "sound" }] },
+    { "id": "peasants", "title": "Peasant revolt", "text": "Medieval folk battle music, pitchfork stabs, the Brute's heavy blows, a folk victory tune.", "videos": ["../../../docs/clips/sound20/peasant-revolt.mp4"], "audio": [{ "src": "../../../docs/clips/sound20/audio/peasant-revolt.m4a", "label": "sound" }] },
+    { "id": "frost", "title": "Frost shatter", "text": "Frantic strings. Frost bolts, freezes and shatters, spear thrusts.", "videos": ["../../../docs/clips/sound20/frost-shatter.mp4"], "audio": [{ "src": "../../../docs/clips/sound20/audio/frost-shatter.m4a", "label": "sound" }] },
+    { "id": "samurai", "title": "Samurai waves", "text": "Epic strings and horns, a horn for each wave, a sad tune when he falls.", "videos": ["../../../docs/clips/sound20/samurai-waves.mp4"], "audio": [{ "src": "../../../docs/clips/sound20/audio/samurai-waves.m4a", "label": "sound" }] },
+    { "id": "wurm", "title": "Sand Wurm", "text": "Boss music. The Wurm's roars, dives and crashes, and the crowd of 80 villagers.", "videos": ["../../../docs/clips/sound20/wurm-villagers.mp4"], "audio": [{ "src": "../../../docs/clips/sound20/audio/wurm-villagers.m4a", "label": "sound" }] }
+   ]
+  },
+  {
+   "id": "sounds",
+   "kind": "report",
+   "rarity": "rare",
+   "title": "New fight sounds",
+   "text": "Blows by weapon, misses, shields, shots, heals, the boulder, boss moves, a crowd. All made in the game.",
+   "why": "The gaps in a fight's sound, found by running every staged fight and listing what made no sound. No sound files: like the rest of the game's sound, each is built in code, so it costs nothing to download. Each clip plays the new sounds one after another.",
+   "pick": "Keep them all; I'll change any you mark.",
+   "audio": [{ "src": "../../../docs/clips/sound20/fx/blows.m4a", "label": "Blows" }],
+   "parts": [
+    { "id": "blows", "title": "Blows by weapon", "text": "A blade's slice, a beast's bite, magic's spark, a club's knock, a shield taking part of a blow.", "audio": [{ "src": "../../../docs/clips/sound20/fx/blows.m4a", "label": "blows" }] },
+    { "id": "moves", "title": "Misses and moves", "text": "A miss's swish, a dash, a parry's ting, a blink, a war cry, digging.", "audio": [{ "src": "../../../docs/clips/sound20/fx/moves.m4a", "label": "moves" }] },
+    { "id": "shots", "title": "Shots", "text": "Gun, crossbow, hex bolt, javelin, and icicles now use the frost bolt.", "audio": [{ "src": "../../../docs/clips/sound20/fx/shots.m4a", "label": "shots" }] },
+    { "id": "heal", "title": "Heals landing", "text": "A soft twinkle when a heal lands on someone (not only heal zones).", "audio": [{ "src": "../../../docs/clips/sound20/fx/heal.m4a", "label": "heal" }] },
+    { "id": "boulder", "title": "Troll's boulder", "text": "A stone knock when it hits, a crack and gravel when it breaks, a soft whump for snowballs.", "audio": [{ "src": "../../../docs/clips/sound20/fx/boulders.m4a", "label": "boulder" }] },
+    { "id": "boss", "title": "Boss moves", "text": "Roars, crashes, a breath drawn in before a big move. Bosses' own moves were silent before.", "audio": [{ "src": "../../../docs/clips/sound20/fx/boss.m4a", "label": "boss" }] },
+    { "id": "crowd", "title": "Crowd", "text": "Under big fights only: grunts, clinks and scuffles, louder the more are fighting.", "audio": [{ "src": "../../../docs/clips/sound20/fx/crowd.m4a", "label": "crowd" }] },
+    { "id": "film", "title": "Film beats", "text": "Films only: 3-2-1 tocks, the clash, the riser, the last-blow boom, the rewind, the crown's sparkle.", "audio": [{ "src": "../../../docs/clips/sound20/fx/film.m4a", "label": "film" }] }
+   ]
+  },
+  {
+   "id": "music",
+   "kind": "board",
+   "title": "Free music: favourites",
+   "text": "13 free tracks for the videos. Tick the ones that fit; I'll use those first.",
+   "why": "All from OpenGameArt, free for videos that earn money. Twelve need no credit at all; Tiny Swords Duel needs its credit line in the video's description. I skipped Kevin MacLeod's music: it's registered with YouTube's copyright matcher. 20-second samples.",
+   "pick": "Toy Soldiers, Fighting is not an option, Great Boss and Victory Fanfare as the main set.",
+   "items": [
+    { "id": "fight-retro", "label": "Fighting is not an option", "audio": "../../../docs/clips/sound20/music/fighting-is-not-an-option.m4a", "text": "Upbeat retro battle loop" },
+    { "id": "toy", "label": "Toy Soldiers", "audio": "../../../docs/clips/sound20/music/toy-soldiers.m4a", "text": "Cute chunky march" },
+    { "id": "tiny", "label": "Tiny Swords Duel", "audio": "../../../docs/clips/sound20/music/tiny-swords-duel.m4a", "text": "Small battle loop (needs a credit)" },
+    { "id": "battleA", "label": "Battle Theme A", "audio": "../../../docs/clips/sound20/music/battle-theme-a.m4a", "text": "Epic strings and horns" },
+    { "id": "medbattle", "label": "Medieval Battle", "audio": "../../../docs/clips/sound20/music/medieval-battle.m4a", "text": "Folk battle" },
+    { "id": "pursuit", "label": "Determined Pursuit", "audio": "../../../docs/clips/sound20/music/determined-pursuit.m4a", "text": "Tense, frantic build-up" },
+    { "id": "greatboss", "label": "Great Boss", "audio": "../../../docs/clips/sound20/music/great-boss.m4a", "text": "Boss theme" },
+    { "id": "epicboss", "label": "Epic Boss Battle", "audio": "../../../docs/clips/sound20/music/epic-boss-battle.m4a", "text": "Big boss fight" },
+    { "id": "fanfare", "label": "Victory Fanfare", "audio": "../../../docs/clips/sound20/music/victory-fanfare-short.m4a", "text": "Crown sting" },
+    { "id": "win", "label": "Win Fanfare", "audio": "../../../docs/clips/sound20/music/win-fanfare.m4a", "text": "Lighter crown sting" },
+    { "id": "medvictory", "label": "Medieval Victory", "audio": "../../../docs/clips/sound20/music/medieval-victory.m4a", "text": "Folk crown tune" },
+    { "id": "sting", "label": "Victory Sting", "audio": "../../../docs/clips/sound20/music/victory-sting.m4a", "text": "Chiptune sting" },
+    { "id": "defeat", "label": "Medieval Defeat", "audio": "../../../docs/clips/sound20/music/medieval-defeat.m4a", "text": "A hero falls" }
+   ]
+  },
+  {
+   "id": "ingame",
+   "kind": "question",
+   "title": "Music tracks in the game?",
+   "text": "A switch in settings (off now) plays these tracks in fights instead of the made-up fight music.",
+   "why": "The game's own music is made in code and changes every time. With the switch on, a fight plays a free battle track (a boss track for bosses); calm rooms and the camp keep the game's own music. The tracks stream the first time, so offline a fight keeps the made-up music.",
+   "pick": "Leave it off by default; keep the switch for anyone who prefers real tracks."
+  }
+ ]
+}

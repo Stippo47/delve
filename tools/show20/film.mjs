@@ -10,6 +10,9 @@
 //        [--max 75] (seconds of fight at most) [--card 0] [--labels 0]
 //        [--names <path>] (a commenters' names file from the private comment tool, "delve-names/1": read from where it
 //        is and handed to the page; never copied into this repo. Each row's name goes over a unit of its kind)
+//        [--sound] (round 20, lane sound20: the game's own sound rendered offline in this page and mixed in, with a music
+//        bed: tools/sound20/film-audio.js) [--music <music/ name> | auto | game | none] [--sting <music/ name> | auto | none]
+//        [--musicvol 0.3] (docs/MUSIC.md lists the tracks and the credit line each needs)
 // Needs `node tools/serve.mjs <port>` running. The fight is stepped 1/60 s at a time, drawn or not, so a seed replays.
 // The search runs in the same headless Edge that films: Node's trig differs from the browser's in the last digit and a
 // fight is chaotic, so a Node seed doesn't replay in a browser (tools/show20/probe.mjs shows where they part).
@@ -66,6 +69,16 @@ console.log(`seed ${seed}: ${ref.winner === 'a' ? 'blue' : ref.winner === 'b' ? 
 let slow = opt('slow', 'auto'); slow = slow === 'auto' ? ref.endStep : +slow;
 await page.evaluate(([slow, speed]) => import('./js/video.js').then((V) => { V.VIDEO.slow = slow; V.VIDEO.speed = speed; }), [slow, +opt('speed', 1)]);
 await page.waitForTimeout(100);
+// (round 20, lane sound20) --sound: the engine on an OfflineAudioContext, fed every frame below
+const sound = args.includes('--sound') && !check;
+if (sound) {
+  let music = opt('music', 'auto'), sting = opt('sting', 'auto');
+  if (music === 'auto') music = await page.evaluate((scn) => import('./js/units.js').then(({ DEFS }) => [...(scn.blue || []), ...(scn.red || []), ...(scn.waves || [])].some((x) => DEFS[x.k] && DEFS[x.k].boss)), scn) ? 'great-boss' : 'fighting-is-not-an-option';
+  if (sting === 'auto') sting = 'victory-fanfare-short'; // (the crown is the winner's, whichever side: --sting medieval-defeat for a fallen hero)
+  const secs = (+opt('max', 75) + 8 + 16) + 2;
+  const b = await page.evaluate((o) => import('./tools/sound20/film-audio.js').then((A) => A.begin(o)), { secs, fps, music, sting, card: opt('card') !== '0' && scn.card !== false, musicVol: +opt('musicvol', 0.26) });
+  console.log(`sound: on, music ${music}${b.bed ? '' : ' (none loaded)'}, sting ${sting}${b.sting ? '' : ' (none loaded)'}`);
+}
 const names = opt('names') ? JSON.parse(fs.readFileSync(opt('names'), 'utf8')) : null;
 if (names && names.format && names.format !== 'delve-names/1') console.log('names file: unknown format', names.format);
 await page.evaluate(([scn, seed, names]) => { GAME.record(true); GAME.startShow(scn, seed, names); }, [scn, seed, names]);
@@ -77,7 +90,7 @@ const replay = !args.includes('--noreplay') && !check;
 let i = 0;
 // the fight; with a replay, it cuts away just after the last blow, and the crown comes at the end of the replay
 for (; i < maxF; i++) {
-  const done = await page.evaluate(([dt, replay]) => { GAME.recFrame(dt); const r = GAME.run; return r.phase !== 'fight' && (r.endT || 0) > (replay ? 0.7 : 3.2); }, [1 / fps, replay]);
+  const done = await page.evaluate(([dt, replay]) => { GAME.recFrame(dt); if (window.FILMSND) FILMSND.frame(); /* (round 20, lane sound20) */ const r = GAME.run; return r.phase !== 'fight' && (r.endT || 0) > (replay ? 0.7 : 3.2); }, [1 / fps, replay]);
   if (!check) await page.screenshot({ path: path.join(frames, `f${String(i).padStart(4, '0')}.jpg`), type: 'jpeg', quality: 92 });
   if (done) { i++; break; }
 }
@@ -87,21 +100,31 @@ const got = await page.evaluate(() => { const r = GAME.run; return { winner: r.w
 if (replay) {
   await page.evaluate(async ([scn, seed, names, from]) => {
     const V = await import('./js/video.js'); V.VIDEO.card = false; V.VIDEO.replay = true;
-    GAME.startShow(scn, seed, names); GAME.fastForward(from / 60);
+    GAME.startShow(scn, seed, names); GAME.fastForward(from / 60); if (window.FILMSND) FILMSND.restart(); // (round 20, lane sound20: what the fast-forward cued is not heard)
   }, [scn, seed, names, Math.max(0, ref.endStep - 150)]);
   for (let k = 0; k < 14 * fps; k++, i++) {
-    const done = await page.evaluate((dt) => { GAME.recFrame(dt); const r = GAME.run; return r.phase !== 'fight' && (r.endT || 0) > 3.2; }, 1 / fps);
+    const done = await page.evaluate((dt) => { GAME.recFrame(dt); if (window.FILMSND) FILMSND.frame(); const r = GAME.run; return r.phase !== 'fight' && (r.endT || 0) > 3.2; }, 1 / fps);
     await page.screenshot({ path: path.join(frames, `f${String(i).padStart(4, '0')}.jpg`), type: 'jpeg', quality: 92 });
     if (done) { i++; break; }
   }
   const again = await page.evaluate(() => GAME.run.show.endStep);
   console.log(`replay: ended on step ${again}${again === ref.endStep ? ', the same blow' : ' (NOT the same step)'}`);
 }
+// (round 20, lane sound20) the clip's sound, rendered offline: a WAV beside the frames, and a log of every sound's time
+let wav = null;
+if (sound) {
+  const r = await page.evaluate(() => FILMSND.finish());
+  wav = out.replace(/\.mp4$/i, '.sound.wav');
+  fs.writeFileSync(wav, Buffer.from(r.wav, 'base64'));
+  fs.writeFileSync(out.replace(/\.mp4$/i, '.sound.json'), JSON.stringify({ marks: r.marks, end: r.end, played: r.played, plays: r.plays }));
+  console.log(`sound: ${r.end.toFixed(1)}s, sample peak ${r.peak.toFixed(2)}, beats ${Object.entries(r.marks).map(([k, v]) => k + ' ' + v.toFixed(2)).join(', ')}`);
+}
 await edge.close();
 const same = got.winner === ref.winner && got.endStep === ref.endStep;
 console.log(`filmed: ${got.winner} at ${got.t}s, step ${got.endStep}: ${same ? 'replays exactly' : 'DIFFERENT from the search'}`);
 if (!check) {
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(fps), '-i', path.join(frames, 'f%04d.jpg'),
+    ...(wav ? ['-i', wav, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,alimiter=limit=0.75:level=false', '-c:a', 'aac', '-b:a', '160k', '-shortest'] : []), // (round 20, lane sound20: the sound, at -14 LUFS like the platforms play)
     '-vf', 'scale=trunc(iw/2)*2:trunc(ih/2)*2', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-preset', 'medium', '-movflags', '+faststart', out]);
   fs.rmSync(frames, { recursive: true, force: true });
   console.log(`${i / fps}s ->`, out);

@@ -1169,7 +1169,7 @@ export function hurt(w, u, amount, src, o = {}) {
   if (kept > 0) blockedBy(w, u, src, kept, o);
   u.hp -= amt;
   if (w.stats) tallyHurt(w, me, src, amt, o);
-  if (!o.dot) cue('hit', u, src, { amt, crit: o.crit, heavy: o.heavy, shot: o.shot, blocked: u.blockedAt === w.time });
+  if (!o.dot) cue('hit', u, src, { amt, crit: o.crit, heavy: o.heavy, shot: o.shot, blocked: u.blockedAt === w.time, o }); // (round 20, lane sound20: o, so the sound knows what struck: audio20.js edgeLayer)
   if (!o.dot) {
     u.hitT = 0.16; u.hitA = fromA; u.hitBlock = onShield; u.hitZap = !!o.shock || !!o.noMark; // (round 19, melee19: o.noMark, a blow that draws its own hit: the Maul) // (the renderer: no star for lightning, round 10)
     if (w.ownHits) { u.hitTy = hitType(o, src); u.hitEl = hitKinds(o, src).elements; u.hitCrit = !!o.crit; u.hitShot = !!(o.shot || o.proj); u.hitBig = !!(o.heavy || o.crit || amt >= 14); u.hitSide = src ? src.team : null; } // round 19 (lane art-hitfx, ?hitfx=): what the blow was, for js/fx-hit-r19.js
