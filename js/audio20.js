@@ -144,7 +144,7 @@ export const crowdLevel = (n) => Math.max(0, Math.min(1, (n - 8) / 36));
 // fight layer; the calm layers and the camp stay as they are. Streamed through an <audio> element (no big decoded
 // buffer held on the phone), into the music bus, so the volume slider and the stingers' dips work on it too. The files
 // are fetched when first needed (not in the offline cache): offline, a fight just has the made-up music.
-export const FIGHT_TRACKS = ['fighting-is-not-an-option', 'toy-soldiers', 'tiny-swords-duel', 'battle-theme-a', 'medieval-battle'];
+export const FIGHT_TRACKS = ['fighting-is-not-an-option', 'the-battlefield', 'tiny-swords-duel', 'battle-theme-a', 'medieval-battle', 'swordfight-iii', 'epic-march']; // (round 21, lane sound21: Toy Soldiers out, the designer didn't like it; three new CC0 tracks)
 export const BOSS_TRACKS = ['great-boss', 'epic-boss-battle'];
 export class TrackBed {
   constructor(c, out) { this.c = c; this.out = out; this.cur = null; }

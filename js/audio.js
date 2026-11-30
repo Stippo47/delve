@@ -13,6 +13,7 @@
 import { listen, drain, watchRun, cue } from './sfx.js';
 import { DEFS } from './units.js';
 import { SOUNDS20, GROUP_CAP20, soundsFor20, edgeLayer, engaged, crowdLevel, seamless, TrackBed, trackFor } from './audio20.js'; // (round 20, lane sound20: the fight sound pass)
+import { loadRecorded, pickTake } from './audio21.js'; // (round 21, lane sound21: recorded sounds; ?sfx=synth for the made-up ones)
 
 // ---------------------------------------------------------------- settings
 const KEY = 'delve-audio';
@@ -510,8 +511,9 @@ export class Engine {
   // the common ones first, a few at a time, so a fight can start making sounds before the rarer ones are ready.
   async prerender() {
     const first = /^(hit_|swing|thrust|bow|coin|tap|death_|crit|block|zap|bolt_)/;
+    const rec = new Set(await loadRecorded(this, (n) => SOUNDS[n][2].lvl || 0.4)); this.recorded = rec; // (round 21, lane sound21: the recordings first; the made-up recipe only where there's none)
     const list = [];
-    for (const n of Object.keys(SOUNDS)) for (let v = 0; v < (SOUNDS[n][2].vars || 1); v++) list.push({ n, v });
+    for (const n of Object.keys(SOUNDS)) if (!rec.has(n)) for (let v = 0; v < (SOUNDS[n][2].vars || 1); v++) list.push({ n, v }); // (round 21, lane sound21: !rec.has)
     list.sort((a, b) => (first.test(b.n) ? 1 : 0) - (first.test(a.n) ? 1 : 0));
     const one = async (it) => {
       const [d, make, m] = SOUNDS[it.n], len = Math.ceil(d * RENDER_RATE);
@@ -533,7 +535,7 @@ export class Engine {
     const bufs = this.buffers[name]; if (!bufs) return false;
     const m = META(name), t = when + (o.delay || 0);
     if (!this.gate.allow(name, t, this.speed)) return false;
-    const src = this.c.createBufferSource(); src.buffer = bufs[Math.floor(Math.random() * bufs.length)];
+    const src = this.c.createBufferSource(); src.buffer = bufs[pickTake(this, name, bufs.length)]; // (round 21, lane sound21: round-robin, never the same take twice running)
     let rate = (o.rate || 1) * (1 + R(-1, 1) * (m.pv ?? 0.05));
     if (o.coin) { this.coinN = t - this.coinT < 0.6 ? Math.min(9, this.coinN + 1) : 0; this.coinT = t; rate = Math.pow(2, this.coinN / 12); }
     src.playbackRate.value = rate * this.rateMul; // (round 20, lane sound20: rateMul, slow motion plays lower)
@@ -653,7 +655,7 @@ export function soundSettingsHtml() {
     <button class="merc-toggle ${settings.mute ? '' : 'on'}" data-snd="mute"><span class="merc-text"><b>Sound on</b><span class="muted">Effects and music. Your phone's silent switch mutes it too.</span></span><span class="switch"><i></i></span></button>
     ${row('master', 'Volume')}${row('sfx', 'Effects')}${row('music', 'Music')}
     <button class="merc-toggle ${settings.tracks ? 'on' : ''}" data-snd="tracks"><span class="merc-text"><b>Music tracks in fights</b><span class="muted">Free battle music by other artists. Needs a connection the first time.</span></span><span class="switch"><i></i></span></button>
-    <p class="muted" style="font-size:12px;margin:4px 6px">Music: "Tiny Swords Duel" by Alexandr Zhelanov (CC BY 4.0); "Fighting is not an option" by Cleyton Kauffman, "Toy Soldiers" by Zane Little Music, "Battle Theme A" by cynicmusic, "Medieval: Battle" by RandomMind, "Great Boss" by Spring Spring, "Epic Boss Battle" by Juhani Junkala (all CC0). From OpenGameArt.org.</p>`; // (round 20, lane sound20)
+    <p class="muted" style="font-size:12px;margin:4px 6px">Music: "Tiny Swords Duel" by Alexandr Zhelanov (CC BY 4.0); "Fighting is not an option" by Cleyton Kauffman, "Battle Theme A" by cynicmusic, "Medieval: Battle" by RandomMind, "Great Boss" by Spring Spring, "Epic Boss Battle" by Juhani Junkala, "The Battlefield" by umplix, "Swordfight III" by Kistol, "Epic March Loop" by Eldritch Grim (all CC0). From OpenGameArt.org.</p>`; // (round 20, lane sound20) (round 21, lane sound21: Toy Soldiers out of the credits, the three new tracks in)
 }
 
 // Once per animation frame from main.js. project(x, y) -> { pan, gain } places a sound in the room.
