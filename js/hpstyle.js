@@ -10,6 +10,7 @@
 //   5 Bar + Arc  the bar for most, the arc for tanky enemies (elites, majors, big bodies)
 import { INK, TAU, clamp, OUTLINES, readFlag } from './util.js';
 import { OUTLINE } from './render.js';
+import { barShown, CL } from './clarity.js'; // (round 21, lane clarity21: with health shown as darkness, bars only on heroes (slim) and bosses)
 
 export const EHP_STYLES = [
   { id: 1, name: 'Bar', blurb: 'A short slim bar over the head; what was just lost shows pale for a moment.' },
@@ -50,7 +51,7 @@ function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect ? ctx.roundRect
 
 // Style 4 is a wash over the sprite: render.js's washesOf asks for it.
 export function hpWash(u, T) {
-  if (!HPBARS || SIDES || ehpStyle() !== 4 || !shows(u)) return null;
+  if (!HPBARS || SIDES || ehpStyle() !== 4 || !shows(u) || CL.dark) return null; // (round 21, lane clarity21: the darkening is the wash now)
   const f = clamp(1 - u.hp / u.maxHp, 0, 1);
   const pulse = u.hp / u.maxHp < 0.3 ? 0.12 * (0.5 + 0.5 * Math.sin(T * 9 + u.id)) : 0;
   return ['#6A1424', 0.12 + 0.48 * f + pulse];
@@ -65,11 +66,12 @@ export function drawEnemyHp(ctx, u, dt) {
   u._hpSeen = u.hp;
   if ((u._hpWait = (u._hpWait || 0) - dt) <= 0) u._hpLag = Math.max(u.hp, u._hpLag - u.maxHp * 1.2 * dt);
   if (!HPBARS || !shows(u) || (st === 4 && !SIDES && !u.barAlways)) return;
-  if (SIDES || u.barAlways) st = 1;
+  const bs = u.barAlways ? 'full' : barShown(u); if (!bs) return; // (round 21, lane clarity21: the Book's previews keep theirs)
+  if (SIDES || u.barAlways || bs === 'slim') st = 1;
   if (st === 5) st = tanky(u) ? 2 : 1;
   const f = clamp(u.hp / u.maxHp, 0, 1), lag = clamp(u._hpLag / u.maxHp, 0, 1), vr = u.vr * (u.major || u.mini ? 1.16 : u.elite ? 1.08 : 1);
   if (st === 1) { // over the head
-    const bw = clamp(vr * 1.6, 24, 64), bh = 4.5, y = -vr - 14 - bh;
+    const slim = bs === 'slim', bw = clamp(vr * 1.6, 24, 64) * (slim ? 0.8 : 1), bh = slim ? 3.2 : 4.5, y = -vr - (slim ? 10 : 14) - bh; // (round 21, lane clarity21: a hero's slim bar)
     if (OUTLINES) { ctx.fillStyle = INK; rr(ctx, -bw / 2 - OUTLINE, y - OUTLINE, bw + OUTLINE * 2, bh + OUTLINE * 2, bh); ctx.fill(); }
     ctx.fillStyle = BACK; rr(ctx, -bw / 2, y, bw, bh, bh / 2); ctx.fill();
     if (lag > f) { ctx.fillStyle = LOST; rr(ctx, -bw / 2, y, bw * lag, bh, bh / 2); ctx.fill(); }

@@ -9,6 +9,7 @@ import { envId, obstacleFor } from './env.js';
 import { drawBodyFx, drawBodyGround, drawIceWall, HIT_OWN } from './fxkit.js';
 import { drawHazardPuddle, flushPuddles, drawPuddle } from './puddles.js';
 import { drawEnemyHp, hpWash, setHpSides } from './hpstyle.js';
+import { darkOf, darkCol, darkHex, ringOf, hideWarn, skipParticle, lifted, noteWorldForClarity } from './clarity.js'; // (round 21, lane clarity21: health as darkness, less clutter in a crowd)
 import { icon } from './icons.js';
 import { heartPath, drawStatusMarks, bleedFlash, bleedLook } from './fx-status.js'; // round 13 (lane S): the new statuses' marks
 import { drawMarks3 } from './fx3.js'; // round 15 (lane N): Shackled's irons
@@ -196,6 +197,7 @@ function drawShadows(ctx, w, tf) {
 
 const SPRITE_KIND = { boss: 'boss', slimeSmall: 'slimeSmall' };
 
+let w_world = null; // (round 21, lane clarity21: the world being drawn, for drawOverlay's crowd test)
 let w_battle = false; // battle mode (battle.js): both sides carry bars and a ring in their colour
 const SIDE_RING = { a: 'rgba(95,168,255,0.85)', b: 'rgba(255,107,90,0.85)' };
 export function draw(ctx, w) {
@@ -246,7 +248,7 @@ function snapPixel(ctx, x, y) {
 // The room and everything in it (everything but the bars over the units); gives the units in their drawing order.
 function drawScene(ctx, w) {
   const d = view.dpr, m = view.m;
-  w_battle = !!w.battle; setHpSides(w.battle ? w.battle.side : null);
+  w_battle = !!w.battle; setHpSides(w.battle ? w.battle.side : null); w_world = w; noteWorldForClarity(w); // (round 21, lane clarity21)
   ctx.setTransform(d, 0, 0, d, 0, 0);
   ctx.fillStyle = voidColor(w); ctx.fillRect(0, 0, view.cw, view.ch);
   // screen shake, kept small (round 6: punchy hits without heavy shake)
@@ -288,14 +290,14 @@ function drawScene(ctx, w) {
   for (const r of w.walls) if (r.prop) { const x = r.x + r.w / 2, y = r.y + r.h / 2; prop(ctx, r.prop, x, y, PROP_BOX, { sc: r.w / 48 }); }
   if (w.battle) { // whose side: a thin ring on the floor round each unit's feet (an outline round the body is kept for protection)
     ctx.lineWidth = 2.4;
-    for (const u of w.units) { const c = SIDE_RING[w.battle.side[u.team]]; if (!c || u.dead || u.downed /* (round 19, lane corpses19: the downed's, with the bodies) */ || u.ethereal || (u.linkTo && u.def.segment)) continue; ctx.strokeStyle = c; ctx.beginPath(); ctx.arc(u.x, u.y, u.vr * 1.12 + 3, 0, TAU); ctx.stroke(); } // (round 13, lane E: one ring for a chain, its head's)
+    for (const u of w.units) { const c = SIDE_RING[w.battle.side[u.team]]; if (!c || u.dead || u.downed /* (round 19, lane corpses19: the downed's, with the bodies) */ || u.ethereal || (u.linkTo && u.def.segment)) continue; const rg = ringOf(u, w); ctx.strokeStyle = c; if (rg) { ctx.globalAlpha = rg[0]; ctx.lineWidth = rg[1]; } ctx.beginPath(); ctx.arc(u.x, u.y, u.vr * 1.12 + 3, 0, TAU); ctx.stroke(); if (rg) { ctx.globalAlpha = 1; ctx.lineWidth = 2.4; } } // (round 13, lane E: one ring for a chain, its head's) (round 21, lane clarity21: ringOf, a swarm's faint)
   }
   for (const t of w.telegraphs) if (t.type === 'ring') drawRing(ctx, t);
   // round 19 (lane sys19, the designer: in the air, "always render in front of everything on the ground until landed"):
   // the downed first, then everything on the floor, then what hovers, then what flies (height.js airTier: a leap, a
   // thrown foe, a pounce's hang, a hop, a swoop, the imps, the spirit eagle, bats), each by its depth on screen
   // (round 19, lane corpses19: the downed are drawn with the bodies now, drawBodies; still first here for the overlays)
-  const order = [...w.units].map((u) => (u._tier = airTier(u), u)).sort((a, b) => (a.downed ? -1 : 0) - (b.downed ? -1 : 0) || a._tier - b._tier || screenDepth(a) - screenDepth(b));
+  const order = [...w.units].map((u) => (u._tier = airTier(u), u)).sort((a, b) => (a.downed ? -1 : 0) - (b.downed ? -1 : 0) || a._tier - b._tier || lifted(a, w) - lifted(b, w) /* (round 21, lane clarity21: a lone hero over the swarm) */ || screenDepth(a) - screenDepth(b));
   w._lastDraw = w.time; w._dt = dt;
   noteHits(w);
   for (const u of order) drawBodyGround(ctx, u, w); // chains, rays and rings that lie under the units (round 9)
@@ -304,7 +306,7 @@ function drawScene(ctx, w) {
   for (const c of w.corpses) if (inAir(c)) drawCorpse(ctx, c); // (round 19, lane corpses19: a body still flying from its killing blow, over what's on the floor, till it lands)
   if (w.drawOver) w.drawOver(ctx, w, view); // lane W (convoy.js): the forest's canopy, over the units at the edge (a cached picture)
   for (const p of w.projectiles) projectile(ctx, p, w.time);
-  for (const p of w.particles) drawParticle(ctx, p);
+  for (const p of w.particles) if (!skipParticle(p, w)) drawParticle(ctx, p); // (round 21, lane clarity21: a swarm's dust thinned in a crowd)
   ctx.globalAlpha = 1;
   if (w.arenaAir) w.arenaAir(ctx, w); // lane B (bosses2): a boss arena's things in the air (falling fire, snow)
   drawAirFx(ctx, w);
@@ -743,7 +745,8 @@ function drawUnit(ctx, u, w) {
   if (u.ethereal && !u.exiting && !u.hiddenIn) ctx.globalAlpha = 0.45; // (lane W: a foe still under the trees, convoy.js, is drawn solid)
   if (spr) {
     const bd = borderOf(u, w); if (bd) { const ga = ctx.globalAlpha, r = sizeU * 1.1; ctx.globalAlpha = ga * bd.a; ctx.drawImage(tinted(spr, bd.color), -r / 2, -r / 2, r, r); ctx.globalAlpha = ga; }
-    let img = u.downed ? spr.grey : u.flashT > 0.06 ? spr.flash : spr.img;
+    const dk = darkOf(u); // (round 21, lane clarity21: hurt, drawn darker: a cached darkened copy, clarity.js)
+    let img = u.downed ? spr.grey : u.flashT > 0.06 ? spr.flash : dk ? tinted(spr, darkCol(dk)) : spr.img;
     ctx.drawImage(img, -sizeU / 2, -sizeU / 2, sizeU, sizeU);
     // status washes over the sprite itself rather than rings around it
     const ga = ctx.globalAlpha;
@@ -822,7 +825,7 @@ function drawPartsUnit(ctx, u, w) {
   if (u.act && u.act.type === 'dash' && !u.act.dv && u.kind === 'twinfang') afterimages(ctx, u, w, set, pose, sizeU); // (round 18: her Dash is one of dashes.js's now: dashGhosts above)
   else u._trail = null;
   // (round 15, lane E: def.ownLook, a summon drawn in its own colours: the code drawings it replaces were never turned blue-grey)
-  drawRig(ctx, set, pose, { mode, alpha, washes: HIT_OWN.wash ? HIT_OWN.wash(u, w, struck, washesOf) : struck ? [['#FFFFFF', 0.55 * Math.min(1, u.flashT / 0.12)]] : washesOf(u, w), /* (round 19, lane art-hitfx: ?hitfx=) */ shift: isOurs(u) && u.kind !== 'minion' && !u.def.ownLook, /* round 10: the raised dead stay plain grey */ border: mode === 'normal' ? (HIT_OWN.rim && HIT_OWN.rim(u, w, struck)) || borderOf(u, w) : null });
+  drawRig(ctx, set, pose, { mode, alpha, dark: darkOf(u) /* (round 21, lane clarity21) */, washes: HIT_OWN.wash ? HIT_OWN.wash(u, w, struck, washesOf) : struck ? [['#FFFFFF', 0.55 * Math.min(1, u.flashT / 0.12)]] : washesOf(u, w), /* (round 19, lane art-hitfx: ?hitfx=) */ shift: isOurs(u) && u.kind !== 'minion' && !u.def.ownLook, /* round 10: the raised dead stay plain grey */ border: mode === 'normal' ? (HIT_OWN.rim && HIT_OWN.rim(u, w, struck)) || borderOf(u, w) : null });
   if (pose.glow && mode === 'normal') castGlow(ctx, pose.glow, w.time);
   if (u.kind === 'archer' && mode === 'normal') nockedArrow(ctx, u, set, pose, sizeU);
   if (X && X.top && mode !== 'grey') X.top(ctx, u, w);
@@ -910,7 +913,7 @@ function drawTail(ctx, u, dt) {
   const path = () => { ctx.beginPath(); ctx.moveTo(ax, ay); for (const p of u.tail) ctx.lineTo(p.x, p.y); };
   ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   if (OUTLINES) { ctx.strokeStyle = inkFor('#D8A39A'); /* (round 19, lane looks19) */ ctx.lineWidth = 2.2 + OUTLINE * 2; path(); ctx.stroke(); }
-  ctx.strokeStyle = '#D8A39A'; ctx.lineWidth = 2.2; path(); ctx.stroke();
+  ctx.strokeStyle = darkHex('#D8A39A', darkOf(u)); /* (round 21, lane clarity21: as dark as its body) */ ctx.lineWidth = 2.2; path(); ctx.stroke();
   ctx.restore();
 }
 
@@ -979,7 +982,7 @@ function drawOverlay(ctx, u, dt = 0) {
   if (u.downed || (u.linkTo && u.def.segment) || (u.partOf && u.partOf.bodies)) return; // (round 13, lane E: a chain's links carry no bar: its health is its head's; round 15, the Mob: one bar, on its lead)
   upright(ctx, u.x, u.y, () => {
     if (u.team === 'enemy' || w_battle || u.barAlways) drawEnemyHp(ctx, u, dt); // hpstyle.js: only once it's hurt, in the player's chosen style
-    if (u.team !== 'hero' && u.act && (u.act.type === 'windup' || u.act.type === 'slam')) {
+    if (u.team !== 'hero' && u.act && (u.act.type === 'windup' || u.act.type === 'slam') && !hideWarn(u, w_world)) { // (round 21, lane clarity21: none over a swarm in a crowd)
       const k = clamp(1 - u.act.t / u.act.max, 0, 1); // (round 20, lead: a wind-up run past its length drew a negative radius and threw)
       // a warning mark drawn as a shape (no text in the arena): a bar and a dot over the head. Only on the enemy's
       // side: a raised skeleton of ours winds up the same way, but the red mark read as a threat (round 7)
