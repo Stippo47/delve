@@ -1716,3 +1716,11 @@ Designer, word for word: "U can work on sound and find open source music. Many a
 The lead: two Opus lanes. sound20 (game sound pass, offline sound for the video films from fight events, open-licence
 music found and logged with its licence; never run downloaded scripts) and solo20 (every ability that does nothing
 without an ally gets a solo form; herobal20 merges solo20 and move20 before its final balance passes).
+
+### Round 20b merged as 0.54.0 (2026-11-29): herobal20
+All 60 heroes tuned through one table, js/herotune.js (`?herotune=0` shows the old numbers). Strength = mean of six
+formats (1v1, 2v2, groups, swarms, bosses, role tests) at tiers I-III. Spread per tier went from about 13 points to
+2.5-4; every hero's three-tier average is now 44-53 (was 25-70). Shooters and top casters softer, tanks and weak
+supports stronger, tier III runaways (Telekinetic, Clockmaker, Digger) get smaller skill webs. Engineer and Dame at
+tier I are still outside the band. The lone-Archer campaign start is slower (first Alpha on run 9-11, was 3-7).
+Questions in the Riffle deck "r20-herobal20" (balance topic).
