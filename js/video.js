@@ -10,17 +10,33 @@
 // crown. The sim steps exactly as in Node (1/60 s), and nothing here draws with the sim's dice, so a seed replays.
 import { view } from './render.js';
 import { DEFS } from './units.js';
-import { SIDES, standing } from './battle.js';
+import { SIDES, standing, isHero } from './battle.js'; // (round 21, lane show21: isHero, a hero's face in a rounded square as the game shows it)
 import { newShow, strength } from './show.js';
 import { portrait } from './inspect.js';
 import { step } from './sim.js';
 import { setSeed } from './util.js';
 
 const P = new URLSearchParams(typeof location !== 'undefined' ? location.search : '');
-export const VIDEO = { on: P.get('video') === '1', slow: +P.get('slow') || 0, speed: +P.get('vspeed') || 1, replay: false, card: P.get('card') !== '0', labels: P.get('labels') !== '0', tags: P.get('tags') !== '0' };
+// Round 21 (lane show21; the designer: "I don't like the replay. I don't like the introduction/ set up to the fight.
+// Doesnt look good."): three openings and three endings, each behind a switch; the defaults are the two lines below.
+//   &intro=drop   the room is there from the first frame and the fighters land in it, a ripple, the counts filling up
+//   &intro=board  the whole room from above with each side's line-up on a card at its own edge (the battle setup
+//                 page's cards), then the camera drops in and the cards fold into the side labels as the fight starts
+//   &intro=hook   straight in (the film tool puts the last moments first, then a rewind to the start)
+//   &intro=card   round 20's title card (dark veil, big faces, crossed blades, 3 2 1), kept to compare
+//   &replay=freeze  the last blow freezes for a moment, the camera snaps close on it, then the crown
+//   &replay=close   the last two seconds again, slower, close on the two who settled it, then the crown (film tool)
+//   &replay=none    no replay: the last second at half speed with the camera leaning in, then the crown
+//   &replay=old     round 20's replay (half speed, a little closer, dark bars and a rewind sign), kept to compare
+export const INTRO_DEFAULT = 'drop', REPLAY_DEFAULT = 'freeze';
+export const VIDEO = { on: P.get('video') === '1', slow: +P.get('slow') || 0, speed: +P.get('vspeed') || 1, replay: false, card: P.get('card') !== '0', labels: P.get('labels') !== '0', tags: P.get('tags') !== '0',
+  intro: P.get('intro') || INTRO_DEFAULT, rp: P.get('replay') || REPLAY_DEFAULT, focus: null }; // (round 21, lane show21: intro, rp, and the last blow's victim and killer from the film tool's search, show.js lastBlow)
 const CARD_T = 3.4;          // the title card: 1.4 s of the line-up, then 3, 2, 1 (two thirds of a second each)
 const END_T = 3.2;           // the crown, after the last blow
 const FONT = '"Trebuchet MS", "Segoe UI", system-ui, sans-serif';
+const GFONT = 'ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'; // (round 21, lane show21: the game's own type, css/base.css --font)
+const FREEZE_T = 1.1;        // (round 21, lane show21) how long the last blow holds still (&replay=freeze)
+const BOARD_FOLD = 1.5, BOARD_T = 2.0; // (round 21, lane show21) &intro=board: the cards fold into labels at 1.5 s; the fight starts at 2
 
 // ---------------------------------------------------------------- staging
 export async function loadScenario() {
@@ -38,7 +54,25 @@ export function startShowRun(save, scn, seed, names = null) {
   const s = run.show;
   s.vt = 0; s.steps = 0; s.card = VIDEO.card && scn.card !== false; s.labels = VIDEO.labels && scn.labels !== false;
   s.cam = null; run.fade = 0; // (battle.js fades a fight in as it steps: the title card does that here)
+  // (round 21, lane show21) which opening, and how long it holds the fight back
+  s.intro = s.card ? VIDEO.intro : 'none'; s.introT = s.intro === 'card' ? CARD_T : s.intro === 'board' ? BOARD_T : 0; s.fz = 0;
+  if (s.intro === 'drop') dropPlan(run);
   return run;
+}
+// (round 21, lane show21) &intro=drop: when each fighter lands. Blue's first, then Red's, each side in a sweep round the
+// room's middle (a ring lands as a ripple going round), all in about 1.3 s; the fight starts just after the last lands.
+function dropPlan(run) {
+  const w = run.world, s = run.show, at = new Map(), cx = w.W / 2, cy = w.H / 2;
+  let t0 = 0.15, end = 0;
+  for (const sd of ['a', 'b']) {
+    const us = run.sides[sd].filter((u) => !u.dead), n = us.length; if (!n) continue;
+    const ang = (u) => { const a = Math.atan2(u.y - cy, u.x - cx); return (a + Math.PI * 2.5) % (Math.PI * 2); };
+    us.sort((p, q) => ang(p) - ang(q));
+    const span = sd === 'a' ? 0.3 : 0.8, gap = Math.min(0.09, span / n);
+    us.forEach((u, i) => { const t = t0 + i * gap; at.set(u, t); end = Math.max(end, t); });
+    t0 = end + 0.22;
+  }
+  s.drop = at; s.introT = end + 0.42;
 }
 const pics = new Map();
 function pic(k) {
@@ -52,8 +86,10 @@ export function warmVideo(run) { for (const s of [...run.setup.a, ...run.setup.b
 // How much sim time this frame gets: none while the title card is up, half during the slow killing blow.
 export function videoClock(run, dt) {
   const s = run.show; s.vt += dt;
-  if (s.card && s.vt < CARD_T) return 0;
-  if (VIDEO.slow && s.steps >= (VIDEO.replay ? 0 : VIDEO.slow - 70) && s.steps < VIDEO.slow + 20) return dt * 0.5; // (a replay: all of it, up to just after the blow)
+  if (s.vt < s.introT) return 0; // (round 21, lane show21: whichever opening, s.introT long)
+  if (VIDEO.rp === 'freeze' && !VIDEO.replay && run.phase !== 'fight' && s.fz < FREEZE_T) { s.fz += dt; return 0; } // (round 21, lane show21: the last blow held still)
+  if (VIDEO.replay && VIDEO.rp === 'close' && VIDEO.slow && s.steps < VIDEO.slow + 18) return dt * 0.4; // (round 21, lane show21: the close replay, slower than the old one)
+  if (VIDEO.slow && s.steps >= (VIDEO.replay ? 0 : VIDEO.slow - (VIDEO.rp === 'freeze' ? 36 : 70)) && s.steps < VIDEO.slow + (VIDEO.rp === 'freeze' ? 0 : 20)) return dt * 0.5; // (a replay: all of it, up to just after the blow) (round 21, lane show21: before a freeze, a shorter slow-down)
   return run.phase === 'fight' ? dt * VIDEO.speed : dt; // (&vspeed=1.5: a long fight played faster; the end at its own pace)
 }
 // After the fight: the room goes on moving (the winners stand about) under the crown, without the battle's rules.
@@ -78,7 +114,9 @@ export function videoCamera(run, dt) {
     }
   }
   let tx = w.W / 2, ty = w.H / 2, ex = 300, ey = 200;
-  if (pts.length) {
+  const shot = framing(run); // (round 21, lane show21: the opening's wide shot, the last blow close up, the replay's two)
+  if (shot) { tx = shot.x; ty = shot.y; ex = shot.ex; ey = shot.ey; }
+  else if (pts.length) {
     let sw = 0; tx = ty = 0; for (const p of pts) { tx += p.x * p.wt; ty += p.y * p.wt; sw += p.wt; }
     if (sw > 1e-9) { tx /= sw; ty /= sw; } else { tx = pts[0].x; ty = pts[0].y; }
     // the extent: everyone kept in, and 80% of the rest
@@ -90,15 +128,51 @@ export function videoCamera(run, dt) {
   // portrait: the room's x runs up the screen (render.js layout), so its x fits the frame's height, its y the width
   const base = view.base || 1, cw = view.cw || 360, ch = view.ch || 640;
   const scale = Math.min(cw / (2 * ey), (ch - 2 * LABEL_SPACE) / (2 * ex));
-  const zoom = Math.max(0.42, Math.min(VIDEO.replay ? 1.5 : 1.3, (scale / base) * (VIDEO.replay ? 1.3 : 1))); // (a replay looks closer)
+  let zoom = Math.max(0.42, Math.min(VIDEO.replay ? 1.5 : 1.3, (scale / base) * (VIDEO.replay ? 1.3 : 1))); // (a replay looks closer)
+  if (shot) zoom = Math.max(shot.lo ?? 0.2, Math.min(shot.hi ?? 2.6, (scale / base) * (shot.k || 1))); // (round 21, lane show21)
   // after the last blow the winners sit a little above the middle, clear of the winner's face below them
-  if (run.phase !== 'fight') { if (view.rot) tx -= (ch * 0.1) / (base * zoom); else ty += (ch * 0.1) / (base * zoom); }
+  if (run.phase !== 'fight' && !(shot && shot.still)) { if (view.rot) tx -= (ch * 0.1) / (base * zoom); else ty += (ch * 0.1) / (base * zoom); }
   if (!s.cam) s.cam = { x: tx, y: ty, z: zoom };
-  const k = 1 - Math.exp(-dt / 0.55), kz = 1 - Math.exp(-dt / 1.0);
+  const ek = shot && shot.ease || (s.intro === 'board' && s.vt < BOARD_FOLD + 1.2 ? [0.3, 0.4] : s.vt < s.introT + 0.05 && s.intro !== 'card' ? [0.01, 0.01] : [0.55, 1.0]), k = 1 - Math.exp(-dt / ek[0]), kz = 1 - Math.exp(-dt / ek[1]); // (round 21, lane show21: a shot can ease faster)
   s.cam.x += (tx - s.cam.x) * k; s.cam.y += (ty - s.cam.y) * k;
   s.cam.z += (zoom - s.cam.z) * kz;
   view.zoom = s.cam.z; view.camSlack = s.labels ? LABEL_SPACE : 0;
   w.camAt = { x: s.cam.x, y: s.cam.y };
+  dropHide(run); // (round 21, lane show21: &intro=drop, the fighters not landed yet are left out of this frame's drawing)
+}
+// (round 21, lane show21) A shot the camera should take instead of framing the fight, or null: the opening's wide
+// view of the whole room (&intro=board), the last blow up close (&replay=freeze, and leaning in with &replay=none),
+// the two who settled it (&replay=close). ex/ey: how far from the middle must be in view; k: closer than that fits.
+const unitAt = (run, sd, i) => (i >= 0 && run.sides[sd] && run.sides[sd][i]) || null;
+function framing(run) {
+  const s = run.show, w = run.world;
+  if (s.intro === 'board' && s.vt < BOARD_FOLD) return { x: w.W / 2, y: w.H / 2, ex: w.W / 2 + 30, ey: w.H / 2 + 30, lo: 0.2, still: true, ease: [0.05, 0.05] };
+  const b = s.blow || VIDEO.focus; if (!b) return null;
+  const v = unitAt(run, b.side, b.v), kk = unitAt(run, b.side === 'a' ? 'b' : 'a', b.k);
+  const vx = v ? v.x : b.x, vy = v ? v.y : b.y;
+  const pair = (k, lo, hi, ease) => { const kx = kk ? kk.x : vx, ky = kk ? kk.y : vy; return { x: (vx + kx) / 2, y: (vy + ky) / 2, ex: Math.abs(vx - kx) / 2 + 110, ey: Math.abs(vy - ky) / 2 + 90, k, lo, hi, still: true, ease }; };
+  if (VIDEO.replay && VIDEO.rp === 'close' && run.phase === 'fight') return pair(1, 1.5, 2.3, [0.25, 0.3]);
+  if (VIDEO.rp === 'freeze' && !VIDEO.replay && run.phase !== 'fight' && s.fz < FREEZE_T) return { ...pair(1, 1.7, 2.6, [0.07, 0.09]), x: s.blow ? s.blow.x : vx, y: s.blow ? s.blow.y : vy };
+  if (VIDEO.rp === 'none' && VIDEO.slow && VIDEO.focus && run.phase === 'fight' && s.steps >= VIDEO.slow - 70) return pair(1, 1.25, 1.8, [0.4, 0.6]);
+  return null;
+}
+// (round 21, lane show21) &intro=drop: leave out of the drawing the fighters still to land, and draw the ones landing
+// bigger (nearer the eye: falling in from above), for this frame only. Put back (videoOverlay) before the fight steps.
+function dropHide(run) {
+  const s = run.show, w = run.world;
+  if (!s.drop || s.vt >= s.introT + 0.05) return;
+  s.dropKept = w.units; s.dropVr = [];
+  w.units = w.units.filter((u) => { const t = s.drop.get(u); return t == null || s.vt >= t; });
+  for (const u of w.units) {
+    const t = s.drop.get(u); if (t == null) continue;
+    const f = (s.vt - t) / 0.22; if (f >= 1) continue;
+    s.dropVr.push([u, u.vr]); u.vr *= 1 + 0.9 * Math.pow(1 - f, 2);
+  }
+}
+function dropBack(run) {
+  const s = run.show; if (!s.dropKept) return;
+  run.world.units = s.dropKept; s.dropKept = null;
+  for (const [u, vr] of s.dropVr) u.vr = vr; s.dropVr = null;
 }
 
 // ---------------------------------------------------------------- what's drawn over the room
@@ -248,13 +322,183 @@ function rewindMark(g, run, cw, ch) {
 export function videoOverlay(ctx, run) {
   const g = ctx, cw = view.cw, ch = view.ch, s = run.show;
   g.save(); g.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
-  const carding = s.card && s.vt < CARD_T;
+  dropBack(run); // (round 21, lane show21: everyone back as they were, before anything steps)
+  const carding = s.intro === 'card' && s.vt < CARD_T; // (round 21, lane show21: only round 20's own card)
+  if (s.intro === 'drop' && s.vt < s.introT + 0.6) dropDust(g, run); // (round 21, lane show21)
   if (VIDEO.tags && !carding) nameTags(g, run);
-  if (VIDEO.replay && run.phase === 'fight') rewindMark(g, run, cw, ch);
+  if (VIDEO.replay && run.phase === 'fight' && VIDEO.rp === 'old') rewindMark(g, run, cw, ch); // (round 21, lane show21: round 20's replay only)
+  if (VIDEO.rp === 'freeze' && !VIDEO.replay && run.phase !== 'fight') freezeFx(g, run, cw, ch); // (round 21, lane show21)
   if (run.phase !== 'fight') veil(g, run, cw, ch);
-  if (s.labels && !carding) { const f = s.card ? ease((s.vt - CARD_T) / 0.5) : 1; sideLabel(g, run, 'b', cw, ch, f, true); sideLabel(g, run, 'a', cw, ch, f, false); }
+  const closeRp = VIDEO.replay && VIDEO.rp === 'close' && run.phase === 'fight'; // (round 21, lane show21: no labels over the close replay: their counts would run backwards)
+  if (s.labels && !carding && !closeRp) {
+    // (round 21, lane show21: round 20's labels with round 20's card; the game's own panels otherwise)
+    const f = s.intro === 'card' ? ease((s.vt - CARD_T) / 0.5) : s.intro === 'board' ? ease((s.vt - BOARD_FOLD - 0.26) / 0.12) : 1;
+    if (s.intro === 'card') { sideLabel(g, run, 'b', cw, ch, f, true); sideLabel(g, run, 'a', cw, ch, f, false); }
+    else { if (s.intro === 'board' && f < 1) boardCards(g, run, cw, ch); if (f > 0) { panelLabel(g, run, 'b', cw, ch, f, true); panelLabel(g, run, 'a', cw, ch, f, false); } }
+  }
+  if (closeRp) replayChip(g, run, cw, ch); // (round 21, lane show21)
   if (carding) titleCard(g, run, cw, ch);
-  if (run.phase !== 'fight') endCard(g, run, cw, ch);
+  if (run.phase !== 'fight') { if (s.intro === 'card') endCard(g, run, cw, ch); else winCard(g, run, cw, ch); } // (round 21, lane show21: the winner on the game's own card)
+  g.restore();
+}
+// ---------------------------------------------------------------- round 21 (lane show21): the game's own look
+// The side labels and the opening's cards are drawn as the battle pages draw theirs (css/battle.css): a navy panel
+// (--surf) with a 1.5 px rim in the side's dark colour and its bright colour along the top, faces on the game's dark
+// round tiles (a hero's tile a rounded square), names in the game's rounded type, counts in its gold.
+const SIDE_D = { a: '#1C3358', b: '#55231F' }, SIDE_C = { a: '#5FA8FF', b: '#FF6B5A' };
+const RANK_RIM = ['#3B4478', '#B99A4A', '#F5B841'];
+function gtext(g, str, x, y, size, col = '#F2E8D2', align = 'left', weight = 850) {
+  g.font = `${weight} ${size}px ${GFONT}`; g.textAlign = align; g.textBaseline = 'middle'; g.fillStyle = col; g.fillText(str, x, y);
+}
+function panel(g, x, y, w, h, sd) {
+  g.save();
+  g.shadowColor = 'rgba(0,0,0,0.35)'; g.shadowBlur = 14; g.shadowOffsetY = 4;
+  g.fillStyle = '#171B2E'; rr(g, x, y, w, h, 16); g.fill();
+  g.shadowColor = 'transparent';
+  g.lineWidth = 1.5; g.strokeStyle = SIDE_D[sd]; rr(g, x + 0.75, y + 0.75, w - 1.5, h - 1.5, 15.25); g.stroke();
+  g.restore();
+}
+// the side's colour along the panel's top, as long as its strength left (the panel's own top line is the bar)
+function topLine(g, x, y, w, sd, st) {
+  g.save(); rr(g, x, y, w, 40, 16); g.clip();
+  g.fillStyle = SIDE_D[sd]; g.fillRect(x, y, w, 4);
+  g.fillStyle = SIDE_C[sd]; g.fillRect(x, y, w * Math.max(0, Math.min(1, st)), 4);
+  g.restore();
+}
+function tile(g, k, x, y, r, rank = 0, dim = 1) {
+  const hero = isHero(k);
+  g.save();
+  const path = () => { if (hero) rr(g, x - r, y - r, r * 2, r * 2, r * 0.44); else { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); } };
+  const grad = g.createRadialGradient(x, y - r * 0.4, r * 0.1, x, y, r * 1.5); grad.addColorStop(0, '#343C6A'); grad.addColorStop(0.75, '#1B2038');
+  path(); g.fillStyle = grad; g.fill();
+  const im = pic(k);
+  if (im) { g.save(); path(); g.clip(); g.globalAlpha *= dim; const a = im.naturalWidth / im.naturalHeight, s = r * 1.76, wd = a >= 1 ? s : s * a, ht = a >= 1 ? s / a : s; g.drawImage(im, x - wd / 2, y - ht / 2, wd, ht); g.restore(); }
+  path(); g.lineWidth = rank ? 2 : 1.5; g.strokeStyle = RANK_RIM[rank] || RANK_RIM[0]; g.stroke();
+  g.restore();
+}
+const LH = 64; // a side label's height
+const sideOfWave = (wv) => (wv.side === 'blue' ? 'a' : wv.side === 'red' ? 'b' : wv.side);
+function panelLabel(g, run, sd, cw, ch, fade, top) {
+  const s = run.show, list = kindsOf(run, sd).slice(0, 4), x0 = 10, w = cw - 20, y0 = top ? 10 : ch - LH - 10;
+  const win = run.phase !== 'fight' && run.winner === sd, lose = run.phase !== 'fight' && run.winner && run.winner !== sd;
+  const dropping = s.drop && s.vt < s.introT;
+  let up = standing(run, sd).length;
+  if (dropping) { up = 0; for (const [u, t] of s.drop) if (t <= s.vt && run.sides[sd].includes(u)) up++; } // (the count fills as they land)
+  const st = dropping ? up / Math.max(1, run.start[sd]) : strength(run, sd);
+  g.save(); g.globalAlpha = fade * (lose ? 0.6 : 1);
+  panel(g, x0, y0, w, LH, sd); topLine(g, x0, y0, w, sd, st);
+  const cy = y0 + LH / 2 + 2, right = x0 + w - (win ? 54 : 14);
+  const fr = 19, step = list.length === 1 ? 0 : 27;
+  let x = x0 + 12 + fr;
+  for (let i = list.length - 1; i >= 0; i--) tile(g, list[i].k, x + i * step, cy, fr, list[i].rank || 0, lose ? 0.55 : 1);
+  x += (list.length - 1) * step + fr + 10;
+  const label = list.length === 1 ? nameOf(list[0]) : list.map((q) => (DEFS[q.k] ? DEFS[q.k].name : q.k)).join(' + ');
+  let size = 16; g.font = `850 ${size}px ${GFONT}`; while (size > 12 && g.measureText(label).width > right - x) { size--; g.font = `850 ${size}px ${GFONT}`; }
+  const named = g.measureText(label).width <= right - x;
+  if (named) gtext(g, label, x, cy - 10, size, lose ? '#9BA2C0' : '#F2E8D2');
+  const pend = s.waves.filter((wv) => sideOfWave(wv) === sd).reduce((t, wv) => t + (wv.n || 1), 0);
+  const sent = (s.scn.waves || []).filter((wv) => sideOfWave(wv) === sd).reduce((t, wv) => t + (wv.n || 1), 0);
+  const total = run.start[sd] + sent, dy = named ? cy + 11 : cy, base = fade * (lose ? 0.6 : 1);
+  if (!dropping) up += pend; else up += sent;
+  if (total <= 12) {
+    const dot = Math.min(15, (right - x) / Math.max(1, total));
+    for (let i = 0; i < total; i++) { g.globalAlpha = base * (i < up ? 1 : 0.5); g.fillStyle = i < up ? SIDE_C[sd] : '#3B4478'; g.beginPath(); g.arc(x + 5 + i * dot, dy, Math.min(5, dot * 0.36), 0, Math.PI * 2); g.fill(); }
+    g.globalAlpha = base;
+  } else gtext(g, `×${up}`, x, dy, named ? 15 : 20, '#FFD77A', 'left', 900);
+  if (win) crown(g, x0 + w - 30, cy, 15, 1);
+  g.restore();
+}
+// &intro=board: each side's line-up on a card at its own edge, as the battle setup page lists it (a row a kind: its
+// face, its name, how many), sliding in; from BOARD_FOLD the cards fold down into the side labels.
+function boardCards(g, run, cw, ch) {
+  const t = run.show.vt, fold = ease((t - BOARD_FOLD) / 0.35);
+  for (const [sd, top] of [['b', true], ['a', false]]) {
+    const all = kindsOf(run, sd), rows = all.slice(0, all.length > 3 ? 2 : 3), more = all.slice(rows.length);
+    const rowH = 72, H0 = 14 + rows.length * rowH + (more.length ? 44 : 0) + 6, H = H0 + (LH - H0) * fold;
+    const a = ease((t - (top ? 0.05 : 0.2)) / 0.4), x0 = 10, w = cw - 20;
+    const y0 = top ? 10 - (1 - a) * (H + 30) : ch - 10 - H + (1 - a) * (H + 30);
+    g.save(); g.globalAlpha = 1 - ease((fold - 0.75) / 0.25);
+    panel(g, x0, y0, w, H, sd); topLine(g, x0, y0, w, sd, 1);
+    g.save(); rr(g, x0, y0, w, H, 16); g.clip();
+    rows.forEach((q, i) => {
+      const ra = ease((t - (top ? 0.15 : 0.3) - i * 0.08) / 0.3), cy = y0 + 10 + rowH * i + rowH / 2, x = x0 + 14 + (1 - ra) * 30;
+      g.save(); g.globalAlpha *= ra * Math.max(0, 1 - fold * 2.5);
+      g.fillStyle = '#1F2440'; rr(g, x0 + 8, cy - rowH / 2 + 3, w - 16, rowH - 6, 14); g.fill(); g.lineWidth = 1; g.strokeStyle = q.rank ? RANK_RIM[q.rank] : '#2E3560'; g.stroke();
+      tile(g, q.k, x + 26, cy, 27, q.rank || 0);
+      let fs = 21; const nm = nameOf(q); g.font = `850 ${fs}px ${GFONT}`; while (fs > 12 && g.measureText(nm).width > w - 140) { fs--; g.font = `850 ${fs}px ${GFONT}`; }
+      gtext(g, nm, x + 66, cy, fs);
+      if (q.n > 1) gtext(g, `×${q.n}`, x0 + w - 24, cy, 28, '#FFD77A', 'right', 900);
+      g.restore();
+    });
+    if (more.length) { const cy = y0 + 10 + rowH * rows.length + 22; more.slice(0, 8).forEach((q, i) => tile(g, q.k, x0 + 34 + i * 40, cy, 16, q.rank || 0)); }
+    g.restore(); g.restore();
+  }
+}
+// &intro=drop: a ring of dust where each fighter lands (the game's cream), spreading and fading
+function dropDust(g, run) {
+  const s = run.show; if (!s.drop) return;
+  g.save();
+  for (const [u, t] of s.drop) {
+    const f = (s.vt - t - 0.18) / 0.45; if (f < 0 || f > 1) continue;
+    const [x, y] = toScreen(u.x, u.y), r = (u.vr || u.r) * view.scale;
+    g.globalAlpha = (1 - f) * 0.35; g.strokeStyle = '#F2E8D2'; g.lineWidth = 1 + 1.5 * (1 - f);
+    g.beginPath(); g.ellipse(x, y, r * (1 + 1.3 * ease(f)), r * (0.8 + 1.0 * ease(f)), 0, 0, Math.PI * 2); g.stroke();
+    g.fillStyle = 'rgba(242,232,210,0.55)';
+    for (let i = 0; i < 3; i++) { const a = i * 2.094 + u.r, d = r * (1 + 1.6 * ease(f)); g.beginPath(); g.arc(x + Math.cos(a) * d, y + Math.sin(a) * d * 0.8, Math.max(0.5, r * 0.16 * (1 - f)), 0, Math.PI * 2); g.fill(); }
+  }
+  g.restore();
+}
+// &replay=freeze: while the blow holds still, the room round it darkens and a burst marks the hit
+function freezeFx(g, run, cw, ch) {
+  const s = run.show, b = s.blow; if (!b || s.fz <= 0) return;
+  const t = s.fz, inA = ease(t / 0.12), outA = s.fz >= FREEZE_T ? Math.max(0, 1 - (run.endT || 0) / 0.35) : 1, a = inA * outA;
+  if (a <= 0) return;
+  const [x, y] = toScreen(b.x, b.y);
+  g.save();
+  const grad = g.createRadialGradient(x, y, 70, x, y, Math.max(cw, ch) * 0.8); grad.addColorStop(0, 'rgba(14,17,32,0)'); grad.addColorStop(1, 'rgba(14,17,32,0.72)');
+  g.globalAlpha = a; g.fillStyle = grad; g.fillRect(0, 0, cw, ch);
+  if (t < 0.4) {
+    const f = t / 0.4, R = 18 + 70 * ease(f);
+    g.globalAlpha = 1 - f; g.lineCap = 'round';
+    g.strokeStyle = '#1B1A2A'; g.lineWidth = 9 * (1 - f) + 3; g.beginPath(); g.arc(x, y, R, 0, Math.PI * 2); g.stroke();
+    g.strokeStyle = '#FFF4D8'; g.lineWidth = 5 * (1 - f) + 1.5; g.stroke();
+    for (let i = 0; i < 8; i++) {
+      const an = i * Math.PI / 4 + 0.2, r1 = R + 8, r2 = R + 8 + 26 * (1 - f);
+      g.beginPath(); g.moveTo(x + Math.cos(an) * r1, y + Math.sin(an) * r1); g.lineTo(x + Math.cos(an) * r2, y + Math.sin(an) * r2);
+      g.strokeStyle = '#1B1A2A'; g.lineWidth = 7; g.stroke(); g.strokeStyle = '#F5B841'; g.lineWidth = 3.5; g.stroke();
+    }
+  }
+  g.restore();
+}
+// The end: a crown over each winner still standing (a few), and the winning side on one of the game's cards (its faces
+// on their tiles, the name for a side of one kind), a crown on its top edge. Rises in a little as it fades in.
+function winCard(g, run, cw, ch) {
+  const t = run.endT || 0, a = ease((t - 0.9) / 0.5); if (a <= 0) return;
+  const sd = run.winner; if (!sd || sd === 'draw') return;
+  g.save();
+  const ups = standing(run, sd);
+  if (ups.length <= 8) for (const u of ups) { const [ux, uy] = toScreen(u.x, u.y), r = (u.vr || u.r) * view.scale; crown(g, ux, uy - r * 1.35 - (u.nameTag ? 52 : 18) - 4 * Math.sin(t * 4), 13, a); }
+  const list = kindsOf(run, sd).slice(0, 4), n = list.length, r = n === 1 ? 34 : 26, gap = r * 2 + 12;
+  const w = Math.max(n === 1 ? 190 : 0, (n - 1) * gap + 2 * r + 48), h = n === 1 ? 2 * r + 64 : 2 * r + 40;
+  const x0 = cw / 2 - w / 2, y0 = ch * 0.62 + (1 - a) * 24;
+  g.globalAlpha = a;
+  panel(g, x0, y0, w, h, sd); topLine(g, x0, y0, w, sd, 1);
+  list.forEach((q, i) => tile(g, q.k, cw / 2 + (i - (n - 1) / 2) * gap, y0 + 22 + r, r, q.rank || 0));
+  if (n === 1) { let fs = 19; const nm = nameOf(list[0]); g.font = `850 ${fs}px ${GFONT}`; while (fs > 12 && g.measureText(nm).width > w - 24) { fs--; g.font = `850 ${fs}px ${GFONT}`; } gtext(g, nm, cw / 2, y0 + h - 22, fs, '#F2E8D2', 'center'); }
+  crown(g, cw / 2, y0 - 2, 20, 1);
+  g.restore();
+}
+// &replay=close: a flash as it cuts in, then a small tag (the game's dark pill, two gold rewind marks); nothing else
+function replayChip(g, run, cw, ch) {
+  const t = run.show.vt;
+  g.save();
+  if (t < 0.2) { g.globalAlpha = 0.75 * (1 - t / 0.2); g.fillStyle = '#FFF6E6'; g.fillRect(0, 0, cw, ch); g.globalAlpha = 1; }
+  const x = 14, y = 14, w = 62, h = 34;
+  g.shadowColor = 'rgba(0,0,0,0.35)'; g.shadowBlur = 12; g.shadowOffsetY = 3;
+  g.fillStyle = '#171B2E'; rr(g, x, y, w, h, 17); g.fill(); g.shadowColor = 'transparent';
+  g.lineWidth = 1.5; g.strokeStyle = '#3B4478'; g.stroke();
+  g.fillStyle = '#F5B841'; const cy = y + h / 2, sz = 9;
+  for (const dx of [0, 15]) { const px = x + 18 + dx; g.beginPath(); g.moveTo(px + sz, cy - sz); g.lineTo(px - 2, cy); g.lineTo(px + sz, cy + sz); g.closePath(); g.fill(); }
   g.restore();
 }
 export const videoDone = (run) => run.phase !== 'fight' && (run.endT || 0) > END_T;
