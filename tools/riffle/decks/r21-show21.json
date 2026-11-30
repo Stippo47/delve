@@ -1,0 +1,105 @@
+{
+ "title": "New opening and ending",
+ "topic": "builds",
+ "stack": "r21",
+ "cards": [
+  {
+   "id": "report",
+   "kind": "report",
+   "rarity": "rare",
+   "title": "Opening and ending redone",
+   "text": "Three new openings and three endings, in the game's own panels and type. Same rats and Paladin fight in each.",
+   "why": "The old opening hid the room under a dark screen for 3.4 s with stock-video swords and a 3-2-1. The old replay was barely closer than live, so it looked like a stutter, and its counts ran backwards. Short fight videos open straight on the arena and end on a held moment or a clearly new angle.",
+   "videos": [
+    "../../../docs/clips/show21/intro-drop.mp4"
+   ],
+   "parts": [
+    {
+     "id": "why-intro",
+     "title": "What was wrong: opening",
+     "text": "Dark veil over the room, big ringed faces, crossed swords, 3-2-1: a video template, not Delve. Nothing moved."
+    },
+    {
+     "id": "why-replay",
+     "title": "What was wrong: replay",
+     "text": "Barely closer than live, thin black bars, counts going back up, and two slow-downs: 10 s after the result."
+    },
+    {
+     "id": "look",
+     "title": "The game's own look",
+     "text": "Labels are now the game's navy panels; the side's colour on top is its strength. Winner on a game card.",
+     "videos": [
+      "../../../docs/clips/show21/replay-none.mp4"
+     ]
+    },
+    {
+     "id": "switch",
+     "title": "Your pick is one line",
+     "text": "Each opening and ending is a switch. Whatever you choose becomes the default in one line."
+    }
+   ]
+  },
+  {
+   "id": "intro",
+   "kind": "board",
+   "rarity": "rare",
+   "title": "Pick an opening",
+   "text": "Three ways into the same fight. Watch the first two seconds of each.",
+   "why": "Drop is all motion from the first frame and the set-up itself is the show: the ring of 73 built round one man. It works for any fight and is the shortest. Board suits big mixed line-ups but holds a still room for 1.5 s. Hook grabs hardest but hints how it ends.",
+   "pick": [
+    "drop"
+   ],
+   "items": [
+    {
+     "id": "drop",
+     "label": "Drop in",
+     "video": "../../../docs/clips/show21/intro-drop.mp4",
+     "text": "The room from frame one; fighters land in a ripple round the ring, the count fills to 73, go. 1.6 s."
+    },
+    {
+     "id": "board",
+     "label": "Line-up cards",
+     "video": "../../../docs/clips/show21/intro-board.mp4",
+     "text": "Whole room from above, each side on a setup-page card at its edge; cards fold into labels as it starts. 2 s."
+    },
+    {
+     "id": "hook",
+     "label": "Hook first",
+     "video": "../../../docs/clips/show21/intro-hook.mp4",
+     "text": "The last tense moments first, a quick grey rewind, then the fight from the start. 1.7 s."
+    }
+   ]
+  },
+  {
+   "id": "replay",
+   "kind": "board",
+   "rarity": "rare",
+   "title": "Pick an ending",
+   "text": "Three ways to show the last blow, one with no replay. Watch from about 15 s.",
+   "why": "Freeze marks the deciding hit harder than the others without showing anything twice, and adds only about a second. The close replay is clearly a replay now but adds about 6 s after the result is known. No replay is the plainest.",
+   "pick": [
+    "freeze"
+   ],
+   "items": [
+    {
+     "id": "freeze",
+     "label": "Freeze on the blow",
+     "video": "../../../docs/clips/show21/replay-freeze.mp4",
+     "text": "The blow holds still 1.1 s, camera snaps in, room darkens round it, a burst. At about 16.4 s."
+    },
+    {
+     "id": "close",
+     "label": "Close replay",
+     "video": "../../../docs/clips/show21/replay-close.mp4",
+     "text": "Full-speed blow, flash cut, last 1.5 s again slower and tight on the two, no labels. From 16.2 s."
+    },
+    {
+     "id": "none",
+     "label": "No replay",
+     "video": "../../../docs/clips/show21/replay-none.mp4",
+     "text": "Last second at half speed, camera leaning in, then the crown. Blow at about 16.5 s."
+    }
+   ]
+  }
+ ]
+}

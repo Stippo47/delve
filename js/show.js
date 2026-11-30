@@ -143,9 +143,20 @@ export function updateShow(run, dt) {
       if (S.names.length) giveNames(run);
     }
   }
+  const before = run.phase === 'fight' ? [standing(run, 'a'), standing(run, 'b')] : null; // (round 21, lane show21: who was up before this step, for the last blow's victim)
   updateBattle(run, dt);
-  if (run.phase !== 'fight' && S.endStep == null) S.endStep = S.steps; // the step the last blow fell on (video.js slows the second before it)
+  if (run.phase !== 'fight' && S.endStep == null) { S.endStep = S.steps; if (before) lastBlow(run, before); } // the step the last blow fell on (video.js slows the second before it)
   if (run.phase === 'fight' && run.t >= S.nextT) { S.nextT += 0.25; S.track.push([+run.t.toFixed(2), strength(run, 'a'), strength(run, 'b'), standing(run, 'a').length, standing(run, 'b').length]); }
+}
+
+// Round 21 (lane show21): the last blow's victim (the loser's last one to go down) and the winner nearest it, as their
+// places in run.sides (the same in every replay of a seed), and where it fell. video.js frames the blow on them.
+function lastBlow(run, before) {
+  const win = run.winner; if (!win || win === 'draw') return;
+  const lose = win === 'a' ? 'b' : 'a', now = new Set(standing(run, lose));
+  const v = before[lose === 'a' ? 0 : 1].find((u) => !now.has(u)) || before[lose === 'a' ? 0 : 1][0]; if (!v) return;
+  let k = null, d = 9e9; for (const u of standing(run, win)) { const q = Math.hypot(u.x - v.x, u.y - v.y); if (q < d) { d = q; k = u; } }
+  run.show.blow = { side: lose, v: run.sides[lose].indexOf(v), k: k ? run.sides[win].indexOf(k) : -1, x: v.x, y: v.y };
 }
 
 // ---------------------------------------------------------------- how dramatic a run was
