@@ -124,7 +124,7 @@ const same = got.winner === ref.winner && got.endStep === ref.endStep;
 console.log(`filmed: ${got.winner} at ${got.t}s, step ${got.endStep}: ${same ? 'replays exactly' : 'DIFFERENT from the search'}`);
 if (!check) {
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(fps), '-i', path.join(frames, 'f%04d.jpg'),
-    ...(wav ? ['-i', wav, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000', '-c:a', 'aac', '-b:a', '160k', '-shortest'] : []), // (round 20, lane sound20: the sound, at -14 LUFS like the platforms play)
+    ...(wav ? ['-i', wav, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,alimiter=limit=0.75:level=false', '-c:a', 'aac', '-b:a', '160k', '-shortest'] : []), // (round 20, lane sound20: the sound, at -14 LUFS like the platforms play)
     '-vf', 'scale=trunc(iw/2)*2:trunc(ih/2)*2', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-preset', 'medium', '-movflags', '+faststart', out]);
   fs.rmSync(frames, { recursive: true, force: true });
   console.log(`${i / fps}s ->`, out);

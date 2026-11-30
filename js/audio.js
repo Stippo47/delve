@@ -209,7 +209,7 @@ function material(u) {
   if (u.def.ball) return u.def.ball === 'snow' ? 'slime' : 'bone'; // (round 19, lane troll19b: a boulder struck is a knock on stone, a snowball a soft thump)
   if (/slime/i.test(k)) return 'slime';
   if (/ghost|banshee|wraith|spirit/i.test(k) || u.ethereal) return 'ghost';
-  if (/rattler|skeleton|gaper|brute|bone|grave|^boss$/i.test(k) || u.def.undead) return 'bone';
+  if (/rattler|skeleton|gaper|^brute$|bone|grave|^boss$/i.test(k) || u.def.undead) return 'bone'; // (round 20, lane sound20: ^brute$, the crypt's Brute; the Bandit Brute is flesh)
   return 'flesh';
 }
 function deathOf(kind) {
@@ -217,7 +217,7 @@ function deathOf(kind) {
   if (d.boss) return 'death_boss';
   if (/slime/i.test(kind)) return 'death_slime';
   if (/ghost|banshee|wraith/i.test(kind)) return 'death_ghost';
-  if (/rattler|skeleton|gaper|brute|bone|grave/i.test(kind) || d.undead) return 'death_bone';
+  if (/rattler|skeleton|gaper|^brute$|bone|grave/i.test(kind) || d.undead) return 'death_bone'; // (round 20, lane sound20: not the Bandit Brute)
   if (/^rat$/i.test(kind)) return 'death_rat';
   if (/lizard|dragon|spider/i.test(kind)) return 'death_scale';
   if (/troll|ogre/i.test(kind)) return 'death_big';

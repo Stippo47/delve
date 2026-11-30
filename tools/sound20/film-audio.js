@@ -28,7 +28,7 @@ export async function begin(o) {
   const sr = 44100, c = new OfflineAudioContext(2, Math.ceil(o.secs * sr), sr);
   Object.assign(settings, { master: 0.8, sfx: 0.8, music: o.music === 'game' ? 0.5 : 0, mute: false });
   const eng = new Engine(c); await eng.ready;
-  const plays = [], real = eng.play.bind(eng), skip = o.music === 'game' ? new Set() : new Set(['won', 'lost', 'clear', 'floor', 'retreated']);
+  const plays = [], real = eng.play.bind(eng), skip = o.music === 'game' ? new Set() : new Set(['won', 'lost', 'clear', 'floor', 'retreated', 'room']);
   eng.play = (name, op, when, project) => { if (skip.has(name)) return false; const ok = real(name, op, when, project); if (ok) plays.push([+((when + ((op && op.delay) || 0))).toFixed(3), name]); return ok; };
   S = { c, eng, o, fps: o.fps, i: 0, pass: 1, marks: {}, plays, bed: await track(c, o.music), sting: await track(c, o.sting) };
   drain();
