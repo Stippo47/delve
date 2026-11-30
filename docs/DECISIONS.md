@@ -1724,3 +1724,14 @@ formats (1v1, 2v2, groups, swarms, bosses, role tests) at tiers I-III. Spread pe
 supports stronger, tier III runaways (Telekinetic, Clockmaker, Digger) get smaller skill webs. Engineer and Dame at
 tier I are still outside the band. The lone-Archer campaign start is slower (first Alpha on run 9-11, was 3-7).
 Questions in the Riffle deck "r20-herobal20" (balance topic).
+
+## Round 21 (2026-11-29): sound sounds AI-made, music, replay, intro, busy fights
+
+Designer, word for word: "Sound have that ai sound design vibe to it (because it is ofc) look online for skills for better sound design. / I don't like the music. Atleast the one u showed in the rat vs paladin / I don't like the replay. / I don't like the introduction/ set up to the fight. Doesnt look good. / The rat vs the paladin was too busy. Maybe have hp show by making hurt entities turn darker up to 60-70% at 0 hp."
+
+The lead: every game sound so far is synthesized in code (round 20 sound20), which is likely the "AI" feel. Three Opus
+lanes. sound21: real recorded open-licence sounds (CC0 first) layered and varied, following what the published Claude
+sound-design skills teach (read, not installed or run); Toy Soldiers is out; new music candidates go to the designer as
+a sound board. show21: new intro/setup and replay, several distinct looks as clips to pick from, with "no replay" as one
+of the options. clarity21: what makes the rats-vs-Paladin film busy, and health shown by darkening (to about 65% darker
+at 0 health) in place of bars, behind a switch.
