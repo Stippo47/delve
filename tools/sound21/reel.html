@@ -1,0 +1,46 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Delve sound reel</title>
+<!-- Round 21 (lane sound21): a sound reel, rendered offline through the game's own engine (js/audio.js): the same
+     play() the game uses (round-robin takes, pitch and volume jitter, caps), so a "swarm" line shows the variation.
+     tools/sound21/reel.mjs drives it, once with the recordings and once with ?sfx=synth (the old made-up sounds). -->
+<script type="module">
+import { Engine } from '../../js/audio.js';
+// [label, [[sound, time after the line starts, vol], ...], line length]
+const swarm = (n, k, gap = 0.11) => Array.from({ length: k }, (_, i) => [n, i * gap + (i % 3) * 0.013, 0.8]);
+const LINES = [
+  ['Blows on flesh', [['hit_flesh_l', 0], ['slash', 0], ['hit_flesh_h', 0.45], ['clonk', 0.45], ['hit_flesh_l', 0.9], ['bite', 0.9]], 1.4],
+  ['Bone, slime, armour', [['hit_bone_h', 0], ['hit_slime_h', 0.5], ['hit_armor_h', 1.0], ['crit', 1.0]], 1.5],
+  ['Shield, parry, block', [['shield', 0], ['parry', 0.45], ['block', 1.0]], 1.5],
+  ['Swings and a miss', [['swing', 0], ['swing_big', 0.35], ['thrust', 0.75], ['whiff', 1.05]], 1.4],
+  ['A swarm of blows', [...swarm('hit_flesh_l', 10), ...swarm('swing', 6, 0.19)], 1.5],
+  ['Arrows, a bolt, a gun', [['bow', 0], ['bow', 0.3], ['xbow', 0.65], ['gun', 1.05]], 1.6],
+  ['Fire, frost, lightning', [['bolt_fire', 0], ['fire_cast', 0.35], ['bolt_frost', 1.1], ['frost_cast', 1.4], ['lightning', 2.1]], 2.6],
+  ['Holy, heal, poison', [['holy', 0], ['heal', 0.9], ['gas', 1.6]], 2.4],
+  ['Boom and thunder', [['boom', 0], ['thunder', 1.0]], 2.4],
+  ['Deaths', [['death_flesh', 0], ['death_goblin', 0.6], ['death_bone', 1.2], ['death_rat', 1.85], ['death_slime', 2.25], ['death_big', 2.75]], 3.6],
+  ['Boulder, roar', [['rock_thud', 0], ['rock_break', 0.6], ['roar', 1.5]], 3.1],
+];
+window.renderReel = async () => {
+  const sr = 44100, total = LINES.reduce((a, l) => a + l[2] + 0.3, 0.6);
+  const c = new OfflineAudioContext(2, Math.ceil(total * sr), sr);
+  const eng = new Engine(c); await eng.ready;
+  const marks = []; let t = 0.4;
+  for (const [label, hits, len] of LINES) {
+    marks.push([+t.toFixed(2), +(t + len).toFixed(2), label]);
+    for (const [n, dt, vol] of hits) { eng.play(n, { vol: vol ?? 1 }, t + dt); }
+    t += len + 0.3;
+  }
+  const buf = await c.startRendering();
+  const n = buf.length, L = buf.getChannelData(0), R = buf.getChannelData(1), out = new DataView(new ArrayBuffer(44 + n * 4));
+  const str = (p, s) => { for (let i = 0; i < s.length; i++) out.setUint8(p + i, s.charCodeAt(i)); };
+  str(0, 'RIFF'); out.setUint32(4, 36 + n * 4, true); str(8, 'WAVE'); str(12, 'fmt '); out.setUint32(16, 16, true); out.setUint16(20, 1, true);
+  out.setUint16(22, 2, true); out.setUint32(24, sr, true); out.setUint32(28, sr * 4, true); out.setUint16(32, 4, true); out.setUint16(34, 16, true);
+  str(36, 'data'); out.setUint32(40, n * 4, true);
+  for (let i = 0; i < n; i++) { out.setInt16(44 + i * 4, Math.max(-1, Math.min(1, L[i])) * 32767, true); out.setInt16(46 + i * 4, Math.max(-1, Math.min(1, R[i])) * 32767, true); }
+  const bytes = new Uint8Array(out.buffer); let bin = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return { wav: btoa(bin), marks, recorded: eng.recorded ? eng.recorded.size : 0 };
+};
+window.reelReady = true;
+</script>

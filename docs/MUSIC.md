@@ -24,7 +24,9 @@ nothing; the CC-BY one is required.
 | File (music/) | Title | Author | Source | Licence | Length | Credit line for the description | Suits |
 |---|---|---|---|---|---|---|---|
 | fighting-is-not-an-option.m4a | RPG Battle Theme II ("Fighting is not an option") | Cleyton Kauffman | https://opengameart.org/content/rpg-battle-theme-ii | CC0 | 1:10 loop | Music: "Fighting is not an option" by Cleyton Kauffman (CC0) | upbeat retro battle loop: duels, small fights (berserker-ring) |
-| toy-soldiers.m4a | Toy Soldiers | Zane Little Music | https://opengameart.org/content/toy-soldiers | CC0 | 2:34 | Music: "Toy Soldiers" by Zane Little Music (CC0) | cute chunky march: hordes, silly fights (rats-paladin) |
+| the-battlefield.m4a | The Battlefield | umplix | https://opengameart.org/content/the-battlefield | CC0 | 1:20 (cut) | Music: "The Battlefield" by umplix (CC0) | war drums, horns, snares, tam-tam: fights (rats-paladin since round 21) |
+| swordfight-iii.m4a | Swordfight III | Kistol | https://opengameart.org/content/swordfight-iii | CC0 | 0:51 | Music: "Swordfight III" by Kistol (CC0) | fast, about 150 bpm: duels, quick fights |
+| epic-march.m4a | Epic March Loop | Eldritch Grim | https://opengameart.org/content/epic-march-loop | CC0 | 0:44 | Music: "Epic March Loop" by Eldritch Grim (CC0) | medieval war march loop: armies, waves |
 | tiny-swords-duel.m4a | Tiny Swords Duel | Alexandr Zhelanov | https://opengameart.org/content/tiny-swords-duel | **CC-BY 4.0** | 1:01 loop | Music: "Tiny Swords Duel" by Alexandr Zhelanov (https://www.youtube.com/c/AlexandrZhelanovsMusic), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), from OpenGameArt.org | small loopable battle: one-on-ones, mirror duels |
 | battle-theme-a.m4a | Battle Theme A | cynicmusic | https://opengameart.org/content/battle-theme-a | CC0 | 1:36 | Music: "Battle Theme A" by cynicmusic (cynicmusic.com, CC0) | epic strings and horns: one hero against waves (samurai-waves) |
 | medieval-battle.m4a | Medieval: Battle | RandomMind | https://opengameart.org/content/medieval-battle | CC0 | 1:19 | Music: "Medieval: Battle" by RandomMind (CC0) | medieval folk battle: villagers, bandits (peasant-revolt) |
@@ -56,3 +58,10 @@ The film tool writes which two it used into `<clip>.sound.json` ("plays": `sting
   the replay two semitones. CC0 allows anything; CC BY 4.0 allows changes as long as the credit is given (saying it was
   changed is good practice: "edited" is added in `music/CREDITS.md`).
 - The music is never sold or offered as music on its own; it only sits under game footage.
+
+
+## Round 21 (lane sound21)
+The designer: "I don't like the music. Atleast the one u showed in the rat vs paladin." Toy Soldiers (Zane Little Music)
+is gone from music/, from the in-game fight tracks and from the films (rats-paladin now plays The Battlefield). Ten new
+CC0 candidates were put to the designer by ear (Riffle deck r21-sound21); three are kept in music/ (above). The
+candidates and their pages: docs/sound21.md.

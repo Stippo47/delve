@@ -1,0 +1,216 @@
+{
+  "title": "Builds: real sounds, music",
+  "topic": "builds",
+  "stack": "r21",
+  "order": 30,
+  "cards": [
+    {
+      "id": "sounds",
+      "kind": "report",
+      "rarity": "epic",
+      "title": "Real recorded sounds",
+      "text": "Every blow, swing, spell and death is now a real recording, 3-5 takes each. New and old side by side.",
+      "why": "You said the sound had an AI vibe. It was all made in code. Now it is free recordings (no credit needed), cut short and layered, a different take each time so crowds don't sound like one sound repeating. The old sounds are still there to compare.",
+      "pick": "Keep the recordings; mark any part that still sounds fake or wrong and I'll swap those sounds.",
+      "videos": [
+        "../../../docs/clips/sound21/sound-reel.mp4"
+      ],
+      "audio": [
+        {
+          "src": "../../../docs/clips/sound21/sound-reel.m4a",
+          "label": "New sounds"
+        },
+        {
+          "src": "../../../docs/clips/sound21/before/sound-reel-synth.m4a",
+          "label": "Old sounds"
+        }
+      ],
+      "parts": [
+        {
+          "id": "reel-new",
+          "title": "Sound reel: new",
+          "text": "Blows, shields, swings, arrows, spells, deaths, boulder and roar, one row at a time.",
+          "videos": [
+            "../../../docs/clips/sound21/sound-reel.mp4"
+          ],
+          "audio": [
+            {
+              "src": "../../../docs/clips/sound21/sound-reel.m4a",
+              "label": "sound"
+            }
+          ]
+        },
+        {
+          "id": "reel-old",
+          "title": "Sound reel: old",
+          "text": "The same rows with the old made-up sounds, to compare.",
+          "videos": [
+            "../../../docs/clips/sound21/before/sound-reel-synth.mp4"
+          ],
+          "audio": [
+            {
+              "src": "../../../docs/clips/sound21/before/sound-reel-synth.m4a",
+              "label": "sound"
+            }
+          ]
+        },
+        {
+          "id": "rats-new",
+          "title": "Rats and Paladin: new",
+          "text": "New sounds and new music (The Battlefield). Real rat squeaks.",
+          "videos": [
+            "../../../docs/clips/sound21/rats-paladin.mp4"
+          ],
+          "audio": [
+            {
+              "src": "../../../docs/clips/sound21/audio/rats-paladin.m4a",
+              "label": "sound"
+            }
+          ]
+        },
+        {
+          "id": "rats-old",
+          "title": "Rats and Paladin: old",
+          "text": "Same fight, same music, old sounds.",
+          "videos": [
+            "../../../docs/clips/sound21/before/rats-paladin-synth.mp4"
+          ],
+          "audio": [
+            {
+              "src": "../../../docs/clips/sound21/audio/rats-paladin-synth.m4a",
+              "label": "sound"
+            }
+          ]
+        },
+        {
+          "id": "ring-new",
+          "title": "Berserker ring: new",
+          "text": "Blades, shields and grunts. Music: Swordfight III.",
+          "videos": [
+            "../../../docs/clips/sound21/berserker-ring.mp4"
+          ],
+          "audio": [
+            {
+              "src": "../../../docs/clips/sound21/audio/berserker-ring.m4a",
+              "label": "sound"
+            }
+          ]
+        },
+        {
+          "id": "ring-old",
+          "title": "Berserker ring: old",
+          "text": "Same fight, same music, old sounds.",
+          "videos": [
+            "../../../docs/clips/sound21/before/berserker-ring-synth.mp4"
+          ],
+          "audio": [
+            {
+              "src": "../../../docs/clips/sound21/audio/berserker-ring-synth.m4a",
+              "label": "sound"
+            }
+          ]
+        },
+        {
+          "id": "wurm-new",
+          "title": "Wurm vs villagers: new",
+          "text": "Roars, crashes and the crowd of 80 under the fight.",
+          "videos": [
+            "../../../docs/clips/sound21/wurm-villagers.mp4"
+          ],
+          "audio": [
+            {
+              "src": "../../../docs/clips/sound21/audio/wurm-villagers.m4a",
+              "label": "sound"
+            }
+          ]
+        },
+        {
+          "id": "wurm-old",
+          "title": "Wurm vs villagers: old",
+          "text": "Same fight, same music, old sounds.",
+          "videos": [
+            "../../../docs/clips/sound21/before/wurm-villagers-synth.mp4"
+          ],
+          "audio": [
+            {
+              "src": "../../../docs/clips/sound21/audio/wurm-villagers-synth.m4a",
+              "label": "sound"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "music",
+      "kind": "board",
+      "title": "New fight music",
+      "text": "Toy Soldiers is gone. 10 free tracks, 18 s each. Tick the ones you like.",
+      "why": "All free with no credit needed (checked on each page). Picked for short fight videos: driving and punchy, not cute. I can't listen, so I chose by each track's description and its tempo and drums. My tick is a guess for your ears to overrule.",
+      "pick": [
+        "battlefield"
+      ],
+      "items": [
+        {
+          "id": "battlefield",
+          "label": "The Battlefield",
+          "text": "War drums, horns, snares",
+          "audio": "../../../docs/clips/sound21/music-candidates/the-battlefield.m4a"
+        },
+        {
+          "id": "swordfight",
+          "label": "Swordfight III",
+          "text": "Fast, about 150 bpm",
+          "audio": "../../../docs/clips/sound21/music-candidates/swordfight-iii.m4a"
+        },
+        {
+          "id": "march",
+          "label": "Epic March Loop",
+          "text": "Medieval war march",
+          "audio": "../../../docs/clips/sound21/music-candidates/epic-march.m4a"
+        },
+        {
+          "id": "cavern",
+          "label": "Cavern and Blade",
+          "text": "Energetic, quick",
+          "audio": "../../../docs/clips/sound21/music-candidates/cavern-and-blade.m4a"
+        },
+        {
+          "id": "fastfight",
+          "label": "Fast Fight",
+          "text": "Fast, heavy low end",
+          "audio": "../../../docs/clips/sound21/music-candidates/fast-fight.m4a"
+        },
+        {
+          "id": "jrpg",
+          "label": "JRPG Epic Rock",
+          "text": "Rock battle theme",
+          "audio": "../../../docs/clips/sound21/music-candidates/jrpg-rock.m4a"
+        },
+        {
+          "id": "qazi",
+          "label": "QaziJamJam",
+          "text": "Orchestra, epic drums",
+          "audio": "../../../docs/clips/sound21/music-candidates/qazijamjam.m4a"
+        },
+        {
+          "id": "raiders",
+          "label": "Raiders March",
+          "text": "Hectic, sinister",
+          "audio": "../../../docs/clips/sound21/music-candidates/raiders-march.m4a"
+        },
+        {
+          "id": "metal",
+          "label": "Boss Battle 9 Metal",
+          "text": "Metal, for bosses",
+          "audio": "../../../docs/clips/sound21/music-candidates/boss-battle-9-metal.m4a"
+        },
+        {
+          "id": "taiko",
+          "label": "Taiko loop",
+          "text": "Drums only, looped",
+          "audio": "../../../docs/clips/sound21/music-candidates/taiko-loop.m4a"
+        }
+      ]
+    }
+  ]
+}

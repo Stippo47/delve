@@ -6,7 +6,6 @@ These tracks are by other artists, from OpenGameArt.org. Each was re-encoded to 
 - "Tiny Swords Duel" by Alexandr Zhelanov (https://www.youtube.com/c/AlexandrZhelanovsMusic),
   https://opengameart.org/content/tiny-swords-duel. Licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Edited.
 - "Fighting is not an option" (RPG Battle Theme II) by Cleyton Kauffman, https://opengameart.org/content/rpg-battle-theme-ii. CC0.
-- "Toy Soldiers" by Zane Little Music, https://opengameart.org/content/toy-soldiers. CC0.
 - "Battle Theme A" by cynicmusic, https://opengameart.org/content/battle-theme-a. CC0.
 - "Medieval: Battle" by RandomMind, https://opengameart.org/content/medieval-battle. CC0.
 - "Determined Pursuit (epic orchestra loop)" by Emma_MA, https://opengameart.org/content/determined-pursuit-epic-orchestra-loop. CC0.
@@ -17,3 +16,6 @@ These tracks are by other artists, from OpenGameArt.org. Each was re-encoded to 
 - "Medieval: Victory Theme" by RandomMind, https://opengameart.org/content/medieval-victory-theme. CC0.
 - "Victory sting" by congusbongus, https://opengameart.org/content/victory-sting. CC0.
 - "Medieval: Defeat Theme" by RandomMind, https://opengameart.org/content/medieval-defeat-theme. CC0.
+- "The Battlefield" by umplix, https://opengameart.org/content/the-battlefield. CC0. (round 21: the first 80 s, faded out; levelled.)
+- "Swordfight III" by Kistol, https://opengameart.org/content/swordfight-iii. CC0 ("credit is not required").
+- "Epic March Loop" (from "The March of Devil's Dome") by Eldritch Grim, https://opengameart.org/content/epic-march-loop. CC0.
