@@ -25,7 +25,7 @@ for (const h of Object.keys(HEROES)) {
   const tilt = (d[2] - d[0]) / 2, c = c0.c; // (cooldowns: hand-set now; the web carries the tilt)
   // the tilt goes on the web first; once the web is at its end (0.4 / 1.6), on the tier step (t, -0.1..0.25)
   let wv = c0.w, tv = c0.t;
-  if (Math.abs(tilt) >= dead) { wv = clamp(c0.w * (1 - slope * tilt), 0.4, 1.6); const left = tilt * (1 - Math.abs(Math.log(wv / c0.w)) / Math.max(1e-9, Math.abs(Math.log(1 - slope * tilt)))); if (Math.abs(left) > 0.5) tv = clamp(c0.t - 0.006 * left, -0.1, 0.25); }
+  if (Math.abs(tilt) >= dead) { wv = clamp(c0.w * (1 - slope * tilt), 0.4, 2); const left = tilt * (1 - Math.abs(Math.log(wv / c0.w)) / Math.max(1e-9, Math.abs(Math.log(1 - slope * tilt)))); if (Math.abs(left) > 0.5) tv = clamp(c0.t - 0.006 * left, -0.1, 0.25); }
   // the middle tier on its own: tier II cooldowns (k), from how far tier II sits off the line through I and III
   const bend = d[1] - (d[0] + d[2]) / 2, kv = Math.abs(bend) < 2 * dead ? c0.k : clamp(c0.k * (1 + +opt('kslope', 0.015) * bend), 0.6, 1.5);
   next[h] = { p: r2(p), c: r2(c), w: r2(wv), t: r2(tv), k: r2(kv) };
