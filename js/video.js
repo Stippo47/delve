@@ -148,6 +148,7 @@ export function videoCamera(run, dt) {
 const unitAt = (run, sd, i) => (i >= 0 && run.sides[sd] && run.sides[sd][i]) || null;
 function framing(run) {
   const s = run.show, w = run.world;
+  if (VIDEO.shotFn) { const o = VIDEO.shotFn(run); if (o) return o; } // (round 22, lane tell22: a film tool's own camera, tools/tell22/close.mjs; never set in the game)
   if (s.intro === 'board' && s.vt < BOARD_FOLD) return { x: w.W / 2, y: w.H / 2, ex: w.W / 2 + 30, ey: w.H / 2 + 30, lo: 0.2, still: true, wide: true /* (round 22, lane fixes22: the whole room, not pulled back) */, ease: [0.05, 0.05] };
   const b = s.blow || VIDEO.focus; if (!b) return null;
   const v = unitAt(run, b.side, b.v), kk = unitAt(run, b.side === 'a' ? 'b' : 'a', b.k);

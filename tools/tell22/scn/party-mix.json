@@ -1,0 +1,52 @@
+{
+ "id": "party-mix",
+ "q": "Round 22 telegraph study: a party with area spells against a major ogre, bombers and bandits.",
+ "arena": "warren",
+ "size": [
+  1280,
+  960
+ ],
+ "blue": [
+  {
+   "k": "paladin",
+   "n": 1,
+   "tier": 2
+  },
+  {
+   "k": "frost",
+   "n": 1,
+   "tier": 2
+  },
+  {
+   "k": "cleric",
+   "n": 1,
+   "tier": 1
+  },
+  {
+   "k": "archer",
+   "n": 1,
+   "tier": 2
+  }
+ ],
+ "red": [
+  {
+   "k": "ogre",
+   "n": 1,
+   "rank": 2
+  },
+  {
+   "k": "goblinBomber",
+   "n": 3,
+   "rank": 0
+  },
+  {
+   "k": "bandit",
+   "n": 3,
+   "rank": 0
+  }
+ ],
+ "form": {
+  "blue": "far",
+  "red": "far"
+ }
+}

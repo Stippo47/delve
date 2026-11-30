@@ -24,6 +24,7 @@ import { HEROES } from './heroes.js';
 import { artOf } from './tint.js'; // (round 20, lane tint20: a hero drawn in its own colours: the save's, or a scenario's u.tint)
 import { paintFloor, drawWallThemed, drawPillarThemed, drawThemeHazard, drawArena, drawDanger, drawSpikeFx, drawMood, voidColor } from './scenery.js';
 import { drawFoeGround, snowRoll, drawFoe } from './foe-draw.js';
+import { TELL, noteTells, coil, rimOf, glint, glintFront, drawSoftRing } from './tells.js'; // (round 22, lane tell22: the telegraph study, ?tell=)
 import { drawRolled, noteRoll, drawSoilGround, drawSoil } from './boulder-roll.js'; // (round 19, lane boulder19: boulders and snowballs drawn rolling, and their dirt trail)
 import { airTier, projZ, takeShadows, shadowOfH, LOB_SHADOW_R } from './height.js'; // round 19 (lane sys19): heights, one shadow system // round 13 (lane E): the newer enemies' extra drawing
 
@@ -272,6 +273,7 @@ function drawScene(ctx, w) {
   for (const r of w.walls) if (r.temp != null) { if (r.kind === 'ice') drawIceWall(ctx, r, w.time); else if (WALL2[r.kind]) WALL2[r.kind](ctx, r, w.time); /* round 15 (lane N): a wall with its own look (the Earth Mage's stone) */ else drawWallThemed(ctx, r, w); } // the rest are in the floor cache
   for (const h of w.hazards) if (!drawHazardPuddle(ctx, h, w.time) && !drawThemeHazard(ctx, h, w.time)) drawHazard(ctx, h, w.time); // puddles.js: the player's puddle style
   drawArena(ctx, w);
+  noteTells(w); // (round 22, lane tell22: who is winding up what, for the anim look; nothing unless ?tell=anim|both)
   drawDanger(ctx, w);
   drawGroundFx(ctx, w);
   if (w.arenaLow) w.arenaLow(ctx, w); // (round 19, lane physics19: a boss's things that stand out of the floor: BFX[type].low, boss-kit.js stage)
@@ -657,6 +659,7 @@ function unitFrame(ctx, u, w) {
   }
   if (u.act && u.act.type === 'charge') { fy += u.vr * 0.15; sc *= 1.04; }
   if (dvb) { fy += u.vr * (dvb.lean || 0); tilt += dvb.tilt || 0; }
+  let tc = null; if (TELL.anim && !u.downed && (tc = coil(u, w))) { fy += tc[0]; fx += tc[3]; fy += tc[4]; } // (round 22, lane tell22: the wind-up carries the warning: it coils back and crouches, trembles at the last)
   if (u.sleepT > 0) sc *= 1 + Math.sin(w.time * 2.4 + u.id) * 0.02;
   // round 13 (lane S): how the new statuses move the body. Sleepy: its head nods (a slow droop forward, then a jerk
   // back up). Fear: it trembles, harder as it builds; terrified, it shakes. Confused: it sways off balance.
@@ -672,6 +675,7 @@ function unitFrame(ctx, u, w) {
   if (u.exiting) { const k = clamp(u.exiting.t / u.exiting.dur, 0, 1); sc *= 1 + 0.12 * Math.sin(Math.min(1, k * 3) * Math.PI) - 0.85 * k * k; } // through the door: a lift, then shrinking into the light
   ctx.translate(fx, fy); ctx.rotate(tilt); ctx.scale(sc, sc);
   if (dvb) ctx.scale(dvb.sx || 1, dvb.sy || 1);
+  if (tc) ctx.scale(tc[1], tc[2]); // (round 22, lane tell22)
   if (u.squash) ctx.scale(1, u.squash); // round 13 (lane E): foreshortened along its facing (the sun blade's point down in the floor)
 }
 
@@ -758,6 +762,7 @@ function drawUnit(ctx, u, w) {
   ctx.restore();
   ctx.globalAlpha = 1;
   if (u.frozenT > 0) drawIce(ctx, u, w);
+  if (TELL.anim) glintFront(ctx, u, w); // (round 22, lane tell22)
 }
 
 // Round 19 (lane sys19; the designer: "Thrown hammer looks different than held hammer", Warhelm "Throws a different
@@ -827,8 +832,9 @@ function drawPartsUnit(ctx, u, w) {
   if (u.act && u.act.type === 'dash' && !u.act.dv && u.kind === 'twinfang') afterimages(ctx, u, w, set, pose, sizeU); // (round 18: her Dash is one of dashes.js's now: dashGhosts above)
   else u._trail = null;
   // (round 15, lane E: def.ownLook, a summon drawn in its own colours: the code drawings it replaces were never turned blue-grey)
-  drawRig(ctx, set, pose, { mode, alpha, dark: downDark ? DARK_MAX : darkOf(u) /* (round 21, lane clarity21) (round 22, lane fixes22: downDark) */, washes: downDark ? [] : HIT_OWN.wash ? HIT_OWN.wash(u, w, struck, washesOf) : struck ? [['#FFFFFF', 0.55 * Math.min(1, u.flashT / 0.12)]] : washesOf(u, w), /* (round 19, lane art-hitfx: ?hitfx=) */ shift: isOurs(u) && u.kind !== 'minion' && !u.def.ownLook, /* round 10: the raised dead stay plain grey */ border: mode === 'normal' && !u.downed /* (round 22, lane fixes22) */ ? (HIT_OWN.rim && HIT_OWN.rim(u, w, struck)) || borderOf(u, w) : null });
+  drawRig(ctx, set, pose, { mode, alpha, dark: downDark ? DARK_MAX : darkOf(u) /* (round 21, lane clarity21) (round 22, lane fixes22: downDark) */, washes: downDark ? [] : HIT_OWN.wash ? HIT_OWN.wash(u, w, struck, washesOf) : struck ? [['#FFFFFF', 0.55 * Math.min(1, u.flashT / 0.12)]] : washesOf(u, w), /* (round 19, lane art-hitfx: ?hitfx=) */ shift: isOurs(u) && u.kind !== 'minion' && !u.def.ownLook, /* round 10: the raised dead stay plain grey */ border: mode === 'normal' && !u.downed /* (round 22, lane fixes22) */ ? (HIT_OWN.rim && HIT_OWN.rim(u, w, struck)) || borderOf(u, w) || (TELL.anim ? rimOf(u, w) : null) /* (round 22, lane tell22: the warning's rim) */ : null });
   if (pose.glow && mode === 'normal' && !u.downed) castGlow(ctx, pose.glow, w.time); // (round 22, lane fixes22: && !u.downed, as mode was grey for them)
+  if (TELL.anim && mode === 'normal' && !u.downed) glint(ctx, u, w, set, pose, k); // (round 22, lane tell22: a glint on the weapon's point as the blow comes)
   if (u.kind === 'archer' && mode === 'normal' && !u.downed) nockedArrow(ctx, u, set, pose, sizeU);
   if (X && X.top && mode !== 'grey' && !u.downed) X.top(ctx, u, w);
   ctx.restore();
@@ -996,7 +1002,7 @@ function drawOverlay(ctx, u, dt = 0) {
   if (u.downed || (u.linkTo && u.def.segment) || (u.partOf && u.partOf.bodies)) return; // (round 13, lane E: a chain's links carry no bar: its health is its head's; round 15, the Mob: one bar, on its lead)
   upright(ctx, u.x, u.y, () => {
     if (u.team === 'enemy' || w_battle || u.barAlways) drawEnemyHp(ctx, u, dt); // hpstyle.js: only once it's hurt, in the player's chosen style
-    if (u.team !== 'hero' && u.act && (u.act.type === 'windup' || u.act.type === 'slam') && !hideWarn(u, w_world)) { // (round 21, lane clarity21: none over a swarm in a crowd)
+    if (u.team !== 'hero' && u.act && (u.act.type === 'windup' || u.act.type === 'slam') && !hideWarn(u, w_world) && !TELL.anim) { // (round 22, lane tell22: in the anim look the body carries it, no mark) // (round 21, lane clarity21: none over a swarm in a crowd)
       const k = clamp(1 - u.act.t / u.act.max, 0, 1); // (round 20, lead: a wind-up run past its length drew a negative radius and threw)
       // a warning mark drawn as a shape (no text in the arena): a bar and a dot over the head. Only on the enemy's
       // side: a raised skeleton of ours winds up the same way, but the red mark read as a threat (round 7)
@@ -1058,6 +1064,7 @@ function drawParticle(ctx, p) {
 }
 
 function drawRing(ctx, t) {
+  if (t.wind && TELL.on) { drawSoftRing(ctx, t); return; } // (round 22, lane tell22: the slam's ring, quiet)
   const k = 1 - t.t / t.max;
   ctx.save(); ctx.globalAlpha = 0.25 + 0.3 * k; ctx.fillStyle = t.color; ctx.beginPath(); ctx.arc(t.x, t.y, t.r * k, 0, TAU); ctx.fill();
   ctx.globalAlpha = 0.8; ctx.strokeStyle = t.color; ctx.lineWidth = 3; ctx.setLineDash([10, 8]); ctx.beginPath(); ctx.arc(t.x, t.y, t.r, 0, TAU); ctx.stroke(); ctx.restore();

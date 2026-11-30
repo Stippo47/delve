@@ -14,6 +14,7 @@ import { INK, OUTLINE, OUTLINES, OLCOL, inkRGB, inkFor, shadePixels, clamp, wrap
 import { parseVariantUrl, recolorSvgText } from './recolor.js';
 import { isFolkUrl, parseFolkKey, folkSvg } from './folk.js'; // (round 19, lane bases19: figures built from layers in code)
 import { parseTintUrl, tintSvgText } from './tint.js'; // (round 20, lane tint20: a hero in its own colours)
+import { TELL, holdFor } from './tells.js'; // (round 22, lane tell22: the anim look holds the wind-up until the blow lands)
 
 const LINE = 6;            // outline radius in SVG units when the caller doesn't say how big it draws the figure (about OUTLINE at hero size)
 const B0 = -24, BOX = 248; // the raster box: the 220 box plus room for the outline
@@ -527,11 +528,13 @@ export function poseFor(u, w, dt) {
     const a = u.anim, big = a.kind === 'ability' || a.big ? 1.45 : 1; // (round 19: a.big, a plain blow swung bigger: the Monk's third)
     const Wb = scaleP(W, big), Sb = scaleP(S, big);
     // when the blow lands: after the sim's wind-up (enemies), at a third of an ability, or at once (heroes)
-    const at = a.kind === 'ability' ? a.dur * 0.32 : Math.max(0, Math.min(a.dur - 0.12, a.wind || (d.windup && a.kind === (d.attackAnim || a.kind) ? d.windup : 0))); // (round 20, lane agile20: a.wind, a plain blow's own wind-up)
+    let at = a.kind === 'ability' ? a.dur * 0.32 : Math.max(0, Math.min(a.dur - 0.12, a.wind || (d.windup && a.kind === (d.attackAnim || a.kind) ? d.windup : 0))); // (round 20, lane agile20: a.wind, a plain blow's own wind-up)
     const t = a.t, st = mv.strike * (big > 1 ? 1.3 : 1), hold = mv.hold;
+    if (TELL.anim) { const hf = holdFor(u); if (hf != null) a._tAt = Math.max(at, Math.min(a.dur - st - hold - 0.02, t + hf)); if (a._tAt != null) at = a._tAt; } // (round 22, lane tell22: the arm stays wound back until the zone strikes; it swung at a third of the tell and waited. Drawing only: a._tAt is read nowhere else)
+    const pull = a._tAt != null ? 1.3 : 1; // (round 22, lane tell22: and it draws back further the longer it holds)
     const from = at > 0 ? ZERO : scaleP(Wb, Math.max(u._from ?? 0, 0));
-    if (t < at) main = mixP(from, Wb, sm(t / at));
-    else if (t < at + st) main = mixP(at > 0 ? Wb : from, Sb, easeOut((t - at) / st));
+    if (t < at) main = pull > 1 ? mixP(from, scaleP(Wb, 1 + (pull - 1) * sm(clamp(t / at, 0, 1))), sm(clamp(t / at * 1.6, 0, 1))) : mixP(from, Wb, sm(t / at)); // (round 22, lane tell22: 1.6: wound back in the first part of the hold, then held)
+    else if (t < at + st) main = mixP(at > 0 ? scaleP(Wb, pull) : from, Sb, easeOut((t - at) / st)); // (round 22, lane tell22: pull)
     else if (t < at + st + hold) main = Sb;
     else main = mixP(Sb, ZERO, sm(clamp((t - at - st - hold) / Math.max(0.05, a.dur - at - st - hold), 0, 1)));
     if (t >= at && t < at + st + hold + 0.04) pop = big > 1 ? 1 : 0.4;

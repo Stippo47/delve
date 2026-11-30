@@ -1,0 +1,53 @@
+{
+  "title": "Art: quieter warnings",
+  "topic": "art",
+  "stack": "r22",
+  "order": 40,
+  "cards": [
+    {
+      "id": "tell-pick",
+      "kind": "options",
+      "rarity": "rare",
+      "title": "Which warning look?",
+      "text": "Same fights, same blows, four looks for the warning before a hit. The game keeps Today until you pick.",
+      "why": "You said you might want quieter warning areas, or the warning in the attacker's animation. Quiet: thin outline, faint fill. Body: the attacker draws back, holds, glows red and its weapon glints; only bosses, landing bombs and big slams keep a late, faint floor mark. Pin anything that reads wrong.",
+      "pick": "body",
+      "options": [
+        { "id": "today", "label": "Today: red floor areas" },
+        { "id": "quiet", "label": "Quiet floor areas" },
+        { "id": "body", "label": "In the body, floor marks only for big ones" },
+        { "id": "both", "label": "Body and quiet floor areas" }
+      ],
+      "videos": [
+        "../../../docs/clips/tell22/camp-old.mp4",
+        "../../../docs/clips/tell22/camp-soft.mp4",
+        "../../../docs/clips/tell22/camp-anim.mp4",
+        "../../../docs/clips/tell22/camp-both.mp4"
+      ]
+    },
+    {
+      "id": "tell-report",
+      "kind": "report",
+      "rarity": "uncommon",
+      "title": "Warnings, four ways",
+      "text": "Three fights filmed in each look: a bandit camp, a party against an ogre, the Sand Wurm. Close-ups are half speed.",
+      "why": "Nothing about the fights changed: same seed, same blows, same winner in every look. Only the drawing differs. Mark each part so I know which pieces work.",
+      "parts": [
+        { "id": "camp", "title": "Bandit camp, close", "text": "Two brutes and a great-axe slam at once. Today, Quiet, Body, Both. Half speed.",
+          "videos": ["../../../docs/clips/tell22/camp-old.mp4", "../../../docs/clips/tell22/camp-soft.mp4", "../../../docs/clips/tell22/camp-anim.mp4", "../../../docs/clips/tell22/camp-both.mp4"] },
+        { "id": "ogre", "title": "Party vs ogre, close", "text": "The ogre's big slam and a fire bomb landing. Today, Quiet, Body, Both. Half speed.",
+          "videos": ["../../../docs/clips/tell22/party-ogre-old.mp4", "../../../docs/clips/tell22/party-ogre-soft.mp4", "../../../docs/clips/tell22/party-ogre-anim.mp4", "../../../docs/clips/tell22/party-ogre-both.mp4"] },
+        { "id": "wurm", "title": "Sand Wurm, close", "text": "A boss keeps a floor mark in every look; only Quiet makes it lighter. Today, Quiet, Body, Both.",
+          "videos": ["../../../docs/clips/tell22/wurm-old.mp4", "../../../docs/clips/tell22/wurm-soft.mp4", "../../../docs/clips/tell22/wurm-anim.mp4", "../../../docs/clips/tell22/wurm-both.mp4"] },
+        { "id": "crowd", "title": "Small blows in a crowd", "text": "Quick bandit swings: no floor mark, just a draw back and a glint. Today, Quiet, Body, Both.",
+          "videos": ["../../../docs/clips/tell22/bandits-old.mp4", "../../../docs/clips/tell22/bandits-soft.mp4", "../../../docs/clips/tell22/bandits-anim.mp4", "../../../docs/clips/tell22/bandits-both.mp4"] },
+        { "id": "full-camp", "title": "Bandit camp, whole", "text": "The whole fight in each look, normal speed: Today, Quiet, Body, Both.",
+          "videos": ["../../../docs/clips/tell22/full-camp-old.mp4", "../../../docs/clips/tell22/full-camp-soft.mp4", "../../../docs/clips/tell22/full-camp-anim.mp4", "../../../docs/clips/tell22/full-camp-both.mp4"] },
+        { "id": "full-party", "title": "Party vs ogre, whole", "text": "Paladin, Frost Mage, Cleric and Archer against an ogre, bombers and bandits. Today, Quiet, Body, Both.",
+          "videos": ["../../../docs/clips/tell22/full-party-old.mp4", "../../../docs/clips/tell22/full-party-soft.mp4", "../../../docs/clips/tell22/full-party-anim.mp4", "../../../docs/clips/tell22/full-party-both.mp4"] },
+        { "id": "full-wurm", "title": "Sand Wurm, whole", "text": "The Wurm against 80 villagers. Today, Quiet, Body, Both.",
+          "videos": ["../../../docs/clips/tell22/full-wurm-old.mp4", "../../../docs/clips/tell22/full-wurm-soft.mp4", "../../../docs/clips/tell22/full-wurm-anim.mp4", "../../../docs/clips/tell22/full-wurm-both.mp4"] }
+      ]
+    }
+  ]
+}
