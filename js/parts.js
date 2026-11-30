@@ -275,6 +275,15 @@ function washed(L, color, a) {
     return c;
   });
 }
+// (round 21, lane clarity21) a part drawn darker (hurt: clarity.js darkOf), mixed towards black so its hue is kept; one
+// copy per step and size, kept with the layer's other tints (clarity.js quantises dark to a few steps)
+function darkened(L, a, shift) {
+  return colored(L, 'd' + a + (shift ? 's' : ''), () => {
+    const c = canvas(L.img.width, L.img.height), g = c.getContext('2d');
+    g.drawImage(shift ? shifted(L) : L.img, 0, 0); g.globalCompositeOperation = 'source-atop'; g.globalAlpha = a; g.fillStyle = '#000'; g.fillRect(0, 0, c.width, c.height);
+    return c;
+  });
+}
 // Our summons (round 8): their own colours turned towards a cool blue-grey, so a raised skeleton or a called wolf reads
 // as ours without a coloured outline. Done once per layer and size (pixels), kept with the layer's other tints.
 const SHIFT_H = 215 / 360, SHIFT_MIX = 0.65;
@@ -360,7 +369,7 @@ function strokeString(g, pts, color, w) {
 // its arm is bare (pose[arm].bare: its owner disarmed), and the arm itself not then
 const hidden = (pose, L) => { if (L.gearOf) return true; const p = pose && pose[L.bareOf || L.id]; return L.bareOf ? !(p && p.bare) || !!p.hide : !!(p && (p.hide || (p.bare && L.hasBare))); };
 const pOf = (pose, L) => pose[L.bareOf || L.id];
-export function paintRig(g, set, pose, mode = 'normal', ink = null, shift = false, border = null) {
+export function paintRig(g, set, pose, mode = 'normal', ink = null, shift = false, border = null, dark = 0) { // (round 21, lane clarity21: dark, 0..1, the parts drawn that much darker: health, clarity.js)
   const Ls = overLast(underFirst(set.layers, pose && pose.under), pose && pose.over), str = set.string ? stringPts(set, pose) : null, strLayer = set.string && set.string.layer;
   if (border && mode === 'normal') {
     const ga = g.globalAlpha; g.globalAlpha = ga * (border.a ?? 1);
@@ -388,7 +397,7 @@ export function paintRig(g, set, pose, mode = 'normal', ink = null, shift = fals
     if (hidden(pose, L)) continue;
     if (str && L.id === strLayer) strokeString(g, str, mode === 'grey' ? '#9A929C' : set.string.color, set.string.w);
     g.save(); place(g, L, pOf(pose, L)); place(g, L, swayOf(pose, L));
-    g.drawImage(mode === 'grey' ? washed(L, 'rgb(120,112,125)', 0.72) : shift ? shifted(L) : L.img, L.x, L.y, L.w, L.h);
+    g.drawImage(mode === 'grey' ? washed(L, 'rgb(120,112,125)', 0.72) : dark > 0 && mode === 'normal' ? darkened(L, dark, shift) : shift ? shifted(L) : L.img, L.x, L.y, L.w, L.h); // (round 21, lane clarity21: darkened)
     g.restore();
   }
 }
@@ -405,14 +414,14 @@ function underFirst(Ls, id) {
 // A scratch canvas for figures that must be composed first (see-through, or washed with a colour).
 const SCR0 = -60, SCR = 320;
 let scratch = null;
-export function composeRig(set, pose, mode, wash, ink = null, shift = false, border = null) {
+export function composeRig(set, pose, mode, wash, ink = null, shift = false, border = null, dark = 0) { // (round 21, lane clarity21: dark)
   const px = Math.ceil(SCR * set.k);
   if (!scratch || scratch.width < px) scratch = canvas(px, px);
   const g = scratch.getContext('2d');
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
   g.clearRect(0, 0, px, px);
   g.setTransform(set.k, 0, 0, set.k, -SCR0 * set.k, -SCR0 * set.k);
-  paintRig(g, set, pose, mode, ink, shift, border);
+  paintRig(g, set, pose, mode, ink, shift, border, dark);
   if (wash) { g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = wash; g.fillRect(0, 0, px, px); g.globalCompositeOperation = 'source-over'; }
   return { c: scratch, sx: px, x: SCR0, s: SCR };
 }
@@ -423,8 +432,8 @@ export function drawComposed(ctx, k) { ctx.drawImage(k.c, 0, 0, k.sx, k.sx, k.x,
 // shift (our summons' cool hue) }
 export function drawRig(ctx, set, pose, o = {}) {
   const alpha = o.alpha ?? 1;
-  if (alpha >= 0.999) paintRig(ctx, set, pose, o.mode || 'normal', o.ink, o.shift, o.border);
-  else { const k = composeRig(set, pose, o.mode || 'normal', null, o.ink, o.shift, o.border); const a = ctx.globalAlpha; ctx.globalAlpha = a * alpha; drawComposed(ctx, k); ctx.globalAlpha = a; }
+  if (alpha >= 0.999) paintRig(ctx, set, pose, o.mode || 'normal', o.ink, o.shift, o.border, o.dark || 0); // (round 21, lane clarity21: o.dark)
+  else { const k = composeRig(set, pose, o.mode || 'normal', null, o.ink, o.shift, o.border, o.dark || 0); const a = ctx.globalAlpha; ctx.globalAlpha = a * alpha; drawComposed(ctx, k); ctx.globalAlpha = a; }
   if (o.washes) for (const [col, a] of o.washes) {
     if (a <= 0.01) continue;
     const k = composeRig(set, pose, 'sil', col); const ga = ctx.globalAlpha; ctx.globalAlpha = ga * a * alpha; drawComposed(ctx, k); ctx.globalAlpha = ga;

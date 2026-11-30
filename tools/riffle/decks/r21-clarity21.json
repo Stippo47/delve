@@ -1,0 +1,85 @@
+{
+ "title": "Less busy fights",
+ "topic": "art",
+ "stack": "r21",
+ "order": 3,
+ "cards": [
+  {
+   "id": "report",
+   "kind": "report",
+   "rarity": "rare",
+   "title": "Hurt units go darker",
+   "text": "No bars over every unit: a hurt one turns darker, up to 65% at no health. Crowds draw less dust and bites.",
+   "why": "You said rats against the Paladin was too busy and asked for health shown by darkening. I counted: 48 bars on screen on average (74 at the start), 48 red rings, up to 265 dust bits and 11 bites at once. Same seed before and after, same fight. One switch turns it all off to compare.",
+   "videos": [
+    "../../../docs/clips/clarity21/rats-paladin-after.mp4"
+   ],
+   "parts": [
+    {
+     "id": "rats",
+     "title": "Rats vs Paladin",
+     "text": "Same fight. At 6.5 s and 9 s: no bars, the Paladin on top of the pile, the hurt rats darker.",
+     "videos": [
+      "../../../docs/clips/clarity21/rats-paladin-before.mp4",
+      "../../../docs/clips/clarity21/rats-paladin-after.mp4"
+     ]
+    },
+    {
+     "id": "steps",
+     "title": "The hurt steps",
+     "text": "Full, 3/4, half, 1/4, nearly dead, then dead or downed. Pale floor and the darkest floor.",
+     "images": [
+      "../../../docs/clips/clarity21/steps-light-crypt.png",
+      "../../../docs/clips/clarity21/steps-dark-ember.png"
+     ]
+    },
+    {
+     "id": "heroes",
+     "title": "Heroes keep a thin bar",
+     "text": "Heroes keep a thin bar and bosses keep theirs. Party against party, at 20 s.",
+     "videos": [
+      "../../../docs/clips/clarity21/mirror-party-after.mp4"
+     ]
+    },
+    {
+     "id": "boss",
+     "title": "A boss fight",
+     "text": "The Bone King keeps his full bar; the heroes go darker as they are hit. At 50 s.",
+     "videos": [
+      "../../../docs/clips/clarity21/bone-king-after.mp4"
+     ]
+    },
+    {
+     "id": "crowd",
+     "title": "Calmer crowds",
+     "text": "With 16 or more fighting: faint swarm rings, dust from 1 dash in 3, at most 2 bites on a spot, no swarm '!'.",
+     "videos": [
+      "../../../docs/clips/clarity21/rats-paladin-after.mp4"
+     ]
+    },
+    {
+     "id": "game",
+     "title": "In the normal game too",
+     "text": "No bars over enemies in the dungeon; they darken. The hero cards at the bottom keep their bars.",
+     "videos": [
+      "../../../docs/clips/clarity21/normal-crypt.mp4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "how-dark",
+   "kind": "question",
+   "rarity": "uncommon",
+   "title": "How dark at no health?",
+   "text": "Three stills: 50%, 65% and 80% darker at no health. The last unit in each row is dead or downed.",
+   "why": "50% leaves the nearly dead easy to miss. At 80% a hero at no health goes almost black and his face is lost, and a dark rat is hard to tell from its outline. 65% is in the middle of what you asked for, and every step still reads.",
+   "images": [
+    "../../../docs/clips/clarity21/dark-50.png",
+    "../../../docs/clips/clarity21/dark-65.png",
+    "../../../docs/clips/clarity21/dark-80.png"
+   ],
+   "pick": "65%: the nearly dead read at a glance, and the face and colours still show."
+  }
+ ]
+}

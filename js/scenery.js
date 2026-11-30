@@ -2,6 +2,7 @@
 // (bones, candles, moss, straw...), the theme hazards (grave mist, hidden snares), sewer water, a boss's arena
 // (throne, graves), the danger-zone telegraphs, and the light/fog mood over the room. render.js calls in here.
 // The look is the game's: warm, chunky, one heavy ink outline (OUTLINE), soft gradients lit from the left.
+import { hideZone } from './clarity.js'; // (round 21, lane clarity21)
 import { INK, TAU, clamp, OUTLINES, OLCOL, inkFor } from './util.js'; // (round 19, lane looks19: OLCOL, inkFor)
 import { OUTLINE, view } from './render.js';
 import { paintRoom, drawBlock, envVoid, envFogK } from './env.js';
@@ -355,7 +356,7 @@ export function drawDanger(ctx, w) {
   if (!w.danger || !w.danger.length) return;
   ctx.save(); ctx.lineJoin = 'round';
   for (const z of w.danger) {
-    if (z.unseen) continue; // (lane B, bosses3: a zone the boss draws itself: the Winter Queen's storm)
+    if (z.unseen || hideZone(z, w)) continue; // (lane B, bosses3: a zone the boss draws itself: the Winter Queen's storm) (round 21, lane clarity21: hideZone, a swarm's pounce circles in a crowd)
     const col = z.col || ZONE_COL[z.kind] || '#E0604B'; // (lane B, bosses3: z.col: a zone in the boss's own colour)
     if (z.t > 0) {
       const k = clamp(z.age / (z.max || 1), 0, 1);

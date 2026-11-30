@@ -113,7 +113,9 @@ const SLASH_COL = { hero: ['#DCE3EC', '#FFFFFF'], enemy: ['#FFCDBD', '#FFF6F2'],
 // hits, blows on shields, misses, blasts, heals, buffs, deaths, pickups and level-ups). Empty: everything as it was.
 export const HIT_OWN = {};
 const marks = [];
-const push = (m) => { m.t = 0; marks.push(m); if (marks.length > 160) marks.splice(0, marks.length - 160); };
+// (round 21, lane clarity21: MARK_GATE.keep(m, marks), clarity.js: in a crowded fight a mark can be dropped or cut short; fxMarks() for measuring)
+export const MARK_GATE = {}; export const fxMarks = () => marks;
+const push = (m) => { m.t = 0; if (MARK_GATE.keep && !MARK_GATE.keep(m, marks)) return; marks.push(m); if (marks.length > 160) marks.splice(0, marks.length - 160); };
 
 // Called once a frame before drawing: turns what changed in the world into marks.
 export function noteWorld(w) {
