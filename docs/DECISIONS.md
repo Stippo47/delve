@@ -1786,3 +1786,5 @@ The lead: second plan pass, lane creator22b (plan only). Schools are the designe
 elements inside it to focus on (not each element a school, which the lead had suggested). Categories have several layers:
 magic schools for casters, fighting styles, and weapon traits (sharp/blunt, fast/slow, area/single). The lead leans to a
 flat triangle (knight, rogue, mage corners) over a 3D web, put to the designer as a question.
+
+Another layer, word for word: "Support vs defence vs utility vs attack"
