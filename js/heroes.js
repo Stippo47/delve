@@ -1,6 +1,7 @@
 import { HEROES2 } from './heroes2.js';
 import { HEROES3 } from './heroes3.js'; // round 15 (lane N)
 import { HEROES_WATER } from './heroes-water.js'; // round 17 (lane water17): the Water Mage
+import { applyHeroTune } from './herotune.js'; // (round 20b, lane herobal20: per-hero balance, one table)
 import { SOLO_TEXT } from './solo-text.js'; // (round 20, lane solo20)
 // The hero roster: who each hero is, what they do, and their skill tree. Pure data; sim.js runs the kits
 // (attack, abilities, trait), camp.js shows them and sells the tree nodes.
@@ -281,6 +282,7 @@ for (const [id, h] of Object.entries(HEROES)) {
   if (t.hp) h.stats.hp = Math.round(h.stats.hp * t.hp);
   if (ARMOUR[id]) h.stats.armor = ARMOUR[id];
 }
+applyHeroTune(HEROES); // (round 20b, lane herobal20: each hero's own numbers, after its role's)
 export const HERO_IDS = Object.keys(HEROES);
 export const STARTERS = HERO_IDS.filter((k) => HEROES[k].starter);
 

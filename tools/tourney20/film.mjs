@@ -25,7 +25,7 @@ process.on('uncaughtException', (e) => { console.error(e); clean(); process.exit
 setTimeout(() => { console.error('film.mjs: took too long'); clean(); process.exit(2); }, +opt('max', 900) * 1000).unref();
 const ctx = await edge.browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 2 });
 const page = await ctx.newPage(); const errors = []; page.on('pageerror', (e) => errors.push(String(e)));
-for (let i = 0; ; i++) { try { if (i) await page.reload(); else await page.goto(`http://localhost:${port}/?seed=1`); await page.waitForFunction(() => window.GAME && GAME.state === 'camp' && GAME.ready, null, { timeout: 30000, polling: 200 }); break; } catch (e) { if (i >= 4) throw e; } }
+for (let i = 0; ; i++) { try { if (i) await page.reload(); else await page.goto(`http://localhost:${port}/?seed=1${opt("query") ? "&" + opt("query") : ""}`) /* (round 20b, lane herobal20: --query herotune=0 films the game as it was) */; await page.waitForFunction(() => window.GAME && GAME.state === 'camp' && GAME.ready, null, { timeout: 30000, polling: 200 }); break; } catch (e) { if (i >= 4) throw e; } }
 await page.evaluate(async ([setup, seed, endless]) => {
   GAME.save.cheat = true;
   // (film only, not the game: render.js's windup mark can ask for a negative corner radius and dot radius when a wind-up runs past its

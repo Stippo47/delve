@@ -50,7 +50,7 @@ function withAb(u, ab, f) {
   return (...args) => { const k = u.kit, prev = k.using; k.using = ab; try { return f(...args); } finally { k.using = prev; } };
 }
 // (round 11: a role can heal less or more across the board: heroes.js ROLE_TUNE[role].heal)
-const roleHeal = (src) => { const h = src && src.kit && HEROES[src.kit.hero], t = h && ROLE_TUNE[h.role]; return (t && t.heal) || 1; };
+const roleHeal = (src) => { const h = src && src.kit && HEROES[src.kit.hero], t = h && ROLE_TUNE[h.role]; return ((t && t.heal) || 1) * ((h && h.stats.healMul) || 1); }; // (round 20b, lane herobal20: and the hero's own, herotune.js heal)
 const healMul = (src) => (src && src.kit && src.kit.mods ? (1 + src.kit.mods.heal + abMod(src, 'abHeal')) * roleHeal(src) : 1);
 const statusMul = (src, ab) => (src && src.kit && src.kit.mods ? 1 + src.kit.mods.status + abMod(src, 'abStatus', ab) : 1);
 const heal = (w, t, amt, src) => simHeal(w, t, amt * healMul(src), src);
@@ -955,7 +955,10 @@ const OLD_BONES = {
 export function initKit(u, heroId, build = {}, level = 1) {
   const h = HEROES[heroId]; if (!h) return;
   const nodes = build.nodes || {};
-  const mods = statsFor(heroId, nodes);
+  let mods = statsFor(heroId, nodes);
+  // (round 20b, lane herobal20: a hero's own web strength, herotune.js POWER w: how much its web's damage, health,
+  // attack speed and healing nodes add; it moves tier III against tier I, as every hero's web is the same)
+  const webMul = h.stats.webMul || 1; if (webMul !== 1) mods = { ...mods, dmg: mods.dmg * webMul, hp: mods.hp * webMul, atkSpeed: mods.atkSpeed * webMul, heal: mods.heal * webMul };
   u.kit = { hero: heroId, nodes, mods, cd: {}, tiers: {}, trait: TRAITS[h.trait.id] || {}, charges: 2, using: null };
   for (const ab of h.abilities) u.kit.cd[ab.id] = rrange(1, 3);
   u.dmgMul *= 1 + mods.dmg;
@@ -982,7 +985,9 @@ export function kitSetBack(u, frac) {
 }
 export function cooldownOf(u, ab) {
   const k = u.kit, m = k.mods || { haste: 0, ab: {} };
-  return ab.cd * (1 - TIER_CD * Math.max(0, (k.tiers[ab.id] || 1) - 1)) * Math.max(0.5, 1 - m.haste - abMod(u, 'abCd', ab.id));
+  const tc = HEROES[k.hero] && HEROES[k.hero].stats.tierCd != null ? HEROES[k.hero].stats.tierCd : TIER_CD; // (round 20b, lane herobal20: a hero's own step, herotune.js POWER t)
+  const k2 = (k.tiers[ab.id] || 1) === 2 && HEROES[k.hero] && HEROES[k.hero].stats.cdTier2 || 1; // (round 20b, lane herobal20: a hero's tier II cooldowns, herotune.js POWER k)
+  return ab.cd * k2 * (1 - tc * Math.max(0, (k.tiers[ab.id] || 1) - 1)) * Math.max(0.5, 1 - m.haste - abMod(u, 'abCd', ab.id));
 }
 // The hook objects active on a unit: its trait, Old Bones if it has it, and its trinkets' hooks.
 export function hooksOf(u) {

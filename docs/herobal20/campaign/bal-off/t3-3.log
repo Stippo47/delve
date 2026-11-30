@@ -1,0 +1,69 @@
+tier 3, parties of 3, every dungeon at rank 1: 135 runs, 0 errors, 7.41 rooms a run on average
+dungeons: wildwood 10.4 rooms, crypt 8.6 rooms, sewers 6.9 rooms, warren 8.2 rooms, frost 7.8 rooms, ember 5.3 rooms, spire 7.5 rooms, dunes 6.3 rooms, foundry 5.7 rooms
+  tank      rooms 6.78  damage  20%  healing  19%  taken  43%  downs 2.44
+  ranged    rooms 7.70  damage  45%  healing  15%  taken  25%  downs 1.56
+  skirmish  rooms 6.48  damage  37%  healing   4%  taken  32%  downs 1.83
+  melee     rooms 6.34  damage  38%  healing  37%  taken  49%  downs 2.26
+  caster    rooms 7.53  damage  39%  healing  16%  taken  23%  downs 1.73
+  support   rooms 8.78  damage  21%  healing  57%  taken  27%  downs 1.87
+hero          role      runs  rooms  vs avg   dmg  heal taken   blk  downs  dmg/s  top sources of its damage
+shaman        support      5  12.00  + 4.59   23%   52%   24%   25%   1.00    5.8  attack 61%, pet 38%, spiritLink 1%
+cultist       caster       2  11.50  + 4.09   52%   23%   38%    2%   1.50   14.1  attack 57%, ~bleed 32%, ritualCircle 7%, soulCandle 3%
+bulwark       tank         3  10.67  + 3.25   31%    0%   56%   49%   1.67    5.8  attack 51%, brace 29%, impale 17%, other 4%
+pirate        skirmish     3  10.00  + 2.59   36%   35%   47%   17%   1.67   10.2  pointBlank 43%, attack 39%, broadside 18%
+waterMage     support     15   9.93  + 2.52   27%   65%   22%    4%   1.67    6.2  attack 54%, waterCannon 42%, bubbleShield 2%, ~douse 1%
+enchantress   support     15   9.87  + 2.45   17%   57%   20%    2%   1.33    4.4  attack 82%, heartbreak 18%
+tower         tank         4   9.75  + 2.34   19%    0%   53%   42%   1.00    5.4  attack 37%, charge 35%, groundPound 19%, holdTheLine 9%
+cleric        support      4   9.50  + 2.09   10%   85%   22%    3%   1.00    2.2  attack 96%, sanctuary 3%, smite 1%, mend 1%
+digger        melee        2   9.50  + 2.09   46%    0%   29%   48%   3.00   14.2  burrow 32%, attack 28%, dirtFling 24%, spadeBat 16%
+trapper       ranged      13   9.31  + 1.89   41%   40%   36%    0%   1.00   10.4  attack 57%, jawTrap 23%, snareNet 19%
+bard          support      5   9.20  + 1.79   17%   50%   24%    1%   2.60    4.2  attack 100%
+marksman      ranged       5   9.20  + 1.79   52%    0%   13%    5%   2.20   15.2  attack 44%, aimedShot 35%, ricochet 17%, bayonet 5%
+monk          melee        3   9.00  + 1.59   29%   67%   54%   20%   1.67    7.6  attack 51%, flurry 36%, palmStrike 11%, innerPeace 1%
+chef          support      6   9.00  + 1.59   29%   48%   30%    5%   1.00    6.6  attack 66%, ~burn 20%, foodFight 10%, greaseFire 3%
+telekinetic   caster      11   8.91  + 1.49   39%    0%   22%    8%   1.64   12.0  attack 44%, hurl 38%, levitate 11%, poltergeist 3%
+slinger       ranged       3   8.67  + 1.25   42%    0%   16%    5%   0.33   12.3  attack 67%, ramCharge 21%, stunStone 12%, ~chill 0%
+paladin       tank         4   8.50  + 1.09   18%   40%   41%   61%   4.25    3.9  attack 45%, shieldBash 28%, consecrate 21%, ~burn 7%
+grandpa       support      5   8.40  + 0.99   15%   82%   66%    7%   3.40    3.6  attack 72%, harvest 28%
+druid         support      4   8.25  + 0.84   20%   59%   24%    5%   1.25    4.3  attack 65%, pet 28%, ~poison 7%
+earthMage     caster      14   8.07  + 0.66   39%    0%   19%    0%   1.14   11.8  attack 42%, earthquake 24%, spikeChain 19%, aftershock 12%
+beekeeper     support      5   8.00  + 0.59   31%   69%   22%    1%   1.20    8.0  attack 82%, ~poison 14%, swarm 3%, ~entangle 1%
+falconer      ranged       4   8.00  + 0.59   48%    0%   20%   10%   1.50   15.7  attack 47%, looseFalcon 36%, flock 14%, other 3%
+grenadier     ranged       1   8.00  + 0.59   57%    0%   15%    0%   1.00   16.6  attack 46%, stickyBomb 28%, bigBomb 15%, ~burn 6%
+engineer      ranged      11   8.00  + 0.59   42%   44%   28%    3%   2.45   12.9  attack 55%, pet 42%, ~burn 3%, ~chill 0%
+airMage       caster      11   7.82  + 0.40   41%    0%   23%    2%   1.73   10.0  attack 49%, gale 18%, cyclone 17%, updraft 12%
+quartermaster support      5   7.80  + 0.39   21%   50%   26%    9%   2.40    4.7  attack 72%, other 17%, flare 11%
+alchemist     caster       4   7.75  + 0.34   31%   68%   12%   41%   1.50    8.3  attack 61%, acidFlask 29%, ~burn 8%, ~poison 2%
+wildmane      melee        5   7.60  + 0.19   48%   40%   55%   23%   1.80   12.9  attack 43%, leap 42%, cleave 15%
+valkyrie      support     12   7.58  + 0.17   19%   63%   41%   21%   3.92    4.7  attack 76%, skyDive 18%, spearThrow 5%, valkyrieCall 1%
+warlock       caster       4   7.50  + 0.09   46%   34%   25%   36%   3.25   18.5  attack 35%, eldritchBeam 26%, summonImp 24%, ~burn 11%
+bearskin      melee       11   7.45  + 0.04   37%   52%   50%   14%   2.00   11.2  bearRoar 35%, attack 30%, maul 28%, ~bleed 4%
+necromancer   caster       7   7.43  + 0.01   39%   72%   34%    0%   1.29   13.3  attack 43%, lifeDrain 32%, boneSpear 19%, pet 6%
+twinfang      skirmish     5   7.40  -0.01   39%    0%   35%   31%   2.60   12.2  attack 38%, backstab 37%, fanOfKnives 17%, ~poison 5%
+clockwork     support     10   7.40  -0.01   21%   49%   24%    5%   1.20    5.3  attack 80%, stopClock 20%
+ninja         ranged       7   7.29  -0.13   38%    0%   24%   55%   0.86   10.3  attack 78%, shurikenFan 10%, caltrops 6%, ~poison 6%
+archer        ranged       6   7.00  -0.41   41%    0%   19%   17%   1.67   11.9  attack 47%, barrage 20%, frostArrow 18%, ~burn 11%
+storm         caster       2   7.00  -0.41   47%    0%   13%   11%   2.00   13.3  attack 44%, chainLightning 24%, stormCloud 20%, thunderclap 12%
+witch         caster       9   7.00  -0.41   38%    0%   18%    2%   2.11   10.9  attack 48%, broomRide 38%, frogHex 7%, cursedBrew 6%
+samurai       melee       11   6.82  -0.60   39%    0%   38%   29%   3.18   11.3  iaido 36%, crescentCut 35%, attack 29%, ~chill 0%
+crossbowman   ranged       4   6.75  -0.66   53%    0%   18%    0%   1.25   15.1  attack 50%, crankUp 27%, pinBolt 23%, ~chill 0%
+harpooner     ranged       7   6.71  -0.70   49%    0%   32%    1%   2.29   14.4  attack 48%, anchorDrop 24%, reelIn 21%, rogueWave 7%
+gladiator     melee       11   6.55  -0.87   44%   40%   50%   31%   1.73   11.8  attack 39%, netThrow 28%, shieldRush 23%, showboat 9%
+mob           melee       15   6.47  -0.95   32%   51%   59%   19%   3.33    8.6  pileOn 47%, attack 28%, surround 17%, ~burn 7%
+shade         skirmish     6   6.33  -1.08   42%    0%   19%    6%   1.67   12.9  attack 42%, pet 30%, shadowWalk 28%, blackout 0%
+oldguard      tank         5   6.20  -1.21   24%   65%   41%   46%   1.40    5.7  greatSweep 45%, attack 36%, pommelStrike 18%, tk:brambleVest 0%
+pyromancer    caster       5   6.00  -1.41   41%    0%   24%    9%   2.20   12.4  attack 35%, ~burn 31%, fireball 25%, inferno 9%
+griffon       tank         7   6.00  -1.41   22%    0%   41%   39%   4.71    4.7  attack 46%, hammerThrow 36%, wingShield 10%, swoop 9%
+jester        skirmish    11   5.91  -1.51   35%    0%   32%   36%   1.27   10.0  juggle 48%, attack 42%, befuddle 9%, ~burn 1%
+frost         caster       4   5.75  -1.66   35%    0%   20%    0%   1.75    7.9  attack 45%, iceShard 44%, ~chill 6%, frostNova 4%
+warden        tank        11   5.73  -1.69   15%    0%   42%   45%   1.64    4.0  attack 77%, manacle 14%, chainGang 9%
+haymaker      melee        7   5.71  -1.70   33%   22%   38%    1%   1.43    7.7  forkCharge 58%, attack 24%, toss 18%, ~chill 0%
+werewolf      melee       13   5.54  -1.88   30%   51%   57%    6%   1.69    8.8  attack 55%, pounce 25%, ~bleed 20%, ~chill 0%
+dame          tank         7   5.29  -2.13   19%   41%   37%   42%   2.29    3.8  attack 73%, riposte 16%, disarm 10%, ~chill 1%
+warhelm       melee        5   5.00  -2.41   44%    0%   35%   29%   1.40   10.9  warHorn 34%, attack 25%, skullSplitter 25%, thunderBlow 14%
+seer          support      4   5.00  -2.41   18%    0%   17%   22%   1.50    4.9  attack 87%, premonition 13%
+berserker     melee        8   4.88  -2.54   35%   52%   49%    8%   2.38   10.3  attack 46%, whirl 28%, shockwave 26%
+granny        melee        6   4.83  -2.58   48%   37%   47%    8%   2.50   11.8  attack 38%, reap 36%, hook 26%
+rogueBandit   skirmish     4   4.50  -2.91   30%    0%   37%   12%   2.75    7.8  attack 38%, pickpocket 29%, lightFingers 22%, smokeBomb 8%
+plague        caster       4   4.25  -3.16   28%   67%   46%    3%   2.00    6.7  attack 56%, ~poison 42%, miasma 2%
+huntress      ranged       5   4.00  -3.41   55%    0%   20%   28%   1.40   15.1  attack 39%, runningThrow 26%, prey 20%, bound 14%

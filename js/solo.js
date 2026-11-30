@@ -166,8 +166,8 @@ const FORMS = {
       const f = k2(w, { draw: 'links', group: [u, foe], from: u, x: u.x, y: u.y, max: dur, ab: 'spiritLink', pulses: [] });
       k2(w, { draw: 'linkBind', unit: foe, x: foe.x, y: foe.y, r: foe.vr, from: u, max: 0.6 });
       onUnit(w, u, 'soloLink', dur, { taken(w2, u2, src, amt, o) {
-        if (o.dot || o.proc || o.soloLink || amt <= 0 || !alive(foe)) return amt;
-        const s = amt * S.share; hurt(w2, foe, s, u2, { noDodge: true, proc: true, soloLink: true, knock: 0, omni: true, ab: 'spiritLink' });
+        if (o.dot || o.proc || o.soloLink || amt <= 0 || !alive(foe) || u2.soloLinking) return amt; // (round 20b, lane herobal20: soloLinking: a blow sent back up the thread (another redirect on the foe) no longer goes round for ever)
+        const s = amt * S.share; u2.soloLinking = true; try { hurt(w2, foe, s, u2, { noDodge: true, proc: true, soloLink: true, knock: 0, omni: true, ab: 'spiritLink' }); } finally { u2.soloLinking = false; }
         if (!(u2.linkPulseT > w2.time)) { u2.linkPulseT = w2.time + 0.2; f.pulses = [...(f.pulses || []).filter((q) => w2.time - q.t < 0.6), { from: u2, t: w2.time }]; }
         return amt - s;
       } }, () => { f.max = Math.min(f.max, f.t + 0.2); });

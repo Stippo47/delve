@@ -96,7 +96,7 @@ const S=${data};
 const T={duel1:'1v1 tier I',duel2:'1v1 tier II',duel3:'1v1 tier III',duo:'2v2 with Paladins',group:'Alone v three majors',boss2:'Bosses, tier II',boss3:'Bosses, tier III'};
 const pct=x=>x==null||isNaN(x)?'':Math.round(100*x)+'%', f2=x=>x==null||isNaN(x)?'':x.toFixed(2);
 document.getElementById('sub').textContent='Game '+S.version+' · run '+S.date.slice(0,16).replace('T',' ')+(S.quick?' · quick':'')+' · '+Object.values(S.n).reduce((a,b)=>a+b,0)+' fights · '+S.problems+' problems. Click a column to sort.';
-const tabs=[...Object.keys(S.brackets).map(k=>[k,T[k]]),...Object.values(S.tests).map(t=>[t.id,t.group+': '+t.id.replace(/^[a-z]+-/,'')]),['abilities','Abilities'],['videos','For video']];
+const tabs=[...(S.strength?[['strength','Strength']]:[]) /* (round 20b, lane herobal20: the strength view) */,...Object.keys(S.brackets).map(k=>[k,T[k]]),...Object.values(S.tests).map(t=>[t.id,t.group+': '+t.id.replace(/^[a-z]+-/,'')]),['abilities','Abilities'],['videos','For video']];
 const nav=document.getElementById('nav'),main=document.getElementById('main');
 function table(cols,rows,hl){const el=document.createElement('div');el.className='wrap';let key=null,dir=1;const draw=()=>{const rs=rows.slice();if(key!=null)rs.sort((a,b)=>{const x=cols[key].v(a),y=cols[key].v(b);return (typeof x==='string'?x.localeCompare(y):(x??-1e9)-(y??-1e9))*dir});
 el.innerHTML='<table><thead><tr>'+cols.map((c,i)=>'<th data-i="'+i+'">'+c.h+(key===i?(dir>0?' ▲':' ▼'):'')+'</th>').join('')+'</tr></thead><tbody>'+rs.map(r=>'<tr'+(hl&&hl(r)?' class="role"':'')+'>'+cols.map(c=>'<td>'+(c.f?c.f(r):c.v(r))+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
@@ -104,7 +104,17 @@ el.querySelectorAll('th').forEach(th=>th.onclick=()=>{const i=+th.dataset.i;if(k
 const bar=(x,max)=>'<span class="bar" style="width:'+Math.max(1,Math.round(60*x/max))+'px"></span>';
 function show(id){[...nav.children].forEach(b=>b.classList.toggle('on',b.dataset.id===id));main.innerHTML='';try{localStorage.setItem('t20tab',id)}catch(e){}
  const card=document.createElement('div');card.className='card';main.appendChild(card);
- if(S.brackets[id]){const rows=S.brackets[id],has=rows.some(r=>r.was!=null);card.innerHTML='<div class="q">'+T[id]+'</div><div class="how">Win rate (draws half), its 95% range, the places it could really hold, and the health margin that breaks ties.</div>';
+ if(id==='strength'){const G=S.strength,tn=t=>['I','II','III'][t-1];card.innerHTML='<div class="q">Hero strength: one number per hero (lane herobal20)</div><div class="how">'+G.formula+' Before: '+G.before+', after: '+G.after+'. Starred: more than 8 points from the mean of its tier.</div>'+
+  '<p>'+[1,2,3].map(t=>'<b>Tier '+tn(t)+'</b>: mean '+G.field.after[t].mean+', spread (sd) '+G.field.before[t].sd+' → '+G.field.after[t].sd+', range '+G.field.before[t].min+'–'+G.field.before[t].max+' → '+G.field.after[t].min+'–'+G.field.after[t].max+', outside ±8: '+G.field.before[t].out8+' → '+G.field.after[t].out8).join('<br>')+'</p>';
+  const sel=document.createElement('div');sel.className='tools';sel.innerHTML='Show formats at tier: <select><option value="">none</option><option>1</option><option>2</option><option>3</option></select> Role: <select><option value="">all</option>'+[...new Set(G.rows.map(r=>r.role))].map(x=>'<option>'+x+'</option>').join('')+'</select>';card.appendChild(sel);
+  const holder=document.createElement('div');card.appendChild(holder);const st=(x,t)=>x==null?'':Math.round(x)+(Math.abs(x-G.field.after[t].mean)>8?'*':'');
+  const put=()=>{const [ft,rl]=[...sel.querySelectorAll('select')].map(s=>s.value);holder.innerHTML='';const cols=[{h:'Hero',v:r=>r.name},{h:'Role',v:r=>r.role},{h:'All before',v:r=>r.bAll,f:r=>Math.round(r.bAll)},{h:'All after',v:r=>r.aAll,f:r=>Math.round(r.aAll)+bar(r.aAll,100)},{h:'Change',v:r=>r.aAll-r.bAll,f:r=>(r.aAll>=r.bAll?'+':'')+Math.round(r.aAll-r.bAll)}];
+   for(const t of [1,2,3])cols.push({h:tn(t)+' before',v:r=>r.before[t-1],f:r=>{const x=r.before[t-1];return x==null?'':Math.round(x)}},{h:tn(t)+' after',v:r=>r.after[t-1],f:r=>st(r.after[t-1],t)});
+   if(ft)for(const f of ['duel','duo','group','swarm','boss','roles'])cols.push({h:({duel:'1v1',duo:'2v2',group:'groups',swarm:'swarms',boss:'bosses',roles:'roles'})[f]+' '+tn(+ft),v:r=>r.fmt[ft][f],f:r=>r.fmt[ft][f]??''});
+   cols.push({h:'Best at (after)',v:r=>r.best.length?r.best[0].what:'',f:r=>r.best.map(b=>b.what).join('; ')});
+   holder.appendChild(table(cols,G.rows.filter(r=>!rl||r.role===rl).sort((a,b)=>b.aAll-a.aAll)))};
+  sel.querySelectorAll('select').forEach(s=>s.onchange=put);put();
+ } else if(S.brackets[id]){const rows=S.brackets[id],has=rows.some(r=>r.was!=null);card.innerHTML='<div class="q">'+T[id]+'</div><div class="how">Win rate (draws half), its 95% range, the places it could really hold, and the health margin that breaks ties.</div>';
   const cols=[{h:'#',v:r=>r.rank},{h:'Hero',v:r=>r.name},{h:'Role',v:r=>r.role},{h:'Win',v:r=>r.wr,f:r=>pct(r.wr)+bar(r.wr,1)},{h:'95% range',v:r=>r.lo,f:r=>pct(r.lo)+'–'+pct(r.hi)},{h:'Could be',v:r=>r.span[0],f:r=>r.span[0]+'–'+r.span[1]},{h:'Margin',v:r=>r.margin,f:r=>f2(r.margin)},{h:'Fight s',v:r=>r.t,f:r=>Math.round(r.t)}];
   if(has)cols.push({h:'Was',v:r=>r.was,f:r=>pct(r.was)});
   if(id==='boss2'||id==='boss3'||id==='group'){const foes=Object.keys(rows[0].by);for(const f of foes)cols.push({h:f,v:r=>r.by[f]?r.by[f].wr:null,f:r=>r.by[f]?pct(r.by[f].wr):''})}
@@ -136,6 +146,7 @@ export function report(label, compare) {
   const OUT = JSON.parse(readFileSync(resolve(dir, 'data', label + '.json'), 'utf8'));
   const OLD = compare && existsSync(resolve(dir, 'data', compare + '.json')) ? JSON.parse(readFileSync(resolve(dir, 'data', compare + '.json'), 'utf8')) : null;
   const S = build(OUT, OLD);
+  { const sp = resolve(dir, 'data', 'strength.json'); if (existsSync(sp)) S.strength = JSON.parse(readFileSync(sp, 'utf8')); } // (round 20b, lane herobal20: the strength view, tools/herobal20/summary.mjs)
   writeFileSync(resolve(dir, `results-${label}.md`), markdown(S));
   const H = html(S); writeFileSync(resolve(dir, `${label}.html`), H); writeFileSync(resolve(dir, 'index.html'), H);
   writeFileSync(resolve(dir, 'data', `summary-${label}.json`), JSON.stringify(S));
