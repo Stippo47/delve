@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 1240" width="1240" height="1240" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="1240" height="1240" fill="#1E2433"/>
+<circle cx="620" cy="620" r="185" fill="none" stroke="#3A4358" stroke-width="2"/>
+<circle cx="620" cy="620" r="345" fill="none" stroke="#3A4358" stroke-width="2"/>
+<circle cx="620" cy="620" r="500" fill="none" stroke="#3A4358" stroke-width="2"/>
+<path d="M 620 620 Q 620 528 620 435" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.8"/>
+<path d="M 620 620 Q 692 562 764 504" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.8"/>
+<path d="M 620 620 Q 710 641 800 662" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.8"/>
+<path d="M 620 620 Q 661 703 701 786" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.8"/>
+<path d="M 620 620 Q 579 703 539 786" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.8"/>
+<path d="M 620 620 Q 530 641 440 662" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.8"/>
+<path d="M 620 620 Q 548 562 476 504" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.8"/>
+<path d="M 620 435 Q 575 361 531 287" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.8"/>
+<path d="M 620 435 Q 668 362 715 288" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.8"/>
+<path d="M 764 504 Q 812 438 860 372" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.8"/>
+<path d="M 764 504 Q 856 508 948 513" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.8"/>
+<path d="M 800 662 Q 880 671 960 680" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.8"/>
+<path d="M 800 662 Q 846 747 892 832" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.8"/>
+<path d="M 701 786 Q 728 862 755 938" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.8"/>
+<path d="M 539 786 Q 555 874 572 962" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.8"/>
+<path d="M 539 786 Q 478 843 417 899" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.8"/>
+<path d="M 440 662 Q 376 719 313 777" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.8"/>
+<path d="M 440 662 Q 358 653 276 644" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.8"/>
+<path d="M 476 504 Q 430 436 385 368" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.8"/>
+<path d="M 531 287 Q 450 237 370 187" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.8"/>
+<path d="M 531 287 Q 558 204 585 121" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.8"/>
+<path d="M 715 288 Q 761 222 807 156" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.8"/>
+<path d="M 860 372 Q 926 329 992 285" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.8"/>
+<path d="M 892 832 Q 953 880 1014 928" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.8"/>
+<path d="M 755 938 Q 781 1011 807 1084" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.8"/>
+<path d="M 417 899 Q 379 967 340 1035" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.8"/>
+<path d="M 313 777 Q 244 812 174 847" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.8"/>
+<path d="M 296 502 Q 209 544 121 585" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.8"/>
+<path d="M 296 502 Q 251 421 205 340" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.8"/>
+<path d="M 476 504 Q 350 485 296 502" fill="none" stroke="#E8D9A8" stroke-width="3" stroke-dasharray="9 8" opacity="0.75"/>
+<path d="M 440 662 Q 328 576 296 502" fill="none" stroke="#E8D9A8" stroke-width="3" stroke-dasharray="9 8" opacity="0.75"/>
+<path d="M 385 368 Q 354 245 370 187" fill="none" stroke="#E8D9A8" stroke-width="3" stroke-dasharray="9 8" opacity="0.75"/>
+<path d="M 701 786 Q 824 839 892 832" fill="none" stroke="#E8D9A8" stroke-width="3" stroke-dasharray="9 8" opacity="0.75"/>
+<path d="M 764 504 Q 758 361 715 288" fill="none" stroke="#E8D9A8" stroke-width="3" stroke-dasharray="9 8" opacity="0.75"/>
+<path d="M 539 786 Q 395 807 313 777" fill="none" stroke="#E8D9A8" stroke-width="3" stroke-dasharray="9 8" opacity="0.75"/>
+<path d="M 531 287 Q 343 283 205 340" fill="none" stroke="#E8D9A8" stroke-width="3" stroke-dasharray="9 8" opacity="0.75"/>
+<rect x="540" y="592" width="159" height="56" rx="28" fill="#C9B48A" stroke="#10131B" stroke-width="4"/>
+<text x="620" y="632" fill="#10131B" font-size="34" font-weight="700" text-anchor="middle">Peasant</text>
+<rect x="558" y="412" width="124" height="47" rx="24" fill="#C0624A" stroke="#10131B" stroke-width="4"/>
+<text x="620" y="444" fill="#10131B" font-size="25" font-weight="700" text-anchor="middle">Militia</text>
+<rect x="702" y="480" width="124" height="47" rx="24" fill="#C0624A" stroke="#10131B" stroke-width="4"/>
+<text x="764" y="512" fill="#10131B" font-size="25" font-weight="700" text-anchor="middle">Brawler</text>
+<rect x="731" y="638" width="138" height="47" rx="24" fill="#A07A4A" stroke="#10131B" stroke-width="4"/>
+<text x="800" y="670" fill="#10131B" font-size="25" font-weight="700" text-anchor="middle">Farmhand</text>
+<rect x="646" y="763" width="110" height="47" rx="24" fill="#5E9E5A" stroke="#10131B" stroke-width="4"/>
+<text x="701" y="795" fill="#10131B" font-size="25" font-weight="700" text-anchor="middle">Hunter</text>
+<rect x="470" y="763" width="138" height="47" rx="24" fill="#8A6AB8" stroke="#10131B" stroke-width="4"/>
+<text x="539" y="795" fill="#10131B" font-size="25" font-weight="700" text-anchor="middle">Cutpurse</text>
+<rect x="350" y="638" width="180" height="47" rx="24" fill="#5E9E5A" stroke="#10131B" stroke-width="4"/>
+<text x="440" y="670" fill="#10131B" font-size="25" font-weight="700" text-anchor="middle">Hedge-witch</text>
+<rect x="414" y="480" width="124" height="47" rx="24" fill="#D9B23A" stroke="#10131B" stroke-width="4"/>
+<text x="476" y="512" fill="#10131B" font-size="25" font-weight="700" text-anchor="middle">Acolyte</text>
+<rect x="476" y="263" width="110" height="47" rx="24" fill="#C0624A" stroke="#10131B" stroke-width="4"/>
+<text x="531" y="296" fill="#10131B" font-size="25" font-weight="700" text-anchor="middle">Knight</text>
+<rect x="667" y="265" width="96" height="47" rx="24" fill="#C0624A" stroke="#10131B" stroke-width="4"/>
+<text x="715" y="297" fill="#10131B" font-size="25" font-weight="700" text-anchor="middle">Guard</text>
+<rect x="784" y="348" width="152" height="47" rx="24" fill="#C0624A" stroke="#10131B" stroke-width="4"/>
+<text x="860" y="381" fill="#10131B" font-size="25" font-weight="700" text-anchor="middle">Barbarian</text>
+<rect x="900" y="490" width="96" height="47" rx="24" fill="#D9B23A" stroke="#10131B" stroke-width="4"/>
+<text x="948" y="522" fill="#10131B" font-size="25" font-weight="700" text-anchor="middle">Monk</text>
+<rect x="905" y="656" width="110" height="47" rx="24" fill="#A07A4A" stroke="#10131B" stroke-width="4"/>
+<text x="960" y="689" fill="#10131B" font-size="25" font-weight="700" text-anchor="middle">Reaper</text>
+<rect x="837" y="809" width="110" height="47" rx="24" fill="#A07A4A" stroke="#10131B" stroke-width="4"/>
+<text x="892" y="841" fill="#10131B" font-size="25" font-weight="700" text-anchor="middle">Tinker</text>
+<rect x="700" y="914" width="110" height="47" rx="24" fill="#5E9E5A" stroke="#10131B" stroke-width="4"/>
+<text x="755" y="946" fill="#10131B" font-size="25" font-weight="700" text-anchor="middle">Ranger</text>
+<rect x="510" y="938" width="124" height="47" rx="24" fill="#8A6AB8" stroke="#10131B" stroke-width="4"/>
+<text x="572" y="970" fill="#10131B" font-size="25" font-weight="700" text-anchor="middle">Duelist</text>
+<rect x="369" y="876" width="96" height="47" rx="24" fill="#8A6AB8" stroke="#10131B" stroke-width="4"/>
+<text x="417" y="908" fill="#10131B" font-size="25" font-weight="700" text-anchor="middle">Rogue</text>
+<rect x="237" y="753" width="152" height="47" rx="24" fill="#8A6AB8" stroke="#10131B" stroke-width="4"/>
+<text x="313" y="785" fill="#10131B" font-size="25" font-weight="700" text-anchor="middle">Occultist</text>
+<rect x="228" y="621" width="96" height="47" rx="24" fill="#5E9E5A" stroke="#10131B" stroke-width="4"/>
+<text x="276" y="653" fill="#10131B" font-size="25" font-weight="700" text-anchor="middle">Druid</text>
+<rect x="248" y="479" width="96" height="47" rx="24" fill="#4F86C6" stroke="#10131B" stroke-width="4"/>
+<text x="296" y="511" fill="#10131B" font-size="25" font-weight="700" text-anchor="middle">Mage</text>
+<rect x="330" y="344" width="110" height="47" rx="24" fill="#D9B23A" stroke="#10131B" stroke-width="4"/>
+<text x="385" y="376" fill="#10131B" font-size="25" font-weight="700" text-anchor="middle">Priest</text>
+<rect x="310" y="164" width="120" height="46" rx="23" fill="#D9B23A" stroke="#10131B" stroke-width="4"/>
+<text x="370" y="195" fill="#10131B" font-size="24" font-weight="700" text-anchor="middle">Paladin</text>
+<rect x="525" y="98" width="120" height="46" rx="23" fill="#C0624A" stroke="#10131B" stroke-width="4"/>
+<text x="585" y="130" fill="#10131B" font-size="24" font-weight="700" text-anchor="middle">Warlord</text>
+<rect x="747" y="133" width="120" height="46" rx="23" fill="#C0624A" stroke="#10131B" stroke-width="4"/>
+<text x="807" y="165" fill="#10131B" font-size="24" font-weight="700" text-anchor="middle">Bastion</text>
+<rect x="918" y="262" width="147" height="46" rx="23" fill="#C0624A" stroke="#10131B" stroke-width="4"/>
+<text x="992" y="294" fill="#10131B" font-size="24" font-weight="700" text-anchor="middle">Berserker</text>
+<rect x="947" y="905" width="134" height="46" rx="23" fill="#A07A4A" stroke="#10131B" stroke-width="4"/>
+<text x="1014" y="936" fill="#10131B" font-size="24" font-weight="700" text-anchor="middle">Engineer</text>
+<rect x="720" y="1061" width="174" height="46" rx="23" fill="#4F86C6" stroke="#10131B" stroke-width="4"/>
+<text x="807" y="1092" fill="#10131B" font-size="24" font-weight="700" text-anchor="middle">Tide Hunter</text>
+<rect x="274" y="1012" width="134" height="46" rx="23" fill="#8A6AB8" stroke="#10131B" stroke-width="4"/>
+<text x="340" y="1043" fill="#10131B" font-size="24" font-weight="700" text-anchor="middle">Assassin</text>
+<rect x="88" y="824" width="174" height="46" rx="23" fill="#8A6AB8" stroke="#10131B" stroke-width="4"/>
+<text x="174" y="855" fill="#10131B" font-size="24" font-weight="700" text-anchor="middle">Necromancer</text>
+<rect x="54" y="562" width="134" height="46" rx="23" fill="#4F86C6" stroke="#10131B" stroke-width="4"/>
+<text x="121" y="594" fill="#10131B" font-size="24" font-weight="700" text-anchor="middle">Archmage</text>
+<rect x="125" y="317" width="160" height="46" rx="23" fill="#4F86C6" stroke="#10131B" stroke-width="4"/>
+<text x="205" y="349" fill="#10131B" font-size="24" font-weight="700" text-anchor="middle">Spellblade</text>
+<text x="30" y="46" fill="#E9ECF2" font-size="30" font-weight="700">Peasant to role: a web, not a tree</text>
+<text x="30" y="82" fill="#AEB6C8" font-size="21">Solid: the usual next step. Dashed: an overlap (two ways in).</text>
+<text x="30" y="1188" fill="#AEB6C8" font-size="21">Some lines stop early (Reaper, Monk, Druid); Mage goes on to Archmage.</text>
+<text x="30" y="1218" fill="#AEB6C8" font-size="21">Fire, frost, storm, water, earth, air are themes on a role, not roles of their own.</text>
+<text x="1210" y="46" fill="#AEB6C8" font-size="21" text-anchor="end">Rings: level 3, level 6, level 10</text>
+</svg>
