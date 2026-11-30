@@ -1,0 +1,9 @@
+move20 retarget on, crowd on   (116 s)
+
+== groups: party won 111 of 180
+tank      alive   64.3 min  surrounded  38.0%  taken/min 1495.4  dealt/min  1275  switches/min  5.91 (useful 54%, flicker 1%)  overkill 3.6%  missed shots -%  won 64% of 156  crowd-move 0%
+melee     alive   32.5 min  surrounded  14.8%  taken/min 1218.9  dealt/min  4445  switches/min  8.81 (useful 40%, flicker 4%)  overkill 1.4%  missed shots -%  won 54% of 84  crowd-move 16%
+skirmish  alive   38.3 min  surrounded  10.0%  taken/min  781.3  dealt/min  1409  switches/min  8.65 (useful 44%, flicker 14%)  overkill 7.5%  missed shots -%  won 57% of 60  crowd-move 10%
+ranged    alive  103.7 min  surrounded   1.8%  taken/min  159.7  dealt/min  1878  switches/min  7.14 (useful 63%, flicker 7%)  overkill 4.7%  missed shots 12%  won 66% of 132  crowd-move 24%
+support   alive  119.0 min  surrounded   2.3%  taken/min  275.3  dealt/min   390  switches/min  7.40 (useful 47%, flicker 2%)  overkill 1.1%  missed shots 5%  won 58% of 144  crowd-move 23%
+all       alive  357.7 min  surrounded  10.5%  taken/min  600.8  dealt/min  1457  switches/min  7.32 (useful 51%, flicker 5%)  overkill 3.6%  missed shots 11%  won 61% of 576  crowd-move 17%

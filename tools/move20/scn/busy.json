@@ -1,0 +1,4 @@
+{ "id": "busy", "arena": "warren", "size": [1300, 1100], "limit": 60,
+  "blue": [{ "k": "paladin", "n": 1, "tier": 2 }, { "k": "berserker", "n": 1, "tier": 2 }, { "k": "archer", "n": 1, "tier": 2 }, { "k": "cleric", "n": 1, "tier": 2 }],
+  "red": [{ "k": "goblin", "n": 10, "rank": 0 }, { "k": "orc", "n": 4, "rank": 0 }],
+  "labels": false }
