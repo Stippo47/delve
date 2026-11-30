@@ -7,71 +7,74 @@
 //
 // POWER: the even lever, the same shape for every hero, so a hero's profile (what it is best at) is kept:
 //   p   its power: health, damage (weapon and every ability) and healing all x p
-//   c   its cooldowns: every ability's cooldown x c (abilities count most at tiers II and III, so this mostly moves
-//       those tiers against tier I)
+//   c   its cooldowns: every ability's cooldown x c
+//   w   its web: what its skill web's damage, health, attack speed and healing nodes add, x w (every hero's web is the
+//       same and fills from tier I to III, so this moves tier III against tier I; kits.js initKit)
+//   t   what each ability tier past I takes off that ability's cooldown (the game's is 0.1; kits.js cooldownOf): the
+//       other lever between the tiers
 // Set by tools/herobal20/tune.mjs from the measured strength, passes by hand on top.
 export const POWER = {
 // AUTO-BEGIN
-  paladin: { p: 1.07, c: 1 },
-  tower: { p: 1.07, c: 1 },
-  archer: { p: 0.93, c: 1 },
-  twinfang: { p: 1.05, c: 1 },
-  wildmane: { p: 1.03, c: 1 },
-  berserker: { p: 1.04, c: 1.04 },
-  granny: { p: 1, c: 1.03 },
-  pyromancer: { p: 0.98, c: 0.95 },
-  frost: { p: 1.03, c: 1.01 },
-  storm: { p: 0.97, c: 1 },
-  cleric: { p: 1.08, c: 1.03 },
-  bard: { p: 1.08, c: 0.98 },
-  druid: { p: 1.1, c: 1 },
-  necromancer: { p: 1.07, c: 0.96 },
-  plague: { p: 0.96, c: 1 },
-  oldguard: { p: 1.02, c: 1.05 },
-  dame: { p: 1.11, c: 1 },
-  griffon: { p: 1.1, c: 0.97 },
-  bulwark: { p: 1.08, c: 0.96 },
-  bearskin: { p: 1.02, c: 1 },
-  warhelm: { p: 0.93, c: 0.98 },
-  rogueBandit: { p: 0.95, c: 1 },
-  shade: { p: 0.93, c: 0.97 },
-  haymaker: { p: 1.03, c: 1.02 },
-  digger: { p: 0.93, c: 1.06 },
-  grandpa: { p: 1.11, c: 1.03 },
-  alchemist: { p: 0.95, c: 1.05 },
-  shaman: { p: 1.09, c: 0.97 },
-  witch: { p: 0.92, c: 0.97 },
-  warlock: { p: 0.98, c: 0.96 },
-  cultist: { p: 0.96, c: 0.98 },
-  monk: { p: 0.97, c: 1.03 },
-  seer: { p: 1.05, c: 1 },
-  chef: { p: 1.02, c: 1 },
-  beekeeper: { p: 0.96, c: 0.97 },
-  quartermaster: { p: 1.11, c: 0.98 },
-  crossbowman: { p: 0.9, c: 1 },
-  falconer: { p: 0.95, c: 0.98 },
-  grenadier: { p: 0.89, c: 1.02 },
-  harpooner: { p: 0.92, c: 0.99 },
-  huntress: { p: 0.89, c: 1 },
-  marksman: { p: 0.95, c: 0.98 },
-  ninja: { p: 0.98, c: 0.97 },
-  pirate: { p: 0.97, c: 1.03 },
-  slinger: { p: 0.92, c: 1.01 },
-  trapper: { p: 0.96, c: 1.01 },
-  gladiator: { p: 0.97, c: 1 },
-  jester: { p: 1.03, c: 1 },
-  samurai: { p: 0.96, c: 0.99 },
-  valkyrie: { p: 1.15, c: 0.98 },
-  engineer: { p: 1.02, c: 0.94 },
-  werewolf: { p: 1.06, c: 1 },
-  enchantress: { p: 1.03, c: 1.02 },
-  mob: { p: 0.97, c: 1 },
-  clockwork: { p: 0.92, c: 1.08 },
-  airMage: { p: 0.96, c: 1.02 },
-  warden: { p: 1.07, c: 1 },
-  telekinetic: { p: 0.92, c: 1.05 },
-  earthMage: { p: 0.9, c: 1.02 },
-  waterMage: { p: 1.02, c: 1 },
+  paladin: { p: 1.32, c: 1, w: 1 },
+  tower: { p: 1.44, c: 1, w: 1 },
+  archer: { p: 0.7, c: 0.98, w: 0.77 },
+  twinfang: { p: 1.15, c: 0.97, w: 1.35 },
+  wildmane: { p: 1.12, c: 1, w: 1 },
+  berserker: { p: 1.36, c: 1.09, w: 0.72 },
+  granny: { p: 1.15, c: 1.09, w: 0.74 },
+  pyromancer: { p: 0.75, c: 0.9, w: 1.39 },
+  frost: { p: 1.13, c: 1.03, w: 0.87 },
+  storm: { p: 0.84, c: 1, w: 1 },
+  cleric: { p: 1.52, c: 1.09, w: 0.8 },
+  bard: { p: 1.36, c: 0.95, w: 1.41 },
+  druid: { p: 1.6, c: 1, w: 1.16 },
+  necromancer: { p: 0.97, c: 0.89, w: 1.6, t: 0.14 },
+  plague: { p: 0.82, c: 1, w: 1 },
+  oldguard: { p: 1.35, c: 1.15, w: 0.58 },
+  dame: { p: 1.5, c: 0.98, w: 1.43 },
+  griffon: { p: 1.34, c: 0.91, w: 1.6, t: 0.15 },
+  bulwark: { p: 1.21, c: 0.89, w: 1.6 },
+  bearskin: { p: 1.05, c: 1, w: 1 },
+  warhelm: { p: 0.68, c: 0.95, w: 1.06 },
+  rogueBandit: { p: 0.89, c: 1, w: 0.64 },
+  shade: { p: 0.72, c: 0.93, w: 1.04 },
+  haymaker: { p: 1.26, c: 1.06, w: 0.74 },
+  digger: { p: 0.98, c: 1.17, w: 0.4, t: 0.06 },
+  grandpa: { p: 1.6, c: 1.08, w: 0.85 },
+  alchemist: { p: 0.91, c: 1.13, w: 0.6 },
+  shaman: { p: 1.24, c: 0.91, w: 1.6, t: 0.12 },
+  witch: { p: 0.6, c: 0.93, w: 1.26 },
+  warlock: { p: 0.78, c: 0.9, w: 1.5 },
+  cultist: { p: 0.69, c: 0.95, w: 1.05 },
+  monk: { p: 1.01, c: 1.07, w: 0.74 },
+  seer: { p: 1.32, c: 1.02, w: 0.88 },
+  chef: { p: 1.08, c: 1, w: 1 },
+  beekeeper: { p: 0.67, c: 0.9, w: 1.44 },
+  quartermaster: { p: 1.36, c: 0.93, w: 1.59 },
+  crossbowman: { p: 0.6, c: 1, w: 0.88 },
+  falconer: { p: 0.71, c: 0.95, w: 1 },
+  grenadier: { p: 0.6, c: 1.06, w: 0.74 },
+  harpooner: { p: 0.63, c: 0.96, w: 1.06 },
+  huntress: { p: 0.6, c: 1, w: 1 },
+  marksman: { p: 0.67, c: 0.94, w: 1.22 },
+  ninja: { p: 0.8, c: 0.91, w: 1.46 },
+  pirate: { p: 1.07, c: 1.1, w: 0.57 },
+  slinger: { p: 0.69, c: 1.05, w: 0.79 },
+  trapper: { p: 0.84, c: 1.01, w: 0.78 },
+  gladiator: { p: 0.9, c: 1, w: 1 },
+  jester: { p: 1.09, c: 1, w: 1 },
+  samurai: { p: 0.81, c: 0.99, w: 1 },
+  valkyrie: { p: 1.6, c: 0.95, w: 1.54 },
+  engineer: { p: 0.87, c: 0.84, w: 1.6, t: 0.18 },
+  werewolf: { p: 1.25, c: 1.02, w: 1 },
+  enchantress: { p: 1.14, c: 1.06, w: 0.81 },
+  mob: { p: 0.9, c: 1, w: 0.86 },
+  clockwork: { p: 0.98, c: 1.2, w: 0.43 },
+  airMage: { p: 0.88, c: 1.06, w: 0.73 },
+  warden: { p: 1.28, c: 1, w: 1 },
+  telekinetic: { p: 0.76, c: 1.14, w: 0.4 },
+  earthMage: { p: 0.67, c: 1.05, w: 0.58 },
+  waterMage: { p: 0.99, c: 0.98, w: 1.1 },
 // AUTO-END
 };
 // HERO_TUNE: the hand changes, each with its reason (the measurement it answers):
@@ -82,12 +85,17 @@ export const HERO_TUNE = {
 };
 
 const healer = (h) => h.abilities.some((ab) => /h/.test(ab.tags || '')) || /heal|mend/i.test(h.abilities.map((a) => a.desc).join(' '));
+// ?herotune=0 (or HEROTUNE=0 for the Node tools) leaves every hero as 0.49.0 had it, to compare
+export const TUNE_ON = !((typeof location !== 'undefined' && /[?&]herotune=0/.test(location.search || '')) || (typeof process !== 'undefined' && process.env && process.env.HEROTUNE === '0'));
 export function applyHeroTune(HEROES) {
+  if (!TUNE_ON) return;
   for (const [id, P] of Object.entries(POWER)) {
     const h = HEROES[id]; if (!h) continue; const s = h.stats;
     s.hp = Math.round(s.hp * P.p); s.dmg = Math.round(s.dmg * P.p * 100) / 100;
     if (healer(h)) s.healMul = (s.healMul || 1) * P.p;
     if (P.c !== 1) for (const ab of h.abilities) ab.cd = Math.round(ab.cd * P.c * 10) / 10;
+    if (P.w != null && P.w !== 1) s.webMul = P.w;
+    if (P.t != null && P.t !== 0.1) s.tierCd = P.t;
   }
   for (const [id, T] of Object.entries(HERO_TUNE)) {
     const h = HEROES[id]; if (!h) continue; const s = h.stats;

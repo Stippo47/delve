@@ -953,7 +953,10 @@ const OLD_BONES = {
 export function initKit(u, heroId, build = {}, level = 1) {
   const h = HEROES[heroId]; if (!h) return;
   const nodes = build.nodes || {};
-  const mods = statsFor(heroId, nodes);
+  let mods = statsFor(heroId, nodes);
+  // (round 20b, lane herobal20: a hero's own web strength, herotune.js POWER w: how much its web's damage, health,
+  // attack speed and healing nodes add; it moves tier III against tier I, as every hero's web is the same)
+  const webMul = h.stats.webMul || 1; if (webMul !== 1) mods = { ...mods, dmg: mods.dmg * webMul, hp: mods.hp * webMul, atkSpeed: mods.atkSpeed * webMul, heal: mods.heal * webMul };
   u.kit = { hero: heroId, nodes, mods, cd: {}, tiers: {}, trait: TRAITS[h.trait.id] || {}, charges: 2, using: null };
   for (const ab of h.abilities) u.kit.cd[ab.id] = rrange(1, 3);
   u.dmgMul *= 1 + mods.dmg;
@@ -980,7 +983,8 @@ export function kitSetBack(u, frac) {
 }
 export function cooldownOf(u, ab) {
   const k = u.kit, m = k.mods || { haste: 0, ab: {} };
-  return ab.cd * (1 - TIER_CD * Math.max(0, (k.tiers[ab.id] || 1) - 1)) * Math.max(0.5, 1 - m.haste - abMod(u, 'abCd', ab.id));
+  const tc = HEROES[k.hero] && HEROES[k.hero].stats.tierCd != null ? HEROES[k.hero].stats.tierCd : TIER_CD; // (round 20b, lane herobal20: a hero's own step, herotune.js POWER t)
+  return ab.cd * (1 - tc * Math.max(0, (k.tiers[ab.id] || 1) - 1)) * Math.max(0.5, 1 - m.haste - abMod(u, 'abCd', ab.id));
 }
 // The hook objects active on a unit: its trait, Old Bones if it has it, and its trinkets' hooks.
 export function hooksOf(u) {
