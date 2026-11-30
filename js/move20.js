@@ -46,7 +46,14 @@ export const MV = {
   kiteSpeed: 0.85, // backing off facing them is slower than running
   edgeSpeed: 0.75,
   lanes: 16, laneT: 0.3, laneKeep: 0.5, // the open lane: re-chosen this often, the current one a little preferred
+  // ---- the fight's own foes (dungeon rooms)
+  engaged: true,   // with a fight on, a foe that hasn't woken yet is never a pick worth changing for
+  unwoken: 0.9,    // what such a foe loses then
+  area: { tank: 380, melee: 380, skirmish: 520, ranged: 480, caster: 480, support: 420 }, // the pulls only count for foes this near
 };
+// tools: MOVE20MV='{"kill":0}' sets MV's fields (a number for a by-role field sets every role)
+if (typeof process !== 'undefined' && process.env && process.env.MOVE20MV) { const o = JSON.parse(process.env.MOVE20MV);
+  for (const k in o) MV[k] = typeof MV[k] === 'object' && typeof o[k] === 'number' ? Object.fromEntries(Object.keys(MV[k]).map((r) => [r, o[k]])) : o[k]; }
 
 const heroic = (w, u) => (w.battle ? u.def.team === 'hero' : u.team === 'hero');
 const roleOf = (u) => u.def.heroRole || (u.def.role === 'ranged' ? 'ranged' : u.def.role === 'skirmish' ? 'skirmish' : 'melee');
@@ -62,12 +69,17 @@ const blowOf = (u) => (u.def.dmg || 8) * (u.dmgMul || 1) * 1.6; // (a rough blow
 export function retargetCtx(w, u, opp, mates) {
   if (!MV.target || !heroic(w, u) || u.partOf) return null;
   const role = roleOf(u), hurt = mates.filter((a) => !a.summon && a.hp / a.maxHp < 0.5);
-  return { role, hurt, mates, opp, blow: blowOf(u), ranged: u.def.role === 'ranged', reach: (u.def.range || 20) };
+  const engaged = MV.engaged && !w.battle && opp.some((o) => o.aggro); // (a dungeon room with a fight on)
+  return { role, hurt, mates, opp, engaged, blow: blowOf(u), ranged: u.def.role === 'ranged', reach: (u.def.range || 20) };
 }
 // The extra a foe scores for this hero now.
 export function retargetBonus(w, u, c, o, d) {
   if (!c || o.def.rig) return 0;
   const R = c.role; let s = 0;
+  // the fight that is on: a foe still asleep is not worth leaving the fight for (a hero walked past its target into
+  // the next pack and woke it), and the pulls only count for foes near this hero, not across the room
+  if (c.engaged && !o.aggro) return -MV.unwoken;
+  if (MV.engaged && !w.battle && d > (MV.area[R] || 450)) return 0;
   const gap = d - u.r - o.r;
   // in reach and killable: two of its blows finish it
   const inReach = c.ranged ? d <= c.reach : gap <= c.reach + 70;
@@ -80,9 +92,12 @@ export function retargetBonus(w, u, c, o, d) {
   // a shooter or caster on its own (nobody of its side within 110)
   if (shooter(o) && !o.def.boss && o.aggro !== false && d < (R === 'skirmish' ? 520 : 380)) { /* (only one already in the fight and not across the room: a dash at a far one woke the next pack) */ let alone = true; for (const q of c.opp) if (q !== o && dist(q.x, q.y, o.x, o.y) < 110) { alone = false; break; } if (alone) s += MV.exposed[R] || 0; }
   // hitting a hurt friend
-  if (o.target && o.target !== u) for (const a of c.hurt) if (o.target === a && onIt(o, a)) { s += (MV.guard[R] || 0) * (1.4 - a.hp / a.maxHp); break; }
+  // (a fighter only for one it can get at without leaving its place: a foe shooter on a friend from across the room is
+  // the shooters' to answer; going for it walked fighters past their own foe into the next pack)
+  const near = c.ranged ? d <= c.reach : gap <= c.reach + 90;
+  if (o.target && o.target !== u && near) for (const a of c.hurt) if (o.target === a && onIt(o, a)) { s += (MV.guard[R] || 0) * (1.4 - a.hp / a.maxHp); break; }
   // hitting this hero
-  if (o.target === u && onIt(o, u)) s += MV.onMe[R] || 0;
+  if (o.target === u && onIt(o, u) && near) s += MV.onMe[R] || 0; // (the same: a fighter shot at from afar doesn't run off after the shooter)
   if (c.ranged) {
     // the nearest danger to itself or a friend
     let dm = d; for (const a of c.mates) if (!a.summon) dm = Math.min(dm, dist(a.x, a.y, o.x, o.y));

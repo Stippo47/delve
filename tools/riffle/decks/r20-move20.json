@@ -27,7 +27,7 @@
     {
      "id": "edge",
      "title": "Fighting from the edge",
-     "text": "The Gladiator steps out of the middle of the goblins and fights from the pack's side, from about 5.5 s.",
+     "text": "The Gladiator starts surrounded by goblins, steps out to the pack's edge by 2.5 s and fights from there.",
      "videos": [
       "../../../docs/clips/move20/edge-pack-after.mp4",
       "../../../docs/clips/move20/edge-pack-before.mp4"
@@ -61,15 +61,6 @@
    "text": "Tanks don't step out of crowds: they stand so the others can. They get surrounded a bit more now. Keep it?",
    "why": "With the fighters and shooters slipping out, more foes end up on the tank (surrounded about a third of the time, as before or a little more). That is the tank's job, but it costs the tank health.",
    "pick": "Keep tanks standing; the balance lane can give them a little more health if they fall too often."
-  },
-  {
-   "id": "dungeon",
-   "kind": "question",
-   "rarity": "uncommon",
-   "title": "Dungeons got a bit harder",
-   "text": "Parties clear about 8% fewer dungeon rooms now. The new target picking causes it; set-piece fights are even.",
-   "why": "In open fights heroes win as often as before or slightly more. In dungeon rooms the smarter target picks seem to pull heroes off the foe in front onto others, into the next group. The balance lane is tuning heroes on top of this.",
-   "pick": "Keep the new picking and let the balance lane soften the pulls until dungeons are back where they were."
   }
  ]
 }

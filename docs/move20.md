@@ -12,7 +12,7 @@ it (chooseTarget and movement). Tools in `tools/move20/`, clips in `docs/clips/m
 
 `?move20=0` turns all of it off (the game as 0.49.0, the same fights on the same seeds). One part at a time:
 `?move20Target=0` (retargeting), `?move20Crowd=0` (moving out of crowds). Tools: `MOVE20=0` in the environment, or
-`MOVE20Q=move20Crowd=0`. Every number is in `MV` at the top of `js/move20.js` (herobal20 can tune them there).
+`MOVE20Q=move20Crowd=0`, or `MOVE20MV='{"onMe":0}'` (any MV field). Every number is in `MV` at the top of `js/move20.js` (herobal20 can tune them there).
 
 ## What was asked, what I did, where to see it
 
@@ -45,8 +45,9 @@ over 0.35 s and goes through the same steering, momentum and soft separation as 
   `kite-swarm-before.mp4` (same seed): the old kite, which already backed off; it works here too.
 - **Fighters and skirmishers take the pack's edge** once 3 foes can reach them: every 0.4 s they look at 12 spots round
   their target and walk to the one the fewest of its friends can reach (only if at least one fewer reaches them there),
-  then fight from it. Clip: `edge-pack-after.mp4` (the Gladiator in 12 goblins and 2 orcs): in the middle at 0:02 to
-  0:04, from **0:05.5** he works the left edge of the pack with the goblins on one side. `edge-pack-before.mp4` same seed.
+  then fight from it. Clip: `edge-pack-after.mp4` (the Gladiator in 12 goblins and 2 orcs, starting surrounded):
+  **0:00 to 0:02.5** he steps out of the middle to the pack's left edge and fights from there with the goblins on one
+  side. `edge-pack-before.mp4` same seed and start.
 - **Tanks stand.** They are what the others shelter behind; their retargeting goes after whoever is on a hurt friend.
 - A busy fight: `busy-after.mp4` / `busy-before.mp4` (Paladin, Berserker, Archer, Cleric against 10 goblins and
   4 orcs, same seed): after, the Archer and Cleric keep clear of the orcs and the fight ends at 15.8 s; before it is
@@ -84,14 +85,25 @@ docs/tourney20/): duels and 2v2s within 1 point for every role (one foe: little 
 the 2v2s 52 to 55, ranged 65 to 63. Alone against three majors: ranged 68 to 71, caster 57 to 55, skirmish 49 to 45,
 support 33 to 30. Bosses within 2 points. (`node tools/move20/roles.mjs move20-off-quick move20-on-quick`.)
 
-Dungeons (`tools/balance.mjs --tier 2 --rank 2 --reps 2`, 18 leads, 324 runs each, two seeds): rooms a run
-**1.98 and 1.78 before, 1.73 and 1.73 after** (about 8% fewer). By role (mean of both seeds) before / after: caster
-2.14 / 1.89, support 2.15 / 1.78, ranged 2.08 / 1.98, melee 1.70 / 1.58, tank 1.65 / 1.56, skirmish 1.56 / 1.41. The two
-"before" seeds differ by 0.2 on their own, so the noise is large, but the drop is on both. One part off at a time
-(seed 1, an earlier build): retargeting off 1.95, crowd moves off 1.82: **the dungeon loss comes from the retargeting,
-not the moving.** My guess: in a dungeon room heroes now leave the foe in front for one that scores better (a hurt foe,
-a lone shooter, a foe on a friend) and walk into the next pack's reach. Limiting the lone-shooter pull to foes already
-in the fight and within 380 (520 for skirmishers) did not move it (1.73 both seeds). Not fixed: see below.
+Dungeons (`tools/balance.mjs --tier 2 --rank 2 --reps 2`, 18 leads, 324 runs a seed, four seeds, the same seeds each
+way): rooms a run **before 1.98 / 1.78 / 1.73 / 1.91 (mean 1.85), after 1.87 / 1.79 / 1.81 / 1.93 (mean 1.85)**. By role
+(mean of the four) before / after: caster 2.03 / 1.95, support 1.99 / 1.93, ranged 2.16 / 2.15, melee 1.56 / 1.59,
+skirmish 1.56 / 1.58, tank 1.65 / 1.71. The seeds alone differ by up to 0.25, so per-role moves under 0.1 are noise.
+
+**The dungeon drop (fixed).** My first build lost about 8% of rooms (1.73 / 1.73 on seeds 1 and 2). Each pull turned
+off in turn, seed 1 (before 1.98, first build 1.73; `tools/move20/out/abl/`): onMe off 1.97, hold off 1.89, near off
+1.87, wall/pack off 1.85, kill off 1.84, guard off 1.81, exposed off 1.78, run-off off 1.67 (that one is noise: the
+seeds swing this much). The fault was "a foe hitting this hero" and "a foe hitting a hurt friend" scoring for foes the
+hero couldn't reach: a fighter shot at by a foe archer at the back of a room ran past the foe in front of it to get at
+the archer, and into the next pack. Fixed in the rules, not the numbers:
+- those two count only for a foe in the hero's own reach (a shooter: in range; a fighter: within its reach + 90);
+- in a dungeon room with a fight on, a foe that hasn't woken yet loses 0.9 (never a pick worth leaving the fight for);
+- in a dungeon, the pulls count only for foes near the hero (380 to 520 by role), not across the room.
+Battle mode keeps its gains with the fix (measure, final build): groups won 110 of 180 (107 before), swarms 97 (100),
+mixed 68 (67); fighters surrounded 14.8 / 11.2% (17.2 / 15.1 before), skirmishers 10.0 / 17.6% (12.0 / 22.4); switches a
+minute 7.5 / 10.3 (8.9 / 11.7), flickers 5 / 6% (8 / 10%). Tourney (--quick, label move20-on2-quick) against 0.49.0:
+every duel and 2v2 role within 1 point except melee in 2v2s 52 to 55 and tank 33 to 31; alone against three majors
+melee 35 to 32, ranged 68 to 70; bosses within 2.
 
 ## Calls I made
 
@@ -108,20 +120,16 @@ in the fight and within 380 (520 for skirmishers) did not move it (1.73 both see
   surrounded before and still aren't, and win rates are within noise of before. Tanks take a little more of the crowd.
 - In swarms, a shooter or support that kites is surrounded slightly more often (ranged 3.3 to 4.8%) because small quick
   foes can't be outrun; the pull back to friends helps but doesn't remove it.
-- The edge move reads in `edge-pack-after.mp4` but the Gladiator is in the middle for the first seconds (the crowd
-  forms round him faster than the move kicks in). Clips have no target marker, so retargeting shows only as who runs at
+- The edge clip now starts with the Gladiator already surrounded (1.8 s into the fight); he is out at the left edge
+  of the pack by about 0:02.5 and fights from there. Clips have no target marker, so retargeting shows only as who runs at
   whom.
-- **Dungeons got harder: about 8% fewer rooms a run, from the retargeting** (numbers above). Battle-mode fights are
-  even or slightly better, so it is something about dungeon rooms (packs waking, heroes spread over more foes). The
-  pulls are all in MV (kill, exposed, guard, onMe, near, minOn, margin); herobal20 can turn them down, or run dungeons
-  with `?move20Target=0`. I ran out of my time box before finding which pull it is.
 - Fights with a kiting shooter run a little longer (the archer alone took 24 to 31 s instead of 20 to 29).
 - tools/battles.mjs: 538 battles, 0 problems; out of time 9 to 13 (it varies run to run; 9 with the lane off).
 
 ## Checks
 
 `node --check` every js: clean. `node tools/preview-check.mjs`: 0 / 0 / 0. `node tools/battles.mjs`: 538 battles,
-0 problems, 9 to 13 out of time (9 on the final build).
+0 problems, 9 to 13 out of time (10 on the final build; 9 with the lane off).
 
 ## Tools
 
