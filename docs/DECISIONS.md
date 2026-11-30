@@ -1767,3 +1767,14 @@ The lead's reading and calls:
 - Unit creator: plan only, nothing built.
 Four Opus lanes: fixes22 (zoom, boss bars, dead stay dark, holy ring, head shadow, archer skeleton jaw), king22 (Bone
 King overhaul), tell22 (telegraph study), creator22 (plan doc only).
+
+### Round 22: the designer on the unit creator plan (2026-11-30)
+Word for word: "The web vibe is right. The actual labels are more wrong I feel. Like you will have multiple levels before you get to a "hunter", think a peasant with a crude bow, then a ok bow, then maybe a hood, then a good bow, then a good hood, just to get to a base archer, then the archer can spread out. Overall I don't know if the classes we've made should all be on about the same level or if the web tree requires a new roster but based off the work we've already done as inspiration. I want the base splits to be quite generic and simple sounding. As they branch out they become more complex and focused on an element more. Honed. 
+Web might need to be 3d, rogue, knight, and mage as each axis. 
+
+U can't move from a spear to to axe easily but a spear to halbert to axe makes more sense
+
+Maybe having schools of "magic" would be nice aswell to help categorize and keep thematic. 
+
+There are multiple"
+(The message seems cut off after "There are multiple"; asked for the rest before the second plan pass.)
