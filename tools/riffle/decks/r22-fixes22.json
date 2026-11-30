@@ -1,0 +1,101 @@
+{
+ "title": "Fixes: camera, bars, dark",
+ "topic": "art",
+ "stack": "r22",
+ "order": 10,
+ "cards": [
+  {
+   "id": "fixes",
+   "kind": "report",
+   "rarity": "rare",
+   "title": "Your six fixes",
+   "text": "Wider camera, no boss bars, dead stay dark, smaller holy ring, lighter foreheads, jawless bow skeleton.",
+   "why": "Each part is one of your notes with before and after on the same fight. Mark any part that is still off.",
+   "pick": "Keep all six; mark a part to send it back.",
+   "videos": [
+    "../../../docs/clips/fixes22/rats-paladin-after.mp4"
+   ],
+   "parts": [
+    {
+     "id": "zoom",
+     "title": "Camera a step back",
+     "text": "Same seed. The room round the fight shows now (walls at 9 s). The last-blow close-up is less tight too.",
+     "videos": [
+      "../../../docs/clips/fixes22/rats-paladin-before.mp4",
+      "../../../docs/clips/fixes22/rats-paladin-after.mp4"
+     ]
+    },
+    {
+     "id": "boss-bar",
+     "title": "No bar on bosses",
+     "text": "The Sand Wurm has no bar over it now and darkens as it is hurt (20-40 s). Its top banner stays.",
+     "videos": [
+      "../../../docs/clips/fixes22/wurm-before.mp4",
+      "../../../docs/clips/fixes22/wurm-after.mp4"
+     ]
+    },
+    {
+     "id": "dead-dark",
+     "title": "The dead stay dark",
+     "text": "Bodies keep their darkest look as they fly and lie, no grey fade. Fallen heroes and boss remains too.",
+     "videos": [
+      "../../../docs/clips/fixes22/rats-paladin-after.mp4",
+      "../../../docs/clips/fixes22/wurm-after.mp4"
+     ]
+    },
+    {
+     "id": "ring",
+     "title": "Smaller holy ring",
+     "text": "The Paladin's holy ground hugs him and the foes on him. Before and after, levels I and III.",
+     "videos": [
+      "../../../docs/clips/fixes22/ring-tier1-before.mp4",
+      "../../../docs/clips/fixes22/ring-tier1-after.mp4",
+      "../../../docs/clips/fixes22/ring-tier3-before.mp4",
+      "../../../docs/clips/fixes22/ring-tier3-after.mp4"
+     ]
+    },
+    {
+     "id": "heads",
+     "title": "Lighter foreheads",
+     "text": "The dark band at the hood or helmet edge is lighter, still there. Before, then after.",
+     "images": [
+      "../../../docs/clips/fixes22/heads-before/twinfang-before.png",
+      "../../../docs/clips/fixes22/heads-after/twinfang-after.png",
+      "../../../docs/clips/fixes22/heads-before/dame-before.png",
+      "../../../docs/clips/fixes22/heads-after/dame-after.png",
+      "../../../docs/clips/fixes22/heads-before/chef-before.png",
+      "../../../docs/clips/fixes22/heads-after/chef-after.png",
+      "../../../docs/clips/fixes22/heads-before/airMage-before.png",
+      "../../../docs/clips/fixes22/heads-after/airMage-after.png",
+      "../../../docs/clips/fixes22/heads-before/cleric-before.png",
+      "../../../docs/clips/fixes22/heads-after/cleric-after.png",
+      "../../../docs/clips/fixes22/heads-before/paladin-before.png",
+      "../../../docs/clips/fixes22/heads-after/paladin-after.png"
+     ]
+    },
+    {
+     "id": "jaw",
+     "title": "Bow skeleton, no jaw",
+     "text": "Only the lower jaw and its teeth are gone. Before, then after.",
+     "images": [
+      "../../../docs/clips/fixes22/rattlerBow-jaw-before.png",
+      "../../../docs/clips/fixes22/rattlerBow-jaw-after.png"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ring-size",
+   "kind": "question",
+   "rarity": "uncommon",
+   "title": "Holy ring size",
+   "text": "The ring was a big faint circle far past the fight. Now 70 at level I, 90 at II and III (was 105 and 140).",
+   "why": "His body takes up 34, a rat 18. At 70 the ring covers him and the foes touching him; at 90 a second row. Smaller would hit only the one he swings at. He still won 29 of 30 rat fights (30 before). If you meant Guard: it has no reach limit, he shields a friend anywhere.",
+   "videos": [
+    "../../../docs/clips/fixes22/ring-tier1-after.mp4",
+    "../../../docs/clips/fixes22/ring-tier3-after.mp4"
+   ],
+   "pick": "70 and 90: it hugs him and those on him, and still pays off in a crowd."
+  }
+ ]
+}

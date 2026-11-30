@@ -154,10 +154,12 @@ export const ABILITIES = {
     },
   },
   consecrate: {
-    score: (w, u) => (foesNear(w, u, u.x, u.y, 110).length >= 2 ? 0.7 : 0),
+    score: (w, u) => (foesNear(w, u, u.x, u.y, 75).length >= 2 ? 0.7 : 0), // (round 22, lane fixes22: two foes on him, as the ring is smaller; it was 110)
     use(w, u, t, tier) {
       cast(u, 'ability', 0.5);
-      const r = tier >= 2 ? 140 : 105, dur = tier >= 2 ? 6 : 4;
+      // (round 22, lane fixes22; the designer: "The paladins protect range is way too far.": the ring hugs him and the foes
+      // on him: 70 holds his body (34) and a ring of foes against it, 90 at II and III a second ring; it was 105 and 140)
+      const r = tier >= 2 ? 90 : 70, dur = tier >= 2 ? 6 : 4;
       zone(w, { x: u.x, y: u.y, r, dur, kind: 'holy', src: u, every: 0.5, tick(z) {
         for (const e of foesNear(w, u, z.x, z.y, z.r)) hurt(w, e, dmgOf(u, 0.3) * (tier >= 3 && isUndead(e) ? 2.5 : 1), u, { dot: true, color: '#FFE7A0', burn: tier >= 3 && isUndead(e) ? 12 : 0 });
         for (const a of friendsNear(w, u, z.x, z.y, z.r)) heal(w, a, a.maxHp * 0.01, u); // (round 11: half what it was; he's a tank first)

@@ -9,7 +9,7 @@ import { flame, upright, inked, star, drawProjectile } from './fx.js';
 import { dustPuffs } from './fxkit.js';
 import { castShadow } from './height.js'; // round 19 (lane sys19): one shadow system
 import { drawPuddle } from './puddles.js';
-import { figure, washOf, flashing, lin, ballFill, gloss, glow, ell, poly, soft, capsule, ribbon, ik2, up, BFX, easeOut, sm, k01, hash, slashBand, streak, rgbaOf } from './boss-draw.js';
+import { figure, washOf, deadWash, flashing, lin, ballFill, gloss, glow, ell, poly, soft, capsule, ribbon, ik2, up, BFX, easeOut, sm, k01, hash, slashBand, streak, rgbaOf } from './boss-draw.js';
 import { LEN, SHOULDER, HIP, at_, rOf } from './boss-cinder.js';
 
 const SCALE = ['#D2714A', '#9C432E', '#632318'], BELLY = ['#B55A3C', '#7E3323'], PLATE = ['#4E3038', '#301C24'], RIM = '#E9B48E', EMBER = '#FF9A4D';
@@ -211,7 +211,7 @@ BFX.drakeTailOff = { air(ctx, f, k) { const e = easeOut(k), [ux, uy] = up(), hop
 // the head rolls aside with the jaw slack, its colour cools to char as its fire goes out; the husk lies there.
 BFX.drakeDie = {
   ground(ctx, f, k, w) { const t = k * f.max, fall = easeOut(k01(t / 0.5)), cool = sm(k01((t - 0.15) / 1.3)), out = k01((t - (f.max - 1.5)) / 1.5);
-    paint(ctx, { k: f.k, u: f.u, T: w.time, look: 0.45 * f.side * fall, jaw: f.jaw + (0.5 - f.jaw) * fall, hot: 0.6 * (1 - cool), molten: f.molten && cool < 0.4, tailOn: f.tailOn, wash: [['#2A1A1E', 0.8 * cool]], alpha: 1 - out, die: fall }); },
+    paint(ctx, { k: f.k, u: f.u, T: w.time, look: 0.45 * f.side * fall, jaw: f.jaw + (0.5 - f.jaw) * fall, hot: 0.6 * (1 - cool), molten: f.molten && cool < 0.4, tailOn: f.tailOn, wash: deadWash([['#2A1A1E', 0.8 * cool]]), /* (round 22, lane fixes22: its remains stay as dark as it fell, deadWash) */ alpha: 1 - out, die: fall }); },
   air(ctx, f, k) { const t = k * f.max; if (t > 3.2) return; const [ux, uy] = up();
     for (let off = 20, i = 0; off < LEN; off += 62, i++) { const p = at_(f.k, f.u, off);
       if (t < 0.8) dustPuffs(ctx, p.x, p.y, rOf(off) * 1.9, t / 0.8, f.seed + i, 5, '#B5754A');

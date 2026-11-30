@@ -9,6 +9,7 @@
 import { INK, TAU, clamp, OUTLINE, OUTLINES, OLCOL, inkFor } from './util.js'; // (round 19, lane looks19: OLCOL, inkFor)
 import { view } from './render.js';
 import { inked, upright } from './fx.js';
+import { darkOf, DARK_MAX, CL } from './clarity.js'; // (round 22, lane fixes22: a code-drawn boss darkens with its wounds, as the rest do)
 
 export const OL = OUTLINE; // a boss's outline in room units: the one outline (round 19, lane outline19; it was 3.6, half again the heroes')
 const SEAM = 'rgba(43,34,48,0.5)';
@@ -65,8 +66,13 @@ export function washOf(u, w) {
   if (q(st.wet) > 0.05) out.push(['#3F8FD8', 0.08 + 0.18 * q(st.wet)]);
   if (q(st.shock) > 0.05 && Math.sin(w.time * 31 + u.id * 3) > 0.55) out.push(['#FFF3A0', 0.3 + 0.35 * q(st.shock)]);
   for (const o of out) o[1] *= 0.6; // a boss is a lot of sprite: the same wash would drown it
+  { const dk = darkOf(u); if (dk) out.unshift(['#000000', dk]); } // (round 22, lane fixes22; the designer: "No health bars on bosses.": hurt, it is mixed towards black as a sprite is (clarity.js), first, under its status washes)
   return out;
 }
+// (round 22, lane fixes22; the designer: "When a unit dies it should stay dark instead of going back to lit.") a boss's
+// remains, drawn in code after it falls: as dark as it was at its last breath (the darkest step), on top of whatever wash
+// they had.
+export const deadWash = (wash = []) => (CL.dark ? [['#000000', DARK_MAX], ...wash] : wash);
 export const flashing = (u) => !!u && u.flashT > 0.085; // (only the first frame of a hit: a boss hit all the time read as solid white)
 
 // ---------------------------------------------------------------- paint

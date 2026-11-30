@@ -9,7 +9,8 @@ import { envId, obstacleFor } from './env.js';
 import { drawBodyFx, drawBodyGround, drawIceWall, HIT_OWN } from './fxkit.js';
 import { drawHazardPuddle, flushPuddles, drawPuddle } from './puddles.js';
 import { drawEnemyHp, hpWash, setHpSides } from './hpstyle.js';
-import { darkOf, darkCol, darkHex, ringOf, hideWarn, skipParticle, lifted, noteWorldForClarity } from './clarity.js'; // (round 21, lane clarity21: health as darkness, less clutter in a crowd)
+import { darkOf, darkCol, darkHex, ringOf, hideWarn, skipParticle, lifted, noteWorldForClarity, CL, DARK_MAX } from './clarity.js'; // (round 22, lane fixes22: CL, DARK_MAX: the dead stay dark)
+// (round 21, lane clarity21: health as darkness, less clutter in a crowd)
 import { icon } from './icons.js';
 import { heartPath, drawStatusMarks, bleedFlash, bleedLook } from './fx-status.js'; // round 13 (lane S): the new statuses' marks
 import { drawMarks3 } from './fx3.js'; // round 15 (lane N): Shackled's irons
@@ -741,12 +742,12 @@ function drawUnit(ctx, u, w) {
   ctx.save();
   unitFrame(ctx, u, w);
   if (u.invulnT > 0 && !u.act) ctx.globalAlpha = 0.55 + 0.45 * Math.abs(Math.sin(w.time * 18));
-  if (u.downed) ctx.globalAlpha = 0.62;
+  if (u.downed && !CL.dark) ctx.globalAlpha = 0.62; // (round 22, lane fixes22: down, solid and dark, below)
   if (u.ethereal && !u.exiting && !u.hiddenIn) ctx.globalAlpha = 0.45; // (lane W: a foe still under the trees, convoy.js, is drawn solid)
   if (spr) {
     const bd = borderOf(u, w); if (bd) { const ga = ctx.globalAlpha, r = sizeU * 1.1; ctx.globalAlpha = ga * bd.a; ctx.drawImage(tinted(spr, bd.color), -r / 2, -r / 2, r, r); ctx.globalAlpha = ga; }
     const dk = darkOf(u); // (round 21, lane clarity21: hurt, drawn darker: a cached darkened copy, clarity.js)
-    let img = u.downed ? spr.grey : u.flashT > 0.06 ? spr.flash : dk ? tinted(spr, darkCol(dk)) : spr.img;
+    let img = u.downed ? (CL.dark ? tinted(spr, darkCol(DARK_MAX)) /* (round 22, lane fixes22) */ : spr.grey) : u.flashT > 0.06 ? spr.flash : dk ? tinted(spr, darkCol(dk)) : spr.img;
     ctx.drawImage(img, -sizeU / 2, -sizeU / 2, sizeU, sizeU);
     // status washes over the sprite itself rather than rings around it
     const ga = ctx.globalAlpha;
@@ -813,7 +814,8 @@ function drawPartsUnit(ctx, u, w) {
   ctx.scale(k, k); if (u.def.style && u.def.style.flip) ctx.scale(-1, 1); ctx.translate(-100, -100); // lane H2 (round 13): style.flip mirrors the sprite (the Griffon)
   let alpha = 1;
   if (u.invulnT > 0 && !u.act && !u.spin) alpha = 0.55 + 0.45 * Math.abs(Math.sin(w.time * 18)); // no flicker mid-leap or roll (round 9)
-  if (u.downed) alpha = 0.62; // a hero who is down lies faint too (round 7)
+  const downDark = u.downed && CL.dark; // (round 22, lane fixes22; the designer: "When a unit dies it should stay dark instead of going back to lit.": one who is down lies at the darkest step, solid, as the dead do; ?hpdark=0 grey and faint as before)
+  if (u.downed && !downDark) alpha = 0.62; // a hero who is down lies faint too (round 7)
   if (u.ethereal && !u.exiting && !u.hiddenIn) alpha *= 0.5;
   else if (u.incorpT > 0) alpha *= u.incorpLook === 'mist' ? 0.55 : 0.78; // round 19 (lane rogue19): incorporeal (sim.js), see-through
   if (X && X.alpha) alpha *= X.alpha(u, w);
@@ -821,14 +823,14 @@ function drawPartsUnit(ctx, u, w) {
   const struck = !u.downed && u.flashT > (u.def.flashAt ?? 0.06);
   // round 19 (lane melee19, "big white puffs hiding the hero on impact"): a body struck flashes a pale wash, its picture
   // still readable through it (it went solid white, a blob over whatever stood beside it) (lane B, bosses3: def.flashAt)
-  const mode = u.downed ? 'grey' : 'normal';
+  const mode = u.downed && !downDark ? 'grey' : 'normal'; // (round 22, lane fixes22: downDark)
   if (u.act && u.act.type === 'dash' && !u.act.dv && u.kind === 'twinfang') afterimages(ctx, u, w, set, pose, sizeU); // (round 18: her Dash is one of dashes.js's now: dashGhosts above)
   else u._trail = null;
   // (round 15, lane E: def.ownLook, a summon drawn in its own colours: the code drawings it replaces were never turned blue-grey)
-  drawRig(ctx, set, pose, { mode, alpha, dark: darkOf(u) /* (round 21, lane clarity21) */, washes: HIT_OWN.wash ? HIT_OWN.wash(u, w, struck, washesOf) : struck ? [['#FFFFFF', 0.55 * Math.min(1, u.flashT / 0.12)]] : washesOf(u, w), /* (round 19, lane art-hitfx: ?hitfx=) */ shift: isOurs(u) && u.kind !== 'minion' && !u.def.ownLook, /* round 10: the raised dead stay plain grey */ border: mode === 'normal' ? (HIT_OWN.rim && HIT_OWN.rim(u, w, struck)) || borderOf(u, w) : null });
-  if (pose.glow && mode === 'normal') castGlow(ctx, pose.glow, w.time);
-  if (u.kind === 'archer' && mode === 'normal') nockedArrow(ctx, u, set, pose, sizeU);
-  if (X && X.top && mode !== 'grey') X.top(ctx, u, w);
+  drawRig(ctx, set, pose, { mode, alpha, dark: downDark ? DARK_MAX : darkOf(u) /* (round 21, lane clarity21) (round 22, lane fixes22: downDark) */, washes: downDark ? [] : HIT_OWN.wash ? HIT_OWN.wash(u, w, struck, washesOf) : struck ? [['#FFFFFF', 0.55 * Math.min(1, u.flashT / 0.12)]] : washesOf(u, w), /* (round 19, lane art-hitfx: ?hitfx=) */ shift: isOurs(u) && u.kind !== 'minion' && !u.def.ownLook, /* round 10: the raised dead stay plain grey */ border: mode === 'normal' && !u.downed /* (round 22, lane fixes22) */ ? (HIT_OWN.rim && HIT_OWN.rim(u, w, struck)) || borderOf(u, w) : null });
+  if (pose.glow && mode === 'normal' && !u.downed) castGlow(ctx, pose.glow, w.time); // (round 22, lane fixes22: && !u.downed, as mode was grey for them)
+  if (u.kind === 'archer' && mode === 'normal' && !u.downed) nockedArrow(ctx, u, set, pose, sizeU);
+  if (X && X.top && mode !== 'grey' && !u.downed) X.top(ctx, u, w);
   ctx.restore();
   if (X && X.over) X.over(ctx, u, w);
 }
@@ -932,11 +934,16 @@ function drawIce(ctx, u, w) {
 // (lifted: drawn a little bigger, its shadow left on the floor, render's shadow layer). Dead things lie faint (round
 // 7): from just before it lands the body greys and fades to DEAD_A, and over its last seconds it goes altogether.
 // A body lies in one pose, so its look is composed once per art and size and then drawn as one image.
+// Round 22 (lane fixes22; the designer: "When a unit dies it should stay dark instead of going back to lit."): with
+// health shown as darkness (clarity.js), a body keeps the darkest step it had at its last breath, from the killing blow
+// (after its one white flash) for as long as it lies there, solid, then goes over its last seconds as before; no grey
+// wash, no fading to faint. ?deadfaint=1: dark but faint (DEAD_A) once it lies still. ?hpdark=0: as it was.
 const DEAD_A = 0.42, DEAD_WASH = 'rgba(96,90,106,0.6)';
-function bodyLook(set, dead) {
-  const key = (dead ? '_deadLook' : '_bodyLook') + (OUTLINES ? OLKEY : '0'); // (lane toggles19: composed with or without its ink; round 19, lane looks19: and in which colour)
+let DEAD_FAINT = false; try { DEAD_FAINT = new URLSearchParams(location.search).get('deadfaint') === '1'; } catch {}
+function bodyLook(set, dead, dk = 0) {
+  const key = (dk ? '_darkLook' : dead ? '_deadLook' : '_bodyLook') + (OUTLINES ? OLKEY : '0'); // (lane toggles19: composed with or without its ink; round 19, lane looks19: and in which colour) (round 22, lane fixes22: _darkLook)
   if (set[key]) return set[key];
-  const k = composeRig(set, LIMP, 'normal');
+  const k = composeRig(set, LIMP, 'normal', null, null, false, null, dk);
   const c = document.createElement('canvas'); c.width = c.height = k.sx;
   const g = c.getContext('2d'); g.drawImage(k.c, 0, 0, k.sx, k.sx, 0, 0, k.sx, k.sx);
   if (dead) { g.globalCompositeOperation = 'source-atop'; g.fillStyle = DEAD_WASH; g.fillRect(0, 0, k.sx, k.sx); }
@@ -949,7 +956,8 @@ function drawCorpse(ctx, c) {
   const fade = clamp(c.t / 4, 0, 1);
   const m = c.z > 2 ? 0 : clamp(((c.age ?? 1) - 0.25) / 0.6, 0, 1); // 0 flying, 1 lying dead
   const flash = !HIT_OWN.death && (c.age ?? 1) < 0.07; // (round 19, lane art-hitfx: ?hitfx= deaths draw no white flash)
-  const live = fade * (1 - m), dead = fade * m * DEAD_A; // the two looks cross-fade
+  const dk = CL.dark ? DARK_MAX : 0; // (round 22, lane fixes22: the darkest step, one look from the blow on)
+  const live = fade * (1 - m), dead = fade * m * (dk && !DEAD_FAINT ? 1 : DEAD_A); // the two looks cross-fade
   ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(c.facing - Math.PI / 2); ctx.scale(lift, lift);
   if (art) {
     const set = getRig(art, sizeU * view.scale * view.dpr, sizeU); if (set) {
@@ -957,8 +965,11 @@ function drawCorpse(ctx, c) {
       if (flash) drawRig(ctx, set, LIMP, { mode: 'flash' });
       else {
         const ga = ctx.globalAlpha;
+        if (dk) { ctx.globalAlpha = ga * (live + dead); drawComposed(ctx, bodyLook(set, true, dk)); } // (round 22, lane fixes22)
+        else {
         if (live > 0.01) { ctx.globalAlpha = ga * live; drawComposed(ctx, bodyLook(set, false)); }
         if (dead > 0.01) { ctx.globalAlpha = ga * dead; drawComposed(ctx, bodyLook(set, true)); }
+        }
         ctx.globalAlpha = ga;
       }
     }
@@ -968,8 +979,11 @@ function drawCorpse(ctx, c) {
   if (spr) {
     if (flash) ctx.drawImage(spr.flash, -sizeU / 2, -sizeU / 2, sizeU, sizeU);
     else {
+      if (dk) { ctx.globalAlpha = live + dead; ctx.drawImage(tinted(spr, darkCol(dk)), -sizeU / 2, -sizeU / 2, sizeU, sizeU); } // (round 22, lane fixes22)
+      else {
       if (live > 0.01) { ctx.globalAlpha = live; ctx.drawImage(spr.img, -sizeU / 2, -sizeU / 2, sizeU, sizeU); }
       if (dead > 0.01) { ctx.globalAlpha = dead; ctx.drawImage(tinted(spr, DEAD_WASH), -sizeU / 2, -sizeU / 2, sizeU, sizeU); }
+      }
     }
   }
   ctx.restore(); ctx.globalAlpha = 1;

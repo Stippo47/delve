@@ -11,7 +11,7 @@
 import { TAU, clamp, INK } from './util.js';
 import { inked, inkLine } from './fx.js';
 import { quake, dustPuffs } from './fxkit.js';
-import { figure, washOf, flashing, lin, gloss, glow, ell, circ, capsule, poly, up, BFX, easeOut, sm, k01, hash, inkDisc } from './boss-draw.js';
+import { figure, washOf, deadWash, flashing, lin, gloss, glow, ell, circ, capsule, poly, up, BFX, easeOut, sm, k01, hash, inkDisc } from './boss-draw.js';
 import { castShadow } from './height.js';
 import { SP, LEGS, hipOf } from './boss-spider.js';
 
@@ -301,5 +301,5 @@ function deathPose(f, k) {
 }
 BFX.spDeath = {
   air(ctx, f, k) { if (k < 0.25) drawPose(ctx, deathPose(f, k), {}); },
-  ground(ctx, f, k) { if (k >= 0.25) drawPose(ctx, deathPose(f, k), { alpha: 1 - sm(k01((k - 0.7) / 0.3)), wash: [['#3A3441', 0.35 * sm(k01((k - 0.3) / 0.4))]] }); },
+  ground(ctx, f, k) { if (k >= 0.25) drawPose(ctx, deathPose(f, k), { alpha: 1 - sm(k01((k - 0.7) / 0.3)), wash: deadWash([['#3A3441', 0.35 * sm(k01((k - 0.3) / 0.4))]]) /* (round 22, lane fixes22: its remains stay as dark as it fell, deadWash) */ }); },
 };
