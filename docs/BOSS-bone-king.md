@@ -1,5 +1,11 @@
 # Boss: the Bone King (the Crypt, floor 3)
 
+**Round 22 (lane king22): overhauled; see docs/king22.md.** Drawn in code and posed (js/boss-king.js, js/boss-king-fx.js),
+the same numbers and phases. Changed from what is below: no snap (he turns into every move), the Bone Rows are the
+Grasping Dead (skeletal hands, same rows and numbers), the lance draws no spikes and the Last Court's bone wall is cut,
+the lantern lights the floor, casts Nova (held high) and Ring (swung round him) and calls the court. The King below is
+kept behind `?king=old` (js/boss.js).
+
 The first real boss. One fight, built to be watched: you don't play it, you see your heroes read it. So every
 attack has to be readable from across the room, every attack has to be dodgeable by a hero who moves at once,
 and the fight has to change as it goes so a two-minute fight has a beginning, a middle, a climax and an end.

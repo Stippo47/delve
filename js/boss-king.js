@@ -149,7 +149,7 @@ function start(w, u, k, what, speed, t) {
     const sx = u.x, sy = u.y, ex = end.x - Math.cos(a) * u.r * 0.6, ey = end.y - Math.sin(a) * u.r * 0.6;
     let p = 0;
     k.act = (dt) => {
-      if (p === 0) { u.facing = wrapAngle(u.facing + clamp(wrapAngle(a - u.facing), -0.25, 0.25)); bfx(w, { type: 'kingLunge', x1: sx, y1: sy, x2: ex, y2: ey, a, hw: L.hw, max: 0.9 }); }
+      if (p === 0) { u.facing = wrapAngle(u.facing + clamp(wrapAngle(a - u.facing), -0.25, 0.25)); bfx(w, { type: 'kingLunge', x1: sx, y1: sy, x2: ex, y2: ey, a, hw: L.hw, max: 0.6 }); }
       p = Math.min(1, p + dt / L.run);
       const e = 1 - (1 - p) * (1 - p) * (1 - p);
       u.x = sx + (ex - sx) * e; u.y = sy + (ey - sy) * e; u.vx = u.vy = 0; u.facing = wrapAngle(u.facing + clamp(wrapAngle(a - u.facing), -8 * dt, 8 * dt));

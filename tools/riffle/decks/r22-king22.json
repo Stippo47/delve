@@ -1,0 +1,67 @@
+{
+  "title": "Round 22: the Bone King, remade",
+  "topic": "art",
+  "stack": "r22",
+  "order": 1,
+  "priority": 1,
+  "cards": [
+    {
+      "id": "king",
+      "kind": "report",
+      "rarity": "epic",
+      "title": "The Bone King, remade",
+      "text": "Same king, crown, sword and lantern, now jointed and moving. Every attack is told by his body first.",
+      "why": "Your note: his look, his design, the snap before the charge, barely animating, the lantern doing nothing, the spikes. Each part below is one of those, with a clip. The old King stays behind a switch so both can be filmed on the same fight.",
+      "videos": ["../../../docs/clips/king22/before-full-fight.mp4", "../../../docs/clips/king22/after-full-fight.mp4"],
+      "details": "Before and after are the same seed, party (paladin, archer, cleric, twinfang, level 32) and room. The fights go differently because he moves differently: before, the party won at 127 s; after, he won at about 96 s. Over 120 fights each he is as hard as he was (57% party wins before, 59% after).",
+      "parts": [
+        { "id": "look", "title": "His look", "text": "The same skull, crown, pauldrons, collar and cape as his picture, now drawn as one jointed body: bony arms out from under the pauldrons, a sword he really holds, a jaw that opens, cold lights in his eye sockets.", "videos": ["../../../docs/clips/king22/idle-walk-lamp.mp4"] },
+        { "id": "idle", "title": "Never standing stiff", "text": "He breathes, turns his skull to look at whoever he wants, clacks his jaw, the cape ripples and swings out when he turns, and he walks with a heavy rocking stride.", "videos": ["../../../docs/clips/king22/idle-walk-lamp.mp4"] },
+        { "id": "snap", "title": "The charge, no snap", "text": "Before he faced his target in one frame and slid. Now he turns into it, crouches, draws the sword back level beside him, and a glint runs to its point before he lunges. The sword then sticks in the floor and he heaves at it.", "videos": ["../../../docs/clips/king22/windup-lance.mp4", "../../../docs/clips/king22/before-full-fight.mp4"] },
+        { "id": "trail", "title": "The spike trail: cut", "text": "It was two things: every charge drew bone spikes along its line, and in the last phase it left a wall of bone (an old idea to split the hall into lanes). Both gone. A charge leaves only a quick streak and dust.", "videos": ["../../../docs/clips/king22/windup-lance.mp4"] },
+        { "id": "hands", "title": "Spikes become hands", "text": "The rows of bone spikes are now rows of skeletal hands clawing up out of the floor and clutching. He lifts the sword point-down and drives it into the floor; soul light runs out under the floor to each spot.", "videos": ["../../../docs/clips/king22/windup-rows.mp4"] },
+        { "id": "cleave", "title": "Cleave and twin cleave", "text": "Sword drawn back over the shoulder, body twisted, then a full sweep. The twin cleave winds the other way for a backhand.", "videos": ["../../../docs/clips/king22/windup-cleave.mp4", "../../../docs/clips/king22/windup-twin.mp4"] },
+        { "id": "lamp", "title": "The lantern does things", "text": "It lights the floor round him, swings on its chain, and casts his soul attacks: held high over his head for the blue circle, swung round him for the blue ring, so the two finally look different on him.", "videos": ["../../../docs/clips/king22/windup-nova.mp4", "../../../docs/clips/king22/windup-ring.mp4"] },
+        { "id": "court", "title": "The lantern calls court", "text": "Souls fly out of the lantern to the graves and break them open. When one of his skeletons falls, its soul flies home into the lantern, which burns brighter.", "videos": ["../../../docs/clips/king22/turn-court-leap.mp4", "../../../docs/clips/king22/turn-last-court.mp4"] },
+        { "id": "turns", "title": "His phase turns", "text": "He leaps to his throne (a real jump, then lifts the lantern), throws his head back as the crown catches blue fire, and at the end drives the sword into the floor with the lantern raised.", "videos": ["../../../docs/clips/king22/turn-court-leap.mp4", "../../../docs/clips/king22/turn-unbound.mp4", "../../../docs/clips/king22/turn-last-court.mp4"] },
+        { "id": "death", "title": "His fall", "text": "He comes apart into a heap of bones where he stood: the sword drops, the crown rolls free, the lantern falls on its side and goes out.", "videos": ["../../../docs/clips/king22/death.mp4"] }
+      ]
+    },
+    {
+      "id": "wall",
+      "kind": "question",
+      "rarity": "uncommon",
+      "title": "Bone wall after charges?",
+      "text": "I cut the wall of bone his last-phase charge left behind. Keep it cut?",
+      "why": "It came from round 8 (walls to split the hall into lanes). In play it read as spikes trailing a charge with no cause. Bringing it back clearly would need its own move: him raising a wall on purpose.",
+      "pick": "Keep it cut. The last phase keeps the full court, the double charge and the curse, and is as hard as before."
+    },
+    {
+      "id": "hands-q",
+      "kind": "question",
+      "rarity": "uncommon",
+      "title": "Hands instead of spikes?",
+      "text": "His rows of spikes are now skeletal hands out of the floor. Keep the hands?",
+      "why": "Same rows, same damage and stagger, the bone and soul theme kept. Honest note: when the arms clutch shut they read a bit like white posts from far out. I can shorten how long they stay if so.",
+      "pick": "Keep the hands, and shorten how long they stand if they look like posts to you."
+    },
+    {
+      "id": "lamp-q",
+      "kind": "question",
+      "rarity": "uncommon",
+      "title": "What the lantern does",
+      "text": "The lantern lights him, casts his blue attacks and calls his court. Enough, or more?",
+      "why": "I kept it to things you can see without new rules: the court's numbers and timers are as before. A bigger step would be a rule, like his skeletons getting tougher while standing in its light.",
+      "pick": "Enough as built. A light-buffs-the-court rule can come later if fights want it."
+    },
+    {
+      "id": "zoom-q",
+      "kind": "question",
+      "rarity": "common",
+      "title": "His size on screen",
+      "text": "He is the same size as before. The full-fight film is zoomed out to the whole hall.",
+      "why": "At the whole-hall zoom his wind-ups are smaller to read than in the close clips. Making him bigger would change the fight (he would reach further), so I left it.",
+      "pick": "Keep his size; film boss fights a step closer than the whole hall."
+    }
+  ]
+}
