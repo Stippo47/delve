@@ -1,0 +1,61 @@
+{
+ "title": "Every hero at one strength",
+ "topic": "balance",
+ "stack": "r20",
+ "order": 9,
+ "cards": [
+  {
+   "id": "report",
+   "kind": "report",
+   "rarity": "rare",
+   "title": "Heroes evened out",
+   "text": "All 60 heroes now average 44-53 over many fights (was 25-70). Each keeps the fights it is best at.",
+   "why": "You asked for every hero near the same strength, with situations each is better at. One number per hero: its wins averaged over duels, pairs, groups, swarms, bosses and role tests, at tiers I, II and III. Mark any part that looks off. ?herotune=0 shows the heroes as they were.",
+   "videos": ["../../../docs/clips/herobal20/bulwark-v-grenadier-after.mp4"],
+   "images": ["../../../docs/clips/herobal20/strength-page.png"],
+   "parts": [
+    { "id": "spread", "title": "The spread", "text": "Heroes more than 8 points off the middle: 38, 45, 36 at tiers I, II, III before; 2, 0, 0 now.", "images": ["../../../docs/clips/herobal20/strength-page.png"] },
+    { "id": "fight", "title": "A fight that turned", "text": "Bulwark v Grenadier: she won every time in 15 s. Now he wins 12 of 16. At 50 to 53 s he corners her.", "videos": ["../../../docs/clips/herobal20/bulwark-v-grenadier-before.mp4", "../../../docs/clips/herobal20/bulwark-v-grenadier-after.mp4"] },
+    { "id": "how", "title": "What changed", "text": "Shooters and top casters softer, tanks and weak supports tougher, tier III runaways grow less from their web." },
+    { "id": "best", "title": "Still best at something", "text": "Clockmaker lifts a party most, Bulwark wins duels, Berserker swarms, Plague Doctor beats poison." },
+    { "id": "campaign", "title": "The campaign", "text": "Still winnable, bosses untouched. The lone Archer's first runs are slower: first Alpha on run 9-11, was 3-7." }
+   ]
+  },
+  {
+   "id": "shooters",
+   "kind": "question",
+   "rarity": "uncommon",
+   "title": "Softer shooters?",
+   "text": "Javelin Huntress, Crossbowman, Grenadier, Witch and others have a third less health and damage. Keep?",
+   "why": "They led every kind of fight by 15 to 25 points: they hit first and from afar, and misses helped them most. Speed cuts barely moved them; only health and damage did. They still play the same way, just break sooner when caught.",
+   "pick": "Keep. They sit at the middle now, and the fights against them got longer and closer."
+  },
+  {
+   "id": "web",
+   "kind": "question",
+   "rarity": "uncommon",
+   "title": "Unequal skill webs?",
+   "text": "Some heroes now gain less from their skill web (Digger, Telekinetic, Clockmaker), some more (Engineer).",
+   "why": "The Telekinetic, Clockmaker and Digger were average at tier I and the strongest of all at tier III. Making them weaker everywhere would have broken them early. So their web adds less as you buy it, and heroes that faded late get more.",
+   "pick": "Keep. Every hero is near the middle at all three tiers now, which one number for the whole hero couldn't do."
+  },
+  {
+   "id": "archer-start",
+   "kind": "question",
+   "rarity": "uncommon",
+   "title": "Slower first runs?",
+   "text": "The starting Archer is softer, so the first Alpha falls on run 9-11, not 3-7. Later dungeons even out.",
+   "why": "The Archer was 13 to 15 points above the middle. A fresh save starts with her alone, so the start feels it most. The other choice is an Archer a little stronger at the start and growing less, at the cost of the even spread.",
+   "pick": "Keep her at the middle. The early runs still level her up, and the stronger tanks in the next seats catch it up."
+  },
+  {
+   "id": "supports",
+   "kind": "question",
+   "rarity": "common",
+   "title": "Healers in parties",
+   "text": "Healers now carry three-hero parties furthest in the dungeons. Look at that next, or leave it?",
+   "why": "The strength number is mostly alone or in pairs, where a healer helps less. In parties of three they get furthest (8.5 rooms a run at tier III, the next role 7.2). That is what they are for, but it is where heroes now beat dungeon content most.",
+   "pick": "Leave it. A healer should be the best pick for a party; I'd look again only if all-healer parties clear too easily."
+  }
+ ]
+}
