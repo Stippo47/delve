@@ -58,3 +58,4 @@ Mono, 32 kHz or lower, AAC in .m4a, one file per sound holding its takes. New so
   recordings; the old sounds stay behind `?sfx=synth` for A/B.
 - 2026-11-29 (round 21): "I don't like the music. Atleast the one u showed in the rat vs paladin": Toy Soldiers is
   out of every default; music must be driving and punchy, not cute or twee, not generic stock.
+- 2026-11-29 (round 21): rat deaths use real rat recordings, not cartoon squeaks (clean tonal glides read as synthetic); a sound that plays 20+ times a fight (boss strikes) gets no boom.

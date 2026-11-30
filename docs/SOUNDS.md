@@ -122,3 +122,25 @@ beats (muffled under the title card and its 3-2-1 tocks, a clash as the fight st
 last second, cut with an impact on the killing blow, a rewind, the bed back two semitones up for the replay, cut again,
 the victory sting and a sparkle under the crown), writes `<clip>.sound.wav` and `<clip>.sound.json` (every sound and
 its time, and the beats) and muxes it at -14 LUFS. `tools/sound20/film-all.sh` re-makes the six show20 clips.
+
+## Round 21 (lane sound21): recorded sounds
+The designer: "Sound have that ai sound design vibe to it". Every physical sound is now a CC0 recording (Kenney,
+OpenGameArt, Freesound; docs/SOUNDS-CREDITS.md), and the made-up recipes above stay only where nothing recorded is
+better (music, stingers, tells, the boss's wake and phase, ghost hits, potions, level-ups, revives, the camp's bells,
+windups, pulses and the film's riser and rewind). The rules are in docs/SOUND_STYLE.md; the research in
+docs/sound21-research.md.
+- **Files**: `sfx/<name>.m4a`, one per sound, mono AAC 32 kHz, every take of the sound one after another with silence
+  between; `js/sfx21-list.js` says where each take starts; `js/sfx21-trim.js` levels each one against the old mix.
+  88 files, about 1.3 MB in all. They go in the offline cache (tools/build-sw.py globs `sfx/*.m4a`).
+- **Loading** (`js/audio21.js`): when sound unlocks, before the made-up ones render; decoded at 32 kHz, each take cut
+  out at its onset and normalised to the sound's own `lvl` times its trim (never past 0.7 unless its lvl is higher).
+  A sound whose file fails falls back to its recipe. About 2.3 MB of buffers in all (the made-up set held ~9 MB).
+- **Variation**: 3-5 takes for every common sound (hits by material, swings, shots, spells, deaths), played
+  round-robin (never the same take twice running) with the engine's pitch (±5%) and volume (±12%) jitter on top.
+- **The crowd**: an 8 s loop: a far-off crowd's walla, distant fighting (compressed and muffled) and a scatter of
+  footsteps on stone, wood and grass, as loud as before by the same count of fighters.
+- **Switch**: `?sfx=synth` keeps every sound made-up (the round-20 set), for A/B. `film.mjs --sfx synth` films that way.
+- **Rebuild**: `node tools/sound21/build.mjs <downloads folder> [names]` (recipes in that file), then
+  `sh tools/sound21/level.sh` (re-levels against the made-up board), `node tools/sound21/credits.mjs <folder>`.
+  Looking without ears: `tools/sound21/onsets.mjs` (hits in a recording), `music-stats.mjs` (tempo, busyness),
+  `reel.mjs` (the before/after reel).
