@@ -5,6 +5,8 @@
 import { alive, hurt, puff, sparks, goalVec, steer, drive, setAnim, addDanger, spawn, kill } from './sim.js';
 import { TAU, clamp, dist, angleTo, wrapAngle, angleDiff, rand, rrange, chance } from './util.js';
 import { circleRect, buildGrid } from './path.js';
+import { KING22 } from './boss-king.js'; // (round 22, lane king22: the overhauled King; this file's King stays behind ?king=old)
+import { param } from './boss-kit.js'; // (round 22, lane king22)
 
 const turnTo = (u, a, rate, dt) => { u.facing = wrapAngle(u.facing + clamp(wrapAngle(a - u.facing), -rate * dt, rate * dt)); };
 const stand = (u, dt) => { u.spd *= Math.exp(-dt * 10); u.dvx = Math.cos(u.mvA) * u.spd; u.dvy = Math.sin(u.mvA) * u.spd; };
@@ -322,8 +324,7 @@ function kingDeath(w, u) {
   w.shake = Math.max(w.shake, 12);
 }
 
-export const BOSSES = {
-  boneKing: {
+const OLD_KING = {
     team: 'enemy', name: 'The Bone King', art: 'art/bosses/bone-king.svg', headR: 50, r: 56, vr: 38, turn: 2, accel: 120, face: 2, mass: 6,
     hp: 1000, speed: 48, role: 'melee', range: 30, atkCd: 999, arc: 2, temp: 0.2, commit: 1.4, xp: 160, coins: [60, 80], boss: true,
     res: { poison: 0.3, burn: 0.6, chill: 0.5, curse: 0, radiance: 0.5 }, arena: 'throne',
@@ -334,5 +335,6 @@ export const BOSSES = {
       return kingBrain(w, u, dt);
     },
     onDeath: kingDeath,
-  },
 };
+// (round 22, lane king22: the overhauled King, js/boss-king.js; ?king=old for the one above, to film before and after)
+export const BOSSES = { boneKing: param('king') === 'old' ? OLD_KING : KING22 };
