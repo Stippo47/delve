@@ -2,6 +2,7 @@ import { HEROES2 } from './heroes2.js';
 import { HEROES3 } from './heroes3.js'; // round 15 (lane N)
 import { HEROES_WATER } from './heroes-water.js'; // round 17 (lane water17): the Water Mage
 import { applyHeroTune } from './herotune.js'; // (round 20b, lane herobal20: per-hero balance, one table)
+import { SOLO_TEXT } from './solo-text.js'; // (round 20, lane solo20)
 // The hero roster: who each hero is, what they do, and their skill tree. Pure data; sim.js runs the kits
 // (attack, abilities, trait), camp.js shows them and sells the tree nodes.
 //
@@ -254,6 +255,7 @@ export const HEROES = {
 Object.assign(HEROES, HEROES2); // round 10 (lane H): the rest of the picked heroes, heroes2.js
 Object.assign(HEROES, HEROES3); // round 15 (lane N): the Mob, the Clockmaker, the Air and Earth mages, the Warden, the Telekinetic
 Object.assign(HEROES, HEROES_WATER); // round 17 (lane water17): the Water Mage
+for (const h of Object.values(HEROES)) { for (const ab of h.abilities) if (SOLO_TEXT[ab.id]) ab.solo = SOLO_TEXT[ab.id]; if (SOLO_TEXT[h.trait.id]) h.trait.solo = SOLO_TEXT[h.trait.id]; } // (round 20, lane solo20: the solo forms' words, solo-text.js)
 // Round 11 (the designer: "Increase all ability cooldowns by like 20-25%"): every cooldown above is on the old scale;
 // they are all stretched here, once, so new heroes written on the old scale are stretched with the rest.
 export const CD_MUL = 1.22;

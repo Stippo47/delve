@@ -40,6 +40,7 @@ export async function loadThemes() {
 
 // ---------------------------------------------------------------- state
 let onConvoy = null; // lane C (convoy): the wagon at the camp's edge
+let onHorde = null; // (round 20, lane survive20: the Horde's war horn on its post)
 let save = null, onSetOut = null, onBattle = null, root = null, topEl = null, panelEl = null, sheetEl = null, hintEl = null;
 let scene = null, map = null;
 let mode = 'ground';        // ground | fire | map | hero | trader | book | settings
@@ -52,7 +53,7 @@ let potionFor = {};         // { heroId: [potionId...] } handed out for the next
 let ticker = 0;
 
 export function initCamp(opts) {
-  save = opts.save; onSetOut = opts.onSetOut; onBattle = opts.onBattle || null; onConvoy = opts.onConvoy || null;
+  save = opts.save; onSetOut = opts.onSetOut; onBattle = opts.onBattle || null; onConvoy = opts.onConvoy || null; onHorde = opts.onHorde || null;
   root = document.getElementById('camp');
   topEl = document.getElementById('campTop');
   panelEl = document.getElementById('campPanel');
@@ -118,6 +119,7 @@ function onScene(h) {
     case 'delve': cue('tap'); go('map'); break;
     case 'battle': cue('tap'); if (onBattle) onBattle(); break; // the sparring ring: battle mode (battle-ui.js)
     case 'wagon': cue('tap'); if (onConvoy) onConvoy(); break; // lane C: the wagon (convoy-ui.js)
+    case 'horde': cue('tap'); if (onHorde) onHorde(); break; // (round 20, lane survive20: the Horde, survive-ui.js)
     case 'seat': seatTap(h.i, h.open); break;
     case 'back': back(); break;
     case 'mapfloor': mapPick = { theme: h.theme, floor: h.floor }; map.setPick({ t: h.theme, f: h.floor }); cue('tap'); render(); break;

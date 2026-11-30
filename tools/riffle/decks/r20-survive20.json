@@ -1,0 +1,75 @@
+{
+  "title": "The Horde: a survivors mode",
+  "topic": "builds",
+  "stack": "r20",
+  "order": 4,
+  "priority": 1,
+  "cards": [
+    {
+      "id": "report",
+      "kind": "report",
+      "rarity": "epic",
+      "title": "The Horde",
+      "text": "A new mode from the camp: an open field, a horde that never stops, gold that levels the heroes up.",
+      "why": "You said: \"make a vampire survivors like mode. Endless open room, endless waves of many weaker enemies (that gradually scale to stronger ones)... pick up gold which will make them upgrade something on their skilltree automatically. Give them slow passive healing\". Mark any part that is off.",
+      "videos": ["../../../docs/clips/survive20/whole-run.mp4"],
+      "images": ["../../../docs/clips/survive20/camp.png"],
+      "parts": [
+        { "id": "camp", "title": "From the camp", "text": "A war horn on a post at the clearing's right edge opens it. Pick one to four heroes.", "images": ["../../../docs/clips/survive20/camp.png", "../../../docs/clips/survive20/page.png"] },
+        { "id": "field", "title": "The open field", "text": "No walls. Meadow ground drawn round the camera as they move, with flowers, stones, old bones.", "videos": ["../../../docs/clips/survive20/first-minute.mp4"] },
+        { "id": "waves", "title": "The horde", "text": "Rats first, pouring in from off screen. Then more, then tougher kinds, elites, majors and a boss.", "videos": ["../../../docs/clips/survive20/first-minute.mp4", "../../../docs/clips/survive20/late-crowd.mp4"] },
+        { "id": "gold", "title": "Gold levels them up", "text": "Each price paid is a level, and its skill point is spent on the web at once, by the camp's own rules.", "videos": ["../../../docs/clips/survive20/upgrade.mp4"] },
+        { "id": "moment", "title": "The upgrade moment", "text": "A gold ring bursts off the hero and the skill's icon rises over its head.", "videos": ["../../../docs/clips/survive20/upgrade.mp4"] },
+        { "id": "heal", "title": "Slow mending", "text": "Every hero standing gets back 0.6% of its health a second: a full mend takes about three minutes." },
+        { "id": "end", "title": "The end card", "text": "Time survived, kills, levels, gold, and the skills each hero bought, in order.", "images": ["../../../docs/clips/survive20/result.png"] },
+        { "id": "length", "title": "How long they last", "text": "A good lone hero lasts about 3 to 5 minutes; a party of four about 5 to 7. Healers alone fall fast." }
+      ]
+    },
+    {
+      "id": "levels",
+      "kind": "question",
+      "rarity": "uncommon",
+      "title": "Gold buys levels",
+      "text": "Gold works like XP: each price is a level, and the level's point buys the next skill on its own.",
+      "why": "A skill alone was too small a step to outgrow a horde that keeps getting stronger. As levels, the hero gets the level's health and damage too, and the web's level rules hold (tier II from 4, III from 9). The other way: gold buys skills only.",
+      "pick": "Keep: gold buys levels, each level's point spent at once."
+    },
+    {
+      "id": "purse",
+      "kind": "question",
+      "rarity": "uncommon",
+      "title": "One party purse",
+      "text": "In a party, gold picked up levels whoever is furthest behind. Alone, it is all the hero's.",
+      "why": "With each hero keeping its own gold, the front-liner walked over nearly all of it and grew to level 21 while the archer and the healer stayed near 5. The other way is still there to try: the address switch hordegold=own.",
+      "pick": "Keep: one purse that levels whoever is behind."
+    },
+    {
+      "id": "start",
+      "kind": "question",
+      "rarity": "uncommon",
+      "title": "Start fresh at level 1",
+      "text": "Heroes come in at level 1 with only their first ability, not their camp build.",
+      "why": "The build-up is the show: starting with the camp's build leaves little to buy. A healer with nothing at all only stood and got bitten, so the first ability comes free. Nothing is won or lost; only the best time is kept.",
+      "pick": "Keep: level 1, first ability, nothing brought from camp."
+    },
+    {
+      "id": "boss",
+      "kind": "question",
+      "rarity": "uncommon",
+      "title": "When bosses come",
+      "text": "The first boss at 3:00, then one every 4 minutes: the Bandit Chief, the Alpha, the Grave Warden...",
+      "why": "Floor bosses that need no hall of their own, a bit stronger each time. At 3:00 a lone hero usually still sees one. The designed dungeon bosses need their own arenas, so they are left out.",
+      "pick": "Keep: first at 3:00, then every 4 minutes.",
+      "videos": ["../../../docs/clips/survive20/whole-run.mp4"]
+    },
+    {
+      "id": "rewards",
+      "kind": "question",
+      "rarity": "common",
+      "title": "Nothing comes home",
+      "text": "No gold, XP or items go back to the camp. Only the best time per party size is kept.",
+      "why": "Like a battle, it is a mode to watch and test, so it can't be farmed or break the dungeon's pace. A small reward could come later.",
+      "pick": "Keep: no rewards for now."
+    }
+  ]
+}

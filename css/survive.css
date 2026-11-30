@@ -1,0 +1,42 @@
+/* The Horde (round 20, lane survive20): the start page, the gold bar on the hero cards, the result card.
+   iPhone Safari: no flex buttons with children that must keep a size (divs with role="button"), no inset, no :has. */
+#survive { position: fixed; left: 0; right: 0; top: 0; bottom: auto; height: var(--app-h, 100%); z-index: 30; }
+.sv-face { position: relative; display: block; flex: none; width: 52px; height: 52px; border-radius: 22%; background: radial-gradient(circle at 50% 30%, #343C6A, #1B2038 75%); box-shadow: inset 0 0 0 1.5px var(--line2); overflow: hidden; }
+.sv-face > img { position: absolute; left: 6%; top: 6%; width: 88%; height: 88%; object-fit: contain; }
+.sv-face.md { width: 40px; height: 40px; display: inline-block; margin-right: 6px; }
+.sv-page { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; flex-direction: column; max-width: 640px; margin: 0 auto;
+  background: radial-gradient(120% 70% at 50% 0%, #2E2A1A, var(--ink) 72%); }
+.sv-bar { flex: none; display: flex; align-items: center; gap: 8px; min-height: calc(var(--toph) + var(--st)); padding: var(--st) calc(14px + var(--sr)) 0 calc(14px + var(--sl)); }
+.sv-bar .top-back { cursor: pointer; }
+.sv-bar .top-title { flex: 1; }
+.sv-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 4px calc(14px + var(--sr)) 10px calc(14px + var(--sl)); }
+.sv-pitch { padding: 12px 14px; border-radius: var(--r-panel); background: var(--surf); box-shadow: inset 0 0 0 1px var(--line); }
+.sv-pitch p { font-size: 14px; font-weight: 650; color: var(--text); line-height: 1.35; }
+.sv-party { margin: 12px 2px 10px; }
+.sv-party .cap { display: block; margin-bottom: 6px; }
+.sv-chosen { min-height: 40px; white-space: nowrap; overflow: hidden; }
+.sv-best { display: block; margin-top: 4px; }
+.sv-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.sv-pick { position: relative; width: 74px; padding: 6px 4px 5px; border-radius: var(--r-tile); background: var(--surf2); box-shadow: inset 0 0 0 1px var(--line); text-align: center; cursor: pointer; }
+.sv-pick .sv-face { margin: 0 auto; }
+.sv-pick b { display: block; margin-top: 3px; font-size: 10.5px; font-weight: 800; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sv-pick.on { background: #3A3218; box-shadow: inset 0 0 0 2px var(--gold); }
+.sv-n { position: absolute; right: 5px; top: 4px; width: 20px; height: 20px; border-radius: 50%; background: var(--gold); color: var(--gold-ink); font-style: normal; font-weight: 900; font-size: 12px; line-height: 20px; box-shadow: 0 0 0 2px var(--ink); }
+.sv-foot { flex: none; padding: 8px calc(16px + var(--sr)) calc(14px + var(--sb)) calc(16px + var(--sl)); text-align: center; }
+.sv-foot p { margin-bottom: 8px; }
+.sv-foot .btn { text-align: center; cursor: pointer; }
+.sv-foot .btn.off { opacity: .45; }
+/* the hero cards: the bar under the health is gold toward the next level */
+.hcard.sv .hc-xp > i { background: linear-gradient(180deg, #FFE08A, #E0A22E); }
+/* the result */
+.rcard.horde { max-width: 460px; }
+.rcard.horde h1 { color: var(--gold2); }
+.sv-stats { display: flex; gap: 8px; margin: 8px 0 6px; }
+.sv-stats > div { flex: 1; padding: 8px 6px; border-radius: var(--r-tile); background: var(--surf); box-shadow: inset 0 0 0 1px var(--line); text-align: center; }
+.sv-stats b { display: block; font-size: 22px; font-weight: 900; }
+.sv-new { margin: 4px 0; font-weight: 850; color: var(--gold2); }
+.sv-rh .rh-mid .small { display: block; }
+.sv-chips { margin-top: 5px; line-height: 0; }
+.sv-chip { position: relative; display: inline-block; width: 22px; height: 22px; margin: 0 3px 3px 0; border-radius: 50%; background: #262A44; box-shadow: 0 0 0 1.5px var(--rim); }
+.sv-chip > svg, .sv-chip > img { position: absolute; left: 3px; top: 3px; width: 16px; height: 16px; }
+.sv-chip > i { position: absolute; right: -4px; top: -4px; min-width: 11px; height: 11px; padding: 0 1px; border-radius: 6px; background: var(--rim); color: #2B2230; font-style: normal; font-weight: 900; font-size: 7px; line-height: 11px; text-align: center; }

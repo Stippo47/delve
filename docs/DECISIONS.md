@@ -1708,3 +1708,11 @@ The lead: two Opus lanes. move20 (heroes retarget sensibly and strafe or back aw
 herobal20 (balance all 60 heroes with tools/tourney20 so each hero's win rate averaged over many situations sits near
 the same value, each keeping situations it's best at). herobal20 builds its plan and first passes now, merges move20
 when that lands, and does its final passes on top of it.
+
+## Round 20c (2026-11-29): sound and open music; solo variants of ally-only abilities
+
+Designer, word for word: "U can work on sound and find open source music. Many abilities that work only in allies should get a variant where they can use solo."
+
+The lead: two Opus lanes. sound20 (game sound pass, offline sound for the video films from fight events, open-licence
+music found and logged with its licence; never run downloaded scripts) and solo20 (every ability that does nothing
+without an ally gets a solo form; herobal20 merges solo20 and move20 before its final balance passes).

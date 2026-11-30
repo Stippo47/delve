@@ -35,6 +35,7 @@ import { ABILITIES2, TRAITS2, ATTACKS2, kit2Tick } from './kits2.js';
 import { CHARM_ABILITIES, CHARM_TRAITS, CHARM_ATTACKS, charmTick } from './kits-charm.js'; // round 13 (lane S): the Enchantress
 import { ABILITIES3, TRAITS3, ATTACKS3, kit3Tick } from './kits3.js'; // round 15 (lane N): the Mob, the Clockmaker, the Air and Earth mages, the Warden, the Telekinetic
 import { ABILITIES_WATER, TRAITS_WATER, ATTACKS_WATER, waterTick } from './kits-water.js'; // round 17 (lane water17): the Water Mage
+import { applySolo } from './solo.js'; // (round 20, lane solo20: the solo forms of the friend-only abilities)
 
 // ---------------------------------------------------------------- the skill web's stat nodes (round 8)
 // u.kit.mods = statsFor(hero, nodes) (heroes.js). Generic stats go straight onto the unit in initKit; an ability's own
@@ -935,6 +936,7 @@ Object.assign(TRAITS, TRAITS2);
 Object.assign(TRAITS, CHARM_TRAITS); // round 13 (lane S)
 Object.assign(TRAITS, TRAITS3); // round 15 (lane N)
 Object.assign(TRAITS, TRAITS_WATER); // round 17 (lane water17)
+applySolo(ABILITIES, TRAITS); // (round 20, lane solo20: with no friend in reach, those abilities take their solo form, solo.js)
 // Granny's Old Bones is an ability on paper but works like a trait once bought.
 const OLD_BONES = {
   downed(w, u) {

@@ -19,6 +19,9 @@ import { newConvoy, updateConvoy, turnBack, applyConvoy, buy as convoyBuy, autoS
 import { initConvoyUI, openSetOut, openRoadside, convoyHud, hideConvoyHud, showConvoyResult } from './convoy-ui.js';
 import { VIDEO, loadScenario, startShowRun, warmVideo, videoClock, videoTail, videoCamera, videoOverlay, videoPage } from './video.js'; // (round 20, lane show20: video mode)
 import { updateShow } from './show.js'; // (round 20, lane show20)
+// round 20 (lane survive20): the Horde, a survivors mode
+import { newSurvive, updateSurvive, giveUp, noteBest } from './survive.js';
+import { initSurviveUI, openHorde, hordeHud, showHordeResult } from './survive-ui.js';
 import { initInspect, openInspect, closeInspect, inspecting, selected, select, unitAt, drawSelection, panelHeight, refreshInspect } from './inspect.js';
 
 const $ = (id) => document.getElementById(id);
@@ -43,6 +46,8 @@ function show(s) {
   { const cv = document.getElementById('convoy'); if (cv) cv.classList.toggle('hidden', s !== 'convoy'); } // lane C (convoy)
   document.body.classList.toggle('convoy', !!run && run.mode === 'convoy');
   if (!run || run.mode !== 'convoy') hideConvoyHud();
+  { const sv = document.getElementById('survive'); if (sv) sv.classList.toggle('hidden', s !== 'horde'); } // (round 20, lane survive20)
+  document.body.classList.toggle('horde', !!run && run.mode === 'survive');
   $('hud').classList.toggle('hidden', s !== 'run');
   $('dock').classList.toggle('hidden', s !== 'run');
   $('leaveAsk').classList.add('hidden');
@@ -86,7 +91,7 @@ function endBattle() {
 
 // ---------------------------------------------------------------- the wagon (lane C: convoy.js, convoy-ui.js)
 const isConvoy = () => !!run && run.mode === 'convoy';
-const stepOf = (r) => (r.show ? updateShow : r.mode === 'battle' ? updateBattle : /* (round 20, lane show20: a staged fight, show.js) */ r.mode === 'convoy' ? updateConvoy : update);
+const stepOf = (r) => (r.show ? updateShow : r.mode === 'battle' ? updateBattle : /* (round 20, lane show20: a staged fight, show.js) */ r.mode === 'convoy' ? updateConvoy : r.mode === 'survive' ? updateSurvive : update); // (round 20, lane survive20: the Horde)
 function openConvoy() { run = null; openSetOut(); show('convoy'); }
 function startConvoy(opts = {}) { // (opts: tools only, e.g. { stretch: 2 } to start up the road)
   run = newConvoy(save, opts);
@@ -120,6 +125,30 @@ function endConvoy() {
   writeSave(save);
   window.GAME.lastResult = rep.result; window.GAME.lastReport = rep;
   showConvoyResult(rep, { again: () => { run = null; openConvoy(); }, camp: () => { run = null; show('camp'); } });
+  show('result');
+}
+
+// ---------------------------------------------------------------- the Horde (round 20, lane survive20: survive.js, survive-ui.js)
+const isHorde = () => !!run && run.mode === 'survive';
+let hordeZoomWas = null;
+function openHordePage() { run = null; openHorde(); show('horde'); }
+function startHorde(party) {
+  run = newSurvive(save, { party });
+  if (!run.party.length) { run = null; return; }
+  hordeZoomWas = view.zoom; setZoom(0.62); // (pulled back, as a big battle starts: the crowd round the party shows)
+  met = new Set(); beaten = new Set();
+  warmArt(run.world);
+  buildChips();
+  show('run');
+}
+function endHorde() {
+  const r = run, sum = r.summary;
+  setPaused(false);
+  if (hordeZoomWas) { setZoom(hordeZoomWas); hordeZoomWas = null; }
+  const best = noteBest(save, sum);
+  writeSave(save);
+  window.GAME.lastResult = 'horde'; window.GAME.lastReport = sum;
+  showHordeResult(sum, best, { again: () => startHorde(sum.party), change: () => openHordePage(), camp: () => { run = null; show('camp'); } });
   show('result');
 }
 
@@ -169,7 +198,17 @@ function updateHud() {
     return;
   }
   if (!updateCards(run)) buildChips();
-  noteBeasts(w);
+  if (!isHorde()) noteBeasts(w); // (round 20, lane survive20: the Horde counts nothing in the Book, as a battle doesn't)
+  if (isHorde()) { // (round 20, lane survive20) the clock and the kills; the cards' gold bars; the boss's bar
+    hordeHud(run);
+    $('speedBtn').textContent = speedLabel(save.speed);
+    const rb = $('retreatBtn'); if (rb.dataset.on !== 'horde') { rb.dataset.on = 'horde'; rb.innerHTML = I.flag; rb.classList.remove('leaving'); }
+    const boss = w.units.find((u) => u.svBoss && !u.dead);
+    $('bossBar').classList.toggle('hidden', !boss || !HPBARS);
+    if (boss) { $('bossName').textContent = boss.def.name; $('bossBar').querySelector('i').style.width = Math.max(0, 100 * boss.hp / boss.maxHp) + '%'; }
+    const b = $('banner'); if (run.banner) { b.textContent = run.banner.s; b.classList.remove('hidden', 'soft'); } else b.classList.add('hidden');
+    return;
+  }
   if (isConvoy()) { // lane C: the wagon's strip, the purse; no floor map
     convoyHud(run);
     $('speedBtn').textContent = speedLabel(save.speed);
@@ -204,6 +243,7 @@ $('retreatBtn').onclick = () => {
   if (!run || run.summary) return;
   if (isBattle()) { callBattle(run); return; } // stop the battle here: on to the result
   if (isConvoy()) { askTurnBack(); return; } // lane C
+  if (isHorde()) { giveUp(run); return; } // (round 20, lane survive20: the flag calls it off: on to the result)
   if (run.leaving) { retreat(run, false); updateHud(); return; }
   if (!M.leaveCost(run).lose) { retreat(run, true); updateHud(); return; }
   askLeave();
@@ -340,6 +380,7 @@ function drawRun(dt, live) {
     const hud = $('hud').getBoundingClientRect();
     const bottom = paused ? panelHeight() : view.ch - $('dock').getBoundingClientRect().top;
     layout(canvas, run.world, Math.round(hud.bottom) + 6, Math.max(10, Math.round(bottom) + 6));
+    if (run.mode === 'survive' && view.scale) { const s = view.scale; run.view.x = (view.rot ? view.ch : view.cw) / (2 * s); run.view.y = (view.rot ? view.cw : view.ch) / (2 * s); } // (round 20, lane survive20: how far the screen reaches, so the horde comes in just past it)
     }
     if (!paused) {
       if (live && save.speed < 1) { // slow motion (round 19): a smaller step every frame, so it stays smooth, not 15 a second
@@ -360,6 +401,7 @@ function drawRun(dt, live) {
     if (vid) return; // (round 20, lane show20: no HUD, no result page: the clip ends on the crown)
     hudT -= dt; if (hudT <= 0) { hudT = 0.1; updateHud(); }
     if (live && run.mode === 'battle') { if (run.summary) endBattle(); }
+    else if (live && run.mode === 'survive') { if (run.summary) endHorde(); } // (round 20, lane survive20)
     else if (live && run.mode === 'convoy') { if (run.summary) endConvoy(); else if (run.phase === 'roadside') roadside(); } // lane C
     else if (live && (run.phase === 'won' || run.phase === 'lost' || run.phase === 'retreated')) endRun(run.phase);
   }
@@ -376,6 +418,7 @@ window.GAME = {
   pause(on = true, kind) { const u = kind && run && run.world.units.find((x) => x.kind === kind && !x.dead); setPaused(on, u); },
   fastForward(seconds) { const n = Math.round(seconds / STEP); for (let i = 0; i < n && run && !run.summary && run.phase !== 'roadside'; i++) stepOf(run)(run, STEP); },
   // lane C (convoy): the wagon's pages, for tools/clip.mjs and tools/convoy-shots.mjs
+  openHorde: openHordePage, startHorde, // (round 20, lane survive20)
   openConvoy, startConvoy, convoyPick, roadside: () => { if (run && run.phase === 'roadside') roadside(); },
   // debug: change the camp's save while testing, e.g. GAME.cheat({ gold: 999 })
   cheat(o) { Object.assign(save, o); writeSave(save); if (state === 'camp') showCamp(); },
@@ -389,7 +432,8 @@ window.GAME = {
 };
 
 (async function boot() {
-  initCamp({ save, onSetOut: (opts) => startRun(opts), onBattle: () => { openSetup(); show('setup'); }, onConvoy: () => openConvoy() });
+  initCamp({ save, onSetOut: (opts) => startRun(opts), onBattle: () => { openSetup(); show('setup'); }, onConvoy: () => openConvoy(), onHorde: () => openHordePage() }); // (round 20, lane survive20: onHorde)
+  initSurviveUI({ save: () => save, persist: () => writeSave(save), onStart: (party) => startHorde(party), onClose: () => show('camp') }); // (round 20, lane survive20)
   initConvoyUI({ save: () => save, run: () => run, onSetOut: () => startConvoy(), onClose: () => show('camp'), onPick: (c) => convoyPick(c) }); // lane C
   initBattleUI({ save: () => save, persist: () => writeSave(save), onFight: (setup) => startBattle(setup), onClose: () => show('camp') });
   initAudio();

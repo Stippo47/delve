@@ -1,0 +1,115 @@
+// Round 20 (lane sound20): sound for the video films, made offline in the same headless Edge that films them.
+// tools/show20/film.mjs --sound loads this in the page. Edge records no sound and the film is drawn a frame at a time,
+// so the game's own sound engine (js/audio.js) is pointed at an OfflineAudioContext instead of the speakers: after
+// every filmed frame, frame() hands it that frame (at the clip's own time, i / fps), exactly as the game does live.
+// Then finish() lays a music bed under it, shaped by the film's beats, and renders the whole clip to a WAV:
+//   - the title card: the bed muffled and low; a tock on each of 3, 2, 1 and a clash of blades as the fight starts
+//   - the fight: the bed full
+//   - the slow last second: the bed muffled and lower, a riser that peaks on the killing blow; effects play lower
+//   - the killing blow: the bed cut, a deep impact
+//   - the replay: a rewind, then the bed back two semitones higher (the lift), the blow again (a lighter impact)
+//   - the crown: the bed cut, a victory sting (film.mjs --sting: another, e.g. the defeat one for a fallen hero), a sparkle
+// Every sound played is logged with its time (plays) beside the beats (marks), for the film's .sound.json.
+import { Engine, settings } from '../../js/audio.js';
+import { drain } from '../../js/sfx.js';
+import { view } from '../../js/render.js';
+import { VIDEO } from '../../js/video.js';
+
+const CARD_T = 3.4; // js/video.js: the title card; 3, 2, 1 at 1.4 s and every two thirds of a second after
+let S = null;
+
+async function track(c, name) {
+  if (!name || name === 'none' || name === 'game') return null;
+  const r = await fetch(`music/${name}.m4a`); if (!r.ok) throw new Error('no music/' + name + '.m4a');
+  return c.decodeAudioData(await r.arrayBuffer());
+}
+// o = { secs (longest the clip can be), fps, music (a music/ name, 'game' for the game's own, 'none'), sting, card, musicVol }
+export async function begin(o) {
+  const sr = 44100, c = new OfflineAudioContext(2, Math.ceil(o.secs * sr), sr);
+  Object.assign(settings, { master: 0.8, sfx: 0.8, music: o.music === 'game' ? 0.5 : 0, mute: false });
+  const eng = new Engine(c); await eng.ready;
+  const plays = [], real = eng.play.bind(eng), skip = o.music === 'game' ? new Set() : new Set(['won', 'lost', 'clear', 'floor', 'retreated', 'room']);
+  eng.play = (name, op, when, project) => { if (skip.has(name)) return false; const ok = real(name, op, when, project); if (ok) plays.push([+((when + ((op && op.delay) || 0))).toFixed(3), name]); return ok; };
+  S = { c, eng, o, fps: o.fps, i: 0, pass: 1, marks: {}, plays, bed: await track(c, o.music), sting: await track(c, o.sting) };
+  drain();
+  window.FILMSND = { frame, restart, finish };
+  return { ok: true, bed: !!S.bed, sting: !!S.sting };
+}
+// where a sound is on screen: left/right, and quieter off screen (as main.js hearAt)
+function project(x, y) {
+  const m = view.m; if (!view.cw) return null;
+  const sx = m[0] * x + m[2] * y + m[4], sy = m[1] * x + m[3] * y + m[5];
+  const off = Math.max(0, Math.abs(sx - view.cw / 2) - view.cw / 2, Math.abs(sy - view.ch / 2) - view.ch / 2);
+  return { pan: Math.max(-1, Math.min(1, (sx / view.cw) * 2 - 1)) * 0.5, gain: Math.max(0.3, 1 - off / 400) };
+}
+// after each filmed frame
+function frame() {
+  const t = S.i / S.fps, run = window.GAME.run, s = run.show;
+  const slow = VIDEO.replay ? run.phase === 'fight' : !!VIDEO.slow && s.steps >= VIDEO.slow - 70 && s.steps < VIDEO.slow + 20;
+  if (slow && S.marks['slow' + S.pass] == null) S.marks['slow' + S.pass] = t;
+  if (run.phase !== 'fight' && S.marks['blow' + S.pass] == null) S.marks['blow' + S.pass] = t;
+  S.eng.rateMul = slow && run.phase === 'fight' ? 0.82 : 1; // (half speed: the effects a little lower and slower, as if slowed)
+  S.eng.frame({ state: 'run', run, speed: 1, quiet: false, project }, t, 1 / S.fps);
+  S.i++;
+}
+// the replay: the fight built again and stepped (unheard) to just before the blow
+function restart() { drain(); S.pass = 2; S.marks.replay = S.i / S.fps; }
+
+function voice(name, t, vol = 1, rate = 1) {
+  const b = S.eng.buffers[name]; if (!b) return;
+  const src = S.c.createBufferSource(); src.buffer = b[0]; src.playbackRate.value = rate;
+  const g = S.c.createGain(); g.gain.value = vol; src.connect(g).connect(S.eng.sfxBus); src.start(Math.max(0, t));
+  S.plays.push([+t.toFixed(3), name]);
+}
+// The bed: one source per stretch (the fight, the replay), each with its own gain and filters; cut where the beats say.
+function bedPart(from, to, { offset = 0, rate = 1, vol = 1, muffle = null, lift = false } = {}) {
+  const c = S.c, src = c.createBufferSource(); src.buffer = S.bed; src.loop = true; src.playbackRate.value = rate;
+  const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 18000;
+  const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 20;
+  const g = c.createGain(); g.gain.setValueAtTime(0, 0);
+  src.connect(hp).connect(lp).connect(g).connect(S.eng.duck); // (the game's stingers dip it, as they dip the game's music)
+  const V = (S.o.musicVol ?? 0.26) * vol;
+  g.gain.setValueAtTime(0.0001, from); g.gain.linearRampToValueAtTime(V, from + (lift ? 0.35 : 0.05));
+  if (lift) { hp.frequency.setValueAtTime(900, from); hp.frequency.exponentialRampToValueAtTime(20, from + 1.2); }
+  if (muffle) for (const [a, b, f, v] of muffle) { // [from, to, lowpass Hz, volume share]: eased in and out
+    lp.frequency.setValueAtTime(18000, a); lp.frequency.exponentialRampToValueAtTime(f, a + 0.35);
+    g.gain.setValueAtTime(V, a); g.gain.linearRampToValueAtTime(V * v, a + 0.35);
+    if (b < to) { lp.frequency.setValueAtTime(f, b); lp.frequency.exponentialRampToValueAtTime(18000, b + 0.3); g.gain.setValueAtTime(V * v, b); g.gain.linearRampToValueAtTime(V, b + 0.3); }
+  }
+  g.gain.cancelAndHoldAtTime(to); // (the cut starts where the ramps left it)
+  g.gain.linearRampToValueAtTime(0, to + 0.07);
+  src.start(from, offset); src.stop(to + 0.2);
+}
+export async function finish() {
+  const M = S.marks, end = S.i / S.fps, card = !!S.o.card;
+  const fightStart = card ? CARD_T : 0, blow1 = M.blow1 ?? end, slow1 = M.slow1 ?? blow1;
+  if (card) { [1.4, 1.4 + 2 / 3, 1.4 + 4 / 3].forEach((t, k) => voice('count', t, 0.8, k === 2 ? 1.12 : 1)); voice('go', CARD_T - 0.05, 0.9); }
+  // the riser into the killing blow (it ends on it), then the impact
+  if (blow1 - slow1 > 0.8) voice('riser', blow1 - 2.0, 0.45);
+  voice('impact', blow1, 1);
+  const crownAt = M.replay != null ? (M.blow2 ?? end) : blow1;
+  if (M.replay != null) { voice('rewind', M.replay, 0.9); voice('impact', crownAt, 0.6); }
+  voice('sparkle', crownAt + 0.9, 0.8);
+  if (S.bed) {
+    bedPart(0, blow1, { muffle: [...(card ? [[0, fightStart, 900, 0.45]] : []), [slow1, blow1, 700, 0.6]] });
+    if (M.replay != null) bedPart(M.replay + 0.15, crownAt, { offset: Math.max(0, blow1 - 6), rate: Math.pow(2, 2 / 12), vol: 1.05, lift: true });
+  }
+  if (S.sting) {
+    const c = S.c, src = c.createBufferSource(), g = c.createGain(); src.buffer = S.sting;
+    const V = (S.o.musicVol ?? 0.26) * (S.o.stingVol ?? 1.5), at = crownAt + 0.35;
+    g.gain.setValueAtTime(V, at); g.gain.setValueAtTime(V, Math.max(at, end - 0.6)); g.gain.linearRampToValueAtTime(0, end);
+    src.connect(g).connect(S.eng.sfxBus); src.start(at); S.plays.push([+at.toFixed(3), 'sting:' + S.o.sting]);
+  }
+  const buf = await S.c.startRendering();
+  const n = Math.min(buf.length, Math.ceil(end * buf.sampleRate)), out = new DataView(new ArrayBuffer(44 + n * 4)), ch = [buf.getChannelData(0), buf.getChannelData(1)];
+  const str = (p, s) => { for (let i = 0; i < s.length; i++) out.setUint8(p + i, s.charCodeAt(i)); };
+  str(0, 'RIFF'); out.setUint32(4, 36 + n * 4, true); str(8, 'WAVE'); str(12, 'fmt '); out.setUint32(16, 16, true); out.setUint16(20, 1, true);
+  out.setUint16(22, 2, true); out.setUint32(24, buf.sampleRate, true); out.setUint32(28, buf.sampleRate * 4, true); out.setUint16(32, 4, true); out.setUint16(34, 16, true);
+  str(36, 'data'); out.setUint32(40, n * 4, true);
+  let peak = 0;
+  for (let i = 0; i < n; i++) for (let k = 0; k < 2; k++) { const v = Math.max(-1, Math.min(1, ch[k][i])); peak = Math.max(peak, Math.abs(v)); out.setInt16(44 + i * 4 + k * 2, v * 32767, true); }
+  const bytes = new Uint8Array(out.buffer); let bin = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  const played = {}; for (const [, nm] of S.plays) played[nm] = (played[nm] || 0) + 1;
+  return { wav: btoa(bin), peak, marks: M, end, plays: S.plays, played };
+}

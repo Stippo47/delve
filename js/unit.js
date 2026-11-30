@@ -309,12 +309,13 @@ function previewUi(replay) {
     const ico = (m) => (m.kind === 'attack' ? statIcon('dmg') : m.kind === 'trait' ? I.crown : icon('ability', m.move));
     const desc = cur.kind === 'attack' ? h.attack.desc : cur.kind === 'trait' ? h.trait.desc : cur.ab.desc;
     let more = '';
+    const solo = cur.kind === 'ability' ? cur.ab.solo : cur.kind === 'trait' ? h.trait.solo : null, soloLine = solo ? `<p class="pv-solo">${solo}</p>` : ''; // (round 20, lane solo20: the solo form, solo-text.js)
     if (cur.kind === 'ability') {
       const mine = P.abilityTiers(save, id, cur.move);
       more = `<ol class="pv-tiers">${cur.ab.tiers.map((t, k) => `<li class="${k + 1 <= Math.max(1, tier) ? 'got' : ''} ${k + 1 === Math.max(1, tier) ? 'now' : ''}"><i class="${k + 1 <= mine ? 'mine' : ''}">${roman(k + 1)}</i><span>${t}</span></li>`).join('')}</ol>`;
     } else if (cur.kind === 'trait' && traitNote(id)) more = `<p class="pv-note">${traitNote(id)}</p>`;
     cap.innerHTML = `<div class="pv-now"><span class="pv-ico ${cur.kind === 'ability' ? 'ab' : ''}">${ico(cur)}</span><div class="pv-mid"><b>${cur.name}</b><span class="cap">${kind}</span></div>${locked ? `<span class="pv-locked">${I.lock}<span>Locked at tier 0</span></span>` : ''}</div>
-      <p class="pv-desc">${desc}</p>${more}`;
+      <p class="pv-desc">${desc}</p>${soloLine}${more}`;
     movesEl.innerHTML = moves.map((m) => {
       const lk = m.kind === 'ability' && tier < 1;
       return `<div role="button" class="mb ${m.move === st.move ? 'on' : ''} ${lk ? 'locked' : ''}" data-un="move:${m.move}"><span class="mb-ico">${ico(m)}${lk ? `<i class="mb-lock">${I.lock}</i>` : ''}</span><span class="mb-n">${m.kind === 'attack' ? 'Attack' : m.kind === 'trait' ? 'Trait' : m.name}</span></div>`;

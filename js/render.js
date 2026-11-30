@@ -14,6 +14,7 @@ import { heartPath, drawStatusMarks, bleedFlash, bleedLook } from './fx-status.j
 import { drawMarks3 } from './fx3.js'; // round 15 (lane N): Shackled's irons
 import './fx-dash.js'; // round 18 (lane dash18): the six dashes' looks (it fills fx2.js's table)
 import './fx-melee.js'; // round 19 (lane melee19): the knights' and brutes' looks (it fills fx2.js's tables)
+import './fx-solo.js'; // (round 20, lane solo20: the solo forms' shaft of light and Valhalla's small glow; it fills fx2.js's table)
 import './fx-rogue19.js'; // round 19 (lane rogue19): the Bandit's, Shade's, Monk's and Cultist's looks, Disarmed and Anti-heal
 import './fx-hit-r19.js'; // round 19 (lane art-hitfx): trial looks for hits, deaths, heals, pickups... (only with ?hitfx=; it fills fxkit.js HIT_OWN)
 import { WALL2, ART2 } from './looks2.js';
@@ -254,11 +255,14 @@ function drawScene(ctx, w) {
   const tf = [d * m[0], d * m[1], d * m[2], d * m[3], d * (m[4] + sh), d * (m[5] + sv)];
   if (view.pixel) { const ex = Math.round(tf[4]), fy = Math.round(tf[5]); PXL.snap = [ex - Math.round(d * m[4]), fy - Math.round(d * m[5])]; tf[4] = ex; tf[5] = fy; } // (round 19, lane looks19: the camera on whole pixels)
   ctx.setTransform(...tf);
-  const fl = floor(w);
   const s = view.scale;
+  if (w.drawGround) w.drawGround(ctx, w, view); // (round 20, lane survive20: an endless ground drawn round the camera each frame, survive-art.js; no cached floor)
+  else {
+  const fl = floor(w);
   if (view.pixel && floorCache.exact) ctx.imageSmoothingEnabled = false; // (round 19, lane looks19: the floor at its own pixels)
   ctx.drawImage(fl, -floorCache.pad, -floorCache.pad, fl.width / floorCache.s, fl.height / floorCache.s);
   if (view.pixel) ctx.imageSmoothingEnabled = !NEAREST;
+  }
   const dt = Math.min(0.05, Math.max(0, w.time - (w._lastDraw ?? w.time))); // (round 19, lane corpses19: up here, as the downed are drawn now; w._dt is still set where it was, as the arena's drawing reads it)
   drawBodies(ctx, w, dt); // (round 19, lane corpses19: the bodies first, on the bare floor, under everything)
   drawDoors(ctx, w);
