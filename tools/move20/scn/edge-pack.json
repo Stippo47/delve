@@ -1,0 +1,4 @@
+{ "id": "edge-pack", "arena": "warren", "size": [1100, 1000], "obstacles": 0, "limit": 60,
+  "blue": [{ "k": "gladiator", "n": 1, "tier": 3 }],
+  "red": [{ "k": "goblin", "n": 12, "rank": 0 }, { "k": "orc", "n": 2, "rank": 0 }],
+  "form": { "blue": "centre", "red": "far" }, "labels": false }

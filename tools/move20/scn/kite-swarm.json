@@ -1,0 +1,4 @@
+{ "id": "kite-swarm", "arena": "crypt", "size": [1200, 1000], "obstacles": 0, "limit": 60,
+  "blue": [{ "k": "archer", "n": 1, "tier": 3 }],
+  "red": [{ "k": "rattler", "n": 14, "rank": 0 }],
+  "form": { "blue": "centre", "red": "far" }, "labels": false }
