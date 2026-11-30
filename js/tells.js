@@ -115,11 +115,12 @@ export function coil(u, w) {
   const back = T.z || !(u.act && u.act.type === 'windup') ? 0.24 : 0.1; // (sim.js's own wind-up already leans back 0.3)
   return [-u.vr * back * e, 1 + 0.1 * e, 1 - 0.09 * e, jx, jy];
 }
-// render.js drawPartsUnit: the rim, a border round the figure in the warning's colour (a foe's red, a hero's white)
+// render.js drawPartsUnit: the rim, a red border round a foe's figure building up through a big move's wind-up
 export function rimOf(u, w) {
-  const T = tellOf(u); if (!T || T.k < 0.12) return null;
+  const T = tellOf(u); if (!T || T.k < 0.12 || u.team === 'hero') return null; // (a hero's own swings: the coil and the glint, no red)
+  if (!T.z && !(u.act && u.act.max >= 0.45)) return null; // (a plain quick blow, a bandit's 0.3 s swing: the coil and the glint only; the rim means a big move: a slam, a charge, a breath)
   const e = sm(k01((T.k - 0.12) / 0.88)), p = 0.82 + 0.18 * Math.sin(w.time * (10 + 18 * T.k));
-  return { color: u.team === 'hero' ? '#FFFFFF' : '#FF5A40', a: (0.25 + 0.65 * e) * p };
+  return { color: '#FF5A40', a: (0.25 + 0.65 * e) * p };
 }
 
 // The glint: a four-pointed star on the weapon's point (the arm part's pixel furthest from its shoulder), flaring as
