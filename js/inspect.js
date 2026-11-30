@@ -125,9 +125,9 @@ function body(u) {
       const tier = u.kit ? u.kit.tiers[ab.id] || 0 : 0, cd = u.kit ? Math.max(0, u.kit.cd[ab.id] || 0) : 0;
       const state = tier ? (cd > 0 ? secs(cd) : 'ready') : 'not learned';
       return `<li class="${tier ? '' : 'dim'}"><span class="ab big ${tier && cd <= 0 ? 'ready' : ''}" style="--ac:${ABILITY_COLOR[abilityGlyph(ab.id)]};--p:${tier ? Math.min(1, cd / ab.cd) : 0}">${icon('ability', ab.id)}</span>
-        <span><b>${ab.name}</b>${tier ? `<i class="ip-tier">${roman(tier)}</i>` : ''}<i class="ip-t">${state}</i><span>${ab.desc}${tier ? ' ' + ab.tiers[tier - 1] : ''}</span></span></li>`;
+        <span><b>${ab.name}</b>${tier ? `<i class="ip-tier">${roman(tier)}</i>` : ''}<i class="ip-t">${state}</i><span>${ab.desc}${tier ? ' ' + ab.tiers[tier - 1] : ''}</span>${ab.solo ? `<span class="ip-solo">${ab.solo}</span>` : ''}</span></li>`; // (round 20, lane solo20: the solo form)
     }).join('')}</ul>
-    <h3 class="cap">Trait</h3><p class="ip-p"><b>${hero.trait.name}.</b> ${hero.trait.desc}</p>`;
+    <h3 class="cap">Trait</h3><p class="ip-p"><b>${hero.trait.name}.</b> ${hero.trait.desc}</p>${hero.trait.solo ? `<p class="ip-p ip-solo">${hero.trait.solo}</p>` : ''}`; // (round 20, lane solo20: the solo form)
   }
   if (mine) {
     const items = unitItems(run, u.kind, u);

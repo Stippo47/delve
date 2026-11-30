@@ -1,0 +1,116 @@
+{
+ "title": "Abilities that work alone",
+ "topic": "balance",
+ "stack": "r20",
+ "order": 20,
+ "priority": 1,
+ "cards": [
+  {
+   "id": "report",
+   "kind": "report",
+   "rarity": "rare",
+   "title": "Solo forms",
+   "text": "Fifteen moves that did nothing with no friend now have a solo form: the same move on the hero or its foe.",
+   "why": "You asked that abilities that only work on allies get a solo variant. With a friend near, nothing changed. Alone (1v1, solo runs, survivors) the solo form goes, weaker than the friend form. Before is the same fight with it off.",
+   "videos": [
+    "../../../docs/clips/solo20/valkyrie-v-archer-before.mp4",
+    "../../../docs/clips/solo20/valkyrie-v-archer-after.mp4"
+   ],
+   "parts": [
+    {
+     "id": "valkyrie",
+     "title": "Valkyrie fights alone",
+     "text": "Spears through her foe, dives on it, and once a room rises at 20% when she would fall. 0% to a third of 1v1s.",
+     "videos": [
+      "../../../docs/clips/solo20/valkyrie-v-archer-before.mp4",
+      "../../../docs/clips/solo20/valkyrie-v-archer-after.mp4",
+      "../../../docs/clips/solo20/valkyrie-v-archer-close.mp4"
+     ]
+    },
+    {
+     "id": "paladin",
+     "title": "Guard Stance",
+     "text": "Alone, Guard is a stance: his gold guard outline and shield over his own head, 25% less from every side.",
+     "videos": [
+      "../../../docs/clips/solo20/paladin-v-wildmane-before.mp4",
+      "../../../docs/clips/solo20/paladin-v-wildmane-after.mp4",
+      "../../../docs/clips/solo20/paladin-v-wildmane-close.mp4"
+     ]
+    },
+    {
+     "id": "cleric",
+     "title": "Mending Ray on herself",
+     "text": "The ray falls back on her as a shaft of green light: half the heal, and she keeps fighting.",
+     "videos": [
+      "../../../docs/clips/solo20/cleric-v-wildmane-before.mp4",
+      "../../../docs/clips/solo20/cleric-v-wildmane-after.mp4",
+      "../../../docs/clips/solo20/cleric-v-wildmane-close.mp4"
+     ]
+    },
+    {
+     "id": "shaman",
+     "title": "Spirit Link to the foe",
+     "text": "A thread to his foe: 30% of every blow on him goes down it into the foe for 4s.",
+     "videos": [
+      "../../../docs/clips/solo20/shaman-v-wildmane-before.mp4",
+      "../../../docs/clips/solo20/shaman-v-wildmane-after.mp4",
+      "../../../docs/clips/solo20/shaman-v-wildmane-close.mp4"
+     ]
+    },
+    {
+     "id": "griffon",
+     "title": "Swoop on his foe",
+     "text": "With no friend to fly to he swoops on his own foe; the gust and landing whirl as ever, a little softer.",
+     "videos": [
+      "../../../docs/clips/solo20/griffon-v-archer-before.mp4",
+      "../../../docs/clips/solo20/griffon-v-archer-after.mp4",
+      "../../../docs/clips/solo20/griffon-v-archer-close.mp4"
+     ]
+    },
+    {
+     "id": "rest",
+     "title": "The others",
+     "text": "Dame shoves her foe clear; Bard sings and encores for himself; Bulwark, Cultist, Enchantress, Old Guard too.",
+     "images": [
+      "../../../docs/clips/solo20/stills/book-valkyrie-valkyrieCall.png"
+     ],
+     "videos": [
+      "../../../docs/clips/solo20/dame-v-berserker-close.mp4"
+     ]
+    },
+    {
+     "id": "numbers",
+     "title": "Win rates",
+     "text": "1v1 tier III: Valkyrie 0 to 34%, Enchantress 28 to 49%, Griffon 7 to 19%, Dame 24 to 31%. Bard, Paladin flat."
+    }
+   ]
+  },
+  {
+   "id": "when",
+   "kind": "question",
+   "rarity": "uncommon",
+   "title": "When is a hero alone?",
+   "text": "Solo forms go when no friend is within about two-thirds of the room. Or only for the last one standing?",
+   "why": "With the reach rule a Paladin whose friend is far across the room still guards himself. With last-standing, the solo forms only ever show in 1v1s, solo runs and survivors.",
+   "pick": "No friend within reach (as built): a hero cut off from the party is alone too."
+  },
+  {
+   "id": "call",
+   "kind": "question",
+   "rarity": "uncommon",
+   "title": "Valkyrie rising alone",
+   "text": "Alone, her Call brings herself back once a room at 20%. Keep that, or a last-stand buff at low health instead?",
+   "why": "The rise is the same burst of light as reviving a friend, and reads clearly on film. A buff would never undo a death, so the friend form (saving someone) stays special either way.",
+   "pick": "Keep the rise: it is the same move, and a comeback is good to watch."
+  },
+  {
+   "id": "link",
+   "kind": "question",
+   "rarity": "uncommon",
+   "title": "Spirit Link alone",
+   "text": "Alone the link ties him to his foe, sending a share of his hurt into it. Or tie him only to his totem?",
+   "why": "The totem already takes blows near it, so linking to it adds little. Linking to the foe is new but still reads as the same threads.",
+   "pick": "Link to the foe, as built."
+  }
+ ]
+}

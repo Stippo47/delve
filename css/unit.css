@@ -176,3 +176,6 @@
   .un-h { margin: 22px 0 10px; }
   .hm-top .face { width: 84px !important; height: 84px !important; }
 }
+
+/* (round 20, lane solo20) an ability's solo form, under its own words */
+.pv-solo { margin: 8px 0 0; font-size: 14px; line-height: 1.35; font-style: italic; opacity: 0.8; }

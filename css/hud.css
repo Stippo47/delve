@@ -130,3 +130,6 @@ body.paused #dock { display: none; }
 #banner { position: fixed; left: 50%; top: 40%; transform: translate(-50%, -50%); z-index: 4; padding: 10px 22px; border-radius: 999px;
   background: rgba(14,17,32,.78); font-size: 24px; font-weight: 900; color: var(--text); pointer-events: none; white-space: nowrap; box-shadow: var(--shadow); }
 #banner.soft { top: auto; bottom: calc(150px + var(--sb)); transform: translateX(-50%); font-size: 15px; padding: 8px 16px; }
+
+/* (round 20, lane solo20) an ability's solo form in the inspect panel */
+.ip-solo { display: block; margin-top: 3px; font-style: italic; opacity: 0.8; }
