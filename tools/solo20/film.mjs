@@ -65,8 +65,10 @@ for (; i < n; i++) {
     else if (live.length) { const c = run.world._cam || (run.world._cam = { x: live[0].x, y: live[0].y }); const mx = live.reduce((a, u) => a + u.x, 0) / live.length, my = live.reduce((a, u) => a + u.y, 0) / live.length; c.x += (mx - c.x) * 0.1; c.y += (my - c.y) * 0.1; run.world.camAt = c; }
     let hit = false;
     if (until) { const [, s, st] = until.split(':'); const key = run.setup[s][+st]; const us = run.sides[s].filter((u) => u.kind === key.k); if (us.some((u) => u.downed || u.dead)) hit = true; }
+    const S = window.__solo; for (const k in S.C) if (S.C[k] !== S.seen[k]) { S.seen[k] = S.C[k]; S.log.push(k + ' @' + run.t.toFixed(1) + 's (film ' + Math.max(0, run.t - from).toFixed(1) + 's)'); }
     return { t: run.t, phase: run.phase, hit, winner: run.winner };
-  }, [speed / fps, until]);
+  }, [speed / fps, until, follow, i, from]);
+  if (st.t < from) { i--; if (st.phase !== 'fight') break; continue; }
   await page.screenshot({ path: path.join(frames, `f${String(i).padStart(4, '0')}.png`) });
   if (stopAt == null && (st.hit || st.phase !== 'fight')) stopAt = i + Math.round(2.5 * fps);
   if (stopAt != null && i >= stopAt) break;
