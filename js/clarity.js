@@ -7,7 +7,8 @@
 //           never greyed). Cached: DARK_STEPS steps per sprite or per art part, so a frame draws one picture per unit
 //           as before (no filter, no extra pass). ?hpdarkmax=50|65|80 for testing how dark.
 //   bars    with dark on, no health bar over ordinary units. Heroes keep a slim bar where they had one (a battle or a
-//           staged fight: a hero's exact health is who is about to fall); a boss keeps its bar. ?herobar=0: none on heroes.
+//           staged fight: a hero's exact health is who is about to fall). ?herobar=0: none on heroes. (round 22, lane
+//           fixes22: no bar over a boss either, it darkens like the rest; ?bossbar=1 puts its bar back)
 //   rings   in a crowd, the side's ring under each unit of a big side (a swarm) is faint and thin; a small side's ring
 //           (a lone hero, a party) stays as it was
 //   dust    in a crowd, a swarm's dash dust (the kick, the landing ring, the puffs) is drawn for one dash in three
@@ -23,7 +24,7 @@ import { MARK_GATE } from './fxkit.js';
 
 export const CLARITY = readFlag('hpdark', 'delve.hpdark');
 const part = (k) => CLARITY && readFlag('clr_' + k, 'delve.clr_' + k);
-export const CL = { dark: part('dark'), bars: part('bars'), rings: part('rings'), dust: part('dust'), bites: part('bites'), warn: part('warn'), front: part('front'), herobar: readFlag('herobar', 'delve.herobar') };
+export const CL = { dark: part('dark'), bars: part('bars'), rings: part('rings'), dust: part('dust'), bites: part('bites'), warn: part('warn'), front: part('front'), herobar: readFlag('herobar', 'delve.herobar'), bossbar: (() => { try { return new URLSearchParams(location.search).get('bossbar') === '1' || localStorage.getItem('delve.bossbar') === '1'; } catch { return false; } })() }; // (round 22, lane fixes22: bossbar)
 let max = 0.65; try { const v = +new URLSearchParams(location.search).get('hpdarkmax'); if (v >= 20 && v <= 95) max = v / 100; } catch {}
 export const DARK_MAX = max, DARK_STEPS = 10;
 const CROWD = 16, SWARM = 10;
@@ -57,7 +58,8 @@ export function lifted(u, w) { if (!CL.front || !w) return 0; look(w); return cr
 
 // ---------------------------------------------------------------- bars, rings, marks
 // false: draw no health bar over this unit (hpstyle.js). Heroes keep a slim one, bosses their own.
-export function barShown(u) { if (!CL.bars || !CL.dark) return 'full'; if (u.def.boss || u.boss) return 'full'; if (isHero(u) && CL.herobar) return 'slim'; return false; }
+export function barShown(u) { if (!CL.bars || !CL.dark) return 'full'; if (u.def.boss || u.boss) return CL.bossbar ? 'full' : false; // (round 22, lane fixes22; the designer: "No health bars on bosses.": a boss darkens like everyone else, no bar over it; ?bossbar=1 puts it back. The dungeon's top bar, its name and health, stays: main.js)
+  if (isHero(u) && CL.herobar) return 'slim'; return false; }
 // the side ring's [alpha, width] under this unit in a battle (render.js), or null to draw it as ever
 export function ringOf(u, w) { return CL.rings && isSwarm(u, w) ? [0.3, 1.6] : null; }
 export const hideWarn = (u, w) => CL.warn && isSwarm(u, w);

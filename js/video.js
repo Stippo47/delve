@@ -36,6 +36,7 @@ const END_T = 3.2;           // the crown, after the last blow
 const FONT = '"Trebuchet MS", "Segoe UI", system-ui, sans-serif';
 const GFONT = 'ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'; // (round 21, lane show21: the game's own type, css/base.css --font)
 const FREEZE_T = 1.1;        // (round 21, lane show21) how long the last blow holds still (&replay=freeze)
+const ZOOM_K = +P.get('vzoom') || 0.8; // (round 22, lane fixes22; the designer: "The clips zoom a bit too close.": every framing but the opening's whole-room view drawn this much wider; &vzoom=1 as before)
 const BOARD_FOLD = 1.5, BOARD_T = 2.0; // (round 21, lane show21) &intro=board: the cards fold into labels at 1.5 s; the fight starts at 2
 
 // ---------------------------------------------------------------- staging
@@ -130,6 +131,7 @@ export function videoCamera(run, dt) {
   const scale = Math.min(cw / (2 * ey), (ch - 2 * LABEL_SPACE) / (2 * ex));
   let zoom = Math.max(0.42, Math.min(VIDEO.replay ? 1.5 : 1.3, (scale / base) * (VIDEO.replay ? 1.3 : 1))); // (a replay looks closer)
   if (shot) zoom = Math.max(shot.lo ?? 0.2, Math.min(shot.hi ?? 2.6, (scale / base) * (shot.k || 1))); // (round 21, lane show21)
+  if (!(shot && shot.wide)) zoom = Math.max(0.42 * ZOOM_K, zoom * ZOOM_K); // (round 22, lane fixes22: a step further out)
   // after the last blow the winners sit a little above the middle, clear of the winner's face below them
   if (run.phase !== 'fight' && !(shot && shot.still)) { if (view.rot) tx -= (ch * 0.1) / (base * zoom); else ty += (ch * 0.1) / (base * zoom); }
   if (!s.cam) s.cam = { x: tx, y: ty, z: zoom };
@@ -146,7 +148,7 @@ export function videoCamera(run, dt) {
 const unitAt = (run, sd, i) => (i >= 0 && run.sides[sd] && run.sides[sd][i]) || null;
 function framing(run) {
   const s = run.show, w = run.world;
-  if (s.intro === 'board' && s.vt < BOARD_FOLD) return { x: w.W / 2, y: w.H / 2, ex: w.W / 2 + 30, ey: w.H / 2 + 30, lo: 0.2, still: true, ease: [0.05, 0.05] };
+  if (s.intro === 'board' && s.vt < BOARD_FOLD) return { x: w.W / 2, y: w.H / 2, ex: w.W / 2 + 30, ey: w.H / 2 + 30, lo: 0.2, still: true, wide: true /* (round 22, lane fixes22: the whole room, not pulled back) */, ease: [0.05, 0.05] };
   const b = s.blow || VIDEO.focus; if (!b) return null;
   const v = unitAt(run, b.side, b.v), kk = unitAt(run, b.side === 'a' ? 'b' : 'a', b.k);
   const vx = v ? v.x : b.x, vy = v ? v.y : b.y;
