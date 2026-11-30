@@ -20,7 +20,7 @@
 import { clamp, dist, angleTo, TAU } from './util.js';
 import { alive, opponents, goalVec } from './sim.js';
 
-const Q = ((typeof location !== 'undefined' && location.search) || '') + (typeof process !== 'undefined' && process.env && process.env.MOVE20 != null ? '&move20=' + process.env.MOVE20 : '');
+const Q = ((typeof location !== 'undefined' && location.search) || '') + (typeof process !== 'undefined' && process.env && process.env.MOVE20 != null ? '&move20=' + process.env.MOVE20 : '') + (typeof process !== 'undefined' && process.env && process.env.MOVE20Q ? '&' + process.env.MOVE20Q : ''); // (MOVE20Q='move20Crowd=0': one part off in the tools)
 const flag = (k) => { const m = Q.match(new RegExp('[?&]' + k + '=([^&]*)')); return m ? m[1] !== '0' && m[1] !== 'off' : true; };
 const ON = flag('move20');
 export const MV = {
@@ -78,7 +78,7 @@ export function retargetBonus(w, u, c, o, d) {
     if (v > 20 && ((o.x - u.x) * o.vx + (o.y - u.y) * o.vy) / (v * (d || 1)) > 0.4) s += MV.flee;
   }
   // a shooter or caster on its own (nobody of its side within 110)
-  if (shooter(o) && !o.def.boss) { let alone = true; for (const q of c.opp) if (q !== o && dist(q.x, q.y, o.x, o.y) < 110) { alone = false; break; } if (alone) s += MV.exposed[R] || 0; }
+  if (shooter(o) && !o.def.boss && o.aggro !== false && d < (R === 'skirmish' ? 520 : 380)) { /* (only one already in the fight and not across the room: a dash at a far one woke the next pack) */ let alone = true; for (const q of c.opp) if (q !== o && dist(q.x, q.y, o.x, o.y) < 110) { alone = false; break; } if (alone) s += MV.exposed[R] || 0; }
   // hitting a hurt friend
   if (o.target && o.target !== u) for (const a of c.hurt) if (o.target === a && onIt(o, a)) { s += (MV.guard[R] || 0) * (1.4 - a.hp / a.maxHp); break; }
   // hitting this hero

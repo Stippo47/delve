@@ -1,0 +1,75 @@
+{
+ "title": "Smarter targets and footwork",
+ "topic": "balance",
+ "stack": "r20",
+ "order": 9,
+ "cards": [
+  {
+   "id": "report",
+   "kind": "report",
+   "rarity": "rare",
+   "title": "Heroes pick and move smart",
+   "text": "Heroes change target when a better one shows, and slip out of crowds: shooters kite, fighters take the edge.",
+   "why": "You asked for heroes to retarget and strafe away from large parties. Only how they choose and move changed: no damage, health or cooldown numbers. Compare with ?move20=0 (the game as it was). Mark any part that looks off.",
+   "videos": [
+    "../../../docs/clips/move20/kite-swarm-after.mp4"
+   ],
+   "parts": [
+    {
+     "id": "kite",
+     "title": "Archer kites a swarm",
+     "text": "Alone against 14 skeletons she backs off and circles the room, shooting. 8 to 14 s: along the bottom wall.",
+     "videos": [
+      "../../../docs/clips/move20/kite-swarm-after.mp4",
+      "../../../docs/clips/move20/kite-swarm-before.mp4"
+     ]
+    },
+    {
+     "id": "edge",
+     "title": "Fighting from the edge",
+     "text": "The Gladiator steps out of the middle of the goblins and fights from the pack's side, from about 5.5 s.",
+     "videos": [
+      "../../../docs/clips/move20/edge-pack-after.mp4",
+      "../../../docs/clips/move20/edge-pack-before.mp4"
+     ]
+    },
+    {
+     "id": "retarget",
+     "title": "Diving the caster",
+     "text": "The Twinfang runs past the orcs to the casters at the back and stays (1.5 to 4 s). Before, she turned back.",
+     "videos": [
+      "../../../docs/clips/move20/retarget-caster-after.mp4",
+      "../../../docs/clips/move20/retarget-caster-before.mp4"
+     ]
+    },
+    {
+     "id": "busy",
+     "title": "A busy fight",
+     "text": "Four heroes against 14 goblins and orcs, same seed. The archer and cleric keep clear; it ends sooner.",
+     "videos": [
+      "../../../docs/clips/move20/busy-after.mp4",
+      "../../../docs/clips/move20/busy-before.mp4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tank-stands",
+   "kind": "question",
+   "rarity": "uncommon",
+   "title": "Tanks hold their ground?",
+   "text": "Tanks don't step out of crowds: they stand so the others can. They get surrounded a bit more now. Keep it?",
+   "why": "With the fighters and shooters slipping out, more foes end up on the tank (surrounded about a third of the time, as before or a little more). That is the tank's job, but it costs the tank health.",
+   "pick": "Keep tanks standing; the balance lane can give them a little more health if they fall too often."
+  },
+  {
+   "id": "dungeon",
+   "kind": "question",
+   "rarity": "uncommon",
+   "title": "Dungeons got a bit harder",
+   "text": "Parties clear about 8% fewer dungeon rooms now. The new target picking causes it; set-piece fights are even.",
+   "why": "In open fights heroes win as often as before or slightly more. In dungeon rooms the smarter target picks seem to pull heroes off the foe in front onto others, into the next group. The balance lane is tuning heroes on top of this.",
+   "pick": "Keep the new picking and let the balance lane soften the pulls until dungeons are back where they were."
+  }
+ ]
+}
