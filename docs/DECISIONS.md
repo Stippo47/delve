@@ -1735,3 +1735,35 @@ sound-design skills teach (read, not installed or run); Toy Soldiers is out; new
 a sound board. show21: new intro/setup and replay, several distinct looks as clips to pick from, with "no replay" as one
 of the options. clarity21: what makes the rats-vs-Paladin film busy, and health shown by darkening (to about 65% darker
 at 0 health) in place of bars, behind a switch.
+
+## Round 22 (2026-11-30): fixes, Bone King overhaul, telegraphs, unit creator plan
+
+Designer, word for word: "The clips zoom a bit too close. 
+No health bars on bosses. 
+
+The paladins protect range is way too far. 
+
+When a unit dies it should stay dark instead of going back to lit. 
+
+Make the shadow on heroes for heads less dark. (For the ones with the dark foreheads) 
+
+Take away the bottom jaw from the bow skeleton. 
+
+I think the skeleton boss needs an overhaul overall. It's look, design, how it snaps before it charges, how it barely animates and it's lamp doesnt do much. 
+I don't know if I like the spike attacks they do. At least the look. Why when they charge they leave a spike trail? 
+
+I might have you make more subtle telegraph areas. Or have the telegraph more in their animation than the area. 
+
+This is a big request and I think you've answered it before. But a unit creator. Any look, any combination of weapons, skills you can learn that are dependent on the weapons you use or worn equipment, skills you can learn independent of your weapons, very component based weapons, like you could use the the throw and jump to weapon like warhelm, but when the weapon hits something it instead returns to you and pulls the enemy in and it's actually a trident and water themed. This is just an example. Don't make this yet just plan it out. 
+My goal is to have less discrete unit types, units will start off as peasants and evolve over levels into a role. You can follow your peasant become a powerful mage. This will also need a much larger wardrobe and weapon sprite pool. I want wooden swords, or crude knight armour, then slightly better knight armour, then a good iron armour, then maybe a legendary iron armour or dragon scale knight armour. It would be a web not every thing needs its own tree with the same number of leaves (art), there can be overlap. Tell me if you get what I mean."
+
+The lead's reading and calls:
+- "protect range" = the Paladin's Consecrate holy ring (105 / 140 across tiers, the big faint ring in the rats film;
+  Guard never fires there, he has no friends). Made smaller. Pinned in Riffle in case he meant Guard's reach.
+- "spike trail when they charge" = the Bone King's last-phase lance, which leaves a wall of bone along its line
+  (round 8 design: a temporary wall). The spike rows are his other attack. Both go into the overhaul.
+- Telegraphs: "I might" = a study, not a switch-over. Animation-led wind-ups and quieter floor marks behind switches,
+  the old look stays the default until the designer picks.
+- Unit creator: plan only, nothing built.
+Four Opus lanes: fixes22 (zoom, boss bars, dead stay dark, holy ring, head shadow, archer skeleton jaw), king22 (Bone
+King overhaul), tell22 (telegraph study), creator22 (plan doc only).
