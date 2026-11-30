@@ -1778,3 +1778,11 @@ Maybe having schools of "magic" would be nice aswell to help categorize and keep
 
 There are multiple"
 (The message seems cut off after "There are multiple"; asked for the rest before the second plan pass.)
+The rest, word for word: "There are multiple levels to it. Magic for magic wielders, fighting styles, sharp vs blunt weapons, fast vs slow, aoe vs single target, etc. 
+
+Elemental would be its own school and you can focus on a magic type more. Radiant/blessing magic is another, then necromancy/dark as another, occultist magic/demonic, spirit/shaman magic, illusion magic, and so on"
+
+The lead: second plan pass, lane creator22b (plan only). Schools are the designer's list, Elemental being ONE school with
+elements inside it to focus on (not each element a school, which the lead had suggested). Categories have several layers:
+magic schools for casters, fighting styles, and weapon traits (sharp/blunt, fast/slow, area/single). The lead leans to a
+flat triangle (knight, rogue, mage corners) over a 3D web, put to the designer as a question.
