@@ -161,8 +161,9 @@ function framing(run) {
 function dropHide(run) {
   const s = run.show, w = run.world;
   if (!s.drop || s.vt >= s.introT + 0.05) return;
-  s.dropKept = w.units; s.dropVr = [];
-  w.units = w.units.filter((u) => { const t = s.drop.get(u); return t == null || s.vt >= t; });
+  const hid = new Set(w.units.filter((u) => { const t = s.drop.get(u); return t != null && s.vt < t; })); // (round 21, lead: swap the list only while someone is hidden)
+  s.dropVr = [];
+  if (hid.size) { s.dropKept = w.units; s.dropHid = hid; w.units = w.units.filter((u) => !hid.has(u)); }
   for (const u of w.units) {
     const t = s.drop.get(u); if (t == null) continue;
     const f = (s.vt - t) / 0.22; if (f >= 1) continue;
@@ -170,9 +171,14 @@ function dropHide(run) {
   }
 }
 function dropBack(run) {
-  const s = run.show; if (!s.dropKept) return;
-  run.world.units = s.dropKept; s.dropKept = null;
-  for (const [u, vr] of s.dropVr) u.vr = vr; s.dropVr = null;
+  const s = run.show;
+  if (s.dropVr) { for (const [u, vr] of s.dropVr) u.vr = vr; s.dropVr = null; }
+  if (!s.dropKept) return;
+  // (round 21, lead: keep what changed in the shown list meanwhile: units added or removed while some were hidden were
+  // lost before, so a fight that spawns (the Sand Wurm's body) didn't replay its seed)
+  const cur = run.world.units, inCur = new Set(cur), kept = new Set(s.dropKept);
+  run.world.units = s.dropKept.filter((u) => s.dropHid.has(u) || inCur.has(u)).concat(cur.filter((u) => !kept.has(u)));
+  s.dropKept = null; s.dropHid = null;
 }
 
 // ---------------------------------------------------------------- what's drawn over the room

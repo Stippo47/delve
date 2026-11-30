@@ -34,7 +34,7 @@ setTimeout(() => { console.error('film.mjs: took too long'); kill(); process.exi
 const ctx = await edge.browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: dpr });
 const page = await ctx.newPage();
 const errors = []; page.on('pageerror', (e) => errors.push(String(e)));
-const q = `video=1${opt('card') ? '&card=' + opt('card') : ''}${opt('labels') ? '&labels=' + opt('labels') : ''}`;
+const q = `video=1${opt('card') ? '&card=' + opt('card') : ''}${opt('labels') ? '&labels=' + opt('labels') : ''}${opt('q') ? '&' + opt('q') : ''}`; // (round 21, lead: --q passes extra page switches)
 for (let i = 0; ; i++) {
   try { if (i) await page.reload(); else await page.goto(`http://localhost:${port}/?${q}`); await page.waitForFunction(() => window.GAME && GAME.ready, null, { timeout: 30000, polling: 200 }); break; }
   catch (e) { if (i >= 4) throw e; }
