@@ -92,7 +92,7 @@ const R = {
   death_big: { t: 0.75, hp: 60, takes: [L('rp:NPC/ogre/ogre1', { s: 'k:impactSoft_heavy_001', at: 0.3, g: 0.8 }), L('rp:NPC/ogre/ogre3', { s: 'k:impactSoft_heavy_003', at: 0.32, g: 0.8 }), L({ s: 'oc:troll_02', t: 0.6 }, { s: 'k:impactSoft_heavy_004', at: 0.34, g: 0.8 })] },
   death_bone: { t: 0.6, hp: 200, takes: [{ s: 'f:202091', ss: 0.74, t: 0.6 }, { s: 'f:202091', ss: 1.77, t: 0.6 }, { s: 'f:188034', t: 0.6 }, L({ s: 'f:381859', ss: 0.33 }, { s: 'k:impactWood_light_002', at: 0.1, g: 0.7 })] },
   death_slime: { t: 0.45, hp: 100, takes: [{ s: 'f:751340' }, L('rp:NPC/slime/slime9', { s: 'f:445117', at: 0.05, g: 0.7 }), L('rp:NPC/slime/slime10', { s: 'f:445109', at: 0.04, g: 0.7 })] },
-  death_rat: { t: 0.3, hp: 400, takes: [{ s: 'f:445958', t: 0.3 }, { s: 'f:468442' }, { s: 'f:288941', ss: 0.24, t: 0.3 }, { s: 'f:288941', ss: 0.52, t: 0.3 }] },
+  death_rat: { t: 0.3, hp: 400, takes: [{ s: 'f:536753', ss: 0.1, t: 0.3 }, { s: 'f:536753', ss: 0.49, t: 0.22 }, { s: 'f:536753', ss: 0.79, t: 0.25 }, { s: 'f:288941', ss: 0.24, t: 0.3 }, { s: 'f:288941', ss: 0.52, t: 0.3 }] }, // real rats (round 21: the cartoon squeaks read as synthetic)
   death_ghost: { t: 1.0, hp: 200, fade: 0.5, takes: [{ s: 'rp:NPC/shade/shade1', t: 1.0 }, { s: 'rp:NPC/shade/shade5', t: 1.0 }, { s: 'rp:NPC/shade/shade9', t: 1.0 }] },
   death_scale: { t: 0.5, hp: 150, takes: [L({ s: 'oc:spit_01' }, { s: 'f:82027', at: 0.18, g: 0.7 }), L({ s: 'oc:spit_02' }, { s: 'f:447922', at: 0.2, g: 0.6 }), L({ s: 'oc:bug_02', t: 0.4 }, { s: 'f:82027', at: 0.2, g: 0.7 })] },
   death_boss: { t: 3.0, hp: 30, fade: 0.5, takes: [L({ s: 'f:442964', t: 3.0 }, { s: 'f:182429', at: 0.6, g: 0.7 })] },
@@ -105,7 +105,7 @@ const R = {
   crash: { t: 1.3, hp: 35, fade: 0.55, takes: [L({ s: 'f:522099' }, { s: 'ob:cannon_02', g: 0.7 }), L({ s: 'f:182429', t: 1.3 }, { s: 'or:stones_02', at: 0.1, g: 0.7 })] },
   inhale: { t: 1.0, hp: 120, fade: 0.3, takes: [{ s: 'oc:breath', r: 0.8, t: 1.0 }] },
   warcry: { t: 0.9, hp: 150, fade: 0.35, takes: [{ s: 'f:521830', t: 0.9 }, { s: 'f:521832', t: 0.9 }, { s: 'f:521831', t: 0.9 }] },
-  strike: { t: 0.6, hp: 40, fade: 0.5, takes: [L('k:impactPunch_heavy_002', { s: 'ob:cannon_01', g: 0.7, t: 0.6 }), L('k:impactPunch_heavy_004', { s: 'ob:cannon_03', g: 0.7, t: 0.6 })] },
+  strike: { t: 0.4, hp: 60, fade: 0.5, takes: [L('k:impactPunch_heavy_002', { s: 'k:impactMining_001', g: 0.7 }), L('k:impactPunch_heavy_004', { s: 'k:impactMining_003', g: 0.7 }), L('k:impactPunch_heavy_000', { s: 'f:385938', g: 0.6, t: 0.35 })] }, // a crunching thump (plays often: no boom)
   // heals and holy light, statuses that are physical
   heal: { t: 0.6, hp: 300, fade: 0.5, takes: [{ s: 'f:562292', t: 0.6 }, { s: 'f:876169', t: 0.6 }] },
   mend: { t: 0.5, hp: 400, fade: 0.5, takes: [{ s: 'f:562292', t: 0.5, r: 1.1 }, { s: 'f:545238', t: 0.5 }, { s: 'f:876169', ss: 0.3, t: 0.5, r: 1.06 }] },

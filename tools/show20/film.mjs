@@ -13,6 +13,7 @@
 //        [--sound] (round 20, lane sound20: the game's own sound rendered offline in this page and mixed in, with a music
 //        bed: tools/sound20/film-audio.js) [--music <music/ name> | auto | game | none] [--sting <music/ name> | auto | none]
 //        [--musicvol 0.3] (docs/MUSIC.md lists the tracks and the credit line each needs)
+//        [--sfx synth] (round 21, lane sound21: the old made-up sounds instead of the recorded ones, for before/after)
 // Needs `node tools/serve.mjs <port>` running. The fight is stepped 1/60 s at a time, drawn or not, so a seed replays.
 // The search runs in the same headless Edge that films: Node's trig differs from the browser's in the last digit and a
 // fight is chaotic, so a Node seed doesn't replay in a browser (tools/show20/probe.mjs shows where they part).
@@ -40,7 +41,7 @@ setTimeout(() => { console.error('film.mjs: took too long'); kill(); process.exi
 const ctx = await edge.browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: dpr });
 const page = await ctx.newPage();
 const errors = []; page.on('pageerror', (e) => errors.push(String(e)));
-const q = `video=1${opt('card') ? '&card=' + opt('card') : ''}${opt('labels') ? '&labels=' + opt('labels') : ''}`;
+const q = `video=1${opt('card') ? '&card=' + opt('card') : ''}${opt('labels') ? '&labels=' + opt('labels') : ''}${opt('sfx') ? '&sfx=' + opt('sfx') : ''}`; // (round 21, lane sound21: --sfx synth films with the old made-up sounds)
 for (let i = 0; ; i++) {
   try { if (i) await page.reload(); else await page.goto(`http://localhost:${port}/?${q}`); await page.waitForFunction(() => window.GAME && GAME.ready, null, { timeout: 30000, polling: 200 }); break; }
   catch (e) { if (i >= 4) throw e; }
