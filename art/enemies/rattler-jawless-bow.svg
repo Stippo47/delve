@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">
-  <!-- Round 4: the lower jaw is back, as its own bone below the skull with a dark gap between; the bow claw is turned along the bow's grip | was: SKELETON round 3 "Rattler, no jaw" (bow): no lower jaw, upper teeth hang free. Parts in draw order: #arm-l (recurve bow, string, bow claw), #arm-r (arrow + drawing claw; the game pulls this back and should move the string middle (100,153) with it), #body (skull + shoulder balls). Bow and arrow are drawn before the body, so the limbs run behind the shoulders. Facing = DOWN (+y), centre (100,100). -->
+  <!-- Round 22 (lane fixes22; the designer: "Take away the bottom jaw from the bow skeleton"): the lower jaw and its teeth are no longer drawn (their shapes are left in defs). | Round 4: the lower jaw is back, as its own bone below the skull with a dark gap between; the bow claw is turned along the bow's grip | was: SKELETON round 3 "Rattler, no jaw" (bow): no lower jaw, upper teeth hang free. Parts in draw order: #arm-l (recurve bow, string, bow claw), #arm-r (arrow + drawing claw; the game pulls this back and should move the string middle (100,153) with it), #body (skull + shoulder balls). Bow and arrow are drawn before the body, so the limbs run behind the shoulders. Facing = DOWN (+y), centre (100,100). -->
   <defs>
     <linearGradient id="shX" x1="70" y1="0" x2="160" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4A3220" stop-opacity="0"/><stop offset="1" stop-color="#4A3220" stop-opacity="0.34"/></linearGradient>
     <linearGradient id="gSkull" x1="52" y1="40" x2="150" y2="70" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FCF6E4"/><stop offset="0.5" stop-color="#F0E2BE"/><stop offset="1" stop-color="#D6C096"/></linearGradient>
@@ -42,13 +42,11 @@
     <path id="ltooth3" d="M 115.9 146.5 L 116.1 146.5 A 3 3 0 0 1 119.1 149.5 L 119.1 151 A 3 3 0 0 1 116.1 154 L 115.9 154 A 3 3 0 0 1 112.9 151 L 112.9 149.5 A 3 3 0 0 1 115.9 146.5 Z"/>
     <path id="shaft" d="M 99.75 162 L 100.25 162 A 2 2 0 0 1 102.25 164 L 102.25 190 A 2 2 0 0 1 100.25 192 L 99.75 192 A 2 2 0 0 1 97.75 190 L 97.75 164 A 2 2 0 0 1 99.75 162 Z"/>
     <path id="arrowhead" d="M100 203 L91.5 189 C93 186.5 96 186 100 187.5 C104 186 107 186.5 108.5 189 Z"/>
-    <clipPath id="under-arrowhead"><use href="#string"/><use href="#bow-tip-l"/><use href="#bow-tip-r"/><use href="#bow"/><use href="#fist-l-f0"/><use href="#fist-l-f1"/><use href="#fist-l-f2"/><use href="#fist-l-f3"/><use href="#fist-l-palm"/><use href="#ball-l"/><use href="#ball-r"/><use href="#tooth0"/><use href="#tooth1"/><use href="#tooth2"/><use href="#tooth3"/><use href="#tooth4"/><use href="#skull"/><use href="#jaw"/><use href="#ltooth0"/><use href="#ltooth1"/><use href="#ltooth2"/><use href="#ltooth3"/><use href="#shaft"/></clipPath>
     <path id="fist-r-f0" d="M 103.16 157.48 L 106.67 157.48 A 1.95 1.95 0 0 1 108.62 159.43 L 108.62 159.59 A 1.95 1.95 0 0 1 106.67 161.54 L 103.16 161.54 A 1.95 1.95 0 0 1 101.21 159.59 L 101.21 159.43 A 1.95 1.95 0 0 1 103.16 157.48 Z"/>
     <path id="fist-r-f1" d="M 103.16 162.48 L 106.67 162.48 A 1.95 1.95 0 0 1 108.62 164.43 L 108.62 164.58 A 1.95 1.95 0 0 1 106.67 166.53 L 103.16 166.53 A 1.95 1.95 0 0 1 101.21 164.58 L 101.21 164.43 A 1.95 1.95 0 0 1 103.16 162.48 Z"/>
     <path id="fist-r-f2" d="M 103.16 167.47 L 106.67 167.47 A 1.95 1.95 0 0 1 108.62 169.42 L 108.62 169.57 A 1.95 1.95 0 0 1 106.67 171.52 L 103.16 171.52 A 1.95 1.95 0 0 1 101.21 169.57 L 101.21 169.42 A 1.95 1.95 0 0 1 103.16 167.47 Z"/>
     <path id="fist-r-f3" d="M 103.16 172.46 L 106.67 172.46 A 1.95 1.95 0 0 1 108.62 174.41 L 108.62 174.57 A 1.95 1.95 0 0 1 106.67 176.52 L 103.16 176.52 A 1.95 1.95 0 0 1 101.21 174.57 L 101.21 174.41 A 1.95 1.95 0 0 1 103.16 172.46 Z"/>
     <path id="fist-r-palm" d="M 97.62 156.86 L 99.57 156.86 A 5.07 5.07 0 0 1 104.64 161.93 L 104.64 172.07 A 5.07 5.07 0 0 1 99.57 177.14 L 97.62 177.14 A 5.07 5.07 0 0 1 92.55 172.07 L 92.55 161.93 A 5.07 5.07 0 0 1 97.62 156.86 Z"/>
-    <clipPath id="under-fist-r-palm"><use href="#string"/><use href="#bow-tip-l"/><use href="#bow-tip-r"/><use href="#bow"/><use href="#fist-l-f0"/><use href="#fist-l-f1"/><use href="#fist-l-f2"/><use href="#fist-l-f3"/><use href="#fist-l-palm"/><use href="#ball-l"/><use href="#ball-r"/><use href="#tooth0"/><use href="#tooth1"/><use href="#tooth2"/><use href="#tooth3"/><use href="#tooth4"/><use href="#skull"/><use href="#jaw"/><use href="#ltooth0"/><use href="#ltooth1"/><use href="#ltooth2"/><use href="#ltooth3"/><use href="#shaft"/><use href="#arrowhead"/><use href="#fist-r-f0"/><use href="#fist-r-f1"/><use href="#fist-r-f2"/><use href="#fist-r-f3"/></clipPath>
   </defs>
   <g id="sprite">
     <g id="arm-l" data-pivot="40 110">
@@ -87,13 +85,6 @@
       <use href="#skull" fill="url(#gSkull)"/>
       <g clip-path="url(#skull-c)"><rect x="40" y="30" width="120" height="140" fill="url(#gDome)"/><path d="M69 108 C71 102.5 89 101.5 92 106.5 C94.5 112.5 89.5 121 81 121 C72.5 121 66.5 114 69 108 Z" fill="url(#gSock)"/><path d="M 131 108 C 129 102.5 111 101.5 108 106.5 C 105.5 112.5 110.5 121 119 121 C 127.5 121 133.5 114 131 108 Z" fill="url(#gSock)"/><path d="M 100 119 C 102.5 122.5 105.5 126 106 129 C 106.5 132 104 133 102.2 131.6 L 100 130 L 97.8 131.6 C 96 133 93.5 132 94 129 C 94.5 126 97.5 122.5 100 119 Z" fill="url(#gSock)"/></g>
       <use href="#skull" fill="url(#shX)"/>
-      <g clip-path="url(#under-jaw)"><use href="#jaw" fill="#2B2230" opacity="0.3" transform="translate(0 4)"/></g>
-      <use href="#jaw" fill="url(#gBone)"/>
-      <use href="#jaw" fill="url(#shX)"/>
-      <use href="#ltooth0" fill="#FFF8E6"/>
-      <use href="#ltooth1" fill="#FFF8E6"/>
-      <use href="#ltooth2" fill="#FFF8E6"/>
-      <use href="#ltooth3" fill="#FFF8E6"/>
     </g>
     <g id="arm-r" data-pivot="160 110">
       <use href="#shaft" fill="url(#gWood)"/>

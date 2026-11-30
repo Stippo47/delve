@@ -5,7 +5,7 @@
 <defs>
 
 <radialGradient id="gHand" cx="0.38" cy="0.35" r="0.75"><stop offset="0" stop-color="#f1cfaf"/><stop offset="1" stop-color="#d5a17e"/></radialGradient>
-<linearGradient id="gFace" x1="0" y1="95" x2="0" y2="153" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#a6725f"/><stop offset="0.2" stop-color="#d09e7e"/><stop offset="0.45" stop-color="#eac29e"/><stop offset="0.85" stop-color="#ecc6a3"/><stop offset="1" stop-color="#ddb08f"/></linearGradient>
+<linearGradient id="gFace" x1="0" y1="95" x2="0" y2="153" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#d09e7e"/><stop offset="0.2" stop-color="#ddb08f"/><stop offset="0.45" stop-color="#eac29e"/><stop offset="0.85" stop-color="#ecc6a3"/><stop offset="1" stop-color="#ddb08f"/></linearGradient>
 <linearGradient id="gFS" x1="100" y1="0" x2="156" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7d4c39" stop-opacity="0"/><stop offset="1" stop-color="#7d4c39" stop-opacity="0.28"/></linearGradient>
 <linearGradient id="sR1" x1="0.3" y1="0" x2="1" y2="0.15"><stop offset="0" stop-color="#170f26" stop-opacity="0"/><stop offset="1" stop-color="#170f26" stop-opacity="0.22"/></linearGradient>
 <linearGradient id="sR" x1="0.3" y1="0" x2="1" y2="0.15"><stop offset="0" stop-color="#170f26" stop-opacity="0"/><stop offset="1" stop-color="#170f26" stop-opacity="0.32"/></linearGradient>
