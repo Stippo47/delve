@@ -27,6 +27,20 @@
       ],
       "parts": [
         {
+          "id": "all-now",
+          "title": "Everything together",
+          "text": "Rats and Paladin with the new sounds, the new opening and ending, and hurt rats darkening. Tap the sound to hear it.",
+          "videos": [
+            "../../../docs/clips/sound21/rats-paladin-now.mp4"
+          ],
+          "audio": [
+            {
+              "src": "../../../docs/clips/sound21/audio/rats-paladin-now.m4a",
+              "label": "Rats and Paladin, now"
+            }
+          ]
+        },
+        {
           "id": "reel-new",
           "title": "Sound reel: new",
           "text": "Blows, shields, swings, arrows, spells, deaths, boulder and roar, one row at a time.",
