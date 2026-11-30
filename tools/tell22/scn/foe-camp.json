@@ -1,0 +1,57 @@
+{
+ "id": "foe-camp",
+ "q": "Round 22 telegraph study: three heroes against a bandit camp (brutes, a great-axe, spears, cutthroats).",
+ "arena": "wildwood",
+ "size": [
+  1280,
+  960
+ ],
+ "blue": [
+  {
+   "k": "oldguard",
+   "n": 1,
+   "tier": 2
+  },
+  {
+   "k": "dame",
+   "n": 1,
+   "tier": 2
+  },
+  {
+   "k": "huntress",
+   "n": 1,
+   "tier": 2
+  }
+ ],
+ "red": [
+  {
+   "k": "banditBrute",
+   "n": 2,
+   "rank": 1
+  },
+  {
+   "k": "banditGreat",
+   "n": 2,
+   "rank": 1
+  },
+  {
+   "k": "bandit",
+   "n": 3,
+   "rank": 0
+  },
+  {
+   "k": "banditSpear",
+   "n": 3,
+   "rank": 0
+  },
+  {
+   "k": "orc",
+   "n": 2,
+   "rank": 0
+  }
+ ],
+ "form": {
+  "blue": "far",
+  "red": "far"
+ }
+}

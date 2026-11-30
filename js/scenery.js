@@ -3,6 +3,7 @@
 // (throne, graves), the danger-zone telegraphs, and the light/fog mood over the room. render.js calls in here.
 // The look is the game's: warm, chunky, one heavy ink outline (OUTLINE), soft gradients lit from the left.
 import { hideZone } from './clarity.js'; // (round 21, lane clarity21)
+import { TELL, drawSoftZone } from './tells.js'; // (round 22, lane tell22: the telegraph study, ?tell=)
 import { INK, TAU, clamp, OUTLINES, OLCOL, inkFor } from './util.js'; // (round 19, lane looks19: OLCOL, inkFor)
 import { OUTLINE, view } from './render.js';
 import { paintRoom, drawBlock, envVoid, envFogK } from './env.js';
@@ -358,6 +359,7 @@ export function drawDanger(ctx, w) {
   for (const z of w.danger) {
     if (z.unseen || hideZone(z, w)) continue; // (lane B, bosses3: a zone the boss draws itself: the Winter Queen's storm) (round 21, lane clarity21: hideZone, a swarm's pounce circles in a crowd)
     const col = z.col || ZONE_COL[z.kind] || '#E0604B'; // (lane B, bosses3: z.col: a zone in the boss's own colour)
+    if (TELL.on) { drawSoftZone(ctx, z, w, col, (k) => zonePath(ctx, z, k)); continue; } // (round 22, lane tell22: the quiet marks, tells.js)
     if (z.t > 0) {
       const k = clamp(z.age / (z.max || 1), 0, 1);
       ctx.globalAlpha = 0.16; ctx.fillStyle = col; zonePath(ctx, z, 1); ctx.fill('evenodd');
