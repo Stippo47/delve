@@ -129,3 +129,35 @@ screen shake is random); all 32 are byte-identical on this branch.
 **Per-frame cost** (tools/calm22/cost.mjs: the busy stretch, 300 frames drawn 4 times each at 360 x 640 x3, headless
 Edge on the PC): today 20.1 ms, lighter 19.5, calm 18.9, quiet 18.3. Never more than today: fewer things are drawn, and
 the sorting is one pass over the particle list.
+
+**A boss fight, to check the big moves keep their look:** bone-king, seed 4015, today and calm (`boss-before.mp4`,
+`boss-calm-2.mp4`, 116 s, both "replays exactly"). The Bone King, his lantern, his danger marks, his spikes and the
+skeletons look the same at both; there is little particle clutter in that fight to begin with.
+
+## Step 4: checks
+- `node --check` on every js file: all pass.
+- `node tools/preview-check.mjs`: 0 / 0 / 0.
+- `node tools/battles.mjs`: 538 battles, 0 problems, 8 ran out of time.
+- Every film reports "replays exactly", no page errors; off is byte-identical (above).
+
+## For each thing the designer asked
+- "I want to see what all the special effects would look like if they were transparent at different levels (50%, 80%, 30%...)": done by fxa22 (`?fxa=`), left in the code, unused.
+- "Effects as in explosions, particle effects from statuses, snow trails from the ice spike etc. not everything. Projectiles and slashes should probably stay visible as well as rays and lightning.": calm uses the same split. Only explosions and bursts, particles (status ones too), snow trails and after-images get fewer. Shots, slashes, rays and lightning are untouched (close clips, every second: the fire wall, chain, bolts, shards and the fireball in flight are the same at all four levels).
+- "It looks busy but the transparency doesn't fix it. Actually looks quite bad at low transparency.": nothing is see-through. There is less of it, drawn solid as today. Clearest in `calm-2-close.mp4` against `before-close.mp4` at 0 s (film 32.0) and 0.8 s (32.4), and `look/before-c32.0.png` against `look/calm-2-c32.0.png`.
+
+## Open calls I made
+- **My pick: 2, calm.** Fire still reads as fire everywhere, burning bodies still burn, and the fighters show through at the worst moments.
+  Lighter (1) still buries the tanks when a fireball lands on them. Quiet (3) draws no ring when a burn bursts, so the burst itself is easy to miss (the word "SCORCH" and the damage still show).
+- **The fire puddle and the other spell patches are not trimmed:** they show where it is dangerous, and the designer named the puddle as an effect only for the see-through study. Their standing licks could be fewer; one line in puddles.js if wanted.
+- **The burn bursting is the biggest cause, and it is a sim rule** (burn fills, bursts, fills again every ~0.75 s in the fire wall). Calm only draws it smaller and fewer; how often it happens is balance, not touched.
+- **Cast flashes (1.4 s) and Rally Cry's arcs are left as they are:** they say what is coming.
+- **Particles are sorted by how many are born at once** (a lick alone is a body's dribble, a crowd of them is a burst). A boss's own particle bursts are thinned like any other (its own drawn looks, its danger marks and strikes are not).
+
+## Try it
+`?calm=1`, `?calm=2`, `?calm=3` (off with no switch). Works with `?video=1` films: `node tools/show21/film.mjs <scenario> --seed N --q calm=2`.
+
+## Files
+- New, loaded by the game: **js/calm.js** (add to the service-worker list).
+- Changed (marked lines): js/render.js, js/fx.js, js/fxkit.js, js/fx-melee.js.
+- Tools: tools/calm22/count.mjs (what is on screen, per frame), sum.mjs (per second), cost.mjs (drawing time).
+- Deck draft: tools/riffle/decks/r22-calm22.json (not sent).
