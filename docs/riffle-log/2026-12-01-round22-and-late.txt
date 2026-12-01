@@ -1,0 +1,637 @@
+
+delve / art / art-round11: "Art round 11: your notes, and picks"
+  picks (Your picks, in the game): GO, picked: Ghost A, tail 1, Ghost B, tail 1, Elder Ent, face B, Frost spirit, Troll, head B, Ent, face B
+  moving (Cobra, spirits, gaper): GOOD
+      "Gapers hands more forward 
+The entire top end of the trolls arm should be dark. Not just a line. 
+
+Try the spirits where there is 1 outline around the entire thing. Tail not separated. 
+
+Cobra head moving more. More over the middle."
+  wolves (Wolves: heads, bodies): GOOD
+      "The paws under look good but let’s just go with no paws for now"
+  boar (Boar: without the mane): GOOD
+      comment on picture img/art-round11-boar.jpg: "A without hoofs "
+  fixes-wild (Wildwood and Sewers): GO, picked: Axe bandit, Knife bandit, Sword bandit, Bandit brute, Bandit Chief, Orc, Dire wolf, less spiky
+      item bandit-daggers (Knife bandit): "Move not to base of the loose ends"
+      item bandit-sword (Sword bandit): "Make the colours the same as before just with this sharp cut "
+  croc (Croc: the axes): GOOD
+      "Have the sharp part of the axe aim inwards flipped"
+  fixes-cold (Frost, Spire and Dunes): GO, picked: Yeti, Seraph, Goblin Chieftain
+      item frost-icicle-wraith (Icicle wraith): "Meh don’t mesh well "
+      item frost-yeti (Yeti): "Fatter nose"
+      item frost-ice-slime (Ice slime): "Hmm. Show me all of the slimes. 
+Try the ice texture on the square slime base, and the normal slimes on this circular base "
+      item spire-herald-light (Herald of Light): "Not quite it. Something is off. Try bangs again. 
+Move hand back but move spear forwards instead a bit. 
+
+I also want both to wear gauntlets, just make them look better"
+      item spire-herald-fallen (Fallen Herald): "Same "
+      item dunes-serpent-coil (Serpent segment): "No wrong. There are 2 different diamond shapes on the head segment. Make them all the same."
+      item dunes-sand-serpent (Sand serpent, whole): "I want each segment to be the same size. Add a tail segment that has it taper off. 
+Show with and without each segment having its own outline. 
+Have an each segment chained back to front. Not stacked near the head. Is always laying down. Moving like the centipedes from florr.io for reference. Just in bursts and in a slither motion "
+  mummy (Mummy: the last one): GOOD
+      comment on picture img/art-round11-mummy.jpg: "C and 
+A but with hands no arms, and remove that thing hanging in the front. 
+2 variants. 
+
+Also show me 1 with a glowing eye in the middle of opening "
+  fixes-foundry (The Foundry): GO, picked: Bomb bot, Flame turret, Laser turret, Foundry smith, Saw blade
+      item foundry-bomb-bot (Bomb bot): "Don’t like fuse. Match the burn star from the grenadier 
+Make feet longer and centered."
+      item foundry-smith (Foundry smith): "Give him good looking glove"
+      item foundry-tesla-coil (Tesla coil): "Top should still be circular "
+  bandit-torch (Torch bandit): GOOD
+      comment on picture img/art-round11-bandit-torch.jpg: "B is good for a peasant (a part of the mob) 
+
+C is good for these guys if the bandana was in right 
+Their right arm should also be held below (I’m noticing this problem with a lot of entities btw) 
+Different soot style "
+  bandit-greatsword (Greatsword bandit): GOOD
+      "A. 
+Is that not already used somewhere else though? 
+
+Try the hair again but done better"
+  bandit-spear (Spear bandit): GOOD
+      comment on picture img/art-round11-bandit-spear.jpg: "Kettle bell hat is good but done better. Maybe tilted up a bit 
+Straw hat looks very bad btw "
+  bandit-poacher (Poacher): GOOD
+      comment on picture img/art-round11-bandit-poacher.jpg: "B but better hood design. 
+
+Keep the antlers from A. I like em"
+  spire-fallen-angel (Fallen angel): GOOD
+      comment on picture img/art-round11-spire-fallen-angel.jpg: "A is cool. Blind fold goes too far out though. Also maybe use old wings. 
+Use the different Angel head shape "
+  golem-bodies (Golem: four more): GOOD
+      comment on picture img/art-round11-golem-bodies.jpg: "4 more (btw keep all of these they are good. )"
+  gilded-golems (Gilded golem: no mask): GOOD
+      comment on picture img/art-round11-gilded-golems.jpg: "I like all 3. Make them gold caps actually hug the edges though. And maybe extend a bit more out to give it a lip/depth"
+  sproutling (Sproutling: the original): GOOD
+      comment on picture img/art-round11-sproutling.jpg: "B. Also remove the seed pot and it’s stem from the top of it "
+  dart-trap (Dart trap: its eye): DECENT
+      comment on picture img/art-round11-dart-trap.jpg: "All look good but I meant the black opening at the bottom. (Btw if the arrows are supposed to be in the black hold, they aren’t. "
+  automaton-visors (Automaton: visors): GOOD
+      comment on picture img/art-round11-automaton-visors.jpg: "B. Move the middle ridge up so it doesn’t cover the eye. Also make eye like 50% bigger.
+Maybe instead of an orange outline do a darker grey. 
+Grill is also good. Middle ridge moved up though too. 
+Scowl is too sharp and narrow "
+  automaton-keys (Automaton: keys): DECENT
+      "Try more of this shape. 
+
+Will need 2 variations, flat and up and down so we can show it animating as if it’s twisting."
+      pictures: answers/img/mwsebpzt-1g-y3c63n.jpg
+      comment on picture img/art-round11-automaton-keys.jpg: "Use more of the before shape."
+  crawler-visors (Chain crawler: visor): GOOD
+      comment on picture img/art-round11-crawler-visors.jpg: "Do B. Remove ridge. Make 3 eyes in an upside down triangle. Maybe with lines running into the center making a y shape "
+  repair-drone (Repair drone: its front): DECENT
+      comment on picture img/art-round11-repair-drone.jpg: "A and b don’t match style. Don’t like the eye. Eye also overlaps with cross slightly. 
+On the previous drone remove the torch and put the claw in the middle and straight. 
+That can be 1 of the variations. Do 2 more"
+  steam-turret (Steam turret: barrel): DECENT
+      "Try all also without a hole showing"
+      comment on picture img/art-round11-steam-turret.jpg: "Barrel should be above tank try all again. 
+Make kettle spout hole bigger. 
+Make twin pipes shiny like long pipe. 
+Try long pipe like 2x as wide"
+  mortar (Mortar: straight up): GOOD
+      comment on picture img/art-round11-mortar.jpg: "Make 3 variations off C its overall the best shape and size. Aswell as changing base styles."
+  bee (Bee, from the wasp): DECENT
+      comment on picture img/art-round11-bee.jpg: "Remove eyes. 
+Try c with bigger cogs that interconnect with each other. 
+Try a different wing style too. 3 variations. 1 like a dragon flies/ stained glass style."
+  hive (A hive): DECENT
+      comment on picture img/art-round11-hive.jpg: "Try again. Not a fan of any of them too much "
+  gilded-seraph (Gilded Seraph: her head): GOOD
+      comment on picture img/art-round11-gilded-seraph.jpg: "B but bigger. Maybe 2 rings. Try 3 styles. Stacked, crossed (both at a slight tilt from each other), then 1 other "
+  pit-lord (Pit Lord: face and tail): DECENT
+      "You know the base demon look. Its mouth looks a bit like an eye and I thought that’s what it was and the illusion looked good. Try 4 variants with an eye in that position like the demon in different styles. 
+
+Don’t like any of them too tails, which should be straight back btw."
+  enchantress (The Enchantress): GOOD
+      comment on picture img/art-round11-enchantress.jpg: "I like A the most but I like the idea of her holding a fan (which doesnt look good on B try it again). 
+Also make face less shadowed "
+  succubus (The Succubus): PROBLEM
+      comment on picture img/art-round11-succubus.jpg: "Try again. Don’t like quality. Good style as a shape. Implementation not so much. 
+
+Try A again better quality and in 3 variants like changing hair. 
+This should be obvious. No face split "
+  DECK: done (30 of 30 answered)
+  Their phone tidied this deck away into Archived, three days after Deck's done.
+
+delve / art / icons-r14: "Icons: pick a style"
+  style (Icons: pick a style): GO, picked: A · Painted emblem, C · Scene medallion
+      item a (A · Painted emblem): "A as stats. Maybe B 
+And A and C are tied for abilities. 
+A as cooldown abilities. 
+
+I don’t like trinkets. I feel like they should not. A and C are good don’t like their container I think. Try trinkets again 
+
+
+For the abilities that I like more on A: 
+Shield bash. Sanctuary tied. Wolf call. Don’t like either raise dead or chain lightning. Everything else I think C is better. But I like the square borders more"
+      item c (C · Scene medallion): "Back stab should show the goblins nose forwards so it looks like they are facing us. 
+Barrage should have fletching. 
+Idk if this is on purpose but the slash on whirl is tapered "
+  style-a (Style A · Painted emblem): GO, picked: At real size on the phone
+      item a-real (At real size on the phone): "Yeah I like As stats. Don’t like the trinkets. Maybe just no container?
+
+Overall looks good"
+  style-b (Style B · Bold glyph): IDK
+  style-c (Style C · Scene medallion): IDK
+      item c-real (At real size on the phone): "Yeah the abilities are a bit harder to read when small but I like them "
+  stats (Stats beside a number): GO, picked: A · Painted emblem
+  DECK: done (5 of 5 answered)
+  Their phone tidied this deck away into Archived, three days after Deck's done.
+
+delve / art / r19-melee: "Round 19: melee heroes, outlines"
+  melee (Melee heroes, your notes): not swiped yet. On its parts:
+      part oldguard (Old Guard): GOOD
+      part dame (Dame): GOOD
+      part griffon (Griffon): GOOD, "Wings on his sprite should hide when an ability is using the wings."
+      part bulwark (Bulwark): DECENT, "The attacks on this patch are weird, very small. Instead of changing the animations to make more sense you just make the attack slash follow the small animation. (Which for spear hero’s should have the spear pointing inwards so it’s so what I front of them. Also pulled into their side more). The slams are also pretty small looking. "
+      part warhelm (Warhelm): DECENT, "He should jump to his hammer. It should stay there "
+      part bearskin (Bearskin): DECENT
+      comment on film img/r19-melee-bearskin-bearRoar3.mp4 in part bearskin (Bearskin): "Don’t like claw slashes. Range of slashes is short. Maybe could use a short wind up before the bite "
+      comment on film img/r19-melee-bearskin-hibernate.mp4 in part bearskin (Bearskin): "Don’t like the flattening when sleeping "
+      comment on film img/r19-melee-bearskin-maul.mp4 in part bearskin (Bearskin): "Don’t like the squish on the skeleton. Or the clubs attack animation really on the basic swing "
+      comment on film img/r19-melee-haymaker-attack.mp4 in part haymaker (Haymaker): "Stab slashes are quite slanted "
+      comment on film img/r19-melee-haymaker-forkCharge.mp4 in part haymaker (Haymaker): "Need rolling texture for hay bail but just along 1 axis. Like boulders. 
+Farmer looks to be a bit high up "
+
+delve / art / r19-spider: "Old Longlegs, the IK spider"
+  report (The IK spider boss): GOOD on the card. Its parts: 5 good, 1 decent
+      part body (Body and legs): GOOD, "The paladin is being pushed around weirdly. Can’t go under.
+
+Can u give it 8 legs and for them to render under the body more. (When looking up or down the screen legs are under. When looking right, the right legs can show infront) "
+      part stomp (Stomp): GOOD
+      part slam (Head slam): GOOD
+      part legs (Breaking legs): DECENT, "I don’t like how the legs break. Shouldn’t detach and drag. "
+      part extra (Extra moves): GOOD, "Not big fan of webbed effect on units. 
+
+When webbed they should be wrapped up. Can’t do anything for 5 seconds and have lower target priority when webbed. "
+      part numbers (How hard): GOOD, "Make it faster but with poorer acceleration control. Also give it a high jump attack. Goes high up into the air and slams down somewhere else. 
+
+Also give it a charge ability. Runs straight in a direction, each foot slamming as it steps. "
+  knees (Knee height): GO
+  brood (Spiderlings from the start): GO
+      "Spawns eggs sacks in multiple spots in the arena, if they aren’t destroyed on time they spawn 3-5 spiderlings."
+  name (Its name): GO
+  DECK: done (4 of 4 answered)
+  Their phone tidied this deck away into Archived, three days after Deck's done.
+
+delve / builds / r21-show21: "New opening and ending"
+  report (Opening and ending redone): GOOD on the card. Its parts: 2 not marked, 2 good
+      part look (The game's own look): GOOD, "Don’t like winner screen. Crown bad "
+      part switch (Your pick is one line): GOOD
+  intro (Pick an opening): GO, picked: Drop in
+  replay (Pick an ending): IDK
+      "The clip u showed off didn’t give the most ex ing ending to judge"
+  DECK: done (3 of 3 answered)
+
+delve / builds / r21-sound21: "Builds: real sounds, music"
+  sounds (Real recorded sounds): GOOD on the card. Its parts: 4 good, 4 not marked, 1 decent
+      part all-now (Everything together): GOOD, "Music loud, not a big fan of it"
+      part reel-new (Sound reel: new): GOOD, "Death sound/ yell bad. "
+      part reel-old (Sound reel: old): no mark
+      part rats-new (Rats and Paladin: new): GOOD
+      part ring-new (Berserker ring: new): GOOD
+      part wurm-new (Wurm vs villagers: new): DECENT, "Meh"
+  music (New fight music): GO, picked: Swordfight III, Epic March Loop, JRPG Epic Rock, QaziJamJam, Raiders March, Taiko loop
+      item jrpg (JRPG Epic Rock): "Good dual music "
+      item raiders (Raiders March): "Maybe good for skeleton king? Crypts "
+      item taiko (Taiko loop): "Chieftain boss. But lack variation "
+  DECK: done (2 of 2 answered)
+
+delve / art / r22-calm22: "Art: calmer fights, less clutter"
+  calm-why (Why fights look busy): DECENT on the card. Its parts: 2 words only, 2 not marked
+      part burst (Burns bursting): no mark, "Could also be because a lot of things render over the entities. When an entity has an effect it’s particles can render over them, but i don’t think explosions should "
+      part trails (Snow and copies): no mark, "This is not a problem at all "
+  calm-pick (How calm?): IDK
+      "It might be how the effects are drawn. Having an outline usually signifies a lot of importance. That might be it, along with layering."
+  DECK: done (2 of 2 answered)
+
+delve / builds / r22-creator22b: "Unit creator plan, second pass"
+  changed (Unit plan: labels redone): IDK on the card. Its parts: 2 yes, 1 rethink, 1 not marked, 2 words only
+      part steps (Steps before a name): YES, "Right idea"
+      part roster (A new, plain roster): RETHINK
+      part map (Weapon neighbours): no mark, "The base weapons should be stick, wooden club, slingshot, amber wand (simple weak sparks), and rock (lobbed attack) most things should be able to branch off from there. Like getting a wooden sword/spear/or stake (dagger base) from a stick. An axe can come from the club as well as hammers, bows from slingshots. Torch from stick or maybe club
+
+For a weapon it may have levels of material/craftsmanship or variations/complexity. Material for a sword would go crude wood, wood, stone, copper, iron, etc. variations of a sword would go broadsword, machete, rapier. Broadsword could turn into great sword, machete into cutlas, and rapier into. Cutlas into a sabre. Maybe longsword into katana? Then you can get more interesting ones like kopesh, or hamberge great sword.
+
+I do think a spear would come before a pitchfork for example. 
+
+ “kitchen knife” would maybe come off of a “knife” base. Throwing knife, dagger, and kitchen knife can all come from knife. Maybe sai comes from dagger or knife. Throwing stars from throwing knifes
+
+Overall I like your web "
+      part layers (Five layers): YES, "Cleric so close to knight. Maybe the triangle categories are wrong.  "
+      part schools (Schools of magic): no mark, "Plague doctor, witch and alchemist might fall more under an alchemy school. 
+Plants are more elemental than spirit. 
+Werewolf and bearskin don’t really fit.
+Hexes feels like it’s own school as well. Occult should be demonic/ maybe eldritch themed. Blood magic might even be its own school or class under occult with overlap 
+Mind is cool. 
+
+I feel like we are missing schools/themes. "
+  ladders (Peasant to base role): IDK on the card. Its parts: 2 yes, 1 words only, 1 idk
+      "Overall I like the vibe. I don’t want anything to be too restrictive and for each level to have a purpose."
+      part archer (Archer, then Ranger): YES
+      part soldier (Soldier, then Paladin): no mark, "Decent "
+      part apprentice (Apprentice, then Pyromancer): IDK
+      part thief (Thief, then Twinfang): YES
+  tri (Triangle or 3D?): IDK
+      "Circle?"
+  roster (The new roster): IDK on the card. Its parts: 5 not marked
+      "It would be great to have our hero’s be in the tree but it’s feeing forced. Would be nice when it works out but don’t try to force anything into place. Like a spearman to a Valkyrie just feels wrong. 
+
+
+Unique hero’s like the dame will mostly exits as a predefined character. This skill web is for a generic peasant to turn into a hero like one of our defined ones but not exact. A peasant man can get similar equipment and abilities as the dame, maybe with a cape instead and different colour palette/ hair/ and skin tone 
+
+Could treat the web more as a behavioural thing. Guilds the type of equipment and abilities they try to learn but doesnt limit them to certain selections. Imagine having a looting system and the characters who is more into ranged fighting will ignore the sword/ let someone else have it. Even if it’s better than what they have, but maybe they find a really good dagger and their rest of their equipment/ abilities have good overlap with rogue playstyle so they switch from ranger to rogue which might lead them to a split ranger/rogue build or they go full occultist or jester."
+  maps (Weapon and armour maps): IDK on the card. Its parts: 2 idk
+      part weapons (Weapon map): IDK
+      part armour (Armour map): IDK
+  layers (Five layers per unit): YES
+  schools (Schools of magic): YES
+  name (When does a name land?): IDK
+      "As soon as they get the weapon ig. Just a weak one"
+  earned (Where early pieces come): GO
+  heroes (Heroes as honed roles?): IDK
+      "Like I said separate/ not end goals/ more like guidelines. 
+
+Griffon is a human…"
+  mine (Song and Mind schools?): GO
+  druid (Druid: Spirit or Nature?): GO
+      "Nature prob"
+  focus (How far does focus go?): IDK
+      "Idk yet"
+  switch (Cost of a weapon switch): GO
+  purpose (Purpose: its own layer?): GO
+  style (One fighting style a time?): GO
+  names (Base and branch names): IDK
+      "Tinker maybe."
+  DECK: done (17 of 17 answered)
+
+delve / art / r22-fixes22: "Fixes: camera, bars, dark"
+  fixes (Your six fixes): DECENT on the card. Its parts: 3 good, 1 decent, 1 words only, 1 problem
+      part zoom (Camera a step back): GOOD
+      part boss-bar (No bar on bosses): DECENT, "Zooms in too close on its death and overall I don’t like how dark things get. Reduce low hp darkness by like half for everyone "
+      part dead-dark (The dead stay dark): no mark, "They should be dark and faded out."
+      part ring (Smaller holy ring): PROBLEM, "??? Why do this? "
+      part heads (Lighter foreheads): GOOD
+      part jaw (Bow skeleton, no jaw): GOOD, "Holds bow weird "
+  ring-size (Holy ring size): IDK
+      "Guard. I want it to have a reach limit not the ring ability"
+  DECK: done (2 of 2 answered)
+
+delve / art / r22-fxa22: "Art: see-through effects, narrowed"
+  fxa-pick (How see-through?): FINE, picked: 50%, (your pick, nothing tapped), on your handled conclusion
+  fxa-close (Up close, half speed): PROBLEM on the card. Its parts: 1 not marked
+  DECK: done (1 of 1 answered)
+
+delve / art / r22-king22: "Round 22: the Bone King, remade"
+  king (The Bone King, remade): GOOD on the card. Its parts: 4 good, 6 decent
+      part look (His look): GOOD
+      part idle (Never standing stiff): GOOD
+      part snap (The charge, no snap): DECENT, "Don’t like the sword stuck mechanic. Could slam sword in ground to trigger the hands attack though. 
+
+In the clip the damage flash effect his cape different "
+      part trail (The spike trail: cut): GOOD
+      part hands (Spikes become hands): DECENT, "Don’t love the hands. Should have large hands at the end "
+      part cleave (Cleave and twin cleave): DECENT, "The slash area should match the animation. "
+      part lamp (The lantern does things): DECENT, "Layering is weird with hand "
+      part court (The lantern calls court): GOOD
+      part turns (His phase turns): DECENT
+      part death (His fall): DECENT, "Doesnt look great "
+      comment on film img/r22-king22-idle-walk-lamp.mp4 in part look (His look): "Head could look cooler. Doesnt completely match the style of the smaller skeletons."
+  wall (Bone wall after charges?): GO
+  hands-q (Hands instead of spikes?): IDK
+  lamp-q (What the lantern does): GO
+  zoom-q (His size on screen): GO
+  DECK: done (5 of 5 answered)
+
+delve / art / r22-tell22: "Art: quieter warnings"
+  tell-pick (Which warning look?): IDK
+  tell-report (Warnings, four ways): GOOD on the card. Its parts: 1 decent, 6 good
+      "I want the darkness to follow a gradual decay curve. Barely dims from 100-25% go then rapidly dims from 25-0% but as a function. 
+Any tint from effects should override damage tint completely."
+      part camp (Bandit camp, close): DECENT
+      part ogre (Party vs ogre, close): GOOD, "Both looks good"
+      part wurm (Sand Wurm, close): GOOD
+      part crowd (Small blows in a crowd): GOOD, "Without the glint "
+      part full-camp (Bandit camp, whole): GOOD
+      part full-party (Party vs ogre, whole): GOOD
+      part full-wurm (Sand Wurm, whole): GOOD
+      comment on film img/r22-tell22-full-party-old.mp4 in part full-party (Party vs ogre, whole): "Ogre shadow too big "
+  DECK: done (2 of 2 answered)
+
+delve / runs / v17-heroes: "0.17.0: XP, the first 15 heroes"
+  xp (XP: catching up): DECENT on the card. Its parts: 1 words only, 1 not marked, 1 good
+      part downed (The downed get XP too): no mark, "50%?
+Idk if it should be rewarded going to the absolute hardest place they can go where the weakest unit doesnt have to do anything at all and still earns. I still think everyone getting the same amount of xp is wrong but idk how to balance it because if we go by damage then healers and tanks would get less than damage dealers "
+      part gold (A thing I saw: gold after wipes): GOOD
+  shockwave (Shockwave: pick one): IDK
+      item berserker-shockwave-v3-stomps (3 Stomps): "This is so close 😭. One at the r the other. "
+  wolfbite (Wolf bite: pick one): REDO, none of them
+      item druid-callWolf-v3-clamp (3 Clamp): "No. The original bite just rotated 90 degrees. Simple spikey mouth "
+  bonespear (Bone Spear: pick one): GO, picked: 1 Spear
+  oldbones (Old Bones: pick one): GO, picked: 1 Stand
+  fixes (Your showcase 4 notes): GO, picked: Archer: Frost Arrow, Storm: Chain Lightning, Storm: Zeus Bolt, tier III, Cleric: Sanctuary, Necromancer: Life Drain, Tower: Hold the Line, Wildmane: Cleave, Frost Mage: Ice Shard, Druid: Entangle
+      item archer-barrage (Archer: Barrage): "Want to see the bow actually load that many arrows "
+      item archer-roll (Archer: Roll): "An arrow is built into their bow, the caltrops do t spread out enough. Most of the movement is done before most of the spinning is done"
+      item berserker-attack (Berserker: Flail): "A bit unnoticeable now"
+      item berserker-whirl (Berserker: Whirl): "Look at his sprite, then at his mace. The spinning maces isnt the mace in his hand "
+      item granny-reap (Granny: Reap): "Dont like the slash. She also spins slow"
+      item storm-chainLightning (Storm: Chain Lightning): "Give each of the branches like 1 smaller branch. "
+      item storm-stormCloud-tier1 (Storm: Zeus Bolt, tier I): "Ok I see it now. In slow motion when the bolt hits something in jumps forwards, making it move faster than how fast it would move if it just pierced. It jumps 1 full sues bolts length in a single frame when it hits the first target"
+      item cleric-attack (Cleric: light orbs): "Ok 65 degrees apart and have them turn slower. "
+      item tower-holdTheLine (Tower: Hold the Line): "This should be the look for taunted. 
+
+Tower should slam the ground or something to get aggro. (Slam render below entities) "
+      item druid-entangle (Druid: Entangle): "Can you animate these vines growing in then playing the same animation in reverse. "
+  balance (Archer, Tower, the rest): DECENT on the card. Its parts: 2 decent, 1 words only, 1 good
+      part archer (Archer): DECENT, "Maybe too much damage for the dps classes. "
+      part tower (Tower against Paladin): no mark, "Should be opposite. Paladin the hp tank. "
+      part others (Others): GOOD
+      part reach (A call I made: reach): DECENT
+  DECK: done (7 of 7 answered)
+  Their phone tidied this deck away into Archived, three days after Deck's done.
+
+delve / runs / v18-bosses: "0.18.0: the bosses, redone"
+  all (Seven bosses, redone): not swiped yet. On its pictures:
+      comment on film img/v18-bosses-greatEngine-p1.mp4: "Head and hands should hover. Arms should not cross as much. Give a third arm behind and move the 2 other forwards a bit on the body. 
+
+Hands and head should render above entities. "
+
+delve / art / v19-heroes: "0.19.0: the 37 newer heroes"
+  all (37 newer heroes, your notes): GOOD on the card. Its parts: 4 good, 1 decent
+      part statuses (New statuses): GOOD
+      part shackled (Shackled: not yet): GOOD
+      part bulwark (Bulwark: a question): DECENT
+      part props (Props drawn in code): GOOD
+      part six (Six new heroes: not built): GOOD
+  oldguard (Old Guard): GO, picked: Parry, Rally, Trait: Last Stand, (your pick, nothing tapped)
+      item oldguard-pommelStrike (Parry): "Don’t like look. Good implementation though "
+      item oldguard-rallyCry (Rally): "Haste better visual effect for. He also swings arm weird. Pivoting from 1 shoulder, not hands. 
+Overall visuals just meh "
+      item oldguard-trait (Trait: Last Stand): "When on party gives anyone who is the last one standing the buff. Maybe just effects him better"
+  dame (Dame): GO, picked: Challenge
+      item dame-attack (Leaf sword): "She swings her sword the wrong way. Out instead of in. "
+      item dame-challenge (Challenge): "Can you make it so the bench stops pinning people it messes up a lot of replays as movement is the whole part of many abilities. 
+
+Should show the agreed lines V over their head. For the taunted indicator. Already used somewhere else. 
+
+Lvl 3 she gets haste when going in aswell "
+  griffon (Griffon): GO, picked: Stormhammer
+      item griffon-attack (Warhammer): "Maybe a bit more forwards. Circular crater, no cracks. 
+Maybe wind up."
+      item griffon-hammerThrow (Stormhammer): "Thrown hammer looks different than held hammer. 
+I don’t think I like the yellow arrows. 
+Also try the whirled effect as circular and a radius around them"
+      item griffon-swoop (Swoop): "Don’t like wings, particle effects, or whirl effect (which is flipped the wrong way) . When they land they flip to be looking another direction. "
+      item griffon-wingShield (Wing Guard): "Wings same style as the one on his sprite, render above him. 40% smaller. 
+Better visual effects "
+      pin 1 on item griffon-attack (Warhammer), film img/v19-heroes-griffon-attack.mp4 at 0:00.48, frame 15 of 90, 43% across, 47% down: "What is that?"
+  bulwark (Bulwark): GOOD
+      "Star isnt on spear head. 
+
+Don’t like stab animation."
+  bearskin (Bearskin): IDK
+      item bearskin-bearRoar (Bear Claws): "Doesnt look good. Too fast. He doesn’t even swing or get near them. He does the swinging. Should dash forward slight with each swing 
+Rotate bite 90 degrees so it’s always flat with him. 
+
+Should do 3 at base, slower, higher damage, and upgraded it does 5 then bite. "
+      item bearskin-hibernate (Hibernate): "Doesnt show the status effect on him. 
+
+Don’t like the burst effect "
+      item bearskin-maul (Maul): "Don’t like. Also weird star on target hit. Don’t know why"
+  warhelm (Warhelm): GO, picked: Skull Splitter, Thunder Blow
+      item warhelm-attack (Warhammer): "Same slam as griffon. Not the left hand is in front of body and the right is behind. Left should be behind, free hands don’t get to float "
+      item warhelm-skullSplitter (Skull Splitter): "Throws a different hammer than what he holds.
+
+Also when entities are in the air they should not collide with things on the ground. Until they are landed. Should also always render in front of everything on the ground until landed. 
+
+Better visual effects "
+  rogueBandit (Bandit): IDK
+      item rogueBandit-lowBlow (Stick 'Em Up): "Don’t like"
+      item rogueBandit-pickpocket (Dirty Trick): "Disarms? 
+
+Alternating slash visual. Btw that’s not a “kick” 
+Maybe punch with other hand. 
+Slightly slower attack speed. 
+
+Disarm ability: makes it so an entity can’t use their weapon (and weapon is hidden) for a bit (Aswell as any ability attached to the weapon). innate attacks built into the body aren’t stopped. Can’t disarm a slime. "
+      item rogueBandit-smokeBomb (Bolas): "Should not make unique effect. Should trap like a hunters trap. Stops movement and turning. 
+
+Effect should look like a ring with 3 triangles pointing inwards spread out. 
+
+No disarm "
+      item rogueBandit-trait (Trait): "Ability dash through 3 enemies in a chain disarming and dealing damage. "
+  shade (Shade): GO, picked: Twin daggers, Trait
+      "Might have to lower base hp to balance her"
+      item shade-attack (Twin daggers): "They are still holding the blades crossed. 
+Should keep them to the sides. "
+      item shade-blackout (Blackout): "It follows them. No physical attack can hit her but soul can.
+In this form she has no collision. 
+
+Ghost should also be able to go incorporeal. "
+      item shade-deathMark (Shadow Clones): "Don’t like. They should move identical to how she would. Also be in the same shadow form as she is in blackout. "
+      item shade-shadowWalk (Shadow Walk): "The path is not joined…
+
+Changing it again. Keep this ability saved though. 
+
+For 4 seconds she will disappear completely. Blinking in and out of existence around a random enemy hitting them then vanishing. Upgrades boost duration. "
+  haymaker (Haymaker): GO, picked: Pitchfork, Hay Bale, Toss
+      item haymaker-attack (Pitchfork): "Have them hold fork aimed more forwards and centred. "
+      item haymaker-forkCharge (Hay Bale): "Rendered wrong order. Also remove the hairs on it. Have it leave a trail of hay hairs. Also burst with hay when hitting someone "
+      item haymaker-toss (Toss): "They fly before he does an animation. "
+  digger (Digger): GO, picked: Burrow, Dirt Fling, Trait: Rub Some Dirt In It
+      item digger-attack (Spade): "Don’t like the hit effect. 
+Also, have the projectiles burst out from behind anyone who was hit with the shovel. They don’t get thrown automatically anymore. Only behind entities hit. "
+      item digger-burrow (Burrow): "Trail better. Maybe nit transparent. And have it start fading later but much faster so u see less “crumbs” of dirt in a line. Bigger churned clumps in trail. 
+The dirt mound itself doesn’t look good. Should also leave a mound behind when he emerges.
+Overall could look better. "
+      item digger-dirtFling (Dirt Fling): "Should make target dirty (clears enemies effects too). When he hits a dirtied foe he deals double damage and clears the dirt (with shovel or dirt clumps from shovel) "
+      item digger-spadeBat (Bury): "Doesnt look good. Should be dirty when they get back up. 
+Should not be able to move when buried unless the are native to the underground like a sand worm. "
+      item digger-trait (Trait: Rub Some Dirt In It): "Don’t like the dirtied effect visual. "
+  grandpa (Grandpa Sickle): GO, picked: Bread Toss
+      item grandpa-breadToss (Bread Toss): "Don’t like steam. It has 2 shadows.
+
+MAKE SURE YOU USE 1 SHADOW SYSTEM FOR EVERYTHING. Neither of them look like the entity shadows. 
+
+If he eats 1 too he needs to throw it up and down. 
+The bread doesnt come or land directly in the center of entities. "
+      item grandpa-harvest (Harvest): "Looks like he jumps. Not dash. 
+Should do a circular sweep like the granny reaper. Seems like the landing does damage but the sweep 
+
+Shows a random star on him as he jumps. "
+      item grandpa-oldTales (Old Tales): "I like the book. Doesn’t look right here.
+
+Change ability. He throws out 4 planted hay bunches random. Low hp. If an ally breaks it heals them, enemies that break it become hayed (same effect pitch former does). 
+When a party member hits someone who is hayed they cooldowns come back faster. Like 15% boost to all non full abilities. "
+  alchemist (Alchemist): GO, picked: Unstable flask, Brew Pools, Monstrosity, Elixir
+      item alchemist-attack (Unstable flask): "They aren’t holding it…"
+      item alchemist-acidFlask (Brew Pools): "Don’t like ice puddle, lightning, water. Winds could be improved. "
+      item alchemist-bangFlask (Monstrosity): "Should not hold a flask. It will be alternating punch attacks. Not claws. High knock back. They should have fast movement speed. 
+
+Don’t like visual. They should get a new altered sprite based off their base sprite. Purple skin. 
+
+Also now that I’m thinking about it. The potions they use should look like the vials on their head. Skinny tubes. Same style but tubular. Should be shown drinking a purple tube flask first. "
+      item alchemist-elixir (Elixir): "They. Pronouns. 
+
+Splash could look better. 
+This also has the same problem as the sickle farmer. Thrown to bottom left corner. Not center of entity. 
+
+Lvl 2 lets them throw 2 different potions each on their own roll for who and what kind. "
+  shaman (Shaman): GO, picked: Spirit bolt, Ancestors' Call, Spirit Link
+      item shaman-attack (Spirit bolt): "It’s not shown in book. "
+      item shaman-healTotem (Healing Totem): "It has 2 shadows too, bad visuals overall. (Ik a better one is in the game.) the wing and beak on totem don’t match the one on their sprite. 
+Should burst where it lands. 
+
+When an entity is hit a light orb should home from hero to totem to be absorbed. 
+
+Should only have collisions on the base of the totem. It’s not laying down. "
+      item shaman-rainDance (Ancestors' Call): "Bad visuals. In game the wolf looks different from the rest. 
+Eagle doesnt look right and isnt always rendered above entities on the ground. 
+
+I want you to make a bear model (using the bearskin berserker as reference). Should be large. Then make a spirit bear after I approve of the design. 
+
+Beaver looks good in game so just need to do wolf (in the same style), bear (make large normal bear if I approve you will make it into a spirit), and eagle (better shape) 
+Also try a fish/salmon. Top down. Just visual. 
+
+What does each animal represent? "
+      item shaman-spiritLink (Spirit Link): "Not showy enough. 
+Preview doesnt show off potential. "
+  witch (Witch): GO, picked: Hex bolt, Hex
+      item witch-attack (Hex bolt): "More like minecraft enchanting table shape. "
+      item witch-broomRide (Broom Ride): "Don’t make her invisible make sure the broom is under her. Not on the ground. Better broom visual. Remove the broom from her hand when flying."
+      item witch-cursedBrew (Cursed Brew): "More Top down cauldron. Opening more circular. 
+Don’t like landing effect and the thrown projectile doesnt line up "
+      item witch-frogHex (Hex): "Better frog visual but good implementation. 
+Probably a smaller shadow "
+  warlock (Warlock): GO, picked: Awaken
+      item warlock-attack (Pact bolt): "Imp should always be hovering therefore always render ontop of ground entities. 
+When there is the imp the stronger projectile just come from it then back at owner. When just the warlock they will use the smaller bolt building up a charge when it comes back. 
+
+He has 4 tiers. Just warlock, Spawn a weak imp, then the imp becomes a demon, then he becomes a demon form. 
+Automatically switches to next state when charge builds enough. This replaces the demon form and this ability. He needs a new third ability. 
+
+I like imps design in the game, don’t like his demonic form. Should have same colour theme. Can be a different shade. "
+      item warlock-darkBargain (Dark Bargain): "Should use consume x amount of health to build x amount of charge + get the haste boost and life steal for a bit. 
+
+The charge overall should slowly decay but he builds it faster than he drains it if he hits his shots. 
+
+The imps hp is correlated with charge. When the imp takes damage the charge does down. 
+
+If his imp does not exist dark bargain will create imp. "
+      item warlock-eldritchBeam (Eldritch Beam): "Should be a laser, not beam (beams go from a to b. Lasers go in a direction until they can’t). 
+
+Should pierce, imp moves much slower and can turn laser slowly, the imp has a weaker one than the demons. When in demon form should become an eldritch blast. 
+Drains charge when not hitting anything, otherwise it keeps current charge stable. 
+
+If doesnt have imp he will create a weak one himself. 
+
+Laser should take time to go to target when starting and from hero when ending. Like a stream doesnt appear instantly. 
+
+Needs hit effects."
+      item warlock-summonImp (Awaken): ". Each swing create a repeating shockwave of eldritch energy (goes in straight line). In this state creates random eldritch explosions happen around him periodically. 
+
+Should have a large sword. 
+
+Because awaken is apart of his main attacks/ a trait, this ability becomes free. 
+This ability becomes a teleport. When in warlock form will teleport to random positions away, When in demon form it becomes a teleport (which causes eldritch explosions). "
+  cultist (Cultist): GO, picked: Shadow bolt, Blood Pact, Ritual Circle, Sacrifice, Trait: Blood Rite, (your pick, nothing tapped)
+      item cultist-attack (Shadow bolt): "Bolt instead applies anti heal. "
+      item cultist-bloodPact (Blood Pact): "Don’t like look of status effect 
+
+Should also give allies bleed "
+      item cultist-ritualCircle (Ritual Circle): "Puts circle around centred around 1 entity that is at low hp. If they don’t escape after x seconds they will be sacrificed, lowering all of his cooldowns, healing himself. 
+Also slowly applies bleed to all entities within it at higher levels. Doesnt lock anyone in. "
+      item cultist-soulCandle (Sacrifice): "Dashes to every enemy who has bleed, bursting them. Higher levels applies antiheal to everyone hit and gives him more damage buff status effect for each person hit. Temporary. "
+      item cultist-trait (Trait: Blood Rite): "When ally is about to die (very low hp) he will dash to them killing them instantly but resets all of his cooldowns "
+  monk: still choosing: Fists, Inner Peace
+      item monk-attack (Fists): "Don’t like visual. 
+
+Has a 3 part combo with the last 1 dealing more damage knockback and spun. "
+      item monk-flurry (Flurry): "He doesn’t move forward. Don’t lock positions. Final hit needs a short delay. Upgrades also applied weakness 
+
+Don’t like visual "
+      item monk-innerPeace (Inner Peace): "Doesnt look like he’s blocking physical or ranged attacks. "
+      item monk-palmStrike (Palm Strike): "Don’t like visual. Hand should turn large and flat. And push forward. Smaller range. 
+
+Burst effect is dazed. Has a hard time controlling turn, overshoots. Like has low acceleration but high max turn speed. Slippery but for turning. "
+  Still owed: monk, seer, chef, beekeeper, quartermaster, crossbowman, falconer, grenadier, harpooner, huntress, marksman, ninja, pirate, slinger, trapper, gladiator, jester, samurai, valkyrie, engineer, werewolf
+  Pins point at a spot. To see each one, its frame and a close-up: riffle pins --pack delve --deck v19-heroes --out <folder>
+
+delve / art / v21-newheroes: "0.21.0: six new heroes"
+  all (Six new heroes): GOOD on the card. Its parts: 6 good
+      part strength (How strong they are): GOOD
+      part mob30 (The Mob and “30% each”): GOOD, "Sure"
+      part mobarea (The Mob: area hits): GOOD, "Heals should be treated the same way "
+      part mobarmour (The Mob: enemy armour): GOOD
+      part name (The Clockmaker's name): GOOD
+      part weak (Weakest abilities): GOOD
+  mob (The Mob): IDK on the card. Its parts: 3 yes, 4 idk, 3 rethink, 1 words only
+      "They should be a full bodied size each"
+      part four-who-are-one (Four who are one): YES
+      part 30-each (30% each): YES
+      part what-each-carries (What each carries): IDK, "No dagger bleed "
+      part enemy-armour-my-call (Enemy armour: my call): IDK
+      part drawn-to-each-other (Drawn to each other): RETHINK, "Too strongly attracted. 
+They can have their own target but have a higher strength to what one of them is already fighting "
+      part all-melee (All melee): YES
+      part one-health-pool (One health pool): no mark, "Stuns and status only affect who they hit. Not everyone "
+      part pile-on (Pile On): RETHINK, "Don’t like "
+      part surround (Surround): IDK
+      part scatter (Scatter): IDK
+      part trait-strength-in-number (Trait: Strength in Numbers): RETHINK, "Damage boost when all targeting the same target. "
+  clockwork (Clockmaker): YES on the card. Its parts: 4 yes, 1 rethink, 1 words only
+      part your-words (Your words): YES
+      part attack-clock-hand (Attack: Clock hand): RETHINK, "Attacks build chronos. At full whenever they are supposed to hit someone they instead go back a second, hp comes back. Chronos is a threshold. From 1-80 it just makes the enemies cooldowns slower. From 81-100 it applies the rewind deflection ability. 
+
+Note the attack actually would have to hit. If the ally or self was going to dodge or negate the ability then they aren’t rewinded. "
+      part rewind (Rewind): YES
+      part slow-time (Slow Time): YES, "All animations are slower too? 
+Slower projectiles? 
+
+At the end it should apply chronos to everyone hit at lvl 2. 
+Faster clock for allies in lvl 3 "
+      part stop-the-clock (Stop the Clock): YES
+      part trait-spare-second (Trait: Spare Second): no mark, "When the full party falls, everyone is back to where they were 5 seconds ago. "
+  airMage (Air Mage): YES on the card. Its parts: 3 yes, 1 rethink, 1 words only, 1 idk
+      part your-words (Your words): YES
+      part attack-gust (Attack: Gust): YES, "She does a lot more knockback to a target already whirled when she hits them. "
+      part gale (Gale): YES, "Doesnt push enough. "
+      part updraft (Updraft): RETHINK
+      part cyclone (Cyclone): no mark, "Should summon on her and move towards target"
+      part trait-eye-of-the-storm (Trait: Eye of the Storm): IDK
+  warden (Warden): YES on the card. Its parts: 5 yes, 2 idk
+      part your-words (Your words): YES
+      part shackled (Shackled): YES, "The first one looks good. "
+      part attack-iron-chain (Attack: Iron chain): IDK
+      part manacles (Manacles): YES, "Staked to the floor? That’s just the trapped status like when moving over a bear trap. Should just give both. "
+      part nullify (Nullify): IDK
+      part chain-gang (Chain Gang): YES, "Should build shackled faster. "
+      part trait-ball-and-chain (Trait: Ball and Chain): YES
+  telekinetic (Telekinetic): YES on the card. Its parts: 1 not marked, 1 yes, 3 words only, 1 idk
+      part your-words (Your words): no mark
+      part attack-flung-stone (Attack: Flung stone): YES
+      part hurl (Hurl): no mark, "Lvl should pull targets to landing cite. 
+
+A second straight after takes away in my opinion. "
+      part levitate (Levitate): IDK
+      part mind-shield (Mind Shield): no mark, "She can move and it will follow her. 
+
+Any projectiles that hit it will float and spin inside making a ring around her. (If there is 3 they would space out to be a triangle of points around her. If 8 than an octagon) then will shoot them in a circle around her outwards. 
+
+Does not block melee or entities but those inside will be slowed. "
+      part trait-poltergeist (Trait: Poltergeist): no mark, "Instead, has a chance to grab a projectile out of the air near near her for a second then shoot it towards her target like her main attack. Maybe a 3.5 body width radius around her "
+  earthMage (Earth Mage): IDK on the card. Its parts: 1 not marked, 2 words only, 1 idk, 2 rethink
+      part attack-rock (Attack: Rock): no mark, "Very short range projectiles. They punch and a stone shoots from that side. Every third hit they punch with both hands and shoot out a larger rock, knocking them back a bit. "
+      part earthquake (Earthquake): IDK, "Looks like it does knockback but always away from them, not randomly. "
+      part spike-chain (Spike Chain): RETHINK, "Repeatedly shockwave like. A chain of aoes that go straight. "
+      part stone-wall (Stone Wall): no mark, "They should use the wall as a projectile. Its projectiles that hit the wall will instead launch the wall forwards. "
+      part trait-aftershock (Trait: Aftershock): RETHINK
+  shackled (Shackled: pick a look): GO, picked: 1 Irons
+  DECK: done (8 of 8 answered)
+  Their phone tidied this deck away into Archived, three days after Deck's done.
