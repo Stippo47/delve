@@ -1,0 +1,103 @@
+{
+  "title": "Round 23: the Bone King, again",
+  "topic": "art",
+  "stack": "r23",
+  "order": 2,
+  "priority": 1,
+  "cards": [
+    {
+      "id": "king23",
+      "kind": "report",
+      "rarity": "epic",
+      "title": "Bone King: your notes",
+      "text": "Each of your notes on the remade King is one part below, with a film. Look, idle, court and size kept.",
+      "why": "Your notes: the stuck sword, slam the sword to call the hands, large hands at the end, the slash area should match the animation, the lantern's layering with the hand, the cape's damage flash, the fall, and the head. He is as hard as before (about 47% party wins over 240 fights, before and after).",
+      "videos": [
+        "../../../docs/clips/king23/full-fight.mp4"
+      ],
+      "parts": [
+        {
+          "id": "stuck",
+          "title": "No stuck sword",
+          "text": "After the charge he skids, rises out of the lunge and brings the sword back up. Nothing sticks in the floor, no heaving.",
+          "videos": ["../../../docs/clips/king23/lance.mp4", "../../../docs/clips/king22/windup-lance.mp4"]
+        },
+        {
+          "id": "slam",
+          "title": "The sword slam calls the hands",
+          "text": "He raises the sword high at his side (a glint runs to its point), slams it point-first into the floor, and cracks of soul light run out from the slam. The hands come up behind them, one after another.",
+          "videos": ["../../../docs/clips/king23/slam-close.mp4", "../../../docs/clips/king23/slam-hands.mp4"]
+        },
+        {
+          "id": "big",
+          "title": "A large hand at each row's end",
+          "text": "Each row ends in one large hand. It bursts up open as the crack reaches it, snaps shut on whoever stands there and holds them a moment, then sinks.",
+          "videos": ["../../../docs/clips/king23/slam-hands.mp4"]
+        },
+        {
+          "id": "far",
+          "title": "Hands, not posts, from far",
+          "text": "The small hands are mostly hand now: a wide palm and four long fingers spread open, then curled like claws, with little arm. Here at whole-hall distance.",
+          "videos": ["../../../docs/clips/king23/slam-hands.mp4", "../../../docs/clips/king23/full-fight.mp4"]
+        },
+        {
+          "id": "cleave",
+          "title": "The slash area matches the swing",
+          "text": "The sword's point sweeps exactly the red area: from the side it starts on, across its whole width, at its edge, as the blow lands. The smear follows the sword. Twin cleave: forehand over the first area, backhand over the second.",
+          "videos": ["../../../docs/clips/king23/cleave.mp4", "../../../docs/clips/king23/twin-cleave.mp4", "../../../docs/clips/king22/windup-cleave.mp4"]
+        },
+        {
+          "id": "lamp",
+          "title": "The lantern under the hand",
+          "text": "The claw holding the lantern is drawn over it, and the lantern under his head, so it never crosses his face. Swung round him, it stays outside his body. Held high, it is over him, the claw still on its ring.",
+          "videos": ["../../../docs/clips/king23/idle-walk-lamp.mp4", "../../../docs/clips/king23/lantern-ring.mp4", "../../../docs/clips/king23/lantern-nova.mp4"]
+        },
+        {
+          "id": "flash",
+          "title": "The cape flashes with him",
+          "text": "Struck, the cape goes white like the rest of him (before, its shading went on over the white). The lantern flashes too now.",
+          "images": ["../../../docs/clips/king23/flash-before.png", "../../../docs/clips/king23/flash-after.png"]
+        },
+        {
+          "id": "fall",
+          "title": "A new fall",
+          "text": "Struck, he rears back and the lights in his skull gutter out; his soul leaves as blue fire; the lantern drops, the sword clatters; he sinks to his knees and comes apart into a heap that darkens and fades, crown rolling off.",
+          "videos": ["../../../docs/clips/king23/death.mp4", "../../../docs/clips/king22/death.mp4"]
+        }
+      ]
+    },
+    {
+      "id": "head",
+      "kind": "board",
+      "rarity": "rare",
+      "title": "Pick his head",
+      "text": "Three heads built from the small skeletons' skull. Today's is in for comparison. Tick the one to keep.",
+      "why": "Your note: the head could look cooler and doesn't match the small skeletons. All three use their skull: cheekbones, low rounded sockets, heart nose, teeth under the rim, the jaw its own bone. A small skeleton stands beside each at game scale.",
+      "pick": ["b"],
+      "items": [
+        { "id": "a", "label": "A: skeleton skull, crowned", "image": "../../../docs/clips/king23/head-a.png", "thumb": "../../../docs/clips/king23/head-a-thumb.png", "text": "The small skeletons' skull as it is, under his crown." },
+        { "id": "b", "label": "B: grim brow and fangs", "image": "../../../docs/clips/king23/head-b.png", "thumb": "../../../docs/clips/king23/head-b-thumb.png", "text": "A heavy brow over slanted sockets, two long fangs, a crack down the cheek. My pick: the cooler one, still their skull." },
+        { "id": "c", "label": "C: hollow, crooked jaw", "image": "../../../docs/clips/king23/head-c.png", "thumb": "../../../docs/clips/king23/head-c-thumb.png", "text": "Deep round sockets in shadow, sharp cheekbones, the jaw hanging crooked with a tooth gone." },
+        { "id": "old", "label": "Today's head", "image": "../../../docs/clips/king23/head-before.png", "thumb": "../../../docs/clips/king23/head-before-thumb.png", "text": "The round 22 head, for comparison." }
+      ]
+    },
+    {
+      "id": "hold-q",
+      "kind": "question",
+      "rarity": "uncommon",
+      "title": "Stunned: his blow waits?",
+      "text": "When he is stunned mid-attack, his red area now waits with him, so the blow lands with his swing. Keep?",
+      "why": "Before, a stun froze him but his red area kept filling and struck while he stood still: a hit with no swing. Holding the area keeps them together. It is a new rule, so I'm asking. It made no difference to how hard he is.",
+      "pick": "Keep it: the blow always lands with the swing you see."
+    },
+    {
+      "id": "grab-q",
+      "kind": "question",
+      "rarity": "uncommon",
+      "title": "Large hand: grab and hold?",
+      "text": "The large hand at a row's end holds whoever it catches for under a second. Keep the hold?",
+      "why": "A grab that lets go at once read like the small hands, just bigger. The hold is short (0.8 s) and its blow a little harder than a small hand's. He is as hard as before over 240 fights.",
+      "pick": "Keep the short hold; it is what makes the large hand read as a grab."
+    }
+  ]
+}

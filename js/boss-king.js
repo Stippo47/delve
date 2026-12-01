@@ -25,7 +25,8 @@ const heroes = (w, u) => w.units.filter((o) => o.team !== u.team && alive(o) && 
 export const KING = {
   cleave: { r: 175, arc: 2.1, tell: 1.0, dmg: 20, rec: 0.9 },
   lance: { len: 480, hw: 36, tell: 1.3, dmg: 27, rec: 1.5, open: 0.35, run: 0.3 },
-  rows: { tell: 1.0, step: 50, r: 30, ripple: 0.07, len: 560, dmg: 13, rec: 0.9 },
+  rows: { tell: 1.0, step: 50, r: 30, ripple: 0.07, len: 560, dmg: 13, rec: 0.9,
+    big: { r: 50, dmg: 18, hold: 0.8, rise: 0.3 } }, // (round 23, lane king23: each row ends in one large hand that grabs and holds)
   nova: { r: 160, tell: 2.0, dmg: 25, rec: 0.8 },
   ring: { r0: 170, r1: 380, tell: 1.7, dmg: 25, rec: 0.8 },
   leap: { r: 125, tell: 1.15, dmg: 18, crouch: 0.25 },
@@ -34,6 +35,7 @@ export const KING = {
 };
 const PHASE_AT = [1, 0.66, 0.4, 0.16];
 const WAKE = 380;
+const SLAM = { d: 84, lead: 0.15, fall: 0.13 }; // (round 23, lane king23) the slam: its point's reach in front of him, how long before the first hand it lands, how long the blow takes
 const TURN = 4.2; // how fast he turns into a move while the floor mark fills (rad/s; he walks round at 2)
 const MOVES = ['cleave', 'twin', 'lance', 'rows', 'nova', 'ring'];
 const TEST = param('bossmove');
@@ -66,10 +68,13 @@ function brain(w, u, dt) {
     stand(u, dt);
     if ((k.st === 'tell' || k.st === 'turn') && k.lock != null) turnTo(u, k.lock, TURN, dt);
     if (k.st === 'act' && k.act) k.act(dt);
+    if ((k.mv === 'rows' || k.mv === 'lastCourt') && !k.slam && k.el - k.mvAt >= (k.slamAt ?? 9)) slamFx(w, u, k); // (round 23, lane king23)
+    if (k.mv === 'rows' && k.rowFx) for (const e of k.rowFx) if (!e.done && k.el - k.mvAt >= e.at) { e.done = true; bfx(w, e.f); }
+    if (k.cuts) for (const c of k.cuts) if (!c.done && k.el - k.mvAt >= c.at - CUT.pre) { c.done = true; bfx(w, { type: 'kingCut', x: u.x, y: u.y, a: c.a, arc: c.arc, dir: c.dir, r: KING.cleave.r, len: CUT.len, back: CUT.back, over: CUT.over, max: 0.65 }); } // (round 23, lane king23: the smear of the sweep)
     if (k.t <= 0) {
       if (k.st === 'tell') { set(k, 'act', k.actT || 0.25); }
       else if (k.st === 'act') { set(k, 'recover', (k.rec || 0.6) * recK); k.act = null; if (k.after) { const f = k.after; k.after = null; f(); } }
-      else { set(k, 'idle', 0); k.mv = null; k.cd = rrange(0.7, 1.3) * recK; u.shield = null; u.shieldArc = null; k.lock = null; u.invulnT = 0; k.stuck = false; }
+      else { set(k, 'idle', 0); k.mv = null; k.cd = rrange(0.7, 1.3) * recK; u.shield = null; u.shieldArc = null; k.lock = null; u.invulnT = 0; k.cuts = null; }
     }
     return true;
   }
@@ -115,7 +120,7 @@ function brain(w, u, dt) {
 
 // a state and how long it lasts (k.T: its whole length, for the pose's progress through it)
 function set(k, st, t) { k.st = st; k.t = t; k.T = Math.max(0.001, t); }
-function begin(k, mv, tell, rec, lock) { set(k, 'tell', tell); k.mv = mv; k.rec = rec; k.lock = lock; k.actT = 0.25; }
+function begin(k, mv, tell, rec, lock) { set(k, 'tell', tell); k.mv = mv; k.rec = rec; k.lock = lock; k.actT = 0.25; k.mvAt = k.el; k.slam = null; } // (round 23, lane king23: k.mvAt, the move's start)
 
 function start(w, u, k, what, speed, t) {
   const a = angleTo(u.x, u.y, t.x, t.y);
@@ -125,26 +130,29 @@ function start(w, u, k, what, speed, t) {
     const c = KING.cleave, ca = wrapAngle(u.facing + clamp(wrapAngle(a - u.facing), -0.4, 0.4)); // the old aim, but he turns to it
     begin(k, 'cleave', c.tell * speed, c.rec, ca); k.aim = ca;
     cleaveZone(w, u, ca, c.arc, c.tell * speed);
+    k.cuts = [{ a: ca, arc: c.arc, at: c.tell * speed, dir: 1 }]; // (round 23, lane king23: the sword sweeps exactly this cone, as it strikes)
   } else if (what === 'twin') {
     k.cleaves++;
     const c = KING.cleave, t1 = c.tell * speed * 0.85, gap = 0.55;
     begin(k, 'twin', t1 + gap, c.rec * 1.2, a); k.t1 = t1; k.gap = gap;
     cleaveZone(w, u, a - 0.55, 1.9, t1);
     cleaveZone(w, u, a + 0.55, 1.9, t1 + gap);
+    k.cuts = [{ a: a - 0.55, arc: 1.9, at: t1, dir: 1 }, { a: a + 0.55, arc: 1.9, at: t1 + gap, dir: -1 }]; // (round 23, lane king23: forehand, then backhand)
   } else if (what === 'lance') {
     k.cleaves = 0;
     const second = !!k.lastLance; k.lastLance = second ? null : t;
     const L = KING.lance, tell = L.tell * speed;
     const end = lanceEnd(w, u, a, L.len);
     begin(k, 'lance', tell, L.rec, a);
-    addDanger(w, { shape: 'line', x1: u.x, y1: u.y, x2: end.x, y2: end.y, hw: L.hw, t: tell, team: u.team, src: u, kind: 'bone', quiet: true,
+    addDanger(w, { hold: true, shape: 'line', x1: u.x, y1: u.y, x2: end.x, y2: end.y, hw: L.hw, t: tell, team: u.team, src: u, kind: 'bone', quiet: true,
       onFire: (w2, z2) => {
         for (const o of heroes(w2, u)) {
           const side = Math.sign(Math.sin(angleTo(z2.x1, z2.y1, o.x, o.y) - a)) || (chance(0.5) ? 1 : -1);
           if (inLine(z2, o)) hurt(w2, o, L.dmg * u.dmgMul, u, { noDodge: true, knock: 300, kAngle: a + side * 1.25, heavy: true });
         }
       } });
-    // the lunge: he drives down the line in a stride (k.act), then the sword sticks in the floor and he heaves at it
+    // the lunge: he drives down the line in a stride (k.act), then rises out of it (round 23, lane king23; the designer:
+    // "Don't like the sword stuck mechanic.": no stuck sword, no heaving, no open back)
     k.actT = L.run;
     const sx = u.x, sy = u.y, ex = end.x - Math.cos(a) * u.r * 0.6, ey = end.y - Math.sin(a) * u.r * 0.6;
     let p = 0;
@@ -157,34 +165,46 @@ function start(w, u, k, what, speed, t) {
     };
     k.after = () => {
       if (k.phase >= 4 && !second && heroes(w, u).length > 1) { k.again = true; k.rec = 0.55; } else k.lastLance = null;
-      if (k.again) return; // the first of a pair: no stuck sword, he wrenches it straight out for the second
-      k.stuck = true;
-      u.shield = -L.open; u.shieldArc = Math.PI + 0.1;
-      w.shake = Math.max(w.shake, 6);
-      const tx = u.x + Math.cos(u.facing) * (u.r + 34), ty = u.y + Math.sin(u.facing) * (u.r + 34);
-      sparks(w, tx, ty, a + Math.PI, 8, '#FFE7A0', 1.3);
-      puff(w, tx, ty, '#BDB4A6', 12, 110, 6, 0.6);
+      // (round 23, lane king23: the stuck sword, its open back and its heaving are gone; he skids to a stop in a scuff of grit)
+      const tx = u.x + Math.cos(u.facing) * (u.r * 0.4), ty = u.y + Math.sin(u.facing) * (u.r * 0.4);
+      puff(w, tx, ty, '#BDB4A6', 10, 90, 6, 0.5);
     };
   } else if (what === 'rows') {
-    const R = KING.rows, tell = R.tell * speed;
+    // (round 23, lane king23; the designer: "Could slam sword in ground to trigger the hands attack though." and "Should
+    // have large hands at the end": he heaves the sword up over his head and slams it point-first into the floor in front
+    // of him; cracks of soul light run out from the slam point along each row and the hands come up one after another
+    // behind them, each row ending in one large hand that grabs whoever stands there and holds them)
+    const R = KING.rows, B = R.big, tell = R.tell * speed;
     k.rowsCd = w.time + rrange(7, 9);
-    begin(k, 'rows', tell + 0.4, R.rec, a); k.rowTell = tell;
+    begin(k, 'rows', tell + 0.45, R.rec, a); k.rowTell = tell; k.slamAt = tell - SLAM.lead; k.rowFx = [];
     const hs = heroes(w, u).sort((p, q) => dist(p.x, p.y, u.x, u.y) - dist(q.x, q.y, u.x, u.y)).slice(0, 3);
     const angs = hs.map((h) => angleTo(u.x, u.y, h.x, h.y));
     while (angs.length < 3) angs.push(a + (angs.length === 1 ? -0.5 : 0.5));
+    const sx = u.x + Math.cos(a) * SLAM.d, sy = u.y + Math.sin(a) * SLAM.d; // where the point goes in (he is turned to a by then)
     let row = 0;
     for (const ra of angs) {
-      let i = 0, dd = u.r + 34;
-      for (; dd < R.len; i++, dd += R.step) {
+      const spots = [];
+      for (let dd = u.r + 34; dd < R.len; dd += R.step) {
         const x = u.x + Math.cos(ra) * dd, y = u.y + Math.sin(ra) * dd;
         if (x < 10 || y < 10 || x > w.W - 10 || y > w.H - 10 || w.walls.some((r) => circleRect(x, y, 6, r))) break;
-        const ii = i;
-        addDanger(w, { shape: 'circle', x, y, r: R.r, t: tell + i * R.ripple, team: u.team, src: u, kind: 'bone', quiet: true,
-          hit: { dmg: R.dmg * u.dmgMul, knock: 90, kAngle: ra, stagger: 35 },
-          onFire: (w2, z) => { bfx(w2, { type: 'kingHand', x: z.x, y: z.y, a: ra, seed: row * 17 + ii, max: 0.7 }); } });
+        spots.push({ x, y });
       }
-      // the soul light running under the floor from his sword's point to the row's end, as the arms come up
-      bfx(w, { type: 'kingRun', x: u.x, y: u.y, a: ra, d0: u.r + 20, d1: u.r + 34 + (i - 1) * R.step, t1: tell * 0.55, t2: tell, step: R.ripple / R.step, max: tell + i * R.ripple + 0.3 });
+      if (!spots.length) continue;
+      // the row: small hands, then one large hand in place of the last two (the last one alone when the row is short)
+      const n = spots.length, big = spots[n - 1], small = spots.slice(0, n >= 3 ? n - 2 : n - 1), ri = row;
+      small.forEach((sp, i) => addDanger(w, { hold: true, shape: 'circle', x: sp.x, y: sp.y, r: R.r, t: tell + i * R.ripple, team: u.team, src: u, kind: 'bone', quiet: true,
+        hit: { dmg: R.dmg * u.dmgMul, knock: 90, kAngle: ra, stagger: 35 },
+        onFire: (w2, z) => { bfx(w2, { type: 'kingHand', x: z.x, y: z.y, a: ra, seed: ri * 17 + i, max: 0.75 }); } }));
+      const up = tell + (n - 1) * R.ripple, bt = up + B.rise; // it comes up open as the crack reaches it, then closes
+      addDanger(w, { hold: true, shape: 'circle', x: big.x, y: big.y, r: B.r, t: bt, team: u.team, src: u, kind: 'bone', quiet: true,
+        onFire: (w2, z) => {
+          w2.shake = Math.max(w2.shake, 5);
+          for (const o of heroes(w2, u)) if (dist(o.x, o.y, z.x, z.y) < z.r + o.r * 0.5 && hurt(w2, o, B.dmg * u.dmgMul, u, { stagger: 50, heavy: true }) > 0) o.rootT = Math.max(o.rootT || 0, B.hold);
+        } });
+      // (drawn from the brain at their moments, kingFx: a stun holds them with him)
+      k.rowFx.push({ at: up - 0.05, f: { type: 'kingBigHand', x: big.x, y: big.y, a: ra, at: 0.05, grab: bt - up + 0.05, hold: B.hold, seed: ri * 31 + 5, max: bt - up + 0.05 + B.hold + 0.6 } });
+      // the crack of soul light: from the sword's point to the row's start, then along the row (reaching each spot as its hand comes up)
+      k.rowFx.push({ at: k.slamAt, f: { type: 'kingRun', sx, sy, x: u.x, y: u.y, a: ra, d0: u.r + 34, d1: u.r + 34 + (n - 1) * R.step, t1: 0, t2: tell - k.slamAt, step: R.ripple / R.step, max: bt - k.slamAt + B.hold + 0.4 } });
       row++;
     }
   } else if (what === 'nova' || what === 'ring') {
@@ -193,14 +213,14 @@ function start(w, u, k, what, speed, t) {
     begin(k, what, tell, N.rec, a);
     const hit = k.phase >= 4 ? { dmg: N.dmg * u.dmgMul, curse: 40, knock: 210 } : { dmg: N.dmg * u.dmgMul, chill: 45, knock: 210 };
     const fire = (w2, z) => { w2.shake = Math.max(w2.shake, 7); soulBurst(w2, z); };
-    if (what === 'nova') addDanger(w, { shape: 'circle', x: u.x, y: u.y, r: N.r, t: tell, team: u.team, src: u, kind: 'soul', hit, onFire: fire });
-    else addDanger(w, { shape: 'ring', x: u.x, y: u.y, r0: N.r0, r1: N.r1, t: tell, team: u.team, src: u, kind: 'soul', hit: { ...hit, knock: 160 }, onFire: fire });
+    if (what === 'nova') addDanger(w, { hold: true, shape: 'circle', x: u.x, y: u.y, r: N.r, t: tell, team: u.team, src: u, kind: 'soul', hit, onFire: fire });
+    else addDanger(w, { hold: true, shape: 'ring', x: u.x, y: u.y, r0: N.r0, r1: N.r1, t: tell, team: u.team, src: u, kind: 'soul', hit: { ...hit, knock: 160 }, onFire: fire });
   }
 }
 
 function cleaveZone(w, u, a, arc, tell) {
   const c = KING.cleave;
-  addDanger(w, { shape: 'cone', x: u.x, y: u.y, a, arc, r: c.r, t: tell, team: u.team, src: u, kind: 'bone',
+  addDanger(w, { hold: true, shape: 'cone', x: u.x, y: u.y, a, arc, r: c.r, t: tell, team: u.team, src: u, kind: 'bone', quiet: true, // (round 23, lane king23: quiet: the smear is his own, following his sword (kingCut), not the shared crescent)
     hit: { dmg: c.dmg * u.dmgMul, knock: 260, heavy: true },
     onFire: (w2, z) => { w2.shake = Math.max(w2.shake, 5); for (let i = -2; i <= 2; i++) sparks(w2, z.x + Math.cos(z.a + i * 0.35) * z.r * 0.8, z.y + Math.sin(z.a + i * 0.35) * z.r * 0.8, z.a + i * 0.35, 2, '#FFFFFF'); } });
 }
@@ -227,12 +247,21 @@ function soulBurst(w, z) {
   }
 }
 
+// (round 23, lane king23) The sword's point hits the floor: a jolt, grit and a burst of soul light where it went in.
+function slamFx(w, u, k) {
+  const x = u.x + Math.cos(u.facing) * SLAM.d, y = u.y + Math.sin(u.facing) * SLAM.d;
+  k.slam = { x, y, t: w.time };
+  w.shake = Math.max(w.shake, 8);
+  puff(w, x, y, '#CFC6B4', 6, 120, 5, 0.45);
+  bfx(w, { type: 'kingSlam', x, y, a: u.facing, max: 0.7 });
+}
+
 // ---- phase turns
 function toCourt(w, u, k) {
   k.phase = 2; set(k, 'turn', 2.6); k.mv = 'leap'; u.invulnT = 2.6; k.lock = null;
   const th = w.throne || { x: w.W - 170, y: w.H / 2 };
   const L = KING.leap, sx = u.x, sy = u.y;
-  addDanger(w, { shape: 'circle', x: th.x, y: th.y, r: L.r, t: L.tell, team: u.team, src: u, kind: 'bone', quiet: true,
+  addDanger(w, { hold: true, shape: 'circle', x: th.x, y: th.y, r: L.r, t: L.tell, team: u.team, src: u, kind: 'bone', quiet: true,
     hit: { dmg: L.dmg * u.dmgMul, knock: 300, heavy: true },
     onFire: (w2) => { w2.shake = Math.max(w2.shake, 10); puff(w2, th.x, th.y, '#CFC6B4', 26, 260, 8, 0.7); bfx(w2, { type: 'kingLand', x: th.x, y: th.y, r: L.r, max: 0.8 }); k.raise = w2.time; crackGraves(w2, u, k, 1); } });
   // the leap: a crouch, then up and over in an arc to the throne (k.lift: how high), landing as the circle strikes
@@ -249,15 +278,16 @@ function toUnbound(w, u, k) {
   k.turnFn = null; k.lift = 0;
   k.phase = 3; set(k, 'turn', 1.6); k.mv = 'unbound'; u.invulnT = 1.6; k.lock = null; k.soulCd = w.time + 2.5;
   const C = KING.crown;
-  addDanger(w, { shape: 'circle', x: u.x, y: u.y, r: C.r, t: C.tell, team: u.team, src: u, kind: 'soul',
+  addDanger(w, { hold: true, shape: 'circle', x: u.x, y: u.y, r: C.r, t: C.tell, team: u.team, src: u, kind: 'soul',
     hit: { dmg: C.dmg * u.dmgMul, knock: 360, chill: 20 },
     onFire: (w2, z) => { w2.shake = Math.max(w2.shake, 9); soulBurst(w2, z); w2.mood = 'unbound'; u.crown = true; k.crownT = w2.time; } });
 }
 function toLastCourt(w, u, k) {
   k.turnFn = null; k.lift = 0;
   k.phase = 4; set(k, 'turn', 2.4); k.mv = 'lastCourt'; u.invulnT = 2.4; k.lock = null; k.soulCd = w.time + 4; k.addT = 16; k.ghostT = 8;
+  k.mvAt = k.el; k.slam = null; k.slamAt = 0.6; // (round 23, lane king23: the same slam as the Grasping Dead's)
   const C = KING.call;
-  addDanger(w, { shape: 'circle', x: u.x, y: u.y, r: C.r, t: C.tell, team: u.team, src: u, kind: 'soul',
+  addDanger(w, { hold: true, shape: 'circle', x: u.x, y: u.y, r: C.r, t: C.tell, team: u.team, src: u, kind: 'soul',
     hit: { dmg: C.dmg * u.dmgMul, knock: 380, curse: C.curse },
     onFire: (w2, z) => { w2.shake = Math.max(w2.shake, 11); soulBurst(w2, z); for (const g of w2.graves || []) g.ghost = chance(0.35); k.raise = w2.time; crackGraves(w2, u, k, 1); } });
 }
@@ -271,7 +301,7 @@ function crackGraves(w, u, k, n, only) {
     const lp = k.lamp || { x: u.x, y: u.y };
     bfx(w, { type: 'kingSoul', x0: lp.x, y0: lp.y, x1: g.x, y1: g.y, max: 0.9, out: true, seed: Math.round(g.x + g.y) });
     k.souls = Math.max(0, (k.souls || 0) - 1);
-    addDanger(w, { shape: 'circle', x: g.x, y: g.y, r: 62, t: 0.9, team: u.team, src: u, kind: 'bone', quiet: true, hit: { dmg: 10 * u.dmgMul, knock: 220 },
+    addDanger(w, { hold: true, shape: 'circle', x: g.x, y: g.y, r: 62, t: 0.9, team: u.team, src: u, kind: 'bone', quiet: true, hit: { dmg: 10 * u.dmgMul, knock: 220 },
       onFire: (w2) => {
         g.open = true;
         puff(w2, g.x, g.y, '#BDB4A6', 16, 150, 7, 0.6);
@@ -310,9 +340,12 @@ function souls(w, u, k) {
 function death(w, u) {
   w.mood = null;
   for (const o of w.units) if (o.court && alive(o)) kill(w, o, null);
-  for (let i = 0; i < 30; i++) { const a = rand() * TAU, v = rrange(60, 220); w.particles.push({ x: u.x, y: u.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0.9, max: 0.9, size: rrange(4, 8), color: chance(0.25) ? '#9FE4FF' : '#EDE4CD' }); }
+  // (round 23, lane king23: no burst of chips: his fall is drawn whole, kingFall)
   const k = u.k || {};
-  bfx(w, { type: 'kingFall', x: u.x, y: u.y, a: u.facing, lamp: k.lamp ? { x: k.lamp.x, y: k.lamp.y } : null, p: k.p ? { ...k.p } : null, crown: !!u.crown, max: 900 });
+  // (round 23, lane king23: a short fall, then faded out like the other bosses; where his sword drops)
+  const p = k.p, sw = p ? toRoom(u, p.swx, p.swy, p) : null, sa = p ? p.swA + (p.twist || 0) + u.facing - Math.PI / 2 + (p.yaw || 0) : 0, out = u.facing - Math.PI / 2;
+  const sw2 = sw ? { x: sw.x + Math.cos(out) * 16, y: sw.y + Math.sin(out) * 16, a: sa + 0.5 } : null; if (sw2) { sw2.mx = sw2.x + Math.cos(sw2.a) * 40; sw2.my = sw2.y + Math.sin(sw2.a) * 40; }
+  bfx(w, { type: 'kingFall', x: u.x, y: u.y, a: u.facing, lamp: k.lamp ? { x: k.lamp.x, y: k.lamp.y } : null, p: p ? { ...p } : null, crown: !!u.crown, sw: sw ? { x: sw.x, y: sw.y, a: sa } : null, sw2, max: 3.0 });
   w.shake = Math.max(w.shake, 12);
 }
 
@@ -323,7 +356,7 @@ function death(w, u) {
 //   flat, small: pointing down into the floor); swOver: the sword over his body (raised); lh: the lantern hand;
 //   up: the lantern raised (0..1); crouch, lean (his chest forward +, back -), twist (the shoulders turned), head
 //   (thrown back 0..1, bowed < 0), jaw (0..1), look (the skull turned), glow (the eyes), stride, bob, roll.
-const REST = { swx: 176, swy: 130, swA: Math.PI / 2 - 0.12, swL: 1, swOver: 0, lhx: 26, lhy: 128, up: 0, crouch: 0, lean: 0, twist: 0, head: 0, jaw: 0, glow: 0.55, spin: 0 };
+const REST = { swx: 176, swy: 130, swA: Math.PI / 2 - 0.12, swL: 1, swOver: 0, lhx: 26, lhy: 128, up: 0, crouch: 0, lean: 0, twist: 0, head: 0, jaw: 0, glow: 0.55, spin: 0, yaw: 0, snap: 0, swUp: 0 }; // (round 23, lane king23: yaw, his whole body turned into a blow; snap: the pose taken at once, a blow too fast to ease into)
 const ease = (q) => q * q * (3 - 2 * q), seg = (q, a, b) => clamp((q - a) / (b - a), 0, 1);
 function target(w, u, k) {
   const T = base(w, u, k);
@@ -337,37 +370,20 @@ function base(w, u, k) {
   if (st === 'asleep') { Object.assign(T, { crouch: 1, head: -0.6, glow: 0, swx: 150, swy: 150, swA: Math.PI / 2 + 0.3, lhx: 48, lhy: 140 }); return T; }
   if (st === 'rise') { const r = ease(q); Object.assign(T, { crouch: 1 - r, head: -0.6 * (1 - r) + 0.3 * Math.sin(q * Math.PI), glow: 0.2 + 0.8 * r, jaw: 0.5 * Math.sin(q * Math.PI) }); return T; }
   if (st === 'idle') return T;
-  if (mv === 'cleave') {
-    if (st === 'tell') { const r = ease(seg(q, 0, 0.7)); Object.assign(T, { swx: 172 + 14 * r, swy: 112 - 50 * r, swA: Math.PI / 2 - 0.12 - 2.0 * r, twist: -0.42 * r, crouch: 0.35 * r, lean: -5 * r, glow: 0.55 + 0.45 * r, lhx: 32 - 6 * r, lhy: 112 + 10 * r }); }
-    else if (st === 'act') sweep(T, ease(q), 1);
-    else sweep(T, 1, 1 - ease(q));
-    return T;
-  }
-  if (mv === 'twin') {
-    const t1 = k.t1, g = k.gap;
-    if (st === 'tell' && el < t1) { const r = ease(clamp(el / (t1 * 0.75), 0, 1)); Object.assign(T, { swx: 172 + 14 * r, swy: 112 - 50 * r, swA: Math.PI / 2 - 0.12 - 2.0 * r, twist: -0.42 * r, crouch: 0.3 * r, glow: 0.55 + 0.45 * r }); }
-    else if (st === 'tell' && el < t1 + 0.2) sweep(T, ease((el - t1) / 0.2), 1);
-    else if (st === 'tell') backWind(T, ease(clamp((el - t1 - 0.2) / Math.max(0.05, g - 0.2), 0, 1)));
-    else if (st === 'act') backSweep(T, ease(q), 1);
-    else backSweep(T, 1, 1 - ease(q));
-    return T;
-  }
+  if (mv === 'cleave' || mv === 'twin') return cuts(T, u, k, st, q); // (round 23, lane king23: the sweep follows the cone it strikes)
   if (mv === 'lance') {
     if (st === 'tell') { // turn, crouch, the sword drawn back level at the hip, the lantern swung back; a tremor at the end
       const r = ease(seg(q, 0, 0.6)), sh = q > 0.75 ? Math.sin(k.el * 60) * 1.5 * seg(q, 0.75, 1) : 0;
       Object.assign(T, { swx: 176 + 26 * r, swy: 130 - 64 * r + sh, swA: Math.PI / 2 + 0.36 * r, crouch: 0.9 * r, lean: -12 * r, twist: -0.38 * r, lhx: 26 - 14 * r, lhy: 128 - 70 * r, glow: 0.55 + 0.45 * r, jaw: 0.25 * r });
     } else if (st === 'act') { const r = ease(seg(q, 0, 0.6)); Object.assign(T, { swx: 168 - 14 * r, swy: 60 + 140 * r, swA: Math.PI / 2 - 0.02, crouch: 0.9 - 0.3 * r, lean: -10 + 26 * r, twist: -0.2 + 0.28 * r, lhx: 36, lhy: 66 + 10 * r, glow: 1, jaw: 0.4 }); }
-    else if (k.stuck) { // the sword in the floor: bent over it, heaving; it comes free at the very end
-      const free = ease(seg(q, 0.85, 1)), tug = Math.sin(el * 13) * (1 - free);
-      Object.assign(T, { swx: 150 + 8 * free, swy: 188 - 6 * tug - 60 * free, swA: Math.PI / 2 - 0.05, swL: 0.42 + 0.58 * free, crouch: 0.7 * (1 - free), lean: (14 - 4 * tug) * (1 - free), twist: 0.08 * tug, lhx: 40, lhy: 100 - 8 * tug, glow: 0.4, jaw: 0.15 + 0.15 * tug });
-    } else { const r = 1 - ease(q); Object.assign(T, { swx: 154 + 18 * (1 - r), swy: 112 + 70 * r, lean: 12 * r, crouch: 0.5 * r }); } // the first of a pair: straight out again
+    else { // (round 23, lane king23: no stuck sword) the lunge carried through low, then he rises and brings the sword back up
+      const r = 1 - ease(seg(q, 0.25, 0.8)); Object.assign(T, { swx: 168 - 14 * r, swy: 112 + 88 * r, swA: Math.PI / 2 - 0.02 - 0.1 * (1 - r), lean: 16 * r, crouch: 0.6 * r, twist: 0.08 * r, lhx: 36 - 10 * (1 - r), lhy: 76 + 52 * (1 - r), glow: 0.55 + 0.45 * r, jaw: 0.2 * r });
+    }
     return T;
   }
-  if (mv === 'rows') { // the sword lifted point-down in both claws and driven into the floor in front of him
-    const lift = ease(seg(el, 0, k.rowTell * 0.4)), plunge = ease(seg(el, k.rowTell * 0.45, k.rowTell * 0.58)), out = st === 'recover' ? ease(seg(q, 0.5, 1)) : 0;
-    const p = plunge * (1 - out), l = lift * (1 - plunge) * (1 - out);
-    Object.assign(T, { swx: 172 - 52 * l - 44 * p, swy: 112 - 22 * l + 40 * p, swA: Math.PI / 2, swL: 1 - 0.78 * Math.max(l, p), swOver: Math.max(l, p) > 0.2 ? 1 : 0,
-      lhx: 32 + 46 * l + 30 * p, lhy: 112 - 22 * l + 28 * p, crouch: 0.85 * p, lean: -6 * l + 14 * p, head: 0.35 * l - 0.15 * p, jaw: 0.6 * l + 0.3 * p, glow: 0.55 + 0.45 * Math.max(l, p) });
+  if (mv === 'rows') { // (round 23, lane king23) heaved up over his head in both claws, slammed point-first into the floor
+    const tm = k.el - k.mvAt, at = k.slamAt;
+    slamPose(T, tm, at - SLAM.fall - 0.62, at - SLAM.fall, at, st === 'recover' ? ease(seg(q, 0.45, 0.95)) : 0);
     return T;
   }
   if (mv === 'nova') { // the lantern lifted high over his head; it blazes as the circle strikes
@@ -391,55 +407,84 @@ function base(w, u, k) {
     Object.assign(T, { head: r, jaw: r, swx: 172 + 22 * r, swy: 112 - 22 * r, swA: Math.PI / 2 - 1.3 * r, lhx: 32 - 22 * r, lhy: 112 - 22 * r, crouch: 0.2 * r, lean: -8 * r, glow: 1 });
     return T;
   }
-  if (mv === 'lastCourt') { // the sword driven into the floor, the lantern held high: every grave at once
-    const lift = ease(seg(el, 0, 0.45)), p = ease(seg(el, 0.45, 0.6)) * (1 - ease(seg(q, 0.88, 1))), l = lift * (1 - ease(seg(el, 0.45, 0.6)));
-    Object.assign(T, { swx: 172 - 52 * l - 44 * p, swy: 112 - 22 * l + 40 * p, swA: Math.PI / 2, swL: 1 - 0.78 * Math.max(l, p), swOver: Math.max(l, p) > 0.2 ? 1 : 0,
-      lhx: 32 + 46 * p, lhy: 112 - 10 * p, up: p, crouch: 0.6 * p, head: 0.6 * p, jaw: 0.8 * p, glow: 1 });
+  if (mv === 'lastCourt') { // the sword slammed into the floor (as the Grasping Dead's), the lantern held high: every grave at once
+    const tm = k.el - k.mvAt, at = k.slamAt, out = ease(seg(q, 0.88, 1)), p = ease(seg(tm, at, at + 0.35)) * (1 - out);
+    slamPose(T, tm, at - SLAM.fall - 0.4, at - SLAM.fall, at, out);
+    Object.assign(T, { lhx: T.lhx + (78 - T.lhx) * p, lhy: T.lhy + (100 - T.lhy) * p, up: p, head: T.head + (0.6 - T.head) * p, jaw: Math.max(T.jaw, 0.8 * p), glow: 1 });
     return T;
   }
   return T;
 }
-// the cleave's sweep, from the sword's side across his front to the lantern's (s: 0..1 through it; r: how far into
-// the pose, for easing back out)
-function sweep(T, s, r) {
-  const phi = -0.75 + 2.6 * s, R = 78; // the hand round a circle about his chest, from out at the side and back, through the front
-  const P = { swx: 100 + Math.cos(phi) * R, swy: 96 + Math.sin(phi) * R + 18, swA: phi + 0.25, twist: -0.42 + 0.95 * s, crouch: 0.35, lean: 6 * s, glow: 1, jaw: 0.3 };
+// (round 23, lane king23; the designer: "The slash area should match the animation.") The cleave and the twin cleave:
+// the blade's point sweeps the cone that strikes (its side, its angle, its reach), passing its middle as it strikes. The
+// blade's direction in the room is set first; his whole body turns into the blow (yaw), the shoulders turn further
+// (twist), and the arm swings out to the side or across his front, held long enough for the point to reach the cone's
+// edge. Drawn back past the cone's first edge in the tell; follows through just past its last edge.
+const CUT = { pre: 0.07, len: 0.19, back: 0.4, over: 0.1 }; // the sweep starts pre s before the strike and lasts len s
+function cuts(T, u, k, st, q) {
+  const tm = k.el - k.mvAt, C = k.cuts || [];
+  if (!C.length) return T;
+  // which cut: the first until its sweep is done, then the next
+  let i = 0; while (i < C.length - 1 && tm > C[i].at - CUT.pre + CUT.len) i++;
+  const c = C[i], h = c.arc / 2, from = c.a - c.dir * h, to = c.a + c.dir * h;
+  const s = (tm - (c.at - CUT.pre)) / CUT.len;
+  if (st === 'recover') { const r = 1 - ease(q); swing(T, u, k, to + c.dir * CUT.over, c, r); T.crouch = 0.35 * r; return T; }
+  if (s < 0) { // drawn back (the first: wound up through the tell; the next: wound back after the blow before it)
+    const r = i === 0 ? ease(seg(tm / c.at, 0, 0.75)) : 1;
+    swing(T, u, k, from - c.dir * CUT.back, c, r); T.crouch = 0.35 * r; T.lean = -6 * r; T.glow = 0.55 + 0.45 * r; T.jaw = 0.2 * r;
+    return T;
+  }
+  const e = s >= 1 ? 1 : s * s * (3 - 2 * s), b = from - c.dir * CUT.back * (1 - Math.min(1, s * 3)) + (to + c.dir * CUT.over - from) * e;
+  swing(T, u, k, b, c, 1); T.snap = s < 1.15 ? 1 : 0; T.crouch = 0.35; T.lean = 8 * Math.min(1, s); T.glow = 1; T.jaw = 0.35;
+  T.cut = { from, to, a: b, s, dir: c.dir }; // for the drawing: the smear behind the point
+  return T;
+}
+// the pose that puts the blade along room angle b with its point at the cone's reach; r: how far into it (0: at rest)
+function swing(T, u, k, b, c, r) {
+  const x = clamp(wrapAngle(b - c.a) / (c.arc / 2), -1.3, 1.3), al = 0.42 + 0.4 * x; // the arm: out to the side (0) .. across his front
+  const rot = wrapAngle(b - u.facing) + Math.PI / 2 - al; // the rest is turned by his body and shoulders
+  const bb = 50 * Math.cos(al) - 2 * Math.sin(al), D = bb + Math.sqrt(bb * bb + 84 * 84 - 2504); // the hand at arm's length from the sword shoulder (150, 94)
+  const P = { swx: 100 + Math.cos(al) * D, swy: 96 + Math.sin(al) * D, swA: al, yaw: rot * 0.62, twist: rot * 0.38, lhx: 24, lhy: 118 };
   for (const f in P) T[f] = T[f] + (P[f] - T[f]) * r;
 }
-function backWind(T, r) { // after the forehand, wound up on the lantern's side for the backhand
-  sweep(T, 1, 1);
-  T.swx += (60 - T.swx) * r * 0.3; T.swy += (60 - T.swy) * r; T.swA += (Math.PI * 1.45 - T.swA) * r; T.twist += (0.55 - T.twist) * r;
-}
-function backSweep(T, s, r) {
-  const phi = Math.PI + 0.75 - 2.6 * s, R = 78;
-  const P = { swx: 100 + Math.cos(phi) * R, swy: 96 + Math.sin(phi) * R + 18, swA: phi - 0.25, twist: 0.55 - 0.95 * s, crouch: 0.35, lean: 6 * s, glow: 1, jaw: 0.3 };
-  for (const f in P) T[f] = T[f] + (P[f] - T[f]) * r;
+// The overhead slam: from tA the sword heaved up over his head in both claws (its blade back over his shoulder), from tB
+// brought over and down, its point in the floor in front of him at tC; out: pulled free again (0..1).
+function slamPose(T, tm, tA, tB, tC, out) {
+  const lift = ease(seg(tm, tA, tB)), fall = seg(tm, tB, tC), f2 = fall * fall, in1 = Math.max(lift, fall > 0 ? 1 : 0) * (1 - out);
+  // the blade in the up-down plane over his head: th 0.35 (raised high behind him, out past his sword shoulder) .. 1.95
+  // (point down in the floor in front of him); swUp: how high the sword is (drawn bigger, nearer the eye)
+  const th = 0.35 + (1.95 - 0.35) * f2, back = Math.cos(th) > 0, hx = 150 - 42 * f2, hy = 74 + 96 * f2; // the hand: up by his sword shoulder, then down in front of him
+  const P = { swx: hx, swy: hy, swA: back ? -Math.PI / 2 + 0.8 : Math.PI / 2 - 0.06, swL: Math.max(0.2, Math.abs(Math.cos(th))), swOver: 1, swUp: (1 - f2) * lift,
+    lhx: 28, lhy: 112 - 10 * lift * (1 - fall), crouch: -0.15 * lift * (1 - fall) + 0.85 * fall, lean: -10 * lift * (1 - fall) + 16 * fall, head: 0.45 * lift * (1 - fall) - 0.25 * fall, jaw: 0.7 * lift * (1 - fall) + 0.3 * fall,
+    glow: 0.55 + 0.45 * Math.max(lift, fall), snap: fall > 0 && fall < 1 ? 1 : 0 };
+  for (const f in P) { if (f === 'swOver') { T[f] = in1 > 0.2 ? 1 : 0; continue; } T[f] = (T[f] ?? 0) + (P[f] - (T[f] ?? 0)) * in1; }
 }
 
 function pose(w, u, k, dt) {
   const T = target(w, u, k), p = k.p || (k.p = { ...T, walk: 0, mov: 0, look: 0, capeX: 0, capeY: 0, capeVX: 0, capeVY: 0, lastF: u.facing, spinA: 0 });
   // how quickly he moves into the pose: snappy in a blow, slower winding up, slow at rest
   const rate = k.st === 'act' ? 26 : k.st === 'tell' || k.st === 'turn' ? 11 : k.st === 'recover' ? 9 : 7, f = 1 - Math.exp(-rate * dt);
-  for (const key in T) { if (key === 'swOver') p[key] = T[key]; else p[key] += (T[key] - p[key]) * f; }
+  for (const key in T) { if (key === 'swOver' || key === 'cut' || T.snap) p[key] = T[key]; else p[key] += (T[key] - p[key]) * f; }
+  if (!T.cut) p.cut = null;
   // the stride: how fast he really goes (his drive or a lunge), the step's phase from the ground covered
   const sp = k.st === 'act' && k.mv === 'lance' ? 400 : Math.hypot(u.vx || 0, u.vy || 0);
   p.mov += (clamp(sp / 48, 0, 1.4) - p.mov) * (1 - Math.exp(-6 * dt));
   p.walk = (p.walk + sp * dt / 30) % TAU;
   // the head: turned to whoever he wants (or where he is about to strike), within reach of his neck
   const tgt = k.st === 'tell' && k.aim != null ? k.aim : u.target && alive(u.target) ? angleTo(u.x, u.y, u.target.x, u.target.y) : u.facing;
-  const lk = k.st === 'asleep' ? 0 : clamp(wrapAngle(tgt - u.facing), -0.55, 0.55);
+  const lk = k.st === 'asleep' ? 0 : clamp(wrapAngle(tgt - u.facing) - 0.7 * ((p.yaw || 0) + (p.twist || 0)), -0.9, 0.9); // (round 23, lane king23: his eyes stay on the target while his body turns into a blow)
   p.look += (lk - p.look) * (1 - Math.exp(-5 * dt));
   // the cape: a spring dragged by his going and his turning (in the art's frame: X across, Y back)
-  const turnV = wrapAngle(u.facing - p.lastF) / Math.max(dt, 1e-4); p.lastF = u.facing;
+  const turnV = wrapAngle(u.facing + (p.yaw || 0) - p.lastF) / Math.max(dt, 1e-4); p.lastF = u.facing + (p.yaw || 0); // (round 23, lane king23: and his body's turn in a blow)
   const c = Math.cos(u.facing), s = Math.sin(u.facing), vf = (u.vx || 0) * c + (u.vy || 0) * s;
   const tx = clamp(-turnV * 9, -26, 26) + Math.sin(k.el * 1.3) * 2.5, ty = clamp(Math.max(0, k.st === 'act' && k.mv === 'lance' ? 400 : vf) * 0.09, 0, 22) + 6 * p.crouch;
   p.capeVX += ((tx - p.capeX) * 60 - p.capeVX * 9) * dt; p.capeVY += ((ty - p.capeY) * 60 - p.capeVY * 9) * dt;
   p.capeX += p.capeVX * dt; p.capeY += p.capeVY * dt;
   // the lantern, on its chain from the hand: a spring that swings as he goes and turns (in the room's own frame)
-  const hw = toRoom(u, p.lhx - 12, p.lhy + 12, p), L = k.lamp || (k.lamp = { x: hw.x, y: hw.y, vx: 0, vy: 0 }); // it hangs a little out and ahead of the claw
+  const hw = toRoom(u, p.lhx - 14, p.lhy + 2, p), L = k.lamp || (k.lamp = { x: hw.x, y: hw.y, vx: 0, vy: 0 }); // it hangs a little out from the claw (round 23, lane king23: out to his side, not ahead of it, toward his face)
   if (p.spin > 0.02) { // swung round him: the lantern goes round his hand, faster and wider through the tell
     const qq = k.st === 'tell' ? clamp(1 - k.t / k.T, 0, 1) : 1;
-    p.spinA += dt * (4 + 10 * qq * qq) * p.spin; const R = (40 + 50 * qq) * p.spin; // round his middle, wider and faster
+    p.spinA += dt * (4 + 10 * qq * qq) * p.spin; const R = (84 + 26 * qq) * p.spin; // round his middle, wider and faster (round 23, lane king23: always clear of his body and face: from 84 out)
     const ax = u.x + Math.cos(p.spinA) * R, ay = u.y + Math.sin(p.spinA) * R;
     L.vx += ((ax - L.x) * 500 - L.vx * 30) * dt; L.vy += ((ay - L.y) * 500 - L.vy * 30) * dt;
   } else {
@@ -458,7 +503,7 @@ export const ART_S = 0.76;
 export function toRoom(u, x, y, p) {
   const tw = p ? p.twist || 0 : 0, cx = 100, cy = 96, ct = Math.cos(tw), st = Math.sin(tw);
   const rx = cx + (x - cx) * ct - (y - cy) * st, ry = cy + (x - cx) * st + (y - cy) * ct; // the shoulders' turn about his chest
-  const lx = (rx - 100) * ART_S, ly = (ry - 100) * ART_S + (p ? (p.lean || 0) * ART_S : 0), a = u.facing - Math.PI / 2, c = Math.cos(a), s = Math.sin(a);
+  const lx = (rx - 100) * ART_S, ly = (ry - 100) * ART_S + (p ? (p.lean || 0) * ART_S : 0), a = u.facing - Math.PI / 2 + (p ? p.yaw || 0 : 0), c = Math.cos(a), s = Math.sin(a); // (round 23, lane king23: + yaw)
   return { x: u.x + lx * c - ly * s, y: u.y + lx * s + ly * c };
 }
 
@@ -466,6 +511,6 @@ export const KING22 = {
   team: 'enemy', name: 'The Bone King', art: 'art/bosses/bone-king.svg', headR: 50, r: 56, vr: 38, turn: 2, accel: 120, face: 2, mass: 6,
   hp: 1000, speed: 48, role: 'melee', range: 30, atkCd: 999, arc: 2, temp: 0.2, commit: 1.4, xp: 160, coins: [60, 80], boss: true,
   res: { poison: 0.3, burn: 0.6, chill: 0.5, curse: 0, radiance: 0.5 }, arena: 'throne',
-  noCorpse: true, // (his heap of bones is his own: boss-king-fx.js kingFall)
+  noCorpse: true, ownFall: true, // (his heap of bones is his own: boss-king-fx.js kingFall; round 23, lane king23: ownFall, no shared death burst over his fall)
   draw: drawKing, picture: kingPicture, brain, onDeath: death,
 };

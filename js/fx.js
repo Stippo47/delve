@@ -1061,7 +1061,7 @@ export function noteHits(w) {
   // the sim, so it needs nothing from sim.js; a hero who goes down stays in the list and doesn't burst.
   const was = w._here, here = new Set();
   for (const u of w.units) if (!u.ethereal) here.add(u);
-  if (was && !HIT_OWN.death) for (const u of was) if (!here.has(u) && u.hp <= 0) {
+  if (was && !HIT_OWN.death) for (const u of was) if (!here.has(u) && u.hp <= 0 && !u.def.ownFall) { // (round 23, lane king23: def.ownFall, a boss whose fall is drawn whole (the Bone King) doesn't burst over it)
     local.push({ type: 'death', x: u.x, y: u.y, r: Math.max(14, u.vr), color: burstColor(u), seed: u.id, t: 0, max: u.def.boss ? 0.75 : 0.5, big: !!u.def.boss });
   }
   w._here = here;
