@@ -1826,3 +1826,10 @@ The lead (fixes23): music quieter, the death yell replaced, crown on the winner 
 
 Unit creator (creator22b): steps before a name "Right idea"; new plain roster RETHINK; layers YES ("Cleric so close to knight. Maybe the triangle categories are wrong."); schools YES with notes (alchemy school for plague doctor/witch/alchemist, plants are elemental, hexes its own school, occult demonic/eldritch, blood magic maybe under occult, "Mind is cool", "I feel like we are missing schools/themes"); base weapons "stick, wooden club, slingshot, amber wand (simple weak sparks), and rock (lobbed attack)" with material levels and variations (full text in the log); "Triangle or 3D?" "Circle?"; the roster: heroes are not end goals, "Could treat the web more as a behavioural thing" (looting, a ranged-minded unit ignores the sword, drifts to a split build). Names land "As soon as they get the weapon ig. Just a weak one". Druid: nature. Base names: "Tinker maybe."
 The lead: plan only, a third pass later (behaviour web, base weapons, more schools); not started this round.
+
+### Round 23: Riffle tidy (2026-12-01)
+The designer: "Update riffle and read updates. Some things are outdated." The lead swept every owed card and thought
+(docs/riffle-log/2026-12-01-sweep.md): 84 cards that later work built or replaced were marked handled with a line each,
+all 27 old thoughts (round 6, built in 0.7.0) answered, finished decks archived. The 20 newer heroes in the 0.19 deck
+were never looked at and their films are stale: handled with "I'll film this hero again and ask fresh" (to do).
+Still owed: about 169 cards, 65 of them built the lead's way and only needing a yes.
