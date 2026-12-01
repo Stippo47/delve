@@ -14,9 +14,10 @@ const fits = new Map(); // art url + headR -> factor (0..1] on the shadow's radi
 // The factor for this unit's shadow (1 = as before; 1 until its art has been measured).
 export function shadowFit(u, hr) {
   if (!SHADOW_FIT || !u.def.art) return 1;
-  const key = u.def.art + '|' + hr; let f = fits.get(key);
-  if (f === undefined) { const r = bodyR(u.def.art); if (r == null) return 1; f = Math.min(1, FIT * r / (1.75 * hr)); fits.set(key, f); }
-  return f;
+  const d = u.def; if (d._shFit !== undefined && d._shHr === hr) return d._shFit; // (kept on the def: no lookup a frame)
+  const key = d.art + '|' + hr; let f = fits.get(key);
+  if (f === undefined) { const r = bodyR(d.art); if (r == null) return 1; f = Math.min(1, FIT * r / (1.75 * hr)); fits.set(key, f); }
+  d._shFit = f; d._shHr = hr; return f;
 }
 // The body's area as an equal circle's radius, in the art's own units (its head's radius is headR in them).
 function bodyR(url) {

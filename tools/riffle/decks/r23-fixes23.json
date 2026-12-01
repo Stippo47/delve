@@ -1,0 +1,199 @@
+{
+  "title": "Fixes: dark, Guard, crown",
+  "topic": "art",
+  "stack": "r23",
+  "order": 10,
+  "cards": [
+    {
+      "id": "fixes",
+      "kind": "report",
+      "rarity": "rare",
+      "title": "Your ten fixes",
+      "text": "Darkness on a curve at half, effects replace it, dead faded, Guard reach, boss death, glint, shadow, bow.",
+      "why": "Each part is one of your notes, before and after at the same moment of the same fight. The crown and the death sound are the two cards after this one.",
+      "pick": "Keep all; mark a part to send it back.",
+      "image": "../../../docs/clips/fixes23/darkness-curve.png",
+      "videos": [
+        "../../../docs/clips/fixes23/hurt-frost-after.mp4"
+      ],
+      "parts": [
+        {
+          "id": "curve",
+          "title": "Hurt darkness curve",
+          "text": "Grey: before, a straight line to 65%. Red: now a decay curve to 33%. Almost nothing above 25% health.",
+          "images": [
+            "../../../docs/clips/fixes23/darkness-curve.png"
+          ]
+        },
+        {
+          "id": "dark-fight",
+          "title": "Darkness in a fight",
+          "text": "Frost mages vs spears, half speed. The mage at 23% (bottom) was near black; now only a touch darker.",
+          "videos": [
+            "../../../docs/clips/fixes23/hurt-frost-before.mp4",
+            "../../../docs/clips/fixes23/hurt-frost-after.mp4"
+          ]
+        },
+        {
+          "id": "tint",
+          "title": "Effects replace darkness",
+          "text": "Same films: chilled spears were blue AND dark; now a frosted body is just blue, at full brightness.",
+          "videos": [
+            "../../../docs/clips/fixes23/hurt-frost-before.mp4",
+            "../../../docs/clips/fixes23/hurt-frost-after.mp4"
+          ]
+        },
+        {
+          "id": "dead",
+          "title": "The dead: dark, faded",
+          "text": "Same films: bodies lie dark and see-through now (were solid). The downed stay solid, a touch dark.",
+          "videos": [
+            "../../../docs/clips/fixes23/hurt-frost-before.mp4",
+            "../../../docs/clips/fixes23/hurt-frost-after.mp4"
+          ]
+        },
+        {
+          "id": "guard",
+          "title": "Guard has a reach",
+          "text": "Ring back to its old size. Guard reaches a friend about three bodies away: far Archer no, near Cleric yes.",
+          "videos": [
+            "../../../docs/clips/fixes23/guard-before.mp4",
+            "../../../docs/clips/fixes23/guard-after.mp4"
+          ]
+        },
+        {
+          "id": "boss-death",
+          "title": "Boss death, less close",
+          "text": "Sand Wurm's end at 42-44 s: the camera now keeps its whole head and the fighters round it in view.",
+          "videos": [
+            "../../../docs/clips/fixes23/wurm-death-before.mp4",
+            "../../../docs/clips/fixes23/wurm-death-after.mp4"
+          ]
+        },
+        {
+          "id": "glint",
+          "title": "No glint on small blows",
+          "text": "Body look, quick bandit swings: the white flare on the blade is gone. Big moves keep it.",
+          "images": [
+            "../../../docs/clips/fixes23/glint-still-before.png",
+            "../../../docs/clips/fixes23/glint-still-after.png"
+          ],
+          "videos": [
+            "../../../docs/clips/fixes23/glint-before.mp4",
+            "../../../docs/clips/fixes23/glint-after.mp4"
+          ]
+        },
+        {
+          "id": "shadow",
+          "title": "Ogre shadow smaller",
+          "text": "One rule: a shadow is never bigger than its body allows. Ogre, skeletons, slimes shrink; heroes unchanged.",
+          "images": [
+            "../../../docs/clips/fixes23/shadow-ogre-before.png",
+            "../../../docs/clips/fixes23/shadow-ogre-after.png",
+            "../../../docs/clips/fixes23/shadow-others-before.png",
+            "../../../docs/clips/fixes23/shadow-others-after.png"
+          ]
+        },
+        {
+          "id": "bow",
+          "title": "Bow skeleton's grip",
+          "text": "The arrow now sits on the string and the drawing hand pinches it there, as the Archer's does.",
+          "images": [
+            "../../../docs/clips/fixes23/rattlerBow-grip-before.png",
+            "../../../docs/clips/fixes23/rattlerBow-grip-after.png"
+          ]
+        },
+        {
+          "id": "music",
+          "title": "Music quieter",
+          "text": "Music is 6 dB quieter (about half as loud) everywhere, films included, at any slider setting."
+        }
+      ]
+    },
+    {
+      "id": "win-pick",
+      "kind": "options",
+      "rarity": "rare",
+      "title": "Winner screen",
+      "text": "Three new endings in the game's style, same fight. A real crown, a laurel wreath, or a hanging banner.",
+      "why": "Crown: one proper crown on the card in a soft burst of light, small ones pop over each winner once (no bobbing). Laurel: no crowns, a gold wreath closes round the winner and a gold ring under each one. Banner: the side's banner drops in, the room dims except round the winners.",
+      "pick": "crown",
+      "options": [
+        {
+          "id": "crown",
+          "label": "Crown"
+        },
+        {
+          "id": "laurel",
+          "label": "Laurel"
+        },
+        {
+          "id": "banner",
+          "label": "Banner"
+        },
+        {
+          "id": "old",
+          "label": "Old"
+        }
+      ],
+      "image": "../../../docs/clips/fixes23/win-crown.png",
+      "images": [
+        "../../../docs/clips/fixes23/win-crown.png",
+        "../../../docs/clips/fixes23/win-laurel.png",
+        "../../../docs/clips/fixes23/win-banner.png",
+        "../../../docs/clips/fixes23/win-old.png"
+      ],
+      "videos": [
+        "../../../docs/clips/fixes23/wurm-death-after.mp4",
+        "../../../docs/clips/fixes23/win-laurel.mp4",
+        "../../../docs/clips/fixes23/win-banner.mp4"
+      ],
+      "details": "Stills in the order crown, laurel, banner, old. Films: the whole Sand Wurm fight with each ending (the end is from 42 s)."
+    },
+    {
+      "id": "death-pick",
+      "kind": "options",
+      "rarity": "rare",
+      "title": "Death sound",
+      "text": "No more yell. Pick one: a body falling, a short low breath with the fall, or a cartoon swish and thump.",
+      "why": "In a film the death sound plays dozens of times, so a voice wears thin fastest. Fall has no voice at all. Each file plays its takes one after another; the game picks one per death. Last file is the old yell.",
+      "pick": "fall",
+      "options": [
+        {
+          "id": "fall",
+          "label": "Body fall"
+        },
+        {
+          "id": "oof",
+          "label": "Breath and fall"
+        },
+        {
+          "id": "poof",
+          "label": "Swish and thump"
+        },
+        {
+          "id": "old",
+          "label": "Old yell"
+        }
+      ],
+      "audio": [
+        {
+          "src": "../../../docs/clips/fixes23/yells/death_flesh_fall.m4a",
+          "label": "Body fall"
+        },
+        {
+          "src": "../../../docs/clips/fixes23/yells/death_flesh_oof.m4a",
+          "label": "Breath and fall"
+        },
+        {
+          "src": "../../../docs/clips/fixes23/yells/death_flesh_poof.m4a",
+          "label": "Swish and thump"
+        },
+        {
+          "src": "../../../docs/clips/fixes23/yells/death_flesh_old.m4a",
+          "label": "Old yell"
+        }
+      ]
+    }
+  ]
+}

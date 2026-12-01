@@ -25,6 +25,7 @@ const back = (t) => { t = k01(t); const c = 1.9; return 1 + (c + 1) * Math.pow(t
 // Centred on (x, y) (the band's middle), s: half its width.
 export function drawCrown(g, x, y, s, a = 1) {
   if (a <= 0 || s <= 0) return;
+  if (look === 'laurel') { g.save(); g.globalAlpha *= a; drawLaurel(g, x, y, s * 0.75, 1); g.restore(); return; } // (laurel: a small wreath wherever a crown would be)
   g.save(); g.globalAlpha *= a; g.translate(x, y);
   const top = () => { // the points and the band as one shape
     g.beginPath();
@@ -103,20 +104,17 @@ export function drawLaurel(g, x, y, R, k) {
   g.save();
   for (const side of [-1, 1]) {
     // the stem
-    const a0 = Math.PI / 2 + side * 0.25, a1 = a0 + side * (Math.PI * 0.78) * k;
+    const a0 = Math.PI / 2 + side * 0.5, a1 = a0 + side * (Math.PI * 0.7) * k;
     g.lineCap = 'round'; g.lineWidth = Math.max(3, R * 0.07); g.strokeStyle = INK; g.beginPath(); g.arc(x, y, R, Math.min(a0, a1), Math.max(a0, a1)); g.stroke();
     g.lineWidth = Math.max(1.5, R * 0.035); g.strokeStyle = '#C98A2A'; g.beginPath(); g.arc(x, y, R, Math.min(a0, a1), Math.max(a0, a1)); g.stroke();
     for (let i = 0; i < n; i++) {
       const f = (i + 0.5) / n; if (f > k) break;
-      const a = a0 + side * Math.PI * 0.78 * f, px = x + Math.cos(a) * R, py = y + Math.sin(a) * R, tan = a + side * Math.PI / 2;
+      const a = a0 + side * Math.PI * 0.7 * f, px = x + Math.cos(a) * R, py = y + Math.sin(a) * R, tan = a + side * Math.PI / 2;
       const grow = k01((k - f) / 0.12);
       leaf(g, px, py, tan - side * 0.55, L * grow, W * grow); // outer leaf
       leaf(g, px, py, tan + side * 0.55 + Math.PI * 0, L * 0.8 * grow, W * 0.85 * grow); // inner leaf
     }
   }
-  // the tie at the bottom: a small gold knot
-  g.fillStyle = INK; g.beginPath(); g.arc(x, y + R, R * 0.1 + 2, 0, TAU); g.fill();
-  g.fillStyle = '#F5BE3C'; g.beginPath(); g.arc(x, y + R, R * 0.1, 0, TAU); g.fill();
   g.restore();
 }
 
@@ -142,7 +140,7 @@ export function winScreen(g, run, cw, ch, H) {
   if (look === 'crown') burst(g, cw / 2, y0 - 6, 92, t, a);
   H.panel(g, x0, y0, w, h, sd); H.topLine(g, x0, y0, w, sd, 1);
   list.forEach((q, i) => H.tile(g, q.k, cw / 2 + (i - (n - 1) / 2) * gap, fy, r, q.rank || 0));
-  if (look === 'laurel') { const R = n === 1 ? r + 14 : (w - 24) / 2; if (n === 1) drawLaurel(g, cw / 2, fy, R, easeOut((t - 1.0) / 0.7)); else { drawLaurel(g, x0 + 6, fy, r + 10, easeOut((t - 1.0) / 0.7)); drawLaurel(g, x0 + w - 6, fy, r + 10, easeOut((t - 1.05) / 0.7)); } }
+  if (look === 'laurel') { const R = r + 9; list.forEach((q, i) => drawLaurel(g, cw / 2 + (i - (n - 1) / 2) * gap, fy, R, easeOut((t - 1.0 - i * 0.08) / 0.7))); } // (a wreath round each face)
   if (n === 1) nameLine(g, H, H.nameOf(list[0]), cw / 2, y0 + h - 22, w);
   if (look === 'crown') { const p = back((t - 0.95) / 0.4); drawCrown(g, cw / 2, y0 - 8, 24 * p, k01(p * 2)); }
   g.restore();
@@ -160,16 +158,20 @@ function floorRing(g, x, y, r, t, a) {
   g.lineWidth = 3; g.strokeStyle = `rgba(255,214,110,${0.95 * p})`; g.beginPath(); g.arc(0, 0, R, 0, TAU); g.stroke();
   g.restore();
 }
-// banner: the room dimmed, a pool of light left round each winner
+// banner: the room dimmed, a soft pool of light left round each winner (a layer of its own: the dark, with soft holes
+// cut out of it)
+let SPOT = null;
 function spot(g, pts, cw, ch, a) {
-  g.save();
-  g.fillStyle = `rgba(12,10,22,${0.38 * a})`;
-  g.beginPath(); g.rect(0, 0, cw, ch);
-  for (const [x, y, r] of pts.slice(0, 12)) { const R = r * 2.1; g.moveTo(x + R, y); g.arc(x, y, R, 0, TAU, true); }
-  g.fill('evenodd');
-  for (const [x, y, r] of pts.slice(0, 12)) { const R = r * 2.1, gr = g.createRadialGradient(x, y, R * 0.55, x, y, R * 1.25); gr.addColorStop(0, 'rgba(12,10,22,0)'); gr.addColorStop(1, `rgba(12,10,22,${0.38 * a})`);
-    g.fillStyle = gr; g.beginPath(); g.arc(x, y, R * 1.25, 0, TAU); g.arc(x, y, R, 0, TAU, true); g.fill('evenodd'); }
-  g.restore();
+  const dpr = g.getTransform ? g.getTransform().a || 1 : 1, W = Math.ceil(cw * dpr), Hh = Math.ceil(ch * dpr);
+  if (!SPOT) SPOT = document.createElement('canvas');
+  if (SPOT.width !== W || SPOT.height !== Hh) { SPOT.width = W; SPOT.height = Hh; }
+  const s = SPOT.getContext('2d'); s.setTransform(1, 0, 0, 1, 0, 0); s.clearRect(0, 0, W, Hh);
+  s.globalCompositeOperation = 'source-over'; s.fillStyle = `rgba(12,10,22,${0.4 * a})`; s.fillRect(0, 0, W, Hh);
+  s.globalCompositeOperation = 'destination-out'; s.setTransform(dpr, 0, 0, dpr, 0, 0);
+  for (const [x, y, r] of pts.slice(0, 12)) { const R = r * 2.4, gr = s.createRadialGradient(x, y, R * 0.45, x, y, R); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    s.fillStyle = gr; s.beginPath(); s.arc(x, y, R, 0, TAU); s.fill(); }
+  s.globalCompositeOperation = 'source-over';
+  g.save(); g.drawImage(SPOT, 0, 0, cw, ch); g.restore();
 }
 function banner(g, run, cw, ch, H, t, a) {
   const sd = run.winner, list = H.kindsOf(run, sd).slice(0, 3), n = list.length;
