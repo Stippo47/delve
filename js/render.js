@@ -13,7 +13,7 @@ import { envId, obstacleFor } from './env.js';
 import { drawBodyFx, drawBodyGround, drawIceWall, HIT_OWN } from './fxkit.js';
 import { drawHazardPuddle, flushPuddles, drawPuddle } from './puddles.js';
 import { drawEnemyHp, hpWash, setHpSides } from './hpstyle.js';
-import { darkOf, darkCol, darkHex, ringOf, hideWarn, skipParticle, lifted, noteWorldForClarity, CL, DARK_MAX } from './clarity.js'; // (round 22, lane fixes22: CL, DARK_MAX: the dead stay dark)
+import { darkOf, darkCol, darkHex, ringOf, hideWarn, skipParticle, lifted, noteWorldForClarity, CL, DARK_MAX, setFxTinted, DEAD_DARK } from './clarity.js'; // (round 23, lane fixes23: setFxTinted, DEAD_DARK) // (round 22, lane fixes22: CL, DARK_MAX: the dead stay dark)
 // (round 21, lane clarity21: health as darkness, less clutter in a crowd)
 import { icon } from './icons.js';
 import { heartPath, drawStatusMarks, bleedFlash, bleedLook } from './fx-status.js'; // round 13 (lane S): the new statuses' marks
@@ -25,6 +25,7 @@ import './fx-rogue19.js'; // round 19 (lane rogue19): the Bandit's, Shade's, Mon
 import './fx-hit-r19.js'; // round 19 (lane art-hitfx): trial looks for hits, deaths, heals, pickups... (only with ?hitfx=; it fills fxkit.js HIT_OWN)
 import { WALL2, ART2 } from './looks2.js';
 import { HEROES } from './heroes.js';
+import { shadowFit } from './shadowfit.js'; // (round 23, lane fixes23: "Ogre shadow too big")
 import { artOf } from './tint.js'; // (round 20, lane tint20: a hero drawn in its own colours: the save's, or a scenario's u.tint)
 import { paintFloor, drawWallThemed, drawPillarThemed, drawThemeHazard, drawArena, drawDanger, drawSpikeFx, drawMood, voidColor } from './scenery.js';
 import { drawFoeGround, snowRoll, drawFoe } from './foe-draw.js';
@@ -154,7 +155,7 @@ function footOf(u) {
   const k = u.vr / (u.def.headR || headR(u.kind)), [ux, uy] = upVec();
   return { x: -ux * f[0] * k, y: -uy * f[0] * k, r: f[1] * k * 1.45 * bigOf(u) };
 }
-const shadowSize = (u) => (u.downed ? u.vr * 1.35 : u.vr * (u.def.art ? 1.75 : 2.2)) * (1 - Math.min(u.def.hops ? 0.5 : 0.35, (u.hop || 0) / 120)) * bigOf(u);
+const shadowSize = (u) => (u.downed ? u.vr * 1.35 : u.vr * (u.def.art ? 1.75 * shadowFit(u, u.def.headR || headR(u.kind)) /* (round 23, lane fixes23: never bigger than its body allows, shadowfit.js) */ : 2.2)) * (1 - Math.min(u.def.hops ? 0.5 : 0.35, (u.hop || 0) / 120)) * bigOf(u);
 // Elites and majors are just bigger versions of themselves (round 9: no gold outline).
 const bigOf = (u) => (u.major || u.mini ? 1.16 : u.elite ? 1.08 : 1);
 const SH = { c: null, box: null, half: 0.5 };
@@ -698,9 +699,11 @@ function unitFrame(ctx, u, w) {
 }
 
 // Status washes over the sprite: [colour, strength] pairs.
-function washesOf(u, w) {
-  if (u.exiting) return [['#FFF6D8', clamp(u.exiting.t / u.exiting.dur * 1.6, 0, 0.95)]]; // glowing into the light
-  if (u.downed || u.flashT > (u.def.flashAt ?? 0.06)) return []; // (lane B, bosses3: def.flashAt: a boss struck many times a second shows white for a frame, not a third of the time)
+// (round 23, lane fixes23) fx: only the washes an effect puts on the body (statuses, buffs, a dash, being mended), not its
+// own colours (def.wash, an elite's tint): what fxTinted asks, the flash of a blow ignored.
+function washesOf(u, w, fx = false) {
+  if (u.exiting) return fx ? [] : [['#FFF6D8', clamp(u.exiting.t / u.exiting.dur * 1.6, 0, 0.95)]]; // glowing into the light
+  if (u.downed || (!fx && u.flashT > (u.def.flashAt ?? 0.06))) return []; // (lane B, bosses3: def.flashAt: a boss struck many times a second shows white for a frame, not a third of the time)
   const st = u.st || {}, out = [];
   const chill = u.frozenT > 0 ? 1 : clamp((st.chill || 0) / 100, 0, 1), poison = clamp((st.poison || 0) / 100, 0, 1), burn = clamp((st.burn || 0) / 100, 0, 1);
   const wet = clamp((st.wet || 0) / 100, 0, 1), shock = clamp((st.shock || 0) / 100, 0, 1);
@@ -733,15 +736,20 @@ function washesOf(u, w) {
     else if (b.id === 'whirl') out.push(['#FFFFFF', 0.08]);
     if (b.wash) out.push(typeof b.wash === 'function' ? b.wash(w.time) : b.wash); // lane H2 (round 13): a buff's own wash (kits2.js: Shade's shadow, weakened)
   }
-  if (u.def.wash) out.push(u.def.wash); // lane H2: a summon's own wash (the Shade's shadow clones, the Shaman's spirits)
+  if (u.def.wash && !fx) out.push(u.def.wash); // lane H2: a summon's own wash (the Shade's shadow clones, the Shaman's spirits)
   if (u.leechT > 0) out.push(['#C8453D', 0.12 + 0.08 * Math.sin(w.time * 8)]);
   // being mended (the Cleric's ray, Sanctuary): the whole figure flashes a soft yellow-white, smoothly, on repeat
   if (u.mendGlow > w.time) out.push(['#FFF6C8', 0.1 + 0.32 * (0.5 + 0.5 * Math.sin(w.time * 5))]);
   // elites and majors: a faint warm tint (round 9; a major's a touch stronger)
+  if (fx) return out; // (round 23, lane fixes23)
   if (u.elite && u.team === 'enemy') out.push(['#FFD27A', u.major || u.mini ? 0.16 : 0.09]);
   const hw = hpWash(u, w.time); if (hw) out.push(hw);
   return out;
 }
+// (round 23, lane fixes23; the designer: "Any tint from effects should override damage tint completely.") Whether an
+// effect tints this body now: then it is drawn at full brightness under that tint, however hurt (clarity.js darkOf asks,
+// so sprites, art, tails and code-drawn bosses all follow). Once per unit per frame.
+setFxTinted((u, w) => { if (u._fxTT === w.time) return u._fxT; u._fxTT = w.time; return (u._fxT = washesOf(u, w, true).length > 0); });
 
 // A coloured border round a unit's outline is kept for protection (round 9): Guard's gold, Unstoppable's white-gold.
 // Elites and majors no longer wear one: they are bigger (bigOf), with a faint tint (washesOf) and a twinkle (fxkit).
@@ -962,8 +970,9 @@ function drawIce(ctx, u, w) {
 // health shown as darkness (clarity.js), a body keeps the darkest step it had at its last breath, from the killing blow
 // (after its one white flash) for as long as it lies there, solid, then goes over its last seconds as before; no grey
 // wash, no fading to faint. ?deadfaint=1: dark but faint (DEAD_A) once it lies still. ?hpdark=0: as it was.
+// (round 23, lane fixes23: dark (DEAD_DARK) and faint (DEAD_A) by default; ?deadfaint=0 the round 22 solid look)
 const DEAD_A = 0.42, DEAD_WASH = 'rgba(96,90,106,0.6)';
-let DEAD_FAINT = false; try { DEAD_FAINT = new URLSearchParams(location.search).get('deadfaint') === '1'; } catch {}
+let DEAD_SOLID = false; try { DEAD_SOLID = new URLSearchParams(location.search).get('deadfaint') === '0'; } catch {} // (round 23, lane fixes23: faint by default)
 function bodyLook(set, dead, dk = 0) {
   const key = (dk ? '_darkLook' : dead ? '_deadLook' : '_bodyLook') + (OUTLINES ? OLKEY : '0'); // (lane toggles19: composed with or without its ink; round 19, lane looks19: and in which colour) (round 22, lane fixes22: _darkLook)
   if (set[key]) return set[key];
@@ -980,8 +989,10 @@ function drawCorpse(ctx, c) {
   const fade = clamp(c.t / 4, 0, 1);
   const m = c.z > 2 ? 0 : clamp(((c.age ?? 1) - 0.25) / 0.6, 0, 1); // 0 flying, 1 lying dead
   const flash = !HIT_OWN.death && (c.age ?? 1) < 0.07; // (round 19, lane art-hitfx: ?hitfx= deaths draw no white flash)
-  const dk = CL.dark ? DARK_MAX : 0; // (round 22, lane fixes22: the darkest step, one look from the blow on)
-  const live = fade * (1 - m), dead = fade * m * (dk && !DEAD_FAINT ? 1 : DEAD_A); // the two looks cross-fade
+  const dk = CL.dark ? DEAD_DARK : 0; // (round 22, lane fixes22: the darkest step, one look from the blow on) (round 23, lane fixes23: DEAD_DARK, a touch darker than the hurt's darkest)
+  // (round 23, lane fixes23; the designer: "They should be dark and faded out.": dark, and see-through to DEAD_A as it
+  // lands; it was dark and solid, ?deadfaint=0 puts that back)
+  const live = fade * (1 - m), dead = fade * m * (dk && DEAD_SOLID ? 1 : DEAD_A); // the two looks cross-fade
   ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(c.facing - Math.PI / 2); ctx.scale(lift, lift);
   if (art) {
     const set = getRig(art, sizeU * view.scale * view.dpr, sizeU); if (set) {

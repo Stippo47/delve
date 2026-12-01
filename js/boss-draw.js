@@ -9,7 +9,7 @@
 import { INK, TAU, clamp, OUTLINE, OUTLINES, OLCOL, inkFor } from './util.js'; // (round 19, lane looks19: OLCOL, inkFor)
 import { view } from './render.js';
 import { inked, upright } from './fx.js';
-import { darkOf, DARK_MAX, CL } from './clarity.js'; // (round 22, lane fixes22: a code-drawn boss darkens with its wounds, as the rest do)
+import { darkOf, DARK_MAX, CL, DEAD_DARK, DEAD_ALPHA } from './clarity.js'; // (round 22, lane fixes22: a code-drawn boss darkens with its wounds, as the rest do)
 
 export const OL = OUTLINE; // a boss's outline in room units: the one outline (round 19, lane outline19; it was 3.6, half again the heroes')
 const SEAM = 'rgba(43,34,48,0.5)';
@@ -72,7 +72,10 @@ export function washOf(u, w) {
 // (round 22, lane fixes22; the designer: "When a unit dies it should stay dark instead of going back to lit.") a boss's
 // remains, drawn in code after it falls: as dark as it was at its last breath (the darkest step), on top of whatever wash
 // they had.
-export const deadWash = (wash = []) => (CL.dark ? [['#000000', DARK_MAX], ...wash] : wash);
+export const deadWash = (wash = []) => (CL.dark ? [['#000000', DEAD_DARK], ...wash] : wash); // (round 23, lane fixes23: DEAD_DARK)
+// (round 23, lane fixes23; the designer: "They should be dark and faded out.") how solid a boss's remains are once it lies
+// still (k: 0 the fall begins .. 1 down), as faint as the rest of the dead
+export const deadAlpha = (k = 1) => (CL.dark ? 1 - (1 - DEAD_ALPHA) * k01(k) : 1);
 export const flashing = (u) => !!u && u.flashT > 0.085; // (only the first frame of a hit: a boss hit all the time read as solid white)
 
 // ---------------------------------------------------------------- paint

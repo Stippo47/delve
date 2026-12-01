@@ -116,9 +116,12 @@ export function coil(u, w) {
   return [-u.vr * back * e, 1 + 0.1 * e, 1 - 0.09 * e, jx, jy];
 }
 // render.js drawPartsUnit: the rim, a red border round a foe's figure building up through a big move's wind-up
+// (round 23, lane fixes23) a small blow: a plain quick swing (no floor mark of its own, under 0.45 s), a bandit's cut, a
+// hero's own swing or draw
+const small = (u, T) => !T.z && !(u.act && u.act.max >= 0.45);
 export function rimOf(u, w) {
   const T = tellOf(u); if (!T || T.k < 0.12 || u.team === 'hero') return null; // (a hero's own swings: the coil and the glint, no red)
-  if (!T.z && !(u.act && u.act.max >= 0.45)) return null; // (a plain quick blow, a bandit's 0.3 s swing: the coil and the glint only; the rim means a big move: a slam, a charge, a breath)
+  if (small(u, T)) return null; // (a plain quick blow, a bandit's 0.3 s swing: the coil and the glint only; the rim means a big move: a slam, a charge, a breath)
   const e = sm(k01((T.k - 0.12) / 0.88)), p = 0.82 + 0.18 * Math.sin(w.time * (10 + 18 * T.k));
   return { color: '#FF5A40', a: (0.25 + 0.65 * e) * p };
 }
@@ -139,8 +142,10 @@ function tipOf(L) {
   tips.set(L, t); return t;
 }
 const place = (L, p, x, y) => { if (!p) return [x, y]; const c = Math.cos(p.r || 0), s = Math.sin(p.r || 0), dx = (x - L.pivot[0]) * (p.sx || 1), dy = y - L.pivot[1]; return [L.pivot[0] + (p.dx || 0) + dx * c - dy * s, L.pivot[1] + (p.dy || 0) + dx * s + dy * c]; };
+// (round 23, lane fixes23; the designer on small blows: "Without the glint": a small blow draws back, no glint; the glint
+// is for the big moves only, in every look)
 export function glint(ctx, u, w, set, pose, artK) {
-  const T = tellOf(u); if (!T || T.k < 0.45) return;
+  const T = tellOf(u); if (!T || T.k < 0.45 || small(u, T)) return;
   const g = sm(k01((T.k - 0.45) / 0.5));
   let pt = null;
   for (const id of ['arm-r', 'arm-l']) { // the arm that has moved furthest back is the one striking
@@ -161,7 +166,7 @@ export function glint(ctx, u, w, set, pose, artK) {
 }
 // a figure not drawn from parts (a code-drawn or old sprite foe): the glint at its front
 export function glintFront(ctx, u, w) {
-  const T = tellOf(u); if (!T || T.k < 0.45) return;
+  const T = tellOf(u); if (!T || T.k < 0.45 || small(u, T)) return; // (round 23, lane fixes23: none on a small blow)
   const g = sm(k01((T.k - 0.45) / 0.5)), R = 8 + 9 * g, a = u.facing, x = u.x + Math.cos(a) * u.vr * 1.05, y = u.y + Math.sin(a) * u.vr * 1.05;
   ctx.save(); ctx.translate(x, y);
   const halo = ctx.createRadialGradient(0, 0, 0, 0, 0, R * 1.3);

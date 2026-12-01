@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">
-  <!-- Round 22 (lane fixes22; the designer: "Take away the bottom jaw from the bow skeleton"): the lower jaw and its teeth are no longer drawn (their shapes are left in defs). | Round 4: the lower jaw is back, as its own bone below the skull with a dark gap between; the bow claw is turned along the bow's grip | was: SKELETON round 3 "Rattler, no jaw" (bow): no lower jaw, upper teeth hang free. Parts in draw order: #arm-l (recurve bow, string, bow claw), #arm-r (arrow + drawing claw; the game pulls this back and should move the string middle (100,153) with it), #body (skull + shoulder balls). Bow and arrow are drawn before the body, so the limbs run behind the shoulders. Facing = DOWN (+y), centre (100,100). -->
+  <!-- Round 23 (lane fixes23; the designer: "Holds bow weird"): the arrow is nocked on the string (its shaft runs from the string at 153 to the head, as the Archer's does) and the drawing claw pinches the string at the nock (moved up 11), where it floated half way down the arrow in front of the string. | Round 22 (lane fixes22; the designer: "Take away the bottom jaw from the bow skeleton"): the lower jaw and its teeth are no longer drawn (their shapes are left in defs). | Round 4: the lower jaw is back, as its own bone below the skull with a dark gap between; the bow claw is turned along the bow's grip | was: SKELETON round 3 "Rattler, no jaw" (bow): no lower jaw, upper teeth hang free. Parts in draw order: #arm-l (recurve bow, string, bow claw), #arm-r (arrow + drawing claw; the game pulls this back and should move the string middle (100,153) with it), #body (skull + shoulder balls). Bow and arrow are drawn before the body, so the limbs run behind the shoulders. Facing = DOWN (+y), centre (100,100). -->
   <defs>
     <linearGradient id="shX" x1="70" y1="0" x2="160" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4A3220" stop-opacity="0"/><stop offset="1" stop-color="#4A3220" stop-opacity="0.34"/></linearGradient>
     <linearGradient id="gSkull" x1="52" y1="40" x2="150" y2="70" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FCF6E4"/><stop offset="0.5" stop-color="#F0E2BE"/><stop offset="1" stop-color="#D6C096"/></linearGradient>
@@ -40,7 +40,7 @@
     <path id="ltooth1" d="M 93.9 146.5 L 94.1 146.5 A 3 3 0 0 1 97.1 149.5 L 97.1 151 A 3 3 0 0 1 94.1 154 L 93.9 154 A 3 3 0 0 1 90.9 151 L 90.9 149.5 A 3 3 0 0 1 93.9 146.5 Z"/>
     <path id="ltooth2" d="M 105.9 146.5 L 106.1 146.5 A 3 3 0 0 1 109.1 149.5 L 109.1 151 A 3 3 0 0 1 106.1 154 L 105.9 154 A 3 3 0 0 1 102.9 151 L 102.9 149.5 A 3 3 0 0 1 105.9 146.5 Z"/>
     <path id="ltooth3" d="M 115.9 146.5 L 116.1 146.5 A 3 3 0 0 1 119.1 149.5 L 119.1 151 A 3 3 0 0 1 116.1 154 L 115.9 154 A 3 3 0 0 1 112.9 151 L 112.9 149.5 A 3 3 0 0 1 115.9 146.5 Z"/>
-    <path id="shaft" d="M 99.75 162 L 100.25 162 A 2 2 0 0 1 102.25 164 L 102.25 190 A 2 2 0 0 1 100.25 192 L 99.75 192 A 2 2 0 0 1 97.75 190 L 97.75 164 A 2 2 0 0 1 99.75 162 Z"/>
+    <path id="shaft" d="M 99.75 151 L 100.25 151 A 2 2 0 0 1 102.25 153 L 102.25 190 A 2 2 0 0 1 100.25 192 L 99.75 192 A 2 2 0 0 1 97.75 190 L 97.75 153 A 2 2 0 0 1 99.75 151 Z"/>
     <path id="arrowhead" d="M100 203 L91.5 189 C93 186.5 96 186 100 187.5 C104 186 107 186.5 108.5 189 Z"/>
     <path id="fist-r-f0" d="M 103.16 157.48 L 106.67 157.48 A 1.95 1.95 0 0 1 108.62 159.43 L 108.62 159.59 A 1.95 1.95 0 0 1 106.67 161.54 L 103.16 161.54 A 1.95 1.95 0 0 1 101.21 159.59 L 101.21 159.43 A 1.95 1.95 0 0 1 103.16 157.48 Z"/>
     <path id="fist-r-f1" d="M 103.16 162.48 L 106.67 162.48 A 1.95 1.95 0 0 1 108.62 164.43 L 108.62 164.58 A 1.95 1.95 0 0 1 106.67 166.53 L 103.16 166.53 A 1.95 1.95 0 0 1 101.21 164.58 L 101.21 164.43 A 1.95 1.95 0 0 1 103.16 162.48 Z"/>
@@ -92,17 +92,17 @@
       <g clip-path="url(#under-arrowhead)"><use href="#arrowhead" fill="#2B2230" opacity="0.3" transform="translate(0 3.0)"/></g>
       <use href="#arrowhead" fill="url(#gIron)"/>
       <use href="#arrowhead" fill="url(#shX)"/>
-      <use href="#fist-r-f0" fill="url(#gBone)"/>
-      <use href="#fist-r-f0" fill="url(#shX)"/>
-      <use href="#fist-r-f1" fill="url(#gBone)"/>
-      <use href="#fist-r-f1" fill="url(#shX)"/>
-      <use href="#fist-r-f2" fill="url(#gBone)"/>
-      <use href="#fist-r-f2" fill="url(#shX)"/>
-      <use href="#fist-r-f3" fill="url(#gBone)"/>
-      <use href="#fist-r-f3" fill="url(#shX)"/>
-      <g clip-path="url(#under-fist-r-palm)"><use href="#fist-r-palm" fill="#2B2230" opacity="0.3" transform="translate(0 3)"/></g>
-      <use href="#fist-r-palm" fill="url(#gBone)"/>
-      <use href="#fist-r-palm" fill="url(#shX)"/>
+      <use href="#fist-r-f0" fill="url(#gBone)" transform="translate(0 -11)"/>
+      <use href="#fist-r-f0" fill="url(#shX)" transform="translate(0 -11)"/>
+      <use href="#fist-r-f1" fill="url(#gBone)" transform="translate(0 -11)"/>
+      <use href="#fist-r-f1" fill="url(#shX)" transform="translate(0 -11)"/>
+      <use href="#fist-r-f2" fill="url(#gBone)" transform="translate(0 -11)"/>
+      <use href="#fist-r-f2" fill="url(#shX)" transform="translate(0 -11)"/>
+      <use href="#fist-r-f3" fill="url(#gBone)" transform="translate(0 -11)"/>
+      <use href="#fist-r-f3" fill="url(#shX)" transform="translate(0 -11)"/>
+      <g clip-path="url(#under-fist-r-palm)"><use href="#fist-r-palm" fill="#2B2230" opacity="0.3" transform="translate(0 -8)"/></g>
+      <use href="#fist-r-palm" fill="url(#gBone)" transform="translate(0 -11)"/>
+      <use href="#fist-r-palm" fill="url(#shX)" transform="translate(0 -11)"/>
     </g>
   </g>
 </svg>

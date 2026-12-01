@@ -87,7 +87,16 @@ const R = {
   ignite: { t: 0.4, hp: 150, takes: [{ s: 'f:267887', t: 0.4, r: 1.15 }, { s: 'or:spell_fire_03', r: 1.2 }, { s: 'or:spell_fire_01', r: 1.18 }] },
   buzz: { t: 0.3, hp: 300, lp: 8000, takes: [{ s: 'f:136542', t: 0.3, r: 1.1 }, { s: 'f:512471', r: 0.8 }] },
   // deaths, by kind
-  death_flesh: { t: 0.5, hp: 90, takes: [L({ s: 'f:416839', t: 0.5 }, { s: 'f:82027', at: 0.18, g: 0.7 }), L({ s: 'f:397276', t: 0.5 }, { s: 'f:187136', at: 0.2, g: 0.7, t: 0.3 }), L({ s: 'f:416838', t: 0.5 }, { s: 'f:447922', at: 0.22, g: 0.6 }), L({ s: 'f:416839', t: 0.5, r: 0.9 }, { s: 'f:187136', at: 0.2, g: 0.6, t: 0.3 })] },
+  // (round 23, lane fixes23; the designer: "Death sound/ yell bad.") The people's death (villagers, heroes, bandits...):
+  // no yell. The three candidates are built with FX_OUT=<dir> (tools/fixes23/yells.sh); death_flesh is the pick, Fall.
+  //   fall   the body dropping: a body fall, the cloth and kit on it settling (no voice)
+  //   oof    the same fall under a very short, low breath out (the old grunts cut to their first 0.12 s, pitched down)
+  //   poof   cartoon knocked-out: a quick swish down and a soft thump (no voice)
+  // (round 21 was a grunt "death pain" yell over a fall: f:416839, f:397276, f:416838.)
+  death_flesh: { t: 0.5, hp: 70, lp: 6000, takes: [L({ s: 'f:82027', t: 0.5 }, { s: 'kr:cloth2', at: 0.05, g: 0.5, t: 0.3 }), L({ s: 'f:187136', t: 0.5 }, { s: 'kr:dropLeather', at: 0.04, g: 0.45, t: 0.3 }), L({ s: 'f:447922', t: 0.45 }, { s: 'kr:cloth4', at: 0.06, g: 0.5, t: 0.3 }), L({ s: 'f:82027', t: 0.5, r: 0.88 }, { s: 'kr:cloth1', at: 0.05, g: 0.5, t: 0.3 })] },
+  death_flesh_fall: { t: 0.5, hp: 70, lp: 6000, takes: [L({ s: 'f:82027', t: 0.5 }, { s: 'kr:cloth2', at: 0.05, g: 0.5, t: 0.3 }), L({ s: 'f:187136', t: 0.5 }, { s: 'kr:dropLeather', at: 0.04, g: 0.45, t: 0.3 }), L({ s: 'f:447922', t: 0.45 }, { s: 'kr:cloth4', at: 0.06, g: 0.5, t: 0.3 }), L({ s: 'f:82027', t: 0.5, r: 0.88 }, { s: 'kr:cloth1', at: 0.05, g: 0.5, t: 0.3 })] },
+  death_flesh_oof: { t: 0.5, hp: 90, lp: 4500, takes: [L({ s: 'f:416839', t: 0.12, r: 0.85, g: 0.55 }, { s: 'f:82027', at: 0.08, g: 0.9 }), L({ s: 'f:397276', t: 0.12, r: 0.85, g: 0.55 }, { s: 'f:187136', at: 0.08, g: 0.9, t: 0.35 }), L({ s: 'f:416838', t: 0.12, r: 0.85, g: 0.55 }, { s: 'f:447922', at: 0.09, g: 0.8 })] },
+  death_flesh_poof: { t: 0.45, hp: 90, takes: [L({ s: 'sw:swish-4', t: 0.18, r: 0.8, g: 0.6 }, { s: 'k:impactSoft_heavy_001', at: 0.12, g: 0.9 }), L({ s: 'sw:swish-7', t: 0.18, r: 0.8, g: 0.6 }, { s: 'k:impactSoft_heavy_003', at: 0.12, g: 0.9 }), L({ s: 'sw:swish-10', t: 0.18, r: 0.8, g: 0.6 }, { s: 'k:impactSoft_heavy_000', at: 0.12, g: 0.9 })] },
   death_goblin: { t: 0.5, hp: 150, takes: [{ s: 'f:249813', t: 0.5 }, L({ s: 'oc:hurt_02', t: 0.4 }, { s: 'f:82027', at: 0.2, g: 0.6 }), L({ s: 'oc:hurt_04', t: 0.4 }, { s: 'f:447922', at: 0.2, g: 0.6 }), { s: 'or:creature_hurt_01', t: 0.5, r: 1.15 }] },
   death_big: { t: 0.75, hp: 60, takes: [L('rp:NPC/ogre/ogre1', { s: 'k:impactSoft_heavy_001', at: 0.3, g: 0.8 }), L('rp:NPC/ogre/ogre3', { s: 'k:impactSoft_heavy_003', at: 0.32, g: 0.8 }), L({ s: 'oc:troll_02', t: 0.6 }, { s: 'k:impactSoft_heavy_004', at: 0.34, g: 0.8 })] },
   death_bone: { t: 0.6, hp: 200, takes: [{ s: 'f:202091', ss: 0.74, t: 0.6 }, { s: 'f:202091', ss: 1.77, t: 0.6 }, { s: 'f:188034', t: 0.6 }, L({ s: 'f:381859', ss: 0.33 }, { s: 'k:impactWood_light_002', at: 0.1, g: 0.7 })] },
@@ -182,7 +191,7 @@ function punch(x) { const W = Math.max(1, Math.min(SR / 20, x.length)); let best
 const peak = (x) => { let p = 0; for (const v of x) p = Math.max(p, Math.abs(v)); return p; };
 
 const tmp = fs.mkdtempSync(path.join(process.env.TEMP || '/tmp', 'sfx21-'));
-const outDir = path.join(ROOT, 'sfx'); fs.mkdirSync(outDir, { recursive: true });
+const outDir = process.env.FX_OUT ? path.resolve(process.env.FX_OUT) : path.join(ROOT, 'sfx'); fs.mkdirSync(outDir, { recursive: true }); // (round 23, lane fixes23: FX_OUT, candidates built elsewhere, the list left alone)
 const listFile = path.join(ROOT, 'js', 'sfx21-list.js');
 const LIST = fs.existsSync(listFile) ? JSON.parse((fs.readFileSync(listFile, 'utf8').match(/SFX21 = (\{[\s\S]*?\});/) || [, '{}'])[1]) : {};
 const todo = [...Object.keys(R), 'crowd'].filter((n) => !only.size || only.has(n));
@@ -208,6 +217,7 @@ for (const name of todo) {
   LIST[name] = starts;
   console.log(`${name}: ${takes.length} takes, ${starts.map((s) => s[1].toFixed(2)).join(' ')} s, ${(fs.statSync(path.join(outDir, name + '.m4a')).size / 1024).toFixed(1)} KB`);
 }
+if (process.env.FX_OUT) { fs.rmSync(tmp, { recursive: true, force: true }); process.exit(0); } // (round 23, lane fixes23)
 const body = Object.keys(LIST).sort().map((k) => `  "${k}": ${JSON.stringify(LIST[k])}`).join(',\n');
 fs.writeFileSync(listFile, `// Round 21 (lane sound21): made by tools/sound21/build.mjs. For each recorded sound (sfx/<name>.m4a): where each
 // take starts in the file and how long it is, in seconds. js/audio21.js cuts the takes out when it loads them.

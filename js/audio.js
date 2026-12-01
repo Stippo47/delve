@@ -504,7 +504,7 @@ export class Engine {
     const s = settings, k = (v) => v * v;
     this.master.gain.setTargetAtTime(s.mute ? 0 : k(s.master) * 3, when, 0.05);
     this.sfxBus.gain.setTargetAtTime(this.quiet ? 0 : k(s.sfx) * (this.speed >= 4 ? 0.5 : this.speed >= 2 ? 0.8 : 1), when, 0.05);
-    this.musicBus.gain.setTargetAtTime(k(s.music) * 1.3, when, 0.1);
+    this.musicBus.gain.setTargetAtTime(k(s.music) * 0.65, when, 0.1); // (round 23, lane fixes23; the designer: "Music loud, not a big fan of it": 6 dB down at any slider setting, it was x1.3)
   }
   // render every effect once (each variant), normalised to its level
   // Each effect gets its own small offline render (a long shared one makes every filter run for the whole length),

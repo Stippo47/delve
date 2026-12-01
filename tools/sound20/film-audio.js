@@ -68,7 +68,7 @@ function bedPart(from, to, { offset = 0, rate = 1, vol = 1, muffle = null, lift 
   const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 20;
   const g = c.createGain(); g.gain.setValueAtTime(0, 0);
   src.connect(hp).connect(lp).connect(g).connect(S.eng.duck); // (the game's stingers dip it, as they dip the game's music)
-  const V = (S.o.musicVol ?? 0.26) * vol;
+  const V = (S.o.musicVol ?? 0.13 /* (round 23, lane fixes23: 6 dB down) */) * vol;
   g.gain.setValueAtTime(0.0001, from); g.gain.linearRampToValueAtTime(V, from + (lift ? 0.35 : 0.05));
   if (lift) { hp.frequency.setValueAtTime(900, from); hp.frequency.exponentialRampToValueAtTime(20, from + 1.2); }
   if (muffle) for (const [a, b, f, v] of muffle) { // [from, to, lowpass Hz, volume share]: eased in and out
@@ -96,7 +96,7 @@ export async function finish() {
   }
   if (S.sting) {
     const c = S.c, src = c.createBufferSource(), g = c.createGain(); src.buffer = S.sting;
-    const V = (S.o.musicVol ?? 0.26) * (S.o.stingVol ?? 1.5), at = crownAt + 0.35;
+    const V = (S.o.musicVol ?? 0.13 /* (round 23, lane fixes23: 6 dB down) */) * (S.o.stingVol ?? 1.5), at = crownAt + 0.35;
     g.gain.setValueAtTime(V, at); g.gain.setValueAtTime(V, Math.max(at, end - 0.6)); g.gain.linearRampToValueAtTime(0, end);
     src.connect(g).connect(S.eng.sfxBus); src.start(at); S.plays.push([+at.toFixed(3), 'sting:' + S.o.sting]);
   }

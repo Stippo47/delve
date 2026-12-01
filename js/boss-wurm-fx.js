@@ -5,7 +5,7 @@
 import { TAU, clamp, OUTLINE } from './util.js';
 import { inked } from './fx.js';
 
-import { figure, washOf, deadWash, flashing, lin, rad, ballFill, gloss, glow, shade, ell, circ, poly, soft, capsule, up, upRot, BFX, easeOut, sm, k01, hash, inkDisc, streak, rgbaOf } from './boss-draw.js';
+import { figure, washOf, deadWash, deadAlpha, flashing, lin, rad, ballFill, gloss, glow, shade, ell, circ, poly, soft, capsule, up, upRot, BFX, easeOut, sm, k01, hash, inkDisc, streak, rgbaOf } from './boss-draw.js';
 
 const GOLD = ['#F0D48C', '#CFA04C', '#9C6E2A'], PLATE = ['#7A5330', '#55371A'], CREAM = '#F4E3B4', BONE = ['#FFF8EA', '#EADBB4', '#C9B487'];
 const MAW = ['#8A3044', '#4A1626'], SAND = ['#8E6A3A', '#B58B5A', '#D9C08A', '#F2E2B8'];
@@ -364,7 +364,7 @@ BFX.wurmRoar = { air(ctx, f, k, w) { // its roar: sound lines bursting from the 
 // over the units only while it drops; landed (k 0.2 on) it lies on the floor under them, over its heap as before)
 const wurmBody = (ctx, f, k) => {
   const [ux, uy] = up(), fall = k01(k / 0.2), h = f.hop * (1 - fall * fall), sink = 1 - 0.92 * sm((k - 0.4) / 0.5), turn = (hash(f.seed, 3) - 0.5) * 0.9 * sm(k / 0.4);
-  figure(ctx, { wash: deadWash() } /* (round 22, lane fixes22: its remains stay as dark as it fell, deadWash) */, (F) => F.at(f.x + ux * h * 0.9, f.y + uy * h * 0.9, f.a + turn, () => (f.head ? head(F, ctx, f.r, f.jaw * (1 - fall), 0) : segment(F, ctx, f.r, f.last, 0, f.seg)), f.vis * (1 + h / 300) * sink));
+  figure(ctx, { wash: deadWash(), alpha: deadAlpha(fall) /* (round 23, lane fixes23: and faded) */ } /* (round 22, lane fixes22: its remains stay as dark as it fell, deadWash) */, (F) => F.at(f.x + ux * h * 0.9, f.y + uy * h * 0.9, f.a + turn, () => (f.head ? head(F, ctx, f.r, f.jaw * (1 - fall), 0) : segment(F, ctx, f.r, f.last, 0, f.seg)), f.vis * (1 + h / 300) * sink));
 };
 BFX.wurmChunk = {
   ground(ctx, f, k) { const g = sm((k - 0.3) / 0.4) * (1 - k01((k - 0.85) / 0.15)); if (g > 0.02) heap(ctx, f.x, f.y, f.r * 1.05 * g, f.r * 0.8 * g, f.a, 1); if (k >= 0.2 && k < 0.92) wurmBody(ctx, f, k); },
