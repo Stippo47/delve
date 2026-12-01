@@ -1833,3 +1833,7 @@ The designer: "Update riffle and read updates. Some things are outdated." The le
 all 27 old thoughts (round 6, built in 0.7.0) answered, finished decks archived. The 20 newer heroes in the 0.19 deck
 were never looked at and their films are stale: handled with "I'll film this hero again and ask fresh" (to do).
 Still owed: about 169 cards, 65 of them built the lead's way and only needing a yes.
+Lane king23 merged (0.64.0): no sword-stuck; a raised-sword floor slam calls the hands; rows end in one large hand
+(grabs 0.8 s, 18 damage); small hands redrawn as claws; cleave area and swing match; lantern drawn inside his figure;
+cape and lantern flash white when hit; new fall (soul rises, heap under the cape); heads a/b/c (`?kinghead=`, b default).
+New rule: a boss's danger strike waits while the boss is stunned/frozen/asleep/terrified. Party win rate unchanged (~47%).
