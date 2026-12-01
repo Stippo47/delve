@@ -16,6 +16,7 @@ import { DRAW2, SLAM2, SIG2, crater } from './fx2.js';
 // star" the designer saw on the Maul)
 for (const id of ['maul', 'hibernate', 'bearRoar', 'pommelStrike', 'rallyCry', 'toss', 'forkCharge', 'swoop', 'wingShield', 'skullSplitter']) SIG2[id] = () => false;
 import { OUTLINE } from './render.js';
+import { hasteLine } from './calm.js'; // (round 22, lane calm22: ?calm=, one speed line)
 
 const k01 = (v) => clamp(v, 0, 1);
 const sm = (k) => { k = k01(k); return k * k * (3 - 2 * k); };
@@ -100,7 +101,7 @@ DRAW2.haste = (ctx, f, w, layer) => {
   const sp = Math.hypot(u.vx || 0, u.vy || 0), a = life(f, 0.1, 0.3), m = sp > 8 ? Math.atan2(u.vy, u.vx) : u.facing;
   if (sp > 12 && !u.hidden && f.t < f.max - 0.25) { const tr = u._dvTrail || (u._dvTrail = []); if (!f.lastT || w.time - f.lastT > 0.05) { f.lastT = w.time; tr.push({ x: u.x, y: u.y, f: u.facing, t: w.time, col: '#9FDDF6' }); } }
   ctx.save(); ctx.globalAlpha *= a * clamp(sp / 50, 0, 1);
-  for (let i = -1; i <= 1; i++) { const ph = (f.t * 3.4 + hash(i + 2, u.id)) % 1, nx = -Math.sin(m) * i * 12, ny = Math.cos(m) * i * 12, d = u.r + 2 + ph * 22;
+  for (let i = -1; i <= 1; i++) { if (!hasteLine(i)) continue; /* (round 22, lane calm22: ?calm=) */ const ph = (f.t * 3.4 + hash(i + 2, u.id)) % 1, nx = -Math.sin(m) * i * 12, ny = Math.cos(m) * i * 12, d = u.r + 2 + ph * 22;
     streak(ctx, u.x + nx - Math.cos(m) * d, u.y + ny - Math.sin(m) * d, m + Math.PI, 0, 30 * (1 - ph) + 10, 2.4, '#BFE9F8', '#FFFFFF'); }
   ctx.restore();
   if (sp <= 24) { const ph = (f.t * 1.8) % 1, b = hash(Math.floor(f.t * 1.8), u.id) * TAU; ctx.save(); ctx.globalAlpha *= a * Math.sin(ph * Math.PI);

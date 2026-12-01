@@ -10,6 +10,7 @@ import { drawPuddle, snowflake } from './puddles.js';
 import { PROJ2, drawK2 } from './fx2.js';
 import { variant } from './fxvar.js';
 import { FXP, fxDraw, fxTrail, fadeFx } from './fxa.js'; // (round 22, lane fxa22: ?fxa=, only the effects (bursts, particles, trails, spell patches) fade)
+import { CB, calmFlake, FLAKE_LIFE } from './calm.js'; // (round 22, lane calm22: ?calm=, fewer licks on a body, fewer snowflakes)
 import { projZ } from './height.js'; // round 19 (lane sys19): one height for lobs
 
 export function easeOut(k) { return 1 - (1 - k) * (1 - k) * (1 - k); }
@@ -922,7 +923,7 @@ function trail0(ctx, sp, len, wd, col) {
 // they were dropped, drift, sink and fade; a burst throws them out and they hang a moment. Nothing is left on the floor.
 const flakes = [];
 let flakeN = 0;
-function flake(x, y, vx, vy, max, s) { if (flakes.length > 240) flakes.shift(); flakes.push({ x, y, vx, vy, t: 0, max, s, n: flakeN++ }); }
+function flake(x, y, vx, vy, max, s) { if (!calmFlake()) { flakeN++; return; } /* (round 22, lane calm22: ?calm=, fewer and shorter) */ if (flakes.length > 240) flakes.shift(); flakes.push({ x, y, vx, vy, t: 0, max: max * FLAKE_LIFE, s, n: flakeN++ }); }
 export function snowTrail(p, every = 10, spread = 6) {
   if (p._sx == null) { p._sx = p.x; p._sy = p.y; return; }
   const dx = p.x - p._sx, dy = p.y - p._sy, L = Math.hypot(dx, dy); if (L < every) return;
@@ -973,7 +974,7 @@ export function drawStatusFx(ctx, u, T) {
   }
   if ((st.burn || 0) > 4 && fxDraw(true)) { // burning (round 9: animated: "burn looks worse with flames static"): each lick is born on the
     // body, climbs and sways as it flickers, shrinks away, and comes back somewhere else; more and taller as it builds
-    const f = clamp(st.burn / 100, 0, 1), n = 2 + Math.round(4 * f);
+    const f = clamp(st.burn / 100, 0, 1), n = 2 + Math.round(4 * f * CB); // (round 22, lane calm22: CB, fewer licks)
     for (let i = 0; i < n; i++) {
       const per = 0.55 + 0.25 * hash(i, u.id), ph = (T / per + hash(u.id, i)) % 1, cyc = Math.floor(T / per + hash(u.id, i));
       const an = hash(cyc, i, u.id) * TAU, rr = vr * (0.2 + 0.55 * hash(i, cyc, u.id));
@@ -985,7 +986,7 @@ export function drawStatusFx(ctx, u, T) {
   }
   if (((st.radiance || 0) > 2 || u.radiantT > 0) && fxDraw(true)) { // radiance (round 9: no halo): golden glints twinkling on the body, more as it
     // builds, and thin beams of light rising off it
-    const f = u.radiantT > 0 ? 1 : clamp(st.radiance / 100, 0, 1), n = 1 + Math.round(3 * f);
+    const f = u.radiantT > 0 ? 1 : clamp(st.radiance / 100, 0, 1), n = 1 + Math.round(3 * f * CB); // (round 22, lane calm22: CB)
     for (let i = 0; i < n; i++) { const per = 0.7, ph = (T / per + i / n + u.id * 0.11) % 1, cyc = Math.floor(T / per + i / n + u.id * 0.11), q = Math.sin(ph * Math.PI);
       const an = hash(cyc, i, u.id) * TAU, rr = vr * 0.85 * Math.sqrt(hash(i, cyc, u.id)), x = u.x + Math.cos(an) * rr, y = u.y + Math.sin(an) * rr;
       ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDisc(ctx, x, y, 10 * q + 2, '#FFE48A', 0.6 * q); ctx.restore();
@@ -995,7 +996,7 @@ export function drawStatusFx(ctx, u, T) {
       ctx.beginPath(); ctx.moveTo(x + ux * ph * 14, y + uy * ph * 14); ctx.lineTo(x + ux * (ph * 14 + 16), y + uy * (ph * 14 + 16)); ctx.stroke(); ctx.restore(); }
   }
   if ((st.curse || 0) > 2 || u.hexed) { // cursed: dark wisps curling up off the body; hexed: an open eye over the head
-    const f = u.hexed ? 1 : clamp(st.curse / 100, 0, 1), n = 1 + Math.round(3 * f);
+    const f = u.hexed ? 1 : clamp(st.curse / 100, 0, 1), n = 1 + Math.round(3 * f * CB); // (round 22, lane calm22: CB)
     if (fxDraw(true)) for (let i = 0; i < n; i++) {
       const ph = (T * 0.9 + i / n + u.id * 0.31) % 1, an = (i * 2.1 + u.id) % TAU, rr = vr * 0.6;
       const px = u.x + Math.cos(an) * rr + ux * ph * 22, py = u.y + Math.sin(an) * rr + uy * ph * 22;

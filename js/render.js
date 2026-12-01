@@ -4,6 +4,7 @@ import { getSprite, headR, tinted, getProp } from './sprites.js';
 import { getRig, drawRig, poseFor, LIMP, composeRig, drawComposed, bowNock, inkOf } from './parts.js'; // (round 19, lane looks19: inkOf)
 import { DEFS } from './units.js';
 import { FXA, FXP, fxSplit, fxDraw, fxMuted } from './fxa.js'; // (round 22, lane fxa22: ?fxa=, fxa.js)
+import { CALM, calmParticles, GHOST_AGE } from './calm.js'; // (round 22, lane calm22: ?calm=, fewer bursts and particles)
 import { drawGroundFx, drawAirFx, drawProjectile as projectile, drawStatusFx, noteHits, drawLocal, drawBeam, hash } from './fx.js';
 import { INK, TAU, clamp, OUTLINE, OUTLINES, OLKEY, inkFor, PIXEL, OUTLINE_BASE, setOutlineWidth } from './util.js'; // (round 19, lane looks19: OLKEY, inkFor: the outline's own colour; PIXEL...: the pixel look)
 import { envId, obstacleFor } from './env.js';
@@ -318,7 +319,7 @@ function drawScene(ctx, w) {
   if (w.drawOver) w.drawOver(ctx, w, view); // lane W (convoy.js): the forest's canopy, over the units at the edge (a cached picture)
   fxSplit(ctx, (c) => { // (round 22, lane fxa22: ?fxa=, fxa.js): a shot's trail fades, the shot doesn't (the fading pass draws it through fxMuted); the particles fade
   for (const p of w.projectiles) projectile(FXP === 1 ? fxMuted(c) : c, p, w.time);
-  if (fxDraw(true)) for (const p of w.particles) if (!skipParticle(p, w)) drawParticle(c, p); // (round 21, lane clarity21: a swarm's dust thinned in a crowd)
+  if (fxDraw(true)) { if (CALM) calmParticles(c, w.particles, (p) => !skipParticle(p, w), drawParticle); /* (round 22, lane calm22: ?calm=, calm.js) */ else for (const p of w.particles) if (!skipParticle(p, w)) drawParticle(c, p); } // (round 21, lane clarity21: a swarm's dust thinned in a crowd)
   c.globalAlpha = 1;
   if (w.arenaAir && fxDraw(false)) w.arenaAir(c, w); // lane B (bosses2): a boss arena's things in the air (falling fire, snow)
   drawAirFx(c, w);
@@ -865,7 +866,7 @@ function dashGhosts(ctx, u, w, set, sizeU, DV) {
   }
   const tr = u._dvTrail;
   if (tr) { while (tr.length && T - tr[0].t > 0.3) tr.shift(); if (!tr.length) u._dvTrail = null;
-    for (const p of tr) { const age = (T - p.t) / 0.3; if (age < 0.06) continue; one(p.x, p.y, p.f, 0.72 * (1 - age), p.col); } }
+    for (const p of tr) { const age = (T - p.t) / 0.3; if (age < 0.06 || age > GHOST_AGE) continue; /* (round 22, lane calm22: ?calm=, a shorter trail of copies) */ one(p.x, p.y, p.f, 0.72 * (1 - age), p.col); } }
   if (u.dvStamps) { u.dvStamps = u.dvStamps.filter((s) => T - s.t0 < s.life);
     for (const s of u.dvStamps) { const age = T - s.t0, q = age / s.life; one(s.x + s.vx * age * (1 - q * 0.5), s.y + s.vy * age * (1 - q * 0.5), s.f, s.a * (1 - q) * (1 - q), s.col); } }
 }
