@@ -9,7 +9,8 @@ import { noteWorld, drawMarks, drawSigGround, drawSigAir, abilityRing, abilityBe
 import { drawPuddle, snowflake } from './puddles.js';
 import { PROJ2, drawK2 } from './fx2.js';
 import { variant } from './fxvar.js';
-import { FXP, fxDraw, fxTrail, fadeFx } from './fxa.js'; // (round 22, lane fxa22: ?fxa=, only the effects (bursts, particles, trails, spell patches) fade)
+import { FXP, FXG, fxDraw, fxTrail, fadeFx } from './fxa.js'; import { burstFx, fireWallInk } from './fxo.js'; // (round 23, lane calm23: FXG, burstFx)
+// // (round 22, lane fxa22: ?fxa=, only the effects (bursts, particles, trails, spell patches) fade)
 import { CB, calmFlake, FLAKE_LIFE } from './calm.js'; // (round 22, lane calm22: ?calm=, fewer licks on a body, fewer snowflakes)
 import { projZ } from './height.js'; // round 19 (lane sys19): one height for lobs
 
@@ -84,7 +85,7 @@ const ZONE = {
 export function drawGroundFx(ctx, w) {
   if (fxDraw(true)) drawBloodGround(ctx, w); // round 14 (lane S): bleeding's splats and pools, under everything else
   for (const f of w.fx || []) {
-    if (FXP && !fxDraw(fadeFx(f, 'ground'))) continue; // (round 22, lane fxa22: ?fxa=)
+    if (FXG && !fxDraw(fadeFx(f, 'ground') || fireWallInk(f))) continue; // (round 22, lane fxa22: ?fxa=) (round 23, lane calm23: FXG: ?fxo= sets the outline here too)
     if (f.type === 'zone') { if (!(f.ab || f.smoke || f.kind === 'smoke') || !abilityZone(ctx, f, w.time)) zone(ctx, f, w.time); if (f.kind === 'vines' && f.ab !== 'roll' && f.ab !== 'entangle' && f.ab !== 'rejuvenate' && f.ab !== 'cure') zoneAir(ctx, f, w.time); /* (round 19, lane physics19: vines grown out of the floor stand under the bodies, like spikes; they were drawn over them) */ }
     else if (f.type === 'rift') rift(ctx, f, w.time);
     else if (f.type === 'sig') drawSigGround(ctx, f, w);
@@ -309,7 +310,7 @@ export function leaf(ctx, x, y, a, s) {
 // ---------------------------------------------------------------- effects over the units
 export function drawAirFx(ctx, w) {
   for (const f of w.fx || []) {
-    if (FXP && !fxDraw(fadeFx(f, 'air'))) continue; // (round 22, lane fxa22: ?fxa=)
+    if (FXG && !fxDraw(fadeFx(f, 'air'), burstFx(f))) continue; // (round 22, lane fxa22: ?fxa=) (round 23, lane calm23: FXG, ?fxo= the outline; burstFx: ?fxlayer=under)
     if (f.type === 'ring') { if (!f.ab || !abilityRing(ctx, f)) ring(ctx, f); }
     else if (f.type === 'beam') { if (f.kind === 'heal' || f.over) continue; if (!f.ab || !abilityBeam(ctx, f, w.time)) beam(ctx, f, w.time); } // heal: on the ground; over: render.js
     else if (f.type === 'wall') { if (f.kind !== 'fire') wall(ctx, f, w.time); }
@@ -1093,10 +1094,12 @@ function deathBurst(ctx, f, k) {
 }
 export function drawLocal(ctx, dt) {
   drawMarks(ctx, dt, 'air');
-  if (!fxDraw(true)) return; // (round 22, lane fxa22: ?fxa=: the rest (hit stars, death bursts, coin sparkles, snow) all fade)
-  if (HIT_OWN.draw) HIT_OWN.draw(ctx, dt); // (round 19, lane art-hitfx: ?hitfx=)
-  drawFlakes(ctx, dt);
-  for (const f of local) {
+  // (round 22, lane fxa22: ?fxa=: the rest (hit stars, death bursts, coin sparkles, snow) all fade)
+  const fl = fxDraw(true, false), bu = fxDraw(true, true); // (round 23, lane calm23: ?fxlayer=under: the hit stars, death bursts and sparkles are bursts, the snow is not)
+  if (!fl && !bu) return;
+  if (bu && HIT_OWN.draw) HIT_OWN.draw(ctx, dt); // (round 19, lane art-hitfx: ?hitfx=)
+  if (fl) drawFlakes(ctx, dt);
+  if (bu) for (const f of local) {
     f.t += dt; const k = clamp(f.t / f.max, 0, 1);
     if (f.type === 'impact') {
       const s = (f.big ? 15 : 10) * (0.6 + 0.6 * easeOut(k));

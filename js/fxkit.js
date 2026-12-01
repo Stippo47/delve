@@ -12,7 +12,8 @@ import { installFx3 } from './fx3.js'; // round 15 (lane N): the six newer heroe
 import { installFxWater } from './fx-water.js'; // round 17 (lane water17): the Water Mage's looks
 import { SIG2, installFx2, SLAM2, IMPACT2D, SLASH2 } from './fx2.js'; // (lane H2, round 13: SLAM2 / IMPACT2D, a hero's own slam and shot-burst looks)
 import { variant } from './fxvar.js';
-import { FXP, fxDraw, fxFirst, fxLast, fadeMark } from './fxa.js'; // (round 22, lane fxa22: ?fxa=, only the effects fade)
+import { FXP, FXG, fxDraw, fxFirst, fxLast, fadeMark } from './fxa.js'; import { burstMark } from './fxo.js'; // (round 23, lane calm23: FXG, burstMark)
+// // (round 22, lane fxa22: ?fxa=, only the effects fade)
 import { blowPoses, partPivot } from './parts.js'; // round 19 (lane melee19): a blow's slash drawn along its weapon's real path
 
 // ---------------------------------------------------------------- palette (FX-STYLE.md): dark, main, light, core
@@ -169,7 +170,7 @@ const spiky = (m) => m.type === 'strike' && m.z && ((m.kind === 'bone' && m.z.sh
 export function drawMarks(ctx, dt, layer) {
   for (const m of marks) {
     if (layer === 'air' && fxFirst()) m.t += dt;
-    if (FXP && !fxDraw(fadeMark(m, layer))) continue; // (round 22, lane fxa22: ?fxa=)
+    if (FXG && !fxDraw(fadeMark(m, layer), burstMark(m))) continue; // (round 22, lane fxa22: ?fxa=) (round 23, lane calm23: FXG, ?fxo= the outline; burstMark: ?fxlayer=under)
     const k = k01(m.t / m.max);
     ctx.save();
     if (layer === 'ground') { if (m.type === 'quake') quake(ctx, m.x, m.y, m.r, k, m.seed, m.col); else if (m.type === 'strike') { strikeGround(ctx, m, k); if (spiky(m)) { ctx.restore(); ctx.save(); strike(ctx, m, k); } /* (round 19, lane physics19: spikes come up under the bodies) */ } else if (m.type === 'slam') slamGround(ctx, m, k); else if (m.type === 'oldBones') oldBonesGround(ctx, m, k); else if (m.type === 'blast' && HIT_OWN.blastGround) HIT_OWN.blastGround(ctx, m, k); }
@@ -893,7 +894,7 @@ export function drawBodyFx(ctx, u, w) {
   if (u.downed || u.dead) return;
   const T = w.time, [ux, uy] = upVec();
   for (const b of u.buffs || []) {
-    if (FXP && !fxDraw(!(b.whirling && b.id !== 'rage' && b.id !== 'unstoppable' && b.id !== 'warSong' && b.id !== 'lullaby'))) continue; // (round 22, lane fxa22: what a buff gives off fades; the whirling flail heads don't)
+    if (FXG && !fxDraw(!(b.whirling && b.id !== 'rage' && b.id !== 'unstoppable' && b.id !== 'warSong' && b.id !== 'lullaby'))) continue; // (round 22, lane fxa22: what a buff gives off fades; the whirling flail heads don't)
     if (b.id === 'rage') { // round 9: the steam became cursing: "#%?!$" signs rising off her
       for (let i = 0; i < 3; i++) { const ph = (T * 1.2 + i / 3 + u.id * 0.3) % 1, cyc = Math.floor(T * 1.2 + i / 3 + u.id * 0.3), an = hash(cyc, i, u.id) * TAU, rr = u.vr * 0.55;
         const ch = GRAWLIX[Math.floor(hash(i, cyc, u.id) * GRAWLIX.length)];

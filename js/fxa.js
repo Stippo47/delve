@@ -10,13 +10,20 @@
 // looks) runs twice: a first pass draws only the pieces that fade, onto a layer of its own that is then laid down at FXA;
 // a second pass draws only the solid pieces, straight on the canvas, over it. The draw code asks fxDraw(fade) per piece.
 // With no ?fxa there is one pass (FXP 0), fxDraw is always true, and everything draws exactly as before.
+import { FXO, FXUNDER, fxInk, fxInkNow } from './fxo.js'; // (round 23, lane calm23: ?fxo= an effect's outline, ?fxlayer=under)
 export const FXA = (() => { try { const v = parseFloat(new URLSearchParams(location.search).get('fxa')); return v >= 0 && v < 1 ? v : 1; } catch { return 1; } })();
 export let FXP = 0; // 0: one pass, everything; 1: the fading pieces (onto the layer); 2: the solid pieces
-// should a piece draw in this pass? (fade: it is one of the fading kinds)
-export const fxDraw = (fade) => FXP === 0 || (FXP === 1) === !!fade;
+// (round 23, lane calm23: ?fxo= / ?fxlayer=, fxo.js): FXG: the draw code asks per piece (it did only while FXP was set);
+// FXU: 0, or the explosions-under-the-fighters passes, 1: only the bursts (before the units), 2: all but the bursts
+export const FXG = FXA < 1 || !!FXO || FXUNDER;
+export let FXU = 0;
+export function setFxU(v) { FXU = v; }
+// should a piece draw in this pass? (fade: it is one of the fading kinds; burst: an explosion or burst, for ?fxlayer=under)
+export const fxDraw = !FXO && !FXUNDER ? (fade) => FXP === 0 || (FXP === 1) === !!fade
+  : (fade, burst) => { if (FXO) fxInk(fade); if (FXU && (FXU === 1) !== !!burst) return false; return FXP === 0 || (FXP === 1) === !!fade; }; // (round 23, lane calm23)
 // things that move a mark on (time) happen in the first pass; dropping a finished mark in the last
-export const fxFirst = () => FXP !== 2;
-export const fxLast = () => FXP !== 1;
+export const fxFirst = () => FXP !== 2 && FXU !== 2; // (round 23, lane calm23: FXU)
+export const fxLast = () => FXP !== 1 && FXU !== 1;
 
 const L = { c: null, g: null };
 function layerFor(cv) {
@@ -68,6 +75,7 @@ export function fxMuted(g) {
 // draw a trail (or any fading part of a shot); false in the solid pass, where it is left out
 export function fxTrail(fn) {
   if (FXP === 2) return false;
+  if (FXO) { const was = fxInkNow(); fxInk(true); try { if (FXP === 0) { fn(); return true; } trailOn = true; try { fn(); } finally { trailOn = false; } return true; } finally { fxInk(was); } } // (round 23, lane calm23: a trail is an effect: its outline)
   if (FXP === 0) { fn(); return true; }
   trailOn = true; try { fn(); } finally { trailOn = false; }
   return true;

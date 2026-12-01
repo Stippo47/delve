@@ -3,7 +3,9 @@
 import { getSprite, headR, tinted, getProp } from './sprites.js';
 import { getRig, drawRig, poseFor, LIMP, composeRig, drawComposed, bowNock, inkOf } from './parts.js'; // (round 19, lane looks19: inkOf)
 import { DEFS } from './units.js';
-import { FXA, FXP, fxSplit, fxDraw, fxMuted } from './fxa.js'; // (round 22, lane fxa22: ?fxa=, fxa.js)
+import { FXA, FXP, fxSplit, fxDraw, fxMuted, setFxU } from './fxa.js'; import { FXO, FXUNDER, fxInkReset, sortParticles } from './fxo.js'; // (round 23, lane calm23: ?fxo= an effect's outline, ?fxlayer=under)
+const fxr = FXO ? fxInkReset : () => {}; // (round 23, lane calm23: the outline back as set, after each group that has effects in it)
+// // (round 22, lane fxa22: ?fxa=, fxa.js)
 import { CALM, calmParticles, GHOST_AGE } from './calm.js'; // (round 22, lane calm22: ?calm=, fewer bursts and particles)
 import { drawGroundFx, drawAirFx, drawProjectile as projectile, drawStatusFx, noteHits, drawLocal, drawBeam, hash } from './fx.js';
 import { INK, TAU, clamp, OUTLINE, OUTLINES, OLKEY, inkFor, PIXEL, OUTLINE_BASE, setOutlineWidth } from './util.js'; // (round 19, lane looks19: OLKEY, inkFor: the outline's own colour; PIXEL...: the pixel look)
@@ -275,13 +277,13 @@ function drawScene(ctx, w) {
   for (const r of w.walls) if (r.temp != null) { if (r.kind === 'ice') drawIceWall(ctx, r, w.time); else if (WALL2[r.kind]) WALL2[r.kind](ctx, r, w.time); /* round 15 (lane N): a wall with its own look (the Earth Mage's stone) */ else drawWallThemed(ctx, r, w); } // the rest are in the floor cache
   const hz = (c, h) => { if (!drawHazardPuddle(c, h, w.time) && !drawThemeHazard(c, h, w.time)) drawHazard(c, h, w.time); }; // puddles.js: the player's puddle style
   // (round 22, lead: ?fxa=: a patch an ability or attack left (it runs out: h.t) is an effect; the room's own traps stay solid)
-  fxSplit(ctx, (c) => { for (const h of w.hazards) if (fxDraw(h.t != null)) hz(c, h); if (FXP === 1) flushPuddles(c, tf); }); // (round 22, lane fxa22: ?fxa=, fxa.js)
+  fxSplit(ctx, (c) => { for (const h of w.hazards) if (fxDraw(h.t != null)) hz(c, h); if (FXP === 1) flushPuddles(c, tf); }); fxr(); // (round 22, lane fxa22: ?fxa=, fxa.js) (round 23, lane calm23: fxr)
   drawArena(ctx, w);
   noteTells(w); // (round 22, lane tell22: who is winding up what, for the anim look; nothing unless ?tell=anim|both)
   drawDanger(ctx, w);
   // (round 22, lane fxa22: ?fxa=, fxa.js): the spell patches (their puddle bodies too: the Pyromancer's burning ground is a puddle, queued here
   // and drawn at the flush below, which is why it stayed solid in the lead's first study) fade; the rest stay
-  fxSplit(ctx, (c) => { drawGroundFx(c, w); if (FXP === 1) flushPuddles(c, tf); });
+  fxSplit(ctx, (c) => { drawGroundFx(c, w); if (FXP === 1) flushPuddles(c, tf); }); fxr(); // (round 23, lane calm23: fxr)
   if (w.arenaLow) w.arenaLow(ctx, w); // (round 19, lane physics19: a boss's things that stand out of the floor: BFX[type].low, boss-kit.js stage)
   for (const f of w.fx) drawSpikeFx(ctx, f); // (round 19, lane physics19: "spikes shouldn't ever render onto of an entity": the Bone King's spikes come up out of the floor, under every body. They were the last thing drawn, over everything; layers.js ORDER)
   drawFoeGround(ctx, w); // round 13 (lane E): snow tracks, burrow mounds
@@ -309,24 +311,28 @@ function drawScene(ctx, w) {
   const order = [...w.units].map((u) => (u._tier = airTier(u), u)).sort((a, b) => (a.downed ? -1 : 0) - (b.downed ? -1 : 0) || a._tier - b._tier || lifted(a, w) - lifted(b, w) /* (round 21, lane clarity21: a lone hero over the swarm) */ || screenDepth(a) - screenDepth(b));
   w._lastDraw = w.time; w._dt = dt;
   noteHits(w);
-  fxSplit(ctx, (c) => { for (const u of order) drawBodyGround(c, u, w); }); // (round 22, lane fxa22: ?fxa=, fxa.js)
+  fxSplit(ctx, (c) => { for (const u of order) drawBodyGround(c, u, w); }); fxr(); // (round 22, lane fxa22: ?fxa=, fxa.js) (round 23, lane calm23: fxr)
+  // (round 23, lane calm23: ?fxlayer=under, fxo.js): explosions and bursts here, under the fighters: the sim's bursts in the air
+  // (a shot's burst, novas), the renderer's blasts, strikes and hit stars, death bursts, and the particles a burst throws out
+  if (FXUNDER) { setFxU(1); try { sortParticles(w.particles); for (const p of w.particles) if (p._fu && !skipParticle(p, w)) drawParticle(ctx, p); ctx.globalAlpha = 1; drawAirFx(ctx, w); drawLocal(ctx, dt); } finally { setFxU(0); fxr(); } }
   // chains, rays and rings that lie under the units (round 9)
   // a rat drawn by hand gets its springy tail; the rat king's art (art round 8) has its own tails knotted in it
   for (const u of order) { if (u.downed) continue; /* (round 19, lane corpses19: drawn with the bodies) */ if ((u.kind === 'rat' || u.def.spriteOf === 'rat') && !u.def.art) drawTail(ctx, u, dt); if (!drawFoe(ctx, u, w, dt, RH)) drawUnit(ctx, u, w);
-    if (FXA === 1) { drawStatusFx(ctx, u, w.time); drawStatusMarks(ctx, u, w.time, w); drawMarks3(ctx, u, w); /* round 15 (lane N): Shackled's irons */ drawBodyFx(ctx, u, w); }
+    if (FXA === 1) { drawStatusFx(ctx, u, w.time); fxr(); /* (round 23, lane calm23) */ drawStatusMarks(ctx, u, w.time, w); drawMarks3(ctx, u, w); /* round 15 (lane N): Shackled's irons */ drawBodyFx(ctx, u, w); fxr(); }
     else { fxSplit(ctx, (c) => { drawStatusFx(c, u, w.time); drawBodyFx(c, u, w); }, [u.x, u.y, u.vr * 1.6 + 70]); drawStatusMarks(ctx, u, w.time, w); drawMarks3(ctx, u, w); } /* (round 22, lane fxa22: ?fxa=, fxa.js): what a status or buff gives off fades, in a square round the unit; its marks don't */ }
   for (const c of w.corpses) if (inAir(c)) drawCorpse(ctx, c); // (round 19, lane corpses19: a body still flying from its killing blow, over what's on the floor, till it lands)
   if (w.drawOver) w.drawOver(ctx, w, view); // lane W (convoy.js): the forest's canopy, over the units at the edge (a cached picture)
+  fxr(); if (FXUNDER) setFxU(2); // (round 23, lane calm23: ?fxlayer=under: over the fighters, all but the bursts drawn under them)
   fxSplit(ctx, (c) => { // (round 22, lane fxa22: ?fxa=, fxa.js): a shot's trail fades, the shot doesn't (the fading pass draws it through fxMuted); the particles fade
   for (const p of w.projectiles) projectile(FXP === 1 ? fxMuted(c) : c, p, w.time);
-  if (fxDraw(true)) { if (CALM) calmParticles(c, w.particles, (p) => !skipParticle(p, w), drawParticle); /* (round 22, lane calm22: ?calm=, calm.js) */ else for (const p of w.particles) if (!skipParticle(p, w)) drawParticle(c, p); } // (round 21, lane clarity21: a swarm's dust thinned in a crowd)
+  if (fxDraw(true)) { if (CALM) calmParticles(c, w.particles, (p) => !skipParticle(p, w), drawParticle); /* (round 22, lane calm22: ?calm=, calm.js) */ else for (const p of w.particles) if (!skipParticle(p, w) && !(FXUNDER && p._fu)) /* (round 23, lane calm23) */ drawParticle(c, p); } // (round 21, lane clarity21: a swarm's dust thinned in a crowd)
   c.globalAlpha = 1;
   if (w.arenaAir && fxDraw(false)) w.arenaAir(c, w); // lane B (bosses2): a boss arena's things in the air (falling fire, snow)
   drawAirFx(c, w);
-  });
+  }); fxr(); // (round 23, lane calm23)
   // a ray a caster holds on its target (Life Drain, round 9): over the target, under the caster
   for (const f of w.fx) if (f.type === 'beam' && f.over && !f.over.dead && !f.over.downed /* (round 19, lane corpses19) */ && w.units.includes(f.over)) { drawBeam(ctx, f, w.time); drawUnit(ctx, f.over, w); }
-  fxSplit(ctx, (c) => drawLocal(c, dt)); // (round 22, lane fxa22: ?fxa=, fxa.js)
+  fxSplit(ctx, (c) => drawLocal(c, dt)); if (FXUNDER) setFxU(0); fxr(); // (round 22, lane fxa22: ?fxa=, fxa.js) (round 23, lane calm23: FXU, fxr)
   // melee swings and blasts are drawn as weapon arcs and bursts by fxkit.js (drawLocal), round 8
   drawMood(ctx, w, view.cw, view.ch, view.dpr);
   return order;
