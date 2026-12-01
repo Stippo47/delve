@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 2312" width="1500" height="2312" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="1500" height="2312" fill="#1E2433"/>
+<text x="28" y="56" fill="#E9ECF2" font-size="40" font-weight="700">The rogue side: base, branch, honed</text>
+<text x="28" y="100" fill="#AEB6C8" font-size="27">Under each name: its magic school (and dot) or its fighting style. Before the base role: gear steps, no name.</text>
+<path d="M 300 468 C 365 468 365 274 430 274" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 690 274 C 785 274 785 232 880 232" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 690 274 C 785 274 785 316 880 316" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 300 468 C 365 468 365 468 430 468" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 690 468 C 785 468 785 426 880 426" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 690 468 C 785 468 785 510 880 510" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 300 468 C 365 468 365 662 430 662" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 690 662 C 785 662 785 620 880 620" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 690 662 C 785 662 785 704 880 704" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 300 1106 C 365 1106 365 856 430 856" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 690 856 C 785 856 785 814 880 814" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 690 856 C 785 856 785 898 880 898" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 300 1106 C 365 1106 365 1092 430 1092" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 690 1092 C 785 1092 785 1008 880 1008" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 690 1092 C 785 1092 785 1092 880 1092" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 690 1092 C 785 1092 785 1176 880 1176" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 300 1106 C 365 1106 365 1370 430 1370" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 690 1370 C 785 1370 785 1286 880 1286" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 690 1370 C 785 1370 785 1370 880 1370" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 690 1370 C 785 1370 785 1454 880 1454" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 300 1850 C 365 1850 365 1690 430 1690" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 690 1690 C 785 1690 785 1564 880 1564" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 690 1690 C 785 1690 785 1648 880 1648" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 690 1690 C 785 1690 785 1732 880 1732" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 690 1690 C 785 1690 785 1816 880 1816" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 300 1850 C 365 1850 365 2010 430 2010" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 690 2010 C 785 2010 785 1926 880 1926" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 690 2010 C 785 2010 785 2010 880 2010" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 690 2010 C 785 2010 785 2094 880 2094" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<rect x="116" y="436" width="148" height="64" rx="22" fill="#4FA270" stroke="#10131B" stroke-width="3"/>
+<text x="190" y="482" fill="#10131B" font-size="40" font-weight="700" text-anchor="middle">Thief</text>
+<rect x="105" y="1074" width="170" height="64" rx="22" fill="#6B9461" stroke="#10131B" stroke-width="3"/>
+<text x="190" y="1120" fill="#10131B" font-size="40" font-weight="700" text-anchor="middle">Archer</text>
+<rect x="105" y="1818" width="170" height="64" rx="22" fill="#4F9694" stroke="#10131B" stroke-width="3"/>
+<text x="190" y="1864" fill="#10131B" font-size="40" font-weight="700" text-anchor="middle">Tinker</text>
+<rect x="482" y="237" width="155" height="74" rx="22" fill="#4F9F78" stroke="#10131B" stroke-width="3"/>
+<text x="560" y="274" fill="#10131B" font-size="34" font-weight="700" text-anchor="middle">Sneak</text>
+<text x="560" y="299" fill="#1E2433" font-size="22" text-anchor="middle">twin blades</text>
+<rect x="880" y="197" width="118" height="70" rx="22" fill="#4F9E7A" stroke="#10131B" stroke-width="3"/>
+<text x="939" y="231" fill="#10131B" font-size="32" font-weight="700" text-anchor="middle">Shade</text>
+<text x="939" y="256" fill="#1E2433" font-size="22" text-anchor="middle">Illusion</text>
+<circle cx="994" cy="201" r="13" fill="#C58AF0" stroke="#10131B" stroke-width="3"/>
+<text x="1016" y="242" fill="#E8D9A8" font-size="26">also from Illusionist</text>
+<rect x="880" y="281" width="172" height="70" rx="22" fill="#4FA076" stroke="#10131B" stroke-width="3"/>
+<text x="966" y="315" fill="#10131B" font-size="32" font-weight="700" text-anchor="middle">Twinfang</text>
+<text x="966" y="340" fill="#1E2433" font-size="22" text-anchor="middle">twin blades</text>
+<rect x="464" y="431" width="192" height="74" rx="22" fill="#4FA36B" stroke="#10131B" stroke-width="3"/>
+<text x="560" y="468" fill="#10131B" font-size="34" font-weight="700" text-anchor="middle">Brigand</text>
+<text x="560" y="493" fill="#1E2433" font-size="22" text-anchor="middle">dirty fighting</text>
+<rect x="880" y="391" width="136" height="70" rx="22" fill="#4FA36D" stroke="#10131B" stroke-width="3"/>
+<text x="948" y="425" fill="#10131B" font-size="32" font-weight="700" text-anchor="middle">Jester</text>
+<text x="948" y="450" fill="#1E2433" font-size="22" text-anchor="middle">Illusion</text>
+<circle cx="1012" cy="395" r="13" fill="#C58AF0" stroke="#10131B" stroke-width="3"/>
+<text x="1034" y="436" fill="#E8D9A8" font-size="26">also from Illusionist</text>
+<rect x="880" y="475" width="192" height="70" rx="22" fill="#51A26A" stroke="#10131B" stroke-width="3"/>
+<text x="976" y="509" fill="#10131B" font-size="32" font-weight="700" text-anchor="middle">Bandit</text>
+<text x="976" y="534" fill="#1E2433" font-size="22" text-anchor="middle">dirty fighting</text>
+<rect x="384" y="625" width="352" height="74" rx="22" fill="#828959" stroke="#10131B" stroke-width="3"/>
+<text x="560" y="662" fill="#10131B" font-size="34" font-weight="700" text-anchor="middle">Duelist</text>
+<text x="560" y="687" fill="#1E2433" font-size="22" text-anchor="middle">duelling, also from Soldier</text>
+<rect x="880" y="585" width="154" height="70" rx="22" fill="#808A59" stroke="#10131B" stroke-width="3"/>
+<text x="957" y="619" fill="#10131B" font-size="32" font-weight="700" text-anchor="middle">Samurai</text>
+<text x="957" y="644" fill="#1E2433" font-size="22" text-anchor="middle">duelling</text>
+<rect x="880" y="669" width="136" height="70" rx="22" fill="#848858" stroke="#10131B" stroke-width="3"/>
+<text x="948" y="703" fill="#10131B" font-size="32" font-weight="700" text-anchor="middle">Pirate</text>
+<text x="948" y="728" fill="#1E2433" font-size="22" text-anchor="middle">duelling</text>
+<rect x="390" y="819" width="340" height="74" rx="22" fill="#5D9C66" stroke="#10131B" stroke-width="3"/>
+<text x="560" y="856" fill="#10131B" font-size="34" font-weight="700" text-anchor="middle">Sharpshooter</text>
+<text x="560" y="881" fill="#1E2433" font-size="22" text-anchor="middle">shooting, also from Tinker</text>
+<rect x="880" y="779" width="172" height="70" rx="22" fill="#5B9D67" stroke="#10131B" stroke-width="3"/>
+<text x="966" y="813" fill="#10131B" font-size="32" font-weight="700" text-anchor="middle">Marksman</text>
+<text x="966" y="838" fill="#1E2433" font-size="22" text-anchor="middle">shooting</text>
+<rect x="880" y="863" width="226" height="70" rx="22" fill="#5F9B65" stroke="#10131B" stroke-width="3"/>
+<text x="993" y="897" fill="#10131B" font-size="32" font-weight="700" text-anchor="middle">Crossbowman</text>
+<text x="993" y="922" fill="#1E2433" font-size="22" text-anchor="middle">shooting</text>
+<rect x="488" y="1055" width="145" height="74" rx="22" fill="#699561" stroke="#10131B" stroke-width="3"/>
+<text x="560" y="1092" fill="#10131B" font-size="34" font-weight="700" text-anchor="middle">Hunter</text>
+<text x="560" y="1117" fill="#1E2433" font-size="22" text-anchor="middle">shooting</text>
+<rect x="880" y="973" width="154" height="70" rx="22" fill="#659763" stroke="#10131B" stroke-width="3"/>
+<text x="957" y="1007" fill="#10131B" font-size="32" font-weight="700" text-anchor="middle">Trapper</text>
+<text x="957" y="1032" fill="#1E2433" font-size="22" text-anchor="middle">kit</text>
+<text x="1052" y="1018" fill="#E8D9A8" font-size="26">also from Sapper</text>
+<rect x="880" y="1057" width="172" height="70" rx="22" fill="#699561" stroke="#10131B" stroke-width="3"/>
+<text x="966" y="1091" fill="#10131B" font-size="32" font-weight="700" text-anchor="middle">Falconer</text>
+<text x="966" y="1116" fill="#1E2433" font-size="22" text-anchor="middle">shooting</text>
+<rect x="880" y="1141" width="136" height="70" rx="22" fill="#6B9461" stroke="#10131B" stroke-width="3"/>
+<text x="948" y="1175" fill="#10131B" font-size="32" font-weight="700" text-anchor="middle">Ranger</text>
+<text x="948" y="1200" fill="#1E2433" font-size="22" text-anchor="middle">shooting</text>
+<rect x="450" y="1333" width="221" height="74" rx="22" fill="#768F5D" stroke="#10131B" stroke-width="3"/>
+<text x="560" y="1370" fill="#10131B" font-size="34" font-weight="700" text-anchor="middle">Skirmisher</text>
+<text x="560" y="1395" fill="#1E2433" font-size="22" text-anchor="middle">thrown</text>
+<rect x="880" y="1251" width="118" height="70" rx="22" fill="#70925F" stroke="#10131B" stroke-width="3"/>
+<text x="939" y="1285" fill="#10131B" font-size="32" font-weight="700" text-anchor="middle">Ninja</text>
+<text x="939" y="1310" fill="#1E2433" font-size="22" text-anchor="middle">Illusion</text>
+<circle cx="994" cy="1255" r="13" fill="#C58AF0" stroke="#10131B" stroke-width="3"/>
+<text x="1016" y="1296" fill="#E8D9A8" font-size="26">also from Illusionist</text>
+<rect x="880" y="1335" width="154" height="70" rx="22" fill="#74905E" stroke="#10131B" stroke-width="3"/>
+<text x="957" y="1369" fill="#10131B" font-size="32" font-weight="700" text-anchor="middle">Slinger</text>
+<text x="957" y="1394" fill="#1E2433" font-size="22" text-anchor="middle">thrown</text>
+<rect x="880" y="1419" width="316" height="70" rx="22" fill="#788E5C" stroke="#10131B" stroke-width="3"/>
+<text x="1038" y="1453" fill="#10131B" font-size="32" font-weight="700" text-anchor="middle">Javelin Huntress</text>
+<text x="1038" y="1478" fill="#1E2433" font-size="22" text-anchor="middle">thrown</text>
+<rect x="488" y="1653" width="145" height="74" rx="22" fill="#4F9792" stroke="#10131B" stroke-width="3"/>
+<text x="560" y="1690" fill="#10131B" font-size="34" font-weight="700" text-anchor="middle">Brewer</text>
+<text x="560" y="1715" fill="#1E2433" font-size="22" text-anchor="middle">kit</text>
+<rect x="880" y="1529" width="190" height="70" rx="22" fill="#4F9597" stroke="#10131B" stroke-width="3"/>
+<text x="975" y="1563" fill="#10131B" font-size="32" font-weight="700" text-anchor="middle">Beekeeper</text>
+<text x="975" y="1588" fill="#1E2433" font-size="22" text-anchor="middle">kit</text>
+<rect x="880" y="1613" width="100" height="70" rx="22" fill="#4F9694" stroke="#10131B" stroke-width="3"/>
+<text x="930" y="1647" fill="#10131B" font-size="32" font-weight="700" text-anchor="middle">Chef</text>
+<text x="930" y="1672" fill="#1E2433" font-size="22" text-anchor="middle">kit</text>
+<rect x="880" y="1697" width="262" height="70" rx="22" fill="#4F9791" stroke="#10131B" stroke-width="3"/>
+<text x="1011" y="1731" fill="#10131B" font-size="32" font-weight="700" text-anchor="middle">Plague Doctor</text>
+<text x="1011" y="1756" fill="#1E2433" font-size="22" text-anchor="middle">kit</text>
+<text x="1160" y="1742" fill="#E8D9A8" font-size="26">also from Dark Mage</text>
+<rect x="880" y="1781" width="190" height="70" rx="22" fill="#4F988E" stroke="#10131B" stroke-width="3"/>
+<text x="975" y="1815" fill="#10131B" font-size="32" font-weight="700" text-anchor="middle">Alchemist</text>
+<text x="975" y="1840" fill="#1E2433" font-size="22" text-anchor="middle">kit</text>
+<rect x="488" y="1973" width="145" height="74" rx="22" fill="#4F9B85" stroke="#10131B" stroke-width="3"/>
+<text x="560" y="2010" fill="#10131B" font-size="34" font-weight="700" text-anchor="middle">Sapper</text>
+<text x="560" y="2035" fill="#1E2433" font-size="22" text-anchor="middle">kit</text>
+<rect x="880" y="1891" width="172" height="70" rx="22" fill="#4F9A86" stroke="#10131B" stroke-width="3"/>
+<text x="966" y="1925" fill="#10131B" font-size="32" font-weight="700" text-anchor="middle">Engineer</text>
+<text x="966" y="1950" fill="#1E2433" font-size="22" text-anchor="middle">kit</text>
+<rect x="880" y="1975" width="262" height="70" rx="22" fill="#4F9B83" stroke="#10131B" stroke-width="3"/>
+<text x="1011" y="2009" fill="#10131B" font-size="32" font-weight="700" text-anchor="middle">Quartermaster</text>
+<text x="1011" y="2034" fill="#1E2433" font-size="22" text-anchor="middle">kit</text>
+<rect x="880" y="2059" width="190" height="70" rx="22" fill="#4F9C82" stroke="#10131B" stroke-width="3"/>
+<text x="975" y="2093" fill="#10131B" font-size="32" font-weight="700" text-anchor="middle">Grenadier</text>
+<text x="975" y="2118" fill="#1E2433" font-size="22" text-anchor="middle">kit</text>
+<text x="190" y="150" fill="#AEB6C8" font-size="28" text-anchor="middle">base, level 6</text>
+<text x="560" y="150" fill="#AEB6C8" font-size="28" text-anchor="middle">branch, level 12</text>
+<text x="880" y="150" fill="#AEB6C8" font-size="28">honed, level 18 (today's heroes)</text>
+<text x="28" y="2262" fill="#AEB6C8" font-size="27">Colour = where it sits between knight (red), rogue (green) and mage (blue). * = school I added.</text>
+</svg>

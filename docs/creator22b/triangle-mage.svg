@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 2060" width="1500" height="2060" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="1500" height="2060" fill="#1E2433"/>
+<text x="28" y="56" fill="#E9ECF2" font-size="40" font-weight="700">The mage side: base, branch, honed</text>
+<text x="28" y="100" fill="#AEB6C8" font-size="27">Under each name: its magic school (and dot) or its fighting style. Before the base role: gear steps, no name.</text>
+<path d="M 300 412 C 365 412 365 232 430 232" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 690 232 C 785 232 785 232 880 232" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 300 412 C 365 412 365 384 430 384" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 690 384 C 785 384 785 342 880 342" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 690 384 C 785 384 785 426 880 426" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 300 412 C 365 412 365 620 430 620" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 690 620 C 785 620 785 536 880 536" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 690 620 C 785 620 785 620 880 620" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 690 620 C 785 620 785 704 880 704" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 300 1412 C 365 1412 365 814 430 814" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 690 814 C 785 814 785 814 880 814" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 300 1412 C 365 1412 365 1134 430 1134" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 690 1134 C 785 1134 785 924 880 924" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 690 1134 C 785 1134 785 1008 880 1008" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 690 1134 C 785 1134 785 1092 880 1092" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 690 1134 C 785 1134 785 1176 880 1176" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 690 1134 C 785 1134 785 1260 880 1260" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 690 1134 C 785 1134 785 1344 880 1344" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 300 1412 C 365 1412 365 1538 430 1538" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 690 1538 C 785 1538 785 1454 880 1454" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 690 1538 C 785 1538 785 1538 880 1538" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 690 1538 C 785 1538 785 1622 880 1622" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 300 1412 C 365 1412 365 1732 430 1732" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 690 1732 C 785 1732 785 1732 880 1732" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 300 1412 C 365 1412 365 1842 430 1842" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<path d="M 690 1842 C 785 1842 785 1842 880 1842" fill="none" stroke="#AEB6C8" stroke-width="4" opacity="0.7"/>
+<rect x="94" y="380" width="193" height="64" rx="22" fill="#94737A" stroke="#10131B" stroke-width="3"/>
+<text x="190" y="426" fill="#10131B" font-size="40" font-weight="700" text-anchor="middle">Acolyte</text>
+<rect x="60" y="1380" width="260" height="64" rx="22" fill="#4F86C6" stroke="#10131B" stroke-width="3"/>
+<text x="190" y="1426" fill="#10131B" font-size="40" font-weight="700" text-anchor="middle">Apprentice</text>
+<rect x="458" y="195" width="205" height="74" rx="22" fill="#A46E68" stroke="#10131B" stroke-width="3"/>
+<text x="560" y="232" fill="#10131B" font-size="34" font-weight="700" text-anchor="middle">Priest</text>
+<text x="560" y="257" fill="#1E2433" font-size="22" text-anchor="middle">school: Radiant</text>
+<circle cx="658" cy="199" r="14" fill="#F2CF52" stroke="#10131B" stroke-width="3"/>
+<rect x="880" y="197" width="136" height="70" rx="22" fill="#9E706E" stroke="#10131B" stroke-width="3"/>
+<text x="948" y="231" fill="#10131B" font-size="32" font-weight="700" text-anchor="middle">Cleric</text>
+<text x="948" y="256" fill="#1E2433" font-size="22" text-anchor="middle">Radiant</text>
+<circle cx="1012" cy="201" r="13" fill="#F2CF52" stroke="#10131B" stroke-width="3"/>
+<rect x="421" y="347" width="278" height="74" rx="22" fill="#8E7480" stroke="#10131B" stroke-width="3"/>
+<text x="560" y="384" fill="#10131B" font-size="34" font-weight="700" text-anchor="middle">Spirit Caller</text>
+<text x="560" y="409" fill="#1E2433" font-size="22" text-anchor="middle">school: Spirit</text>
+<circle cx="695" cy="351" r="14" fill="#5FC9C0" stroke="#10131B" stroke-width="3"/>
+<rect x="880" y="307" width="192" height="70" rx="22" fill="#92737C" stroke="#10131B" stroke-width="3"/>
+<text x="976" y="341" fill="#10131B" font-size="32" font-weight="700" text-anchor="middle">Druid</text>
+<text x="976" y="366" fill="#1E2433" font-size="22" text-anchor="middle">Spirit: growth</text>
+<circle cx="1068" cy="311" r="13" fill="#5FC9C0" stroke="#10131B" stroke-width="3"/>
+<rect x="880" y="391" width="136" height="70" rx="22" fill="#8A7685" stroke="#10131B" stroke-width="3"/>
+<text x="948" y="425" fill="#10131B" font-size="32" font-weight="700" text-anchor="middle">Shaman</text>
+<text x="948" y="450" fill="#1E2433" font-size="22" text-anchor="middle">Spirit</text>
+<circle cx="1012" cy="395" r="13" fill="#5FC9C0" stroke="#10131B" stroke-width="3"/>
+<rect x="328" y="583" width="463" height="74" rx="22" fill="#787B99" stroke="#10131B" stroke-width="3"/>
+<text x="560" y="620" fill="#10131B" font-size="34" font-weight="700" text-anchor="middle">Occultist</text>
+<text x="560" y="645" fill="#1E2433" font-size="22" text-anchor="middle">school: Occult, also from Apprentice</text>
+<circle cx="788" cy="587" r="14" fill="#D0507A" stroke="#10131B" stroke-width="3"/>
+<rect x="880" y="501" width="118" height="70" rx="22" fill="#7E7992" stroke="#10131B" stroke-width="3"/>
+<text x="939" y="535" fill="#10131B" font-size="32" font-weight="700" text-anchor="middle">Witch</text>
+<text x="939" y="560" fill="#1E2433" font-size="22" text-anchor="middle">Occult</text>
+<circle cx="994" cy="505" r="13" fill="#D0507A" stroke="#10131B" stroke-width="3"/>
+<text x="1016" y="546" fill="#E8D9A8" font-size="26">also from Brewer</text>
+<rect x="880" y="585" width="154" height="70" rx="22" fill="#787B99" stroke="#10131B" stroke-width="3"/>
+<text x="957" y="619" fill="#10131B" font-size="32" font-weight="700" text-anchor="middle">Cultist</text>
+<text x="957" y="644" fill="#1E2433" font-size="22" text-anchor="middle">Occult</text>
+<circle cx="1030" cy="589" r="13" fill="#D0507A" stroke="#10131B" stroke-width="3"/>
+<rect x="880" y="669" width="154" height="70" rx="22" fill="#727CA0" stroke="#10131B" stroke-width="3"/>
+<text x="957" y="703" fill="#10131B" font-size="32" font-weight="700" text-anchor="middle">Warlock</text>
+<text x="957" y="728" fill="#1E2433" font-size="22" text-anchor="middle">Occult</text>
+<circle cx="1030" cy="673" r="13" fill="#D0507A" stroke="#10131B" stroke-width="3"/>
+<rect x="359" y="777" width="402" height="74" rx="22" fill="#6380B0" stroke="#10131B" stroke-width="3"/>
+<text x="560" y="814" fill="#10131B" font-size="34" font-weight="700" text-anchor="middle">Dark Mage</text>
+<text x="560" y="839" fill="#1E2433" font-size="22" text-anchor="middle">school: Dark, also from Acolyte</text>
+<circle cx="757" cy="781" r="14" fill="#7FD08A" stroke="#10131B" stroke-width="3"/>
+<rect x="880" y="779" width="226" height="70" rx="22" fill="#6380B0" stroke="#10131B" stroke-width="3"/>
+<text x="993" y="813" fill="#10131B" font-size="32" font-weight="700" text-anchor="middle">Necromancer</text>
+<text x="993" y="838" fill="#1E2433" font-size="22" text-anchor="middle">Dark</text>
+<circle cx="1102" cy="783" r="13" fill="#7FD08A" stroke="#10131B" stroke-width="3"/>
+<rect x="430" y="1097" width="259" height="74" rx="22" fill="#4F86C6" stroke="#10131B" stroke-width="3"/>
+<text x="560" y="1134" fill="#10131B" font-size="34" font-weight="700" text-anchor="middle">Elementalist</text>
+<text x="560" y="1159" fill="#1E2433" font-size="22" text-anchor="middle">school: Elemental</text>
+<circle cx="686" cy="1101" r="14" fill="#F0803C" stroke="#10131B" stroke-width="3"/>
+<rect x="880" y="889" width="208" height="70" rx="22" fill="#5784BD" stroke="#10131B" stroke-width="3"/>
+<text x="984" y="923" fill="#10131B" font-size="32" font-weight="700" text-anchor="middle">Pyromancer</text>
+<text x="984" y="948" fill="#1E2433" font-size="22" text-anchor="middle">Elemental, fire</text>
+<circle cx="1084" cy="893" r="13" fill="#F0803C" stroke="#10131B" stroke-width="3"/>
+<rect x="880" y="973" width="217" height="70" rx="22" fill="#5385C2" stroke="#10131B" stroke-width="3"/>
+<text x="988" y="1007" fill="#10131B" font-size="32" font-weight="700" text-anchor="middle">Water Mage</text>
+<text x="988" y="1032" fill="#1E2433" font-size="22" text-anchor="middle">Elemental, water</text>
+<circle cx="1093" cy="977" r="13" fill="#F0803C" stroke="#10131B" stroke-width="3"/>
+<rect x="880" y="1057" width="217" height="70" rx="22" fill="#4F86C6" stroke="#10131B" stroke-width="3"/>
+<text x="988" y="1091" fill="#10131B" font-size="32" font-weight="700" text-anchor="middle">Frost Mage</text>
+<text x="988" y="1116" fill="#1E2433" font-size="22" text-anchor="middle">Elemental, frost</text>
+<circle cx="1093" cy="1061" r="13" fill="#F0803C" stroke="#10131B" stroke-width="3"/>
+<rect x="880" y="1141" width="217" height="70" rx="22" fill="#4F87C3" stroke="#10131B" stroke-width="3"/>
+<text x="988" y="1175" fill="#10131B" font-size="32" font-weight="700" text-anchor="middle">Storm Mage</text>
+<text x="988" y="1200" fill="#1E2433" font-size="22" text-anchor="middle">Elemental, storm</text>
+<circle cx="1093" cy="1145" r="13" fill="#F0803C" stroke="#10131B" stroke-width="3"/>
+<rect x="880" y="1225" width="192" height="70" rx="22" fill="#4F88C0" stroke="#10131B" stroke-width="3"/>
+<text x="976" y="1259" fill="#10131B" font-size="32" font-weight="700" text-anchor="middle">Air Mage</text>
+<text x="976" y="1284" fill="#1E2433" font-size="22" text-anchor="middle">Elemental, air</text>
+<circle cx="1068" cy="1229" r="13" fill="#F0803C" stroke="#10131B" stroke-width="3"/>
+<rect x="880" y="1309" width="217" height="70" rx="22" fill="#4F89BD" stroke="#10131B" stroke-width="3"/>
+<text x="988" y="1343" fill="#10131B" font-size="32" font-weight="700" text-anchor="middle">Earth Mage</text>
+<text x="988" y="1368" fill="#1E2433" font-size="22" text-anchor="middle">Elemental, earth</text>
+<circle cx="1093" cy="1313" r="13" fill="#F0803C" stroke="#10131B" stroke-width="3"/>
+<rect x="459" y="1501" width="202" height="74" rx="22" fill="#4F8BB8" stroke="#10131B" stroke-width="3"/>
+<text x="560" y="1538" fill="#10131B" font-size="34" font-weight="700" text-anchor="middle">Mentalist</text>
+<text x="560" y="1563" fill="#1E2433" font-size="22" text-anchor="middle">school: Mind*</text>
+<circle cx="657" cy="1505" r="14" fill="#8AB8F8" stroke="#10131B" stroke-width="3"/>
+<rect x="880" y="1419" width="100" height="70" rx="22" fill="#4F8ABA" stroke="#10131B" stroke-width="3"/>
+<text x="930" y="1453" fill="#10131B" font-size="32" font-weight="700" text-anchor="middle">Seer</text>
+<text x="930" y="1478" fill="#1E2433" font-size="22" text-anchor="middle">Mind</text>
+<circle cx="976" cy="1423" r="13" fill="#8AB8F8" stroke="#10131B" stroke-width="3"/>
+<text x="998" y="1464" fill="#E8D9A8" font-size="26">also from Priest</text>
+<rect x="880" y="1503" width="208" height="70" rx="22" fill="#4F8BB7" stroke="#10131B" stroke-width="3"/>
+<text x="984" y="1537" fill="#10131B" font-size="32" font-weight="700" text-anchor="middle">Clockmaker</text>
+<text x="984" y="1562" fill="#1E2433" font-size="22" text-anchor="middle">Mind</text>
+<circle cx="1084" cy="1507" r="13" fill="#8AB8F8" stroke="#10131B" stroke-width="3"/>
+<text x="1106" y="1548" fill="#E8D9A8" font-size="26">also from Sapper</text>
+<rect x="880" y="1587" width="226" height="70" rx="22" fill="#4F8CB4" stroke="#10131B" stroke-width="3"/>
+<text x="993" y="1621" fill="#10131B" font-size="32" font-weight="700" text-anchor="middle">Telekinetic</text>
+<text x="993" y="1646" fill="#1E2433" font-size="22" text-anchor="middle">Mind</text>
+<circle cx="1102" cy="1591" r="13" fill="#8AB8F8" stroke="#10131B" stroke-width="3"/>
+<rect x="347" y="1695" width="426" height="74" rx="22" fill="#4F8FAB" stroke="#10131B" stroke-width="3"/>
+<text x="560" y="1732" fill="#10131B" font-size="34" font-weight="700" text-anchor="middle">Illusionist</text>
+<text x="560" y="1757" fill="#1E2433" font-size="22" text-anchor="middle">school: Illusion, also from Thief</text>
+<circle cx="769" cy="1699" r="14" fill="#C58AF0" stroke="#10131B" stroke-width="3"/>
+<rect x="880" y="1697" width="226" height="70" rx="22" fill="#4F8FA9" stroke="#10131B" stroke-width="3"/>
+<text x="993" y="1731" fill="#10131B" font-size="32" font-weight="700" text-anchor="middle">Enchantress</text>
+<text x="993" y="1756" fill="#1E2433" font-size="22" text-anchor="middle">Illusion</text>
+<circle cx="1102" cy="1701" r="13" fill="#C58AF0" stroke="#10131B" stroke-width="3"/>
+<rect x="365" y="1805" width="389" height="74" rx="22" fill="#4F939F" stroke="#10131B" stroke-width="3"/>
+<text x="560" y="1842" fill="#10131B" font-size="34" font-weight="700" text-anchor="middle">Minstrel</text>
+<text x="560" y="1867" fill="#1E2433" font-size="22" text-anchor="middle">school: Song*, also from Thief</text>
+<circle cx="751" cy="1809" r="14" fill="#F29AC8" stroke="#10131B" stroke-width="3"/>
+<rect x="880" y="1807" width="100" height="70" rx="22" fill="#4F939F" stroke="#10131B" stroke-width="3"/>
+<text x="930" y="1841" fill="#10131B" font-size="32" font-weight="700" text-anchor="middle">Bard</text>
+<text x="930" y="1866" fill="#1E2433" font-size="22" text-anchor="middle">Song</text>
+<circle cx="976" cy="1811" r="13" fill="#F29AC8" stroke="#10131B" stroke-width="3"/>
+<text x="190" y="150" fill="#AEB6C8" font-size="28" text-anchor="middle">base, level 6</text>
+<text x="560" y="150" fill="#AEB6C8" font-size="28" text-anchor="middle">branch, level 12</text>
+<text x="880" y="150" fill="#AEB6C8" font-size="28">honed, level 18 (today's heroes)</text>
+<text x="28" y="2010" fill="#AEB6C8" font-size="27">Colour = where it sits between knight (red), rogue (green) and mage (blue). * = school I added.</text>
+</svg>

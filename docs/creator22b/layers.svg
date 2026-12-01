@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1420" width="1500" height="1420" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="1500" height="1420" fill="#1E2433"/>
+<text x="28" y="56" fill="#E9ECF2" font-size="40" font-weight="700">The layers on one unit</text>
+<text x="28" y="100" fill="#AEB6C8" font-size="27">Paladin and Cleric share a school (Radiant) but not a purpose. Purpose is its own layer, not the triangle.</text>
+<rect x="20" y="130" width="470" height="1240" rx="18" fill="#252C3E" stroke="#888656" stroke-width="4"/>
+<text x="255.0" y="186" fill="#E9ECF2" font-size="40" font-weight="800" text-anchor="middle">Harpooner</text>
+<polygon points="255,285 346,442 164,443" fill="#1E2433" stroke="#5A6680" stroke-width="3"/>
+<text x="255" y="270" fill="#AEB6C8" font-size="26" font-weight="700" text-anchor="middle">K</text>
+<text x="367" y="464" fill="#AEB6C8" font-size="26" font-weight="700" text-anchor="middle">M</text>
+<text x="143" y="464" fill="#AEB6C8" font-size="26" font-weight="700" text-anchor="middle">R</text>
+<circle cx="211" cy="369" r="13" fill="#888656" stroke="#E9ECF2" stroke-width="3"/>
+<text x="44" y="236" fill="#AEB6C8" font-size="24">1  triangle spot (honed, far out)</text>
+<text x="44" y="530" fill="#AEB6C8" font-size="24">2  purpose</text>
+<text x="44" y="576" fill="#E9ECF2" font-size="25">attack</text>
+<rect x="170" y="552" width="290" height="32" rx="8" fill="#1E2433"/>
+<rect x="170" y="552" width="87" height="32" rx="8" fill="#E0605A"/>
+<text x="44" y="624" fill="#E9ECF2" font-size="25">defence</text>
+<rect x="170" y="600" width="290" height="32" rx="8" fill="#1E2433"/>
+<rect x="170" y="600" width="29" height="32" rx="8" fill="#7FB0E0"/>
+<text x="44" y="672" fill="#E9ECF2" font-size="25">support</text>
+<rect x="170" y="648" width="290" height="32" rx="8" fill="#1E2433"/>
+<text x="44" y="720" fill="#E9ECF2" font-size="25">utility</text>
+<rect x="170" y="696" width="290" height="32" rx="8" fill="#1E2433"/>
+<rect x="170" y="696" width="174" height="32" rx="8" fill="#F2CF52"/>
+<text x="44" y="800" fill="#AEB6C8" font-size="24">3  fighting style</text>
+<text x="44" y="840" fill="#E9ECF2" font-size="28" font-weight="600">Thrown</text>
+<text x="44" y="900" fill="#AEB6C8" font-size="24">4  weapon and its traits</text>
+<text x="44" y="940" fill="#E9ECF2" font-size="28" font-weight="600">Trident: sharp, mid speed,</text>
+<text x="44" y="974" fill="#E9ECF2" font-size="28" font-weight="600">reach, one target</text>
+<text x="44" y="1030" fill="#AEB6C8" font-size="24">5  school</text>
+<text x="44" y="1070" fill="#E9ECF2" font-size="28" font-weight="600">Elemental, water</text>
+<text x="44" y="1150" fill="#AEB6C8" font-size="24">skills these layers let it learn</text>
+<text x="44" y="1190" fill="#E9ECF2" font-size="26">• Reel In (thrown, hooked head)</text>
+<text x="44" y="1240" fill="#E9ECF2" font-size="26">• Rogue Wave (water)</text>
+<text x="44" y="1290" fill="#E9ECF2" font-size="26">• Brace (reach)</text>
+<rect x="510" y="130" width="470" height="1240" rx="18" fill="#252C3E" stroke="#B76953" stroke-width="4"/>
+<text x="745.0" y="186" fill="#E9ECF2" font-size="40" font-weight="800" text-anchor="middle">Paladin</text>
+<polygon points="745,285 836,442 654,443" fill="#1E2433" stroke="#5A6680" stroke-width="3"/>
+<text x="745" y="270" fill="#AEB6C8" font-size="26" font-weight="700" text-anchor="middle">K</text>
+<text x="857" y="464" fill="#AEB6C8" font-size="26" font-weight="700" text-anchor="middle">M</text>
+<text x="633" y="464" fill="#AEB6C8" font-size="26" font-weight="700" text-anchor="middle">R</text>
+<circle cx="765" cy="328" r="13" fill="#B76953" stroke="#E9ECF2" stroke-width="3"/>
+<text x="534" y="236" fill="#AEB6C8" font-size="24">1  triangle spot (honed, far out)</text>
+<text x="534" y="530" fill="#AEB6C8" font-size="24">2  purpose</text>
+<text x="534" y="576" fill="#E9ECF2" font-size="25">attack</text>
+<rect x="660" y="552" width="290" height="32" rx="8" fill="#1E2433"/>
+<rect x="660" y="552" width="58" height="32" rx="8" fill="#E0605A"/>
+<text x="534" y="624" fill="#E9ECF2" font-size="25">defence</text>
+<rect x="660" y="600" width="290" height="32" rx="8" fill="#1E2433"/>
+<rect x="660" y="600" width="145" height="32" rx="8" fill="#7FB0E0"/>
+<text x="534" y="672" fill="#E9ECF2" font-size="25">support</text>
+<rect x="660" y="648" width="290" height="32" rx="8" fill="#1E2433"/>
+<rect x="660" y="648" width="87" height="32" rx="8" fill="#8CCB7A"/>
+<text x="534" y="720" fill="#E9ECF2" font-size="25">utility</text>
+<rect x="660" y="696" width="290" height="32" rx="8" fill="#1E2433"/>
+<text x="534" y="800" fill="#AEB6C8" font-size="24">3  fighting style</text>
+<text x="534" y="840" fill="#E9ECF2" font-size="28" font-weight="600">Shield and blade</text>
+<text x="534" y="900" fill="#AEB6C8" font-size="24">4  weapon and its traits</text>
+<text x="534" y="940" fill="#E9ECF2" font-size="28" font-weight="600">Arming sword: sharp, mid,</text>
+<text x="534" y="974" fill="#E9ECF2" font-size="28" font-weight="600">close, one target</text>
+<text x="534" y="1030" fill="#AEB6C8" font-size="24">5  school</text>
+<text x="534" y="1070" fill="#E9ECF2" font-size="28" font-weight="600">Radiant</text>
+<text x="534" y="1150" fill="#AEB6C8" font-size="24">skills these layers let it learn</text>
+<text x="534" y="1190" fill="#E9ECF2" font-size="26">• Shield Bash (needs a shield)</text>
+<text x="534" y="1240" fill="#E9ECF2" font-size="26">• Consecrate (Radiant)</text>
+<text x="534" y="1290" fill="#E9ECF2" font-size="26">• Guard (defence)</text>
+<rect x="1000" y="130" width="470" height="1240" rx="18" fill="#252C3E" stroke="#9E706E" stroke-width="4"/>
+<text x="1235.0" y="186" fill="#E9ECF2" font-size="40" font-weight="800" text-anchor="middle">Cleric</text>
+<polygon points="1235,285 1326,442 1144,443" fill="#1E2433" stroke="#5A6680" stroke-width="3"/>
+<text x="1235" y="270" fill="#AEB6C8" font-size="26" font-weight="700" text-anchor="middle">K</text>
+<text x="1347" y="464" fill="#AEB6C8" font-size="26" font-weight="700" text-anchor="middle">M</text>
+<text x="1123" y="464" fill="#AEB6C8" font-size="26" font-weight="700" text-anchor="middle">R</text>
+<circle cx="1269" cy="352" r="13" fill="#9E706E" stroke="#E9ECF2" stroke-width="3"/>
+<text x="1024" y="236" fill="#AEB6C8" font-size="24">1  triangle spot (honed, far out)</text>
+<text x="1024" y="530" fill="#AEB6C8" font-size="24">2  purpose</text>
+<text x="1024" y="576" fill="#E9ECF2" font-size="25">attack</text>
+<rect x="1150" y="552" width="290" height="32" rx="8" fill="#1E2433"/>
+<rect x="1150" y="552" width="44" height="32" rx="8" fill="#E0605A"/>
+<text x="1024" y="624" fill="#E9ECF2" font-size="25">defence</text>
+<rect x="1150" y="600" width="290" height="32" rx="8" fill="#1E2433"/>
+<rect x="1150" y="600" width="44" height="32" rx="8" fill="#7FB0E0"/>
+<text x="1024" y="672" fill="#E9ECF2" font-size="25">support</text>
+<rect x="1150" y="648" width="290" height="32" rx="8" fill="#1E2433"/>
+<rect x="1150" y="648" width="203" height="32" rx="8" fill="#8CCB7A"/>
+<text x="1024" y="720" fill="#E9ECF2" font-size="25">utility</text>
+<rect x="1150" y="696" width="290" height="32" rx="8" fill="#1E2433"/>
+<text x="1024" y="800" fill="#AEB6C8" font-size="24">3  fighting style</text>
+<text x="1024" y="840" fill="#E9ECF2" font-size="28" font-weight="600">none: hands hold a focus</text>
+<text x="1024" y="900" fill="#AEB6C8" font-size="24">4  weapon and its traits</text>
+<text x="1024" y="940" fill="#E9ECF2" font-size="28" font-weight="600">Staff (focus): spells heavier</text>
+<text x="1024" y="1030" fill="#AEB6C8" font-size="24">5  school</text>
+<text x="1024" y="1070" fill="#E9ECF2" font-size="28" font-weight="600">Radiant</text>
+<text x="1024" y="1150" fill="#AEB6C8" font-size="24">skills these layers let it learn</text>
+<text x="1024" y="1190" fill="#E9ECF2" font-size="26">• Mending Ray (Radiant, support)</text>
+<text x="1024" y="1240" fill="#E9ECF2" font-size="26">• Sanctuary (Radiant, defence)</text>
+<text x="1024" y="1290" fill="#E9ECF2" font-size="26">• Smite (Radiant, attack)</text>
+<text x="28" y="1400" fill="#AEB6C8" font-size="26">A level-up offers three skills whose layers the unit meets, leaning to what it already uses.</text>
+</svg>

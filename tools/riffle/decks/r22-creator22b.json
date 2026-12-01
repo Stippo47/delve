@@ -1,0 +1,339 @@
+{
+ "title": "Unit creator plan, second pass",
+ "topic": "builds",
+ "stack": "r22b",
+ "cards": [
+  {
+   "id": "changed",
+   "kind": "design",
+   "rarity": "epic",
+   "title": "Unit plan: labels redone",
+   "text": "Second pass on the unit creator plan. Same web feel, every label redone from your notes. Mark any part off.",
+   "why": "You said the web vibe was right and the labels wrong, then said why. Each part below is one of your notes and what changed for it.",
+   "pick": "Nothing gets built yet; the first step is still one board for you to approve.",
+   "images": [
+    "../../../docs/clips/creator22b/triangle.png"
+   ],
+   "details": "Full plan: docs/creator22b.md (the first pass, docs/creator22.md, is kept). About 235 to 360 agent-hours over eleven stages.",
+   "parts": [
+    {
+     "id": "steps",
+     "title": "Steps before a name",
+     "text": "Levels 1 to 5 add one visible piece each; the base role name lands at 6.",
+     "images": [
+      "../../../docs/clips/creator22b/ladder-archer.png"
+     ]
+    },
+    {
+     "id": "roster",
+     "title": "A new, plain roster",
+     "text": "Plain bases and branches; 58 of today's heroes become the honed outer ring.",
+     "images": [
+      "../../../docs/clips/creator22b/triangle.png"
+     ]
+    },
+    {
+     "id": "tri",
+     "title": "Knight, rogue, mage",
+     "text": "A flat triangle: direction is the mix, distance out is how honed.",
+     "images": [
+      "../../../docs/clips/creator22b/triangle-3d.png"
+     ]
+    },
+    {
+     "id": "map",
+     "title": "Weapon neighbours",
+     "text": "Spear, halberd, axe: cheap moves to a neighbour keep your skills.",
+     "images": [
+      "../../../docs/clips/creator22b/weapons.png"
+     ]
+    },
+    {
+     "id": "layers",
+     "title": "Five layers",
+     "text": "Triangle spot, purpose, fighting style, weapon traits, school.",
+     "images": [
+      "../../../docs/clips/creator22b/layers.png"
+     ]
+    },
+    {
+     "id": "schools",
+     "title": "Schools of magic",
+     "text": "Your six, Elemental with six elements inside, plus two of mine.",
+     "images": [
+      "../../../docs/clips/creator22b/schools.png"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ladders",
+   "kind": "design",
+   "rarity": "rare",
+   "title": "Peasant to base role",
+   "text": "Four ladders: one new piece each level, the name at level 6, then it spreads out. Yellow: the new piece.",
+   "why": "Your words: crude bow, ok bow, hood, good bow, good hood, then a base archer. The archer ladder is exactly that (plus a quiver). The other three do the same for knight, caster and rogue.",
+   "pick": "These are sketches of which shape changes, not the art. Stage 0 draws your archer ladder properly for you to approve.",
+   "images": [
+    "../../../docs/clips/creator22b/ladder-archer.png"
+   ],
+   "parts": [
+    {
+     "id": "archer",
+     "title": "Archer, then Ranger",
+     "text": "Crude bow, ok bow, hood, quiver, good bow, good hood = Archer.",
+     "images": [
+      "../../../docs/clips/creator22b/ladder-archer.png"
+     ]
+    },
+    {
+     "id": "soldier",
+     "title": "Soldier, then Paladin",
+     "text": "Wooden sword, padded coat, pot helm, plank shield, crude sword, crude armour.",
+     "images": [
+      "../../../docs/clips/creator22b/ladder-soldier.png"
+     ]
+    },
+    {
+     "id": "apprentice",
+     "title": "Apprentice, then Pyromancer",
+     "text": "Walking stick, hood (the same piece), book, robe, carved staff, pointed hat.",
+     "images": [
+      "../../../docs/clips/creator22b/ladder-apprentice.png"
+     ]
+    },
+    {
+     "id": "thief",
+     "title": "Thief, then Twinfang",
+     "text": "Kitchen knife, face scarf, second knife, hood, leather vest, short cape.",
+     "images": [
+      "../../../docs/clips/creator22b/ladder-thief.png"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tri",
+   "kind": "question",
+   "rarity": "uncommon",
+   "title": "Triangle or 3D?",
+   "text": "Knight, rogue, mage at the corners of a flat triangle, or as three axes in 3D?",
+   "why": "Looking straight down the three axes of the 3D version gives exactly this triangle, so nothing is lost. Turned, 3D slides near and far roles over each other, and a still on the phone can't show which are honed.",
+   "pick": "The flat triangle: direction is the mix, distance out is how honed.",
+   "images": [
+    "../../../docs/clips/creator22b/triangle.png",
+    "../../../docs/clips/creator22b/triangle-3d.png"
+   ]
+  },
+  {
+   "id": "roster",
+   "kind": "design",
+   "rarity": "rare",
+   "title": "The new roster",
+   "text": "7 plain bases at level 6, 22 plain branches at 12, 58 honed roles at 18: today's heroes, by name.",
+   "why": "Plain and generic near the middle, honed and focused far out, as you asked. Casters pick a school at the branch; honed roles focus an element or a style.",
+   "pick": "Mark any name that feels off; renaming is cheap now.",
+   "images": [
+    "../../../docs/clips/creator22b/triangle.png"
+   ],
+   "parts": [
+    {
+     "id": "knight",
+     "title": "Knight side",
+     "text": "Soldier and Brawler, their six branches and honed roles.",
+     "images": [
+      "../../../docs/clips/creator22b/triangle-knight.png"
+     ]
+    },
+    {
+     "id": "rogue",
+     "title": "Rogue side",
+     "text": "Thief, Archer and Tinker, their eight branches and honed roles.",
+     "images": [
+      "../../../docs/clips/creator22b/triangle-rogue.png"
+     ]
+    },
+    {
+     "id": "mage",
+     "title": "Mage side",
+     "text": "Apprentice and Acolyte, their eight branches and honed roles.",
+     "images": [
+      "../../../docs/clips/creator22b/triangle-mage.png"
+     ]
+    },
+    {
+     "id": "unique",
+     "title": "Two stay unique",
+     "text": "The Griffon (a beast) and The Mob (a crowd of peasants)."
+    },
+    {
+     "id": "ranger",
+     "title": "One rename",
+     "text": "The Archer hero becomes Ranger, since Archer is now the base role."
+    }
+   ]
+  },
+  {
+   "id": "maps",
+   "kind": "design",
+   "rarity": "rare",
+   "title": "Weapon and armour maps",
+   "text": "Neighbours are cheap to move between. Spear to axe goes through the halberd, as you said.",
+   "why": "Using a weapon builds practice: all of it carries to the same weapon, half to a neighbour, a quarter two lines away. Skills ask for traits (sharp and sweeps), so neighbours share skills.",
+   "pick": "The middle of the map is the peasant's own tools; every war weapon grows from one.",
+   "images": [
+    "../../../docs/clips/creator22b/weapons.png"
+   ],
+   "parts": [
+    {
+     "id": "weapons",
+     "title": "Weapon map",
+     "text": "Your spear, halberd, axe path in yellow; straight from spear to axe is far.",
+     "images": [
+      "../../../docs/clips/creator22b/weapons.png"
+     ]
+    },
+    {
+     "id": "armour",
+     "title": "Armour map",
+     "text": "Robes, leather, iron, hides. Dragon scale from two lines; gold pieces from bosses.",
+     "images": [
+      "../../../docs/clips/creator22b/armour.png"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "layers",
+   "kind": "design",
+   "rarity": "rare",
+   "title": "Five layers per unit",
+   "text": "Triangle spot, purpose, fighting style, weapon traits, school. A skill asks for layers, never a hero.",
+   "why": "Your \"multiple levels\": schools for casters, fighting styles, sharp or blunt, fast or slow, area or single, and attack, defence, support, utility. Purpose is its own layer, so a Radiant caster can heal or smite.",
+   "pick": "Level-ups offer three skills the unit's layers allow, leaning to what it already uses.",
+   "images": [
+    "../../../docs/clips/creator22b/layers.png"
+   ]
+  },
+  {
+   "id": "schools",
+   "kind": "design",
+   "rarity": "rare",
+   "title": "Schools of magic",
+   "text": "Elemental, Radiant, Dark, Occult, Spirit, Illusion: yours. Song and Mind: mine. Elemental holds six elements.",
+   "why": "Each school has its play, its statuses, its look and the heroes it grows from. A school shows as shapes on the focus, trims and hems, never colour alone.",
+   "pick": "Bombs, brews and machines stay kit, a fighting style, not a school.",
+   "images": [
+    "../../../docs/clips/creator22b/schools.png"
+   ]
+  },
+  {
+   "id": "name",
+   "kind": "question",
+   "rarity": "uncommon",
+   "title": "When does a name land?",
+   "text": "Base role at level 6, branch at 12, honed at 18; before 6 it is \"Peasant\" with gear steps?",
+   "why": "Your archer needs five gear steps before it is an archer. The look changes every level, which tells the story; the name is the payoff.",
+   "pick": "Names at 6, 12 and 18; levels 1 to 5 are visible gear steps.",
+   "images": [
+    "../../../docs/clips/creator22b/ladder-archer.png"
+   ]
+  },
+  {
+   "id": "earned",
+   "kind": "question",
+   "rarity": "uncommon",
+   "title": "Where early pieces come",
+   "text": "The first pieces come with the level (two offered, one picked), not from the shop?",
+   "why": "A video can then show a peasant growing fight to fight with no shop visits. From the base role on, the shop and drops take over.",
+   "pick": "Earned with the level; shop and drops from level 6 on."
+  },
+  {
+   "id": "heroes",
+   "kind": "question",
+   "rarity": "uncommon",
+   "title": "Heroes as honed roles?",
+   "text": "Today's heroes become the honed ring under their own names, and stay as presets?",
+   "why": "Keeps their names, looks and kits; their 180 abilities become the skill pool. Only the Archer hero is renamed (Ranger). Griffon and The Mob stay unique.",
+   "pick": "Yes: 58 honed roles plus presets; two unique.",
+   "images": [
+    "../../../docs/clips/creator22b/triangle-knight.png"
+   ]
+  },
+  {
+   "id": "mine",
+   "kind": "question",
+   "rarity": "uncommon",
+   "title": "Song and Mind schools?",
+   "text": "I added two schools: Song (Bard) and Mind (Telekinetic, Clockmaker, Seer). Keep them?",
+   "why": "Song already has its own rule in the game: it works by being heard, so Silence stops it. Mind has three heroes no other school fits, all about moving and timing rather than hurting.",
+   "pick": "Keep both.",
+   "images": [
+    "../../../docs/clips/creator22b/schools.png"
+   ]
+  },
+  {
+   "id": "druid",
+   "kind": "question",
+   "rarity": "uncommon",
+   "title": "Druid: Spirit or Nature?",
+   "text": "Druid inside the Spirit school, or a Nature school of its own?",
+   "why": "Roots, beasts and ancestors are all spirits of the land, and one fewer school keeps the list short.",
+   "pick": "Inside Spirit."
+  },
+  {
+   "id": "focus",
+   "kind": "question",
+   "rarity": "uncommon",
+   "title": "How far does focus go?",
+   "text": "Elementalist casts any two elements; the honed role commits to one, keeps one other plain?",
+   "why": "Matches \"you can focus on a magic type more\": a Pyromancer gets fire's big spells (Inferno) but can still cast a plain frost one.",
+   "pick": "Two at branch; one mastered plus one plain when honed."
+  },
+  {
+   "id": "switch",
+   "kind": "question",
+   "rarity": "uncommon",
+   "title": "Cost of a weapon switch",
+   "text": "Practice carries half per line on the weapon map, so far jumps start from nothing?",
+   "why": "One rule makes the spear, halberd, axe path worth walking, and a spearman who grabs an axe is clumsy with it at first.",
+   "pick": "Half per line; nothing three or more lines away.",
+   "images": [
+    "../../../docs/clips/creator22b/weapons.png"
+   ]
+  },
+  {
+   "id": "purpose",
+   "kind": "question",
+   "rarity": "uncommon",
+   "title": "Purpose: its own layer?",
+   "text": "Attack, defence, support, utility on each skill, shown as a mix per unit, apart from the triangle?",
+   "why": "A Radiant caster can be support (Cleric) or attack (Smite) without moving on the triangle. A per-unit lean can steer what level-ups offer; in videos it comes from personality.",
+   "pick": "Its own layer, one per skill, with an optional lean per unit.",
+   "images": [
+    "../../../docs/clips/creator22b/layers.png"
+   ]
+  },
+  {
+   "id": "style",
+   "kind": "question",
+   "rarity": "uncommon",
+   "title": "One fighting style a time?",
+   "text": "The style is whatever the hands hold now; other known style skills wait?",
+   "why": "Shield and blade needs a shield; twin blades need two blades. Tying style to the hands keeps it visible in the look.",
+   "pick": "Style follows the hands; other known skills wait."
+  },
+  {
+   "id": "names",
+   "kind": "question",
+   "rarity": "uncommon",
+   "title": "Base and branch names",
+   "text": "Soldier, Brawler, Archer, Thief, Tinker, Apprentice, Acolyte, and plain branches. Right feel?",
+   "why": "You wanted the first splits generic and simple. Branch names stay plain too (Man-at-arms, Sneak, Brewer, Spirit Caller); the honed names carry the flavour.",
+   "pick": "These names; mark any to change.",
+   "images": [
+    "../../../docs/clips/creator22b/triangle.png"
+   ]
+  }
+ ]
+}
