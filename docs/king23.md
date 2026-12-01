@@ -107,3 +107,8 @@ the telegraph waiting while he is stunned, and the large hand's hold).
 - The large hands sometimes come up under the bottom HUD or the boss name at the top, when a row runs to the hall's edge.
 - His big turn into a cleave (the whole body turning up to about 70 degrees) is a change of feel from the round 22 swing;
   it was needed for the sword to reach the area's edge on both sides.
+
+## Show scenario
+bone-king, seed 1000, with `--max 130`: "filmed: a at 120s, step 7203: replays exactly" (docs/clips/king23/show-bone-king.mp4).
+With the default `--max 75`, film.mjs stops at 83 s, before this 120 s fight ends, and prints "DIFFERENT from the search".
+Today's main does exactly the same at the default (checked), so the word comes from that limit, not from a drift.
