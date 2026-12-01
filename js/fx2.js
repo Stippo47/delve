@@ -9,6 +9,7 @@ import { TAU, clamp, OUTLINES, inkFor } from './util.js'; // (round 19, lane loo
 import { inked, inkLine, glowDisc, star, upright, upVec, hash, easeOut, flame, blob, trail, roundRect } from './fx.js';
 import { drawPuddle } from './puddles.js';
 import { ART2, LOOK2 } from './looks2.js';
+import { fxTrail } from './fxa.js'; // (round 22, lane fxa22: ?fxa=, a shot's trail fades, the shot doesn't)
 import { castShadow } from './height.js';
 import { drawHeldWeapon } from './render.js'; // round 19 (lane sys19): a thrown weapon drawn as the one held // round 19 (lane sys19): one shadow system: what flies casts the units' shadow
 // round 15 (lane E): a thing that stands (render.js def.upright): world units straight down the screen from it
@@ -360,7 +361,7 @@ PROJ2.cauldron = (ctx, p, T) => { lobUp(ctx, p, 70); ctx.rotate(Math.sin(T * 9) 
 // the Shaman's spirit: a teal wisp with a curling tail
 PROJ2.spirit = (ctx, p, T, ang, sp) => {
   ctx.rotate(ang); trail(ctx, sp, 40, 8, '#7FE0D0');
-  for (let i = 0; i < 3; i++) { const ph = (T * 3 + i / 3) % 1; disc(ctx, -8 - ph * 26, Math.sin(T * 10 + i * 2) * 6 * ph, 3 * (1 - ph) + 0.5, '#BFF6EC'); }
+  fxTrail(() => { for (let i = 0; i < 3; i++) { const ph = (T * 3 + i / 3) % 1; disc(ctx, -8 - ph * 26, Math.sin(T * 10 + i * 2) * 6 * ph, 3 * (1 - ph) + 0.5, '#BFF6EC'); } }); // (round 22, lane fxa22)
   lit(ctx, () => glowDisc(ctx, 0, 0, 20, '#7FE0D0', 0.6));
   inked(ctx, () => { ctx.beginPath(); ctx.moveTo(10, 0); ctx.quadraticCurveTo(2, -8, -6, -3); ctx.quadraticCurveTo(-2, 0, -6, 3); ctx.quadraticCurveTo(2, 8, 10, 0); ctx.closePath(); }, '#7FE0D0');
   disc(ctx, 4, -1.5, 2.2, '#FFFFFF');
@@ -1334,8 +1335,10 @@ function rune(ctx, i, s, col, wd = 2.6) {
 PROJ2.hexbolt = (ctx, p, T, ang, sp) => {
   const id = p.sym ?? 1, wob = Math.sin(T * 7 + p.x * 0.05) * 0.18;
   ctx.save(); ctx.rotate(ang); trail(ctx, sp, 30, 6, '#9BE36B'); ctx.restore();
+  fxTrail(() => { // (round 22, lane fxa22: the runes left behind fade)
   for (let i = 1; i <= 2; i++) { ctx.save(); ctx.translate(-Math.cos(ang) * i * 11, -Math.sin(ang) * i * 11); ctx.globalAlpha *= 0.32 / i; upright(ctx, 0, 0, () => rune(ctx, id, 1.05, '#C9F59A', 2)); ctx.restore(); }
   for (let i = 0; i < 2; i++) { const ph = (T * 2.2 + i * 0.5 + p.x * 0.01) % 1, b = ang + Math.PI + (i ? 0.7 : -0.7), d = 10 + ph * 18; ctx.save(); ctx.globalAlpha *= 0.6 * (1 - ph); upright(ctx, Math.cos(b) * d, Math.sin(b) * d - ph * 8, () => { ctx.rotate(ph); rune(ctx, id + 3 + i, 0.45, '#E4F5C8', 1.4); }); ctx.restore(); }
+  });
   lit(ctx, () => glowDisc(ctx, 0, 0, 22, '#9BE36B', 0.55));
   upright(ctx, 0, 0, () => { ctx.rotate(wob); rune(ctx, id, 1.25, '#E4F5C8', 2.8); });
 };
