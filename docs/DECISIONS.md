@@ -1788,3 +1788,7 @@ magic schools for casters, fighting styles, and weapon traits (sharp/blunt, fast
 flat triangle (knight, rogue, mage corners) over a 3D web, put to the designer as a question.
 
 Another layer, word for word: "Support vs defence vs utility vs attack"
+
+### Round 22: see-through effects study (2026-11-30)
+Designer, word for word: "I want to see what all the special effects would look like if they were transparent at different levels (50%, 80%, 30%...)"
+The lead: `?fxa=0.5` (any 0 to 1) draws effects see-through: ability zones, floor patches an attack left, swing arcs, projectiles, sparks and dust, rays, bursts, and status looks on bodies (burning, frost). Not faded: units, danger marks, the room's own traps, status icons. Off by default. Films in docs/clips/fxa22 (tanks-vs-casters, same fight at 1 / 0.8 / 0.5 / 0.3).
