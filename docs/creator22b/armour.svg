@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 980" width="1600" height="980" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="1600" height="980" fill="#1E2433"/>
+<text x="28" y="56" fill="#E9ECF2" font-size="40" font-weight="700">The armour map: the same idea for what you wear</text>
+<text x="28" y="98" fill="#AEB6C8" font-size="27">Left to right: lighter to heavier. A line: a neighbour, cheap to move to. Gold: from bosses only.</text>
+<line x1="150" y1="520" x2="420" y2="200" stroke="#7C86A0" stroke-width="4" opacity="0.85"/>
+<line x1="150" y1="520" x2="420" y2="380" stroke="#7C86A0" stroke-width="4" opacity="0.85"/>
+<line x1="150" y1="520" x2="420" y2="560" stroke="#7C86A0" stroke-width="4" opacity="0.85"/>
+<line x1="150" y1="520" x2="420" y2="740" stroke="#7C86A0" stroke-width="4" opacity="0.85"/>
+<line x1="420" y1="200" x2="700" y2="200" stroke="#7C86A0" stroke-width="4" opacity="0.85"/>
+<line x1="700" y1="200" x2="980" y2="200" stroke="#7C86A0" stroke-width="4" opacity="0.85"/>
+<line x1="980" y1="200" x2="1260" y2="200" stroke="#7C86A0" stroke-width="4" opacity="0.85"/>
+<line x1="980" y1="200" x2="1460" y2="200" stroke="#7C86A0" stroke-width="4" opacity="0.85"/>
+<line x1="420" y1="380" x2="700" y2="380" stroke="#7C86A0" stroke-width="4" opacity="0.85"/>
+<line x1="700" y1="380" x2="980" y2="380" stroke="#7C86A0" stroke-width="4" opacity="0.85"/>
+<line x1="980" y1="380" x2="1260" y2="380" stroke="#7C86A0" stroke-width="4" opacity="0.85"/>
+<line x1="1260" y1="380" x2="1460" y2="470" stroke="#7C86A0" stroke-width="4" opacity="0.85"/>
+<line x1="420" y1="560" x2="700" y2="560" stroke="#7C86A0" stroke-width="4" opacity="0.85"/>
+<line x1="700" y1="560" x2="980" y2="560" stroke="#7C86A0" stroke-width="4" opacity="0.85"/>
+<line x1="980" y1="560" x2="1260" y2="560" stroke="#7C86A0" stroke-width="4" opacity="0.85"/>
+<line x1="1260" y1="560" x2="1460" y2="650" stroke="#7C86A0" stroke-width="4" opacity="0.85"/>
+<line x1="1260" y1="560" x2="1460" y2="470" stroke="#7C86A0" stroke-width="4" opacity="0.85"/>
+<line x1="420" y1="740" x2="700" y2="740" stroke="#7C86A0" stroke-width="4" opacity="0.85"/>
+<line x1="700" y1="740" x2="980" y2="740" stroke="#7C86A0" stroke-width="4" opacity="0.85"/>
+<line x1="700" y1="740" x2="700" y2="380" stroke="#7C86A0" stroke-width="4" opacity="0.85"/>
+<line x1="700" y1="380" x2="700" y2="560" stroke="#7C86A0" stroke-width="4" opacity="0.85"/>
+<line x1="1260" y1="200" x2="980" y2="560" stroke="#7C86A0" stroke-width="4" opacity="0.85"/>
+<line x1="980" y1="740" x2="980" y2="380" stroke="#7C86A0" stroke-width="4" opacity="0.85"/>
+<rect x="66" y="495.0" width="168" height="50" rx="16" fill="#C9B48A" stroke="#10131B" stroke-width="3"/>
+<text x="150" y="529" fill="#10131B" font-size="25" font-weight="700" text-anchor="middle">Sack tunic</text>
+<rect x="380" y="175.0" width="80" height="50" rx="16" fill="#C9B48A" stroke="#10131B" stroke-width="3"/>
+<text x="420" y="209" fill="#10131B" font-size="25" font-weight="700" text-anchor="middle">Robe</text>
+<rect x="602" y="175.0" width="196" height="50" rx="16" fill="#C9B48A" stroke="#10131B" stroke-width="3"/>
+<text x="700" y="209" fill="#10131B" font-size="25" font-weight="700" text-anchor="middle">Trimmed robe</text>
+<rect x="882" y="175.0" width="196" height="50" rx="16" fill="#C9B48A" stroke="#10131B" stroke-width="3"/>
+<text x="980" y="209" fill="#10131B" font-size="25" font-weight="700" text-anchor="middle">Mantled robe</text>
+<rect x="1169" y="175.0" width="182" height="50" rx="16" fill="#AEB6C8" stroke="#10131B" stroke-width="3"/>
+<text x="1260" y="209" fill="#10131B" font-size="25" font-weight="700" text-anchor="middle">Battle robe</text>
+<rect x="307" y="355.0" width="226" height="50" rx="16" fill="#C9B48A" stroke="#10131B" stroke-width="3"/>
+<text x="420" y="389" fill="#10131B" font-size="25" font-weight="700" text-anchor="middle">Leather jerkin</text>
+<rect x="580" y="355.0" width="240" height="50" rx="16" fill="#AEB6C8" stroke="#10131B" stroke-width="3"/>
+<text x="700" y="389" fill="#10131B" font-size="25" font-weight="700" text-anchor="middle">Studded leather</text>
+<rect x="896" y="355.0" width="168" height="50" rx="16" fill="#AEB6C8" stroke="#10131B" stroke-width="3"/>
+<text x="980" y="389" fill="#10131B" font-size="25" font-weight="700" text-anchor="middle">Scale coat</text>
+<rect x="1176" y="355.0" width="168" height="50" rx="16" fill="#AEB6C8" stroke="#10131B" stroke-width="3"/>
+<text x="1260" y="389" fill="#10131B" font-size="25" font-weight="700" text-anchor="middle">Fine scale</text>
+<rect x="329" y="535.0" width="182" height="50" rx="16" fill="#C9B48A" stroke="#10131B" stroke-width="3"/>
+<text x="420" y="569" fill="#10131B" font-size="25" font-weight="700" text-anchor="middle">Padded coat</text>
+<rect x="551" y="535.0" width="298" height="50" rx="16" fill="#AEB6C8" stroke="#10131B" stroke-width="3"/>
+<text x="700" y="569" fill="#10131B" font-size="25" font-weight="700" text-anchor="middle">Crude knight armour</text>
+<rect x="874" y="535.0" width="211" height="50" rx="16" fill="#8C97AD" stroke="#10131B" stroke-width="3"/>
+<text x="980" y="569" fill="#10131B" font-size="25" font-weight="700" text-anchor="middle">Knight armour</text>
+<rect x="1133" y="535.0" width="254" height="50" rx="16" fill="#8C97AD" stroke="#10131B" stroke-width="3"/>
+<text x="1260" y="569" fill="#10131B" font-size="25" font-weight="700" text-anchor="middle">Good iron armour</text>
+<rect x="344" y="715.0" width="153" height="50" rx="16" fill="#C9B48A" stroke="#10131B" stroke-width="3"/>
+<text x="420" y="749" fill="#10131B" font-size="25" font-weight="700" text-anchor="middle">Hide wrap</text>
+<rect x="609" y="715.0" width="182" height="50" rx="16" fill="#C9B48A" stroke="#10131B" stroke-width="3"/>
+<text x="700" y="749" fill="#10131B" font-size="25" font-weight="700" text-anchor="middle">Pelt mantle</text>
+<rect x="904" y="715.0" width="153" height="50" rx="16" fill="#AEB6C8" stroke="#10131B" stroke-width="3"/>
+<text x="980" y="749" fill="#10131B" font-size="25" font-weight="700" text-anchor="middle">Bear pelt</text>
+<rect x="1362" y="445.0" width="196" height="50" rx="16" fill="#F2CF52" stroke="#10131B" stroke-width="3"/>
+<text x="1460" y="479" fill="#10131B" font-size="25" font-weight="700" text-anchor="middle">Dragon scale</text>
+<rect x="1347" y="625.0" width="226" height="50" rx="16" fill="#F2CF52" stroke="#10131B" stroke-width="3"/>
+<text x="1460" y="659" fill="#10131B" font-size="25" font-weight="700" text-anchor="middle">Legendary iron</text>
+<rect x="1354" y="175.0" width="211" height="50" rx="16" fill="#F2CF52" stroke="#10131B" stroke-width="3"/>
+<text x="1460" y="209" fill="#10131B" font-size="25" font-weight="700" text-anchor="middle">Archmage robe</text>
+<rect x="40" y="846" width="34" height="30" rx="8" fill="#C9B48A" stroke="#10131B" stroke-width="3"/><text x="86" y="870" fill="#AEB6C8" font-size="27">light</text>
+<rect x="300" y="846" width="34" height="30" rx="8" fill="#AEB6C8" stroke="#10131B" stroke-width="3"/><text x="346" y="870" fill="#AEB6C8" font-size="27">medium</text>
+<rect x="560" y="846" width="34" height="30" rx="8" fill="#8C97AD" stroke="#10131B" stroke-width="3"/><text x="606" y="870" fill="#AEB6C8" font-size="27">heavy</text>
+<rect x="820" y="846" width="34" height="30" rx="8" fill="#F2CF52" stroke="#10131B" stroke-width="3"/><text x="866" y="870" fill="#AEB6C8" font-size="27">legendary</text>
+<text x="28" y="930" fill="#E9ECF2" font-size="27">Armour training carries like weapon practice: heavier than you are trained for slows you and your spells.</text>
+</svg>

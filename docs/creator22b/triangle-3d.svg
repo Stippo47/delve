@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1180" width="1400" height="1180" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="1400" height="1180" fill="#1E2433"/>
+<text x="28" y="56" fill="#E9ECF2" font-size="40" font-weight="700">The same roles in 3D, for comparison</text>
+<text x="28" y="102" fill="#AEB6C8" font-size="28">Knight, rogue and mage as three axes. Near and far mix up on a small screen.</text>
+<line x1="680" y1="770" x2="680" y2="230" stroke="#5A6680" stroke-width="5"/>
+<text x="680" y="190" fill="#C9643F" font-size="44" font-weight="800" text-anchor="middle">KNIGHT</text>
+<line x1="680" y1="770" x2="230" y2="990" stroke="#5A6680" stroke-width="5"/>
+<text x="185" y="1026" fill="#4FA36B" font-size="44" font-weight="800" text-anchor="middle">ROGUE</text>
+<line x1="680" y1="770" x2="1110" y2="830" stroke="#5A6680" stroke-width="5"/>
+<text x="1153" y="850" fill="#4F86C6" font-size="44" font-weight="800" text-anchor="middle">MAGE</text>
+<circle cx="680" cy="583" r="8" fill="#C9643F" stroke="#10131B" stroke-width="2"/>
+<text x="694" y="573" fill="#E9ECF2" font-size="23" opacity="0.91">Soldier</text>
+<circle cx="680" cy="407" r="8" fill="#C9643F" stroke="#10131B" stroke-width="2"/>
+<text x="694" y="397" fill="#E9ECF2" font-size="23" opacity="0.91">Knight</text>
+<circle cx="742" cy="335" r="8" fill="#B76953" stroke="#10131B" stroke-width="2"/>
+<text x="756" y="325" fill="#E9ECF2" font-size="22" opacity="0.89">Paladin</text>
+<circle cx="539" cy="843" r="9" fill="#4FA270" stroke="#10131B" stroke-width="2"/>
+<text x="553" y="833" fill="#E9ECF2" font-size="27" opacity="0.97">Thief</text>
+<circle cx="387" cy="957" r="11" fill="#4F9E7A" stroke="#10131B" stroke-width="2"/>
+<text x="401" y="947" fill="#E9ECF2" font-size="32" opacity="1.00">Shade</text>
+<circle cx="829" cy="791" r="7" fill="#4F86C6" stroke="#10131B" stroke-width="2"/>
+<text x="843" y="781" fill="#E9ECF2" font-size="20" opacity="0.86">Apprentice</text>
+<circle cx="969" cy="810" r="6" fill="#4F86C6" stroke="#10131B" stroke-width="2"/>
+<text x="983" y="800" fill="#E9ECF2" font-size="18" opacity="0.82">Elementalist</text>
+<circle cx="1068" cy="789" r="6" fill="#5784BD" stroke="#10131B" stroke-width="2"/>
+<text x="1082" y="779" fill="#E9ECF2" font-size="16" opacity="0.79">Pyromancer</text>
+<circle cx="560" cy="785" r="9" fill="#6B9461" stroke="#10131B" stroke-width="2"/>
+<text x="574" y="775" fill="#E9ECF2" font-size="26" opacity="0.96">Archer</text>
+<circle cx="347" cy="811" r="11" fill="#6B9461" stroke="#10131B" stroke-width="2"/>
+<text x="361" y="801" fill="#E9ECF2" font-size="32" opacity="1.00">Ranger</text>
+<circle cx="504" cy="705" r="10" fill="#828959" stroke="#10131B" stroke-width="2"/>
+<text x="518" y="695" fill="#E9ECF2" font-size="28" opacity="0.99">Duelist</text>
+<circle cx="767" cy="528" r="8" fill="#A46E68" stroke="#10131B" stroke-width="2"/>
+<text x="781" y="518" fill="#E9ECF2" font-size="21" opacity="0.88">Priest</text>
+<circle cx="825" cy="451" r="7" fill="#9E706E" stroke="#10131B" stroke-width="2"/>
+<text x="839" y="441" fill="#E9ECF2" font-size="20" opacity="0.86">Cleric</text>
+<circle cx="661" cy="821" r="9" fill="#4F9694" stroke="#10131B" stroke-width="2"/>
+<text x="675" y="811" fill="#E9ECF2" font-size="24" opacity="0.93">Tinker</text>
+<circle cx="500" cy="936" r="10" fill="#4F9A86" stroke="#10131B" stroke-width="2"/>
+<text x="514" y="926" fill="#E9ECF2" font-size="29" opacity="1.00">Engineer</text>
+<text x="28" y="1100" fill="#AEB6C8" font-size="28">Turned like this, near and far roles slide over each other. Seen straight on, the three axes</text>
+<text x="28" y="1142" fill="#AEB6C8" font-size="28">make exactly the flat triangle: the triangle IS this 3D web, viewed from the front.</text>
+</svg>

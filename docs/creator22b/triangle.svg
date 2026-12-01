@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1720" width="1600" height="1720" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="1600" height="1720" fill="#1E2433"/>
+<g transform="translate(0 0)">
+<polygon points="800,240 1510,1470 90,1470" fill="#252C3E" stroke="#5A6680" stroke-width="4"/>
+<polygon points="800,789 1034,1195 566,1195" fill="none" stroke="#3A4358" stroke-width="3" stroke-dasharray=""/>
+<polygon points="800,535 1254,1322 346,1322" fill="none" stroke="#3A4358" stroke-width="3" stroke-dasharray=""/>
+<polygon points="800,306 1453,1437 147,1437" fill="none" stroke="#3A4358" stroke-width="3" stroke-dasharray="14 10"/>
+<text x="461" y="857" fill="#8792AA" font-size="27" font-style="italic" text-anchor="middle" transform="rotate(-60 461 857)">level 18: honed</text>
+<line x1="800" y1="1060" x2="799" y2="797" stroke="#AEB6C8" stroke-width="4" opacity="0.75"/>
+<line x1="800" y1="1060" x2="908" y2="981" stroke="#AEB6C8" stroke-width="4" opacity="0.75"/>
+<line x1="800" y1="1060" x2="1034" y2="1195" stroke="#AEB6C8" stroke-width="4" opacity="0.75"/>
+<line x1="800" y1="1060" x2="786" y2="1195" stroke="#AEB6C8" stroke-width="4" opacity="0.75"/>
+<line x1="800" y1="1060" x2="614" y2="1195" stroke="#AEB6C8" stroke-width="4" opacity="0.75"/>
+<line x1="800" y1="1060" x2="639" y2="1072" stroke="#AEB6C8" stroke-width="4" opacity="0.75"/>
+<line x1="800" y1="1060" x2="702" y2="970" stroke="#AEB6C8" stroke-width="4" opacity="0.75"/>
+<line x1="799" y1="797" x2="800" y2="535" stroke="#AEB6C8" stroke-width="4" opacity="0.75"/>
+<line x1="908" y1="981" x2="970" y2="828" stroke="#AEB6C8" stroke-width="4" opacity="0.75"/>
+<line x1="908" y1="981" x2="1023" y2="916" stroke="#AEB6C8" stroke-width="4" opacity="0.75"/>
+<line x1="908" y1="981" x2="1075" y2="1012" stroke="#AEB6C8" stroke-width="4" opacity="0.75"/>
+<line x1="1034" y1="1195" x2="1075" y2="1012" stroke="#E8D9A8" stroke-width="3" stroke-dasharray="10 9" opacity="0.7"/>
+<line x1="1034" y1="1195" x2="1137" y2="1119" stroke="#AEB6C8" stroke-width="4" opacity="0.75"/>
+<line x1="908" y1="981" x2="1137" y2="1119" stroke="#E8D9A8" stroke-width="3" stroke-dasharray="10 9" opacity="0.7"/>
+<line x1="1034" y1="1195" x2="1254" y2="1322" stroke="#AEB6C8" stroke-width="4" opacity="0.75"/>
+<line x1="1034" y1="1195" x2="1063" y2="1322" stroke="#AEB6C8" stroke-width="4" opacity="0.75"/>
+<line x1="1034" y1="1195" x2="882" y2="1383" stroke="#AEB6C8" stroke-width="4" opacity="0.75"/>
+<line x1="614" y1="1195" x2="882" y2="1383" stroke="#E8D9A8" stroke-width="3" stroke-dasharray="10 9" opacity="0.7"/>
+<line x1="1034" y1="1195" x2="837" y2="1262" stroke="#AEB6C8" stroke-width="4" opacity="0.75"/>
+<line x1="614" y1="1195" x2="837" y2="1262" stroke="#E8D9A8" stroke-width="3" stroke-dasharray="10 9" opacity="0.7"/>
+<line x1="786" y1="1195" x2="780" y2="1323" stroke="#AEB6C8" stroke-width="4" opacity="0.75"/>
+<line x1="786" y1="1195" x2="660" y2="1322" stroke="#AEB6C8" stroke-width="4" opacity="0.75"/>
+<line x1="614" y1="1195" x2="546" y2="1322" stroke="#AEB6C8" stroke-width="4" opacity="0.75"/>
+<line x1="614" y1="1195" x2="346" y2="1322" stroke="#AEB6C8" stroke-width="4" opacity="0.75"/>
+<line x1="639" y1="1072" x2="437" y2="1164" stroke="#AEB6C8" stroke-width="4" opacity="0.75"/>
+<line x1="786" y1="1195" x2="437" y2="1164" stroke="#E8D9A8" stroke-width="3" stroke-dasharray="10 9" opacity="0.7"/>
+<line x1="639" y1="1072" x2="484" y2="1082" stroke="#AEB6C8" stroke-width="4" opacity="0.75"/>
+<line x1="639" y1="1072" x2="520" y2="1018" stroke="#AEB6C8" stroke-width="4" opacity="0.75"/>
+<line x1="614" y1="1195" x2="550" y2="967" stroke="#AEB6C8" stroke-width="4" opacity="0.75"/>
+<line x1="799" y1="797" x2="550" y2="967" stroke="#E8D9A8" stroke-width="3" stroke-dasharray="10 9" opacity="0.7"/>
+<line x1="702" y1="970" x2="577" y2="917" stroke="#AEB6C8" stroke-width="4" opacity="0.75"/>
+<line x1="702" y1="970" x2="605" y2="866" stroke="#AEB6C8" stroke-width="4" opacity="0.75"/>
+<line x1="702" y1="970" x2="636" y2="815" stroke="#AEB6C8" stroke-width="4" opacity="0.75"/>
+<line x1="799" y1="797" x2="675" y2="744" stroke="#AEB6C8" stroke-width="4" opacity="0.75"/>
+<line x1="799" y1="797" x2="729" y2="658" stroke="#AEB6C8" stroke-width="4" opacity="0.75"/>
+<rect x="713" y="1033" width="174" height="54" rx="22" fill="#C9B48A" stroke="#10131B" stroke-width="3"/>
+<text x="800" y="1073" fill="#10131B" font-size="36" font-weight="700" text-anchor="middle">Peasant</text>
+<rect x="722" y="772" width="154" height="50" rx="22" fill="#C9643F" stroke="#10131B" stroke-width="3"/>
+<text x="799" y="808" fill="#10131B" font-size="32" font-weight="700" text-anchor="middle">Soldier</text>
+<rect x="831" y="956" width="154" height="50" rx="22" fill="#94737A" stroke="#10131B" stroke-width="3"/>
+<text x="908" y="992" fill="#10131B" font-size="32" font-weight="700" text-anchor="middle">Acolyte</text>
+<rect x="930" y="1170" width="208" height="50" rx="22" fill="#4F86C6" stroke="#10131B" stroke-width="3"/>
+<text x="1034" y="1206" fill="#10131B" font-size="32" font-weight="700" text-anchor="middle">Apprentice</text>
+<rect x="718" y="1170" width="136" height="50" rx="22" fill="#4F9694" stroke="#10131B" stroke-width="3"/>
+<text x="786" y="1206" fill="#10131B" font-size="32" font-weight="700" text-anchor="middle">Tinker</text>
+<rect x="555" y="1170" width="118" height="50" rx="22" fill="#4FA270" stroke="#10131B" stroke-width="3"/>
+<text x="614" y="1206" fill="#10131B" font-size="32" font-weight="700" text-anchor="middle">Thief</text>
+<rect x="571" y="1047" width="136" height="50" rx="22" fill="#6B9461" stroke="#10131B" stroke-width="3"/>
+<text x="639" y="1083" fill="#10131B" font-size="32" font-weight="700" text-anchor="middle">Archer</text>
+<rect x="625" y="945" width="154" height="50" rx="22" fill="#9C7B4F" stroke="#10131B" stroke-width="3"/>
+<text x="702" y="981" fill="#10131B" font-size="32" font-weight="700" text-anchor="middle">Brawler</text>
+<rect x="742" y="513" width="115" height="45" rx="22" fill="#C9643F" stroke="#10131B" stroke-width="3"/>
+<text x="800" y="545" fill="#10131B" font-size="27" font-weight="700" text-anchor="middle">Knight</text>
+<rect x="882" y="794" width="176" height="68" rx="22" fill="#A46E68" stroke="#10131B" stroke-width="3"/>
+<text x="970" y="827" fill="#10131B" font-size="27" font-weight="700" text-anchor="middle">Priest</text>
+<text x="970" y="848" fill="#1E2433" font-size="18.9" text-anchor="middle">school: Radiant</text>
+<circle cx="1054" cy="798" r="11" fill="#F2CF52" stroke="#10131B" stroke-width="3"/>
+<rect x="912" y="882" width="221" height="68" rx="22" fill="#8E7480" stroke="#10131B" stroke-width="3"/>
+<text x="1023" y="915" fill="#10131B" font-size="27" font-weight="700" text-anchor="middle">Spirit Caller</text>
+<text x="1023" y="937" fill="#1E2433" font-size="18.9" text-anchor="middle">school: Spirit</text>
+<circle cx="1129" cy="886" r="11" fill="#5FC9C0" stroke="#10131B" stroke-width="3"/>
+<rect x="992" y="978" width="165" height="68" rx="22" fill="#787B99" stroke="#10131B" stroke-width="3"/>
+<text x="1075" y="1011" fill="#10131B" font-size="27" font-weight="700" text-anchor="middle">Occultist</text>
+<text x="1075" y="1032" fill="#1E2433" font-size="18.9" text-anchor="middle">school: Occult</text>
+<circle cx="1154" cy="982" r="11" fill="#D0507A" stroke="#10131B" stroke-width="3"/>
+<rect x="1057" y="1086" width="160" height="68" rx="22" fill="#6380B0" stroke="#10131B" stroke-width="3"/>
+<text x="1137" y="1119" fill="#10131B" font-size="27" font-weight="700" text-anchor="middle">Dark Mage</text>
+<text x="1137" y="1140" fill="#1E2433" font-size="18.9" text-anchor="middle">school: Dark</text>
+<circle cx="1214" cy="1090" r="11" fill="#7FD08A" stroke="#10131B" stroke-width="3"/>
+<rect x="1152" y="1288" width="206" height="68" rx="22" fill="#4F86C6" stroke="#10131B" stroke-width="3"/>
+<text x="1254" y="1321" fill="#10131B" font-size="27" font-weight="700" text-anchor="middle">Elementalist</text>
+<text x="1254" y="1343" fill="#1E2433" font-size="18.9" text-anchor="middle">school: Elemental</text>
+<circle cx="1353" cy="1292" r="11" fill="#F0803C" stroke="#10131B" stroke-width="3"/>
+<rect x="982" y="1288" width="160" height="68" rx="22" fill="#4F8BB8" stroke="#10131B" stroke-width="3"/>
+<text x="1063" y="1321" fill="#10131B" font-size="27" font-weight="700" text-anchor="middle">Mentalist</text>
+<text x="1063" y="1343" fill="#1E2433" font-size="18.9" text-anchor="middle">school: Mind*</text>
+<circle cx="1139" cy="1292" r="11" fill="#8AB8F8" stroke="#10131B" stroke-width="3"/>
+<rect x="787" y="1349" width="191" height="68" rx="22" fill="#4F8FAB" stroke="#10131B" stroke-width="3"/>
+<text x="882" y="1382" fill="#10131B" font-size="27" font-weight="700" text-anchor="middle">Illusionist</text>
+<text x="882" y="1404" fill="#1E2433" font-size="18.9" text-anchor="middle">school: Illusion</text>
+<circle cx="974" cy="1353" r="11" fill="#C58AF0" stroke="#10131B" stroke-width="3"/>
+<rect x="760" y="1228" width="155" height="68" rx="22" fill="#4F939F" stroke="#10131B" stroke-width="3"/>
+<text x="837" y="1261" fill="#10131B" font-size="27" font-weight="700" text-anchor="middle">Minstrel</text>
+<text x="837" y="1282" fill="#1E2433" font-size="18.9" text-anchor="middle">school: Song*</text>
+<circle cx="910" cy="1232" r="11" fill="#F29AC8" stroke="#10131B" stroke-width="3"/>
+<rect x="722" y="1300" width="115" height="45" rx="22" fill="#4F9792" stroke="#10131B" stroke-width="3"/>
+<text x="780" y="1332" fill="#10131B" font-size="27" font-weight="700" text-anchor="middle">Brewer</text>
+<rect x="602" y="1300" width="115" height="45" rx="22" fill="#4F9B85" stroke="#10131B" stroke-width="3"/>
+<text x="660" y="1332" fill="#10131B" font-size="27" font-weight="700" text-anchor="middle">Sapper</text>
+<rect x="496" y="1300" width="100" height="45" rx="22" fill="#4F9F78" stroke="#10131B" stroke-width="3"/>
+<text x="546" y="1332" fill="#10131B" font-size="27" font-weight="700" text-anchor="middle">Sneak</text>
+<rect x="280" y="1300" width="130" height="45" rx="22" fill="#4FA36B" stroke="#10131B" stroke-width="3"/>
+<text x="346" y="1332" fill="#10131B" font-size="27" font-weight="700" text-anchor="middle">Brigand</text>
+<rect x="334" y="1142" width="206" height="45" rx="22" fill="#5D9C66" stroke="#10131B" stroke-width="3"/>
+<text x="437" y="1174" fill="#10131B" font-size="27" font-weight="700" text-anchor="middle">Sharpshooter</text>
+<rect x="427" y="1060" width="115" height="45" rx="22" fill="#699561" stroke="#10131B" stroke-width="3"/>
+<text x="484" y="1092" fill="#10131B" font-size="27" font-weight="700" text-anchor="middle">Hunter</text>
+<rect x="432" y="996" width="176" height="45" rx="22" fill="#768F5D" stroke="#10131B" stroke-width="3"/>
+<text x="520" y="1028" fill="#10131B" font-size="27" font-weight="700" text-anchor="middle">Skirmisher</text>
+<rect x="485" y="945" width="130" height="45" rx="22" fill="#828959" stroke="#10131B" stroke-width="3"/>
+<text x="550" y="977" fill="#10131B" font-size="27" font-weight="700" text-anchor="middle">Duelist</text>
+<rect x="505" y="894" width="145" height="45" rx="22" fill="#8E8254" stroke="#10131B" stroke-width="3"/>
+<text x="577" y="926" fill="#10131B" font-size="27" font-weight="700" text-anchor="middle">Pugilist</text>
+<rect x="533" y="843" width="145" height="45" rx="22" fill="#9A7C50" stroke="#10131B" stroke-width="3"/>
+<text x="605" y="875" fill="#10131B" font-size="27" font-weight="700" text-anchor="middle">Farmhand</text>
+<rect x="556" y="792" width="160" height="45" rx="22" fill="#A6764B" stroke="#10131B" stroke-width="3"/>
+<text x="636" y="824" fill="#10131B" font-size="27" font-weight="700" text-anchor="middle">Barbarian</text>
+<rect x="603" y="721" width="145" height="45" rx="22" fill="#B37047" stroke="#10131B" stroke-width="3"/>
+<text x="675" y="753" fill="#10131B" font-size="27" font-weight="700" text-anchor="middle">Spearman</text>
+<rect x="634" y="635" width="191" height="45" rx="22" fill="#BF6943" stroke="#10131B" stroke-width="3"/>
+<text x="729" y="667" fill="#10131B" font-size="27" font-weight="700" text-anchor="middle">Man-at-arms</text>
+<text x="800" y="206" fill="#C9643F" font-size="61" font-weight="800" text-anchor="middle" letter-spacing="4">KNIGHT</text>
+<text x="1498" y="1546" fill="#4F86C6" font-size="61" font-weight="800" text-anchor="end" letter-spacing="4">MAGE</text>
+<text x="102" y="1546" fill="#4FA36B" font-size="61" font-weight="800" text-anchor="start" letter-spacing="4">ROGUE</text>
+</g>
+<rect x="0" y="0" width="1600" height="114" fill="#1E2433" opacity="0.92"/>
+<text x="28" y="50" fill="#E9ECF2" font-size="40" font-weight="700">Peasant to role: the triangle</text>
+<text x="28" y="94" fill="#AEB6C8" font-size="28">Centre: plain and generic. Further out: more honed. Angle: the mix of knight, rogue and mage.</text>
+<text x="28" y="138" fill="#AEB6C8" font-size="28">Rings: base at level 6, branch at 12, honed at 18 (dashed). Solid line: the usual way. Dashed: a second way in.</text>
+<circle cx="957" cy="577" r="11" fill="#F2CF52" stroke="#10131B" stroke-width="3"/>
+<circle cx="847" cy="387" r="11" fill="#C56544" stroke="#10131B" stroke-width="3"/>
+<circle cx="698" cy="482" r="11" fill="#BF6943" stroke="#10131B" stroke-width="3"/>
+<circle cx="715" cy="453" r="11" fill="#C16842" stroke="#10131B" stroke-width="3"/>
+<circle cx="902" cy="482" r="11" fill="#F0803C" stroke="#10131B" stroke-width="3"/>
+<circle cx="662" cy="545" r="11" fill="#BA6C44" stroke="#10131B" stroke-width="3"/>
+<circle cx="621" cy="616" r="11" fill="#B37047" stroke="#10131B" stroke-width="3"/>
+<circle cx="1018" cy="683" r="11" fill="#F2CF52" stroke="#10131B" stroke-width="3"/>
+<circle cx="460" cy="894" r="11" fill="#F0803C" stroke="#10131B" stroke-width="3"/>
+<circle cx="542" cy="753" r="11" fill="#A0794E" stroke="#10131B" stroke-width="3"/>
+<circle cx="582" cy="683" r="11" fill="#AA744A" stroke="#10131B" stroke-width="3"/>
+<circle cx="565" cy="712" r="11" fill="#A6764B" stroke="#10131B" stroke-width="3"/>
+<circle cx="601" cy="651" r="11" fill="#5FC9C0" stroke="#10131B" stroke-width="3"/>
+<circle cx="550" cy="739" r="11" fill="#5FC9C0" stroke="#10131B" stroke-width="3"/>
+<circle cx="520" cy="790" r="11" fill="#9A7C50" stroke="#10131B" stroke-width="3"/>
+<circle cx="507" cy="814" r="11" fill="#F0803C" stroke="#10131B" stroke-width="3"/>
+<circle cx="527" cy="778" r="11" fill="#9C7B4F" stroke="#10131B" stroke-width="3"/>
+<circle cx="513" cy="802" r="11" fill="#7FD08A" stroke="#10131B" stroke-width="3"/>
+<circle cx="480" cy="860" r="11" fill="#5FC9C0" stroke="#10131B" stroke-width="3"/>
+<circle cx="447" cy="917" r="11" fill="#848858" stroke="#10131B" stroke-width="3"/>
+<circle cx="433" cy="941" r="11" fill="#808A59" stroke="#10131B" stroke-width="3"/>
+<circle cx="405" cy="990" r="11" fill="#788E5C" stroke="#10131B" stroke-width="3"/>
+<circle cx="389" cy="1017" r="11" fill="#74905E" stroke="#10131B" stroke-width="3"/>
+<circle cx="373" cy="1045" r="11" fill="#C58AF0" stroke="#10131B" stroke-width="3"/>
+<circle cx="355" cy="1076" r="11" fill="#6B9461" stroke="#10131B" stroke-width="3"/>
+<circle cx="346" cy="1092" r="11" fill="#699561" stroke="#10131B" stroke-width="3"/>
+<circle cx="326" cy="1127" r="11" fill="#659763" stroke="#10131B" stroke-width="3"/>
+<circle cx="291" cy="1187" r="11" fill="#5F9B65" stroke="#10131B" stroke-width="3"/>
+<circle cx="264" cy="1234" r="11" fill="#5B9D67" stroke="#10131B" stroke-width="3"/>
+<circle cx="172" cy="1394" r="11" fill="#51A26A" stroke="#10131B" stroke-width="3"/>
+<circle cx="196" cy="1437" r="11" fill="#C58AF0" stroke="#10131B" stroke-width="3"/>
+<circle cx="409" cy="1437" r="11" fill="#4FA076" stroke="#10131B" stroke-width="3"/>
+<circle cx="483" cy="1437" r="11" fill="#C58AF0" stroke="#10131B" stroke-width="3"/>
+<circle cx="582" cy="1437" r="11" fill="#4F9C82" stroke="#10131B" stroke-width="3"/>
+<circle cx="632" cy="1437" r="11" fill="#4F9A86" stroke="#10131B" stroke-width="3"/>
+<circle cx="599" cy="1437" r="11" fill="#4F9B83" stroke="#10131B" stroke-width="3"/>
+<circle cx="706" cy="1437" r="11" fill="#4F988E" stroke="#10131B" stroke-width="3"/>
+<circle cx="733" cy="1437" r="11" fill="#4F9791" stroke="#10131B" stroke-width="3"/>
+<circle cx="760" cy="1437" r="11" fill="#4F9694" stroke="#10131B" stroke-width="3"/>
+<circle cx="787" cy="1437" r="11" fill="#4F9597" stroke="#10131B" stroke-width="3"/>
+<circle cx="853" cy="1437" r="11" fill="#F29AC8" stroke="#10131B" stroke-width="3"/>
+<circle cx="952" cy="1437" r="11" fill="#C58AF0" stroke="#10131B" stroke-width="3"/>
+<circle cx="1074" cy="1437" r="11" fill="#8AB8F8" stroke="#10131B" stroke-width="3"/>
+<circle cx="1117" cy="1437" r="11" fill="#8AB8F8" stroke="#10131B" stroke-width="3"/>
+<circle cx="1164" cy="1437" r="11" fill="#8AB8F8" stroke="#10131B" stroke-width="3"/>
+<circle cx="1368" cy="1290" r="11" fill="#F0803C" stroke="#10131B" stroke-width="3"/>
+<circle cx="1406" cy="1356" r="11" fill="#F0803C" stroke="#10131B" stroke-width="3"/>
+<circle cx="1453" cy="1437" r="11" fill="#F0803C" stroke="#10131B" stroke-width="3"/>
+<circle cx="1359" cy="1437" r="11" fill="#F0803C" stroke="#10131B" stroke-width="3"/>
+<circle cx="1283" cy="1437" r="11" fill="#F0803C" stroke="#10131B" stroke-width="3"/>
+<circle cx="1219" cy="1437" r="11" fill="#F0803C" stroke="#10131B" stroke-width="3"/>
+<circle cx="1285" cy="1146" r="11" fill="#7FD08A" stroke="#10131B" stroke-width="3"/>
+<circle cx="1219" cy="1031" r="11" fill="#D0507A" stroke="#10131B" stroke-width="3"/>
+<circle cx="1195" cy="990" r="11" fill="#D0507A" stroke="#10131B" stroke-width="3"/>
+<circle cx="1174" cy="953" r="11" fill="#D0507A" stroke="#10131B" stroke-width="3"/>
+<circle cx="1133" cy="883" r="11" fill="#5FC9C0" stroke="#10131B" stroke-width="3"/>
+<circle cx="1107" cy="837" r="11" fill="#5FC9C0" stroke="#10131B" stroke-width="3"/>
+<circle cx="1065" cy="765" r="11" fill="#F2CF52" stroke="#10131B" stroke-width="3"/>
+<text x="28" y="1658" fill="#AEB6C8" font-size="28">Dots on the dashed ring: the 58 honed roles, today's heroes (close-ups on the next pictures).</text>
+<text x="28" y="1698" fill="#AEB6C8" font-size="28">* = school I added. Not on the triangle: Griffon (a beast) and The Mob (a crowd).</text>
+<text x="1060" y="260" fill="#E9ECF2" font-size="27" font-weight="700">Coloured dot = magic school</text>
+<circle cx="1072" cy="297" r="12" fill="#F2CF52" stroke="#10131B" stroke-width="3"/>
+<text x="1092" y="306" fill="#AEB6C8" font-size="27">Radiant</text>
+<circle cx="1322" cy="297" r="12" fill="#F0803C" stroke="#10131B" stroke-width="3"/>
+<text x="1342" y="306" fill="#AEB6C8" font-size="27">Elemental</text>
+<circle cx="1072" cy="343" r="12" fill="#7FD08A" stroke="#10131B" stroke-width="3"/>
+<text x="1092" y="352" fill="#AEB6C8" font-size="27">Dark</text>
+<circle cx="1322" cy="343" r="12" fill="#D0507A" stroke="#10131B" stroke-width="3"/>
+<text x="1342" y="352" fill="#AEB6C8" font-size="27">Occult</text>
+<circle cx="1072" cy="389" r="12" fill="#5FC9C0" stroke="#10131B" stroke-width="3"/>
+<text x="1092" y="398" fill="#AEB6C8" font-size="27">Spirit</text>
+<circle cx="1322" cy="389" r="12" fill="#C58AF0" stroke="#10131B" stroke-width="3"/>
+<text x="1342" y="398" fill="#AEB6C8" font-size="27">Illusion</text>
+<circle cx="1072" cy="435" r="12" fill="#F29AC8" stroke="#10131B" stroke-width="3"/>
+<text x="1092" y="444" fill="#AEB6C8" font-size="27">Song*</text>
+<circle cx="1322" cy="435" r="12" fill="#8AB8F8" stroke="#10131B" stroke-width="3"/>
+<text x="1342" y="444" fill="#AEB6C8" font-size="27">Mind*</text>
+</svg>
