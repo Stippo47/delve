@@ -1802,3 +1802,7 @@ The lead: see-through is dropped as the answer; `?fxa=` stays in the code as an 
 The real problem is busyness, so lane calm22 studies less clutter instead of fainter clutter: fewer particles, shorter
 and smaller bursts and trails, a cap on how many effects play at once, and big looks kept for big moves. Same fight,
 same moments as the fxa22 films, so the before is the 100% film.
+Lane calm22 merged (0.63.0): `?calm=1|2|3` (lighter, calm, quiet) draws fewer flame licks, sparks, snow and after-images,
+shorter and smaller, capped on screen; deaths, danger strikes, boss looks, spell patches, shots, slashes, rays, lightning
+untouched. Most clutter was burn bursts piling on bodies standing in fire. Off by default; the lead's pick is calm (2).
+The fire wall and fireball itself stay as they are, and are now the biggest thing on screen in that fight.

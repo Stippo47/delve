@@ -1,5 +1,5 @@
 // Keeps the whole game on the phone so it opens with no signal. Bump VERSION on every release.
-const VERSION = '0.62.0';
+const VERSION = '0.63.0';
 const CACHE = `delve-${VERSION}`;
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png',
   'icons/icon-512.png', 'js/agile.js', 'js/armour.js', 'js/audio.js', 'js/audio20.js', 'js/audio21.js',
@@ -8,10 +8,10 @@ const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-180.png',
   'js/boss-engine-fx.js', 'js/boss-engine.js', 'js/boss-king-fx.js', 'js/boss-king.js', 'js/boss-kit.js',
   'js/boss-ooze-fx.js', 'js/boss-ooze.js', 'js/boss-queen-fx.js', 'js/boss-queen.js', 'js/boss-spider-fx.js',
   'js/boss-spider.js', 'js/boss-stilt-fx.js', 'js/boss-stilt.js', 'js/boss-wurm-fx.js', 'js/boss-wurm.js',
-  'js/boss.js', 'js/bosses.js', 'js/boulder-roll.js', 'js/boulders.js', 'js/camp-art.js', 'js/camp-map.js',
-  'js/camp-scene.js', 'js/camp.js', 'js/clarity.js', 'js/convoy-art.js', 'js/convoy-ui.js', 'js/convoy.js',
-  'js/dashes.js', 'js/dunes.js', 'js/dungeon.js', 'js/elderent.js', 'js/elites.js', 'js/enemies.js', 'js/env.js',
-  'js/families.js', 'js/floors19.js', 'js/foe-draw.js', 'js/foes.js', 'js/foes10.js', 'js/foes9.js',
+  'js/boss.js', 'js/bosses.js', 'js/boulder-roll.js', 'js/boulders.js', 'js/calm.js', 'js/camp-art.js',
+  'js/camp-map.js', 'js/camp-scene.js', 'js/camp.js', 'js/clarity.js', 'js/convoy-art.js', 'js/convoy-ui.js',
+  'js/convoy.js', 'js/dashes.js', 'js/dunes.js', 'js/dungeon.js', 'js/elderent.js', 'js/elites.js', 'js/enemies.js',
+  'js/env.js', 'js/families.js', 'js/floors19.js', 'js/foe-draw.js', 'js/foes.js', 'js/foes10.js', 'js/foes9.js',
   'js/folk-kind.js', 'js/folk.js', 'js/foundry.js', 'js/fx-boss.js', 'js/fx-dash.js', 'js/fx-hit-r19.js',
   'js/fx-melee.js', 'js/fx-rogue19.js', 'js/fx-solo.js', 'js/fx-status.js', 'js/fx-water.js', 'js/fx.js',
   'js/fx2.js', 'js/fx3.js', 'js/fxa.js', 'js/fxkit.js', 'js/fxtag.js', 'js/fxvar.js', 'js/height.js',
