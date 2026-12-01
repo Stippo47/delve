@@ -13,20 +13,61 @@
       "why": "Same fight and same moments as the calmer-effects films. Nothing about the fight changed, only how effects are drawn: their outline, and whether a blast draws over or under the fighters.",
       "image": "../../../docs/clips/calm23/look/best-close-0.png",
       "parts": [
-        { "id": "under", "title": "Blasts under fighters", "text": "Blasts, bursts and hit stars now draw under the fighters. You can see the three tanks inside the fireball.",
-          "images": ["../../../docs/clips/calm23/look/today-close-0.png", "../../../docs/clips/calm23/look/under-close-0.png"],
-          "videos": ["../../../docs/clips/calm23/under-close.mp4"] },
-        { "id": "status", "title": "Statuses still show", "text": "Flames on a burning body, crackle on a shocked one and frost all stay on top of that body.",
-          "images": ["../../../docs/clips/calm23/look/best-close-2.png"] },
-        { "id": "none", "title": "No outline: too soft", "text": "With no outline, bursts melt into one orange glow. Fighters stay hidden, and the fire looks off-style.",
-          "images": ["../../../docs/clips/calm23/look/none-close-0.png"],
-          "videos": ["../../../docs/clips/calm23/none-close.mp4"] },
-        { "id": "soft", "title": "Soft outline: calmer", "text": "A thin outline in a darker shade of the flame's own colour. Fire feels lighter but still looks like ours.",
-          "images": ["../../../docs/clips/calm23/look/soft-close-0.png"],
-          "videos": ["../../../docs/clips/calm23/soft-close.mp4"] },
-        { "id": "rats", "title": "Rat crowd: little change", "text": "With 73 rats, the clutter is the rats and their bite marks. Death puffs now hide under the crowd.",
-          "images": ["../../../docs/clips/calm23/look/rats-today-9.png", "../../../docs/clips/calm23/look/rats-best-9.png"],
-          "videos": ["../../../docs/clips/calm23/rats-today-cut.mp4", "../../../docs/clips/calm23/rats-best-cut.mp4"] }
+        {
+          "id": "under",
+          "title": "Blasts under fighters",
+          "text": "Blasts, bursts and hit stars now draw under the fighters. You can see the three tanks inside the fireball.",
+          "images": [
+            "../../../docs/clips/calm23/look/today-close-0.png",
+            "../../../docs/clips/calm23/look/under-close-0.png"
+          ],
+          "videos": [
+            "../../../docs/clips/calm23/under-close.mp4"
+          ]
+        },
+        {
+          "id": "status",
+          "title": "Statuses still show",
+          "text": "Flames on a burning body, crackle on a shocked one and frost all stay on top of that body.",
+          "images": [
+            "../../../docs/clips/calm23/look/best-close-2.png"
+          ]
+        },
+        {
+          "id": "none",
+          "title": "No outline: too soft",
+          "text": "With no outline, bursts melt into one orange glow. Fighters stay hidden, and the fire looks off-style.",
+          "images": [
+            "../../../docs/clips/calm23/look/none-close-0.png"
+          ],
+          "videos": [
+            "../../../docs/clips/calm23/none-close.mp4"
+          ]
+        },
+        {
+          "id": "soft",
+          "title": "Soft outline: calmer",
+          "text": "A thin outline in a darker shade of the flame's own colour. Fire feels lighter but still looks like ours.",
+          "images": [
+            "../../../docs/clips/calm23/look/soft-close-0.png"
+          ],
+          "videos": [
+            "../../../docs/clips/calm23/soft-close.mp4"
+          ]
+        },
+        {
+          "id": "rats",
+          "title": "Rat crowd: little change",
+          "text": "With 73 rats, the clutter is the rats and their bite marks. Death puffs now hide under the crowd.",
+          "images": [
+            "../../../docs/clips/calm23/look/rats-today-9.png",
+            "../../../docs/clips/calm23/look/rats-best-9.png"
+          ],
+          "videos": [
+            "../../../docs/clips/calm23/rats-today-cut.mp4",
+            "../../../docs/clips/calm23/rats-best-cut.mp4"
+          ]
+        }
       ]
     },
     {
@@ -34,17 +75,27 @@
       "kind": "options",
       "rarity": "rare",
       "title": "Which effects look?",
-      "text": "Same fight, five looks. Units, shots, slashes, rays, lightning and danger marks keep their full outline.",
+      "text": "Same fight, four looks (no outline at all made one orange blob). Units, shots, slashes, rays, lightning and danger marks keep their full outline.",
       "why": "Under plus soft is the only one where you can tell who the fireball hit at its worst moment, and the fire still looks like our fire. No outline alone turns the bursts into a blur. Soft alone is calmer but still buries the tanks.",
       "pick": "best",
       "options": [
-        { "id": "today", "label": "Today" },
-        { "id": "none", "label": "No outline on effects" },
-        { "id": "soft", "label": "Soft outline on effects" },
-        { "id": "under", "label": "Blasts under fighters" },
-        { "id": "best", "label": "Under + soft outline" }
+        {
+          "id": "today",
+          "label": "Today"
+        },
+        {
+          "id": "soft",
+          "label": "Soft outline on effects"
+        },
+        {
+          "id": "under",
+          "label": "Blasts under fighters"
+        },
+        {
+          "id": "best",
+          "label": "Under + soft outline"
+        }
       ],
-      "image": "../../../docs/clips/calm23/look/best-close-0.png",
       "videos": [
         "../../../docs/clips/calm23/today-close.mp4",
         "../../../docs/clips/calm23/none-close.mp4",
