@@ -130,6 +130,7 @@ export function parseColor(c) {
 const inkCache = new Map();
 // The outline's colour for a thing painted with fill (INK while the setting is Ink, or for a fill it can't read).
 export function inkFor(fill) {
+  if (FXSOFT && fill != null) return softInk(fill); // (round 23, lane calm23: ?fxo=soft, an effect's outline a shade of its own colour)
   if (!OLCOL.own || fill == null) return INK;
   if (typeof fill === 'string') {
     let v = inkCache.get(fill); if (v) return v;
@@ -144,6 +145,44 @@ export function inkFor(fill) {
     let r = 0, g = 0, b = 0, w = 0;
     for (const s of st) { const c = parseColor(s); if (!c) continue; const a = Math.max(0.05, c[3]); r += c[0] * a; g += c[1] * a; b += c[2] * a; w += a; }
     const v = w ? inkRGB(r / w, g / w, b / w) : INK; fill._ink = [OLKEY, v]; return v;
+  }
+  return INK;
+}
+// ---------------------------------------------------------------- an effect's outline (round 23, lane calm23)
+// The designer: "It might be how the effects are drawn. Having an outline usually signifies a lot of importance."
+// ?fxo=none|soft (js/fxo.js): while an effect (a burst, a flame lick, a ring, sparks, a spell patch's edge, a trail) is
+// drawn, fxa.js fxDraw sets its outline here: 'none' draws no outline (OUTLINES off), 'soft' a thinner one (half the width)
+// in a darker shade of the effect's own colour instead of the ink; null puts the outline back as it is set. Units, shots,
+// slashes, rays, lightning, danger marks and icons never pass through here. With no ?fxo nothing calls this.
+export let FXSOFT = false;
+let fxKeep = null; // [OUTLINES, OUTLINE] as they are set, while an effect's look holds
+export function setFxInk(mode) {
+  if (!mode) { if (fxKeep) { OUTLINES = fxKeep[0]; OUTLINE = fxKeep[1]; fxKeep = null; } FXSOFT = false; return; }
+  if (!fxKeep) fxKeep = [OUTLINES, OUTLINE];
+  if (mode === 'none') { OUTLINES = false; FXSOFT = false; OUTLINE = fxKeep[1]; }
+  else { OUTLINES = fxKeep[0]; FXSOFT = true; OUTLINE = fxKeep[1] * SOFT.w; }
+}
+// soft: the colour taken toward INK by k (more for a pale colour, so it is no lighter than cap), at w of the width
+export const SOFT = { k: 0.3, cap: 0.5, w: 0.5 };
+const softCache = new Map();
+function softRGB(r, g, b) {
+  const y = lum(r, g, b); let k = SOFT.k; if (y * (1 - k) + INK_Y * k > SOFT.cap && y > SOFT.cap) k = Math.max(k, (y - SOFT.cap) / (y - INK_Y));
+  const j = 1 - k; return '#' + hex2(Math.round(r * j + INK_RGB[0] * k)) + hex2(Math.round(g * j + INK_RGB[1] * k)) + hex2(Math.round(b * j + INK_RGB[2] * k));
+}
+function softInk(fill) {
+  if (typeof fill === 'string') {
+    let v = softCache.get(fill); if (v) return v;
+    const c = parseColor(fill); v = c ? softRGB(c[0], c[1], c[2]) : INK;
+    if (softCache.size > 4000) softCache.clear();
+    softCache.set(fill, v); return v;
+  }
+  if (typeof fill === 'function') return softInk(fill());
+  const st = fill._st;
+  if (st && st.length) {
+    if (fill._soft) return fill._soft;
+    let r = 0, g = 0, b = 0, w = 0;
+    for (const s of st) { const c = parseColor(s); if (!c) continue; const a = Math.max(0.05, c[3]); r += c[0] * a; g += c[1] * a; b += c[2] * a; w += a; }
+    return (fill._soft = w ? softRGB(r / w, g / w, b / w) : INK);
   }
   return INK;
 }

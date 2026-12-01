@@ -21,6 +21,7 @@
 import { INK, TAU, clamp, OUTLINES, inkFor } from './util.js'; // (round 19, lane looks19: inkFor)
 import { OUTLINE, view } from './render.js';
 import { hash, rgba, upright, upVec, inked, flame, glowDisc } from './fx.js';
+import { FXO, fxInk, fxInkNow, fxInkReset } from './fxo.js'; // (round 23, lane calm23: ?fxo=, a spell's patch is an effect: its edge's outline; the room's own traps keep theirs)
 
 export const PUDDLE_STYLES = [
   { id: 1, name: 'Inked', blurb: 'Cartoon bodies with the ink outline, a light middle and a gloss.' },
@@ -68,7 +69,7 @@ const Q = [];
 // fade: this body fades out with a (its own layer) instead of shrinking with it (round 10: the plague cluster's poof)
 export function drawPuddle(ctx, type, x, y, r, T, a = 1, seed = 0, fade = false) {
   if (!COL[type] || r < 1 || a <= 0.01) return;
-  Q.push({ type, x, y, r, T, a: clamp(a, 0, 1), seed: seed || Math.round(x * 7 + y * 13), fade });
+  Q.push({ type, x, y, r, T, a: clamp(a, 0, 1), seed: seed || Math.round(x * 7 + y * 13), fade, fe: FXO ? fxInkNow() : false }); // (round 23, lane calm23: fe, queued while an effect draws)
 }
 
 // a ragged splat outline: radius jumps by vertex, smoothed with quadratic curves
@@ -139,16 +140,18 @@ export function flushPuddles(ctx, tf) {
     if (x1 <= x0 || y1 <= y0) continue;
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.clearRect(x0, y0, x1 - x0, y1 - y0);
     g.setTransform(a, b2, c2, d, e, f);
+    if (FXO) fxInk(bs.every((q) => q.fe)); // (round 23, lane calm23: bodies that join take the room's outline if any of them is the room's)
     paintLayer(g, bs, st, col, type);
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.globalAlpha = (LAYER_A[type] || 1) * (st === 2 ? 0.9 : st === 7 ? 0.9 : 1) * (smoke ? bs[0].a : 1);
     ctx.imageSmoothingEnabled = st !== 6;
     ctx.drawImage(c, x0, y0, x1 - x0, y1 - y0, x0 / h, y0 / h, (x1 - x0) / h, (y1 - y0) / h);
     ctx.restore();
-    for (const q of bs) details(ctx, q, st, col);
+    for (const q of bs) { if (FXO) fxInk(q.fe); details(ctx, q, st, col); } // (round 23, lane calm23: FXO)
     }
   }
   Q.length = 0;
+  if (FXO) fxInkReset(); // (round 23, lane calm23)
 }
 
 // One pass over every body of the kind: fill all their paths as one path, so they join.
