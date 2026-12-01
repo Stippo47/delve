@@ -68,7 +68,7 @@ if (sound) {
   if (music === 'auto') music = await page.evaluate((scn) => import('./js/units.js').then(({ DEFS }) => [...(scn.blue || []), ...(scn.red || []), ...(scn.waves || [])].some((x) => DEFS[x.k] && DEFS[x.k].boss)), scn) ? 'great-boss' : 'fighting-is-not-an-option';
   if (sting === 'auto') sting = 'victory-fanfare-short';
   const secs = (+opt('max', 75) + 8 + 16) + 2;
-  const b = await page.evaluate((o) => import('./tools/sound20/film-audio.js').then((A) => A.begin(o)), { secs, fps, music, sting, card: intro === 'card', musicVol: +opt('musicvol', 0.26) });
+  const b = await page.evaluate((o) => import('./tools/sound20/film-audio.js').then((A) => A.begin(o)), { secs, fps, music, sting, card: intro === 'card', musicVol: +opt('musicvol', 0.13) /* (round 23, lane fixes23: the music 6 dB down, it was 0.26) */ });
   console.log(`sound: on, music ${music}${b.bed ? '' : ' (none loaded)'}, sting ${sting}${b.sting ? '' : ' (none loaded)'}`);
 }
 const names = opt('names') ? JSON.parse(fs.readFileSync(opt('names'), 'utf8')) : null;

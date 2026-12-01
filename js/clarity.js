@@ -3,9 +3,9 @@
 //
 // One switch for all of it: ?hpdark=0 (or localStorage delve.hpdark = '0') puts everything back as it was. With it on,
 // each part has its own switch too (?clr_<name>=0 turns that one part off), defaults below:
-//   dark    a hurt unit is drawn darker: 0% at full health, DARK_MAX (65%) at none. Hue kept (it is mixed towards black,
+//   dark    a hurt unit is drawn darker: 0% at full health, DARK_MAX (33%; round 23, it was 65%) at none, on a curve (darkOf). Hue kept (it is mixed towards black,
 //           never greyed). Cached: DARK_STEPS steps per sprite or per art part, so a frame draws one picture per unit
-//           as before (no filter, no extra pass). ?hpdarkmax=50|65|80 for testing how dark.
+//           as before (no filter, no extra pass). ?hpdarkmax=20..95 for testing how dark.
 //   bars    with dark on, no health bar over ordinary units. Heroes keep a slim bar where they had one (a battle or a
 //           staged fight: a hero's exact health is who is about to fall). ?herobar=0: none on heroes. (round 22, lane
 //           fixes22: no bar over a boss either, it darkens like the rest; ?bossbar=1 puts its bar back)
@@ -25,17 +25,32 @@ import { MARK_GATE } from './fxkit.js';
 export const CLARITY = readFlag('hpdark', 'delve.hpdark');
 const part = (k) => CLARITY && readFlag('clr_' + k, 'delve.clr_' + k);
 export const CL = { dark: part('dark'), bars: part('bars'), rings: part('rings'), dust: part('dust'), bites: part('bites'), warn: part('warn'), front: part('front'), herobar: readFlag('herobar', 'delve.herobar'), bossbar: (() => { try { return new URLSearchParams(location.search).get('bossbar') === '1' || localStorage.getItem('delve.bossbar') === '1'; } catch { return false; } })() }; // (round 22, lane fixes22: bossbar)
-let max = 0.65; try { const v = +new URLSearchParams(location.search).get('hpdarkmax'); if (v >= 20 && v <= 95) max = v / 100; } catch {}
+// (round 23, lane fixes23; the designer: "Reduce low hp darkness by like half for everyone": 0.65 to 0.33)
+let max = 0.33; try { const v = +new URLSearchParams(location.search).get('hpdarkmax'); if (v >= 20 && v <= 95) max = v / 100; } catch {}
 export const DARK_MAX = max, DARK_STEPS = 10;
 const CROWD = 16, SWARM = 10;
 
 // ---------------------------------------------------------------- health as darkness
 // How dark a unit is drawn: 0 at full health, DARK_MAX at none, in DARK_STEPS steps (so the darkened pictures cache).
 // Not the downed (they lie grey), the dead, a ghost not yet in the room, or a body part with no health of its own.
+// (round 23, lane fixes23; the designer: "I want the darkness to follow a gradual decay curve. Barely dims from 100-25% go
+// then rapidly dims from 25-0% but as a function.") One smooth curve of health h (0..1), an exponential decay:
+//   dark(h) = DARK_MAX * (e^(-h/TAU_H) - e^(-1/TAU_H)) / (1 - e^(-1/TAU_H)),  TAU_H = 0.1
+// 0 at full health, 8% of the most at a quarter, 37% at a tenth, the most at none. The steps are steps of darkness (not
+// of health), so the steep end gets all of them: the first shows at about 30% health. (It was a straight line, a step
+// per 10% lost, to 0.65.) tools/fixes23/curve.mjs plots it.
+const TAU_H = 0.1, EDGE = Math.exp(-1 / TAU_H);
+export const darkAt = (h) => DARK_MAX * clamp((Math.exp(-clamp(h, 0, 1) / TAU_H) - EDGE) / (1 - EDGE), 0, 1);
+// (round 23, lane fixes23; the designer: "Any tint from effects should override damage tint completely.") Not darkened at
+// all while a status or a buff tints the body (render.js registers the test: its own washes, fx only).
+let fxTinted = null; export const setFxTinted = (f) => { fxTinted = f; };
+// (round 23, lane fixes23; the designer: "They should be dark and faded out.") The dead: this dark, and see-through
+// (render.js drawCorpse, boss-draw.js deadWash).
+export const DEAD_DARK = 0.5, DEAD_ALPHA = 0.42; // (DEAD_ALPHA: render.js DEAD_A, the round 7 faintness of the dead)
 export function darkOf(u) {
   if (!CL.dark || !u || u.downed || u.dead || !(u.maxHp > 0) || u.def.noBar || (u.linkTo && u.def.segment) || u.exiting) return 0;
-  const f = clamp(1 - u.hp / u.maxHp, 0, 1);
-  const s = Math.round(f * DARK_STEPS); // (a scratch shows from the first step: 5% lost is a step)
+  if (fxTinted && curW && fxTinted(u, curW)) return 0; // (round 23, lane fixes23)
+  const s = Math.round(darkAt(u.hp / u.maxHp) / DARK_MAX * DARK_STEPS);
   return s <= 0 ? 0 : +(s / DARK_STEPS * DARK_MAX).toFixed(3);
 }
 export const darkCol = (a) => `rgba(0,0,0,${a})`;

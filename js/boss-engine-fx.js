@@ -7,7 +7,7 @@ import { flame, upright, inked, star } from './fx.js';
 import { quake, dustPuffs, EL } from './fxkit.js';
 import { figure, washOf, flashing, lin, rad, ballFill, gloss, glow, shade, ell, circ, rrect, capsule, gear, poly, ik2, up, BFX, easeOut, sm, k01, hash, slashBand, inkDisc, rgbaOf } from './boss-draw.js';
 import { GE, shoulderOf } from './boss-engine.js';
-import { CL, DARK_MAX, darkHex } from './clarity.js'; // (round 22, lane fixes22)
+import { CL, DARK_MAX, darkHex, DEAD_DARK, DEAD_ALPHA } from './clarity.js'; // (round 22, lane fixes22)
 
 const IRON = ['#7C8498', '#565C6D', '#383C48'], IRON_D = ['#5B6170', '#40444F', '#2B2E38'];
 const BRASS = ['#FFD875', '#E9A93A', '#B5771C'], STEEL = ['#F4F7FA', '#C9D2DE', '#8A94A6'];
@@ -237,10 +237,10 @@ BFX.boilerBlast = {
 };
 // (round 22, lane fixes22; the designer: "When a unit dies it should stay dark instead of going back to lit.") its wreck's
 // colours at the darkest step of health (clarity.js), as it was when it fell
-const D = (c) => (CL.dark ? darkHex(c, DARK_MAX) : c);
+const D = (c) => (CL.dark ? darkHex(c, DEAD_DARK) : c); // (round 23, lane fixes23: DEAD_DARK)
 BFX.engineWreck = { ground(ctx, f, k) { // (round 22, lane fixes22: D, the pieces of it as dark as it fell) // (round 19, lane corpses19: the dome and the cog lie on the floor, under the units; they were over them)
   const e = easeOut(k);
-  ctx.globalAlpha = k < 0.75 ? 1 : 1 - (k - 0.75) / 0.25;
+  ctx.globalAlpha = (k < 0.75 ? 1 : 1 - (k - 0.75) / 0.25) * (CL.dark ? 1 - (1 - DEAD_ALPHA) * Math.min(1, k / 0.15) : 1); // (round 23, lane fixes23: the pieces lying there faded, as the dead are)
   const cx = f.x + Math.cos(f.a + 2.2) * 150 * e, cy = f.y + Math.sin(f.a + 2.2) * 150 * e;
   inked(ctx, () => gear(ctx, cx, cy, 60, 12, 0.15, k * 9), D('#3A3F4C'));
   inked(ctx, () => circ(ctx, cx, cy, 20), D('#22252C'));

@@ -15,6 +15,7 @@ import { newShow, strength } from './show.js';
 import { portrait } from './inspect.js';
 import { step } from './sim.js';
 import { setSeed } from './util.js';
+import { WIN, drawCrown, winScreen } from './wincard.js'; // (round 23, lane fixes23: the winner screen redone)
 
 const P = new URLSearchParams(typeof location !== 'undefined' ? location.search : '');
 // Round 21 (lane show21; the designer: "I don't like the replay. I don't like the introduction/ set up to the fight.
@@ -153,7 +154,11 @@ function framing(run) {
   const b = s.blow || VIDEO.focus; if (!b) return null;
   const v = unitAt(run, b.side, b.v), kk = unitAt(run, b.side === 'a' ? 'b' : 'a', b.k);
   const vx = v ? v.x : b.x, vy = v ? v.y : b.y;
-  const pair = (k, lo, hi, ease) => { const kx = kk ? kk.x : vx, ky = kk ? kk.y : vy; return { x: (vx + kx) / 2, y: (vy + ky) / 2, ex: Math.abs(vx - kx) / 2 + 110, ey: Math.abs(vy - ky) / 2 + 90, k, lo, hi, still: true, ease }; };
+  // (round 23, lane fixes23; the designer on a boss's end: "Zooms in too close on its death".) The shot sized to the
+  // bodies in it: a big one (a boss, vr 34 to 70; a hero's is 22 to 24) gets its whole body and room round it, and the
+  // push-in is held back in proportion (at most to 0.55 of it); a hero-sized death is framed as before.
+  const vr = Math.max(v ? v.vr || 0 : 0, kk ? kk.vr || 0 : 0), big = Math.min(1, Math.max(0.55, 26 / Math.max(1, vr))), pad = Math.max(0, vr * 2.4 - 90);
+  const pair = (k, lo, hi, ease) => { const kx = kk ? kk.x : vx, ky = kk ? kk.y : vy; return { x: (vx + kx) / 2, y: (vy + ky) / 2, ex: Math.abs(vx - kx) / 2 + 110 + pad, ey: Math.abs(vy - ky) / 2 + 90 + pad, k, lo: lo * big, hi: hi * big, still: true, ease }; };
   if (VIDEO.replay && VIDEO.rp === 'close' && run.phase === 'fight') return pair(1, 1.5, 2.3, [0.25, 0.3]);
   if (VIDEO.rp === 'freeze' && !VIDEO.replay && run.phase !== 'fight' && s.fz < FREEZE_T) return { ...pair(1, 1.7, 2.6, [0.07, 0.09]), x: s.blow ? s.blow.x : vx, y: s.blow ? s.blow.y : vy };
   if (VIDEO.rp === 'none' && VIDEO.slow && VIDEO.focus && run.phase === 'fight' && s.steps >= VIDEO.slow - 70) return pair(1, 1.25, 1.8, [0.4, 0.6]);
@@ -244,6 +249,7 @@ function sideLabel(g, run, sd, cw, ch, fade, top) {
   g.restore();
 }
 function crown(g, x, y, s, a) {
+  if (WIN.look !== 'old') { drawCrown(g, x, y + s * 0.05, s * 0.95, a); return; } // (round 23, lane fixes23: the new crown, wincard.js; &win=old the zigzag)
   g.save(); g.globalAlpha *= a; g.translate(x, y);
   g.beginPath(); g.moveTo(-s, s * 0.6); g.lineTo(-s, -s * 0.35); g.lineTo(-s * 0.5, s * 0.1); g.lineTo(0, -s * 0.7); g.lineTo(s * 0.5, s * 0.1); g.lineTo(s, -s * 0.35); g.lineTo(s, s * 0.6); g.closePath();
   g.lineJoin = 'round'; g.lineWidth = s * 0.28; g.strokeStyle = '#2B2230'; g.stroke(); g.fillStyle = '#F5C542'; g.fill();
@@ -482,6 +488,7 @@ function freezeFx(g, run, cw, ch) {
 // The end: a crown over each winner still standing (a few), and the winning side on one of the game's cards (its faces
 // on their tiles, the name for a side of one kind), a crown on its top edge. Rises in a little as it fades in.
 function winCard(g, run, cw, ch) {
+  if (WIN.look !== 'old') { winScreen(g, run, cw, ch, { toScreen, view, standing, kindsOf, nameOf, panel, topLine, tile, gtext, GFONT, SIDE_C, SIDE_D, rr }); return; } // (round 23, lane fixes23; the designer: "Don't like winner screen. Crown bad": wincard.js, &win=crown|laurel|banner|old)
   const t = run.endT || 0, a = ease((t - 0.9) / 0.5); if (a <= 0) return;
   const sd = run.winner; if (!sd || sd === 'draw') return;
   g.save();

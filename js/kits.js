@@ -145,7 +145,7 @@ export const ABILITIES = {
     // under 65% with a foe merely looking at it, and the guard went to the most hurt of all, summons too)
     score: (w, u) => (guardee(w, u) ? 0.85 : 0),
     use(w, u, t, tier) {
-      const a = guardee(w, u) || hurtMost(allies(w, u).filter((o) => !o.summon)); if (!a) return;
+      const a = guardee(w, u) || hurtMost(allies(w, u).filter((o) => !o.summon && inGuardReach(u, o))); if (!a) return; // (round 23, lane fixes23: in reach)
       cast(u, 'ability', 0.3);
       a.guardBy = u; a.guardT = 5; a.guardShare = tier >= 2 ? 0.6 : 0.4;
       u.forcedGoal = null; u.guardOf = a; u.guardOfT = 5;
@@ -154,12 +154,10 @@ export const ABILITIES = {
     },
   },
   consecrate: {
-    score: (w, u) => (foesNear(w, u, u.x, u.y, 75).length >= 2 ? 0.7 : 0), // (round 22, lane fixes22: two foes on him, as the ring is smaller; it was 110)
+    score: (w, u) => (foesNear(w, u, u.x, u.y, 110).length >= 2 ? 0.7 : 0), // (round 23, lane fixes23: back to 110 and the ring to 105 / 140; the designer, on round 22's smaller ring: "??? Why do this?" (it was Guard's reach he meant))
     use(w, u, t, tier) {
       cast(u, 'ability', 0.5);
-      // (round 22, lane fixes22; the designer: "The paladins protect range is way too far.": the ring hugs him and the foes
-      // on him: 70 holds his body (34) and a ring of foes against it, 90 at II and III a second ring; it was 105 and 140)
-      const r = tier >= 2 ? 90 : 70, dur = tier >= 2 ? 6 : 4;
+      const r = tier >= 2 ? 140 : 105, dur = tier >= 2 ? 6 : 4;
       zone(w, { x: u.x, y: u.y, r, dur, kind: 'holy', src: u, every: 0.5, tick(z) {
         for (const e of foesNear(w, u, z.x, z.y, z.r)) hurt(w, e, dmgOf(u, 0.3) * (tier >= 3 && isUndead(e) ? 2.5 : 1), u, { dot: true, color: '#FFE7A0', burn: tier >= 3 && isUndead(e) ? 12 : 0 });
         for (const a of friendsNear(w, u, z.x, z.y, z.r)) heal(w, a, a.maxHp * 0.01, u); // (round 11: half what it was; he's a tank first)
@@ -856,7 +854,18 @@ export function heroAttack(w, u, t, a) {
   f(w, u, t, a); return true;
 }
 // round 16 fixes (when abilities fire): the helpers the scores above share
-function guardee(w, u) { const list = allies(w, u).filter((o) => !o.summon && !o.def.cargo && ((hpRatio(o) < 0.8 && beset(w, o)) || (hpRatio(o) < 0.95 && attackers(w, o).length >= 2))); return hurtMost(list); }
+// (round 23, lane fixes23; the designer: "Guard. I want it to have a reach limit not the ring ability".) Guard reaches a
+// friend at most GUARD_REACH away, edge to edge (about three of his own bodies; in real party fights a friend is 116 away
+// at the 25th centile, 216 at the median, and Guard used to go out to 700); held while they stay within GUARD_HOLD (a
+// step of slack so the link doesn't snap on a stagger), dropped once they are further apart (guardTick, kitTick).
+export const GUARD_REACH = 150, GUARD_HOLD = 200;
+const gapOf = (u, o) => dist(u.x, u.y, o.x, o.y) - u.r - o.r;
+const inGuardReach = (u, o) => gapOf(u, o) <= GUARD_REACH;
+function guardTick(u) {
+  const a = u.guardOf; if (!a || a === u || !(u.guardOfT > 0) || a.guardBy !== u || !(a.guardT > 0)) return;
+  if (gapOf(u, a) > GUARD_HOLD) { a.guardT = 0; u.guardOfT = 0; }
+}
+function guardee(w, u) { const list = allies(w, u).filter((o) => !o.summon && !o.def.cargo && inGuardReach(u, o) /* (round 23, lane fixes23) */ && ((hpRatio(o) < 0.8 && beset(w, o)) || (hpRatio(o) < 0.95 && attackers(w, o).length >= 2))); return hurtMost(list); }
 // sideways off a shot's line, to the side she is already on
 function awayFromShot(u, th) { const p = th.src && th.src.x != null ? th.src : th; const a = angleTo(th.x, th.y, u.x, u.y), b = angleTo(p.x, p.y, th.x, th.y); return b + (Math.sin(a - b) >= 0 ? 1 : -1) * Math.PI / 2; }
 // Twinfang's Dash out: a blow about to land as she falls back or when she is hurt, or a charge or a telegraphed hit
@@ -878,6 +887,7 @@ const rayable = (w, u, o) => dist(u.x, u.y, o.x, o.y) < RAY_RANGE - 40 && !block
 export function kitTick(w, u, dt) {
   kit2Tick(w, u, dt);
   kit3Tick(w, u, dt); // round 15 (lane N)
+  if (u.guardOf) guardTick(u); // (round 23, lane fixes23: Guard's reach)
   waterTick(w, u, dt); // round 17 (lane water17): the Water Mage's beam
   if (u.kit && u.kit.string) charmTick(w, u, dt); // round 13: the Enchantress's Heartstring
   if (u.kit && u.kit.whirl) whirlTick(w, u, dt);
