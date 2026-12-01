@@ -46,3 +46,86 @@ wall, the chain, the bolts, the shards) are clear; it is the bursts on bodies th
 
 So: the clutter is **counts and stacking**, not size. A few kinds of small, repeated bursts (a burn bursting, hit sparks)
 pile onto the same three bodies many times a second, on top of two layers of flame on each burning body.
+
+## Step 2: the switch, `?calm=1|2|3`
+
+Off by default. **New file js/calm.js** (the game loads it: add it to the service-worker list). Everything is in the
+drawing; the sim, its dice, balance and timing are untouched (every film reports "replays exactly", and the counts of
+particles the sim makes are the same at every level). Only the fading group of js/fxa.js is touched. Shots, slashes,
+rays, lightning, walls, units, danger marks, status icons and marks over heads draw exactly as before.
+
+| | 1 lighter | 2 calm | 3 quiet |
+|---|---|---|---|
+| Flame licks from a burst (a burn bursting, a fireball) | 1 in 2 | 1 in 3 | 1 in 5 |
+| Licks dribbling off a burning body (the sim's) | 1 in 2 | none (the body's own flames show it) | none |
+| Hit sparks, clang sparks | 1 in 2 | 1 in 2 | 1 in 3 |
+| Dust, puffs, motes | all | 1 in 2 | 1 in 3 |
+| A particle's life (the end of it not drawn) | 80% | 65% | 50% |
+| Particle size | same | 90% | 85% |
+| Most particles at once (oldest go first) | 90 | 45 | 25 |
+| Flame licks drawn on a burning body (2 to 6 today) | 2 to 5 | 2 to 4 | 2 to 3 |
+| Glints on a radiant body, wisps off a cursed one | 3/4 | 1/2 | 1/4 of the extra |
+| A burn bursting: its blast ring | 60% of the licks, 80% as long | 40% of the licks, 70% as long, 85% the size | not drawn |
+| ...more than this many at one spot are left out | 2 | 1 | 0 |
+| A fireball's blast | 80% of the licks | 60% of the licks, 90% as long | half the licks, 85% as long |
+| A fireball's own burst of licks under its blast | 6 of 9 | 4 of 9 | 3 of 9 |
+| Haste: after-images | all | the nearer 60% | the nearer 45% |
+| Haste: speed lines | 3 | 1 | 1 |
+| Snow from ice shards and frost (flakes) | 1 in 2, 80% as long | 1 in 3, 65% | 1 in 5, 50% |
+
+**Kept full at every level:** deaths, danger zones striking, novas and rings (Inferno, Frost Nova), slams and quakes, a
+boss's own looks, blasts 120 across or more, the hit stars, the fire puddle and every other spell patch (they show where
+it is dangerous), cast flashes, the status icons and marks.
+
+**Shared files** (each line marked `(round 22, lane calm22: ...)`):
+- js/render.js: the particle loop calls `calmParticles` when the switch is on; the after-image loop skips the older copies.
+- js/fx.js: the burn, radiance and curse lick counts are multiplied by `CB` (1 when off); `flake()` asks `calmFlake()`.
+- js/fxkit.js: a blast's and a fireball burst's lick counts are multiplied by `m.cn` (unset when off).
+- js/fx-melee.js: haste's speed lines ask `hasteLine(i)`.
+
+How it decides, briefly: each particle is sorted once, the first time it is drawn (a flame lick born alone or in twos and
+threes is a body's dribble, more at once is a burst; sparks; the rest), and a running count keeps 1 in N of each kind.
+A drawn particle has its life and size changed for the moment it is drawn and put straight back. The renderer's blasts
+pass the existing mark gate (fxkit.js MARK_GATE, which clarity.js already uses), where calm.js trims them or leaves them out.
+
+## Step 3: the films (docs/clips/calm22/)
+
+Same fight (tanks-vs-casters, seed 7005), all four "replays exactly", no page errors.
+- **Whole fight:** `before.mp4`, `calm-1.mp4`, `calm-2.mp4`, `calm-3.mp4` (82 s).
+- **Cut, film 26 s to 48 s** (the busy stretch, like fxa22's cuts): `before-cut.mp4`, `calm-1-cut.mp4`, `calm-2-cut.mp4`, `calm-3-cut.mp4`.
+- **Close, film 32 s to 38 s at half speed, the same crop as fxa22's close clips:** `before-close.mp4`, `calm-1-close.mp4`, `calm-2-close.mp4`, `calm-3-close.mp4`.
+- **Stills** (720 x 720 crops, full resolution): `look/<level>-c<second>.png` at 32.0, 32.4, 33.3, 34.6, 35.7, 37.0, 39.2, 39.6.
+
+**Measured (tools/calm22/count.mjs, particles actually drawn):**
+
+| | today | 1 lighter | 2 calm | 3 quiet |
+|---|---|---|---|---|
+| Particles on screen, fight average | 35.7 | 15.6 | 6.5 | 2.8 |
+| Particles, busy stretch (31 s to 41 s), average / most | 59.7 / 305 | 24.2 / 90 | 9.9 / 45 | 4.1 / 25 |
+| Blast rings at once in the busy stretch, most | 9 | 5 | 4 | 1 |
+
+**What I watched, frame by frame (close clips and stills):**
+- **32.0 s, a fireball lands on the three burning tanks.** Today: six gold rings and about 130 licks over three
+  bodies; the Old Guard and the Dame can't be made out. Lighter: still crowded, a little thinner. Calm: one ring per tank
+  plus the fireball's; the Paladin's face and the Old Guard show inside their rings. Quiet: only the fireball's ring; the
+  Paladin and Old Guard are clear, the hit still reads as a fire blast.
+- **32.4 s, a lightning shot flies at the Paladin while the Dame burns in the puddle.** Today the Dame is buried; at
+  calm and quiet her green cloak and shield show; the lightning shot, the shards and the chain are unchanged.
+- **33.3 s, Old Guard struck by lightning while burning.** The bolt, the white flash and the Rally Cry arcs are the same
+  at every level; the licks on him drop from a cluster to two or three.
+- **35.7 s.** The fire wall, the fireball in flight and the ice shard are identical at every level. The snow trail behind
+  the shard goes from a long line of flakes (today) to a few flakes (calm) to one or two (quiet).
+- **37.0 s and 39.2 s.** Quieter moments: the levels look almost the same as today, only fewer stray licks.
+- **Statuses on the body at every level:** burning still shows flames on the body (2 to 3 licks at quiet), shocked still
+  crackles (the arcs are unchanged), chilled/frozen keeps its pale ice look (unchanged), poisoned is a green wash on the
+  body (unchanged; there is no poison in this fight). Stagger stars over the head are unchanged.
+- **Who hits whom:** at calm and quiet I could follow each hit in the close clip: the fireball's flight and its blast,
+  the lightning bolt to its target, the shards. Today at 32.0 s and 32.4 s I could not tell which tank was hit.
+
+**Off is unchanged.** 39 stills of the same fight, base commit (served from a copy) against this branch with no `?calm`:
+32 of the 39 repeat exactly between two runs of the base (the other 7 differ from run to run even on the base: the
+screen shake is random); all 32 are byte-identical on this branch.
+
+**Per-frame cost** (tools/calm22/cost.mjs: the busy stretch, 300 frames drawn 4 times each at 360 x 640 x3, headless
+Edge on the PC): today 20.1 ms, lighter 19.5, calm 18.9, quiet 18.3. Never more than today: fewer things are drawn, and
+the sorting is one pass over the particle list.

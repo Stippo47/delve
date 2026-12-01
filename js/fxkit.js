@@ -411,7 +411,7 @@ function impact(ctx, m, k) {
     for (let i = 0; i < 4; i++) { const b = a + Math.PI + (hash(m.seed, i) - 0.5) * 2.2, d = (6 + 20 * e) * S; streak(ctx, x + Math.cos(b) * d * 0.3, y + Math.sin(b) * d * 0.3, b, 0, 4 + 8 * (1 - k), 2.2, i % 2 ? '#C99A6A' : '#EEF3F8', '#FFFFFF'); }
     if (k < 0.5) inked(ctx, () => star(ctx, x, y, (12 + 6 * e) * S * (1 - k), 4, 0.3, a), '#FFFFFF');
   } else if (kind === 'fireArrow' || kind === 'fireball') {
-    const n = big ? 9 : 6, R = (12 + 22 * e) * S;
+    const n = Math.round((big ? 9 : 6) * (m.cn || 1)), R = (12 + 22 * e) * S; // (round 22, lane calm22: m.cn, fewer licks, calm.js)
     for (let i = 0; i < n; i++) { const b = i / n * TAU + hash(m.seed, i), fr = (5 + 4 * hash(i, m.seed)) * S * (1 - k * 0.8);
       upright(ctx, x + Math.cos(b) * R, y + Math.sin(b) * R, () => flame(ctx, 0, 0, fr)); }
     if (k < 0.4) inkDisc(ctx, x, y, 10 * S * (1 - k / 0.4), '#FFF0B0');
@@ -457,7 +457,7 @@ function blast(ctx, m, k) {
   ctx.save(); ctx.globalAlpha *= 0.85;
   inkLine(ctx, () => { ctx.beginPath(); ctx.arc(x, y, R * (0.35 + 0.65 * e), 0, TAU); }, col[2], 10 * (1 - k) + 1.5);
   ctx.restore();
-  const n = Math.max(8, Math.round(R / 8));
+  const n = Math.round(Math.max(8, Math.round(R / 8)) * (m.cn || 1)); // (round 22, lane calm22: m.cn, fewer licks, calm.js)
   for (let i = 0; i < n; i++) {
     const b = (i + hash(m.seed, i) * 0.5) / n * TAU, d = R * (0.25 + 0.75 * e) * (0.75 + 0.3 * hash(i, m.seed)), s = (R * 0.16 + 4) * (1 - 0.7 * k);
     if (fire) upright(ctx, x + Math.cos(b) * d, y + Math.sin(b) * d, () => flame(ctx, 0, 0, s * 0.8));

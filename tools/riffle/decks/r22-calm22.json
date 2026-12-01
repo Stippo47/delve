@@ -1,0 +1,54 @@
+{
+  "title": "Art: calmer fights, less clutter",
+  "topic": "art",
+  "stack": "r22",
+  "order": 42,
+  "cards": [
+    {
+      "id": "calm-why",
+      "kind": "report",
+      "rarity": "uncommon",
+      "title": "Why fights look busy",
+      "text": "I counted what is on screen in the same fight as the see-through films. Most of it is fire, piled on bodies.",
+      "why": "Flame licks are 62% of everything flying around. The worst moments are when bursts land on bodies that are already burning, so the fighters vanish under them. Shots, slashes, rays and lightning were never the problem.",
+      "image": "../../../docs/clips/calm22/look/before-c32.0.png",
+      "parts": [
+        { "id": "burst", "title": "Burns bursting", "text": "A full burn bursts: about 24 licks and a gold ring. 65 of these in the fight, against 18 real fireballs.",
+          "images": ["../../../docs/clips/calm22/look/before-c32.0.png"] },
+        { "id": "stack", "title": "Piled on the same bodies", "text": "One fireball on three burning tanks: six rings and about 130 licks at once. You can't tell who got hit.",
+          "images": ["../../../docs/clips/calm22/look/before-c32.4.png"] },
+        { "id": "double", "title": "Two layers of fire", "text": "A burning body has flames drawn on it and more licks dribbling off it, the whole time it burns.",
+          "images": ["../../../docs/clips/calm22/look/before-c33.3.png"] },
+        { "id": "trails", "title": "Snow and copies", "text": "Every ice shard drops a long line of snow, and hasted fighters trail pale copies of themselves.",
+          "images": ["../../../docs/clips/calm22/look/before-c35.7.png"] }
+      ]
+    },
+    {
+      "id": "calm-pick",
+      "kind": "options",
+      "rarity": "rare",
+      "title": "How calm?",
+      "text": "Same fight, fewer licks, sparks and snow, each a bit shorter. Same colours and shapes. Shots, cuts, rays stay.",
+      "why": "Calm keeps every fire burst and burning body clearly fire, but you can see the fighter under it and who hit them. Lighter still buries the tanks at the worst moments. Quiet drops the ring when a burn bursts, which may hide that it happened.",
+      "pick": "calm",
+      "options": [
+        { "id": "today", "label": "Today" },
+        { "id": "lighter", "label": "Lighter (half)" },
+        { "id": "calm", "label": "Calm (a third)" },
+        { "id": "quiet", "label": "Quiet (a fifth)" }
+      ],
+      "image": "../../../docs/clips/calm22/look/calm-2-c32.0.png",
+      "videos": [
+        "../../../docs/clips/calm22/before-close.mp4",
+        "../../../docs/clips/calm22/calm-1-close.mp4",
+        "../../../docs/clips/calm22/calm-2-close.mp4",
+        "../../../docs/clips/calm22/calm-3-close.mp4",
+        "../../../docs/clips/calm22/before-cut.mp4",
+        "../../../docs/clips/calm22/calm-1-cut.mp4",
+        "../../../docs/clips/calm22/calm-2-cut.mp4",
+        "../../../docs/clips/calm22/calm-3-cut.mp4"
+      ],
+      "details": "First four films: the busiest six seconds, close and at half speed, in the order today, lighter, calm, quiet. Last four: the busy 22 seconds of the fight, same order.\n\nWhat gets fewer: flame licks from bursts (1 in 2, 3 or 5), licks dribbling off burning bodies (gone from calm up; the flames drawn on the body stay), hit sparks, dust and puffs, snow behind ice shards, haste copies and speed lines. Particles also end a little sooner and, from calm, are a bit smaller.\n\nWhat stays as it is: shots, slashes, rays, lightning, walls, units, danger marks, the fire puddle and every spell patch, deaths, novas, slams, a boss's own looks, big blasts, hit stars, status icons. Burning, shocked, frozen and poisoned still show on the body at every level.\n\nOn screen on average: today 36 bits flying, lighter 16, calm 7, quiet 3. It also draws slightly faster."
+    }
+  ]
+}
