@@ -508,6 +508,7 @@ export function inZone(z, x, y, pad = 0) {
 const threatens = (z, u) => z.team !== u.team && z.t > 0;
 function dangerTick(w, dt) {
   for (const z of w.danger) {
+    if (z.hold && z.src && (z.src.stunT > 0 || z.src.frozenT > 0 || z.src.sleepT > 0 || z.src.fearT > 0)) continue; // (round 23, lane king23: z.hold, a telegraph that waits while its maker is held (stunned, frozen, asleep, terrified: his brain doesn't run), so the blow still lands with his swing)
     z.t -= dt / (z.src && z.src.winding ? windMul(z.src) : 1); z.age += dt; // (round 14: a sleepy unit's telegraph fills slower while it winds up)
     if (z.t > 0 || z.done) continue;
     z.done = true;

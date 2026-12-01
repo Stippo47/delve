@@ -69,6 +69,7 @@ function brain(w, u, dt) {
     if ((k.st === 'tell' || k.st === 'turn') && k.lock != null) turnTo(u, k.lock, TURN, dt);
     if (k.st === 'act' && k.act) k.act(dt);
     if ((k.mv === 'rows' || k.mv === 'lastCourt') && !k.slam && k.el - k.mvAt >= (k.slamAt ?? 9)) slamFx(w, u, k); // (round 23, lane king23)
+    if (k.mv === 'rows' && k.rowFx) for (const e of k.rowFx) if (!e.done && k.el - k.mvAt >= e.at) { e.done = true; bfx(w, e.f); }
     if (k.cuts) for (const c of k.cuts) if (!c.done && k.el - k.mvAt >= c.at - CUT.pre) { c.done = true; bfx(w, { type: 'kingCut', x: u.x, y: u.y, a: c.a, arc: c.arc, dir: c.dir, r: KING.cleave.r, len: CUT.len, back: CUT.back, over: CUT.over, max: 0.65 }); } // (round 23, lane king23: the smear of the sweep)
     if (k.t <= 0) {
       if (k.st === 'tell') { set(k, 'act', k.actT || 0.25); }
@@ -143,7 +144,7 @@ function start(w, u, k, what, speed, t) {
     const L = KING.lance, tell = L.tell * speed;
     const end = lanceEnd(w, u, a, L.len);
     begin(k, 'lance', tell, L.rec, a);
-    addDanger(w, { shape: 'line', x1: u.x, y1: u.y, x2: end.x, y2: end.y, hw: L.hw, t: tell, team: u.team, src: u, kind: 'bone', quiet: true,
+    addDanger(w, { hold: true, shape: 'line', x1: u.x, y1: u.y, x2: end.x, y2: end.y, hw: L.hw, t: tell, team: u.team, src: u, kind: 'bone', quiet: true,
       onFire: (w2, z2) => {
         for (const o of heroes(w2, u)) {
           const side = Math.sign(Math.sin(angleTo(z2.x1, z2.y1, o.x, o.y) - a)) || (chance(0.5) ? 1 : -1);
@@ -175,7 +176,7 @@ function start(w, u, k, what, speed, t) {
     // behind them, each row ending in one large hand that grabs whoever stands there and holds them)
     const R = KING.rows, B = R.big, tell = R.tell * speed;
     k.rowsCd = w.time + rrange(7, 9);
-    begin(k, 'rows', tell + 0.45, R.rec, a); k.rowTell = tell; k.slamAt = tell - SLAM.lead;
+    begin(k, 'rows', tell + 0.45, R.rec, a); k.rowTell = tell; k.slamAt = tell - SLAM.lead; k.rowFx = [];
     const hs = heroes(w, u).sort((p, q) => dist(p.x, p.y, u.x, u.y) - dist(q.x, q.y, u.x, u.y)).slice(0, 3);
     const angs = hs.map((h) => angleTo(u.x, u.y, h.x, h.y));
     while (angs.length < 3) angs.push(a + (angs.length === 1 ? -0.5 : 0.5));
@@ -191,18 +192,19 @@ function start(w, u, k, what, speed, t) {
       if (!spots.length) continue;
       // the row: small hands, then one large hand in place of the last two (the last one alone when the row is short)
       const n = spots.length, big = spots[n - 1], small = spots.slice(0, n >= 3 ? n - 2 : n - 1), ri = row;
-      small.forEach((sp, i) => addDanger(w, { shape: 'circle', x: sp.x, y: sp.y, r: R.r, t: tell + i * R.ripple, team: u.team, src: u, kind: 'bone', quiet: true,
+      small.forEach((sp, i) => addDanger(w, { hold: true, shape: 'circle', x: sp.x, y: sp.y, r: R.r, t: tell + i * R.ripple, team: u.team, src: u, kind: 'bone', quiet: true,
         hit: { dmg: R.dmg * u.dmgMul, knock: 90, kAngle: ra, stagger: 35 },
         onFire: (w2, z) => { bfx(w2, { type: 'kingHand', x: z.x, y: z.y, a: ra, seed: ri * 17 + i, max: 0.75 }); } }));
       const up = tell + (n - 1) * R.ripple, bt = up + B.rise; // it comes up open as the crack reaches it, then closes
-      addDanger(w, { shape: 'circle', x: big.x, y: big.y, r: B.r, t: bt, team: u.team, src: u, kind: 'bone', quiet: true,
+      addDanger(w, { hold: true, shape: 'circle', x: big.x, y: big.y, r: B.r, t: bt, team: u.team, src: u, kind: 'bone', quiet: true,
         onFire: (w2, z) => {
           w2.shake = Math.max(w2.shake, 5);
           for (const o of heroes(w2, u)) if (dist(o.x, o.y, z.x, z.y) < z.r + o.r * 0.5 && hurt(w2, o, B.dmg * u.dmgMul, u, { stagger: 50, heavy: true }) > 0) o.rootT = Math.max(o.rootT || 0, B.hold);
         } });
-      bfx(w, { type: 'kingBigHand', x: big.x, y: big.y, a: ra, at: up, grab: bt, hold: B.hold, seed: ri * 31 + 5, max: bt + B.hold + 0.6 });
+      // (drawn from the brain at their moments, kingFx: a stun holds them with him)
+      k.rowFx.push({ at: up - 0.05, f: { type: 'kingBigHand', x: big.x, y: big.y, a: ra, at: 0.05, grab: bt - up + 0.05, hold: B.hold, seed: ri * 31 + 5, max: bt - up + 0.05 + B.hold + 0.6 } });
       // the crack of soul light: from the sword's point to the row's start, then along the row (reaching each spot as its hand comes up)
-      bfx(w, { type: 'kingRun', sx, sy, x: u.x, y: u.y, a: ra, d0: u.r + 34, d1: u.r + 34 + (n - 1) * R.step, t1: k.slamAt, t2: tell, step: R.ripple / R.step, max: bt + B.hold + 0.4 });
+      k.rowFx.push({ at: k.slamAt, f: { type: 'kingRun', sx, sy, x: u.x, y: u.y, a: ra, d0: u.r + 34, d1: u.r + 34 + (n - 1) * R.step, t1: 0, t2: tell - k.slamAt, step: R.ripple / R.step, max: bt - k.slamAt + B.hold + 0.4 } });
       row++;
     }
   } else if (what === 'nova' || what === 'ring') {
@@ -211,14 +213,14 @@ function start(w, u, k, what, speed, t) {
     begin(k, what, tell, N.rec, a);
     const hit = k.phase >= 4 ? { dmg: N.dmg * u.dmgMul, curse: 40, knock: 210 } : { dmg: N.dmg * u.dmgMul, chill: 45, knock: 210 };
     const fire = (w2, z) => { w2.shake = Math.max(w2.shake, 7); soulBurst(w2, z); };
-    if (what === 'nova') addDanger(w, { shape: 'circle', x: u.x, y: u.y, r: N.r, t: tell, team: u.team, src: u, kind: 'soul', hit, onFire: fire });
-    else addDanger(w, { shape: 'ring', x: u.x, y: u.y, r0: N.r0, r1: N.r1, t: tell, team: u.team, src: u, kind: 'soul', hit: { ...hit, knock: 160 }, onFire: fire });
+    if (what === 'nova') addDanger(w, { hold: true, shape: 'circle', x: u.x, y: u.y, r: N.r, t: tell, team: u.team, src: u, kind: 'soul', hit, onFire: fire });
+    else addDanger(w, { hold: true, shape: 'ring', x: u.x, y: u.y, r0: N.r0, r1: N.r1, t: tell, team: u.team, src: u, kind: 'soul', hit: { ...hit, knock: 160 }, onFire: fire });
   }
 }
 
 function cleaveZone(w, u, a, arc, tell) {
   const c = KING.cleave;
-  addDanger(w, { shape: 'cone', x: u.x, y: u.y, a, arc, r: c.r, t: tell, team: u.team, src: u, kind: 'bone', quiet: true, // (round 23, lane king23: quiet: the smear is his own, following his sword (kingCut), not the shared crescent)
+  addDanger(w, { hold: true, shape: 'cone', x: u.x, y: u.y, a, arc, r: c.r, t: tell, team: u.team, src: u, kind: 'bone', quiet: true, // (round 23, lane king23: quiet: the smear is his own, following his sword (kingCut), not the shared crescent)
     hit: { dmg: c.dmg * u.dmgMul, knock: 260, heavy: true },
     onFire: (w2, z) => { w2.shake = Math.max(w2.shake, 5); for (let i = -2; i <= 2; i++) sparks(w2, z.x + Math.cos(z.a + i * 0.35) * z.r * 0.8, z.y + Math.sin(z.a + i * 0.35) * z.r * 0.8, z.a + i * 0.35, 2, '#FFFFFF'); } });
 }
@@ -259,7 +261,7 @@ function toCourt(w, u, k) {
   k.phase = 2; set(k, 'turn', 2.6); k.mv = 'leap'; u.invulnT = 2.6; k.lock = null;
   const th = w.throne || { x: w.W - 170, y: w.H / 2 };
   const L = KING.leap, sx = u.x, sy = u.y;
-  addDanger(w, { shape: 'circle', x: th.x, y: th.y, r: L.r, t: L.tell, team: u.team, src: u, kind: 'bone', quiet: true,
+  addDanger(w, { hold: true, shape: 'circle', x: th.x, y: th.y, r: L.r, t: L.tell, team: u.team, src: u, kind: 'bone', quiet: true,
     hit: { dmg: L.dmg * u.dmgMul, knock: 300, heavy: true },
     onFire: (w2) => { w2.shake = Math.max(w2.shake, 10); puff(w2, th.x, th.y, '#CFC6B4', 26, 260, 8, 0.7); bfx(w2, { type: 'kingLand', x: th.x, y: th.y, r: L.r, max: 0.8 }); k.raise = w2.time; crackGraves(w2, u, k, 1); } });
   // the leap: a crouch, then up and over in an arc to the throne (k.lift: how high), landing as the circle strikes
@@ -276,7 +278,7 @@ function toUnbound(w, u, k) {
   k.turnFn = null; k.lift = 0;
   k.phase = 3; set(k, 'turn', 1.6); k.mv = 'unbound'; u.invulnT = 1.6; k.lock = null; k.soulCd = w.time + 2.5;
   const C = KING.crown;
-  addDanger(w, { shape: 'circle', x: u.x, y: u.y, r: C.r, t: C.tell, team: u.team, src: u, kind: 'soul',
+  addDanger(w, { hold: true, shape: 'circle', x: u.x, y: u.y, r: C.r, t: C.tell, team: u.team, src: u, kind: 'soul',
     hit: { dmg: C.dmg * u.dmgMul, knock: 360, chill: 20 },
     onFire: (w2, z) => { w2.shake = Math.max(w2.shake, 9); soulBurst(w2, z); w2.mood = 'unbound'; u.crown = true; k.crownT = w2.time; } });
 }
@@ -285,7 +287,7 @@ function toLastCourt(w, u, k) {
   k.phase = 4; set(k, 'turn', 2.4); k.mv = 'lastCourt'; u.invulnT = 2.4; k.lock = null; k.soulCd = w.time + 4; k.addT = 16; k.ghostT = 8;
   k.mvAt = k.el; k.slam = null; k.slamAt = 0.6; // (round 23, lane king23: the same slam as the Grasping Dead's)
   const C = KING.call;
-  addDanger(w, { shape: 'circle', x: u.x, y: u.y, r: C.r, t: C.tell, team: u.team, src: u, kind: 'soul',
+  addDanger(w, { hold: true, shape: 'circle', x: u.x, y: u.y, r: C.r, t: C.tell, team: u.team, src: u, kind: 'soul',
     hit: { dmg: C.dmg * u.dmgMul, knock: 380, curse: C.curse },
     onFire: (w2, z) => { w2.shake = Math.max(w2.shake, 11); soulBurst(w2, z); for (const g of w2.graves || []) g.ghost = chance(0.35); k.raise = w2.time; crackGraves(w2, u, k, 1); } });
 }
@@ -299,7 +301,7 @@ function crackGraves(w, u, k, n, only) {
     const lp = k.lamp || { x: u.x, y: u.y };
     bfx(w, { type: 'kingSoul', x0: lp.x, y0: lp.y, x1: g.x, y1: g.y, max: 0.9, out: true, seed: Math.round(g.x + g.y) });
     k.souls = Math.max(0, (k.souls || 0) - 1);
-    addDanger(w, { shape: 'circle', x: g.x, y: g.y, r: 62, t: 0.9, team: u.team, src: u, kind: 'bone', quiet: true, hit: { dmg: 10 * u.dmgMul, knock: 220 },
+    addDanger(w, { hold: true, shape: 'circle', x: g.x, y: g.y, r: 62, t: 0.9, team: u.team, src: u, kind: 'bone', quiet: true, hit: { dmg: 10 * u.dmgMul, knock: 220 },
       onFire: (w2) => {
         g.open = true;
         puff(w2, g.x, g.y, '#BDB4A6', 16, 150, 7, 0.6);
@@ -338,7 +340,7 @@ function souls(w, u, k) {
 function death(w, u) {
   w.mood = null;
   for (const o of w.units) if (o.court && alive(o)) kill(w, o, null);
-  for (let i = 0; i < 30; i++) { const a = rand() * TAU, v = rrange(60, 220); w.particles.push({ x: u.x, y: u.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0.9, max: 0.9, size: rrange(4, 8), color: chance(0.25) ? '#9FE4FF' : '#EDE4CD' }); }
+  // (round 23, lane king23: no burst of chips: his fall is drawn whole, kingFall)
   const k = u.k || {};
   // (round 23, lane king23: a short fall, then faded out like the other bosses; where his sword drops)
   const p = k.p, sw = p ? toRoom(u, p.swx, p.swy, p) : null, sa = p ? p.swA + (p.twist || 0) + u.facing - Math.PI / 2 + (p.yaw || 0) : 0, out = u.facing - Math.PI / 2;
@@ -509,6 +511,6 @@ export const KING22 = {
   team: 'enemy', name: 'The Bone King', art: 'art/bosses/bone-king.svg', headR: 50, r: 56, vr: 38, turn: 2, accel: 120, face: 2, mass: 6,
   hp: 1000, speed: 48, role: 'melee', range: 30, atkCd: 999, arc: 2, temp: 0.2, commit: 1.4, xp: 160, coins: [60, 80], boss: true,
   res: { poison: 0.3, burn: 0.6, chill: 0.5, curse: 0, radiance: 0.5 }, arena: 'throne',
-  noCorpse: true, // (his heap of bones is his own: boss-king-fx.js kingFall)
+  noCorpse: true, ownFall: true, // (his heap of bones is his own: boss-king-fx.js kingFall; round 23, lane king23: ownFall, no shared death burst over his fall)
   draw: drawKing, picture: kingPicture, brain, onDeath: death,
 };

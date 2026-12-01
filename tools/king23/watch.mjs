@@ -40,6 +40,7 @@ if (opt('zoom')) await page.evaluate(async (z) => { (await import('./js/render.j
 if (opt('zoomx')) await page.evaluate(async (z) => { const r = await import('./js/render.js'); r.view.zoom = +z; r.view.camSlack = 4000; }, opt('zoomx')); // (lane king23: a close look past the zoom limit, the camera free of the walls)
 if (opt('eval')) await page.evaluate((js) => { (0, eval)(js); }, opt('eval'));
 if (from) await page.evaluate((s) => { for (let i = 0; i < s * 30; i++) GAME.recFrame(1 / 30); }, from);
+if (opt('after')) await page.evaluate(async (js) => { await (0, eval)('(async () => {' + js + '})()'); }, opt('after')); // (lane king23: run after --from, e.g. to bring his health down)
 const follow = args.includes('--follow'), until = args.includes('--until');
 const n = Math.round(secs * fps), log = [];
 let ended = 0;

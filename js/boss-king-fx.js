@@ -185,7 +185,7 @@ function body(ctx, o) {
         F.detail(() => { for (const [x, y, r] of [[78, 57, 4.2], [100, 60, 5.2], [122, 57, 4.2]]) { const g = ctx.createRadialGradient(x - 1, y - 1, 0.5, x, y, r * 1.2); g.addColorStop(0, SOUL[2]); g.addColorStop(0.45, SOUL[1]); g.addColorStop(1, SOUL[0]); ctx.fillStyle = g; circ(ctx, x, y, r); ctx.fill(); }
           gloss(ctx, 84, 30, 10, 4, -0.3, 0.3); }); }
       })));
-      if (o.lamp && o.lamp.high) lampIn(F, ctx, o.lamp, tw, lean, lhx, lhy); // raised over his head: over him
+      if (o.lamp && o.lamp.high) { lampIn(F, ctx, o.lamp, tw, lean, lhx, lhy); if (!twoHand) F.at(lhx, lhy, Math.atan2(lhy - lj.ey, lhx - lj.ex), () => claw(F, ctx, 0.3)); } // raised over his head: over him, and the claw holding it over its ring
       if (over) { if (!o.noSword) drawSword(); F.at(swx, swy - 4, ang, () => claw(F, ctx)); F.at(twoHand ? swx - 8 : lhx, twoHand ? swy + 8 : lhy, twoHand ? ang : Math.atan2(lhy - lj.ey, lhx - lj.ex), () => claw(F, ctx, 0.3)); }
     })));
   });
@@ -437,7 +437,7 @@ const heapAt = (f, x, y) => { const ca = f.a - Math.PI / 2, c = Math.cos(ca), s 
 BFX.kingFall = {
   low(ctx, f, k, w) {
     const age = k * f.max, apart = sm(k01((age - FALL.kneel) / (FALL.apart - FALL.kneel))), gone = sm(k01((age - FALL.fade0) / (FALL.fade1 - FALL.fade0)));
-    const dark = deadWash([['#3A3441', 0.35 * sm(k01((age - 0.3) / 0.8))]]), ca = f.a - Math.PI / 2, A = 1 - gone;
+    const dk = sm(k01((age - 0.55) / 0.7)), dark = deadWash([['#3A3441', 0.35 * dk]]).map(([c, v]) => [c, v * dk]), ca = f.a - Math.PI / 2, A = 1 - gone; // (darkening as he goes down, not at once)
     if (A <= 0.01) return;
     // the heap: the cape fallen flat, bones in a pile under the skull, the pauldrons, the crown rolled off
     if (apart > 0) {
@@ -462,11 +462,11 @@ BFX.kingFall = {
     if (apart < 1 && f.p) {
       const p = fallPose(f, age), sc = S * (1 - 0.18 * apart);
       ctx.save(); ctx.globalAlpha *= 1 - apart; ctx.translate(f.x, f.y); ctx.rotate(ca); ctx.scale(sc, sc); ctx.translate(-100, -100);
-      body(ctx, { p, T: 0, wash: dark, alpha: 1, crown: false, awake: false, glow: p.glow, out: age > 0.35, noSword: true, crownOn: age < FALL.kneel + 0.05 });
+      body(ctx, { p, T: 0, wash: dark, alpha: 1, crown: false, awake: false, glow: p.glow, out: age > 0.35, noSword: age > 0.28, crownOn: age < FALL.kneel + 0.05, flash: age < 0.07 }); // (struck: the killing blow's white flash, then the sword leaves his claw)
       ctx.restore();
     }
     // the sword: slips from his claw and falls flat with a clang
-    if (f.sw) { const q = easeOut(k01((age - 0.28) / 0.22)), x = f.sw.x + (f.sw2.x - f.sw.x) * q, y = f.sw.y + (f.sw2.y - f.sw.y) * q, a = f.sw.a + (f.sw2.a - f.sw.a) * q;
+    if (f.sw && age > 0.28) { const q = easeOut(k01((age - 0.28) / 0.22)), x = f.sw.x + (f.sw2.x - f.sw.x) * q, y = f.sw.y + (f.sw2.y - f.sw.y) * q, a = f.sw.a + (f.sw2.a - f.sw.a) * q;
       ctx.save(); ctx.globalAlpha *= A; ctx.translate(x, y); ctx.rotate(a); ctx.scale(S, S); figure(ctx, { wash: dark, ol: OL / S }, (F) => sword(F, ctx, 1, false, 0)); ctx.restore();
       if (age > 0.5 && age < 1.1) dustPuffs(ctx, f.sw2.mx, f.sw2.my, 26, (age - 0.5) / 0.6, 9, 5, '#C9BBA2'); }
     // the lantern, dropped on its side, its light going out
@@ -478,8 +478,10 @@ BFX.kingFall = {
     const age = k * f.max;
     // his soul leaving the skull: a wisp of blue fire rising and thinning
     if (age > 0.25 && age < 1.35) { const q = (age - 0.25) / 1.1, [ux, uy] = up(), [hx, hy] = heapAt(f, 0, 14), x = hx + ux * 70 * easeOut(q) + Math.sin(q * 9) * 5, y = hy + uy * 70 * easeOut(q);
-      ctx.save(); ctx.globalAlpha *= 1 - sm(k01((q - 0.5) / 0.5)); glow(ctx, x, y, 40, SOUL[1], 0.6); upright(ctx, x, y, () => flame(ctx, 0, 0, 16 * (1 - 0.4 * q), SOUL[1], SOUL[2])); ctx.restore(); }
-    if (age > FALL.kneel && age < FALL.kneel + 0.6) dustPuffs(ctx, f.x, f.y, 62, (age - FALL.kneel) / 0.6, 3, 9, '#E6DCC4');
+      ctx.save(); ctx.globalAlpha *= 1 - sm(k01((q - 0.5) / 0.5)); glow(ctx, x, y, 34, SOUL[1], 0.55);
+      for (let i = 0; i < 3; i++) { const qq = k01(q - i * 0.08), xx = hx + ux * 70 * easeOut(qq) + Math.sin(qq * 9 + i) * 5, yy = hy + uy * 70 * easeOut(qq); upright(ctx, xx, yy, () => flame(ctx, 0, 0, (9 - 2.5 * i) * (1 - 0.4 * q), SOUL[1], SOUL[2])); } // a soul-fire like his crown's, in a little trail
+      ctx.restore(); }
+    if (age > FALL.kneel && age < FALL.kneel + 0.5) dustPuffs(ctx, f.x, f.y, 46, (age - FALL.kneel) / 0.5, 3, 5, '#C9BBA2');
   },
 };
 

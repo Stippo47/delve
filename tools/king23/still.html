@@ -12,7 +12,7 @@ ctx.fillStyle = '#B9BCC6'; ctx.fillRect(0, 0, c.width, c.height);
 ctx.strokeStyle = 'rgba(80,84,100,0.25)'; ctx.lineWidth = 3;
 for (let y = 0; y < c.height; y += 60) for (let x = (y / 60) % 2 ? -50 : 0; x < c.width; x += 100) ctx.strokeRect(x + 2, y + 2, 96, 56);
 const p = { swx: 176, swy: 130, swA: Math.PI / 2 - 0.12, swL: 1, swOver: 0, lhx: 26, lhy: 128, up: 0, crouch: 0, lean: 0, twist: 0, head: 0, jaw: 0.15, glow: 0.8, spin: 0, yaw: 0, walk: 0, mov: 0, look: 0, capeX: 0, capeY: 0, souls: 2 };
-const u = { x: rat ? 330 : 450, y: 370, facing, r: 56, hp: 1, maxHp: 1, def: {}, st: {}, hitT: 0, invulnT: 0, k: { p, st: 'idle' } };
+const u = { x: rat ? 330 : 450, y: 370, facing, r: 56, hp: 1, maxHp: 1, def: {}, st: {}, hitT: 0, invulnT: 0, flashT: q.get('flash') ? 0.12 : 0, k: { p, st: 'idle' } };
 // the lantern where it hangs at rest (as the fight's spring would settle it)
 const A = facing - Math.PI / 2, S = 0.76, lx = (26 - 14 - 100) * S, ly = (128 + 2 - 100) * S;
 u.k.lamp = { x: u.x + lx * Math.cos(A) - ly * Math.sin(A), y: u.y + 18 + lx * Math.sin(A) + ly * Math.cos(A), vx: 0, vy: 0 }; u.k.lampHand = { ...u.k.lamp };
