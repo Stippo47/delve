@@ -14,17 +14,18 @@ import { TAU, clamp, INK } from './util.js';
 import { upright, upVec, inked, inkLine, glowDisc, hash, star } from './fx.js';
 import { PROJ2 } from './fx2.js';
 import { variant } from './fxvar.js';
+import { fxTrail } from './fxa.js'; // (round 22, lane fxa22: ?fxa=)
 
 // The Enchantress's blown kiss and the Cupid's love arrow (sim projectiles of kind 'kiss' / 'loveArrow')
 PROJ2.kiss = (ctx, p, T) => { // a pink heart, bobbing as it floats, a trail of little hearts
   const b = 1 + 0.12 * Math.sin(T * 14);
   ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDisc(ctx, 0, 0, 16, '#FF8AC8', 0.45); ctx.restore();
-  for (let i = 1; i <= 3; i++) { const d = i * 9, a = Math.atan2(p.vy, p.vx); ctx.globalAlpha = 0.6 - i * 0.15; upright(ctx, -Math.cos(a) * d, -Math.sin(a) * d, () => heart(ctx, 0, 0, 4 - i * 0.7, '#FFB0D8')); }
+  fxTrail(() => { for (let i = 1; i <= 3; i++) { const d = i * 9, a = Math.atan2(p.vy, p.vx); ctx.globalAlpha = 0.6 - i * 0.15; upright(ctx, -Math.cos(a) * d, -Math.sin(a) * d, () => heart(ctx, 0, 0, 4 - i * 0.7, '#FFB0D8')); } }); // (round 22, lane fxa22: its trail of hearts fades)
   ctx.globalAlpha = 1; upright(ctx, 0, 0, () => heart(ctx, 0, 0, 8 * b, p.color || '#FF8AC8'));
 };
 PROJ2.loveArrow = (ctx, p, T, ang) => { // a gold arrow with a heart for a head and a pink wake
   ctx.save(); ctx.rotate(ang);
-  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = 'rgba(255,138,200,0.45)'; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-40, 0); ctx.lineTo(-6, 0); ctx.stroke(); ctx.restore();
+  fxTrail(() => { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = 'rgba(255,138,200,0.45)'; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-40, 0); ctx.lineTo(-6, 0); ctx.stroke(); ctx.restore(); }); // (round 22, lane fxa22: the wake fades)
   inkLine(ctx, () => { ctx.beginPath(); ctx.moveTo(-24, 0); ctx.lineTo(4, 0); }, '#F2C84A', 3);
   inked(ctx, () => { ctx.beginPath(); ctx.moveTo(-24, 0); ctx.lineTo(-30, -5); ctx.lineTo(-27, 0); ctx.lineTo(-30, 5); ctx.closePath(); }, '#FFFFFF');
   ctx.save(); ctx.translate(8, 0); ctx.rotate(-Math.PI / 2); heart(ctx, 0, 0, 6.5, '#FF5AAE'); ctx.restore();

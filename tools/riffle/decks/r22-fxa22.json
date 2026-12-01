@@ -1,0 +1,42 @@
+{
+  "title": "Art: see-through effects, narrowed",
+  "topic": "art",
+  "stack": "r22",
+  "order": 41,
+  "cards": [
+    {
+      "id": "fxa-pick",
+      "kind": "options",
+      "rarity": "rare",
+      "title": "How see-through?",
+      "text": "Same fight at four levels. Only bursts, particles, trails and spell puddles fade. Shots, slashes, rays stay.",
+      "why": "Your note: explosions, status particles, snow trails and the fire puddle, not everything. Shots, slashes, rays and lightning are identical in all four films; only the listed effects fade. At half, the fire and bursts still read as fire, and the fighters under them show through.",
+      "pick": "50",
+      "options": [
+        { "id": "100", "label": "Solid (today)" },
+        { "id": "80", "label": "80%" },
+        { "id": "50", "label": "50%" },
+        { "id": "30", "label": "30%" }
+      ],
+      "videos": [
+        "../../../docs/clips/fxa22/fx-1-cut.mp4",
+        "../../../docs/clips/fxa22/fx-0.8-cut.mp4",
+        "../../../docs/clips/fxa22/fx-0.5-cut.mp4",
+        "../../../docs/clips/fxa22/fx-0.3-cut.mp4"
+      ],
+      "details": "What fades: explosions and bursts (fireball bursts, hit stars, death bursts, novas, a shot's burst, a danger zone's strike, cast flashes, Rally Cry's burst); particles (sparks, dust, smoke, embers, flames and drips a status gives off, frost flakes, curse wisps, rage signs, buff sparkles, healing crosses); trails (frost streak and snow behind an ice shard, fireball and spark wakes, every shot's streak, dash speed lines, dash ribbons and after-images, burrow and hay trails); spell patches on the floor (the Pyromancer's burning ground, poison, smoke, frost, holy ground, sanctuary, storm, vines, oil set alight, acid, honey, grease fire).\n\nWhat stays solid: the shots themselves (arrow, ball, shard, dagger...), slashes and swing arcs, spinning cuts, rays and beams, chains and threads, lightning (Zap, Chain Lightning, Thunderclap, lightning strikes), walls (the fire wall and ice wall too), units and weapons, danger marks, the room's traps, status marks over heads (stars, sleep, taunt, hex eye), shields, caltrops and mines.\n\nOpen: the fire wall is a wall, so it stays solid. Say if it should fade like the fire puddle."
+    },
+    {
+      "id": "fxa-close",
+      "kind": "report",
+      "rarity": "uncommon",
+      "title": "Up close, half speed",
+      "text": "The busiest moment (fire wall, burning tanks, lightning, Rally Cry) at 100, 80, 50 and 30 percent.",
+      "why": "At 30, the fire puddle and the flames on the tanks are faint and the tanks show through; the fire wall, the lightning bolt, the chain and the fire shots look the same as at 100.",
+      "parts": [
+        { "id": "close", "title": "Close, four levels", "text": "Same six seconds at 100, 80, 50, 30. Half speed.",
+          "videos": ["../../../docs/clips/fxa22/fx-1-close.mp4", "../../../docs/clips/fxa22/fx-0.8-close.mp4", "../../../docs/clips/fxa22/fx-0.5-close.mp4", "../../../docs/clips/fxa22/fx-0.3-close.mp4"] }
+      ]
+    }
+  ]
+}

@@ -12,6 +12,7 @@ import { installFx3 } from './fx3.js'; // round 15 (lane N): the six newer heroe
 import { installFxWater } from './fx-water.js'; // round 17 (lane water17): the Water Mage's looks
 import { SIG2, installFx2, SLAM2, IMPACT2D, SLASH2 } from './fx2.js'; // (lane H2, round 13: SLAM2 / IMPACT2D, a hero's own slam and shot-burst looks)
 import { variant } from './fxvar.js';
+import { FXP, fxDraw, fxFirst, fxLast, fadeMark } from './fxa.js'; // (round 22, lane fxa22: ?fxa=, only the effects fade)
 import { blowPoses, partPivot } from './parts.js'; // round 19 (lane melee19): a blow's slash drawn along its weapon's real path
 
 // ---------------------------------------------------------------- palette (FX-STYLE.md): dark, main, light, core
@@ -167,7 +168,8 @@ export function noteWorld(w) {
 const spiky = (m) => m.type === 'strike' && m.z && ((m.kind === 'bone' && m.z.shape !== 'cone') || m.kind === 'ice' || (m.kind === 'blade' && m.z.shape === 'ring'));
 export function drawMarks(ctx, dt, layer) {
   for (const m of marks) {
-    if (layer === 'air') m.t += dt;
+    if (layer === 'air' && fxFirst()) m.t += dt;
+    if (FXP && !fxDraw(fadeMark(m, layer))) continue; // (round 22, lane fxa22: ?fxa=)
     const k = k01(m.t / m.max);
     ctx.save();
     if (layer === 'ground') { if (m.type === 'quake') quake(ctx, m.x, m.y, m.r, k, m.seed, m.col); else if (m.type === 'strike') { strikeGround(ctx, m, k); if (spiky(m)) { ctx.restore(); ctx.save(); strike(ctx, m, k); } /* (round 19, lane physics19: spikes come up under the bodies) */ } else if (m.type === 'slam') slamGround(ctx, m, k); else if (m.type === 'oldBones') oldBonesGround(ctx, m, k); else if (m.type === 'blast' && HIT_OWN.blastGround) HIT_OWN.blastGround(ctx, m, k); }
@@ -181,7 +183,7 @@ export function drawMarks(ctx, dt, layer) {
     }
     ctx.restore();
   }
-  if (layer === 'air') for (let i = marks.length - 1; i >= 0; i--) if (marks[i].t >= marks[i].max) marks.splice(i, 1);
+  if (layer === 'air' && fxLast()) for (let i = marks.length - 1; i >= 0; i--) if (marks[i].t >= marks[i].max) marks.splice(i, 1);
 }
 
 // ---------------------------------------------------------------- melee arcs
@@ -891,6 +893,7 @@ export function drawBodyFx(ctx, u, w) {
   if (u.downed || u.dead) return;
   const T = w.time, [ux, uy] = upVec();
   for (const b of u.buffs || []) {
+    if (FXP && !fxDraw(!(b.whirling && b.id !== 'rage' && b.id !== 'unstoppable' && b.id !== 'warSong' && b.id !== 'lullaby'))) continue; // (round 22, lane fxa22: what a buff gives off fades; the whirling flail heads don't)
     if (b.id === 'rage') { // round 9: the steam became cursing: "#%?!$" signs rising off her
       for (let i = 0; i < 3; i++) { const ph = (T * 1.2 + i / 3 + u.id * 0.3) % 1, cyc = Math.floor(T * 1.2 + i / 3 + u.id * 0.3), an = hash(cyc, i, u.id) * TAU, rr = u.vr * 0.55;
         const ch = GRAWLIX[Math.floor(hash(i, cyc, u.id) * GRAWLIX.length)];
@@ -919,7 +922,7 @@ export function drawBodyFx(ctx, u, w) {
   // Hold the Line's mark (round 10: it pops in over the head; round 13, "The v should remain over them"): the red V stays
   // over everything he holds for as long as he holds it, bobbing a little, and fades as the taunt runs out. Round 19 (lane
   // sys19): every taunt's mark (sim.js taunt: Challenge, Showboat, the Warden's chains, the trinket), not only his
-  if (u.vMarkT > T && u.tauntBy && u.tauntBy === u.vMarkBy && !u.tauntBy.dead && !u.tauntBy.downed) {
+  if (fxDraw(false) && u.vMarkT > T && u.tauntBy && u.tauntBy === u.vMarkBy && !u.tauntBy.dead && !u.tauntBy.downed) {
     const age = T - u.vMarkT0, left = u.vMarkT - T, q = k01(age / 0.15), s = 0.6 + 0.6 * easeOut(q) - 0.2 * k01((age - 0.15) / 0.3);
     ctx.save(); ctx.globalAlpha = q * k01(left / 0.35);
     upright(ctx, u.x, u.y, () => { ctx.translate(0, -u.vr * (u.major || u.mini ? 1.16 : u.elite ? 1.08 : 1) - 31 + Math.sin(T * 5 + u.id) * 1.6); ctx.scale(s, s); // (round 19, lane sys19: over the health bar, which hid it)
@@ -927,14 +930,14 @@ export function drawBodyFx(ctx, u, w) {
     ctx.restore();
   }
   // Leeches clinging to the edge of the body, pulsing
-  if (u.leechT > 0) for (let i = 0; i < 3; i++) {
+  if (u.leechT > 0 && fxDraw(false)) for (let i = 0; i < 3; i++) {
     const an = i / 3 * TAU + u.id + Math.sin(T * 3 + i) * 0.15, rr = u.vr * 0.92, s = 1 + 0.15 * Math.sin(T * 9 + i * 2);
     ctx.save(); ctx.translate(u.x + Math.cos(an) * rr, u.y + Math.sin(an) * rr); ctx.rotate(an + Math.PI / 2);
     inked(ctx, () => { ctx.beginPath(); ctx.ellipse(0, 0, 7.5 * s, 4.2, 0, 0, TAU); }, '#7A2C40');
     ctx.fillStyle = '#B0505A'; ctx.beginPath(); ctx.ellipse(-1.5, -1.2, 3.5, 1.4, 0, 0, TAU); ctx.fill(); ctx.restore();
   }
   // Rejuvenate (round 9): more leaves, coming off any part of the body, not a line through its middle
-  if (u.regenT > 0) for (let i = 0; i < 4; i++) {
+  if (u.regenT > 0 && fxDraw(true)) for (let i = 0; i < 4; i++) {
     const per = 1.1, ph = (T / per + i / 4 + u.id * 0.21) % 1, cyc = Math.floor(T / per + i / 4 + u.id * 0.21);
     const an = hash(cyc, i, u.id) * TAU, rr = u.vr * 1.05 * Math.sqrt(hash(i, cyc, u.id + 3));
     ctx.save(); ctx.globalAlpha = Math.sin(ph * Math.PI);
@@ -942,7 +945,7 @@ export function drawBodyFx(ctx, u, w) {
   }
   // a charge or a dash: speed lines streaming off behind
   const act = u.act;
-  if (act && (act.type === 'charge' || act.type === 'dash') && !act.roll && !act.slide && !act.gas && (!act.dv || act.dv.lines)) { // (round 18, lane dash18: one of the six dashes only while it travels)
+  if (fxDraw(true) && act && (act.type === 'charge' || act.type === 'dash') && !act.roll && !act.slide && !act.gas && (!act.dv || act.dv.lines)) { // (round 18, lane dash18: one of the six dashes only while it travels)
     const a = act.a + Math.PI, shadow = u.kind === 'twinfang';
     for (let i = 0; i < 4; i++) { const off = (i - 1.5) * u.vr * 0.5, ph = (T * 7 + i * 0.37) % 1, d = u.vr * 0.8 + ph * 34;
       const x = u.x + Math.cos(a) * d - Math.sin(a) * off, y = u.y + Math.sin(a) * d + Math.cos(a) * off;
@@ -951,19 +954,19 @@ export function drawBodyFx(ctx, u, w) {
   // Cold (chill building, or frozen): round 10 (Ice Shard: "When cold units should create the snow flake particles
   // slowly"): a few snowflakes drift slowly down off the body, swaying, more the colder it is
   const cold = u.frozenT > 0 ? 1 : clamp(((u.st && u.st.chill) || 0) / 60, 0, 1);
-  if (cold > 0.08) { const n = 1 + Math.round(cold * 3);
+  if (cold > 0.08 && fxDraw(true)) { const n = 1 + Math.round(cold * 3);
     for (let i = 0; i < n; i++) { const per = 2.4, ph = (T / per + i / n + u.id * 0.19) % 1, cyc = Math.floor(T / per + i / n + u.id * 0.19);
       const an = hash(cyc, i, u.id + 7) * TAU, rr = u.vr * (0.4 + 0.7 * hash(i, cyc, u.id)), sway = Math.sin(ph * 5 + i) * 6;
       const x = u.x + Math.cos(an) * rr - ux * ph * 26 + (view.rot ? 0 : sway), y = u.y + Math.sin(an) * rr * 0.6 - uy * (ph * 26 - u.vr * 0.5) + (view.rot ? sway : 0);
       ctx.save(); ctx.globalAlpha = Math.sin(ph * Math.PI) * clamp(cold * 1.5, 0, 1); snowflakeK(ctx, x, y, 4.2, ph * 2 + i); ctx.restore(); } }
   // Zeus Bolt's mark: a little lightning bolt over the head, flickering
-  if (u.stormMark > T) {
+  if (u.stormMark > T && fxDraw(false)) {
     const fl = Math.sin(T * 22 + u.id) > -0.6 ? 1 : 0.4;
     upright(ctx, u.x, u.y, () => { ctx.translate(0, -u.vr - 16); ctx.globalAlpha = fl; lit(ctx, () => glowDisc(ctx, 0, 0, 16, '#FFF3A0', 0.5));
       inked(ctx, () => { ctx.beginPath(); ctx.moveTo(3, -10); ctx.lineTo(-5, 1); ctx.lineTo(0, 1); ctx.lineTo(-3, 10); ctx.lineTo(6, -2); ctx.lineTo(1, -2); ctx.closePath(); }, '#FFE66B'); });
   }
   // an elite or a major: now and then a twinkle on its edge (round 9: no gold outline)
-  if (u.elite && u.team === 'enemy') {
+  if (u.elite && u.team === 'enemy' && fxDraw(true)) {
     const per = u.major || u.mini ? 1.1 : 1.7, ph = (T / per + u.id * 0.13) % 1, cyc = Math.floor(T / per + u.id * 0.13);
     if (ph < 0.3) { const q = Math.sin(ph / 0.3 * Math.PI), an = hash(cyc, u.id) * TAU, x = u.x + Math.cos(an) * u.vr * 0.85, y = u.y + Math.sin(an) * u.vr * 0.85;
       lit(ctx, () => glowDisc(ctx, x, y, 14 * q, '#FFF4C8', 0.7 * q));
@@ -976,7 +979,7 @@ export function drawBodyGround(ctx, u, w) {
   const T = w.time;
   // Guard: a chain of gold loops from the paladin to the one he guards, lying under them (round 9: "each dash a chain
   // loop", wider)
-  if (u.guardBy && u.guardT > 0 && !u.guardBy.dead && !u.guardBy.downed) {
+  if (fxDraw(false) && u.guardBy && u.guardT > 0 && !u.guardBy.dead && !u.guardBy.downed) {
     const g = u.guardBy, L = Math.hypot(u.x - g.x, u.y - g.y), a = Math.atan2(u.y - g.y, u.x - g.x), n = Math.max(2, Math.floor(L / 15));
     ctx.save(); ctx.globalAlpha = 0.85 * clamp(u.guardT / 0.4, 0, 1);
     for (let i = 0; i < n; i++) { const q = (i + 0.5) / n, sag = Math.sin(q * Math.PI) * 6 * Math.sin(T * 2);
@@ -986,14 +989,14 @@ export function drawBodyGround(ctx, u, w) {
       ctx.restore(); }
     ctx.restore();
   }
-  if (u.act && u.act.slide) { // round 10: the archer's slide: dust kicked up off her feet, thinning as she slows
+  if (u.act && u.act.slide && fxDraw(true)) { // round 10: the archer's slide: dust kicked up off her feet, thinning as she slows
     const act = u.act, q = act.t / act.max, a = act.a + Math.PI;
     for (let i = 0; i < 3; i++) { const ph = (w.time * 9 + i / 3) % 1, off = (i - 1) * u.vr * 0.45, d = u.vr * 0.5 + ph * 26;
       ctx.save(); ctx.globalAlpha = (1 - ph) * clamp(q * 2, 0, 1);
       inkDisc(ctx, u.x + Math.cos(a) * d - Math.sin(a) * off, u.y + Math.sin(a) * d + Math.cos(a) * off, (4 + 5 * ph) * (0.5 + q), i % 2 ? '#E9DDC2' : '#FFF8E6'); ctx.restore(); }
   }
   // War Song: a gold ring of notes turning under anyone it lifts
-  if (u.buffs && u.buffs.some((b) => b.id === 'warSong')) {
+  if (fxDraw(false) && u.buffs && u.buffs.some((b) => b.id === 'warSong')) {
     const R = u.vr * 1.35;
     ctx.save(); ctx.globalAlpha = 0.55 + 0.15 * Math.sin(T * 4 + u.id);
     lit(ctx, () => { ctx.strokeStyle = rgba(EL.song[1], 0.5); ctx.lineWidth = 7; ctx.beginPath(); ctx.arc(u.x, u.y, R, 0, TAU); ctx.stroke(); });

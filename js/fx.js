@@ -9,6 +9,7 @@ import { noteWorld, drawMarks, drawSigGround, drawSigAir, abilityRing, abilityBe
 import { drawPuddle, snowflake } from './puddles.js';
 import { PROJ2, drawK2 } from './fx2.js';
 import { variant } from './fxvar.js';
+import { FXP, fxDraw, fxTrail, fadeFx } from './fxa.js'; // (round 22, lane fxa22: ?fxa=, only the effects (bursts, particles, trails, spell patches) fade)
 import { projZ } from './height.js'; // round 19 (lane sys19): one height for lobs
 
 export function easeOut(k) { return 1 - (1 - k) * (1 - k) * (1 - k); }
@@ -80,8 +81,9 @@ const ZONE = {
   holy: '#F2C14E', fire: '#E8582A', poison: '#7DB83A', ice: '#9FDDF6', storm: '#5B6C9A', vines: '#4E8A3A', heal: '#8BE07A', sanctuary: '#FFF1B0',
 };
 export function drawGroundFx(ctx, w) {
-  drawBloodGround(ctx, w); // round 14 (lane S): bleeding's splats and pools, under everything else
+  if (fxDraw(true)) drawBloodGround(ctx, w); // round 14 (lane S): bleeding's splats and pools, under everything else
   for (const f of w.fx || []) {
+    if (FXP && !fxDraw(fadeFx(f, 'ground'))) continue; // (round 22, lane fxa22: ?fxa=)
     if (f.type === 'zone') { if (!(f.ab || f.smoke || f.kind === 'smoke') || !abilityZone(ctx, f, w.time)) zone(ctx, f, w.time); if (f.kind === 'vines' && f.ab !== 'roll' && f.ab !== 'entangle' && f.ab !== 'rejuvenate' && f.ab !== 'cure') zoneAir(ctx, f, w.time); /* (round 19, lane physics19: vines grown out of the floor stand under the bodies, like spikes; they were drawn over them) */ }
     else if (f.type === 'rift') rift(ctx, f, w.time);
     else if (f.type === 'sig') drawSigGround(ctx, f, w);
@@ -97,7 +99,7 @@ export function drawGroundFx(ctx, w) {
     else if (f.type === 'k2') drawK2(ctx, f, w, 'ground');
   }
   drawMarks(ctx, 0, 'ground');
-  if (HIT_OWN.ground) HIT_OWN.ground(ctx, w); // (round 19, lane art-hitfx: ?hitfx=)
+  if (HIT_OWN.ground && fxDraw(true)) HIT_OWN.ground(ctx, w); // (round 19, lane art-hitfx: ?hitfx=)
 }
 const sm01 = (k) => k * k * (3 - 2 * k);
 // A small burst where a shot ends (round 9: the Pyromancer's spark, the Plague Doctor's cluster)
@@ -306,6 +308,7 @@ export function leaf(ctx, x, y, a, s) {
 // ---------------------------------------------------------------- effects over the units
 export function drawAirFx(ctx, w) {
   for (const f of w.fx || []) {
+    if (FXP && !fxDraw(fadeFx(f, 'air'))) continue; // (round 22, lane fxa22: ?fxa=)
     if (f.type === 'ring') { if (!f.ab || !abilityRing(ctx, f)) ring(ctx, f); }
     else if (f.type === 'beam') { if (f.kind === 'heal' || f.over) continue; if (!f.ab || !abilityBeam(ctx, f, w.time)) beam(ctx, f, w.time); } // heal: on the ground; over: render.js
     else if (f.type === 'wall') { if (f.kind !== 'fire') wall(ctx, f, w.time); }
@@ -689,12 +692,14 @@ export function drawProjectile(ctx, p, T) {
       if (ab === 'frostArrow') { snowTrail(p, 8, 7); frostArrow(ctx, sp, T); break; }
       const L = ab === 'iceShard' ? (p.big ? 2.9 : 2.2) : p.kind === 'shard' ? 1.5 : 1.15;
       if (ab === 'iceShard') { // round 10: "Give each spike a trail effect": a long frost streak behind each one, a bright core
+        fxTrail(() => { // (round 22, lane fxa22: the frost streak and its snow fade, the shard stays solid)
         const TL = 22 * L, wd = 3.6 * L;
         const g = ctx.createLinearGradient(-TL - 8 * L, 0, -6 * L, 0); g.addColorStop(0, 'rgba(159,221,246,0)'); g.addColorStop(1, 'rgba(191,233,248,0.95)');
         ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(-TL - 8 * L, 0); ctx.quadraticCurveTo(-TL * 0.4, -wd, -6 * L, -wd * 0.9); ctx.lineTo(-6 * L, wd * 0.9); ctx.quadraticCurveTo(-TL * 0.4, wd, -TL - 8 * L, 0); ctx.fill();
         const g2 = ctx.createLinearGradient(-TL * 0.7, 0, -6 * L, 0); g2.addColorStop(0, 'rgba(255,255,255,0)'); g2.addColorStop(1, 'rgba(255,255,255,0.95)');
         ctx.fillStyle = g2; ctx.beginPath(); ctx.moveTo(-TL * 0.7, 0); ctx.lineTo(-6 * L, -wd * 0.35); ctx.lineTo(-6 * L, wd * 0.35); ctx.closePath(); ctx.fill();
         snowTrail(p, p.big ? 9 : 12, 4.5 * L); // round 13 ("Should have a snow particle trail"): snowflakes left along its path
+        });
       } else trail(ctx, sp, 26 * L, 5 * L, '#BFE9F8');
       if (ab) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDisc(ctx, 0, 0, 14 * L, '#DDF6FF', 0.55); ctx.restore(); }
       inked(ctx, () => { ctx.beginPath(); ctx.moveTo(12 * L, 0); ctx.lineTo(-8 * L, -3.8 * L); ctx.lineTo(-11 * L, 0); ctx.lineTo(-8 * L, 3.8 * L); ctx.closePath(); }, '#BFE9F8');
@@ -714,11 +719,13 @@ export function drawProjectile(ctx, p, T) {
       const s = ab === 'fireball' ? 1.55 : p.big ? 1.4 : 1.15;
       ctx.rotate(ang);
       // a smoke wake, then the fire's own trail: round 9, tongues of flame streaming back off it, embers falling away
+      fxTrail(() => { // (round 22, lane fxa22: the wake fades, the ball stays solid)
       for (let i = 1; i <= 4; i++) { const d = i * 12 * s, w2 = (6 + i * 2.2) * s; ctx.fillStyle = `rgba(70,58,58,${0.3 - i * 0.06})`; ctx.beginPath(); ctx.arc(-d - 10 * s, Math.sin(T * 12 + i) * 4, w2, 0, TAU); ctx.fill(); }
       trail(ctx, sp, 46 * s, 11 * s, '#FF8A3D');
       for (let i = 0; i < 5; i++) { const ph = (T * 3.2 + i / 5) % 1, d = (8 + ph * 36) * s, o = Math.sin(T * 14 + i * 2.1) * 5 * s * ph;
         ctx.save(); ctx.translate(-d, o); ctx.rotate(Math.PI / 2); ctx.globalAlpha = 1 - ph; flame(ctx, 0, 0, (7 - 4 * ph) * s, i % 2 ? '#FF8A3D' : '#E8582A', '#FFE08A'); ctx.restore(); }
       for (let i = 0; i < 4; i++) { const ph = (T * 2.4 + i / 4 + 0.13) % 1; ctx.fillStyle = `rgba(255,200,90,${1 - ph})`; ctx.beginPath(); ctx.arc(-(14 + ph * 50) * s, Math.sin(i * 3.1 + T * 5) * 10 * s * ph, 1.8 * s, 0, TAU); ctx.fill(); }
+      });
       ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDisc(ctx, 0, 0, 28 * s, '#FF9A3D', 0.6); ctx.restore();
       const wob = Math.sin(T * 30) * 0.6;
       inked(ctx, () => blob(ctx, 0, 0, (10 + wob) * s, 6, T * 9, 1), '#E8582A');
@@ -780,13 +787,13 @@ export function drawProjectile(ctx, p, T) {
     }
     case 'spark': { // round 9: the Pyromancer's spark: a small flame-shaped bolt with an ember wake
       ctx.rotate(ang); trail(ctx, sp, 30, 6, '#FF8A3D');
-      for (let i = 0; i < 3; i++) { const ph = (T * 4 + i / 3) % 1; ctx.fillStyle = `rgba(255,200,90,${1 - ph})`; ctx.beginPath(); ctx.arc(-6 - ph * 26, Math.sin(i * 2.7 + T * 9) * 5 * ph, 2, 0, TAU); ctx.fill(); }
+      fxTrail(() => { for (let i = 0; i < 3; i++) { const ph = (T * 4 + i / 3) % 1; ctx.fillStyle = `rgba(255,200,90,${1 - ph})`; ctx.beginPath(); ctx.arc(-6 - ph * 26, Math.sin(i * 2.7 + T * 9) * 5 * ph, 2, 0, TAU); ctx.fill(); } });
       ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDisc(ctx, 0, 0, 20, '#FF9A3D', 0.55); ctx.restore();
       ctx.rotate(-Math.PI / 2); flame(ctx, 0, 6, 7.5 + Math.sin(T * 30) * 0.8, '#FF8A3D', '#FFF0B0');
       break;
     }
     case 'frostbolt': { // round 9: the Frost Mage's snow bolt: a packed snowball with a frost trail and flakes
-      ctx.rotate(ang); trail(ctx, sp, 34, 8, '#DDF6FF'); frostMotes(ctx, T, 14, 7, p.x);
+      ctx.rotate(ang); trail(ctx, sp, 34, 8, '#DDF6FF'); fxTrail(() => frostMotes(ctx, T, 14, 7, p.x));
       ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDisc(ctx, 0, 0, 20, '#BFE9F8', 0.5); ctx.restore();
       inked(ctx, () => blob(ctx, 0, 0, 8.5, 6, p.x * 0.1, 1), '#E8F8FF');
       ctx.fillStyle = '#BFE9F8'; ctx.beginPath(); ctx.arc(-2, 2, 4.5, 0, TAU); ctx.fill(); ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(2, -2.5, 2.4, 0, TAU); ctx.fill();
@@ -869,10 +876,12 @@ function necroDart(ctx, sp, T, s) {
 //   3 Fang   a great curved fang, thick and hollow at the root, flying point first
 function boneLance(ctx, sp, T, tier) {
   const s = tier >= 3 ? 1.3 : 1.1, v = variant('boneSpear');
+  fxTrail(() => { // (round 22, lane fxa22: the violet wake fades)
   ctx.save(); ctx.globalCompositeOperation = 'lighter';
   const g = ctx.createLinearGradient(-90 * s, 0, 0, 0); g.addColorStop(0, 'rgba(155,123,214,0)'); g.addColorStop(1, 'rgba(155,123,214,0.6)');
   ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(-90 * s, 0); ctx.lineTo(-24 * s, -8 * s); ctx.lineTo(4 * s, -5 * s); ctx.lineTo(4 * s, 5 * s); ctx.lineTo(-24 * s, 8 * s); ctx.closePath(); ctx.fill();
   ctx.restore();
+  });
   ctx.scale(s, s);
   const B = '#EDE4CD', HI = '#FFFBF0', SH = '#C9BBA0';
   if (v === 2) { // Femur
@@ -900,7 +909,8 @@ function boneLance(ctx, sp, T, tier) {
 }
 export function roundRect(g, x, y, w, h, r) { g.beginPath(); g.roundRect ? g.roundRect(x, y, w, h, r) : g.rect(x, y, w, h); }
 // a fading streak behind a flying thing (in its own frame, +x forward)
-export function trail(ctx, sp, len, wd, col) {
+export function trail(ctx, sp, len, wd, col) { fxTrail(() => trail0(ctx, sp, len, wd, col)); } // (round 22, lane fxa22: ?fxa=: a trail fades, its shot doesn't)
+function trail0(ctx, sp, len, wd, col) {
   const L = Math.min(len, sp * 0.08 + 8);
   const g = ctx.createLinearGradient(-L, 0, 0, 0); g.addColorStop(0, rgba(col, 0)); g.addColorStop(1, rgba(col, 0.7));
   ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(-L, 0); ctx.lineTo(0, -wd); ctx.lineTo(0, wd); ctx.closePath(); ctx.fill();
@@ -940,7 +950,7 @@ function drawFlakes(ctx, dt) {
 export function drawStatusFx(ctx, u, T) {
   if (u.downed) return;
   const st = u.st || {}, [ux, uy] = upVec(), vr = u.vr;
-  if (u.rootT > 0 || (u._rootFade || 0) > 0) { // vines wound round the feet, over the body's edge; round 9: they wither away
+  if (fxDraw(false)) /* (round 22, lane fxa22: the vines hold it: solid) */ if (u.rootT > 0 || (u._rootFade || 0) > 0) { // vines wound round the feet, over the body's edge; round 9: they wither away
     if (u.rootT > 0) u._rootFade = 1; else u._rootFade = Math.max(0, u._rootFade - 0.06);
     const g = clamp((u._rootSeen = (u._rootSeen || 0) + 1) / 8, 0, 1) * (u.rootT > 0 ? 1 : u._rootFade);
     ctx.save(); ctx.globalAlpha = u.rootT > 0 ? 1 : u._rootFade;
@@ -951,7 +961,7 @@ export function drawStatusFx(ctx, u, T) {
     }
     ctx.restore();
   } else u._rootSeen = 0;
-  if ((st.wet || 0) > 10) { // drips falling from the body
+  if ((st.wet || 0) > 10 && fxDraw(true)) { /* (round 22, lane fxa22: a status's particles fade) */ // drips falling from the body
     const n = st.wet > 60 ? 3 : 2;
     for (let i = 0; i < n; i++) {
       const ph = (T * 1.6 + i / n + u.id * 0.37) % 1, an = (i * 2.4 + u.id) % TAU, rr = vr * 0.7;
@@ -961,7 +971,7 @@ export function drawStatusFx(ctx, u, T) {
     }
     ctx.globalAlpha = 1;
   }
-  if ((st.burn || 0) > 4) { // burning (round 9: animated: "burn looks worse with flames static"): each lick is born on the
+  if ((st.burn || 0) > 4 && fxDraw(true)) { // burning (round 9: animated: "burn looks worse with flames static"): each lick is born on the
     // body, climbs and sways as it flickers, shrinks away, and comes back somewhere else; more and taller as it builds
     const f = clamp(st.burn / 100, 0, 1), n = 2 + Math.round(4 * f);
     for (let i = 0; i < n; i++) {
@@ -973,7 +983,7 @@ export function drawStatusFx(ctx, u, T) {
       upright(ctx, px, py, () => { ctx.rotate(Math.sin(T * 11 + i * 2) * 0.22); ctx.scale(1 + 0.12 * Math.sin(T * 17 + i), 1 - 0.1 * Math.sin(T * 17 + i)); flame(ctx, 0, 0, sz); });
     }
   }
-  if ((st.radiance || 0) > 2 || u.radiantT > 0) { // radiance (round 9: no halo): golden glints twinkling on the body, more as it
+  if (((st.radiance || 0) > 2 || u.radiantT > 0) && fxDraw(true)) { // radiance (round 9: no halo): golden glints twinkling on the body, more as it
     // builds, and thin beams of light rising off it
     const f = u.radiantT > 0 ? 1 : clamp(st.radiance / 100, 0, 1), n = 1 + Math.round(3 * f);
     for (let i = 0; i < n; i++) { const per = 0.7, ph = (T / per + i / n + u.id * 0.11) % 1, cyc = Math.floor(T / per + i / n + u.id * 0.11), q = Math.sin(ph * Math.PI);
@@ -986,25 +996,25 @@ export function drawStatusFx(ctx, u, T) {
   }
   if ((st.curse || 0) > 2 || u.hexed) { // cursed: dark wisps curling up off the body; hexed: an open eye over the head
     const f = u.hexed ? 1 : clamp(st.curse / 100, 0, 1), n = 1 + Math.round(3 * f);
-    for (let i = 0; i < n; i++) {
+    if (fxDraw(true)) for (let i = 0; i < n; i++) {
       const ph = (T * 0.9 + i / n + u.id * 0.31) % 1, an = (i * 2.1 + u.id) % TAU, rr = vr * 0.6;
       const px = u.x + Math.cos(an) * rr + ux * ph * 22, py = u.y + Math.sin(an) * rr + uy * ph * 22;
       ctx.globalAlpha = Math.sin(ph * Math.PI) * (0.55 + 0.45 * f);
       inked(ctx, () => { ctx.beginPath(); ctx.arc(px + Math.sin(ph * 9 + i) * 3, py, 3.2 + 2.4 * f * (1 - ph), 0, TAU); }, i % 2 ? '#5A2A80' : '#9A5CC8');
     }
     ctx.globalAlpha = 1;
-    if (u.hexed) upright(ctx, u.x, u.y, () => { const y = -vr * 1.3, s = 1 + 0.12 * Math.sin(T * 7);
+    if (u.hexed && fxDraw(false)) upright(ctx, u.x, u.y, () => { const y = -vr * 1.3, s = 1 + 0.12 * Math.sin(T * 7);
       inked(ctx, () => { ctx.beginPath(); ctx.moveTo(-8 * s, y); ctx.quadraticCurveTo(0, y - 7 * s, 8 * s, y); ctx.quadraticCurveTo(0, y + 7 * s, -8 * s, y); ctx.closePath(); }, '#E6D2F6');
       ctx.fillStyle = '#5A2A80'; ctx.beginPath(); ctx.arc(0, y, 2.6 * s, 0, TAU); ctx.fill(); });
   }
-  if ((st.shock || 0) > 5) { // little arcs crackling round the body
+  if ((st.shock || 0) > 5 && fxDraw(true)) { // little arcs crackling round the body
     const f = Math.floor(T / 0.07);
     for (let i = 0; i < 2; i++) { if (hash(f, i, u.id) < 0.35) continue;
       const a0 = hash(f, i, u.id + 1) * TAU, a1 = a0 + 0.7 + hash(i, f) * 0.6, r0 = vr * 1.05;
       bolt(ctx, u.x + Math.cos(a0) * r0, u.y + Math.sin(a0) * r0, u.x + Math.cos(a1) * r0, u.y + Math.sin(a1) * r0, T, f + i * 7 + u.id, 1.6); }
   }
   const stag = st.stagger || 0;
-  if (stag > 8 || u.sleepT > 0) {
+  if ((stag > 8 || u.sleepT > 0) && fxDraw(false)) { /* (round 22, lane fxa22: marks over the head: solid) */
     // stars circling over the head (stagger), bigger and slower when knocked out; Zs drifting up when asleep
     upright(ctx, u.x, u.y, () => {
       if (stag > 8) {
@@ -1082,6 +1092,7 @@ function deathBurst(ctx, f, k) {
 }
 export function drawLocal(ctx, dt) {
   drawMarks(ctx, dt, 'air');
+  if (!fxDraw(true)) return; // (round 22, lane fxa22: ?fxa=: the rest (hit stars, death bursts, coin sparkles, snow) all fade)
   if (HIT_OWN.draw) HIT_OWN.draw(ctx, dt); // (round 19, lane art-hitfx: ?hitfx=)
   drawFlakes(ctx, dt);
   for (const f of local) {
