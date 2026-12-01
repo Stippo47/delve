@@ -1837,3 +1837,11 @@ Lane king23 merged (0.64.0): no sword-stuck; a raised-sword floor slam calls the
 (grabs 0.8 s, 18 damage); small hands redrawn as claws; cleave area and swing match; lantern drawn inside his figure;
 cape and lantern flash white when hit; new fall (soul rises, heap under the cape); heads a/b/c (`?kinghead=`, b default).
 New rule: a boss's danger strike waits while the boss is stunned/frozen/asleep/terrified. Party win rate unchanged (~47%).
+Lane fixes23 merged (0.65.0): hurt darkness one exponential curve, max 33% (was 65%), ~0 above 25% health; any status
+tint switches hurt darkness off; corpses 50% dark and faded to 0.42 (`?deadfaint=0` old), downed stay solid; Paladin
+ring back to 105/140, Guard takes a friend within 150 (drops past 200), so it fires about a third as often; boss
+last-blow shot frames the whole body; small blows no glint; one shadow rule (at most 1.3x body; ogre -13%, skeletons and
+slimes ~-17%, props up to -30%; `?shadowfit=0`); bow skeleton grip; winner screen `&win=crown|laurel|banner|old`
+(crown default); music 6 dB down; death sound without the yell (candidates in the deck). New files js/shadowfit.js, js/wincard.js.
+Lane calm23 merged (0.65.0): `?fxlayer=under` draws blasts, impacts, novas, rings, hit stars, death puffs and burst
+particles under the fighters; `?fxo=soft|none` effect outlines. The lead's pick: under + soft, off until the designer picks.
