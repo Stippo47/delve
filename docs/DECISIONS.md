@@ -1796,3 +1796,9 @@ The lead: `?fxa=0.5` (any 0 to 1) draws effects see-through: ability zones, floo
 Designer, on the films, word for word: "Effects as in explosions, particle effects from statuses, snow trails from the ice spike etc. not everything. Projectiles and slashes should probably stay visible as well as rays and lightning. 
 That orange thing was a a fire puddle from fire mage..."
 The lead: lane fxa22 narrows ?fxa= to explosions/bursts, particles (status particles, sparks, dust), and trails; projectiles, slashes, rays, lightning stay solid.
+
+Designer, on the narrowed films, word for word: "It looks busy but the transparency doesn't fix it. Actually looks quite bad at low transparency."
+The lead: see-through is dropped as the answer; `?fxa=` stays in the code as an unused switch (off, drawing unchanged).
+The real problem is busyness, so lane calm22 studies less clutter instead of fainter clutter: fewer particles, shorter
+and smaller bursts and trails, a cap on how many effects play at once, and big looks kept for big moves. Same fight,
+same moments as the fxa22 films, so the before is the 100% film.
