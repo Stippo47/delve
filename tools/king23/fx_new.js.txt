@@ -1,0 +1,105 @@
+// (round 23, lane king23; the designer: "The slash area should match the animation.") The cleave's smear: the path of
+// his sword's point, drawn over exactly the cone that strikes, from the side the sword starts on, growing with the
+// blade (the same timing as his pose: boss-king.js cuts) and trailing away behind it.
+BFX.kingCut = {
+  air(ctx, f, k) {
+    const age = k * f.max, s = (age - 0) / f.len, h = f.arc / 2, from = f.a - f.dir * h, to = f.a + f.dir * h;
+    const e = s >= 1 ? 1 : s <= 0 ? 0 : s * s * (3 - 2 * s), b = from - f.dir * f.back * (1 - Math.min(1, Math.max(0, s) * 3)) + (to + f.dir * f.over - from) * e;
+    const P = clamp((b - from) / (to - from), 0, 1), T = Math.min(P, sm(k01((s - 0.3) / 1.4)));
+    if (P - T < 0.01) return;
+    const fade = 1 - sm(k01((s - 1.2) / 1.2));
+    slashBand(ctx, f.x, f.y, f.r * 0.96, from + (to - from) * T, from + (to - from) * P, 40 * (0.6 + 0.4 * fade), '#EDE4CD', '#FFFFFF', true);
+    if (s > 0.9) dustPuffs(ctx, f.x + Math.cos(to) * f.r * 0.8, f.y + Math.sin(to) * f.r * 0.8, 30, k01((s - 0.9) / 1.6), 7, 5);
+  },
+};
+// The slam: the point of the sword hits the floor; a burst of cracks and grit and soul light where it went in.
+BFX.kingSlam = {
+  ground(ctx, f, k) { quake(ctx, f.x, f.y, 60, k, Math.round(f.x));
+    ctx.save(); ctx.globalAlpha *= 1 - sm(k01((k - 0.5) / 0.5)); ctx.strokeStyle = 'rgba(43,34,48,0.75)'; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    for (let i = 0; i < 7; i++) { const a = f.a + (i / 7) * TAU + hash(i, 3), L = (22 + 18 * hash(i, 8)) * easeOut(k01(k / 0.15)); ctx.beginPath(); ctx.moveTo(f.x, f.y);
+      ctx.lineTo(f.x + Math.cos(a + 0.2) * L * 0.5, f.y + Math.sin(a + 0.2) * L * 0.5); ctx.lineTo(f.x + Math.cos(a) * L, f.y + Math.sin(a) * L); ctx.stroke(); }
+    ctx.restore(); },
+  air(ctx, f, k) { if (k < 0.35) glow(ctx, f.x, f.y, 70, SOUL[1], 0.7 * (1 - k / 0.35)); dustPuffs(ctx, f.x, f.y, 44, k, 11, 8, '#C9BBA2'); },
+};
+// A crack of soul light splitting the floor: from the sword's point to the row's start (while the first hand waits),
+// then along the row, reaching each spot as its hand comes up, and on to the large hand at the end.
+BFX.kingRun = {
+  ground(ctx, f, k) {
+    const age = k * f.max; if (age < f.t1) return;
+    const ca = Math.cos(f.a), sa = Math.sin(f.a), x1 = f.x + ca * f.d0, y1 = f.y + sa * f.d0, x2 = f.x + ca * f.d1, y2 = f.y + sa * f.d1;
+    const L0 = Math.hypot(x1 - f.sx, y1 - f.sy), L1 = f.d1 - f.d0;
+    const head = age < f.t2 ? L0 * (age - f.t1) / (f.t2 - f.t1) : L0 + Math.min(L1, (age - f.t2) / f.step);
+    const fade = 1 - sm(k01((age - (f.max - 0.45)) / 0.45));
+    const at = (d) => d <= L0 ? [f.sx + (x1 - f.sx) * d / Math.max(1, L0), f.sy + (y1 - f.sy) * d / Math.max(1, L0)] : [x1 + (x2 - x1) * (d - L0) / Math.max(1, L1), y1 + (y2 - y1) * (d - L0) / Math.max(1, L1)];
+    // the crack: a jagged dark line, a little to each side of the way
+    ctx.save(); ctx.globalAlpha *= fade; ctx.strokeStyle = 'rgba(43,34,48,0.7)'; ctx.lineWidth = 3.2; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.beginPath();
+    for (let d = 0, i = 0; d <= head; d += 12, i++) { const [x, y] = at(Math.min(d, head)), j = (hash(i, f.seed || 3) - 0.5) * 9; ctx.lineTo(x - sa * j, y + ca * j); }
+    ctx.stroke(); ctx.restore();
+    // the soul light in it, brightest at the head
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    for (let d = 0; d < head; d += 18) { const q = 1 - clamp((head - d) / 160, 0, 1); if (q <= 0) continue;
+      const [x, y] = at(d), r = 14 + 6 * q, g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(159,228,255,${0.45 * q * fade})`); g.addColorStop(1, 'rgba(159,228,255,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); }
+    ctx.restore();
+  },
+};
+// (round 23, lane king23; the designer: "Don't love the hands. Should have large hands at the end"; the lead: from far
+// away the small ones read as posts.) A skeletal hand coming up out of the floor, drawn like the small skeletons' claws
+// (one outline, bone shading): mostly hand, little arm: a wide palm and four long jointed fingers spread open, a thumb;
+// open: 0..1 how wide; curl: 0..1 the fingers clutching shut. In its own frame: the wrist at the floor (0, 0), up -y.
+function boneHand(F, ctx, open, curl, seed) {
+  const bone = () => lin(ctx, -10, -30, 10, 0, BONE[0], BONE[2]);
+  F.shape(() => capsule(ctx, -3.4, 2, 3.1, -2.6, -9, 2.7), () => lin(ctx, -4, 0, 0, -9, BONE[1], BONE[2]));
+  F.shape(() => capsule(ctx, 3.2, 2, 2.8, 2.6, -9, 2.5), () => lin(ctx, 0, 0, 4, -9, BONE[1], BONE[2]));
+  F.shape(() => rrect(ctx, -8.5, -22, 17, 14, 5.5), bone); // the palm
+  for (let i = 0; i < 4; i++) {
+    const bx = -6.3 + i * 4.2, th = (i - 1.5) * (0.16 + 0.24 * open) + (hash(seed, i) - 0.5) * 0.12, l1 = i === 0 || i === 3 ? 7.5 : 9, l2 = i === 0 || i === 3 ? 6 : 7;
+    const side = i < 2 ? -1 : 1, c1 = th + side * -0.5 * curl, c2 = c1 + side * -1.9 * curl; // clutching: each finger bends in over the palm
+    const jx = bx + Math.sin(c1) * l1, jy = -21 - Math.cos(c1) * l1, tx = jx + Math.sin(c2) * l2, ty = jy - Math.cos(c2) * l2;
+    F.shape(() => capsule(ctx, bx, -21, 2.2, jx, jy, 2), bone);
+    F.shape(() => capsule(ctx, jx, jy, 2, tx, ty, 1.3), bone);
+    F.detail(() => { ctx.fillStyle = 'rgba(185,164,122,0.9)'; ctx.beginPath(); ctx.arc(jx, jy, 1.2, 0, TAU); ctx.fill(); });
+  }
+  const ta = -1.0 - 0.3 * open + 1.3 * curl; // the thumb
+  F.shape(() => capsule(ctx, -7.5, -13, 2.4, -7.5 + Math.sin(ta) * 7, -13 - Math.cos(ta) * 7, 1.6), bone);
+  F.detail(() => { ctx.fillStyle = 'rgba(74,50,32,0.18)'; ctx.fillRect(2, -22, 6.5, 14); ctx.fillStyle = 'rgba(255,255,255,0.35)'; ell(ctx, -3.5, -17, 3, 3.5); ctx.fill(); });
+}
+// a hand in the room: at (x, y), size sc, risen rise (0: under the floor, 1: up), clipped at the floor
+function handAt(ctx, x, y, sc, rise, open, curl, seed, lean, alpha = 1) {
+  if (rise <= 0.01) return;
+  ctx.save(); ctx.globalAlpha *= alpha;
+  upright(ctx, x, y + 3, () => {
+    ctx.beginPath(); ctx.rect(-60 * sc, -80 * sc, 120 * sc, 80 * sc + 1); ctx.clip(); // only what is above the floor
+    ctx.rotate(lean); ctx.translate(0, (1 - rise) * 36 * sc);
+    figure(ctx, { ol: OL / sc }, (F) => F.at(0, 0, 0, () => boneHand(F, ctx, open, curl, seed), sc));
+  });
+  ctx.restore();
+}
+// The small hands: up through a crack in the floor, fingers spread, they clutch at whoever stood there and sink.
+BFX.kingHand = {
+  ground(ctx, f, k) { const a = 1 - sm(k01((k - 0.6) / 0.4)); shade(ctx, f.x, f.y + 2, 20, 11, 0.55 * a); if (k < 0.4) glow(ctx, f.x, f.y, 32, SOUL[1], 0.35 * (1 - k / 0.4)); },
+  low(ctx, f, k) {
+    const age = k * f.max, rise = age < 0.12 ? easeOut(age / 0.12) : 1 - sm(k01((age - 0.42) / 0.3)), curl = sm(k01((age - 0.14) / 0.12)) * 0.85, h = hash(f.seed, 3);
+    handAt(ctx, f.x, f.y, 1.35, rise, 1 - 0.3 * curl, curl, f.seed, (h - 0.5) * 0.4);
+    if (age < 0.3) dustPuffs(ctx, f.x, f.y + 3, 16, age / 0.3, f.seed, 3, '#C9BBA2');
+  },
+};
+// The large hand at a row's end: it bursts up open as the crack reaches it, then snaps shut on whoever stands there and
+// holds them (drawn over them while it holds), then sinks back into the floor.
+BFX.kingBigHand = {
+  ground(ctx, f, k) {
+    const age = k * f.max, t = age - f.at; if (t < -0.05) return;
+    const end = f.grab + f.hold - f.at, a = 1 - sm(k01((t - end - 0.2) / 0.4));
+    shade(ctx, f.x, f.y + 4, 46, 24, 0.6 * a);
+    if (t > 0 && t < 0.5) quake(ctx, f.x, f.y, 62, t / 0.5, f.seed);
+    if (t < 0.35) glow(ctx, f.x, f.y, 70, SOUL[1], 0.5 * (1 - k01(t / 0.35)));
+  },
+  low(ctx, f, k) { const P = bigHand(f, k); if (P && !P.shut) handAt(ctx, f.x, f.y, 3.1, P.rise, P.open, P.curl, f.seed, P.lean); },
+  air(ctx, f, k) { const P = bigHand(f, k); if (P && P.shut) handAt(ctx, f.x, f.y, 3.1, P.rise, P.open, P.curl, f.seed, P.lean);
+    if (P && P.t < 0.3) dustPuffs(ctx, f.x, f.y + 4, 40, P.t / 0.3, f.seed, 6, '#C9BBA2'); },
+};
+function bigHand(f, k) {
+  const age = k * f.max, t = age - f.at, g = f.grab - f.at, end = g + f.hold; if (t < 0) return null;
+  const rise = t < g ? easeOut(k01(t / (g * 0.8))) : 1 - sm(k01((t - end) / 0.4));
+  const curl = sm(k01((t - g + 0.02) / 0.08)), tremble = t > g && t < end ? Math.sin(age * 40) * 0.03 : Math.sin(age * 22) * 0.02 * (1 - curl);
+  return { t, rise, open: 1 - 0.2 * curl, curl: curl * 0.95, lean: tremble + (hash(f.seed, 1) - 0.5) * 0.2, shut: t >= g - 0.02 };
+}

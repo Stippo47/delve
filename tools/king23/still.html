@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- Lane king23: the Bone King drawn alone at full size, for stills of his head options (?kinghead=a|b|c), beside a small
+     skeleton (art/enemies/rattler.svg) at the same scale for its style. Opened by tools/king23/still.mjs. -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#9FA3B0}canvas{display:block}</style></head>
+<body><canvas id="c" width="900" height="760"></canvas>
+<script type="module">
+import { drawKing } from '../../js/boss-king-fx.js';
+const q = new URLSearchParams(location.search), Z = +(q.get('z') || 3), facing = +(q.get('f') ?? Math.PI / 2), rat = q.get('rat') !== '0';
+const c = document.getElementById('c'), ctx = c.getContext('2d');
+// the crypt floor's stones, roughly
+ctx.fillStyle = '#B9BCC6'; ctx.fillRect(0, 0, c.width, c.height);
+ctx.strokeStyle = 'rgba(80,84,100,0.25)'; ctx.lineWidth = 3;
+for (let y = 0; y < c.height; y += 60) for (let x = (y / 60) % 2 ? -50 : 0; x < c.width; x += 100) ctx.strokeRect(x + 2, y + 2, 96, 56);
+const p = { swx: 176, swy: 130, swA: Math.PI / 2 - 0.12, swL: 1, swOver: 0, lhx: 26, lhy: 128, up: 0, crouch: 0, lean: 0, twist: 0, head: 0, jaw: 0.15, glow: 0.8, spin: 0, yaw: 0, walk: 0, mov: 0, look: 0, capeX: 0, capeY: 0, souls: 2 };
+const u = { x: rat ? 330 : 450, y: 370, facing, r: 56, hp: 1, maxHp: 1, def: {}, st: {}, hitT: 0, invulnT: 0, k: { p, st: 'idle' } };
+// the lantern where it hangs at rest (as the fight's spring would settle it)
+const A = facing - Math.PI / 2, S = 0.76, lx = (26 - 14 - 100) * S, ly = (128 + 2 - 100) * S;
+u.k.lamp = { x: u.x + lx * Math.cos(A) - ly * Math.sin(A), y: u.y + 18 + lx * Math.sin(A) + ly * Math.cos(A), vx: 0, vy: 0 }; u.k.lampHand = { ...u.k.lamp };
+const w = { time: 0.6, units: [u], mood: null };
+ctx.save(); ctx.translate(u.x, u.y); ctx.scale(Z, Z); ctx.translate(-u.x, -u.y);
+// his shadow, as the game puts one under a unit
+ctx.fillStyle = 'rgba(43,34,48,0.22)'; ctx.beginPath(); ctx.ellipse(u.x, u.y + 8, 52, 40, 0, 0, Math.PI * 2); ctx.fill();
+drawKing(ctx, u, w);
+ctx.restore();
+if (rat) { const im = new Image(); im.onload = () => { const s = Z * 0.445; /* (a rattler: vr 24 drawn as a 220 box of 98) */ ctx.save(); ctx.translate(760, 370); ctx.rotate(facing - Math.PI / 2); ctx.drawImage(im, -110 * s, -110 * s, 220 * s, 220 * s); ctx.restore(); window.READY = true; }; im.src = '../../art/enemies/rattler.svg'; }
+else window.READY = true;
+</script></body></html>

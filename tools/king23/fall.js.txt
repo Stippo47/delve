@@ -1,0 +1,65 @@
+// (round 23, lane king23; the designer on his fall: "Doesnt look great".) He falls in one short piece, like the other
+// bosses (drawn as himself, darkening as he goes, then faded out): struck, he rears back and the lights in his skull
+// gutter out; his soul leaves the skull as a wisp of blue fire; the lantern drops and goes out, the sword slips from his
+// claw and clatters flat; he sinks to his knees, head bowed, and comes apart into a heap of bones under his cape, the
+// crown rolling off; the heap darkens and fades.
+const FALL = { rear: 0.22, kneel: 0.75, apart: 1.05, fade0: 2.1, fade1: 2.9 };
+function fallPose(f, age) {
+  const p = { ...(f.p || {}), mov: 0, walk: 0, capeX: 0, capeY: 0, yaw: 0, spin: 0, up: 0, swOver: 0 };
+  const r = sm(k01(age / FALL.rear)) * (1 - sm(k01((age - FALL.rear) / 0.25))), kn = sm(k01((age - FALL.rear) / (FALL.kneel - FALL.rear)));
+  const mix = (key, v, q) => { p[key] = (p[key] ?? 0) + (v - (p[key] ?? 0)) * q; };
+  mix('lean', -12, r); mix('head', 0.5, r); mix('jaw', 0.9, r);
+  mix('crouch', 1.15, kn); mix('lean', 14, kn); mix('head', -0.75, kn); mix('jaw', 0.35, kn); mix('twist', 0, kn);
+  mix('swx', 160, kn); mix('swy', 142, kn); mix('lhx', 38, kn); mix('lhy', 140, kn); mix('look', 0, kn);
+  p.glow = age < 0.35 ? (0.9 - age * 2.4) * (0.6 + 0.4 * Math.sin(age * 70)) : 0; // the lights gutter out
+  return p;
+}
+const heapAt = (f, x, y) => { const ca = f.a - Math.PI / 2, c = Math.cos(ca), s = Math.sin(ca); return [f.x + x * c - y * s, f.y + x * s + y * c]; };
+BFX.kingFall = {
+  low(ctx, f, k, w) {
+    const age = k * f.max, apart = sm(k01((age - FALL.kneel) / (FALL.apart - FALL.kneel))), gone = sm(k01((age - FALL.fade0) / (FALL.fade1 - FALL.fade0)));
+    const dark = deadWash([['#3A3441', 0.35 * sm(k01((age - 0.3) / 0.8))]]), ca = f.a - Math.PI / 2, A = 1 - gone;
+    if (A <= 0.01) return;
+    // the heap: the cape fallen flat, bones in a pile under the skull, the pauldrons, the crown rolled off
+    if (apart > 0) {
+      ctx.save(); ctx.globalAlpha *= A * apart;
+      ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(ca); ctx.scale(S, S); ctx.translate(-100, -100);
+      figure(ctx, { wash: dark, ol: OL / S }, (F) => {
+        F.shape(() => capePath(ctx, { capeX: 0, capeY: -14, crouch: 1.4 }, 0, 0), () => lin(ctx, 20, 0, 180, 40, CAPE[0], CAPE[1]));
+        for (let i = 0; i < 7; i++) { const b = hash(i, 4) * TAU, d = (8 + 26 * hash(i, 2)) * (0.5 + 0.5 * apart), x = 100 + Math.cos(b) * d * 1.3, y = 104 + Math.sin(b) * d * 0.8, r = hash(i, 9) * Math.PI;
+          F.at(x, y, r, () => { F.shape(() => capsule(ctx, -16, 0, 5, 16, 0, 5), () => lin(ctx, -16, -5, 16, 5, BONE[0], BONE[2])); for (const e of [-1, 1]) F.shape(() => circ(ctx, e * 16, 0, 6.5), BONE[1]); }); }
+        for (const sd of [-1, 1]) F.at(100 + sd * (40 + 12 * apart), 96 + 8 * apart, sd * 0.6 * apart, () => F.at(sd < 0 ? -45 : -155, -93, 0, () => F.shape(() => run(ctx, sd < 0 ? PAUL_L : PAUL_R), () => lin(ctx, 14, 64, 186, 122, IRON[0], IRON[1]))));
+        F.at(100, 108 + 6 * apart, 0.35 * apart, () => F.at(-100, -92, 0, () => skullHead(F, ctx, 0.5, 0, 0, HEAD, true)), 0.9);
+      });
+      ctx.restore();
+      // the crown, rolled off the skull
+      const roll = easeOut(k01((age - FALL.kneel - 0.05) / 0.6)), [cx, cy] = heapAt(f, -10 - 44 * roll, 30 + 26 * roll);
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(ca + 0.3 + roll * 4.2); ctx.scale(S * 0.8, S * 0.8); ctx.translate(-100, -40);
+      figure(ctx, { wash: dark, ol: OL / (S * 0.8) }, (F) => { F.shape(() => run(ctx, CROWN), () => lin(ctx, 60, 10, 140, 58, GOLD[0], GOLD[1])); F.shape(() => run(ctx, BAND), () => lin(ctx, 60, 50, 140, 68, GOLD_D[0], GOLD_D[1]), { seam: false }); });
+      ctx.restore();
+      ctx.restore();
+    }
+    // himself: rearing back, then down on his knees; coming apart into the heap
+    if (apart < 1 && f.p) {
+      const p = fallPose(f, age), sc = S * (1 - 0.18 * apart);
+      ctx.save(); ctx.globalAlpha *= 1 - apart; ctx.translate(f.x, f.y); ctx.rotate(ca); ctx.scale(sc, sc); ctx.translate(-100, -100);
+      body(ctx, { p: { ...p, swx: 9999 }, T: 0, wash: dark, alpha: 1, crown: false, awake: false, glow: p.glow, out: age > 0.35, noSword: true, crownOn: age < FALL.kneel + 0.05 });
+      ctx.restore();
+    }
+    // the sword: slips from his claw and falls flat with a clang
+    if (f.sw) { const q = easeOut(k01((age - 0.28) / 0.22)), x = f.sw.x + (f.sw2.x - f.sw.x) * q, y = f.sw.y + (f.sw2.y - f.sw.y) * q, a = f.sw.a + (f.sw2.a - f.sw.a) * q;
+      ctx.save(); ctx.globalAlpha *= A; ctx.translate(x, y); ctx.rotate(a); ctx.scale(S, S); figure(ctx, { wash: dark, ol: OL / S }, (F) => sword(F, ctx, 1, false, 0)); ctx.restore();
+      if (age > 0.5 && age < 1.1) dustPuffs(ctx, f.sw2.mx, f.sw2.my, 26, (age - 0.5) / 0.6, 9, 5, '#C9BBA2'); }
+    // the lantern, dropped on its side, its light going out
+    if (f.lamp) { const fall = easeOut(k01((age - 0.2) / 0.3)), lit = 1 - sm(k01((age - 0.2) / 1.0));
+      ctx.save(); ctx.globalAlpha *= A; ctx.translate(f.lamp.x, f.lamp.y); ctx.rotate(Math.PI / 2 * fall); ctx.scale(S, S); figure(ctx, { wash: lit < 0.5 ? dark : [], ol: OL / S }, (F) => lantern(F, ctx, lit)); ctx.restore();
+      if (lit > 0.01) glow(ctx, f.lamp.x, f.lamp.y, 60 * lit + 10, SOUL[1], 0.5 * lit); }
+  },
+  air(ctx, f, k) {
+    const age = k * f.max;
+    // his soul leaving the skull: a wisp of blue fire rising and thinning
+    if (age > 0.25 && age < 1.35) { const q = (age - 0.25) / 1.1, [ux, uy] = up(), [hx, hy] = heapAt(f, 0, 14), x = hx + ux * 70 * easeOut(q) + Math.sin(q * 9) * 5, y = hy + uy * 70 * easeOut(q);
+      ctx.save(); ctx.globalAlpha *= 1 - sm(k01((q - 0.5) / 0.5)); glow(ctx, x, y, 40, SOUL[1], 0.6); upright(ctx, x, y, () => flame(ctx, 0, 0, 16 * (1 - 0.4 * q), SOUL[1], SOUL[2])); ctx.restore(); }
+    if (age > FALL.kneel && age < FALL.kneel + 0.6) dustPuffs(ctx, f.x, f.y, 62, (age - FALL.kneel) / 0.6, 3, 9, '#E6DCC4');
+  },
+};
