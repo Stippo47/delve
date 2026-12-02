@@ -18,9 +18,10 @@
 import { setFxInk } from './util.js';
 
 const q = (() => { try { return new URLSearchParams(location.search); } catch { return null; } })();
-// (round 23 follow-up, 0.66.0) on by default: effects drawn under the fighters, and no outline on effects, except the
-// things on the floor (staticInk below). ?fxo=soft for the thin outline, ?fxo=old and ?fxlayer=over for how it was.
-export const FXO = (() => { const v = q && q.get('fxo'); return v === 'old' ? '' : v === 'soft' ? 'soft' : 'none'; })();
+// (round 23 follow-up, 0.66.0) on by default: effects drawn under the fighters. (0.67.0) The designer: "Soft outline on
+// all other things like particle effects. Not no outline": effects take the soft outline by default, except the things on
+// the floor (staticInk, full outline) and noInk's pieces (none). ?fxo=none, ?fxo=old and ?fxlayer=over to compare.
+export const FXO = (() => { const v = q && q.get('fxo'); return v === 'old' ? '' : v === 'none' ? 'none' : 'soft'; })();
 export const FXUNDER = !(q && q.get('fxlayer') === 'over');
 
 // an effect's outline while it draws (fade: it is an effect); cheap: two assignments

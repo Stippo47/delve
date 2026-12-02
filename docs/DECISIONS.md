@@ -1859,3 +1859,6 @@ Rulings (lead):
 - Lightning bolts, shots, slashes and rays keep their outline (not named; round 22 kept them solid).
 - Switches: `?fxo=soft` thin outline on effects instead; `?fxo=old` and `?fxlayer=over` for how it was. js/fxo.js staticInk / noInk.
 - Films: docs/clips/fxo24/none(-close).mp4 and soft(-close).mp4.
+- 0.67.0, the designer: "Soft outline on all other things like particle effects. Not no outline". Effects now take the
+  soft outline (thinner, a darker shade of their own colour) by default; floor patches keep the full outline; shock
+  crackle, speed lines and hit stars stay without. `?fxo=none` for no outline. Film: docs/clips/fxo24/soft-close.mp4.
