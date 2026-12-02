@@ -1,0 +1,914 @@
+{
+  "title": "Axes: a pool of them (round 24)",
+  "topic": "art",
+  "stack": "r24-assets",
+  "priority": 2,
+  "cards": [
+    {
+      "id": "report",
+      "kind": "report",
+      "rarity": "epic",
+      "title": "Axes: the pool so far",
+      "text": "About 70 axes in 18 kinds, all drawn by one maker from parts, so any mix works. Each held by the plain person.",
+      "why": "Kinds lifted from today's art first (the Werewolf's hatchet, the Axe Bandit's bearded axe, the Brute's battle axe, the Orc's cleaver, the Digger's two-hand hold), then grown: grade, material, wear, decoration and a school's touch.",
+      "details": "Every picture: the axe alone, large; the plain person holding it; and the same at game size, four ways round, on grass and on dark.\n\nGrades change a shape, never only a colour: crude (lumpy, tied to a bent stick), plain, good (longer horns, straps and a capped foot), fine (sweeping horns, a back spike, a wrapped grip), legendary (long horns, a hole through the blade, spikes top and foot, a set stone).\n\nSchool touches are effects on the head (flames, rime, sparks, blood, smoke, ooze, a glow), each with the soft effect outline, not the heavy one.\n\nTwo-handers (great, Dane, executioner's, pickaxe) are held across the front, the right hand at the shoulder and the left on the haft, like the Digger's spade.\n\nOpen: the effects need one small change in the game so the heavy outline skips them; and on the widest body a two-hander's head sits partly under the chin."
+    },
+    {
+      "id": "hatchet",
+      "kind": "board",
+      "rarity": "rare",
+      "title": "Hatchets",
+      "text": "5 axes. Tick the ones that read right; say which feel off.",
+      "why": "The Werewolf's hatchet, lifted as it is, then graded. A short haft and a small rounded head.",
+      "pick": [
+        "hatchet-crude",
+        "hatchet-good"
+      ],
+      "items": [
+        {
+          "id": "hatchet-crude",
+          "label": "Crude hatchet",
+          "image": "../../../docs/clips/a24-axes/hatchet-crude.png",
+          "text": "Lumpy head tied to a bent stick."
+        },
+        {
+          "id": "hatchet",
+          "label": "Hatchet",
+          "image": "../../../docs/clips/a24-axes/hatchet.png",
+          "text": "The Werewolf's hatchet, as today."
+        },
+        {
+          "id": "hatchet-good",
+          "label": "Good hatchet",
+          "image": "../../../docs/clips/a24-axes/hatchet-good.png",
+          "text": "Longer horns, straps down the haft, a capped foot."
+        },
+        {
+          "id": "hatchet-bronze",
+          "label": "Fine bronze hatchet",
+          "image": "../../../docs/clips/a24-axes/hatchet-bronze.png",
+          "text": "Cast bronze with a raised rib; a back spike."
+        },
+        {
+          "id": "hatchet-old",
+          "label": "Old rusty hatchet",
+          "image": "../../../docs/clips/a24-axes/hatchet-old.png",
+          "text": "Rust eating in from a chipped edge."
+        }
+      ]
+    },
+    {
+      "id": "woodaxe",
+      "kind": "board",
+      "rarity": "rare",
+      "title": "Wood axes",
+      "text": "4 axes. Tick the ones that read right; say which feel off.",
+      "why": "The woodcutter's axe: longer haft, a narrow wedge and a heavy square back. A peasant's first axe.",
+      "pick": [
+        "woodaxe",
+        "woodaxe-worn"
+      ],
+      "items": [
+        {
+          "id": "woodaxe-crude",
+          "label": "Crude wood axe",
+          "image": "../../../docs/clips/a24-axes/woodaxe-crude.png",
+          "text": "A rough wedge tied on."
+        },
+        {
+          "id": "woodaxe",
+          "label": "Wood axe",
+          "image": "../../../docs/clips/a24-axes/woodaxe.png",
+          "text": "Narrow wedge, heavy square back."
+        },
+        {
+          "id": "woodaxe-worn",
+          "label": "Worn wood axe",
+          "image": "../../../docs/clips/a24-axes/woodaxe-worn.png",
+          "text": "Years of use: a nicked edge, a wrapped haft."
+        },
+        {
+          "id": "woodaxe-fine",
+          "label": "Fine wood axe",
+          "image": "../../../docs/clips/a24-axes/woodaxe-fine.png",
+          "text": "Sharper horns, the back drawn out to a spike."
+        }
+      ]
+    },
+    {
+      "id": "stone",
+      "kind": "board",
+      "rarity": "rare",
+      "title": "Stone axes",
+      "text": "7 axes. Tick the ones that read right; say which feel off.",
+      "why": "The oldest axes: a knapped hand axe with no haft, and stone heads pushed through a thick haft and tied.",
+      "pick": [
+        "handaxe",
+        "stoneaxe-obsidian"
+      ],
+      "items": [
+        {
+          "id": "handaxe-crude",
+          "label": "Rough hand axe",
+          "image": "../../../docs/clips/a24-axes/handaxe-crude.png",
+          "text": "A chunk of stone, no haft."
+        },
+        {
+          "id": "handaxe",
+          "label": "Flint hand axe",
+          "image": "../../../docs/clips/a24-axes/handaxe.png",
+          "text": "Knapped flint, flake scars round the point."
+        },
+        {
+          "id": "handaxe-obsidian",
+          "label": "Obsidian hand axe",
+          "image": "../../../docs/clips/a24-axes/handaxe-obsidian.png",
+          "text": "Black glass, a wrapped grip."
+        },
+        {
+          "id": "stoneaxe-crude",
+          "label": "Crude stone axe",
+          "image": "../../../docs/clips/a24-axes/stoneaxe-crude.png",
+          "text": "A stone pushed through a bent club."
+        },
+        {
+          "id": "stoneaxe",
+          "label": "Stone axe",
+          "image": "../../../docs/clips/a24-axes/stoneaxe.png",
+          "text": "Ground stone through a thick haft, tied twice."
+        },
+        {
+          "id": "stoneaxe-flint",
+          "label": "Flint axe with feathers",
+          "image": "../../../docs/clips/a24-axes/stoneaxe-flint.png",
+          "text": "Knapped flint, feathers under the head."
+        },
+        {
+          "id": "stoneaxe-obsidian",
+          "label": "Obsidian axe",
+          "image": "../../../docs/clips/a24-axes/stoneaxe-obsidian.png",
+          "text": "Black glass head, a wrapped grip."
+        }
+      ]
+    },
+    {
+      "id": "throwing",
+      "kind": "board",
+      "rarity": "rare",
+      "title": "Throwing axes",
+      "text": "4 axes. Tick the ones that read right; say which feel off.",
+      "why": "A short haft and a head swept up to a point (the francisca). Small and light: thrown, then picked up.",
+      "pick": [
+        "throwing",
+        "throwing-storm"
+      ],
+      "items": [
+        {
+          "id": "throwing",
+          "label": "Throwing axe",
+          "image": "../../../docs/clips/a24-axes/throwing.png",
+          "text": "Head swept up, no beard."
+        },
+        {
+          "id": "throwing-good",
+          "label": "Good throwing axe",
+          "image": "../../../docs/clips/a24-axes/throwing-good.png",
+          "text": "Longer sweep, straps, a capped foot."
+        },
+        {
+          "id": "throwing-bronze",
+          "label": "Engraved bronze throwing axe",
+          "image": "../../../docs/clips/a24-axes/throwing-bronze.png",
+          "text": "Cast bronze, a cut border and scroll."
+        },
+        {
+          "id": "throwing-storm",
+          "label": "Storm throwing axe",
+          "image": "../../../docs/clips/a24-axes/throwing-storm.png",
+          "text": "Sparks arc off the edge."
+        }
+      ]
+    },
+    {
+      "id": "tomahawk",
+      "kind": "board",
+      "rarity": "rare",
+      "title": "Tomahawks",
+      "text": "4 axes. Tick the ones that read right; say which feel off.",
+      "why": "A thin haft, a small narrow head and a pipe bowl behind, feathers hanging under the head.",
+      "pick": [
+        "tomahawk",
+        "tomahawk-fine"
+      ],
+      "items": [
+        {
+          "id": "tomahawk-stone",
+          "label": "Stone tomahawk",
+          "image": "../../../docs/clips/a24-axes/tomahawk-stone.png",
+          "text": "A stone head tied on, feathers."
+        },
+        {
+          "id": "tomahawk",
+          "label": "Tomahawk",
+          "image": "../../../docs/clips/a24-axes/tomahawk.png",
+          "text": "Narrow head, pipe bowl, feathers."
+        },
+        {
+          "id": "tomahawk-copper",
+          "label": "Copper tomahawk",
+          "image": "../../../docs/clips/a24-axes/tomahawk-copper.png",
+          "text": "Cast copper, straps down the haft."
+        },
+        {
+          "id": "tomahawk-fine",
+          "label": "Inlaid tomahawk",
+          "image": "../../../docs/clips/a24-axes/tomahawk-fine.png",
+          "text": "A gold wire wave, a wrapped grip."
+        }
+      ]
+    },
+    {
+      "id": "cleaver",
+      "kind": "board",
+      "rarity": "rare",
+      "title": "Cleavers",
+      "text": "4 axes. Tick the ones that read right; say which feel off.",
+      "why": "The Orc's cleaver: a broad flat blade on a short handle. Butchers and brutes.",
+      "pick": [
+        "cleaver",
+        "cleaver-butcher"
+      ],
+      "items": [
+        {
+          "id": "cleaver-crude",
+          "label": "Crude cleaver",
+          "image": "../../../docs/clips/a24-axes/cleaver-crude.png",
+          "text": "A lumpy slab of iron."
+        },
+        {
+          "id": "cleaver",
+          "label": "Cleaver",
+          "image": "../../../docs/clips/a24-axes/cleaver.png",
+          "text": "The Orc's cleaver, as today."
+        },
+        {
+          "id": "cleaver-butcher",
+          "label": "Butcher's cleaver",
+          "image": "../../../docs/clips/a24-axes/cleaver-butcher.png",
+          "text": "Nicked and bloodied."
+        },
+        {
+          "id": "cleaver-fine",
+          "label": "Fine cleaver",
+          "image": "../../../docs/clips/a24-axes/cleaver-fine.png",
+          "text": "Bigger blade, a cut border."
+        }
+      ]
+    },
+    {
+      "id": "bearded",
+      "kind": "board",
+      "rarity": "rare",
+      "title": "Bearded axes",
+      "text": "5 axes. Tick the ones that read right; say which feel off.",
+      "why": "The Axe Bandit's axe: a long beard hooked down toward the hand. The ladder from crude to legendary.",
+      "pick": [
+        "bearded-good",
+        "bearded-legend"
+      ],
+      "items": [
+        {
+          "id": "bearded-crude",
+          "label": "Crude bearded axe",
+          "image": "../../../docs/clips/a24-axes/bearded-crude.png",
+          "text": "Lumpy, tied on, a bent haft."
+        },
+        {
+          "id": "bearded",
+          "label": "Bearded axe",
+          "image": "../../../docs/clips/a24-axes/bearded.png",
+          "text": "The Axe Bandit's axe, as today."
+        },
+        {
+          "id": "bearded-good",
+          "label": "Good bearded axe",
+          "image": "../../../docs/clips/a24-axes/bearded-good.png",
+          "text": "Longer beard, straps, a capped foot."
+        },
+        {
+          "id": "bearded-fine",
+          "label": "Runed bearded axe",
+          "image": "../../../docs/clips/a24-axes/bearded-fine.png",
+          "text": "Sweeping horns, a back spike, runes."
+        },
+        {
+          "id": "bearded-legend",
+          "label": "Frost-touched bearded axe",
+          "image": "../../../docs/clips/a24-axes/bearded-legend.png",
+          "text": "Long horns, a pierced blade, ice on the edge."
+        }
+      ]
+    },
+    {
+      "id": "battle",
+      "kind": "board",
+      "rarity": "rare",
+      "title": "Battle axes",
+      "text": "5 axes. Tick the ones that read right; say which feel off.",
+      "why": "The skeleton Brute's axe: a broad crescent and a spike behind. A soldier's axe.",
+      "pick": [
+        "battle-studded",
+        "battle-fire"
+      ],
+      "items": [
+        {
+          "id": "battle-crude",
+          "label": "Crude battle axe",
+          "image": "../../../docs/clips/a24-axes/battle-crude.png",
+          "text": "Lumpy crescent, tied on."
+        },
+        {
+          "id": "battle",
+          "label": "Battle axe",
+          "image": "../../../docs/clips/a24-axes/battle.png",
+          "text": "The Brute's axe, as today."
+        },
+        {
+          "id": "battle-black",
+          "label": "Black iron battle axe",
+          "image": "../../../docs/clips/a24-axes/battle-black.png",
+          "text": "Hammered black iron, straps."
+        },
+        {
+          "id": "battle-studded",
+          "label": "Studded battle axe",
+          "image": "../../../docs/clips/a24-axes/battle-studded.png",
+          "text": "Spikes behind, studs down the haft."
+        },
+        {
+          "id": "battle-fire",
+          "label": "Fire-touched battle axe",
+          "image": "../../../docs/clips/a24-axes/battle-fire.png",
+          "text": "Flames lick off a hot edge."
+        }
+      ]
+    },
+    {
+      "id": "double",
+      "kind": "board",
+      "rarity": "rare",
+      "title": "Double axes",
+      "text": "5 axes. Tick the ones that read right; say which feel off.",
+      "why": "Two matched blades, one each side of the haft.",
+      "pick": [
+        "double",
+        "double-holy"
+      ],
+      "items": [
+        {
+          "id": "double-broken",
+          "label": "Broken double axe",
+          "image": "../../../docs/clips/a24-axes/double-broken.png",
+          "text": "One blade snapped off half way."
+        },
+        {
+          "id": "double",
+          "label": "Double axe",
+          "image": "../../../docs/clips/a24-axes/double.png",
+          "text": "Two matched blades."
+        },
+        {
+          "id": "double-bronze",
+          "label": "Bronze double axe",
+          "image": "../../../docs/clips/a24-axes/double-bronze.png",
+          "text": "Cast bronze, a raised rib."
+        },
+        {
+          "id": "double-silver",
+          "label": "Engraved silver double axe",
+          "image": "../../../docs/clips/a24-axes/double-silver.png",
+          "text": "A spike on top, cut borders."
+        },
+        {
+          "id": "double-holy",
+          "label": "Holy double axe",
+          "image": "../../../docs/clips/a24-axes/double-holy.png",
+          "text": "Gold, glowing, little stars."
+        }
+      ]
+    },
+    {
+      "id": "hooked",
+      "kind": "board",
+      "rarity": "rare",
+      "title": "Hooked axes",
+      "text": "4 axes. Tick the ones that read right; say which feel off.",
+      "why": "The beard ends in a barb that curls back: it catches and drags (the creator plan's \"hooked\" head).",
+      "pick": [
+        "hooked",
+        "hooked-poison"
+      ],
+      "items": [
+        {
+          "id": "hooked",
+          "label": "Hooked axe",
+          "image": "../../../docs/clips/a24-axes/hooked.png",
+          "text": "A barb under the blade."
+        },
+        {
+          "id": "hooked-good",
+          "label": "Good hooked axe",
+          "image": "../../../docs/clips/a24-axes/hooked-good.png",
+          "text": "Longer barb, straps."
+        },
+        {
+          "id": "hooked-poison",
+          "label": "Poisoned hooked axe",
+          "image": "../../../docs/clips/a24-axes/hooked-poison.png",
+          "text": "Green ooze drips off the edge."
+        },
+        {
+          "id": "hooked-fine",
+          "label": "Fine black hooked axe",
+          "image": "../../../docs/clips/a24-axes/hooked-fine.png",
+          "text": "Black iron, a back spike."
+        }
+      ]
+    },
+    {
+      "id": "crescent",
+      "kind": "board",
+      "rarity": "rare",
+      "title": "Crescent axes",
+      "text": "4 axes. Tick the ones that read right; say which feel off.",
+      "why": "A half-moon blade whose points come back to the haft, open in the middle.",
+      "pick": [
+        "crescent",
+        "crescent-shadow"
+      ],
+      "items": [
+        {
+          "id": "crescent",
+          "label": "Crescent axe",
+          "image": "../../../docs/clips/a24-axes/crescent.png",
+          "text": "Half moon, open middle, a back spike."
+        },
+        {
+          "id": "crescent-bronze",
+          "label": "Bronze crescent axe",
+          "image": "../../../docs/clips/a24-axes/crescent-bronze.png",
+          "text": "Cast bronze, longer points."
+        },
+        {
+          "id": "crescent-silver",
+          "label": "Silver crescent axe",
+          "image": "../../../docs/clips/a24-axes/crescent-silver.png",
+          "text": "Silver, a cut border."
+        },
+        {
+          "id": "crescent-shadow",
+          "label": "Shadow crescent axe",
+          "image": "../../../docs/clips/a24-axes/crescent-shadow.png",
+          "text": "Black iron trailing dark smoke."
+        }
+      ]
+    },
+    {
+      "id": "picks",
+      "kind": "board",
+      "rarity": "rare",
+      "title": "Picks",
+      "text": "7 axes. Tick the ones that read right; say which feel off.",
+      "why": "Axes turned to points: the war pick (a beak and a hammer), the ice axe (toothed pick, adze, foot spike), the miner's pickaxe (two hands, the Digger's tool kit).",
+      "pick": [
+        "warpick",
+        "iceaxe"
+      ],
+      "items": [
+        {
+          "id": "warpick",
+          "label": "War pick",
+          "image": "../../../docs/clips/a24-axes/warpick.png",
+          "text": "A beak one side, a hammer the other."
+        },
+        {
+          "id": "warpick-fine",
+          "label": "Studded war pick",
+          "image": "../../../docs/clips/a24-axes/warpick-fine.png",
+          "text": "Black iron, studs, wrapped grip."
+        },
+        {
+          "id": "iceaxe",
+          "label": "Ice axe",
+          "image": "../../../docs/clips/a24-axes/iceaxe.png",
+          "text": "Toothed pick, flat adze, foot spike."
+        },
+        {
+          "id": "iceaxe-frost",
+          "label": "Frost ice axe",
+          "image": "../../../docs/clips/a24-axes/iceaxe-frost.png",
+          "text": "Rime and ice on the pick."
+        },
+        {
+          "id": "pickaxe-crude",
+          "label": "Crude pickaxe",
+          "image": "../../../docs/clips/a24-axes/pickaxe-crude.png",
+          "text": "Lumpy points, tied on."
+        },
+        {
+          "id": "pickaxe",
+          "label": "Pickaxe",
+          "image": "../../../docs/clips/a24-axes/pickaxe.png",
+          "text": "Two long points, two hands."
+        },
+        {
+          "id": "pickaxe-old",
+          "label": "Old rusty pickaxe",
+          "image": "../../../docs/clips/a24-axes/pickaxe-old.png",
+          "text": "Rust and chipped points."
+        }
+      ]
+    },
+    {
+      "id": "dane",
+      "kind": "board",
+      "rarity": "rare",
+      "title": "Dane axes",
+      "text": "4 axes. Tick the ones that read right; say which feel off.",
+      "why": "Two hands: a very long haft and a thin, wide crescent. Reach and sweep.",
+      "pick": [
+        "dane",
+        "dane-storm"
+      ],
+      "items": [
+        {
+          "id": "dane",
+          "label": "Dane axe",
+          "image": "../../../docs/clips/a24-axes/dane.png",
+          "text": "Long haft, thin wide crescent."
+        },
+        {
+          "id": "dane-good",
+          "label": "Good Dane axe",
+          "image": "../../../docs/clips/a24-axes/dane-good.png",
+          "text": "Wider horns, straps."
+        },
+        {
+          "id": "dane-runed",
+          "label": "Runed Dane axe",
+          "image": "../../../docs/clips/a24-axes/dane-runed.png",
+          "text": "Runes, a back spike, wrapped grip."
+        },
+        {
+          "id": "dane-storm",
+          "label": "Storm Dane axe",
+          "image": "../../../docs/clips/a24-axes/dane-storm.png",
+          "text": "Sparks arc off the edge."
+        }
+      ]
+    },
+    {
+      "id": "great",
+      "kind": "board",
+      "rarity": "rare",
+      "title": "Great axes",
+      "text": "5 axes. Tick the ones that read right; say which feel off.",
+      "why": "Two hands: two big moon blades and a spike on top. The Barbarian's axe.",
+      "pick": [
+        "great",
+        "great-fire"
+      ],
+      "items": [
+        {
+          "id": "great-crude",
+          "label": "Crude great axe",
+          "image": "../../../docs/clips/a24-axes/great-crude.png",
+          "text": "Lumpy blades, tied, a bent haft."
+        },
+        {
+          "id": "great",
+          "label": "Great axe",
+          "image": "../../../docs/clips/a24-axes/great.png",
+          "text": "Two moon blades, a top spike."
+        },
+        {
+          "id": "great-good",
+          "label": "Good great axe",
+          "image": "../../../docs/clips/a24-axes/great-good.png",
+          "text": "Longer horns, straps, a capped foot."
+        },
+        {
+          "id": "great-black",
+          "label": "Spiked black great axe",
+          "image": "../../../docs/clips/a24-axes/great-black.png",
+          "text": "Black iron, spikes, wrapped grip."
+        },
+        {
+          "id": "great-fire",
+          "label": "Fire-touched great axe",
+          "image": "../../../docs/clips/a24-axes/great-fire.png",
+          "text": "Flames on both edges."
+        }
+      ]
+    },
+    {
+      "id": "executioner",
+      "kind": "board",
+      "rarity": "rare",
+      "title": "Executioner's axes",
+      "text": "4 axes. Tick the ones that read right; say which feel off.",
+      "why": "Two hands: a heavy square blade with a straight edge and a hanging hole.",
+      "pick": [
+        "executioner",
+        "executioner-old"
+      ],
+      "items": [
+        {
+          "id": "executioner",
+          "label": "Executioner's axe",
+          "image": "../../../docs/clips/a24-axes/executioner.png",
+          "text": "Square blade, straight edge, a hole."
+        },
+        {
+          "id": "executioner-old",
+          "label": "Old executioner's axe",
+          "image": "../../../docs/clips/a24-axes/executioner-old.png",
+          "text": "Rusty, nicked and bloodied."
+        },
+        {
+          "id": "executioner-black",
+          "label": "Engraved black executioner's axe",
+          "image": "../../../docs/clips/a24-axes/executioner-black.png",
+          "text": "Black iron, cut border."
+        },
+        {
+          "id": "executioner-shadow",
+          "label": "Shadow executioner's axe",
+          "image": "../../../docs/clips/a24-axes/executioner-shadow.png",
+          "text": "Dark smoke trails off it."
+        }
+      ]
+    },
+    {
+      "id": "grade",
+      "kind": "board",
+      "rarity": "rare",
+      "title": "Grades, one shape a step",
+      "text": "One axe at each grade. Does each step read as a step up?",
+      "why": "The same bearded axe at each grade. Each step adds a shape you can see from above; colour never changes the grade.",
+      "items": [
+        {
+          "id": "grade-crude",
+          "label": "Crude",
+          "image": "../../../docs/clips/a24-axes/grade-crude.png",
+          "text": "lumpy head, a bent stick for a haft, tied on with cord"
+        },
+        {
+          "id": "grade-plain",
+          "label": "Plain",
+          "image": "../../../docs/clips/a24-axes/grade-plain.png",
+          "text": "a clean head on a straight haft, a plain socket"
+        },
+        {
+          "id": "grade-good",
+          "label": "Good",
+          "image": "../../../docs/clips/a24-axes/grade-good.png",
+          "text": "horns reach further; iron straps down the haft and a cap on its foot"
+        },
+        {
+          "id": "grade-fine",
+          "label": "Fine",
+          "image": "../../../docs/clips/a24-axes/grade-fine.png",
+          "text": "sharper, sweeping horns; a spike on the back or top; a wrapped grip"
+        },
+        {
+          "id": "grade-legendary",
+          "label": "Legendary",
+          "image": "../../../docs/clips/a24-axes/grade-legendary.png",
+          "text": "long pointed horns, a hole through the blade, a spike on top and at the foot, a set stone"
+        }
+      ]
+    },
+    {
+      "id": "material",
+      "kind": "board",
+      "rarity": "rare",
+      "title": "Materials",
+      "text": "One axe in each material. Do they read apart?",
+      "why": "The same bearded axe in each material. Each is worked its own way: knapped, ground, cast, forged; stone, glass and bone are tied on.",
+      "items": [
+        {
+          "id": "material-wood",
+          "label": "Wood",
+          "image": "../../../docs/clips/a24-axes/material-wood.png",
+          "text": "a practice axe: grain, a rounded edge"
+        },
+        {
+          "id": "material-stone",
+          "label": "Stone",
+          "image": "../../../docs/clips/a24-axes/material-stone.png",
+          "text": "grey ground stone, smooth, a polished edge"
+        },
+        {
+          "id": "material-flint",
+          "label": "Flint",
+          "image": "../../../docs/clips/a24-axes/material-flint.png",
+          "text": "tan flint, knapped: flake scars along the edge"
+        },
+        {
+          "id": "material-obsidian",
+          "label": "Obsidian",
+          "image": "../../../docs/clips/a24-axes/material-obsidian.png",
+          "text": "black volcanic glass, sharp bright facets"
+        },
+        {
+          "id": "material-bone",
+          "label": "Bone",
+          "image": "../../../docs/clips/a24-axes/material-bone.png",
+          "text": "ivory bone, pores, a darker groove"
+        },
+        {
+          "id": "material-copper",
+          "label": "Copper",
+          "image": "../../../docs/clips/a24-axes/material-copper.png"
+        },
+        {
+          "id": "material-bronze",
+          "label": "Bronze",
+          "image": "../../../docs/clips/a24-axes/material-bronze.png"
+        },
+        {
+          "id": "material-iron",
+          "label": "Iron",
+          "image": "../../../docs/clips/a24-axes/material-iron.png",
+          "text": "dark, dull grey"
+        },
+        {
+          "id": "material-steel",
+          "label": "Steel",
+          "image": "../../../docs/clips/a24-axes/material-steel.png",
+          "text": "the heroes' steel (the Werewolf's hatchet), a bright edge"
+        },
+        {
+          "id": "material-blackiron",
+          "label": "Black iron",
+          "image": "../../../docs/clips/a24-axes/material-blackiron.png"
+        },
+        {
+          "id": "material-silver",
+          "label": "Silver",
+          "image": "../../../docs/clips/a24-axes/material-silver.png"
+        },
+        {
+          "id": "material-gold",
+          "label": "Gold",
+          "image": "../../../docs/clips/a24-axes/material-gold.png"
+        }
+      ]
+    },
+    {
+      "id": "condition",
+      "kind": "board",
+      "rarity": "rare",
+      "title": "Condition",
+      "text": "One iron axe, worn and damaged five ways.",
+      "why": "The same iron battle axe, worn and damaged. Any of these mix.",
+      "items": [
+        {
+          "id": "condition-chipped",
+          "label": "Chipped",
+          "image": "../../../docs/clips/a24-axes/condition-chipped.png",
+          "text": "two or three bites out of the edge"
+        },
+        {
+          "id": "condition-notched",
+          "label": "Notched",
+          "image": "../../../docs/clips/a24-axes/condition-notched.png",
+          "text": "a row of small nicks all along the edge"
+        },
+        {
+          "id": "condition-rusted",
+          "label": "Rusted",
+          "image": "../../../docs/clips/a24-axes/condition-rusted.png",
+          "text": "rust blotches and a pitted edge (bronze goes green, silver dark, stone grows lichen, bone stains)"
+        },
+        {
+          "id": "condition-cracked",
+          "label": "Cracked",
+          "image": "../../../docs/clips/a24-axes/condition-cracked.png",
+          "text": "a split haft bound with twine (a stone or glass head cracks instead)"
+        },
+        {
+          "id": "condition-broken",
+          "label": "Broken",
+          "image": "../../../docs/clips/a24-axes/condition-broken.png",
+          "text": "the head snapped: half the blade gone, a jagged break"
+        }
+      ]
+    },
+    {
+      "id": "decor",
+      "kind": "board",
+      "rarity": "rare",
+      "title": "Decoration",
+      "text": "One axe, decorated seven ways.",
+      "why": "The same battle axe, decorated. Any of these mix.",
+      "items": [
+        {
+          "id": "decor-engraved",
+          "label": "Engraved",
+          "image": "../../../docs/clips/a24-axes/decor-engraved.png",
+          "text": "a border line cut round the cheek and a knot"
+        },
+        {
+          "id": "decor-runed",
+          "label": "Runed",
+          "image": "../../../docs/clips/a24-axes/decor-runed.png",
+          "text": "three carved runes down the cheek"
+        },
+        {
+          "id": "decor-inlaid",
+          "label": "Inlaid",
+          "image": "../../../docs/clips/a24-axes/decor-inlaid.png",
+          "text": "a gold (or silver) wire wave set in the cheek"
+        },
+        {
+          "id": "decor-wrapped",
+          "label": "Wrapped haft",
+          "image": "../../../docs/clips/a24-axes/decor-wrapped.png",
+          "text": "leather wound up the haft"
+        },
+        {
+          "id": "decor-studded",
+          "label": "Studded",
+          "image": "../../../docs/clips/a24-axes/decor-studded.png",
+          "text": "iron studs down the haft and on the cheek"
+        },
+        {
+          "id": "decor-spiked",
+          "label": "Spiked",
+          "image": "../../../docs/clips/a24-axes/decor-spiked.png",
+          "text": "spikes on the back of the head"
+        },
+        {
+          "id": "decor-feathers",
+          "label": "Feathers",
+          "image": "../../../docs/clips/a24-axes/decor-feathers.png",
+          "text": "feathers and a bead hanging under the head"
+        }
+      ]
+    },
+    {
+      "id": "school",
+      "kind": "board",
+      "rarity": "rare",
+      "title": "School touches",
+      "text": "One axe with each school's touch.",
+      "why": "The same bearded axe with a school's touch: an effect on the head, never a recolour.",
+      "items": [
+        {
+          "id": "school-fire",
+          "label": "Fire",
+          "image": "../../../docs/clips/a24-axes/school-fire.png",
+          "text": "a hot edge, flames licking off it, embers"
+        },
+        {
+          "id": "school-frost",
+          "label": "Frost",
+          "image": "../../../docs/clips/a24-axes/school-frost.png",
+          "text": "rime on the cheek, ice shards growing off the edge, snow flecks"
+        },
+        {
+          "id": "school-lightning",
+          "label": "Lightning",
+          "image": "../../../docs/clips/a24-axes/school-lightning.png",
+          "text": "sparks arcing off the edge"
+        },
+        {
+          "id": "school-blood",
+          "label": "Blood",
+          "image": "../../../docs/clips/a24-axes/school-blood.png",
+          "text": "a bloodied edge, runs down the cheek, drops"
+        },
+        {
+          "id": "school-shadow",
+          "label": "Shadow",
+          "image": "../../../docs/clips/a24-axes/school-shadow.png",
+          "text": "dark smoke trailing off the head"
+        },
+        {
+          "id": "school-poison",
+          "label": "Poison",
+          "image": "../../../docs/clips/a24-axes/school-poison.png",
+          "text": "green ooze down the edge, drips and bubbles"
+        },
+        {
+          "id": "school-holy",
+          "label": "Holy",
+          "image": "../../../docs/clips/a24-axes/school-holy.png",
+          "text": "a soft glow and little stars round the head"
+        }
+      ]
+    }
+  ]
+}

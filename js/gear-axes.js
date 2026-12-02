@@ -125,7 +125,7 @@ export const AXE_GRADES = {
   plain: { name: 'Plain', k: 1, sweep: 0.1, note: 'a clean head on a straight haft, a plain socket' },
   good: { name: 'Good', k: 1.07, sweep: 0.3, note: 'horns reach further; iron straps down the haft and a cap on its foot' },
   fine: { name: 'Fine', k: 1.14, sweep: 0.5, note: 'sharper, sweeping horns; a spike on the back or top; a wrapped grip' },
-  legendary: { name: 'Legendary', k: 1.2, sweep: 0.75, note: 'hooked horns, a hole through the blade, a spike on top and at the foot, a set stone' },
+  legendary: { name: 'Legendary', k: 1.2, sweep: 0.75, note: 'long pointed horns, a hole through the blade, a spike on top and at the foot, a set stone' },
 };
 // Materials: colour plus how the surface is worked (the edge bevel of metal, knapped facets of stone, glassy facets of
 // obsidian, pores of bone, grain of wood). Stone, bone and obsidian heads are always tied on, never socketed.
@@ -428,10 +428,12 @@ function drawAxe(K, sp, T) {
     // studs down the haft
     if (has('studded')) for (let i = 0; i < 3; i++) { const y = haftTop - 22 - i * 9; K.shape(circ(0, y, 2.2), { color: '#9AA0AA', metal: true, T, shadow: 1.2, decor: dot(-0.7, y - 0.7, 0.8, '#FFFFFF', 0.8) }); }
     // the foot: a cap (good), a spike (legendary, ice axe)
-    if ((G4 || F.butt === 'spike') && F.special !== 'cleaver') K.shape(poly([[-hw - 1, -b + 4], [hw + 1, -b + 4], [hw * 0.7, -b - 1], [0, -b - 11], [-hw * 0.7, -b - 1]]), { color: M.kind === 'metal' ? M.c : '#9AA0AA', metal: true, T, shadow: 1.5 }), bounds.push([0, -b - 12]);
-    else if (G2 && !crude) K.shape(rr(0, -b + 2, hw * 2 + 2.6, 6.5, 2.6), { color: M.kind === 'metal' ? M.c : '#9AA0AA', metal: true, T, shadow: 1.5 });
-    // legendary: iron bands up the haft
-    if (G4) for (const y of [haftTop * 0.35, haftTop * 0.55]) K.shape(rr(0, y, hw * 2 + 1.8, 3.4, 1.5), { color: M.kind === 'metal' ? M.c : '#9AA0AA', metal: true, T, shadow: 1 });
+    // (a stone, glass, bone or wood head gets no metal fittings: its foot spike is of its own stuff, cap and bands are cord)
+    const metalHead = M.kind === 'metal', fit = metalHead ? { color: M.c, metal: true } : { color: ROPE, decor: '' };
+    if ((G4 || F.butt === 'spike') && F.special !== 'cleaver') K.shape(poly([[-hw - 1, -b + 4], [hw + 1, -b + 4], [hw * 0.7, -b - 1], [0, -b - 11], [-hw * 0.7, -b - 1]]), { color: metalHead ? M.c : M.c, metal: true, T, shadow: 1.5 }), bounds.push([0, -b - 12]);
+    else if (G2 && !crude) K.shape(rr(0, -b + 2, hw * 2 + 2.6, 6.5, 2.6), { ...fit, T, shadow: 1.5 });
+    // legendary: bands up the haft
+    if (G4) for (const y of [haftTop * 0.35, haftTop * 0.55]) K.shape(rr(0, y, hw * 2 + 1.8, 3.4, 1.5), { ...fit, T, shadow: 1 });
   }
   // feathers hang under the head, beside the haft (drawn before the head, so the head lies over their quills)
   if (has('feathers') && !hand) {
@@ -460,7 +462,7 @@ function drawAxe(K, sp, T) {
   if (topSpike) { const y = haftTop - 3; parts.push(poly(cwT([[-hw - 1, y], [-hw * 0.5, y + topSpike * 0.5], [0, y + topSpike + 6], [hw * 0.5, y + topSpike * 0.5], [hw + 1, y]]))); bounds.push([0, y + topSpike + 6]); }
   // a hole: the executioner's hanging hole, a legendary pierced cheek
   if (F.hole && !cond('broken')) parts.push(poly(ccw(ring(-F.D * 0.7, H.c - F.dn * 0.2, 7.5, 7.5))));
-  if (G4 && !F.special && !F.pick && !F.hole && !cond('broken') && F.D >= 28) { const [cx, cy] = H.cheek, r = 6.5; parts.push(poly(ccw([[cx + r * 0.9, cy], [cx + r * 0.3, cy + r * 1.2], [cx - r * 0.8, cy + r * 0.9], [cx - r * 1.3, cy], [cx - r * 0.8, cy - r * 0.9], [cx + r * 0.3, cy - r * 1.2]]))); }
+  if (G4 && !F.special && !F.pick && !F.hole && !cond('broken') && F.D >= 28) { const [cx, cy] = H.cheek; parts.push(poly(ccw(ring(cx - 1, cy, 7, 6)))); }
   const d = parts.join(' '), rule = null;
   // the surface: how the material is worked, and decorations cut into it (clipped to the head)
   const col = M.c;
@@ -556,7 +558,7 @@ function drawAxe(K, sp, T) {
     bounds.push(...fx.pts);
   }
   // where a second hand goes (two-handers): along the haft toward the head
-  return { bounds, grip2: F.hand === 2 ? [0, H.c - 21] : null, len: haftTop, hand: F.hand };
+  return { bounds, grip2: F.hand === 2 ? [0, H.c - (F.eye || 8) - 11] : null, len: haftTop, hand: F.hand };
 }
 
 // ---------------------------------------------------------------- school touches
@@ -617,9 +619,9 @@ function schoolFx(school, main, runs, N, H, rnd) {
     for (let i = 0; i < 4; i++) { const { p, n: nn } = pick(rnd()), x = p[0] + nn[0] * (8 + rnd() * 8), y = p[1] + nn[1] * (8 + rnd() * 8); s += dot(x, y, 1.1, '#FFFBD8'); pts.push([x, y]); }
   } else if (school === 'blood') {
     // the edge wet with blood: a stain whose inner side is ragged (smeared onto the cheek), a few drops flung off
-    const wob = (t) => 2.5 + 3.5 * Math.abs(Math.sin(t * 7.3 + 1)) + 4 * Math.max(0, Math.sin(t * 3.1 + 0.4)) ;
-    s += `<path d="${band(() => 1.2, wob)}" fill="#9A2229"/>` + `<path d="${band(() => 0.2, (t) => wob(t) * 0.45)}" fill="#C23A3E"/>`;
-    for (let i = 0; i < 3; i++) { const { p, n: nn } = pick(0.2 + i * 0.3), h = 7 + rnd() * 6, x = p[0] + nn[0] * h, y = p[1] + nn[1] * h; s += `<path d="M ${f(x - nn[0] * 4)} ${f(y - nn[1] * 4)} Q ${f(x - nn[1] * 2.4)} ${f(y + nn[0] * 2.4)} ${f(x + nn[0] * 1.6)} ${f(y + nn[1] * 1.6)} Q ${f(x + nn[1] * 2.4)} ${f(y - nn[0] * 2.4)} ${f(x - nn[0] * 4)} ${f(y - nn[1] * 4)} Z" fill="#A3262C"/>` + dot(x - 0.5, y - 0.5, 0.6, '#E77A7A'); pts.push([x + 3, y + 3]); }
+    const wob = (t) => 1.6 + 2.2 * Math.abs(Math.sin(t * 7.3 + 1)) + 2.6 * Math.max(0, Math.sin(t * 3.1 + 0.4));
+    s += `<path d="${band(() => 1, wob)}" fill="#9A2229"/>` + `<path d="${band(() => 0.2, (t) => wob(t) * 0.45)}" fill="#C23A3E"/>`;
+    for (let i = 0; i < 3; i++) { const { p, n: nn } = pick(0.2 + i * 0.3), h = 6 + rnd() * 5, x = p[0] + nn[0] * h, y = p[1] + nn[1] * h, r = 1.6 + rnd() * 0.8; s += `<path d="M ${f(x - nn[0] * r * 2.4)} ${f(y - nn[1] * r * 2.4)} L ${f(x - nn[1] * r)} ${f(y + nn[0] * r)} A ${f(r)} ${f(r)} 0 1 0 ${f(x + nn[1] * r)} ${f(y - nn[0] * r)} Z" fill="#A3262C"/>`; pts.push([x + 3, y + 3]); }
   } else if (school === 'shadow') {
     const C = centroid(main);
     g += `<circle cx="${f(C[0])}" cy="${f(C[1])}" r="${f(Math.max(20, H.len * 0.32))}" fill="url(#__glowShadow)"/>`;
@@ -685,19 +687,29 @@ export function wieldAxe(figure, spec) {
   const mx = two ? -1 : 1, dry = new Kit('q'), r0 = drawAxe(dry, sp, ''), hc = AXE_FAMILIES[sp.family].c || 30;
   const place = (A, sl, pts) => { const a = A * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a); return pts.map(([x, y]) => { const X = x * mx, Y = y - sl; return [gx + X * ca - Y * sa, gy + X * sa + Y * ca]; }); };
   const fits = (P) => Math.max(...P.map((p) => p[1])) <= 213 && Math.max(...P.map((p) => p[0])) <= 214 && Math.min(...P.map((p) => p[0])) >= -14 && Math.min(...P.map((p) => p[1])) >= -14;
+  // (never so far that the fist ends up at the head: at least 22 of haft stay between them)
   let slide = 0, best = null;
-  for (const A of two ? [ang, ang - 6, ang + 6, ang - 12, ang + 12, ang + 18, ang + 24] : [ang]) for (let sl = 0; sl <= 40; sl += 2) {
+  const maxSl = Math.max(0, hc - (AXE_FAMILIES[sp.family].eye || 8) - 22), gx0 = gx, gy0 = gy;
+  for (const lift of two ? [0] : [0, 5, 10, 15]) for (const A of two ? [ang, ang - 6, ang + 6, ang - 12, ang + 12, ang + 18, ang + 24] : [ang, ang - 6, ang + 6, ang - 12]) for (let sl = 0; sl <= maxSl; sl += 2) {
+    gx = gx0 + lift * 0.25; gy = gy0 - lift;
     const P = place(A, sl, r0.bounds), [hx, hy] = place(A, sl, [[0, hc]])[0];
     if (!fits(P)) continue;
-    // one-handers: the least slide; two-handers: the head as far out from the body as it can be (seen, not under the chin)
-    const score = two ? -Math.hypot(hx - 100, hy - 100) + sl * 0.3 + Math.abs(A - ang) * 0.3 : sl; if (!best || score < best.score) best = { A, sl, score };
+    // one-handers: the least change; two-handers: the head as far out from the body as it can be (seen, not under the chin)
+    const score = two ? -Math.hypot(hx - 100, hy - 100) + sl * 0.3 + Math.abs(A - ang) * 0.3 : sl + Math.abs(A - ang) * 0.6 + lift * 0.7;
+    if (!best || score < best.score) best = { A, sl, score, gx, gy };
   }
-  if (best) { ang = best.A; slide = best.sl; }
+  if (best) ({ A: ang, sl: slide, gx, gy } = best); else { gx = gx0; gy = gy0; }
   const a = ang * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a);
   // a two-hander is turned over so its blade faces out and forward, not back into the body
   const T = `translate(${f(gx)} ${f(gy)}) rotate(${f(ang)})${two ? ' scale(-1 1)' : ''}${slide ? ` translate(0 ${-slide})` : ''}`;
   const K = new Kit('w'); const r = drawAxe(K, sp, T);
-  if (r.grip2) { const y = r.grip2[1] - slide; lfist = [gx - sa * y, gy + ca * y]; }
+  if (r.grip2) {
+    // the left fist: on the haft as far back from the head as it can go without sitting on the face (a circle about
+    // 54 round the middle of the box), never further back than the plain grip
+    const at = (y) => [gx - sa * (y - slide), gy + ca * (y - slide)], y0 = hc - (AXE_FAMILIES[sp.family].eye || 8) - 7;
+    let y = y0; for (let t = y0; t >= r.grip2[1]; t -= 1) { const [x1, y1] = at(t); if (Math.hypot(x1 - 100, y1 - 100) < 66) break; y = t; }
+    lfist = at(y);
+  }
   // the body's shadow falls on the axe where it comes out from under it
   const body = (figure.match(/<g id="body">([\s\S]*?)<\/g>\s*<g id="arm-/) || [])[1] || '';
   const uses = [...body.matchAll(/<use href="#([\w]+)"( transform="[^"]*")? fill="url\(#g\d+\)"\/>/g)].map((m) => `<use href="#${m[1]}"${m[2] || ''}/>`);
