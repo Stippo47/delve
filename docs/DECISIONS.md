@@ -1882,3 +1882,15 @@ The designer, word for word, after the "Showcase films" deck (24 films, r23-prom
 Lead: the blur is Riffle squeezing each film under 2 MB with its sound stripped (riffle.py VIDEO_LIMIT); a Riffle lane fixes
 films keeping sound and resolution. Lane video24 (Delve): camera margin + smoothing, wide layout with both bars on top,
 intro overlay variants, films with and without the name bars, the whole set refilmed including Bone King and dragonborn.
+
+### Round 24: the big push (2026-12-02)
+The designer: "there's no agent limit broski." On the options: unit creator third pass "sure"; heroes refilm "sure. Better
+preview videos for every ability showcase to show off the abilities better and make the dummies actually attack with
+attacks. Not just omnipotent damage from nowhere. Projectiles are projectiles."; farming roguelike "no"; media player "meh".
+And: "Get agents to make BUNCH OF ASSETS. Trying as hard to stay with the stuff we have now. A bunch of different swords in
+different materials and qualities. Fire sword. Broken sword. Chipped. More interesting engraved swords, and so on. Great
+sword. Rapier, the list goes on. So make a bunch of agents that are each on a huge pool of assets each. Like literally 1
+just on swords another on cloaks, another on hats, another on facial hair."
+Lanes: abil24 (previews), creator24 (plan, third pass), and asset pools a24-swords, -daggers, -axes, -blunt, -polearms,
+-ranged, -casters, -shields, -hats, -cloaks, -facehair (extends folk.js), -body, -charms (rules ~/Dev/delve-wt/COMMON-assets24.md):
+code generators in new js/gear-<pool>.js files, top-down in the heroes' style, not wired into the game yet.
