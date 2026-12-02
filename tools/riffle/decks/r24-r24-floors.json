@@ -1,0 +1,341 @@
+{
+ "title": "Art: new rooms (r24)",
+ "topic": "art",
+ "stack": "r24-art",
+ "order": 1,
+ "cards": [
+  {
+   "id": "report",
+   "kind": "report",
+   "rarity": "rare",
+   "title": "New rooms: in a fight",
+   "text": "18 new places, floor and walls, each in a real room at phone size with a fight on it.",
+   "why": "Art only, nothing is in the game. Floors stay in a narrow range of tone with big soft shapes, so the fighters stay the strongest thing on screen; most of the detail sits against the walls. Walls are built like today’s: a short face, a top, one ink line.",
+   "image": "../../../docs/clips/r24-floors/ship-deck/arena.png",
+   "parts": [
+    {
+     "id": "mossy-ruins",
+     "title": "Mossy ruins",
+     "text": "Old flags half gone to grass, moss banked at the walls and over their broken caps.",
+     "images": [
+      "../../../docs/clips/r24-floors/mossy-ruins/arena.png"
+     ]
+    },
+    {
+     "id": "forest-clearing",
+     "title": "Forest clearing",
+     "text": "Short grass, clover, a few flowers by the edges only; walls of thick bushes.",
+     "images": [
+      "../../../docs/clips/r24-floors/forest-clearing/arena.png"
+     ]
+    },
+    {
+     "id": "swamp",
+     "title": "Swamp",
+     "text": "Olive mud, murky green pools, reeds at the walls; walls of muddy bank.",
+     "images": [
+      "../../../docs/clips/r24-floors/swamp/arena.png"
+     ]
+    },
+    {
+     "id": "bandit-camp",
+     "title": "Bandit camp",
+     "text": "Trodden earth, grass at the edges, straw and logs; a stake palisade.",
+     "images": [
+      "../../../docs/clips/r24-floors/bandit-camp/arena.png"
+     ]
+    },
+    {
+     "id": "mine-rails",
+     "title": "Mine with rails",
+     "text": "Packed earth, one rail line door to door; rough rock held up by timber.",
+     "images": [
+      "../../../docs/clips/r24-floors/mine-rails/arena.png"
+     ]
+    },
+    {
+     "id": "ice-cave",
+     "title": "Ice cave",
+     "text": "Big ice plates, snow banked at the walls; faceted ice walls capped with snow.",
+     "images": [
+      "../../../docs/clips/r24-floors/ice-cave/arena.png"
+     ]
+    },
+    {
+     "id": "lava-cave",
+     "title": "Lava cave",
+     "text": "Cooled basalt plates, a few cracks still glowing, only near the walls.",
+     "images": [
+      "../../../docs/clips/r24-floors/lava-cave/arena.png"
+     ]
+    },
+    {
+     "id": "crystal-cave",
+     "title": "Crystal cave",
+     "text": "Smooth violet stone; crystal clusters growing over the wall lips.",
+     "images": [
+      "../../../docs/clips/r24-floors/crystal-cave/arena.png"
+     ]
+    },
+    {
+     "id": "mushroom-grotto",
+     "title": "Mushroom grotto",
+     "text": "Plum loam, faint moss; giant mushroom caps on the wall lips.",
+     "images": [
+      "../../../docs/clips/r24-floors/mushroom-grotto/arena.png"
+     ]
+    },
+    {
+     "id": "library",
+     "title": "Library",
+     "text": "Long oak boards, a worn rug in each stretch; bookcases for walls.",
+     "images": [
+      "../../../docs/clips/r24-floors/library/arena.png"
+     ]
+    },
+    {
+     "id": "throne-hall",
+     "title": "Throne hall",
+     "text": "Big flags, a wine runner straight from the way in; banners on the walls.",
+     "images": [
+      "../../../docs/clips/r24-floors/throne-hall/arena.png"
+     ]
+    },
+    {
+     "id": "temple",
+     "title": "Temple",
+     "text": "Pale marble on the diagonal, a warm border; round columns in the walls.",
+     "images": [
+      "../../../docs/clips/r24-floors/temple/arena.png"
+     ]
+    },
+    {
+     "id": "ossuary",
+     "title": "Bone ossuary",
+     "text": "Dusty flags, bones only against the walls; walls of skulls and bones.",
+     "images": [
+      "../../../docs/clips/r24-floors/ossuary/arena.png"
+     ]
+    },
+    {
+     "id": "courtyard",
+     "title": "Castle courtyard",
+     "text": "Square setts, grass in the seams, a flagged way; battlements with merlons.",
+     "images": [
+      "../../../docs/clips/r24-floors/courtyard/arena.png"
+     ]
+    },
+    {
+     "id": "flooded-cellar",
+     "title": "Flooded cellar",
+     "text": "Brick floor half under still water; damp walls, a dark wet line.",
+     "images": [
+      "../../../docs/clips/r24-floors/flooded-cellar/arena.png"
+     ]
+    },
+    {
+     "id": "sewer-works",
+     "title": "Sewer works",
+     "text": "Big setts, a shallow gutter with a trickle; brick walls with outfalls.",
+     "images": [
+      "../../../docs/clips/r24-floors/sewer-works/arena.png"
+     ]
+    },
+    {
+     "id": "ship-deck",
+     "title": "Ship deck",
+     "text": "Long deck planks and a hatch; the ship’s rail for walls, the sea beyond.",
+     "images": [
+      "../../../docs/clips/r24-floors/ship-deck/arena.png"
+     ]
+    },
+    {
+     "id": "market-street",
+     "title": "Market street",
+     "text": "Setts, flagged gutters; shopfronts with striped awnings for walls.",
+     "images": [
+      "../../../docs/clips/r24-floors/market-street/arena.png"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wild",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Woods and wilds",
+   "text": "Each place on its own, large: an L-shaped room with a free wall. Tick the ones to keep.",
+   "why": "The in-fight shot of each is in the report card. Each place has its own wall build, not a recolour of one wall.",
+   "pick": [
+    "mossy-ruins"
+   ],
+   "items": [
+    {
+     "id": "mossy-ruins",
+     "label": "Mossy ruins",
+     "image": "../../../docs/clips/r24-floors/mossy-ruins/big.png",
+     "thumb": "../../../docs/clips/r24-floors/mossy-ruins/arena.png",
+     "text": "Old flags half gone to grass, moss banked at the walls and over their broken caps."
+    },
+    {
+     "id": "forest-clearing",
+     "label": "Forest clearing",
+     "image": "../../../docs/clips/r24-floors/forest-clearing/big.png",
+     "thumb": "../../../docs/clips/r24-floors/forest-clearing/arena.png",
+     "text": "Short grass, clover, a few flowers by the edges only; walls of thick bushes."
+    },
+    {
+     "id": "swamp",
+     "label": "Swamp",
+     "image": "../../../docs/clips/r24-floors/swamp/big.png",
+     "thumb": "../../../docs/clips/r24-floors/swamp/arena.png",
+     "text": "Olive mud, murky green pools, reeds at the walls; walls of muddy bank."
+    },
+    {
+     "id": "bandit-camp",
+     "label": "Bandit camp",
+     "image": "../../../docs/clips/r24-floors/bandit-camp/big.png",
+     "thumb": "../../../docs/clips/r24-floors/bandit-camp/arena.png",
+     "text": "Trodden earth, grass at the edges, straw and logs; a stake palisade."
+    }
+   ]
+  },
+  {
+   "id": "caves",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Caves",
+   "text": "Each place on its own, large: an L-shaped room with a free wall. Tick the ones to keep.",
+   "why": "The in-fight shot of each is in the report card. Each place has its own wall build, not a recolour of one wall.",
+   "pick": [
+    "crystal-cave"
+   ],
+   "items": [
+    {
+     "id": "mine-rails",
+     "label": "Mine with rails",
+     "image": "../../../docs/clips/r24-floors/mine-rails/big.png",
+     "thumb": "../../../docs/clips/r24-floors/mine-rails/arena.png",
+     "text": "Packed earth, one rail line door to door; rough rock held up by timber."
+    },
+    {
+     "id": "ice-cave",
+     "label": "Ice cave",
+     "image": "../../../docs/clips/r24-floors/ice-cave/big.png",
+     "thumb": "../../../docs/clips/r24-floors/ice-cave/arena.png",
+     "text": "Big ice plates, snow banked at the walls; faceted ice walls capped with snow."
+    },
+    {
+     "id": "lava-cave",
+     "label": "Lava cave",
+     "image": "../../../docs/clips/r24-floors/lava-cave/big.png",
+     "thumb": "../../../docs/clips/r24-floors/lava-cave/arena.png",
+     "text": "Cooled basalt plates, a few cracks still glowing, only near the walls."
+    },
+    {
+     "id": "crystal-cave",
+     "label": "Crystal cave",
+     "image": "../../../docs/clips/r24-floors/crystal-cave/big.png",
+     "thumb": "../../../docs/clips/r24-floors/crystal-cave/arena.png",
+     "text": "Smooth violet stone; crystal clusters growing over the wall lips."
+    },
+    {
+     "id": "mushroom-grotto",
+     "label": "Mushroom grotto",
+     "image": "../../../docs/clips/r24-floors/mushroom-grotto/big.png",
+     "thumb": "../../../docs/clips/r24-floors/mushroom-grotto/arena.png",
+     "text": "Plum loam, faint moss; giant mushroom caps on the wall lips."
+    }
+   ]
+  },
+  {
+   "id": "halls",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Halls",
+   "text": "Each place on its own, large: an L-shaped room with a free wall. Tick the ones to keep.",
+   "why": "The in-fight shot of each is in the report card. Each place has its own wall build, not a recolour of one wall.",
+   "pick": [
+    "throne-hall"
+   ],
+   "items": [
+    {
+     "id": "library",
+     "label": "Library",
+     "image": "../../../docs/clips/r24-floors/library/big.png",
+     "thumb": "../../../docs/clips/r24-floors/library/arena.png",
+     "text": "Long oak boards, a worn rug in each stretch; bookcases for walls."
+    },
+    {
+     "id": "throne-hall",
+     "label": "Throne hall",
+     "image": "../../../docs/clips/r24-floors/throne-hall/big.png",
+     "thumb": "../../../docs/clips/r24-floors/throne-hall/arena.png",
+     "text": "Big flags, a wine runner straight from the way in; banners on the walls."
+    },
+    {
+     "id": "temple",
+     "label": "Temple",
+     "image": "../../../docs/clips/r24-floors/temple/big.png",
+     "thumb": "../../../docs/clips/r24-floors/temple/arena.png",
+     "text": "Pale marble on the diagonal, a warm border; round columns in the walls."
+    },
+    {
+     "id": "ossuary",
+     "label": "Bone ossuary",
+     "image": "../../../docs/clips/r24-floors/ossuary/big.png",
+     "thumb": "../../../docs/clips/r24-floors/ossuary/arena.png",
+     "text": "Dusty flags, bones only against the walls; walls of skulls and bones."
+    },
+    {
+     "id": "courtyard",
+     "label": "Castle courtyard",
+     "image": "../../../docs/clips/r24-floors/courtyard/big.png",
+     "thumb": "../../../docs/clips/r24-floors/courtyard/arena.png",
+     "text": "Square setts, grass in the seams, a flagged way; battlements with merlons."
+    }
+   ]
+  },
+  {
+   "id": "wet",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Water and town",
+   "text": "Each place on its own, large: an L-shaped room with a free wall. Tick the ones to keep.",
+   "why": "The in-fight shot of each is in the report card. Each place has its own wall build, not a recolour of one wall.",
+   "pick": [
+    "ship-deck"
+   ],
+   "items": [
+    {
+     "id": "flooded-cellar",
+     "label": "Flooded cellar",
+     "image": "../../../docs/clips/r24-floors/flooded-cellar/big.png",
+     "thumb": "../../../docs/clips/r24-floors/flooded-cellar/arena.png",
+     "text": "Brick floor half under still water; damp walls, a dark wet line."
+    },
+    {
+     "id": "sewer-works",
+     "label": "Sewer works",
+     "image": "../../../docs/clips/r24-floors/sewer-works/big.png",
+     "thumb": "../../../docs/clips/r24-floors/sewer-works/arena.png",
+     "text": "Big setts, a shallow gutter with a trickle; brick walls with outfalls."
+    },
+    {
+     "id": "ship-deck",
+     "label": "Ship deck",
+     "image": "../../../docs/clips/r24-floors/ship-deck/big.png",
+     "thumb": "../../../docs/clips/r24-floors/ship-deck/arena.png",
+     "text": "Long deck planks and a hatch; the ship’s rail for walls, the sea beyond."
+    },
+    {
+     "id": "market-street",
+     "label": "Market street",
+     "image": "../../../docs/clips/r24-floors/market-street/big.png",
+     "thumb": "../../../docs/clips/r24-floors/market-street/arena.png",
+     "text": "Setts, flagged gutters; shopfronts with striped awnings for walls."
+    }
+   ]
+  }
+ ]
+}

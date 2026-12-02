@@ -450,6 +450,326 @@ def({
   mass: CC.mass,
 });
 
+// ======================================================================== 10. Sewer works (the Sewers, a redo)
+// Big worn setts and a shallow gutter down the middle with a trickle in it; brick walls with arched outfalls.
+const SR = { sett: '#A9AE98', sett2: '#A1A790', grout: '#7E8470', gut: '#8E9480', trickle: '#6E8C84', wall: '#80866E', top: '#9AA086', mass: '#1E2620', slime: '#7E9A56' };
+def({
+  id: 'sewer-works', name: 'Sewer works', theme: 'sewers',
+  blurb: 'Big worn setts, a shallow gutter with a trickle down the middle; brick walls with arched outfalls.',
+  floor(g, R) {
+    ashlar(g, R, { u: 48, gap: 5, cols: [SR.sett, SR.sett2], grout: SR.grout, r: 9, vary: 0.04, sizes: [[1, 1, 4], [2, 1, 2], [1, 2, 1]], o: { d: 2.2, hk: 0.1, lk: 0.1 } });
+    // the gutter: a sunk stone channel straight along the room from the way in, a thin trickle of water in its bed
+    const y = R.din ?? R.H / 2, gw = 40;
+    bev(g, () => { g.beginPath(); g.rect(-40, y - gw / 2, R.W + 80, gw); }, litFill(g, [0, y - gw / 2, R.W, gw], SR.gut, 0.04), 3, shade(SR.gut, 0.14), shade(SR.gut, -0.2), true);
+    g.strokeStyle = 'rgba(0,0,0,0.12)'; g.lineWidth = 1.4; for (let x = 0; x < R.W; x += 64) { g.beginPath(); g.moveTo(x, y - gw / 2 + 2); g.lineTo(x, y + gw / 2 - 2); g.stroke(); }
+    const line = []; for (let x = -40; x <= R.W + 40; x += 20) line.push([x, y + Math.sin(x * 0.02) * 3]);
+    g.fillStyle = rgba(SR.trickle, 0.8); g.beginPath(); taper(g, line, 14, 14, true); g.fill();
+    g.strokeStyle = 'rgba(220,240,230,0.25)'; g.lineWidth = 1.6; g.setLineDash([18, 30]); g.beginPath(); line.forEach((p, i) => (i ? g.lineTo(p[0], p[1] - 3) : g.moveTo(p[0], p[1] - 3))); g.stroke(); g.setLineDash([]);
+    K.edgeFade(g, R, '#3E4A36', 0.16, 46);
+    for (const [x, yy] of R.scatter(300, 30, 0.2)) if (Math.abs(yy - y) > 80) F.grate(g, x, yy, 0.8, 0, shade(SR.sett, -0.04), '#46503F');
+  },
+  wall: {
+    D: 16, T: 16, ink: SR.wall, top: SR.top, over: 4,
+    strip(g, S) {
+      const { D } = S;
+      K.masonry({ base: SR.wall, top: SR.top, courses: 2, bw: 34, joint: 0.18 })(g, S);
+      if (!S.edge) return;
+      // outfalls: a dark arched mouth at the wall's foot, a stone ring round it, a green stain running out of it
+      for (let u = 90 + S.rnd() * 80; u < S.len - 60; u += 260 + S.rnd() * 120) {
+        const r = 12;
+        g.fillStyle = rgba(SR.slime, 0.45); g.beginPath(); g.ellipse(u, -2, r * 1.2, 9, 0, 0, TAU); g.fill();
+        stone(g, () => { g.beginPath(); g.arc(u, 0, r + 5, Math.PI, 0, true); g.lineTo(u + r + 5, -1); g.lineTo(u - r - 5, -1); g.closePath(); }, [u - 20, 0, 40, 20], shade(SR.top, 0.04), { d: 1.4, hk: 0.2, lk: 0.18 });
+        g.fillStyle = '#1C221C'; g.beginPath(); g.arc(u, 0, r, Math.PI, 0, true); g.closePath(); g.fill();
+        g.fillStyle = rgba(SR.slime, 0.6); g.beginPath(); g.ellipse(u, 1, r * 0.8, 3, 0, 0, TAU); g.fill();
+        if (OUTLINES) { g.strokeStyle = S.ink; g.lineWidth = OUTLINE * 0.8; g.beginPath(); g.arc(u, 0, r + 5, Math.PI, 0, true); g.stroke(); }
+        void D;
+      }
+    },
+  },
+  mass: SR.mass,
+});
+
+// ======================================================================== 11. Forest clearing (the Wildwood)
+// Short grass with soft sunlit dapples and clover, a few flowers only by the edges; walls of thick bushes.
+const FO = { grass: '#A6B474', grass2: '#97A766', clover: '#8FA25E', sun: '#D8E0A0', bush: '#6F8C48', bush2: '#5E7A3C', top: '#6A8644', mass: '#1C2814', flower: ['#F2E6C8', '#E8C860', '#D8A8C8'] };
+function bushwall(o) { // round leafy clumps along the wall, each one bulging over the floor's edge, darker clumps behind
+  return (g, S) => {
+    const { D, T } = S, rnd = S.rnd, lumps = [];
+    for (let u = S.x0 - 20; u < S.x1 + 20;) { const r = 16 + rnd() * 12; lumps.push([u + r, r, rnd()]); u += r * 1.4; }
+    const [lu, lv] = K.lightNow();
+    g.fillStyle = o.mass; g.fillRect(S.x0, D * 0.4, S.x1 - S.x0, D + T);
+    // the back row (the top), then the front row leaning over the face; the front row's ink goes round its whole
+    // silhouette first (one line along the floor's edge, none between clumps)
+    if (OUTLINES) { g.fillStyle = S.ink; g.beginPath(); for (const [u, r, h] of lumps) smooth(g, blobPts(u, D * 0.35 + h * 4, r + OUTLINE * 1.3, r * 0.85 + OUTLINE * 1.3, 0, mulberry(Math.round(u * 13)), 9, 0.12), true); g.fill(); }
+    for (const pass of [0, 1]) for (const [u, r, h] of lumps) {
+      const cy = pass ? D * 0.35 + h * 4 : D + T * 0.45, rr = pass ? r : r * 1.05, cx = u + (pass ? 0 : r * 0.6);
+      const col = pass ? shade(o.bush, (h - 0.5) * 0.1 + S.k * 0.06) : shade(o.bush2, (h - 0.5) * 0.08);
+      const pts = blobPts(cx, cy, rr, rr * 0.85, 0, mulberry(Math.round(u * 13)), 9, 0.12);
+      bev(g, () => smooth(g, pts), litFill(g, [cx - rr, cy - rr, rr * 2, rr * 2], col, 0.08), 2.4, shade(col, 0.12), shade(col, -0.1));
+      if (pass) { g.fillStyle = rgba(shade(col, 0.22), 0.6); g.beginPath(); g.ellipse(cx + lu * rr * 0.35, cy + lv * rr * 0.35, rr * 0.35, rr * 0.22, 0, 0, TAU); g.fill(); }
+    }
+  };
+}
+def({
+  id: 'forest-clearing', name: 'Forest clearing', theme: 'wildwood',
+  blurb: 'Short grass under soft sunlit dapples, clover, a few flowers by the edges; walls of thick bushes.',
+  floor(g, R) {
+    base(g, R, shade(FO.grass, 0.02), shade(FO.grass2, -0.03));
+    patches(g, R, { per: 1.2, r0: 40, r1: 90, col: FO.clover, d: 1.8, hk: 0.08, lk: 0.1, lobes: 11, wob: 0.3 });
+    // sun through the leaves: big soft pale pools, very faint
+    g.save(); g.globalCompositeOperation = 'soft-light';
+    for (const [x, y] of R.scatter(230, 10, 0.5)) { const r = 70 + R.rnd() * 60, gr = g.createRadialGradient(x, y, r * 0.3, x, y, r); gr.addColorStop(0, rgba(FO.sun, 0.45)); gr.addColorStop(1, rgba(FO.sun, 0)); g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); }
+    g.restore();
+    edgeBand(g, R, { depth: 22, col: shade(FO.clover, -0.06), d: 2.2, hk: 0.08, lk: 0.1 });
+    // flowers: small five-petal heads, only near the walls
+    for (const [x, y] of R.along(120, () => 20 + R.rnd() * 40, 0.5)) {
+      const col = FO.flower[Math.floor(R.rnd() * FO.flower.length)];
+      for (let i = 0; i < 2 + Math.floor(R.rnd() * 2); i++) { const px = x + (R.rnd() - 0.5) * 26, py = y + (R.rnd() - 0.5) * 26;
+        lying(g, () => { g.beginPath(); for (let k = 0; k < 5; k++) { const a = k / 5 * TAU; g.moveTo(px + Math.cos(a) * 3.4 + 2.6, py + Math.sin(a) * 3.4); g.arc(px + Math.cos(a) * 3.4, py + Math.sin(a) * 3.4, 2.6, 0, TAU); } }, col, [px - 6, py - 6, 12, 12], { d: 0.8, sh: 1, hk: 0.1, lk: 0.1 });
+        g.fillStyle = '#C89A3A'; g.beginPath(); g.arc(px, py, 1.6, 0, TAU); g.fill(); }
+    }
+  },
+  wall: { D: 18, T: 18, ink: FO.bush2, top: FO.top, over: 12, ownInk: true, strip: bushwall({ bush: FO.bush, bush2: FO.bush2, mass: FO.mass }),
+    blockTop(g, b, S) { const rnd = S.rnd; g.fillStyle = FO.mass; g.fillRect(...b); for (let i = 0; i < b[2] * b[3] / 500; i++) { const x = b[0] + rnd() * b[2], y = b[1] + rnd() * b[3], r = 12 + rnd() * 8; const pts = blobPts(x, y, r, r * 0.85, 0, rnd, 9, 0.12); bev(g, () => smooth(g, pts), shade(FO.bush, (rnd() - 0.5) * 0.12), 2.2, shade(FO.bush, 0.16), shade(FO.bush, -0.18)); } } },
+  mass: FO.mass,
+});
+
+// ======================================================================== 12. Swamp (the Wildwood)
+// Olive mud with murky green pools; reeds standing at the walls; walls of muddy bank with reeds on the lip.
+const SW2 = { mud: '#9A9468', mud2: '#8C8760', pool: '#6E7E58', reed: '#8E9A52', reed2: '#A8A868', bank: '#7A6E4E', top: '#857A56', mass: '#1E2214' };
+function reeds(g, x, y, R, n, cols, lean = 0) {
+  for (let i = 0; i < n; i++) {
+    const a = -Math.PI / 2 + lean + (R.rnd() - 0.5) * 0.9, L = 20 + R.rnd() * 18, px = x + (R.rnd() - 0.5) * 18, py = y + (R.rnd() - 0.5) * 12;
+    const line = [[px, py], [px + Math.cos(a) * L * 0.5, py + Math.sin(a) * L * 0.5], [px + Math.cos(a + 0.15) * L, py + Math.sin(a + 0.15) * L]];
+    lying(g, () => taper(g, line, 4.2, 0.6), cols[i % cols.length], [px - L, py - L, L * 2, L * 2], { d: 0.8, sh: 2, hk: 0.15, lk: 0.1, shadow: 'rgba(20,24,10,0.2)' });
+  }
+}
+def({
+  id: 'swamp', name: 'Swamp', theme: 'wildwood',
+  blurb: 'Olive mud with murky green pools; reeds at the walls; walls of muddy bank.',
+  floor(g, R) {
+    base(g, R, shade(SW2.mud, 0.02), shade(SW2.mud2, -0.03));
+    patches(g, R, { per: 1.0, r0: 60, r1: 130, col: shade(SW2.mud, 0.05), d: 2, hk: 0.06, lk: 0.06 });
+    const pools = [];
+    for (let i = 0, n = Math.max(2, Math.round(R.area / 220000)); i < n; i++) { const x = R.rnd() * R.W, y = R.rnd() * R.H, r = 90 + R.rnd() * 70; for (let k = 0; k < 3; k++) { const a = R.rnd() * TAU; pools.push(blobPts(x + Math.cos(a) * r * 0.5, y + Math.sin(a) * r * 0.4, r * 0.7, r * 0.5, R.rnd() * TAU, R.rnd, 10, 0.14)); } }
+    const path = () => { g.beginPath(); for (const p of pools) smooth(g, p, true); };
+    g.save(); g.globalAlpha = 0.35; g.strokeStyle = shade(SW2.mud2, -0.25); g.lineWidth = 12; g.lineJoin = 'round'; path(); g.stroke(); g.restore();
+    bev(g, path, litFill(g, [0, 0, R.W, R.H], SW2.pool, 0.05), 3, shade(SW2.pool, 0.25), shade(SW2.pool, -0.3), true);
+    g.save(); path(); g.clip(); g.fillStyle = rgba('#B8C08A', 0.35);
+    for (let i = 0; i < pools.length; i += 2) { const c = pools[i][3]; for (let k = 0; k < 3; k++) { g.beginPath(); g.ellipse(c[0] + (R.rnd() - 0.5) * 40, c[1] + (R.rnd() - 0.5) * 30, 6 + R.rnd() * 4, 4 + R.rnd() * 3, R.rnd() * 3, 0, TAU); g.fill(); } }
+    g.restore();
+    edgeBand(g, R, { depth: 26, col: shade(SW2.mud2, -0.08), d: 2.4, hk: 0.08, lk: 0.1 });
+    for (const [x, y, e] of R.along(90, () => 6 + R.rnd() * 18, 0.6)) reeds(g, x, y, R, 4 + Math.floor(R.rnd() * 3), [SW2.reed, SW2.reed2], Math.atan2(-e.o[1], -e.o[0]) + Math.PI / 2);
+  },
+  wall: {
+    D: 16, T: 18, ink: SW2.bank, top: SW2.top, over: 6, ownInk: true,
+    strip(g, S) {
+      K.rockwall({ base: SW2.bank, top: SW2.top, mass: SW2.mass, bw: [50, 90], over: 4 })(g, S);
+      // grass tufts along the bank's top
+      for (let u = S.x0 + S.rnd() * 40; u < S.x1; u += 30 + S.rnd() * 40) { const pts = blobPts(u, S.D + 3, 12 + S.rnd() * 8, 5, 0, S.rnd, 8, 0.3); bev(g, () => smooth(g, pts), SW2.reed, 1.4, shade(SW2.reed, 0.15), shade(SW2.reed, -0.15)); }
+    },
+  },
+  mass: SW2.mass,
+});
+
+// ======================================================================== 13. Bone ossuary (the Crypt)
+// Dusty flags with bones drifted only against the walls; walls built of stacked skulls and long bones.
+const OS = { flag: '#B8B0A4', flag2: '#AFA89D', grout: '#8E8780', dust: '#C9C0B0', bone: '#DCD2BC', wall: '#B9AE96', top: '#A69C88', mass: '#2A2530' };
+def({
+  id: 'ossuary', name: 'Bone ossuary', theme: 'crypt',
+  blurb: 'Dusty flags, bones drifted only against the walls; walls of stacked skulls and long bones.',
+  floor(g, R) {
+    ashlar(g, R, { u: 50, gap: 5, cols: [OS.flag, OS.flag2], grout: OS.grout, r: 7, vary: 0.04, sizes: [[1, 1, 3], [2, 1, 3], [1, 2, 3], [2, 2, 2]], o: { d: 2.2, hk: 0.1, lk: 0.1 } });
+    edgeBand(g, R, { depth: 24, step: 36, col: OS.dust, alpha: 0.75, d: 1.6, hk: 0.06, lk: 0.08 });
+    for (const [x, y, e] of R.along(46, () => 8 + R.rnd() * 26, 0.75)) { if (R.rnd() < 0.18) skull(g, x, y, R.rnd() * TAU, 0.9, OS.bone); else bone(g, x, y, R.rnd() * TAU, 18 + R.rnd() * 8, OS.bone); }
+  },
+  wall: {
+    D: 17, T: 16, ink: OS.wall, top: OS.top,
+    strip(g, S) {
+      const { D, T } = S;
+      g.fillStyle = K.faceCol(shade(OS.wall, -0.45), S.k); g.fillRect(S.x0, 0, S.x1 - S.x0, D);
+      // two rows: long bones laid end-on below, a row of skulls above
+      const bk = K.faceCol(OS.bone, S.k * 0.6), sk = K.faceCol(shade(OS.bone, 0.03), S.k * 0.6);
+      for (let u = Math.floor(S.x0 / 9) * 9; u < S.x1; u += 9) { const h = hash(u, S.len); g.fillStyle = shade(bk, (h - 0.5) * 0.12 - 0.08); g.beginPath(); g.ellipse(u + 4.5, D * 0.22, 4, 3.6, 0, 0, TAU); g.fill(); }
+      for (let u = Math.floor(S.x0 / 18) * 18 + 9; u < S.x1; u += 18) {
+        const h = hash(u + 0.5, S.len), cx = u + (h - 0.5) * 2, cy = D * 0.66;
+        g.fillStyle = shade(sk, (h - 0.5) * 0.1); g.beginPath(); g.ellipse(cx, cy, 8, 6.6, 0, 0, TAU); g.fill();
+        g.fillStyle = shade(sk, -0.5); for (const k of [-1, 1]) { g.beginPath(); g.ellipse(cx + k * 3.2, cy - 0.8, 2.1, 2.3, 0, 0, TAU); g.fill(); }
+      }
+      g.strokeStyle = `rgba(255,255,255,${0.12 + 0.12 * Math.max(0, S.k)})`; g.lineWidth = 1.6; g.beginPath(); g.moveTo(S.x0, D); g.lineTo(S.x1, D); g.stroke();
+      if (T > 0) K.capStones(g, S, { top: OS.top, cw: 52, capR: 4 });
+    },
+  },
+  mass: OS.mass,
+});
+
+// ======================================================================== 14. Castle courtyard (the Spire)
+// Square setts with grass in some seams and a worn flagged way across; battlement walls with merlons.
+const CY = { sett: '#B9B3A3', sett2: '#B0AA9A', grout: '#A3A684', flag: '#C4BEAE', wall: '#A39C8C', top: '#B8B2A2', mass: '#2E2A3A' };
+def({
+  id: 'courtyard', name: 'Castle courtyard', theme: 'spire',
+  blurb: 'Square setts, grass in the seams, a flagged way across; battlement walls with merlons.',
+  floor(g, R) {
+    bond(g, R, { tw: 42, th: 42, gap: 6, cols: [CY.sett, CY.sett2], grout: CY.grout, r: 7, vary: 0.04, shift: 0.5, o: { d: 2, hk: 0.1, lk: 0.1 } });
+    // the flagged way: long slabs laid across the route from the way in
+    const y = R.din ?? R.H / 2;
+    for (let x = -20, i = 0; x < R.W + 40; i++) { const w = 70 + R.rnd() * 30, h = 110; lying(g, () => rrect(g, x + 2, y - h / 2, w - 4, h, 6), shade(CY.flag, (R.rnd() - 0.5) * 0.06), [x, y - h / 2, w, h], { d: 2.2, sh: 2, hk: 0.1, lk: 0.1 }); x += w; }
+    edgeBand(g, R, { depth: 22, col: shade(CY.grout, 0.04), d: 2, hk: 0.08, lk: 0.1 });
+  },
+  wall: {
+    D: 15, T: 20, ink: CY.wall, top: CY.top,
+    strip(g, S) {
+      const { D, T } = S;
+      K.masonry({ base: CY.wall, top: CY.top, courses: 2, bw: 46, joint: 0.15 })(g, { ...S, T: 0 });
+      if (T <= 0) return;
+      // the wall walk, then merlons standing up on its far half, the gaps between them dark
+      g.fillStyle = shade(CY.top, -0.06); g.fillRect(S.x0, D, S.x1 - S.x0, T);
+      g.strokeStyle = 'rgba(0,0,0,0.12)'; g.lineWidth = 1.3; for (let x = Math.floor(S.x0 / 40) * 40; x < S.x1; x += 40) { g.beginPath(); g.moveTo(x, D + 1); g.lineTo(x, D + T * 0.5); g.stroke(); }
+      const mw = 26, gap = 18;
+      for (let x = Math.floor(S.x0 / (mw + gap)) * (mw + gap); x < S.x1; x += mw + gap) {
+        g.fillStyle = 'rgba(16,10,24,0.25)'; g.fillRect(x - 2, D + T * 0.42, mw + 4, 4);
+        stone(g, () => rrect(g, x, D + T * 0.48, mw, T * 0.52, 2.5), [x, D, mw, T], CY.top, { d: 1.8, hk: 0.22, lk: 0.16 });
+        if (OUTLINES) { g.strokeStyle = S.ink; g.lineWidth = OUTLINE * 0.8; rrect(g, x, D + T * 0.48, mw, T * 0.52, 2.5); g.stroke(); }
+      }
+    },
+  },
+  mass: CY.mass,
+});
+
+// ======================================================================== 15. Ship deck (the Sewers' docks)
+// Long honey-coloured deck planks with dark caulked seams; the ship's rail for walls; the sea beyond.
+const SH = { plank: '#B8956A', plank2: '#AE8C62', seam: '#6E5236', rail: '#7E5A3A', railTop: '#A07A52', sea: '#24484E' };
+def({
+  id: 'ship-deck', name: 'Ship deck', theme: 'sewers',
+  blurb: 'Long deck planks with caulked seams and a hatch; the ship’s rail for walls; the sea beyond.',
+  floor(g, R) {
+    bond(g, R, { tw: 210, th: 30, gap: 2.5, cols: [SH.plank, SH.plank2], grout: SH.seam, r: 2, vary: 0.035, shift: 0.33, o: { d: 1.3, hk: 0.08, lk: 0.08 },
+      each: (x, y, w, h) => { g.fillStyle = rgba(SH.seam, 0.5); for (const k of [8, w - 8]) { g.beginPath(); g.arc(x + k, y + h / 2, 1.8, 0, TAU); g.fill(); } } });
+    // a hatch: a raised frame and a grid of bars, in the biggest stretch of floor
+    const k = R.cells.reduce((a, c) => (c.w * c.h > a.w * a.h ? c : a), R.cells[0]), cx = k.x + k.w * 0.5, cy = k.y + k.h * 0.5;
+    if (R.free(cx, cy, 80)) {
+      lying(g, () => rrect(g, cx - 56, cy - 44, 112, 88, 5), shade(SH.rail, 0.1), [cx - 56, cy - 44, 112, 88], { d: 2.2, sh: 3, hk: 0.16, lk: 0.18 });
+      bev(g, () => rrect(g, cx - 44, cy - 32, 88, 64, 3), '#3E2E22', 2, shade('#3E2E22', 0.2), shade('#3E2E22', -0.3), true);
+      for (let i = -1; i <= 1; i++) stone(g, () => rrect(g, cx + i * 24 - 4, cy - 32, 8, 64, 2), [cx - 44, cy - 32, 88, 64], shade(SH.rail, 0.06), { d: 1.4, hk: 0.18, lk: 0.18 });
+      for (const j of [-0.5, 0.5]) stone(g, () => rrect(g, cx - 44, cy + j * 32 - 4, 88, 8, 2), [cx - 44, cy - 32, 88, 64], shade(SH.rail, 0.06), { d: 1.4, hk: 0.18, lk: 0.18 });
+    }
+    K.edgeFade(g, R, '#3A2818', 0.12, 40);
+  },
+  wall: { D: 15, T: 16, ink: SH.rail, top: SH.railTop, strip: K.boards({ base: SH.rail, top: SH.railTop, strakes: 2, bl: 180, pegs: 90, peg: '#5E4430' }) },
+  mass: SH.sea,
+  massPaint(g, R, pad) { // the sea: deep teal with long soft swells
+    const x0 = -pad, y0 = -pad, X = R.W + pad, Y = R.H + pad;
+    g.fillStyle = SH.sea; g.fillRect(x0, y0, X - x0, Y - y0);
+    g.strokeStyle = 'rgba(160,220,220,0.12)'; g.lineWidth = 3; g.lineCap = 'round';
+    for (let i = 0; i < (X - x0) * (Y - y0) / 5000; i++) { const x = x0 + hash(i, 1.1) * (X - x0), y = y0 + hash(i, 2.2) * (Y - y0), L = 20 + hash(i, 3.3) * 30; g.beginPath(); g.moveTo(x - L / 2, y); g.quadraticCurveTo(x, y - 5, x + L / 2, y); g.stroke(); }
+  },
+});
+
+// ======================================================================== 16. Market street (the Wildwood's town)
+// Setts in rows with a gutter of flags along each wall; shopfronts for walls, striped awnings over their tops.
+const MK = { sett: '#BBAF98', sett2: '#B3A68E', grout: '#A09479', gutter: '#A89C84', wall: '#A08A6E', top: '#B89E7E', mass: '#2E241E', awn: [['#B85E52', '#E8DCC4'], ['#5E7E9A', '#E8DCC4'], ['#7E8E52', '#E8DCC4'], ['#C49A4E', '#F0E2C4']] };
+def({
+  id: 'market-street', name: 'Market street', theme: 'wildwood',
+  blurb: 'Setts in rows, flagged gutters along the walls; shopfronts with striped awnings for walls.',
+  floor(g, R) {
+    bond(g, R, { tw: 58, th: 40, gap: 5, cols: [MK.sett, MK.sett2], grout: MK.grout, r: 8, vary: 0.035, shift: 0.5, o: { d: 1.8, hk: 0.09, lk: 0.09 } });
+    // a gutter of long flags along every wall
+    for (const e of R.edges) {
+      const n = Math.max(1, Math.round(e.len / 72));
+      for (let i = 0; i < n; i++) {
+        const a = i / n, b = (i + 1) / n, P = (t, o) => [e.p0[0] + (e.p1[0] - e.p0[0]) * t - e.o[0] * o, e.p0[1] + (e.p1[1] - e.p0[1]) * t - e.o[1] * o];
+        const q = [P(a, 0), P(b, 0), P(b, 30), P(a, 30)], xs = q.map((p) => p[0]), ys = q.map((p) => p[1]);
+        const box = [Math.min(...xs), Math.min(...ys), Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)];
+        stone(g, () => rrect(g, box[0] + 2, box[1] + 2, box[2] - 4, box[3] - 4, 4), box, shade(MK.gutter, (R.rnd() - 0.5) * 0.06), { d: 2, hk: 0.1, lk: 0.12 });
+      }
+    }
+  },
+  wall: {
+    D: 15, T: 20, ink: MK.wall, top: MK.top, over: 10,
+    strip(g, S) {
+      const { D, T } = S;
+      K.masonry({ base: MK.wall, top: MK.top, courses: 1, bw: 60, joint: 0.12 })(g, { ...S, T: 0 });
+      g.fillStyle = shade(MK.top, -0.1); g.fillRect(S.x0, D, S.x1 - S.x0, T);
+      if (!S.edge) { K.capStones(g, S, { top: MK.top }); return; }
+      // shops: an awning over each, its scalloped edge hanging out over the face towards the street
+      const shop = 150;
+      for (let u = Math.floor(S.x0 / shop) * shop; u < S.x1; u += shop) {
+        const i = Math.abs(Math.round(u / shop + S.len)) % MK.awn.length, [c1, c2] = MK.awn[i], x0 = u + 14, x1 = u + shop - 14, sw = 14;
+        const edge = () => { g.beginPath(); g.moveTo(x0, D + T); g.lineTo(x0, 2); for (let x = x0; x < x1 - 1; x += sw) g.quadraticCurveTo(x + sw / 2, -6, Math.min(x1, x + sw), 2); g.lineTo(x1, D + T); g.closePath(); };
+        g.fillStyle = 'rgba(16,10,24,0.2)'; g.save(); g.translate(2, -4); edge(); g.fill(); g.restore();
+        g.save(); edge(); g.clip();
+        for (let x = x0, k = 0; x < x1; x += sw, k++) { const c = K.faceCol(k % 2 ? c2 : c1, S.k * 0.4); const gr = g.createLinearGradient(0, -6, 0, D + T); gr.addColorStop(0, shade(c, -0.12)); gr.addColorStop(1, shade(c, 0.06)); g.fillStyle = gr; g.fillRect(x, -8, sw, D + T + 8); }
+        g.restore();
+        if (OUTLINES) { g.strokeStyle = inkFor(c1); g.lineWidth = OUTLINE * 0.8; g.lineJoin = 'round'; edge(); g.stroke(); }
+      }
+    },
+  },
+  mass: MK.mass,
+});
+
+// ======================================================================== 17. Bandit camp (the Wildwood)
+// Trodden earth worn bare in the middle, grass holding on at the edges, straw and kicked logs; a stake palisade.
+const BC = { earth: '#B8A27A', earth2: '#AA9470', grass: '#9EA86E', straw: '#D2B670', log: '#8A6A48', bark: '#7A5A3C', wood: '#C8A878', mass: '#1E2414' };
+def({
+  id: 'bandit-camp', name: 'Bandit camp', theme: 'wildwood',
+  blurb: 'Trodden earth worn bare, grass at the edges, straw and a few logs; a stake palisade for walls.',
+  floor(g, R) {
+    base(g, R, shade(BC.earth, 0.02), shade(BC.earth2, -0.03));
+    patches(g, R, { per: 0.8, r0: 70, r1: 140, col: shade(BC.earth, 0.05), d: 2, hk: 0.05, lk: 0.06 });
+    edgeBand(g, R, { depth: 46, step: 50, col: BC.grass, d: 2.4, hk: 0.08, lk: 0.1 });
+    // a few logs kicked against the walls, lying along them
+    for (const [x, y, e] of R.along(380, 40, 0.5)) {
+      const a = Math.atan2(e.d[1], e.d[0]) + (R.rnd() - 0.5) * 0.4, L = 70 + R.rnd() * 30, r = 10;
+      g.save(); g.translate(x, y); g.rotate(a);
+      lying(g, () => rrect(g, -L / 2, -r, L, r * 2, r), BC.bark, [-L / 2, -r, L, r * 2], { d: 2, sh: 3, hk: 0.14, lk: 0.18, shadow: 'rgba(30,20,10,0.22)' });
+      stone(g, () => { g.beginPath(); g.ellipse(L / 2 - 2, 0, 4, r - 1, 0, 0, TAU); }, [L / 2 - 6, -r, 8, r * 2], BC.wood, { d: 1, hk: 0.2, lk: 0.2 });
+      g.restore();
+    }
+    for (const [x, y] of R.scatter(260, 30, 0.22)) F.pebbles(g, x, y, R, '#B4A68C', 2);
+    for (const [x, y] of R.along(150, () => 50 + R.rnd() * 40, 0.4)) { for (let i = 0; i < 7; i++) { const a = R.rnd() * 1.4 - 0.7, L = 16 + R.rnd() * 10, sx = x + (R.rnd() - 0.5) * 24, sy = y + (R.rnd() - 0.5) * 16; lying(g, () => taper(g, [[sx - Math.cos(a) * L / 2, sy - Math.sin(a) * L / 2], [sx, sy], [sx + Math.cos(a) * L / 2, sy + Math.sin(a) * L / 2]], 3.4, 2.2), i % 3 ? BC.straw : shade(BC.straw, -0.1), [sx - L, sy - L, L * 2, L * 2], { d: 1, sh: 1.4, shadow: 'rgba(60,40,20,0.14)' }); } }
+  },
+  wall: { D: 16, T: 18, ink: BC.bark, top: BC.wood, strip: K.palisade({ base: BC.bark, top: BC.wood, lw: 18 }) },
+  mass: BC.mass,
+});
+
+// ======================================================================== 18. Mushroom grotto (the Warren's deep end)
+// Soft plum-brown loam with pale moss; giant mushroom caps sitting on the wall lips, a faint glow under them.
+const MG = { loam: '#9C8A8C', loam2: '#8F7E82', moss: '#A8A88A', wall: '#6E5E66', top: '#7E6C74', mass: '#1C1620', cap: ['#C47A6A', '#B88AB0', '#D0A070'], stem: '#E6DCC8', glow: '170,230,200' };
+def({
+  id: 'mushroom-grotto', name: 'Mushroom grotto', theme: 'warren',
+  blurb: 'Soft plum loam and pale moss; giant mushroom caps on the wall lips, a faint glow under them.',
+  floor(g, R) {
+    base(g, R, shade(MG.loam, 0.03), shade(MG.loam2, -0.03));
+    patches(g, R, { per: 1.0, r0: 60, r1: 130, col: shade(MG.loam2, -0.03), sunk: true, d: 2, hk: 0.06, lk: 0.06 });
+    patches(g, R, { per: 0.7, r0: 40, r1: 80, col: mix(MG.moss, MG.loam, 0.55), d: 2, hk: 0.06, lk: 0.08, alpha: 0.35, lobes: 10, wob: 0.3 });
+    edgeBand(g, R, { depth: 22, col: shade(MG.loam2, -0.08), d: 2.2, hk: 0.08, lk: 0.1 });
+    g.save(); g.globalCompositeOperation = 'lighter';
+    for (const [x, y] of R.along(240, 6, 0.6)) { const gr = g.createRadialGradient(x, y, 0, x, y, 90); gr.addColorStop(0, `rgba(${MG.glow},0.1)`); gr.addColorStop(1, `rgba(${MG.glow},0)`); g.fillStyle = gr; g.beginPath(); g.arc(x, y, 90, 0, TAU); g.fill(); }
+    g.restore();
+  },
+  wall: {
+    D: 16, T: 18, ink: MG.wall, top: MG.top, over: 26, ownInk: true,
+    strip(g, S) {
+      K.rockwall({ base: MG.wall, top: MG.top, mass: MG.mass, bw: [44, 80], over: 4 })(g, S);
+      if (!S.edge) return;
+      // caps: a big one with one or two small beside it, seen from above, leaning out over the floor
+      const [lu, lv] = K.lightNow();
+      for (let u = 60 + S.rnd() * 80; u < S.len - 40; u += 200 + S.rnd() * 160) {
+        const col = MG.cap[Math.floor(S.rnd() * MG.cap.length)], set = [[0, 22 + S.rnd() * 6, 6], [24 + S.rnd() * 6, 12 + S.rnd() * 4, 2], [-20 - S.rnd() * 6, 9 + S.rnd() * 3, 0]];
+        for (const [du, r, dv] of set.slice(0, 2 + (S.rnd() < 0.5 ? 1 : 0)).sort((a, b) => a[1] - b[1])) {
+          const cx = u + du, cy = S.D * 0.3 - dv;
+          g.fillStyle = 'rgba(20,10,20,0.22)'; g.beginPath(); g.ellipse(cx - lu * 4, cy - lv * 4, r, r * 0.9, 0, 0, TAU); g.fill();
+          if (OUTLINES) { g.fillStyle = inkFor(col); g.beginPath(); g.ellipse(cx, cy, r + OUTLINE, r * 0.9 + OUTLINE, 0, 0, TAU); g.fill(); }
+          const rg = g.createRadialGradient(cx + lu * r * 0.35, cy + lv * r * 0.35, r * 0.1, cx, cy, r); rg.addColorStop(0, shade(col, 0.2)); rg.addColorStop(1, shade(col, -0.18));
+          g.fillStyle = rg; g.beginPath(); g.ellipse(cx, cy, r, r * 0.9, 0, 0, TAU); g.fill();
+          g.fillStyle = rgba(MG.stem, 0.75); for (let k = 0; k < 3; k++) { const a = S.rnd() * TAU, d = r * (0.3 + S.rnd() * 0.35); g.beginPath(); g.ellipse(cx + Math.cos(a) * d, cy + Math.sin(a) * d * 0.9, r * 0.13, r * 0.11, 0, 0, TAU); g.fill(); }
+        }
+      }
+    },
+  },
+  mass: MG.mass,
+});
+
 // ---------------------------------------------------------------- painting a room
 // g: the floor cache, (0,0) the floor's corner. Paints the rock beyond, the floor (inside the cells, round the
 // free-standing walls), the foot shadow, then every wall.
@@ -458,7 +778,7 @@ export function paintPlace(g, w, id, pad = 48) {
   const seed = [...id].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) | 0, 7);
   const R = K.roomOf(w, seed);
   g.save();
-  K.massLumps(g, R, pad + 4, P.mass);
+  if (P.massPaint) P.massPaint(g, R, pad + 4); else K.massLumps(g, R, pad + 4, P.mass);
   g.save();
   g.beginPath(); for (const k of R.cells) g.rect(k.x, k.y, k.w, k.h); g.clip();
   g.beginPath(); g.rect(-100, -100, R.W + 200, R.H + 200); for (const b of R.blocks) g.rect(b.x - 2, b.y - 2, b.w + 4, b.h + 4); g.clip('evenodd');
