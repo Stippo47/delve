@@ -43,9 +43,16 @@ def skin_defs(S, key):
     return f"url(#gFace_{key})", f"url(#gHand_{key})", (c[7], c[8]), c[9]
 
 
-def face(S, sk, ears=True, decor="", d=HEAD, ear_y=108.7):
-    """The heroes' head (their exact path), optional ears, extra paint clipped to it (stubble, scars, warpaint)."""
+def face(S, sk, ears=True, decor="", d=HEAD, ear_y=108.7, bald=None):
+    """The heroes' head (their exact path), optional ears, extra paint clipped to it (stubble, scars, warpaint).
+    bald = a colour: a bare scalp lit from the top left like any other shape (the face gradient is dark at the top,
+    where hair would shade it)."""
     fc, _, er, _ = sk
+    if bald:
+        if ears:
+            S.shape(ell(52.1, ear_y, 7, 9.6), fill=er[0], shadow=0, side=False)
+            S.shape(ell(147.8, ear_y, 7, 9.6), fill=er[1], shadow=0, side=False)
+        return S.shape(d, bald, shadow=5, decor=decor)
     if ears:
         S.shape(ell(52.1, ear_y, 7, 9.6), fill=er[0], shadow=0, side=False)
         S.shape(ell(147.8, ear_y, 7, 9.6), fill=er[1], shadow=0, side=False)
