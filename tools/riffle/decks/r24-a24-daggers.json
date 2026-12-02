@@ -1,0 +1,916 @@
+{
+  "title": "Round 24: daggers and knives",
+  "topic": "art",
+  "stack": "r24-assets",
+  "priority": 2,
+  "cards": [
+    {
+      "id": "report",
+      "kind": "report",
+      "rarity": "rare",
+      "title": "Daggers and knives",
+      "text": "22 kinds of knife, 60 shapes by grade; any material, wear, trim or magic touch on any of them.",
+      "why": "Built in code from the Bandit's, Shade's and Twinfang's knives, so any mix works: a rusty bronze kris, a gemmed stiletto of frost. Grades change the shape (guard, length, hook, waves), never the colour.",
+      "details": "# Round 24, lane a24-daggers: daggers and knives\r\n\r\nThe designer: \"Get agents to make BUNCH OF ASSETS. Trying as hard to stay with the stuff we have now.\" This lane's pool\r\nis daggers and knives, for the planned unit creator (docs/creator22.md, creator22b.md). Nothing is wired into the game.\r\n\r\n**What there is:** 22 kinds of knife, 60 shapes across their grades, 11 materials, 5 conditions, 6 trims, 9 school\r\ntouches, and pairs for twin-blade fighters. Any mix draws: a rusty bronze kris, a gemmed stiletto of frost, two\r\nkarambits of poison. 110 pictures in docs/clips/a24-daggers/ (one item each: large alone on a floor, then held by the\r\nplain base person close and at game size in four facings on two floors), square thumbs in thumbs/.\r\n\r\n**How it is made:** js/gear-daggers.js, in code, no finished pictures. A blade is a centre line (straight, or bent for\r\nfangs, claws, sickles, kris waves) and two edges given as offsets along it, with a ridge between them: the light face\r\nleft of the ridge, the dark face right, exactly the heroes' gSteel (light left, darker right, hard line down the\r\nmiddle). Single-edged knives put the ridge near the edge, so the dark strip reads as the bevel. Edge modifiers then\r\ncut the shape: knapped scallops (stone, glass), unevenness (bone, crude), saw teeth, a swordbreaker's comb, chips,\r\na snapped point. Guards, grips and pommels are their own shapes with the brass-and-shade treatment of the heroes'\r\nguards, and the guard throws a contact shadow on the blade."
+    },
+    {
+      "id": "b-dagger",
+      "kind": "board",
+      "rarity": "common",
+      "title": "Daggers, grade by grade",
+      "text": "Each kind from its plainest grade up. Big alone, then held by the plain person at game size.",
+      "why": "Tick the shapes that read as a new step at game size; comment on any that look off or too much.",
+      "pick": [
+        "dagger-2",
+        "dagger-4",
+        "dagger-5"
+      ],
+      "items": [
+        {
+          "id": "dagger-1",
+          "label": "Crude dagger",
+          "image": "../../../docs/clips/a24-daggers/dagger/dagger-1.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/dagger-1.png",
+          "text": "The base line: the Bandit's and the Shade's knife. Each grade adds guard and length."
+        },
+        {
+          "id": "dagger-2",
+          "label": "Dagger",
+          "image": "../../../docs/clips/a24-daggers/dagger/dagger-2.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/dagger-2.png",
+          "text": "The base line: the Bandit's and the Shade's knife. Each grade adds guard and length."
+        },
+        {
+          "id": "dagger-3",
+          "label": "Fine dagger",
+          "image": "../../../docs/clips/a24-daggers/dagger/dagger-3.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/dagger-3.png",
+          "text": "The base line: the Bandit's and the Shade's knife. Each grade adds guard and length."
+        },
+        {
+          "id": "dagger-4",
+          "label": "Knight's dagger",
+          "image": "../../../docs/clips/a24-daggers/dagger/dagger-4.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/dagger-4.png",
+          "text": "The base line: the Bandit's and the Shade's knife. Each grade adds guard and length."
+        },
+        {
+          "id": "dagger-5",
+          "label": "Heirloom dagger",
+          "image": "../../../docs/clips/a24-daggers/dagger/dagger-5.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/dagger-5.png",
+          "text": "The base line: the Bandit's and the Shade's knife. Each grade adds guard and length."
+        }
+      ]
+    },
+    {
+      "id": "b-fang",
+      "kind": "board",
+      "rarity": "common",
+      "title": "Fangs and claws",
+      "text": "Each kind from its plainest grade up. Big alone, then held by the plain person at game size.",
+      "why": "Tick the shapes that read as a new step at game size; comment on any that look off or too much.",
+      "pick": [
+        "fang-3",
+        "karambit-3"
+      ],
+      "items": [
+        {
+          "id": "fang-2",
+          "label": "Hooked knife",
+          "image": "../../../docs/clips/a24-daggers/fang/fang-2.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/fang-2.png",
+          "text": "The Twinfang's hooked dagger. The hook deepens with each grade."
+        },
+        {
+          "id": "fang-3",
+          "label": "Fang",
+          "image": "../../../docs/clips/a24-daggers/fang/fang-3.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/fang-3.png",
+          "text": "The Twinfang's hooked dagger. The hook deepens with each grade."
+        },
+        {
+          "id": "fang-4",
+          "label": "Great fang",
+          "image": "../../../docs/clips/a24-daggers/fang/fang-4.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/fang-4.png",
+          "text": "The Twinfang's hooked dagger. The hook deepens with each grade."
+        },
+        {
+          "id": "karambit-2",
+          "label": "Karambit",
+          "image": "../../../docs/clips/a24-daggers/karambit/karambit-2.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/karambit-2.png",
+          "text": "A claw: the blade curls forward and in, a finger ring behind the fist."
+        },
+        {
+          "id": "karambit-3",
+          "label": "Tiger claw",
+          "image": "../../../docs/clips/a24-daggers/karambit/karambit-3.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/karambit-3.png",
+          "text": "A claw: the blade curls forward and in, a finger ring behind the fist."
+        }
+      ]
+    },
+    {
+      "id": "b-kitchen",
+      "kind": "board",
+      "rarity": "common",
+      "title": "Kitchen and work knives",
+      "text": "Each kind from its plainest grade up. Big alone, then held by the plain person at game size.",
+      "why": "Tick the shapes that read as a new step at game size; comment on any that look off or too much.",
+      "pick": [
+        "kitchen-2",
+        "cleaver-3",
+        "sickle-3"
+      ],
+      "items": [
+        {
+          "id": "kitchen-1",
+          "label": "Old kitchen knife",
+          "image": "../../../docs/clips/a24-daggers/kitchen/kitchen-1.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/kitchen-1.png",
+          "text": "The peasant's first blade (creator plan: kitchen knife at level 1)."
+        },
+        {
+          "id": "kitchen-2",
+          "label": "Kitchen knife",
+          "image": "../../../docs/clips/a24-daggers/kitchen/kitchen-2.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/kitchen-2.png",
+          "text": "The peasant's first blade (creator plan: kitchen knife at level 1)."
+        },
+        {
+          "id": "kitchen-3",
+          "label": "Chef's knife",
+          "image": "../../../docs/clips/a24-daggers/kitchen/kitchen-3.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/kitchen-3.png",
+          "text": "The peasant's first blade (creator plan: kitchen knife at level 1)."
+        },
+        {
+          "id": "carving-2",
+          "label": "Carving knife",
+          "image": "../../../docs/clips/a24-daggers/carving/carving-2.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/carving-2.png",
+          "text": "Long and narrow, the point turned up a little."
+        },
+        {
+          "id": "carving-3",
+          "label": "Carver",
+          "image": "../../../docs/clips/a24-daggers/carving/carving-3.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/carving-3.png",
+          "text": "Long and narrow, the point turned up a little."
+        },
+        {
+          "id": "cleaver-1",
+          "label": "Chopper",
+          "image": "../../../docs/clips/a24-daggers/cleaver/cleaver-1.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/cleaver-1.png",
+          "text": "A slab. The Chef's kind of blade, from a hatchet-sized chopper up."
+        },
+        {
+          "id": "cleaver-2",
+          "label": "Cleaver",
+          "image": "../../../docs/clips/a24-daggers/cleaver/cleaver-2.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/cleaver-2.png",
+          "text": "A slab. The Chef's kind of blade, from a hatchet-sized chopper up."
+        },
+        {
+          "id": "cleaver-3",
+          "label": "Butcher's cleaver",
+          "image": "../../../docs/clips/a24-daggers/cleaver/cleaver-3.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/cleaver-3.png",
+          "text": "A slab. The Chef's kind of blade, from a hatchet-sized chopper up."
+        },
+        {
+          "id": "sickle-1",
+          "label": "Hand sickle",
+          "image": "../../../docs/clips/a24-daggers/sickle/sickle-1.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/sickle-1.png",
+          "text": "A crescent on a wooden handle; Grandpa Sickle's tool. The kama is its fighting cousin."
+        },
+        {
+          "id": "sickle-2",
+          "label": "Sickle",
+          "image": "../../../docs/clips/a24-daggers/sickle/sickle-2.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/sickle-2.png",
+          "text": "A crescent on a wooden handle; Grandpa Sickle's tool. The kama is its fighting cousin."
+        },
+        {
+          "id": "sickle-3",
+          "label": "Kama",
+          "image": "../../../docs/clips/a24-daggers/sickle/sickle-3.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/sickle-3.png",
+          "text": "A crescent on a wooden handle; Grandpa Sickle's tool. The kama is its fighting cousin."
+        }
+      ]
+    },
+    {
+      "id": "b-long",
+      "kind": "board",
+      "rarity": "common",
+      "title": "Long and thin knives",
+      "text": "Each kind from its plainest grade up. Big alone, then held by the plain person at game size.",
+      "why": "Tick the shapes that read as a new step at game size; comment on any that look off or too much.",
+      "pick": [
+        "stiletto-4",
+        "dirk-4",
+        "tanto-3"
+      ],
+      "items": [
+        {
+          "id": "stiletto-2",
+          "label": "Stiletto",
+          "image": "../../../docs/clips/a24-daggers/stiletto/stiletto-2.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/stiletto-2.png",
+          "text": "A needle: long, thin, square-shouldered. Reads as a line."
+        },
+        {
+          "id": "stiletto-3",
+          "label": "Fine stiletto",
+          "image": "../../../docs/clips/a24-daggers/stiletto/stiletto-3.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/stiletto-3.png",
+          "text": "A needle: long, thin, square-shouldered. Reads as a line."
+        },
+        {
+          "id": "stiletto-4",
+          "label": "Duellist's stiletto",
+          "image": "../../../docs/clips/a24-daggers/stiletto/stiletto-4.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/stiletto-4.png",
+          "text": "A needle: long, thin, square-shouldered. Reads as a line."
+        },
+        {
+          "id": "dirk-2",
+          "label": "Dirk",
+          "image": "../../../docs/clips/a24-daggers/dirk/dirk-2.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/dirk-2.png",
+          "text": "A long straight knife with no crossguard; the back turns to a false edge near the point."
+        },
+        {
+          "id": "dirk-3",
+          "label": "Long dirk",
+          "image": "../../../docs/clips/a24-daggers/dirk/dirk-3.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/dirk-3.png",
+          "text": "A long straight knife with no crossguard; the back turns to a false edge near the point."
+        },
+        {
+          "id": "dirk-4",
+          "label": "Highland dirk",
+          "image": "../../../docs/clips/a24-daggers/dirk/dirk-4.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/dirk-4.png",
+          "text": "A long straight knife with no crossguard; the back turns to a false edge near the point."
+        },
+        {
+          "id": "seax-2",
+          "label": "Seax",
+          "image": "../../../docs/clips/a24-daggers/seax/seax-2.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/seax-2.png",
+          "text": "The broken-back knife: the back rises, then breaks straight down to the point."
+        },
+        {
+          "id": "seax-3",
+          "label": "Long seax",
+          "image": "../../../docs/clips/a24-daggers/seax/seax-3.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/seax-3.png",
+          "text": "The broken-back knife: the back rises, then breaks straight down to the point."
+        },
+        {
+          "id": "tanto-2",
+          "label": "Tanto",
+          "image": "../../../docs/clips/a24-daggers/tanto/tanto-2.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/tanto-2.png",
+          "text": "The Samurai's short blade: straight, a cut chisel point, a small round guard."
+        },
+        {
+          "id": "tanto-3",
+          "label": "Fine tanto",
+          "image": "../../../docs/clips/a24-daggers/tanto/tanto-3.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/tanto-3.png",
+          "text": "The Samurai's short blade: straight, a cut chisel point, a small round guard."
+        },
+        {
+          "id": "hunting-2",
+          "label": "Hunting knife",
+          "image": "../../../docs/clips/a24-daggers/hunting/hunting-2.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/hunting-2.png",
+          "text": "A clip point; the Huntress's and Trapper's kind."
+        },
+        {
+          "id": "hunting-3",
+          "label": "Big hunting knife",
+          "image": "../../../docs/clips/a24-daggers/hunting/hunting-3.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/hunting-3.png",
+          "text": "A clip point; the Huntress's and Trapper's kind."
+        }
+      ]
+    },
+    {
+      "id": "b-odd",
+      "kind": "board",
+      "rarity": "common",
+      "title": "Odd shapes",
+      "text": "Each kind from its plainest grade up. Big alone, then held by the plain person at game size.",
+      "why": "Tick the shapes that read as a new step at game size; comment on any that look off or too much.",
+      "pick": [
+        "kris-4",
+        "parry-4",
+        "push-3"
+      ],
+      "items": [
+        {
+          "id": "kris-2",
+          "label": "Kris",
+          "image": "../../../docs/clips/a24-daggers/kris/kris-2.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/kris-2.png",
+          "text": "A wavy blade. The number of waves is the grade."
+        },
+        {
+          "id": "kris-3",
+          "label": "Five-wave kris",
+          "image": "../../../docs/clips/a24-daggers/kris/kris-3.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/kris-3.png",
+          "text": "A wavy blade. The number of waves is the grade."
+        },
+        {
+          "id": "kris-4",
+          "label": "Seven-wave kris",
+          "image": "../../../docs/clips/a24-daggers/kris/kris-4.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/kris-4.png",
+          "text": "A wavy blade. The number of waves is the grade."
+        },
+        {
+          "id": "parry-2",
+          "label": "Long-guard dagger",
+          "image": "../../../docs/clips/a24-daggers/parry/parry-2.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/parry-2.png",
+          "text": "An off-hand blade for catching swords: big guards."
+        },
+        {
+          "id": "parry-3",
+          "label": "Ringed parrying dagger",
+          "image": "../../../docs/clips/a24-daggers/parry/parry-3.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/parry-3.png",
+          "text": "An off-hand blade for catching swords: big guards."
+        },
+        {
+          "id": "parry-4",
+          "label": "Main-gauche",
+          "image": "../../../docs/clips/a24-daggers/parry/parry-4.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/parry-4.png",
+          "text": "An off-hand blade for catching swords: big guards."
+        },
+        {
+          "id": "breaker-3",
+          "label": "Swordbreaker",
+          "image": "../../../docs/clips/a24-daggers/breaker/breaker-3.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/breaker-3.png",
+          "text": "Teeth along the back to trap a blade."
+        },
+        {
+          "id": "breaker-4",
+          "label": "Great swordbreaker",
+          "image": "../../../docs/clips/a24-daggers/breaker/breaker-4.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/breaker-4.png",
+          "text": "Teeth along the back to trap a blade."
+        },
+        {
+          "id": "push-1",
+          "label": "Punch knife",
+          "image": "../../../docs/clips/a24-daggers/push/push-1.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/push-1.png",
+          "text": "Held across the fist, the blade out from the knuckles."
+        },
+        {
+          "id": "push-2",
+          "label": "Push dagger",
+          "image": "../../../docs/clips/a24-daggers/push/push-2.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/push-2.png",
+          "text": "Held across the fist, the blade out from the knuckles."
+        },
+        {
+          "id": "push-3",
+          "label": "Katar",
+          "image": "../../../docs/clips/a24-daggers/push/push-3.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/push-3.png",
+          "text": "Held across the fist, the blade out from the knuckles."
+        }
+      ]
+    },
+    {
+      "id": "b-tools",
+      "kind": "board",
+      "rarity": "common",
+      "title": "Thrown and hidden",
+      "text": "Each kind from its plainest grade up. Big alone, then held by the plain person at game size.",
+      "why": "Tick the shapes that read as a new step at game size; comment on any that look off or too much.",
+      "pick": [
+        "throwing-3",
+        "kunai-3",
+        "hidden-4"
+      ],
+      "items": [
+        {
+          "id": "throwing-2",
+          "label": "Two throwing knives",
+          "image": "../../../docs/clips/a24-daggers/throwing/throwing-2.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/throwing-2.png",
+          "text": "Small balanced knives with no grip, held as a fan. The count is the grade."
+        },
+        {
+          "id": "throwing-3",
+          "label": "Three throwing knives",
+          "image": "../../../docs/clips/a24-daggers/throwing/throwing-3.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/throwing-3.png",
+          "text": "Small balanced knives with no grip, held as a fan. The count is the grade."
+        },
+        {
+          "id": "throwing-4",
+          "label": "Fan of knives",
+          "image": "../../../docs/clips/a24-daggers/throwing/throwing-4.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/throwing-4.png",
+          "text": "Small balanced knives with no grip, held as a fan. The count is the grade."
+        },
+        {
+          "id": "kunai-2",
+          "label": "Kunai",
+          "image": "../../../docs/clips/a24-daggers/kunai/kunai-2.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/kunai-2.png",
+          "text": "The ninja's tool knife: a leaf blade, a cord-bound grip, a ring."
+        },
+        {
+          "id": "kunai-3",
+          "label": "Great kunai",
+          "image": "../../../docs/clips/a24-daggers/kunai/kunai-3.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/kunai-3.png",
+          "text": "The ninja's tool knife: a leaf blade, a cord-bound grip, a ring."
+        },
+        {
+          "id": "hidden-3",
+          "label": "Wrist blade",
+          "image": "../../../docs/clips/a24-daggers/hidden/hidden-3.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/hidden-3.png",
+          "text": "The assassin's blade: strapped under the wrist, out past the fist."
+        },
+        {
+          "id": "hidden-4",
+          "label": "Assassin's blade",
+          "image": "../../../docs/clips/a24-daggers/hidden/hidden-4.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/hidden-4.png",
+          "text": "The assassin's blade: strapped under the wrist, out past the fist."
+        }
+      ]
+    },
+    {
+      "id": "b-old",
+      "kind": "board",
+      "rarity": "common",
+      "title": "Stone, bone and cult",
+      "text": "Each kind from its plainest grade up. Big alone, then held by the plain person at game size.",
+      "why": "Tick the shapes that read as a new step at game size; comment on any that look off or too much.",
+      "pick": [
+        "bone-3",
+        "flint-2",
+        "ritual-5"
+      ],
+      "items": [
+        {
+          "id": "bone-1",
+          "label": "Bone splinter",
+          "image": "../../../docs/clips/a24-daggers/bone/bone-1.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/bone-1.png",
+          "text": "Cut from bone: a splinter, a shaped knife, a jaw with its teeth."
+        },
+        {
+          "id": "bone-2",
+          "label": "Bone knife",
+          "image": "../../../docs/clips/a24-daggers/bone/bone-2.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/bone-2.png",
+          "text": "Cut from bone: a splinter, a shaped knife, a jaw with its teeth."
+        },
+        {
+          "id": "bone-3",
+          "label": "Jawbone knife",
+          "image": "../../../docs/clips/a24-daggers/bone/bone-3.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/bone-3.png",
+          "text": "Cut from bone: a splinter, a shaped knife, a jaw with its teeth."
+        },
+        {
+          "id": "flint-1",
+          "label": "Flint flake",
+          "image": "../../../docs/clips/a24-daggers/flint/flint-1.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/flint-1.png",
+          "text": "Knapped stone bound to wood. Obsidian is the same knife in a glassier stone."
+        },
+        {
+          "id": "flint-2",
+          "label": "Flint knife",
+          "image": "../../../docs/clips/a24-daggers/flint/flint-2.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/flint-2.png",
+          "text": "Knapped stone bound to wood. Obsidian is the same knife in a glassier stone."
+        },
+        {
+          "id": "flint-3",
+          "label": "Long flint blade",
+          "image": "../../../docs/clips/a24-daggers/flint/flint-3.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/flint-3.png",
+          "text": "Knapped stone bound to wood. Obsidian is the same knife in a glassier stone."
+        },
+        {
+          "id": "ritual-3",
+          "label": "Ritual dagger",
+          "image": "../../../docs/clips/a24-daggers/ritual/ritual-3.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/ritual-3.png",
+          "text": "For the cults: a moon guard, a crescent knife, a serpent blade."
+        },
+        {
+          "id": "ritual-4",
+          "label": "Sacrificial knife",
+          "image": "../../../docs/clips/a24-daggers/ritual/ritual-4.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/ritual-4.png",
+          "text": "For the cults: a moon guard, a crescent knife, a serpent blade."
+        },
+        {
+          "id": "ritual-5",
+          "label": "Serpent blade",
+          "image": "../../../docs/clips/a24-daggers/ritual/ritual-5.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/ritual-5.png",
+          "text": "For the cults: a moon guard, a crescent knife, a serpent blade."
+        }
+      ]
+    },
+    {
+      "id": "b-material",
+      "kind": "board",
+      "rarity": "common",
+      "title": "Materials",
+      "text": "The same dagger in each material. Stone and glass are knapped; bone is uneven; crystal has facets.",
+      "why": "Tick what reads at game size and fits the heroes; comment on anything too much or too faint.",
+      "pick": [
+        "mat-bronze",
+        "mat-gold",
+        "mat-obsidian"
+      ],
+      "items": [
+        {
+          "id": "mat-wood",
+          "label": "Wood dagger",
+          "image": "../../../docs/clips/a24-daggers/material/mat-wood.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/mat-wood.png"
+        },
+        {
+          "id": "mat-bronze",
+          "label": "Bronze dagger",
+          "image": "../../../docs/clips/a24-daggers/material/mat-bronze.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/mat-bronze.png"
+        },
+        {
+          "id": "mat-iron",
+          "label": "Iron dagger",
+          "image": "../../../docs/clips/a24-daggers/material/mat-iron.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/mat-iron.png"
+        },
+        {
+          "id": "mat-steel",
+          "label": "Dagger",
+          "image": "../../../docs/clips/a24-daggers/material/mat-steel.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/mat-steel.png"
+        },
+        {
+          "id": "mat-silver",
+          "label": "Silver dagger",
+          "image": "../../../docs/clips/a24-daggers/material/mat-silver.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/mat-silver.png"
+        },
+        {
+          "id": "mat-gold",
+          "label": "Gold dagger",
+          "image": "../../../docs/clips/a24-daggers/material/mat-gold.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/mat-gold.png"
+        },
+        {
+          "id": "mat-darksteel",
+          "label": "Dark steel dagger",
+          "image": "../../../docs/clips/a24-daggers/material/mat-darksteel.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/mat-darksteel.png"
+        },
+        {
+          "id": "mat-crystal",
+          "label": "Crystal dagger",
+          "image": "../../../docs/clips/a24-daggers/material/mat-crystal.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/mat-crystal.png"
+        },
+        {
+          "id": "mat-bone",
+          "label": "Bone dagger",
+          "image": "../../../docs/clips/a24-daggers/material/mat-bone.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/mat-bone.png"
+        },
+        {
+          "id": "mat-flint",
+          "label": "Flint knife",
+          "image": "../../../docs/clips/a24-daggers/material/mat-flint.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/mat-flint.png"
+        },
+        {
+          "id": "mat-obsidian",
+          "label": "Obsidian flint knife",
+          "image": "../../../docs/clips/a24-daggers/material/mat-obsidian.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/mat-obsidian.png"
+        }
+      ]
+    },
+    {
+      "id": "b-condition",
+      "kind": "board",
+      "rarity": "common",
+      "title": "Wear and damage",
+      "text": "Chipped, rusty (green on bronze), a snapped point, a cracked stone blade.",
+      "why": "Tick what reads at game size and fits the heroes; comment on anything too much or too faint.",
+      "pick": [
+        "cond-chipped-dagger-steel",
+        "cond-broken-dagger-steel",
+        "cond-rusty-dagger-iron"
+      ],
+      "items": [
+        {
+          "id": "cond-chipped-dagger-steel",
+          "label": "Chipped dagger",
+          "image": "../../../docs/clips/a24-daggers/condition/cond-chipped-dagger-steel.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/cond-chipped-dagger-steel.png"
+        },
+        {
+          "id": "cond-rusty-dagger-iron",
+          "label": "Rusty iron dagger",
+          "image": "../../../docs/clips/a24-daggers/condition/cond-rusty-dagger-iron.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/cond-rusty-dagger-iron.png"
+        },
+        {
+          "id": "cond-broken-dagger-steel",
+          "label": "Broken tip dagger",
+          "image": "../../../docs/clips/a24-daggers/condition/cond-broken-dagger-steel.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/cond-broken-dagger-steel.png"
+        },
+        {
+          "id": "cond-rusty-dagger-bronze",
+          "label": "Green with age bronze dagger",
+          "image": "../../../docs/clips/a24-daggers/condition/cond-rusty-dagger-bronze.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/cond-rusty-dagger-bronze.png"
+        },
+        {
+          "id": "cond-cracked-flint-obsidian",
+          "label": "Cracked obsidian flint knife",
+          "image": "../../../docs/clips/a24-daggers/condition/cond-cracked-flint-obsidian.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/cond-cracked-flint-obsidian.png"
+        },
+        {
+          "id": "cond-broken-kitchen-steel",
+          "label": "Broken tip kitchen knife",
+          "image": "../../../docs/clips/a24-daggers/condition/cond-broken-kitchen-steel.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/cond-broken-kitchen-steel.png"
+        },
+        {
+          "id": "cond-rusty-sickle-iron",
+          "label": "Rusty sickle",
+          "image": "../../../docs/clips/a24-daggers/condition/cond-rusty-sickle-iron.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/cond-rusty-sickle-iron.png"
+        },
+        {
+          "id": "cond-chipped-seax-iron",
+          "label": "Chipped seax",
+          "image": "../../../docs/clips/a24-daggers/condition/cond-chipped-seax-iron.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/cond-chipped-seax-iron.png"
+        }
+      ]
+    },
+    {
+      "id": "b-decor",
+      "kind": "board",
+      "rarity": "common",
+      "title": "Trims",
+      "text": "Engraving, gems, a cloth-wrapped grip with tails, gold inlay, a saw back.",
+      "why": "Tick what reads at game size and fits the heroes; comment on anything too much or too faint.",
+      "pick": [
+        "decor-wrapped-dagger",
+        "decor-gemmed-dagger",
+        "decor-serrated-dagger"
+      ],
+      "items": [
+        {
+          "id": "decor-engraved-dagger",
+          "label": "Engraved fine dagger",
+          "image": "../../../docs/clips/a24-daggers/decor/decor-engraved-dagger.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/decor-engraved-dagger.png"
+        },
+        {
+          "id": "decor-gemmed-dagger",
+          "label": "Gemmed fine dagger",
+          "image": "../../../docs/clips/a24-daggers/decor/decor-gemmed-dagger.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/decor-gemmed-dagger.png"
+        },
+        {
+          "id": "decor-wrapped-dagger",
+          "label": "Wrapped dagger",
+          "image": "../../../docs/clips/a24-daggers/decor/decor-wrapped-dagger.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/decor-wrapped-dagger.png"
+        },
+        {
+          "id": "decor-inlaid-dagger",
+          "label": "Gold inlay knight's dagger",
+          "image": "../../../docs/clips/a24-daggers/decor/decor-inlaid-dagger.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/decor-inlaid-dagger.png"
+        },
+        {
+          "id": "decor-serrated-dagger",
+          "label": "Saw back dagger",
+          "image": "../../../docs/clips/a24-daggers/decor/decor-serrated-dagger.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/decor-serrated-dagger.png"
+        },
+        {
+          "id": "decor-gemmed-stiletto",
+          "label": "Gemmed fine stiletto",
+          "image": "../../../docs/clips/a24-daggers/decor/decor-gemmed-stiletto.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/decor-gemmed-stiletto.png"
+        },
+        {
+          "id": "decor-wrapped-kunai",
+          "label": "Wrapped kunai",
+          "image": "../../../docs/clips/a24-daggers/decor/decor-wrapped-kunai.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/decor-wrapped-kunai.png"
+        },
+        {
+          "id": "decor-engraved-kris",
+          "label": "Engraved five-wave kris",
+          "image": "../../../docs/clips/a24-daggers/decor/decor-engraved-kris.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/decor-engraved-kris.png"
+        }
+      ]
+    },
+    {
+      "id": "b-touch",
+      "kind": "board",
+      "rarity": "common",
+      "title": "Magic touches",
+      "text": "A school's touch on the blade: drips, flames, ice, sparks, smoke, blood, light. Never a new colour.",
+      "why": "Tick what reads at game size and fits the heroes; comment on anything too much or too faint.",
+      "pick": [
+        "touch-fire",
+        "touch-frost",
+        "touch-poison"
+      ],
+      "items": [
+        {
+          "id": "touch-poison",
+          "label": "Dagger of poison",
+          "image": "../../../docs/clips/a24-daggers/touch/touch-poison.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/touch-poison.png"
+        },
+        {
+          "id": "touch-fire",
+          "label": "Dagger of fire",
+          "image": "../../../docs/clips/a24-daggers/touch/touch-fire.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/touch-fire.png"
+        },
+        {
+          "id": "touch-frost",
+          "label": "Dagger of frost",
+          "image": "../../../docs/clips/a24-daggers/touch/touch-frost.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/touch-frost.png"
+        },
+        {
+          "id": "touch-storm",
+          "label": "Dagger of storms",
+          "image": "../../../docs/clips/a24-daggers/touch/touch-storm.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/touch-storm.png"
+        },
+        {
+          "id": "touch-shadow",
+          "label": "Dagger of shadow",
+          "image": "../../../docs/clips/a24-daggers/touch/touch-shadow.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/touch-shadow.png"
+        },
+        {
+          "id": "touch-blood",
+          "label": "Dagger of blood",
+          "image": "../../../docs/clips/a24-daggers/touch/touch-blood.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/touch-blood.png"
+        },
+        {
+          "id": "touch-radiant",
+          "label": "Dagger of light",
+          "image": "../../../docs/clips/a24-daggers/touch/touch-radiant.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/touch-radiant.png"
+        },
+        {
+          "id": "touch-soul",
+          "label": "Dagger of soul fire",
+          "image": "../../../docs/clips/a24-daggers/touch/touch-soul.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/touch-soul.png"
+        },
+        {
+          "id": "touch-fire-kris",
+          "label": "Five-wave kris of fire",
+          "image": "../../../docs/clips/a24-daggers/touch/touch-fire-kris.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/touch-fire-kris.png"
+        },
+        {
+          "id": "touch-frost-tanto",
+          "label": "Tanto of frost",
+          "image": "../../../docs/clips/a24-daggers/touch/touch-frost-tanto.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/touch-frost-tanto.png"
+        },
+        {
+          "id": "touch-poison-karambit",
+          "label": "Karambit of poison",
+          "image": "../../../docs/clips/a24-daggers/touch/touch-poison-karambit.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/touch-poison-karambit.png"
+        },
+        {
+          "id": "touch-shadow-hidden",
+          "label": "Assassin's blade of shadow",
+          "image": "../../../docs/clips/a24-daggers/touch/touch-shadow-hidden.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/touch-shadow-hidden.png"
+        },
+        {
+          "id": "touch-blood-ritual",
+          "label": "Sacrificial knife of blood",
+          "image": "../../../docs/clips/a24-daggers/touch/touch-blood-ritual.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/touch-blood-ritual.png"
+        }
+      ]
+    },
+    {
+      "id": "b-pair",
+      "kind": "board",
+      "rarity": "common",
+      "title": "Pairs for twin blades",
+      "text": "Two in hand, the left an exact mirror (the Twinfang's rule), or two different blades.",
+      "why": "Tick what reads at game size and fits the heroes; comment on anything too much or too faint.",
+      "pick": [
+        "pair-fangs",
+        "pair-sword-catcher",
+        "pair-kunai"
+      ],
+      "items": [
+        {
+          "id": "pair-fangs",
+          "label": "Two: Fang",
+          "image": "../../../docs/clips/a24-daggers/pair/pair-fangs.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/pair-fangs.png"
+        },
+        {
+          "id": "pair-daggers",
+          "label": "Two: Fine dagger",
+          "image": "../../../docs/clips/a24-daggers/pair/pair-daggers.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/pair-daggers.png"
+        },
+        {
+          "id": "pair-kunai",
+          "label": "Two: Kunai",
+          "image": "../../../docs/clips/a24-daggers/pair/pair-kunai.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/pair-kunai.png"
+        },
+        {
+          "id": "pair-karambits",
+          "label": "Two: Tiger claw",
+          "image": "../../../docs/clips/a24-daggers/pair/pair-karambits.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/pair-karambits.png"
+        },
+        {
+          "id": "pair-kama",
+          "label": "Two: Kama",
+          "image": "../../../docs/clips/a24-daggers/pair/pair-kama.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/pair-kama.png"
+        },
+        {
+          "id": "pair-sword-catcher",
+          "label": "Knight's dagger + Main-gauche",
+          "image": "../../../docs/clips/a24-daggers/pair/pair-sword-catcher.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/pair-sword-catcher.png"
+        },
+        {
+          "id": "pair-butcher",
+          "label": "Butcher's cleaver + Chef's kni",
+          "image": "../../../docs/clips/a24-daggers/pair/pair-butcher.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/pair-butcher.png"
+        },
+        {
+          "id": "pair-wrist-blades",
+          "label": "Two: Assassin's blade",
+          "image": "../../../docs/clips/a24-daggers/pair/pair-wrist-blades.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/pair-wrist-blades.png"
+        },
+        {
+          "id": "pair-katars",
+          "label": "Two: Katar",
+          "image": "../../../docs/clips/a24-daggers/pair/pair-katars.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/pair-katars.png"
+        },
+        {
+          "id": "pair-poison-pair",
+          "label": "Two: Fine stiletto of poison",
+          "image": "../../../docs/clips/a24-daggers/pair/pair-poison-pair.png",
+          "thumb": "../../../docs/clips/a24-daggers/thumbs/pair-poison-pair.png"
+        }
+      ]
+    }
+  ]
+}
