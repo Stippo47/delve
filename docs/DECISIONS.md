@@ -1899,3 +1899,10 @@ last time I let you go off on art on opus it was quite poor. Don't make any func
 obstacles art." Lead: art lanes on Fable (repeated Opus art failures), study-three-critique process, ~15-25 pieces
 each, art only (~/Dev/delve-wt/COMMON-art24.md): e24-beasts, e24-folk (bandits NOT redone: already redone in round 19, the designer corrected the lead), e24-undead, e24-arcane,
 r24-floors, r24-props-dungeon, r24-props-wild.
+Lanes abil24 + video24 merged (0.68.0). abil24: the Book's previews: foes go straight for their target, a skeleton archer
+replaces the slow orc at the back (real arrows), Rally Cry's stuns struck in view, the givers of friends' statuses in the
+scene, Broadside's pack held by a friend; checker tools/abil24/check.mjs (86 -> 70 abilities flagged, 0 damage from
+nowhere); 180 films of the 20 unreviewed heroes. video24: camera with more margin, a dead zone and a damped spring (peak
+jolt 3.6 -> 0.26 px; `&vcam=old`), wide frames put both bars along the top split left/right, `&labels=0` hides only the
+bars, openings `&intro=versus|callout|rollcall` (lead's pick versus, not default until the designer picks), end-of-fight
+bars freeze (spider count, gladiator bar), long names shorten to "Bandit +2"; all 26 fights refilmed with and without bars.
