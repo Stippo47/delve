@@ -4,7 +4,7 @@ import { INK, f, path, circle, ellipse, rect, poly, g, at, drop, sheen, line, sm
 
 // the fluted shaft: scalloped rim, light wedges on the lobes, the shade on the lower right
 export function shaft(A, cx, cy, r, n, top = STONE.pale, rot = 0) {
-  const d = scallop(cx, cy, r, n, 0.07, rot), sh = path(d), w = [];
+  const d = scallop(cx, cy, r, n, 0.1, rot), sh = path(d), w = [];
   for (let i = 0; i < n; i++) { const a = rot + (i + 0.5) / n * Math.PI * 2, s = 0.5 / n * Math.PI * 2 * 0.55; w.push(`<path d="M${f(cx)} ${f(cy)} L${f(cx + Math.cos(a - s) * r * 1.3)} ${f(cy + Math.sin(a - s) * r * 1.3)} L${f(cx + Math.cos(a + s) * r * 1.3)} ${f(cy + Math.sin(a + s) * r * 1.3)} Z" fill="#FFFFFF" opacity="0.24"/>`); }
   return [sh({ fill: A.lin(top[0], top[1]) }), A.in(sh({}), w, circle(cx + r * 0.3, cy + r * 0.36, r * 1.12)({ fill: 'none', stroke: '#5E5244', 'stroke-width': f(r * 0.42), opacity: 0.3 }))];
 }
@@ -14,78 +14,97 @@ export function plinth(A, x, y, w, h, { c = 0, k = 0.9, rx = 5, pal = STONE } = 
   return slab(A, pts, { k, cx: x + w / 2, cy: y + h / 2, top: pal.side, faces: ['#CFC6B6', '#B3A999', '#7E7466', '#6A6054'], rx });
 }
 
+// the dungeon's cut stone, a step darker than the columns that stand on it so the column's top reads as the high thing
+export const PLINTH = { top: ['#ABA295', '#7E7468'], faces: ['#BDB4A6', '#958C7F', '#685F55', '#554D44'] };
+export const COL = ['#F6F0E5', '#C9BDA8'];
+// a column's fluted top with its shadow thrown down-right on whatever lies under it (under = a clip shape)
+export function columnTop(A, cx, cy, r, { under, n = 22, lift = 1, top = COL } = {}) {
+  const d = scallop(cx, cy, r, n, 0.045), sh = path(d), out = [];
+  if (under) out.push(A.in(under, drop(sh, 13 * lift, 16 * lift, 0.42)));
+  out.push(sh({ fill: A.lin(top[0], top[1]) }));
+  // the round shaft's own shade: dark on the lower right where it turns from the light, bright on the upper left
+  out.push(A.in(sh({}), circle(cx + r * 0.34, cy + r * 0.4, r * 1.15)({ fill: 'none', stroke: '#5E5244', 'stroke-width': f(r * 0.5), opacity: 0.34 }),
+    circle(cx - r * 0.3, cy - r * 0.34, r * 1.1)({ fill: 'none', stroke: '#FFFFFF', 'stroke-width': f(r * 0.3), opacity: 0.35 })));
+  const gr = [];
+  for (let i = 0; i < n; i++) { const t = i / n * Math.PI * 2; gr.push(`M${f(cx + Math.cos(t) * r * 0.86)} ${f(cy + Math.sin(t) * r * 0.86)} L${f(cx + Math.cos(t) * r * 0.99)} ${f(cy + Math.sin(t) * r * 0.99)}`); }
+  out.push(A.in(sh({}), line(gr.join(' '), '#6E6252', 2.4, 0.45)));
+  out.push(sheen(`M${f(cx - r * 0.62)} ${f(cy - r * 0.2)} A${f(r * 0.66)} ${f(r * 0.66)} 0 0 1 ${f(cx - r * 0.16)} ${f(cy - r * 0.62)}`, 5, 0.6));
+  return out;
+}
+export function stonePlinth(A, x = 30, y = 30, w = 140, h = 140, c = 14) {
+  return slab(A, chamfer(x, y, w, h, c), { k: 0.9, cx: x + w / 2, cy: y + h / 2, top: PLINTH.top, faces: PLINTH.faces, rx: 3 });
+}
+
 export const pillarWhole = {
   name: 'pillar', title: 'Pillar', fam: 'pillars', cells: [1, 1], sc: 1.2,
-  what: 'A whole fluted column on a square plinth, seen from straight above: plinth, round base ring, the fluted shaft, its flat top.',
+  what: 'A whole fluted column on its cut-cornered plinth, seen from straight above: the shaft’s fluted top, its shadow thrown on the plinth.',
   draw(A) {
-    const base = circle(100, 100, 59), top = circle(100, 100, 35);
-    A.add(plinth(A, 28, 28, 144, 144));
-    A.add(A.in(rect(28, 28, 144, 144)({}), drop(base, 6, 8, 0.3)));
-    A.add(tier(A, 100, 100, 59, 53, { side: STONE.side, top: STONE.top }));
-    A.add(A.in(circle(100, 100, 53)({}), drop(path(scallop(100, 100, 47, 16)), 4, 6, 0.26)));
-    A.add(shaft(A, 100, 100, 47, 16));
-    A.add(circle(100, 100, 37.5)({ fill: '#9C907E' }), top({ fill: A.lin('#F6F0E4', '#CFC4B0') }));
-    A.add(A.in(top({}), circle(104, 105, 35)({ fill: 'none', stroke: '#6E6354', 'stroke-width': 7, opacity: 0.2 })));
-    A.add(circle(100, 100, 7)({ fill: '#A3977F' }), circle(101, 101.2, 4.6)({ fill: '#6E6354' }));
-    A.add(sheen('M76 88 A27 27 0 0 1 96 73', 4.5, 0.6));
-    A.add(sheen('M36 60 V36 H60', 4, 0.28));
+    const P = chamfer(30, 30, 140, 140, 14), under = path(rounded(P, 3))({});
+    A.add(stonePlinth(A));
+    A.add(sheen('M38 62 V44 L44 38 H62', 4, 0.32));
+    A.add(columnTop(A, 96, 96, 52, { under }));
   },
 };
 
-// ---- a stone figure seen from above (the heroes' build: cloak behind, shoulders, head; front = +y)
-export const FIG = { lite: ['#F1EBDF', '#C4B9A6'], mid: ['#DDD5C6', '#A99E8C'], dk: ['#C2B8A6', '#8E8372'], shade: '#5E5548' };
-const part = (A, shape, pal, { dropOn = null, d = [0, 4, 0.3], sideOp = 0.38 } = {}) => [
+// ---- a figure seen from above (the heroes' build: cloak behind, shoulders, head; front = +y). Old bronze gone green,
+// its worn high points polished back to gold-brown: the colour keeps it apart from the grey plinth and floor at game size.
+export const BRONZE = { lite: ['#A8DCC6', '#5BA592'], mid: ['#86C4AE', '#468A79'], dk: ['#6AAA96', '#2F6A5C'], shade: '#173A33', line: '#2C5E52',
+  gold: ['#FBE39A', '#C38E36'], goldDk: '#8A5E1E' };
+export const STONEFIG = { lite: ['#F1EBDF', '#BFB4A1'], mid: ['#DDD5C6', '#A2978A'], dk: ['#C2B8A6', '#857A6A'], shade: '#4E463C', line: '#7E7466',
+  gold: ['#F1EBDF', '#BFB4A1'], goldDk: '#7E7466' };
+const part = (A, P, shape, pal, { dropOn = null, d = [0, 4, 0.3], sideOp = 0.42 } = {}) => [
   dropOn ? A.in(dropOn, drop(shape, d[0], d[1], d[2])) : null,
-  shape({ fill: A.lin(pal[0], pal[1], 0, 0, 0.5, 1) }), shape({ fill: A.side(FIG.shade, sideOp) })];
+  shape({ fill: A.lin(pal[0], pal[1], 0, 0, 0.5, 1) }), shape({ fill: A.side(P.shade, sideOp) })];
 
-export function kingFigure(A, { head = true, under } = {}) {
-  // everything the figure's shadows may fall on (the plinth top + the figure itself)
-  const cloak = path('M56 100 C44 86 42 62 54 46 Q66 32 79 42 Q90 31 100 40 Q110 31 121 42 Q134 32 146 46 C158 62 156 86 144 100 Z');
-  const shoulders = path('M50 106 C50 90 70 85 100 85 C130 85 150 90 150 106 C150 122 130 127 100 127 C70 127 50 122 50 106 Z');
-  const paulL = ellipse(60, 107, 16, 19), paulR = ellipse(140, 107, 16, 19);
-  const armL = path('M52 112 C50 128 62 142 84 147 L92 150 L96 136 L88 133 C76 130 70 122 70 112 Z');
-  const armR = path('M148 112 C150 128 138 142 116 147 L108 150 L104 136 L112 133 C124 130 130 122 130 112 Z');
-  const blade = path('M92.5 150 L107.5 150 L105 170 L100 178 L95 170 Z');
-  const guard = path(rounded([[74, 146], [126, 146], [128, 150.5], [126, 155], [74, 155], [72, 150.5]], 3));
-  const fists = path('M84 131 H116 Q121 131 121 137 V145 Q121 150 116 150 H84 Q79 150 79 145 V137 Q79 131 84 131 Z');
-  const pommel = circle(100, 133, 7.5);
-  const headS = path('M100 66 C120 66 132 80 132 99 C132 114 124 125 114 130 C109 132.5 104.5 133.5 100 133.5 C95.5 133.5 91 132.5 86 130 C76 125 68 114 68 99 C68 80 80 66 100 66 Z');
-  const out = [];
-  out.push(part(A, cloak, FIG.dk, { dropOn: under, d: [4, 6, 0.3] }));
-  out.push(A.in(cloak({}), line('M100 38 C97 58 97 80 100 100', '#7E7466', 4, 0.45), line('M76 42 C70 60 70 82 74 100', '#7E7466', 3, 0.3), line('M124 42 C130 60 130 82 126 100', '#7E7466', 3, 0.3)));
-  // the sword, point down on the plinth in front of him, leaning out a touch so the blade shows
-  out.push(part(A, blade, FIG.lite, { dropOn: under, d: [3, 4, 0.3] }), A.in(blade({}), rect(100, 140, 12, 44)({ fill: FIG.shade, opacity: 0.3 })));
-  out.push(part(A, guard, FIG.mid, { dropOn: under, d: [3, 5, 0.3] }));
-  out.push(part(A, armL, FIG.mid, { dropOn: under }), part(A, armR, FIG.mid, { dropOn: under }));
-  out.push(part(A, shoulders, FIG.mid, { dropOn: under }));
-  out.push(part(A, paulL, FIG.lite), part(A, paulR, FIG.lite));
-  out.push(A.in(paulL({}), ellipse(60, 120, 16, 9)({ fill: '#8E8372', opacity: 0.4 })), A.in(paulR({}), ellipse(140, 120, 16, 9)({ fill: '#8E8372', opacity: 0.45 })));
-  out.push(part(A, fists, FIG.lite, { dropOn: under, d: [0, 4, 0.3] }), line('M100 139 V150', '#8E8372', 2.5, 0.6));
-  out.push(drop(pommel, 0, 3, 0.25), pommel({ fill: A.lin(FIG.lite[0], FIG.mid[1]) }));
+export const KING = {
+  cloak: path('M52 104 C40 84 40 58 56 45 C70 35 86 34 100 34 C114 34 130 35 144 45 C160 58 160 84 148 104 Z'),
+  shoulders: path('M48 106 C48 89 70 84 100 84 C130 84 152 89 152 106 C152 123 130 128 100 128 C70 128 48 123 48 106 Z'),
+  paulL: ellipse(58, 106, 17, 20), paulR: ellipse(142, 106, 17, 20),
+  armL: path('M50 112 C48 130 62 144 86 148 L93 150 L96 135 L88 132 C76 129 70 121 70 112 Z'),
+  armR: path('M150 112 C152 130 138 144 114 148 L107 150 L104 135 L112 132 C124 129 130 121 130 112 Z'),
+  blade: path('M93.5 156 L106.5 156 L105 172 L100 181 L95 172 Z'),
+  guard: path(rounded([[74, 150], [126, 150], [129, 155], [126, 160], [74, 160], [71, 155]], 3.5)),
+  fists: path('M85 128 H115 Q120 128 120 134 V143 Q120 149 115 149 H85 Q80 149 80 143 V134 Q80 128 85 128 Z'),
+  head: circle(100, 99, 31),
+};
+export function kingFigure(A, P, { head = true, under } = {}) {
+  const K = KING, out = [];
+  out.push(part(A, P, K.cloak, P.dk, { dropOn: under, d: [5, 7, 0.32] }));
+  out.push(A.in(K.cloak({}), line('M100 36 C98 56 98 78 100 98', P.line, 4, 0.5), line('M74 42 C66 58 64 80 68 100', P.line, 3.5, 0.45), line('M126 42 C134 58 136 80 132 100', P.line, 3.5, 0.5)));
+  out.push(part(A, P, K.blade, P.lite, { dropOn: under, d: [4, 5, 0.32] }), A.in(K.blade({}), rect(100, 140, 12, 44)({ fill: P.shade, opacity: 0.35 })));
+    out.push(part(A, P, K.armL, P.mid, { dropOn: under, d: [3, 6, 0.32] }), part(A, P, K.armR, P.mid, { dropOn: under, d: [3, 6, 0.32] }));
+  out.push(part(A, P, K.shoulders, P.dk, { dropOn: under, d: [3, 6, 0.32] }));
+  out.push(part(A, P, K.paulL, P.lite), part(A, P, K.paulR, P.lite));
+  out.push(A.in(K.paulL({}), ellipse(58, 121, 17, 9)({ fill: P.shade, opacity: 0.28 })), A.in(K.paulR({}), ellipse(142, 121, 17, 9)({ fill: P.shade, opacity: 0.34 })));
+  out.push(part(A, P, K.guard, P.gold, { dropOn: under, d: [3, 6, 0.34] }));
+  out.push(part(A, P, K.fists, P.lite, { dropOn: under, d: [1, 5, 0.34] }), line('M100 136 V149', P.line, 2.5, 0.7));
+  const pommel = circle(100, 132, 7.5);
+  out.push(drop(pommel, 1, 3, 0.3), pommel({ fill: A.lin(P.gold[0], P.gold[1]) }));
   if (head) {
-    out.push(A.in(g({}, shoulders({}), paulL({}), paulR({}), cloak({}), fists({})), drop(headS, 0, 5, 0.32)));
-    out.push(part(A, headS, FIG.lite, { sideOp: 0.34 }));
-    // the crown: a band round the top of the head, its points outward
-    const pts = []; const n = 9;
-    for (let i = 0; i < n * 2; i++) { const a = -Math.PI / 2 + i / (n * 2) * Math.PI * 2, r = i % 2 ? 23.5 : 30.5; pts.push([100 + Math.cos(a) * r, 93 + Math.sin(a) * r * 0.98]); }
-    const crown = path(rounded(pts, 2.5));
-    out.push(A.in(headS({}), drop(crown, 0, 4, 0.28)), crown({ fill: A.lin('#CFC6B6', '#8E8372') }), circle(100, 93, 18.5)({ fill: A.lin('#EDE6D9', '#BDB29F') }));
-    out.push(A.in(circle(100, 93, 18.5)({}), circle(103, 97, 19)({ fill: 'none', stroke: FIG.shade, 'stroke-width': 6, opacity: 0.22 })));
-    out.push(sheen('M86 88 A15 15 0 0 1 97 78', 3.5, 0.55));
-    // the beard's point over the chest, a line for the brow under the crown
-    out.push(line('M90 124 Q100 130 110 124', '#8E8372', 2.5, 0.55));
+    out.push(A.in(g({}, K.shoulders({}), K.paulL({}), K.paulR({}), K.cloak({}), K.fists({})), drop(K.head, 3, 8, 0.48)));
+    out.push(part(A, P, K.head, P.lite, { sideOp: 0.36 }));
+    // the crown seen from above: a thick gold band round the crown of the head, five points standing up from it
+    const band = circle(100, 95, 21.5), hair = circle(100, 95, 15);
+    out.push(A.in(K.head({}), drop(band, 2, 4, 0.3)));
+    out.push(band({ fill: 'none', stroke: A.lin(P.gold[0], P.gold[1]), 'stroke-width': 9 }));
+    out.push(band({ fill: 'none', stroke: P.goldDk, 'stroke-width': 1.4, opacity: 0.5, transform: 'translate(0 0)' }));
+    for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i / 5 * Math.PI * 2, x = 100 + Math.cos(a) * 21.5, y = 95 + Math.sin(a) * 21.5;
+      out.push(circle(x + 1, y + 1.6, 5.2)({ fill: P.goldDk, opacity: 0.6 }), circle(x, y, 4.6)({ fill: A.lin(P.gold[0], P.gold[1]) }), circle(x - 1.4, y - 1.4, 1.5)({ fill: '#FFFFFF', opacity: 0.7 })); }
+    out.push(hair({ fill: A.lin(P.mid[0], P.dk[1]) }), A.in(hair({}), circle(103, 98, 15)({ fill: 'none', stroke: P.shade, 'stroke-width': 5, opacity: 0.3 })));
+    out.push(sheen('M80 86 A22 22 0 0 1 90 76', 3.5, 0.5));
+    out.push(line('M86 124 Q100 131 114 124', P.line, 3, 0.6));
   }
   return out;
 }
 
 export const statueKing = {
-  name: 'statue-king', title: 'Statue', fam: 'statues', cells: [1, 1], sc: 1.2,
-  what: 'A stone king on a cut-cornered plinth, seen from above like the heroes: crown, cloak, both hands on a sword set point down before him.',
+  name: 'statue-king', title: 'Statue', fam: 'statues', cells: [1, 1], sc: 1.3,
+  what: 'An old bronze king gone green on a cut-cornered plinth, seen from above like the heroes: crown, cloak, both hands on a sword set point down.',
   draw(A) {
-    const P = chamfer(26, 26, 148, 148, 16), top = path(rounded(inset(P, 100, 100, 0.9), 4));
-    A.add(plinth(A, 26, 26, 148, 148, { c: 16 }));
-    A.add(sheen('M36 62 V44 L44 36 H62', 4, 0.3));
-    A.add(scaleFig(kingFigure(A, { under: top({}) })));
+    const P = chamfer(24, 24, 152, 152, 16), top = path(rounded(inset(P, 100, 100, 0.9), 4));
+    A.add(stonePlinth(A, 24, 24, 152, 152, 16));
+    A.add(sheen('M34 60 V42 L42 34 H60', 4, 0.3));
+    A.add(scaleFig(kingFigure(A, BRONZE, { under: top({}) }), 0.98));
   },
 };
 // the figure is drawn in the heroes' proportions and set on its plinth a little smaller
@@ -96,9 +115,9 @@ export const well = {
   what: 'A round well: a ring of cut stones, the dark shaft with water far down, a windlass across it with its rope, crank and bucket.',
   draw(A) {
     const hole = circle(100, 100, 44), ringTop = circle(100, 100, 69);
-    A.add(circle(100, 100, 76)({ fill: A.rad(STONE.side[0], STONE.side[1], 0.32, 0.3, 0.85) }));
+    A.add(circle(100, 100, 76)({ fill: A.rad('#B3A99B', '#6E655A', 0.32, 0.3, 0.85) }));
     A.add(A.in(circle(100, 100, 76)({}), circle(110, 113, 76)({ fill: 'none', stroke: INK, 'stroke-width': 20, opacity: 0.16 })));
-    A.add(ringTop({ fill: A.lin(STONE.top[0], STONE.top[1]) }));
+    A.add(ringTop({ fill: A.lin('#E6DFD2', '#A79C8D') }));
     const joints = [], tones = [];
     for (let i = 0; i < 9; i++) {
       const a = 0.2 + i / 9 * Math.PI * 2, b = 0.2 + (i + 1) / 9 * Math.PI * 2;
@@ -128,8 +147,8 @@ export const well = {
     A.add(coil({ fill: A.lin3('#F0DCA8', '#D2B278', '#8E7244', 0.45) }));
     A.add(A.in(coil({}), line('M88 86 L92 113 M94.5 86 L98.5 113 M101 86 L105 113 M107.5 86 L111.5 113 M114 86 L118 113', '#7A5E34', 1.8, 0.65, 'butt')));
     A.add(post(34), post(166));
-    A.add(`<path d="M177 99.5 H190 V121" fill="none" stroke="${IRON.dark}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M177 98.5 H189" fill="none" stroke="${IRON.lite}" stroke-width="2" stroke-linecap="round" opacity="0.7"/>`);
-    A.add(rect(185.5, 116, 9, 15, 4)({ fill: A.lin(WOOD.top[0], WOOD.top[1]) }));
+    A.add(`<path d="M177 99.5 H186 V118" fill="none" stroke="${IRON.dark}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M177 98.5 H185" fill="none" stroke="${IRON.lite}" stroke-width="2" stroke-linecap="round" opacity="0.7"/>`);
+    A.add(rect(181.5, 113, 9, 14, 4)({ fill: A.lin(WOOD.top[0], WOOD.top[1]) }));
   },
 };
 
