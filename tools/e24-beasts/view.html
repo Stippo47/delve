@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><title>e24-beasts view</title>
+<style>body{margin:0;background:#6f7a5c;font:600 15px system-ui;color:#fff}#row{display:flex;flex-wrap:wrap;align-items:flex-end;padding:10px;gap:6px}
+.c{text-align:center}.c svg{display:block}.c span{display:block;padding:2px 0 6px;text-shadow:0 1px 2px #000}</style>
+<div id="row"></div>
+<script type="module">
+// ?f=path[@k],path...&s=px&bg=hex&line=6   k = how many times a hero's size the game draws it (the outline thins by 1/k)
+const q = new URLSearchParams(location.search), S = +(q.get('s') || 440), LINE = +(q.get('line') || 6);
+if (q.get('bg')) document.body.style.background = '#' + q.get('bg');
+const filt = (r) => `<filter id="outline" x="-25%" y="-25%" width="150%" height="150%"><feMorphology in="SourceAlpha" operator="dilate" radius="${r} ${r*0.42}" result="a"/><feMorphology in="SourceAlpha" operator="dilate" radius="${r*0.42} ${r}" result="b"/><feMorphology in="SourceAlpha" operator="dilate" radius="${r*0.77}" result="c"/><feMerge result="d"><feMergeNode in="a"/><feMergeNode in="b"/><feMergeNode in="c"/></feMerge><feFlood flood-color="#2B2230"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
+let n = 0;
+for (const item of (q.get('f') || '').split(',').filter(Boolean)) {
+  const [p, k0] = item.split('@'), k = +k0 || 1;
+  let t = await (await fetch('/' + p)).text();
+  n++;
+  t = t.replace(/<filter id="outline"[\s\S]*?<\/filter>/, '').replace(/ filter="url\(#outline\)"/, '');
+  t = t.replace(/id="([^"]+)"/g, `id="$1_${n}"`).replace(/url\(#([^)]+)\)/g, `url(#$1_${n})`).replace(/href="#([^"]+)"/g, `href="#$1_${n}"`);
+  t = t.replace('<defs>', '<defs>' + filt(LINE / k).replace('id="outline"', `id="outline_${n}"`)).replace(`<g id="sprite_${n}"`, `<g id="sprite_${n}" filter="url(#outline_${n})"`);
+  const px = Math.round(S * k);
+  t = t.replace(/viewBox="[^"]*" width="\d+" height="\d+"/, `viewBox="-24 -24 248 248" width="${px}" height="${px}"`);
+  const d = document.createElement('div'); d.className = 'c'; d.innerHTML = t + (q.get('nolabel') ? '' : `<span>${p.split('/').pop().replace('.svg', '')}</span>`);
+  document.getElementById('row').appendChild(d);
+}
+document.title = 'ready';
+</script>

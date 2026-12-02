@@ -1,0 +1,98 @@
+{
+  "title": "Round 24: new beasts",
+  "topic": "art",
+  "stack": "r24-art",
+  "priority": 2,
+  "cards": [
+    {
+      "id": "report",
+      "kind": "report",
+      "rarity": "rare",
+      "title": "New beasts, at game size",
+      "text": "19 beast pieces in the wolves' build, each set in the Wildwood arena beside the heroes and a liked wolf.",
+      "why": "Art only, nothing wired in. Each was made beside the Wolf, Dire wolf and Alpha and checked at game size. Two redos (cobra, jackal) were tried and dropped: mine were not clearly better than today's.",
+      "items": [
+        { "id": "a-bear", "label": "Bear", "image": "../../../docs/clips/e24-beasts/bear-arena.png" },
+        { "id": "a-owlbear", "label": "Owlbear", "image": "../../../docs/clips/e24-beasts/owlbear-arena.png" },
+        { "id": "a-panther", "label": "Panther", "image": "../../../docs/clips/e24-beasts/panther-arena.png" },
+        { "id": "a-centipede", "label": "Centipede", "image": "../../../docs/clips/e24-beasts/centipede-arena.png" },
+        { "id": "a-croc", "label": "Croc redo", "image": "../../../docs/clips/e24-beasts/croc-arena.png" }
+      ]
+    },
+    {
+      "id": "bears",
+      "kind": "board",
+      "rarity": "rare",
+      "title": "Bears",
+      "text": "The bear and its kin: the wolves' ruff, skull and snout made heavy. Variants change shape, not colour.",
+      "why": "Cave bear: a spiky dire-wolf mane, spine ridge, longer skull, scars. War bear: an iron back-plate with side spikes and a snout plate. Owlbear: feather mantle, ear tufts and a big beak.",
+      "pick": ["bear", "owlbear"],
+      "items": [
+        { "id": "bear", "label": "Bear", "image": "../../../docs/clips/e24-beasts/bear.png", "text": "Brown bear: ruff, round ears, pale muzzle, four short claws." },
+        { "id": "cave-bear", "label": "Cave bear", "image": "../../../docs/clips/e24-beasts/cave-bear.png", "text": "Grey giant: spiky mane, pale spine ridge, claw scars." },
+        { "id": "war-bear", "label": "War bear", "image": "../../../docs/clips/e24-beasts/war-bear.png", "text": "Barded: riveted back-plate, side spikes, snout plate." },
+        { "id": "owlbear", "label": "Owlbear", "image": "../../../docs/clips/e24-beasts/owlbear.png", "text": "Bear body, feather mantle, ear tufts, hooked beak." }
+      ]
+    },
+    {
+      "id": "hunters",
+      "kind": "board",
+      "rarity": "rare",
+      "title": "Hunters and grazers",
+      "text": "Forest beasts that read by silhouette: the cat's tail, the stag's antlers, the boars' tusks.",
+      "why": "Thornback is a redo of today's boar: two rows of thorns, a longer head, bigger tusks. Old Tusker is a new boar with no thorns: a grey mane, a bristle crest, one torn ear and huge tusks.",
+      "pick": ["panther", "stag"],
+      "items": [
+        { "id": "panther", "label": "Panther", "image": "../../../docs/clips/e24-beasts/panther.png", "text": "Long and low, ghost rosettes, round cat head, long tail." },
+        { "id": "stag", "label": "Stag", "image": "../../../docs/clips/e24-beasts/stag.png", "text": "Slim deer, neck mane, a wide crown of antlers." },
+        { "id": "thornback", "label": "Thornback (redo)", "image": "../../../docs/clips/e24-beasts/thornback.png", "thumb": "../../../docs/clips/e24-beasts/thornback-vs-today.png", "text": "Today's boar redone: thorn rows, long head, tusks." },
+        { "id": "tusker", "label": "Old Tusker", "image": "../../../docs/clips/e24-beasts/tusker.png", "text": "No thorns: grey mane, bristle crest, torn ear, big tusks." }
+      ]
+    },
+    {
+      "id": "vermin",
+      "kind": "board",
+      "rarity": "rare",
+      "title": "Cave and swamp vermin",
+      "text": "Rats worth real art (one animal, not a stack), a giant toad, a giant bat, a vulture.",
+      "why": "The plague rat is the rat changed in shape: a ragged coat, a bald sore, boils, a kinked tail and a chewed ear. Toad eyes are domes with a lid crease, no pupils, like the liked foes.",
+      "pick": ["giant-rat", "toad", "giant-bat"],
+      "items": [
+        { "id": "giant-rat", "label": "Giant rat", "image": "../../../docs/clips/e24-beasts/giant-rat.png", "text": "One rat: heavy rump, bare S tail, pink ears and paws." },
+        { "id": "plague-rat", "label": "Plague rat", "image": "../../../docs/clips/e24-beasts/plague-rat.png", "text": "Ragged coat, bald sore, green boils, chewed ear." },
+        { "id": "toad", "label": "Giant toad", "image": "../../../docs/clips/e24-beasts/toad.png", "text": "Squat and warty, eye domes, tucked webbed feet." },
+        { "id": "giant-bat", "label": "Giant bat", "image": "../../../docs/clips/e24-beasts/giant-bat.png", "text": "Wings spread, finger bones, thumb claws, tall ears." },
+        { "id": "vulture", "label": "Vulture", "image": "../../../docs/clips/e24-beasts/vulture.png", "text": "Wings spread, fingered primaries, pale ruff, bald head." }
+      ]
+    },
+    {
+      "id": "scaled",
+      "kind": "board",
+      "rarity": "rare",
+      "title": "Scales and shells",
+      "text": "Lizards and many-legged things, each one moulded body with its pattern painted on.",
+      "why": "The scorpion's tail and the centipede's body are one tapering form each, segments painted inside (no piles of balls). The basilisk is the monitor grown: six legs, a gold spine ridge, a horn crown.",
+      "pick": ["scorpion", "centipede"],
+      "items": [
+        { "id": "scorpion", "label": "Scorpion", "image": "../../../docs/clips/e24-beasts/scorpion.png", "text": "Curled segmented tail, dark sting, heavy pincers." },
+        { "id": "centipede", "label": "Giant centipede", "image": "../../../docs/clips/e24-beasts/centipede.png", "text": "Red-brown S body, yellow legs, red head, fangs." },
+        { "id": "monitor", "label": "Monitor lizard", "image": "../../../docs/clips/e24-beasts/monitor.png", "text": "Sprawled legs, S tail, spotted back, forked tongue." },
+        { "id": "basilisk", "label": "Basilisk", "image": "../../../docs/clips/e24-beasts/basilisk.png", "text": "Six legs, a gold spine ridge, a crown of horn spikes." }
+      ]
+    },
+    {
+      "id": "redos",
+      "kind": "board",
+      "rarity": "rare",
+      "title": "Redos: today vs new",
+      "text": "Today's weak beasts redrawn, kept recognisable. Left is today's, right is the redo.",
+      "why": "Croc ('Fix axe'): real bearded axes with wooden hafts and bright edges, a longer snout. Scarab: thin jointed legs, toothed digging forelegs, a toothed head rake, grooved wing cases. Cobra and jackal redos were dropped.",
+      "pick": ["croc"],
+      "items": [
+        { "id": "croc", "label": "Croc", "image": "../../../docs/clips/e24-beasts/croc-vs-today.png", "text": "Axes now read: haft, iron head, bright edge, turned out." },
+        { "id": "scarab", "label": "Scarab", "image": "../../../docs/clips/e24-beasts/scarab-vs-today.png", "text": "Thinner legs, digging forelegs, toothed head." },
+        { "id": "thornback-r", "label": "Thornback boar", "image": "../../../docs/clips/e24-beasts/thornback-vs-today.png", "text": "Two thorn rows instead of one spike, longer head." }
+      ]
+    }
+  ]
+}
