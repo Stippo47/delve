@@ -16,7 +16,7 @@ Draft deck (not sent): tools/riffle/decks/r24-a24-facehair.json.
   beard, every skin x hair colour x hair, 3000 random villagers and their keys, 400 villagers as the game rolls them).
   Before vs after: 0 changed. Identical SVG text means identical pixels.
 - tools/a24-facehair/pixeldiff.mjs: every bases19 board picture rendered alone, folk.js at HEAD vs now, screenshots
-  compared byte for byte. Result is in the report below.
+  compared byte for byte: 105 pictures, 0 differ (log: docs/clips/a24-facehair/pixeldiff.log).
   (Re-running tools/bases19/boards.mjs and diffing against an older run does NOT work as a check: it renders all 105
   figures on one long page, and a figure further down rasterises a little differently when the page above it grows.
   Body, skin and base, first on the page, came out identical; later ones moved by a pixel of anti-aliasing.)
@@ -88,6 +88,9 @@ round carry `r24: true`.
 | grey | 3 steps, beard colour | greying on any colour; beard its own colour |
 | mix | 12 | Viking, Old sage, Old general, Baron, Duelist, Brawler, Dwarf, Mystic, Huntress, Dancer, Village lad, Rebel |
 
+js/folk.js imports and draws cleanly in headless Edge (tools/a24-facehair/edgecheck.mjs, served on 9061; the one
+404 is the browser asking for a favicon). `node --check` passes on every js file.
+
 Combinations: 41 hair x 24 beards x 9 moustache choices x 7 builds = 61,992 mixes, all checked to draw without
 errors and to round-trip through folkKey.
 
@@ -112,4 +115,4 @@ blush. Metal bits (rings, beads, cuffs) take the figure's metal.
 - Dark beards on the deepest skin are low contrast at game size (as before).
 - Soul patch and Pencil moustache are small by nature: at game size they are a dot and a dash.
 - Long drooping moustache reads a bit like a hanging loop at 2x.
-- The new tools: tools/a24-facehair/ (boards, items, check, snapshot, pixeldiff, deck, heroes).
+- The new tools: tools/a24-facehair/ (boards, items, check, snapshot, pixeldiff, edgecheck, deck, heroes).

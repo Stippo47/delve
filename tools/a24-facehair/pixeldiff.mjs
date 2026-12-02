@@ -39,5 +39,5 @@ try {
     if (!a.equals(b)) { bad++; fs.writeFileSync(path.join(OUT, `${set}-${it.id}-old.png`), a); fs.writeFileSync(path.join(OUT, `${set}-${it.id}-new.png`), b); console.log('DIFF', set, it.id); }
   }
 } finally { await edge.close(); }
-fs.unlinkSync(oldFile);
+fs.unlinkSync(oldFile); try { fs.unlinkSync(path.join(OUT, '_one.html')); } catch {}
 console.log(n, 'bases19 board pictures,', bad, 'differ');
