@@ -1,29 +1,29 @@
 [
 {
-"out": "docs/clips/e24-arcane/frost-elemental.png",
+"out": "docs/clips/e24-arcane/clay-golem.png",
 "fn": "big",
 "spec": {
-"url": "art/r24/e24-arcane/frost-elemental.svg",
-"sizeU": 124,
-"title": "Frost elemental",
-"sub": "Elementals  (e24-arcane, round 24)"
+"url": "art/r24/e24-arcane/clay-golem.svg",
+"sizeU": 128,
+"title": "Clay golem",
+"sub": "Golems  (e24-arcane, round 24)"
 }
 },
 {
-"out": "docs/clips/e24-arcane/air-elemental.png",
+"out": "docs/clips/e24-arcane/living-armour.png",
 "fn": "big",
 "spec": {
-"url": "art/r24/e24-arcane/air-elemental.svg",
+"url": "art/r24/e24-arcane/living-armour.svg",
 "sizeU": 120,
-"title": "Air elemental",
-"sub": "Elementals  (e24-arcane, round 24)"
+"title": "Living armour",
+"sub": "Animated  (e24-arcane, round 24)"
 }
 },
 {
-"out": "docs/clips/e24-arcane/arena-elements.png",
+"out": "docs/clips/e24-arcane/arena-made.png",
 "fn": "arena",
 "spec": {
-"theme": "spire",
+"theme": "foundry",
 "W": 640,
 "H": 494,
 "units": [
@@ -52,36 +52,36 @@
 "face": 180
 },
 {
-"url": "art/r24/e24-arcane/frost-elemental.svg",
-"sizeU": 124,
+"url": "art/r24/e24-arcane/crystal-golem.svg",
+"sizeU": 132,
 "x": 100,
 "y": 170,
 "face": 90
 },
 {
-"url": "art/r24/e24-arcane/earth-elemental.svg",
-"sizeU": 132,
+"url": "art/r24/e24-arcane/clay-golem.svg",
+"sizeU": 128,
 "x": 210,
 "y": 220,
 "face": 90
 },
 {
-"url": "art/r24/e24-arcane/air-elemental.svg",
+"url": "art/r24/e24-arcane/living-armour.svg",
 "sizeU": 120,
 "x": 320,
 "y": 170,
 "face": 90
 },
 {
-"url": "art/r24/e24-arcane/water-elemental.svg",
-"sizeU": 124,
+"url": "art/r24/e24-arcane/grimoire.svg",
+"sizeU": 84,
 "x": 430,
 "y": 220,
 "face": 90
 },
 {
-"url": "art/r24/e24-arcane/storm-elemental.svg",
-"sizeU": 124,
+"url": "art/r24/e24-arcane/haunted-blade.svg",
+"sizeU": 104,
 "x": 540,
 "y": 170,
 "face": 90
