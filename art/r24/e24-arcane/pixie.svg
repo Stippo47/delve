@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">
+<!-- PIXIE (round 24, e24-arcane): a tiny fey seen from above: four big dragonfly wings, pale and veined, a small body in a dress of a folded petal, a mop of hair that is a rose-pink flower, and two little hands. No eyes. #back (wings, flutter), #arm-l/#arm-r, #body. Parts in draw order inside #sprite; the game draws the outline. Facing = DOWN (+y), centre (100,100). -->
+<defs>
+<radialGradient id="gHand" cx="0.38" cy="0.35" r="0.75"><stop offset="0" stop-color="#F8D4B2"/><stop offset="1" stop-color="#DFA57F"/></radialGradient><linearGradient id="gUnder" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A2E2A" stop-opacity="0.5"/><stop offset="0.45" stop-color="#5A2E2A" stop-opacity="0"/></linearGradient><linearGradient id="gFace" x1="0" y1="95" x2="0" y2="153" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#B07560"/><stop offset="0.2" stop-color="#D9A27F"/><stop offset="0.45" stop-color="#F2C7A0"/><stop offset="0.85" stop-color="#F4CBA6"/><stop offset="1" stop-color="#E6B590"/></linearGradient><linearGradient id="gFaceSide" x1="100" y1="0" x2="156" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8A4E36" stop-opacity="0"/><stop offset="1" stop-color="#8A4E36" stop-opacity="0.28"/></linearGradient>
+<linearGradient id="g1" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#366960" stop-opacity="0"/><stop offset="1" stop-color="#366960" stop-opacity="0.42"/></linearGradient>
+<path id="s1" d="M -22 42 A 22 42 0 1 0 22 42 A 22 42 0 1 0 -22 42 Z"/>
+<clipPath id="c1"><use href="#s1" transform="translate(92 96) rotate(142)"/></clipPath>
+<path id="s2" d="M -18 35 A 18 35 0 1 0 18 35 A 18 35 0 1 0 -18 35 Z"/>
+<clipPath id="c2"><use href="#s2" transform="translate(92 96) rotate(102)"/></clipPath>
+<path id="s3" d="M -22 42 A 22 42 0 1 0 22 42 A 22 42 0 1 0 -22 42 Z"/>
+<clipPath id="c3"><use href="#s3" transform="translate(108 96) rotate(218)"/></clipPath>
+<path id="s4" d="M -18 35 A 18 35 0 1 0 18 35 A 18 35 0 1 0 -18 35 Z"/>
+<clipPath id="c4"><use href="#s4" transform="translate(108 96) rotate(258)"/></clipPath>
+<path id="s5" d="M 70.7 107.1 C 67.8 109.4 59.9 126 59.6 129.6 C 59.3 133.2 65.5 136.6 68.4 134.4 C 71.3 132.2 81 116.5 81.3 112.9 C 81.6 109.2 73.6 104.9 70.7 107.1 Z"/>
+<linearGradient id="g2" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#F7DCC3"/><stop offset="1" stop-color="#EEAA6B"/></linearGradient>
+<linearGradient id="g3" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A6570F" stop-opacity="0"/><stop offset="1" stop-color="#A6570F" stop-opacity="0.42"/></linearGradient>
+<path id="s6" d="M 53 140 A 9 9 0 1 0 71 140 A 9 9 0 1 0 53 140 Z"/>
+<clipPath id="u6"><use href="#s1" transform="translate(92 96) rotate(142)"/><use href="#s2" transform="translate(92 96) rotate(102)"/><use href="#s3" transform="translate(108 96) rotate(218)"/><use href="#s4" transform="translate(108 96) rotate(258)"/><use href="#s5"/></clipPath>
+<path id="s7" d="M 118.7 112.9 C 119 116.5 128.7 132.2 131.6 134.4 C 134.5 136.6 140.7 133.2 140.4 129.6 C 140.1 126 132.2 109.4 129.3 107.1 C 126.4 104.9 118.4 109.2 118.7 112.9 Z"/>
+<path id="s8" d="M 129 140 A 9 9 0 1 0 147 140 A 9 9 0 1 0 129 140 Z"/>
+<clipPath id="u8"><use href="#s1" transform="translate(92 96) rotate(142)"/><use href="#s2" transform="translate(92 96) rotate(102)"/><use href="#s3" transform="translate(108 96) rotate(218)"/><use href="#s4" transform="translate(108 96) rotate(258)"/><use href="#s5"/><use href="#s6"/><use href="#s7"/></clipPath>
+<path id="s9" d="M 68 112 C 67.7 104.5 73.2 91.1 78 86 C 82.8 80.9 93.4 78 100 78 C 106.6 78 117.2 80.9 122 86 C 126.8 91.1 132.3 104.5 132 112 C 131.7 119.5 124.8 131.5 120 136 C 115.2 140.5 106 142 100 142 C 94 142 84.8 140.5 80 136 C 75.2 131.5 68.3 119.5 68 112 Z"/>
+<linearGradient id="g4" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#9FD080"/><stop offset="1" stop-color="#76BF48"/></linearGradient>
+<linearGradient id="g5" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3D6822" stop-opacity="0"/><stop offset="1" stop-color="#3D6822" stop-opacity="0.42"/></linearGradient>
+<clipPath id="c9"><use href="#s9"/></clipPath>
+<path id="s10" d="M 104.2 88.4 A 14.6 14.6 0 0 1 121.1 100.5 A 14.6 14.6 0 0 1 122.1 121.3 A 14.6 14.6 0 0 1 106.5 135.1 A 14.6 14.6 0 0 1 86 131.5 A 14.6 14.6 0 0 1 76 113.2 A 14.6 14.6 0 0 1 84.1 94 A 14.6 14.6 0 0 1 104.2 88.4 Z"/>
+<clipPath id="u10"><use href="#s1" transform="translate(92 96) rotate(142)"/><use href="#s2" transform="translate(92 96) rotate(102)"/><use href="#s3" transform="translate(108 96) rotate(218)"/><use href="#s4" transform="translate(108 96) rotate(258)"/><use href="#s5"/><use href="#s6"/><use href="#s7"/><use href="#s8"/><use href="#s9"/></clipPath>
+<linearGradient id="g6" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#EEA7C4"/><stop offset="1" stop-color="#E35A93"/></linearGradient>
+<linearGradient id="g7" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#901549" stop-opacity="0"/><stop offset="1" stop-color="#901549" stop-opacity="0.42"/></linearGradient>
+<clipPath id="c10"><use href="#s10"/></clipPath>
+</defs>
+<g id="sprite">
+<g id="back" data-pivot="100 96"><!-- dragonfly wings -->
+<use href="#s1" transform="translate(92 96) rotate(142)" fill="#DFF4F0"/><use href="#s1" transform="translate(92 96) rotate(142)" fill="url(#g1)"/><g clip-path="url(#c1)"><g transform="translate(92 96) rotate(142)"><path d="M 0 4 L 0 78 M 0 25.2 L 13.2 42.0 M 0 42.0 L -13.2 58.8" fill="none" stroke="#9BC8C0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/></g></g>
+<use href="#s2" transform="translate(92 96) rotate(102)" fill="#DFF4F0"/><use href="#s2" transform="translate(92 96) rotate(102)" fill="url(#g1)"/><g clip-path="url(#c2)"><g transform="translate(92 96) rotate(102)"><path d="M 0 4 L 0 64 M 0 21.0 L 10.799999999999999 35.0 M 0 35.0 L -10.799999999999999 49.0" fill="none" stroke="#9BC8C0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/></g></g>
+<use href="#s3" transform="translate(108 96) rotate(218)" fill="#DFF4F0"/><use href="#s3" transform="translate(108 96) rotate(218)" fill="url(#g1)"/><g clip-path="url(#c3)"><g transform="translate(108 96) rotate(218)"><path d="M 0 4 L 0 78 M 0 25.2 L 13.2 42.0 M 0 42.0 L -13.2 58.8" fill="none" stroke="#9BC8C0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/></g></g>
+<use href="#s4" transform="translate(108 96) rotate(258)" fill="#DFF4F0"/><use href="#s4" transform="translate(108 96) rotate(258)" fill="url(#g1)"/><g clip-path="url(#c4)"><g transform="translate(108 96) rotate(258)"><path d="M 0 4 L 0 64 M 0 21.0 L 10.799999999999999 35.0 M 0 35.0 L -10.799999999999999 49.0" fill="none" stroke="#9BC8C0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/></g></g>
+</g>
+<g id="arm-l" data-pivot="76 112"><!-- a little hand -->
+<use href="#s5" fill="url(#g2)"/><use href="#s5" fill="url(#g3)"/>
+<g clip-path="url(#u6)"><use href="#s6" transform="translate(0 2) " fill="#2B2230" opacity="0.3"/></g><use href="#s6" fill="url(#gHand)"/>
+</g>
+<g id="arm-r" data-pivot="124 112"><!-- a little hand -->
+<use href="#s7" fill="url(#g2)"/><use href="#s7" fill="url(#g3)"/>
+<g clip-path="url(#u8)"><use href="#s8" transform="translate(0 2) " fill="#2B2230" opacity="0.3"/></g><use href="#s8" fill="url(#gHand)"/>
+</g>
+<g id="body">
+<use href="#s9" fill="url(#g4)"/><use href="#s9" fill="url(#g5)"/><g clip-path="url(#c9)"><path d="M 100 82 L 100 136 M 80 96 Q 90 116 84 134 M 120 96 Q 110 116 116 134" fill="none" stroke="#5E9A44" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/></g>
+<g clip-path="url(#u10)"><use href="#s10" transform="translate(0 5) " fill="#2B2230" opacity="0.3"/></g><use href="#s10" fill="url(#g6)"/><use href="#s10" fill="url(#g7)"/><g clip-path="url(#c10)"><path d="M 91 112 A 9 9 0 1 0 109 112 A 9 9 0 1 0 91 112 Z" fill="#C25A88" opacity="0.6"/><path d="M 85 104 A 7 5 0 1 0 99 104 A 7 5 0 1 0 85 104 Z" fill="#FFFFF4" opacity="0.35"/></g>
+</g>
+</g>
+</svg>

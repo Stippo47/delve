@@ -1,29 +1,69 @@
 [
 {
-"out": "docs/clips/e24-arcane/clay-golem.png",
+"out": "docs/clips/e24-arcane/demon-brute.png",
 "fn": "big",
 "spec": {
-"url": "art/r24/e24-arcane/clay-golem.svg",
-"sizeU": 128,
-"title": "Clay golem",
-"sub": "Golems  (e24-arcane, round 24)"
+"url": "art/r24/e24-arcane/demon-brute.svg",
+"sizeU": 136,
+"title": "Demon brute",
+"sub": "Fiends  (e24-arcane, round 24)"
 }
 },
 {
-"out": "docs/clips/e24-arcane/living-armour.png",
+"out": "docs/clips/e24-arcane/watcher.png",
 "fn": "big",
 "spec": {
-"url": "art/r24/e24-arcane/living-armour.svg",
+"url": "art/r24/e24-arcane/watcher.svg",
+"sizeU": 112,
+"title": "Watcher",
+"sub": "Eldritch  (e24-arcane, round 24)"
+}
+},
+{
+"out": "docs/clips/e24-arcane/tar-ooze.png",
+"fn": "big",
+"spec": {
+"url": "art/r24/e24-arcane/tar-ooze.svg",
 "sizeU": 120,
-"title": "Living armour",
-"sub": "Animated  (e24-arcane, round 24)"
+"title": "Tar ooze",
+"sub": "Oozes  (e24-arcane, round 24)"
 }
 },
 {
-"out": "docs/clips/e24-arcane/arena-made.png",
+"out": "docs/clips/e24-arcane/pixie.png",
+"fn": "big",
+"spec": {
+"url": "art/r24/e24-arcane/pixie.svg",
+"sizeU": 64,
+"title": "Pixie",
+"sub": "Fey  (e24-arcane, round 24)"
+}
+},
+{
+"out": "docs/clips/e24-arcane/sporeling.png",
+"fn": "big",
+"spec": {
+"url": "art/r24/e24-arcane/sporeling.svg",
+"sizeU": 82,
+"title": "Sporeling",
+"sub": "Mushroom folk  (e24-arcane, round 24)"
+}
+},
+{
+"out": "docs/clips/e24-arcane/snapjaw.png",
+"fn": "big",
+"spec": {
+"url": "art/r24/e24-arcane/snapjaw.svg",
+"sizeU": 128,
+"title": "Snapjaw",
+"sub": "Plants  (e24-arcane, round 24)"
+}
+},
+{
+"out": "docs/clips/e24-arcane/arena-wild.png",
 "fn": "arena",
 "spec": {
-"theme": "foundry",
+"theme": "wildwood",
 "W": 640,
 "H": 494,
 "units": [
@@ -52,38 +92,45 @@
 "face": 180
 },
 {
-"url": "art/r24/e24-arcane/crystal-golem.svg",
-"sizeU": 132,
-"x": 100,
+"url": "art/r24/e24-arcane/demon-brute.svg",
+"sizeU": 136,
+"x": 90.0,
 "y": 170,
 "face": 90
 },
 {
-"url": "art/r24/e24-arcane/clay-golem.svg",
-"sizeU": 128,
-"x": 210,
+"url": "art/r24/e24-arcane/watcher.svg",
+"sizeU": 112,
+"x": 182.0,
 "y": 220,
 "face": 90
 },
 {
-"url": "art/r24/e24-arcane/living-armour.svg",
+"url": "art/r24/e24-arcane/tar-ooze.svg",
 "sizeU": 120,
-"x": 320,
+"x": 274.0,
 "y": 170,
 "face": 90
 },
 {
-"url": "art/r24/e24-arcane/grimoire.svg",
-"sizeU": 84,
-"x": 430,
+"url": "art/r24/e24-arcane/pixie.svg",
+"sizeU": 64,
+"x": 366.0,
 "y": 220,
 "face": 90
 },
 {
-"url": "art/r24/e24-arcane/haunted-blade.svg",
-"sizeU": 104,
-"x": 540,
+"url": "art/r24/e24-arcane/sporeling.svg",
+"sizeU": 82,
+"x": 458.0,
 "y": 170,
+"face": 90
+},
+{
+"url": "art/r24/e24-arcane/snapjaw.svg",
+"sizeU": 128,
+"x": 550.0,
+"y": 220,
 "face": 90
 }
 ]
