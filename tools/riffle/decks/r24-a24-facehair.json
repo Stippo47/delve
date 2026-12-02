@@ -1,0 +1,538 @@
+{
+  "title": "Round 24: hair and beards",
+  "topic": "art",
+  "stack": "r24-assets",
+  "priority": 2,
+  "cards": [
+    {
+      "id": "report",
+      "kind": "report",
+      "rarity": "epic",
+      "title": "Hair and beards: report",
+      "text": "21 new hair styles, 13 beards, 8 moustaches that go with any beard, 14 colours, greying, a beard colour.",
+      "why": "All made in code on the plain person, so any mix works on every build and skin. The 20 old styles and 11 old beards draw exactly as before. Each picture: the look large, at game size, and on six other people."
+    },
+    {
+      "id": "hair",
+      "kind": "board",
+      "rarity": "rare",
+      "title": "New hair styles",
+      "text": "Shape first: each style changes the outline seen from above.",
+      "why": "Tick the ones that read as themselves at game size; say which look samey.",
+      "pick": [
+        "cornrows",
+        "tonsure",
+        "dreads",
+        "wild",
+        "vikingbraid",
+        "puffs"
+      ],
+      "items": [
+        {
+          "id": "undercut",
+          "label": "Undercut",
+          "image": "../../../docs/clips/a24-facehair/hair-undercut.png",
+          "text": "Sides and back cut to the scalp, the long top swept over one side."
+        },
+        {
+          "id": "sidecut",
+          "label": "Shaved sides",
+          "image": "../../../docs/clips/a24-facehair/hair-sidecut.png",
+          "text": "A broad flat strip down the middle, the sides cut to the scalp."
+        },
+        {
+          "id": "spiky",
+          "label": "Spiky",
+          "image": "../../../docs/clips/a24-facehair/hair-spiky.png",
+          "text": "Long sharp spikes standing off the head all round."
+        },
+        {
+          "id": "wild",
+          "label": "Wild mane",
+          "image": "../../../docs/clips/a24-facehair/hair-wild.png",
+          "text": "A big tufty mane round the face, down to the shoulders."
+        },
+        {
+          "id": "quiff",
+          "label": "Quiff",
+          "image": "../../../docs/clips/a24-facehair/hair-quiff.png",
+          "text": "Short sides, the front swept up into a big roll."
+        },
+        {
+          "id": "receding",
+          "label": "Receding",
+          "image": "../../../docs/clips/a24-facehair/hair-receding.png",
+          "text": "Hairline far back at the temples, a peak in the middle."
+        },
+        {
+          "id": "tonsure",
+          "label": "Tonsure",
+          "image": "../../../docs/clips/a24-facehair/hair-tonsure.png",
+          "text": "The monk’s ring: a bare crown, a band of hair all round."
+        },
+        {
+          "id": "combover",
+          "label": "Comb-over",
+          "image": "../../../docs/clips/a24-facehair/hair-combover.png",
+          "text": "Balding, a few long strands laid across the top."
+        },
+        {
+          "id": "mullet",
+          "label": "Mullet",
+          "image": "../../../docs/clips/a24-facehair/hair-mullet.png",
+          "text": "Short on top, long behind the ears to the shoulders."
+        },
+        {
+          "id": "fringe",
+          "label": "Long with fringe",
+          "image": "../../../docs/clips/a24-facehair/hair-fringe.png",
+          "text": "Long and straight, a blunt fringe across the brow."
+        },
+        {
+          "id": "halfup",
+          "label": "Half up",
+          "image": "../../../docs/clips/a24-facehair/hair-halfup.png",
+          "text": "Long and loose, the top tied in a small knot."
+        },
+        {
+          "id": "curlylong",
+          "label": "Long curls",
+          "image": "../../../docs/clips/a24-facehair/hair-curlylong.png",
+          "text": "Long curls down both sides to the shoulders."
+        },
+        {
+          "id": "dreads",
+          "label": "Long dreadlocks",
+          "image": "../../../docs/clips/a24-facehair/hair-dreads.png",
+          "text": "Thick ropes over the shoulders, metal cuffs on a few."
+        },
+        {
+          "id": "cornrows",
+          "label": "Cornrows",
+          "image": "../../../docs/clips/a24-facehair/hair-cornrows.png",
+          "text": "Rows of tight braids from the brow straight back."
+        },
+        {
+          "id": "puffs",
+          "label": "Two puffs",
+          "image": "../../../docs/clips/a24-facehair/hair-puffs.png",
+          "text": "Tight curls pulled up into two round puffs."
+        },
+        {
+          "id": "crownbun",
+          "label": "Top bun",
+          "image": "../../../docs/clips/a24-facehair/hair-crownbun.png",
+          "text": "All pulled up into one bun on the crown."
+        },
+        {
+          "id": "twinbuns",
+          "label": "Two buns",
+          "image": "../../../docs/clips/a24-facehair/hair-twinbuns.png",
+          "text": "Parted, a bun on each side of the crown."
+        },
+        {
+          "id": "braidcrown",
+          "label": "Crown braid",
+          "image": "../../../docs/clips/a24-facehair/hair-braidcrown.png",
+          "text": "Parted, a braid wound round the head like a crown."
+        },
+        {
+          "id": "sidebraid",
+          "label": "Side braid",
+          "image": "../../../docs/clips/a24-facehair/hair-sidebraid.png",
+          "text": "One thick braid over the right shoulder."
+        },
+        {
+          "id": "vikingbraid",
+          "label": "Shaved with braid",
+          "image": "../../../docs/clips/a24-facehair/hair-vikingbraid.png",
+          "text": "Sides cut, the top braided down the back with rings."
+        },
+        {
+          "id": "wrapped",
+          "label": "Bound tail",
+          "image": "../../../docs/clips/a24-facehair/hair-wrapped.png",
+          "text": "A long tail bound with rings down its length."
+        }
+      ]
+    },
+    {
+      "id": "beard",
+      "kind": "board",
+      "rarity": "rare",
+      "title": "New beards",
+      "text": "Each beard and its sideburns are one shape.",
+      "why": "Tick the ones that read at game size. Soul patch and chin strap are small by nature.",
+      "pick": [
+        "wizard",
+        "jagged",
+        "cloud",
+        "twinbraid",
+        "spade",
+        "chinstrap"
+      ],
+      "items": [
+        {
+          "id": "heavystubble",
+          "label": "Heavy stubble",
+          "image": "../../../docs/clips/a24-facehair/beard-heavystubble.png",
+          "text": "Stubble grown dark, the upper lip too."
+        },
+        {
+          "id": "chinstrap",
+          "label": "Chin strap",
+          "image": "../../../docs/clips/a24-facehair/beard-chinstrap.png",
+          "text": "A thin line of beard along the jaw, ear to ear."
+        },
+        {
+          "id": "soulpatch",
+          "label": "Soul patch",
+          "image": "../../../docs/clips/a24-facehair/beard-soulpatch.png",
+          "text": "A small tuft under the lip."
+        },
+        {
+          "id": "goatlong",
+          "label": "Goat beard",
+          "image": "../../../docs/clips/a24-facehair/beard-goatlong.png",
+          "text": "Long and narrow, from the chin only."
+        },
+        {
+          "id": "pointed",
+          "label": "Pointed beard",
+          "image": "../../../docs/clips/a24-facehair/beard-pointed.png",
+          "text": "Trimmed close, coming to a point."
+        },
+        {
+          "id": "spade",
+          "label": "Spade beard",
+          "image": "../../../docs/clips/a24-facehair/beard-spade.png",
+          "text": "Broad, with a flat square bottom."
+        },
+        {
+          "id": "cloud",
+          "label": "Cloud beard",
+          "image": "../../../docs/clips/a24-facehair/beard-cloud.png",
+          "text": "Short, puffed out in round lobes along the jaw."
+        },
+        {
+          "id": "bushy",
+          "label": "Bushy beard",
+          "image": "../../../docs/clips/a24-facehair/beard-bushy.png",
+          "text": "Big and untamed, wide past the cheeks."
+        },
+        {
+          "id": "jagged",
+          "label": "Jagged beard",
+          "image": "../../../docs/clips/a24-facehair/beard-jagged.png",
+          "text": "Full, its bottom cut in sharp points."
+        },
+        {
+          "id": "twinbraid",
+          "label": "Two beard braids",
+          "image": "../../../docs/clips/a24-facehair/beard-twinbraid.png",
+          "text": "A full beard ending in two ringed braids."
+        },
+        {
+          "id": "beaded",
+          "label": "Beaded beard",
+          "image": "../../../docs/clips/a24-facehair/beard-beaded.png",
+          "text": "The long beard with metal beads on it."
+        },
+        {
+          "id": "wizard",
+          "label": "Wizard beard",
+          "image": "../../../docs/clips/a24-facehair/beard-wizard.png",
+          "text": "Very long, narrowing to a point down the chest."
+        },
+        {
+          "id": "burnsides",
+          "label": "Big sideburns",
+          "image": "../../../docs/clips/a24-facehair/beard-burnsides.png",
+          "text": "Big bushy sideburns puffed out over the cheeks."
+        }
+      ]
+    },
+    {
+      "id": "tache",
+      "kind": "board",
+      "rarity": "rare",
+      "title": "Moustaches",
+      "text": "Now their own pick, so any moustache goes over any beard.",
+      "why": "Puffy ones cover the nose curve; thin ones sit under it, as before. Tick the ones that read.",
+      "pick": [
+        "handlebar",
+        "walrus",
+        "horseshoe",
+        "lobed"
+      ],
+      "items": [
+        {
+          "id": "plain",
+          "label": "Plain moustache",
+          "image": "../../../docs/clips/a24-facehair/tache-plain.png",
+          "text": "The old moustache, now over any beard."
+        },
+        {
+          "id": "handlebar",
+          "label": "Handlebar moustache",
+          "image": "../../../docs/clips/a24-facehair/tache-handlebar.png",
+          "text": "Thick in the middle, the ends curled up."
+        },
+        {
+          "id": "walrus",
+          "label": "Walrus moustache",
+          "image": "../../../docs/clips/a24-facehair/tache-walrus.png",
+          "text": "Big and heavy, hanging over the mouth."
+        },
+        {
+          "id": "lobed",
+          "label": "Puffy moustache",
+          "image": "../../../docs/clips/a24-facehair/tache-lobed.png",
+          "text": "Puffed out in round lobes."
+        },
+        {
+          "id": "horseshoe",
+          "label": "Horseshoe moustache",
+          "image": "../../../docs/clips/a24-facehair/tache-horseshoe.png",
+          "text": "Down both sides of the mouth past the chin."
+        },
+        {
+          "id": "pencil",
+          "label": "Pencil moustache",
+          "image": "../../../docs/clips/a24-facehair/tache-pencil.png",
+          "text": "A thin line under the nose."
+        },
+        {
+          "id": "english",
+          "label": "Waxed moustache",
+          "image": "../../../docs/clips/a24-facehair/tache-english.png",
+          "text": "Waxed out straight into long points."
+        },
+        {
+          "id": "fumanchu",
+          "label": "Long drooping moustache",
+          "image": "../../../docs/clips/a24-facehair/tache-fumanchu.png",
+          "text": "Thin, its ends hanging long below the chin."
+        }
+      ]
+    },
+    {
+      "id": "colour",
+      "kind": "board",
+      "rarity": "rare",
+      "title": "Hair colours and greying",
+      "text": "Eight new natural colours, six dyes kept apart, three steps of grey, a beard colour.",
+      "why": "The dyes are never rolled for villagers, like the fantasy skins. Greying works on any colour.",
+      "pick": [
+        "auburn",
+        "pepper",
+        "salt",
+        "beardcol"
+      ],
+      "items": [
+        {
+          "id": "raven",
+          "label": "Blue-black",
+          "image": "../../../docs/clips/a24-facehair/colour-raven.png",
+          "text": "A new natural colour."
+        },
+        {
+          "id": "auburn",
+          "label": "Auburn",
+          "image": "../../../docs/clips/a24-facehair/colour-auburn.png",
+          "text": "A new natural colour."
+        },
+        {
+          "id": "copper",
+          "label": "Copper",
+          "image": "../../../docs/clips/a24-facehair/colour-copper.png",
+          "text": "A new natural colour."
+        },
+        {
+          "id": "strawberry",
+          "label": "Strawberry",
+          "image": "../../../docs/clips/a24-facehair/colour-strawberry.png",
+          "text": "A new natural colour."
+        },
+        {
+          "id": "ash",
+          "label": "Ash blonde",
+          "image": "../../../docs/clips/a24-facehair/colour-ash.png",
+          "text": "A new natural colour."
+        },
+        {
+          "id": "flaxen",
+          "label": "Flaxen",
+          "image": "../../../docs/clips/a24-facehair/colour-flaxen.png",
+          "text": "A new natural colour."
+        },
+        {
+          "id": "pepper",
+          "label": "Salt and pepper",
+          "image": "../../../docs/clips/a24-facehair/colour-pepper.png",
+          "text": "A new natural colour."
+        },
+        {
+          "id": "silver",
+          "label": "Silver",
+          "image": "../../../docs/clips/a24-facehair/colour-silver.png",
+          "text": "A new natural colour."
+        },
+        {
+          "id": "crimson",
+          "label": "Crimson (dye)",
+          "image": "../../../docs/clips/a24-facehair/colour-crimson.png",
+          "text": "A dye, kept apart: never rolled."
+        },
+        {
+          "id": "pink",
+          "label": "Pink (dye)",
+          "image": "../../../docs/clips/a24-facehair/colour-pink.png",
+          "text": "A dye, kept apart: never rolled."
+        },
+        {
+          "id": "violet",
+          "label": "Violet (dye)",
+          "image": "../../../docs/clips/a24-facehair/colour-violet.png",
+          "text": "A dye, kept apart: never rolled."
+        },
+        {
+          "id": "blue",
+          "label": "Blue (dye)",
+          "image": "../../../docs/clips/a24-facehair/colour-blue.png",
+          "text": "A dye, kept apart: never rolled."
+        },
+        {
+          "id": "teal",
+          "label": "Teal (dye)",
+          "image": "../../../docs/clips/a24-facehair/colour-teal.png",
+          "text": "A dye, kept apart: never rolled."
+        },
+        {
+          "id": "green",
+          "label": "Green (dye)",
+          "image": "../../../docs/clips/a24-facehair/colour-green.png",
+          "text": "A dye, kept apart: never rolled."
+        },
+        {
+          "id": "touch",
+          "label": "Touch of grey",
+          "image": "../../../docs/clips/a24-facehair/grey-touch.png",
+          "text": "Any hair colour, greyed this far (dark brown here)."
+        },
+        {
+          "id": "salt",
+          "label": "Greying",
+          "image": "../../../docs/clips/a24-facehair/grey-salt.png",
+          "text": "Any hair colour, greyed this far (dark brown here)."
+        },
+        {
+          "id": "silver",
+          "label": "Mostly grey",
+          "image": "../../../docs/clips/a24-facehair/grey-silver.png",
+          "text": "Any hair colour, greyed this far (dark brown here)."
+        },
+        {
+          "id": "beardcol",
+          "label": "Beard its own colour",
+          "image": "../../../docs/clips/a24-facehair/grey-beardcol.png",
+          "text": "Dark brown hair, a ginger beard: the beard can differ."
+        },
+        {
+          "id": "beardgrey",
+          "label": "Grey beard, dark hair",
+          "image": "../../../docs/clips/a24-facehair/grey-beardgrey.png",
+          "text": "Black hair, a grey beard and moustache."
+        }
+      ]
+    },
+    {
+      "id": "mix",
+      "kind": "board",
+      "rarity": "rare",
+      "title": "Mixes",
+      "text": "The new pieces worn together on different people.",
+      "why": "To show any mix works. Not new pieces themselves.",
+      "pick": [
+        "viking",
+        "sage",
+        "general",
+        "dwarf"
+      ],
+      "items": [
+        {
+          "id": "viking",
+          "label": "Viking",
+          "image": "../../../docs/clips/a24-facehair/mix-viking.png",
+          "text": "A mix of the new pieces."
+        },
+        {
+          "id": "sage",
+          "label": "Old sage",
+          "image": "../../../docs/clips/a24-facehair/mix-sage.png",
+          "text": "A mix of the new pieces."
+        },
+        {
+          "id": "general",
+          "label": "Old general",
+          "image": "../../../docs/clips/a24-facehair/mix-general.png",
+          "text": "A mix of the new pieces."
+        },
+        {
+          "id": "baron",
+          "label": "Baron",
+          "image": "../../../docs/clips/a24-facehair/mix-baron.png",
+          "text": "A mix of the new pieces."
+        },
+        {
+          "id": "duelist",
+          "label": "Duelist",
+          "image": "../../../docs/clips/a24-facehair/mix-duelist.png",
+          "text": "A mix of the new pieces."
+        },
+        {
+          "id": "brawler",
+          "label": "Brawler",
+          "image": "../../../docs/clips/a24-facehair/mix-brawler.png",
+          "text": "A mix of the new pieces."
+        },
+        {
+          "id": "dwarf",
+          "label": "Dwarf",
+          "image": "../../../docs/clips/a24-facehair/mix-dwarf.png",
+          "text": "A mix of the new pieces."
+        },
+        {
+          "id": "mystic",
+          "label": "Mystic",
+          "image": "../../../docs/clips/a24-facehair/mix-mystic.png",
+          "text": "A mix of the new pieces."
+        },
+        {
+          "id": "huntress",
+          "label": "Huntress",
+          "image": "../../../docs/clips/a24-facehair/mix-huntress.png",
+          "text": "A mix of the new pieces."
+        },
+        {
+          "id": "dancer",
+          "label": "Dancer",
+          "image": "../../../docs/clips/a24-facehair/mix-dancer.png",
+          "text": "A mix of the new pieces."
+        },
+        {
+          "id": "lad",
+          "label": "Village lad",
+          "image": "../../../docs/clips/a24-facehair/mix-lad.png",
+          "text": "A mix of the new pieces."
+        },
+        {
+          "id": "rebel",
+          "label": "Rebel",
+          "image": "../../../docs/clips/a24-facehair/mix-rebel.png",
+          "text": "A mix of the new pieces."
+        }
+      ]
+    }
+  ]
+}
