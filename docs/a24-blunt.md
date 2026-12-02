@@ -101,3 +101,6 @@ Checks: `node --check` on every `js/*.js`; `tools/a24-blunt/edgecheck.mjs` build
 - The fx are drawn on top of the figure in the boards; in the game the one-hander's arm group is drawn under the body,
   so whatever part of an effect is behind the face would be hidden unless the game draws `.fx` in its effects layer.
 - The bone-teeth fitting on a thin stick is odd (teeth on a twig); on clubs it reads well.
+- A metal head's splintered haft shows its slivers as a pale burst that can read as a hit flash; the splintered
+  wooden war club can read a little like a broom head.
+- Bone teeth on a club read close to the spiked club (pale spikes instead of iron); it is a fitting, not a new step.
