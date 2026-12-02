@@ -25,7 +25,7 @@ for (const s of specs) {
   setSeed(11);
   try {
     const S = (await import('./preview-measure.mjs')).steadyStage(s); // (every loop's unit ids from the same number: the result doesn't hang on what was checked before)
-    const n = Math.ceil(2 * S.loop / DT) + 6; // two whole loops (each loop is a fresh world with its own dice) and into the next
+    const n = Math.ceil(2 * (S.loop + (S.hold || 0)) / DT) + 6; // (round 24, lead: + the hold after each loop) // two whole loops (each loop is a fresh world with its own dice) and into the next
     for (let i = 0; i < n; i++) S.step(DT);
     if (S.locked) locked.push(PS.specKey(s) + (S.why ? ' (' + S.why + ')' : ''));
     else if (s.t === 'foe' && s.move !== 'attack' && S.loopsFired === 0) notOffered.push(PS.specKey(s)); // book.js canStage: the Book doesn't offer it

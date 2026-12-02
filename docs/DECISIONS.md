@@ -1906,3 +1906,6 @@ nowhere); 180 films of the 20 unreviewed heroes. video24: camera with more margi
 jolt 3.6 -> 0.26 px; `&vcam=old`), wide frames put both bars along the top split left/right, `&labels=0` hides only the
 bars, openings `&intro=versus|callout|rollcall` (lead's pick versus, not default until the designer picks), end-of-fight
 bars freeze (spider count, gladiator bar), long names shorten to "Bandit +2"; all 26 fights refilmed with and without bars.
+0.69.0, the designer: "the previews in delve end to soon after showing off ability. Should have like a 1-2 second delay
+more than what it has now." Every preview (abilities, traits, attacks, foe moves) now plays 1.5 s past its own end
+before it starts again (js/preview-sim.js PREVIEW_HOLD); the checkers count the hold.

@@ -208,15 +208,17 @@ export const specKey = (s) => [s.t, s.id, s.move || '', s.t === 'hero' ? s.tier 
 // caption under the stage), and so are the game's own floating words and hit numbers (FREEZE, SCORCH, 14...): every
 // unit on a stage that matters carries a health bar instead, so what a blow did is seen there. One switch:
 const STAGE_TEXT = false;
+// (round 24, lead) every preview plays on this long past its own end before it starts again, so what the move did can be seen
+export const PREVIEW_HOLD = 1.5;
 export function makeStage(spec) {
   const make = { hero: spec.move === 'trait' ? traitStage : heroStage, foe: foeStage, status: statusStage, trinket: trinketStage, potion: trinketStage }[spec.t];
   if (!make) throw new Error('no stage for ' + spec.t);
-  const S = { spec, loop: 3, t: 0, w: null, fires: 0, locked: false, why: '', tick: () => {}, size: [HERO_W, HERO_H] };
+  const S = { spec, hold: PREVIEW_HOLD, loop: 3, t: 0, w: null, fires: 0, locked: false, why: '', tick: () => {}, size: [HERO_W, HERO_H] };
   const build = make(S, spec);
   S.loops = 0; S.loopsFired = 0;
   S.reset = () => { if (S.w) { S.loops++; if (S.fires > S.fires0) S.loopsFired++; } S.fires0 = S.fires; S.t = 0; S.firstT = null; S.felled = false; S.crutch = false; S.own = false; if (S.fit) S.loop = S.fit.max; S.mark = marker(); build(); S.mark(S.w); };
   S.step = (dt) => {
-    if (S.t >= S.loop) S.reset();
+    if (S.t >= S.loop + PREVIEW_HOLD) S.reset(); // (round 24, lead: the designer: "the previews in delve end to soon after showing off ability. Should have like a 1-2 second delay more")
     S.t += dt; S.tick(dt); step(S.w, dt); if (S.after) S.after(dt);
     if (!STAGE_TEXT && S.w.texts.length) S.w.texts.length = 0;
     const w = S.w, seen = S._seen || (S._seen = new WeakSet()), g = S.sig;

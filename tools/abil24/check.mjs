@@ -88,7 +88,7 @@ export function checkAbility(id, ab, tier, loops = LOOPS) {
     else if (!recent(src)) pend.push([src, who]); // (checked once the step is done: tryAttack swings first and sets the swing's look after)
   };
   let loops0 = S.loops;
-  const N = Math.ceil((loops + 0.1) * S.loop / DT) + 400;
+  const N = Math.ceil((loops + 0.1) * (S.loop + (S.hold || 0)) / DT) + 400; // (round 24, lead: + the hold)
   const t0s = new Map();
   try {
     for (let i = 0; i < N; i++) {
