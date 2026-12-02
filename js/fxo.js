@@ -18,8 +18,10 @@
 import { setFxInk } from './util.js';
 
 const q = (() => { try { return new URLSearchParams(location.search); } catch { return null; } })();
-export const FXO = (() => { const v = q && q.get('fxo'); return v === 'none' || v === 'soft' ? v : ''; })();
-export const FXUNDER = !!q && q.get('fxlayer') === 'under';
+// (round 23 follow-up, 0.66.0) on by default: effects drawn under the fighters, and no outline on effects, except the
+// things on the floor (staticInk below). ?fxo=soft for the thin outline, ?fxo=old and ?fxlayer=over for how it was.
+export const FXO = (() => { const v = q && q.get('fxo'); return v === 'old' ? '' : v === 'soft' ? 'soft' : 'none'; })();
+export const FXUNDER = !(q && q.get('fxlayer') === 'over');
 
 // an effect's outline while it draws (fade: it is an effect); cheap: two assignments
 let inkNow = false;
@@ -31,8 +33,20 @@ export function fxInk(fade) {
 export function fxInkReset() { if (inkNow) { inkNow = false; setFxInk(null); } }
 export const fxInkNow = () => inkNow;
 
-// The Pyromancer's fire wall: a row of flame licks. fxa.js keeps it solid (a wall); for its outline it is flames, an effect.
-export const fireWallInk = (f) => !!FXO && f.type === 'wall' && f.kind === 'fire';
+// (round 23 follow-up) The designer, on the outline films: "Ok the burning on the ground can have outline. Stuff that is
+// "static". Are an actual "thing"" / "The shock effect shouldn't have an outline like the rest of the effects." / "The
+// sprint lines should not have outline, or hit effects (deflect)".
+// A spell's patch on the floor (burning ground, poison, frost, holy ground...) is a thing: it keeps the full outline, and so
+// does its puddle's edge (puddles.js takes the outline that is set when a patch is queued). The Pyromancer's fire wall is a
+// wall: full outline too (it was counted as flames before).
+export function staticInk(f) { if (FXO && f.type === 'zone') fxInk(false); }
+// Pieces that never take an outline while ?fxo is on, whatever the rest of the effects do: the crackle round a shocked body,
+// haste's speed lines, the hit star and the clang on a shield. fn draws with no outline, then the outline goes back.
+export function noInk(fn) {
+  if (!FXO) return fn();
+  const was = inkNow; setFxInk('none');
+  try { return fn(); } finally { setFxInk(null); if (was) setFxInk(FXO); }
+}
 
 // ---------------------------------------------------------------- what counts as an explosion or a burst (?fxlayer=under)
 // The sim's effects (w.fx) in the air layer (fx.js drawAirFx). A spinning cut and the ring of lightning are attacks,

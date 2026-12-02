@@ -9,7 +9,7 @@ import { noteWorld, drawMarks, drawSigGround, drawSigAir, abilityRing, abilityBe
 import { drawPuddle, snowflake } from './puddles.js';
 import { PROJ2, drawK2 } from './fx2.js';
 import { variant } from './fxvar.js';
-import { FXP, FXG, fxDraw, fxTrail, fadeFx } from './fxa.js'; import { burstFx, fireWallInk } from './fxo.js'; // (round 23, lane calm23: FXG, burstFx)
+import { FXP, FXG, fxDraw, fxTrail, fadeFx } from './fxa.js'; import { burstFx, staticInk, noInk } from './fxo.js'; // (round 23, lane calm23: FXG, burstFx)
 // // (round 22, lane fxa22: ?fxa=, only the effects (bursts, particles, trails, spell patches) fade)
 import { CB, calmFlake, FLAKE_LIFE } from './calm.js'; // (round 22, lane calm22: ?calm=, fewer licks on a body, fewer snowflakes)
 import { projZ } from './height.js'; // round 19 (lane sys19): one height for lobs
@@ -85,7 +85,7 @@ const ZONE = {
 export function drawGroundFx(ctx, w) {
   if (fxDraw(true)) drawBloodGround(ctx, w); // round 14 (lane S): bleeding's splats and pools, under everything else
   for (const f of w.fx || []) {
-    if (FXG && !fxDraw(fadeFx(f, 'ground') || fireWallInk(f))) continue; // (round 22, lane fxa22: ?fxa=) (round 23, lane calm23: FXG: ?fxo= sets the outline here too)
+    if (FXG && !fxDraw(fadeFx(f, 'ground'))) continue; staticInk(f); /* (round 23 follow-up: a patch on the floor keeps its outline) */ // (round 22, lane fxa22: ?fxa=) (round 23, lane calm23: FXG: ?fxo= sets the outline here too)
     if (f.type === 'zone') { if (!(f.ab || f.smoke || f.kind === 'smoke') || !abilityZone(ctx, f, w.time)) zone(ctx, f, w.time); if (f.kind === 'vines' && f.ab !== 'roll' && f.ab !== 'entangle' && f.ab !== 'rejuvenate' && f.ab !== 'cure') zoneAir(ctx, f, w.time); /* (round 19, lane physics19: vines grown out of the floor stand under the bodies, like spikes; they were drawn over them) */ }
     else if (f.type === 'rift') rift(ctx, f, w.time);
     else if (f.type === 'sig') drawSigGround(ctx, f, w);
@@ -310,7 +310,7 @@ export function leaf(ctx, x, y, a, s) {
 // ---------------------------------------------------------------- effects over the units
 export function drawAirFx(ctx, w) {
   for (const f of w.fx || []) {
-    if (FXG && !fxDraw(fadeFx(f, 'air'), burstFx(f))) continue; // (round 22, lane fxa22: ?fxa=) (round 23, lane calm23: FXG, ?fxo= the outline; burstFx: ?fxlayer=under)
+    if (FXG && !fxDraw(fadeFx(f, 'air'), burstFx(f))) continue; staticInk(f); /* (round 23 follow-up) */ // (round 22, lane fxa22: ?fxa=) (round 23, lane calm23: FXG, ?fxo= the outline; burstFx: ?fxlayer=under)
     if (f.type === 'ring') { if (!f.ab || !abilityRing(ctx, f)) ring(ctx, f); }
     else if (f.type === 'beam') { if (f.kind === 'heal' || f.over) continue; if (!f.ab || !abilityBeam(ctx, f, w.time)) beam(ctx, f, w.time); } // heal: on the ground; over: render.js
     else if (f.type === 'wall') { if (f.kind !== 'fire') wall(ctx, f, w.time); }
@@ -1011,9 +1011,9 @@ export function drawStatusFx(ctx, u, T) {
   }
   if ((st.shock || 0) > 5 && fxDraw(true)) { // little arcs crackling round the body
     const f = Math.floor(T / 0.07);
-    for (let i = 0; i < 2; i++) { if (hash(f, i, u.id) < 0.35) continue;
+    noInk(() => { for (let i = 0; i < 2; i++) { if (hash(f, i, u.id) < 0.35) continue; // (round 23 follow-up: no outline)
       const a0 = hash(f, i, u.id + 1) * TAU, a1 = a0 + 0.7 + hash(i, f) * 0.6, r0 = vr * 1.05;
-      bolt(ctx, u.x + Math.cos(a0) * r0, u.y + Math.sin(a0) * r0, u.x + Math.cos(a1) * r0, u.y + Math.sin(a1) * r0, T, f + i * 7 + u.id, 1.6); }
+      bolt(ctx, u.x + Math.cos(a0) * r0, u.y + Math.sin(a0) * r0, u.x + Math.cos(a1) * r0, u.y + Math.sin(a1) * r0, T, f + i * 7 + u.id, 1.6); } });
   }
   const stag = st.stagger || 0;
   if ((stag > 8 || u.sleepT > 0) && fxDraw(false)) { /* (round 22, lane fxa22: marks over the head: solid) */
@@ -1101,7 +1101,7 @@ export function drawLocal(ctx, dt) {
   if (fl) drawFlakes(ctx, dt);
   if (bu) for (const f of local) {
     f.t += dt; const k = clamp(f.t / f.max, 0, 1);
-    if (f.type === 'impact') {
+    if (f.type === 'impact') noInk(() => { // (round 23 follow-up: a hit star and a shield's clang, no outline)
       const s = (f.big ? 15 : 10) * (0.6 + 0.6 * easeOut(k));
       ctx.save(); ctx.globalAlpha = 1 - k * k;
       if (f.block) { // a clang on the shield: a bright arc along its face, and a hard white star
@@ -1110,7 +1110,7 @@ export function drawLocal(ctx, dt) {
       }
       inked(ctx, () => star(ctx, f.x, f.y, s, 4, 0.3, f.a), f.block ? '#FFF4C8' : '#FFFFFF');
       ctx.restore();
-    } else if (f.type === 'death') {
+    }); else if (f.type === 'death') {
       deathBurst(ctx, f, k);
     } else if (f.type === 'sparkle') {
       ctx.save(); ctx.globalAlpha = 1 - k;

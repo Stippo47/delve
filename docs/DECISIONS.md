@@ -1845,3 +1845,17 @@ slimes ~-17%, props up to -30%; `?shadowfit=0`); bow skeleton grip; winner scree
 (crown default); music 6 dB down; death sound without the yell (candidates in the deck). New files js/shadowfit.js, js/wincard.js.
 Lane calm23 merged (0.65.0): `?fxlayer=under` draws blasts, impacts, novas, rings, hit stars, death puffs and burst
 particles under the fighters; `?fxo=soft|none` effect outlines. The lead's pick: under + soft, off until the designer picks.
+
+### Round 23 follow-up: effect outlines (0.66.0)
+The designer, word for word, after the calm23 films:
+> Ok the burning on the ground can have outline.  Stuff that is "static". Are an actual "thing"
+> The shock effect shouldn't have an outline like the rest of the effects.
+> The sprint lines should not have outline, or hit effects (deflect)
+
+Rulings (lead):
+- On by default now: explosions and bursts drawn under the fighters, and effects drawn with no outline (read as "like the rest of the effects": no outline).
+- Exceptions that keep the full outline: a spell's patch on the floor (burning ground, poison, frost, holy ground...) and its puddle edge, and the Pyromancer's fire wall. These are "things".
+- Never outlined, whatever the mode: the crackle round a shocked body, haste's speed lines, the hit star and the clang on a shield.
+- Lightning bolts, shots, slashes and rays keep their outline (not named; round 22 kept them solid).
+- Switches: `?fxo=soft` thin outline on effects instead; `?fxo=old` and `?fxlayer=over` for how it was. js/fxo.js staticInk / noInk.
+- Films: docs/clips/fxo24/none(-close).mp4 and soft(-close).mp4.
