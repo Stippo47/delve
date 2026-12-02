@@ -1,0 +1,933 @@
+{
+ "title": "Abilities: a fresh look",
+ "topic": "art",
+ "stack": "r24",
+ "order": 30,
+ "cards": [
+  {
+   "id": "fix",
+   "kind": "report",
+   "rarity": "rare",
+   "title": "Enemies attack for real",
+   "text": "Straw targets gone from the films. Enemies come at once and swing, shots fly, no hit from nowhere.",
+   "why": "The 0.19 clips were filmed on straw targets that never moved: a dodge or a block was shown against a blow nobody swung. The new films are the Book's previews, real little fights. Each part is the same ability before and after.",
+   "pick": "Keep; mark a part that still shows a hit from nowhere.",
+   "videos": [
+    "../../../docs/clips/abil24/fix/substitution-after.mp4"
+   ],
+   "parts": [
+    {
+     "id": "straw",
+     "title": "No more straw targets",
+     "text": "Substitution. Before: straw targets, the log pops up with no one swinging. Now a hobgoblin swings at her.",
+     "videos": [
+      "../../../docs/clips/abil24/fix/substitution-before.mp4",
+      "../../../docs/clips/abil24/fix/substitution-after.mp4"
+     ]
+    },
+    {
+     "id": "reach",
+     "title": "No one just walking",
+     "text": "Fireball. Before: the orc at the back walked all loop, never struck. Now an archer there shoots at once.",
+     "videos": [
+      "../../../docs/clips/abil24/fix/fireball-before.mp4",
+      "../../../docs/clips/abil24/fix/fireball-after.mp4"
+     ]
+    },
+    {
+     "id": "check",
+     "title": "Every preview checked",
+     "text": "All 180 abilities, 3 tiers: hits from nowhere 0 (the films had them). Foes only walking: 73 abilities, now 55."
+    },
+    {
+     "id": "struck",
+     "title": "A stun you see struck",
+     "text": "Rally Cry. Before: friends stood stunned from the start. Now the orcs strike the stun and staggers on first.",
+     "videos": [
+      "../../../docs/clips/abil24/fix/rallycry-before.mp4",
+      "../../../docs/clips/abil24/fix/rallycry-after.mp4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "seer",
+   "kind": "report",
+   "rarity": "common",
+   "title": "Seer: fresh look",
+   "text": "Each ability in a real little fight, filmed at I, II and III. Does each read well?",
+   "why": "You never got to these from 0.19 and those clips were on straw targets. These are the Book's own previews: the enemies walk up and swing, archers loose real arrows that fly and can miss. One film per tier, the tier's words under each.",
+   "pick": "Mark any ability that doesn't read well and say what's off; the rest stay.",
+   "videos": [
+    "../../../docs/clips/abil24/seer-foresight-III.mp4"
+   ],
+   "parts": [
+    {
+     "id": "foresight",
+     "title": "Foresight",
+     "text": "I: Marked for 6s: allies hit it 35% harder. II: Its own blows often miss. III: Marks the two strongest.",
+     "videos": [
+      "../../../docs/clips/abil24/seer-foresight-I.mp4",
+      "../../../docs/clips/abil24/seer-foresight-II.mp4",
+      "../../../docs/clips/abil24/seer-foresight-III.mp4"
+     ]
+    },
+    {
+     "id": "premonition",
+     "title": "Blinding Flash",
+     "text": "I: Blinded for 2.5s. II: For 3.5s. III: The light makes them radiant too.",
+     "videos": [
+      "../../../docs/clips/abil24/seer-premonition-I.mp4",
+      "../../../docs/clips/abil24/seer-premonition-II.mp4",
+      "../../../docs/clips/abil24/seer-premonition-III.mp4"
+     ]
+    },
+    {
+     "id": "starfall",
+     "title": "Ill Omen",
+     "text": "I: For 5s. II: They grow confused faster. III: A wider omen.",
+     "videos": [
+      "../../../docs/clips/abil24/seer-starfall-I.mp4",
+      "../../../docs/clips/abil24/seer-starfall-II.mp4",
+      "../../../docs/clips/abil24/seer-starfall-III.mp4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chef",
+   "kind": "report",
+   "rarity": "common",
+   "title": "Chef: fresh look",
+   "text": "Each ability in a real little fight, filmed at I, II and III. Does each read well?",
+   "why": "You never got to these from 0.19 and those clips were on straw targets. These are the Book's own previews: the enemies walk up and swing, archers loose real arrows that fly and can miss. One film per tier, the tier's words under each.",
+   "pick": "Mark any ability that doesn't read well and say what's off; the rest stay.",
+   "videos": [
+    "../../../docs/clips/abil24/chef-hotMeal-III.mp4"
+   ],
+   "parts": [
+    {
+     "id": "hotMeal",
+     "title": "Hot Meal",
+     "text": "I: Two plates. II: Three plates. III: Whoever eats hits 20% harder for 8s.",
+     "videos": [
+      "../../../docs/clips/abil24/chef-hotMeal-I.mp4",
+      "../../../docs/clips/abil24/chef-hotMeal-II.mp4",
+      "../../../docs/clips/abil24/chef-hotMeal-III.mp4"
+     ]
+    },
+    {
+     "id": "greaseFire",
+     "title": "Grease Fire",
+     "text": "I: Oil in a cone for 6s. II: The oil catches: it burns. III: A wider splash.",
+     "videos": [
+      "../../../docs/clips/abil24/chef-greaseFire-I.mp4",
+      "../../../docs/clips/abil24/chef-greaseFire-II.mp4",
+      "../../../docs/clips/abil24/chef-greaseFire-III.mp4"
+     ]
+    },
+    {
+     "id": "foodFight",
+     "title": "Food Fight",
+     "text": "I: Three pies. II: Pie in the eyes: they miss. III: Five pies.",
+     "videos": [
+      "../../../docs/clips/abil24/chef-foodFight-I.mp4",
+      "../../../docs/clips/abil24/chef-foodFight-II.mp4",
+      "../../../docs/clips/abil24/chef-foodFight-III.mp4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beekeeper",
+   "kind": "report",
+   "rarity": "common",
+   "title": "Beekeeper: fresh look",
+   "text": "Each ability in a real little fight, filmed at I, II and III. Does each read well?",
+   "why": "You never got to these from 0.19 and those clips were on straw targets. These are the Book's own previews: the enemies walk up and swing, archers loose real arrows that fly and can miss. One film per tier, the tier's words under each.",
+   "pick": "Mark any ability that doesn't read well and say what's off; the rest stay.",
+   "videos": [
+    "../../../docs/clips/abil24/beekeeper-swarm-III.mp4"
+   ],
+   "parts": [
+    {
+     "id": "swarm",
+     "title": "Smoker",
+     "text": "I: Sleepy and slowed. II: Sleepier. III: They swing slower too.",
+     "videos": [
+      "../../../docs/clips/abil24/beekeeper-swarm-I.mp4",
+      "../../../docs/clips/abil24/beekeeper-swarm-II.mp4",
+      "../../../docs/clips/abil24/beekeeper-swarm-III.mp4"
+     ]
+    },
+    {
+     "id": "honeyPot",
+     "title": "Beehive",
+     "text": "I: A hive for 8s. II: For 12s. III: Its bees stay on their foes, stinging.",
+     "videos": [
+      "../../../docs/clips/abil24/beekeeper-honeyPot-I.mp4",
+      "../../../docs/clips/abil24/beekeeper-honeyPot-II.mp4",
+      "../../../docs/clips/abil24/beekeeper-honeyPot-III.mp4"
+     ]
+    },
+    {
+     "id": "royalJelly",
+     "title": "Honey Glaze",
+     "text": "I: Heals 11% over 4s. II: Heals 17%. III: Two friends.",
+     "videos": [
+      "../../../docs/clips/abil24/beekeeper-royalJelly-I.mp4",
+      "../../../docs/clips/abil24/beekeeper-royalJelly-II.mp4",
+      "../../../docs/clips/abil24/beekeeper-royalJelly-III.mp4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quartermaster",
+   "kind": "report",
+   "rarity": "common",
+   "title": "Quartermaster: fresh look",
+   "text": "Each ability in a real little fight, filmed at I, II and III. Does each read well?",
+   "why": "You never got to these from 0.19 and those clips were on straw targets. These are the Book's own previews: the enemies walk up and swing, archers loose real arrows that fly and can miss. One film per tier, the tier's words under each.",
+   "pick": "Mark any ability that doesn't read well and say what's off; the rest stay.",
+   "videos": [
+    "../../../docs/clips/abil24/quartermaster-resupply-III.mp4"
+   ],
+   "parts": [
+    {
+     "id": "resupply",
+     "title": "Supply Crate",
+     "text": "I: One crate: 4s sooner. II: 6s sooner. III: Two crates.",
+     "videos": [
+      "../../../docs/clips/abil24/quartermaster-resupply-I.mp4",
+      "../../../docs/clips/abil24/quartermaster-resupply-II.mp4",
+      "../../../docs/clips/abil24/quartermaster-resupply-III.mp4"
+     ]
+    },
+    {
+     "id": "oilBlades",
+     "title": "Barricade",
+     "text": "I: 110 health, 10s. II: 160 health, 14s. III: Spikes: whatever strikes it is hurt.",
+     "videos": [
+      "../../../docs/clips/abil24/quartermaster-oilBlades-I.mp4",
+      "../../../docs/clips/abil24/quartermaster-oilBlades-II.mp4",
+      "../../../docs/clips/abil24/quartermaster-oilBlades-III.mp4"
+     ]
+    },
+    {
+     "id": "flare",
+     "title": "Pot Helmet",
+     "text": "I: Over one head for 3s. II: The clang staggers. III: It bounces on to a second head.",
+     "videos": [
+      "../../../docs/clips/abil24/quartermaster-flare-I.mp4",
+      "../../../docs/clips/abil24/quartermaster-flare-II.mp4",
+      "../../../docs/clips/abil24/quartermaster-flare-III.mp4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "crossbowman",
+   "kind": "report",
+   "rarity": "common",
+   "title": "Crossbowman: fresh look",
+   "text": "Each ability in a real little fight, filmed at I, II and III. Does each read well?",
+   "why": "You never got to these from 0.19 and those clips were on straw targets. These are the Book's own previews: the enemies walk up and swing, archers loose real arrows that fly and can miss. One film per tier, the tier's words under each.",
+   "pick": "Mark any ability that doesn't read well and say what's off; the rest stay.",
+   "videos": [
+    "../../../docs/clips/abil24/crossbowman-pavise-III.mp4"
+   ],
+   "parts": [
+    {
+     "id": "pavise",
+     "title": "Pavise",
+     "text": "I: one pavise, 7s. II: 10s, reloads faster behind it. III: three, in a slanted row.",
+     "videos": [
+      "../../../docs/clips/abil24/crossbowman-pavise-I.mp4",
+      "../../../docs/clips/abil24/crossbowman-pavise-II.mp4",
+      "../../../docs/clips/abil24/crossbowman-pavise-III.mp4"
+     ]
+    },
+    {
+     "id": "pinBolt",
+     "title": "Pinning Bolt",
+     "text": "I: Pinned for 1.8s. II: The slam staggers. III: Pinned for 2.5s.",
+     "videos": [
+      "../../../docs/clips/abil24/crossbowman-pinBolt-I.mp4",
+      "../../../docs/clips/abil24/crossbowman-pinBolt-II.mp4",
+      "../../../docs/clips/abil24/crossbowman-pinBolt-III.mp4"
+     ]
+    },
+    {
+     "id": "crankUp",
+     "title": "Crank Up",
+     "text": "I: Three charged bolts. II: Bigger bursts. III: Five bolts.",
+     "videos": [
+      "../../../docs/clips/abil24/crossbowman-crankUp-I.mp4",
+      "../../../docs/clips/abil24/crossbowman-crankUp-II.mp4",
+      "../../../docs/clips/abil24/crossbowman-crankUp-III.mp4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "falconer",
+   "kind": "report",
+   "rarity": "common",
+   "title": "Falconer: fresh look",
+   "text": "Each ability in a real little fight, filmed at I, II and III. Does each read well?",
+   "why": "You never got to these from 0.19 and those clips were on straw targets. These are the Book's own previews: the enemies walk up and swing, archers loose real arrows that fly and can miss. One film per tier, the tier's words under each.",
+   "pick": "Mark any ability that doesn't read well and say what's off; the rest stay.",
+   "videos": [
+    "../../../docs/clips/abil24/falconer-looseFalcon-III.mp4"
+   ],
+   "parts": [
+    {
+     "id": "looseFalcon",
+     "title": "Loose the Falcon",
+     "text": "I: Tracked for 6s. II: It goes for the eyes: blinded. III: Then it dives on a second enemy.",
+     "videos": [
+      "../../../docs/clips/abil24/falconer-looseFalcon-I.mp4",
+      "../../../docs/clips/abil24/falconer-looseFalcon-II.mp4",
+      "../../../docs/clips/abil24/falconer-looseFalcon-III.mp4"
+     ]
+    },
+    {
+     "id": "keenEye",
+     "title": "Keen Eye",
+     "text": "I: For 6s: 30% of his throws are critical hits. II: He throws 30% faster. III: Half of them are critical.",
+     "videos": [
+      "../../../docs/clips/abil24/falconer-keenEye-I.mp4",
+      "../../../docs/clips/abil24/falconer-keenEye-II.mp4",
+      "../../../docs/clips/abil24/falconer-keenEye-III.mp4"
+     ]
+    },
+    {
+     "id": "flock",
+     "title": "Call the Flock",
+     "text": "I: A flock for 2.2s. II: They peck at eyes: blinded. III: For 3s.",
+     "videos": [
+      "../../../docs/clips/abil24/falconer-flock-I.mp4",
+      "../../../docs/clips/abil24/falconer-flock-II.mp4",
+      "../../../docs/clips/abil24/falconer-flock-III.mp4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grenadier",
+   "kind": "report",
+   "rarity": "common",
+   "title": "Grenadier: fresh look",
+   "text": "Each ability in a real little fight, filmed at I, II and III. Does each read well?",
+   "why": "You never got to these from 0.19 and those clips were on straw targets. These are the Book's own previews: the enemies walk up and swing, archers loose real arrows that fly and can miss. One film per tier, the tier's words under each.",
+   "pick": "Mark any ability that doesn't read well and say what's off; the rest stay.",
+   "videos": [
+    "../../../docs/clips/abil24/grenadier-bigBomb-III.mp4"
+   ],
+   "parts": [
+    {
+     "id": "bigBomb",
+     "title": "Big Bomb",
+     "text": "I: A huge blast. II: It burns. III: It scatters four small bombs too.",
+     "videos": [
+      "../../../docs/clips/abil24/grenadier-bigBomb-I.mp4",
+      "../../../docs/clips/abil24/grenadier-bigBomb-II.mp4",
+      "../../../docs/clips/abil24/grenadier-bigBomb-III.mp4"
+     ]
+    },
+    {
+     "id": "stickyBomb",
+     "title": "Sticky Bomb",
+     "text": "I: It blows after 2s. II: A bigger blast. III: Two sticky bombs.",
+     "videos": [
+      "../../../docs/clips/abil24/grenadier-stickyBomb-I.mp4",
+      "../../../docs/clips/abil24/grenadier-stickyBomb-II.mp4",
+      "../../../docs/clips/abil24/grenadier-stickyBomb-III.mp4"
+     ]
+    },
+    {
+     "id": "blastOff",
+     "title": "Blast Off",
+     "text": "I: Throws him clear and hurts those near. II: The blast staggers. III: He lands with a second blast.",
+     "videos": [
+      "../../../docs/clips/abil24/grenadier-blastOff-I.mp4",
+      "../../../docs/clips/abil24/grenadier-blastOff-II.mp4",
+      "../../../docs/clips/abil24/grenadier-blastOff-III.mp4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "harpooner",
+   "kind": "report",
+   "rarity": "common",
+   "title": "Harpooner: fresh look",
+   "text": "Each ability in a real little fight, filmed at I, II and III. Does each read well?",
+   "why": "You never got to these from 0.19 and those clips were on straw targets. These are the Book's own previews: the enemies walk up and swing, archers loose real arrows that fly and can miss. One film per tier, the tier's words under each.",
+   "pick": "Mark any ability that doesn't read well and say what's off; the rest stay.",
+   "videos": [
+    "../../../docs/clips/abil24/harpooner-reelIn-III.mp4"
+   ],
+   "parts": [
+    {
+     "id": "reelIn",
+     "title": "Reel In",
+     "text": "I: Drags it in (or him to it). II: It's staggered when it lands. III: The rope holds it near him for 4s.",
+     "videos": [
+      "../../../docs/clips/abil24/harpooner-reelIn-I.mp4",
+      "../../../docs/clips/abil24/harpooner-reelIn-II.mp4",
+      "../../../docs/clips/abil24/harpooner-reelIn-III.mp4"
+     ]
+    },
+    {
+     "id": "rogueWave",
+     "title": "Rogue Wave",
+     "text": "I: Soaks and throws them back. II: A bigger wave. III: It leaves water on the floor.",
+     "videos": [
+      "../../../docs/clips/abil24/harpooner-rogueWave-I.mp4",
+      "../../../docs/clips/abil24/harpooner-rogueWave-II.mp4",
+      "../../../docs/clips/abil24/harpooner-rogueWave-III.mp4"
+     ]
+    },
+    {
+     "id": "anchorDrop",
+     "title": "Drop Anchor",
+     "text": "I: A heavy crash that stuns those under it. II: Wider. III: The chain sweeps round first, knocking back.",
+     "videos": [
+      "../../../docs/clips/abil24/harpooner-anchorDrop-I.mp4",
+      "../../../docs/clips/abil24/harpooner-anchorDrop-II.mp4",
+      "../../../docs/clips/abil24/harpooner-anchorDrop-III.mp4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "huntress",
+   "kind": "report",
+   "rarity": "common",
+   "title": "Javelin Huntress: fresh lo",
+   "text": "Each ability in a real little fight, filmed at I, II and III. Does each read well?",
+   "why": "You never got to these from 0.19 and those clips were on straw targets. These are the Book's own previews: the enemies walk up and swing, archers loose real arrows that fly and can miss. One film per tier, the tier's words under each.",
+   "pick": "Mark any ability that doesn't read well and say what's off; the rest stay.",
+   "videos": [
+    "../../../docs/clips/abil24/huntress-runningThrow-III.mp4"
+   ],
+   "parts": [
+    {
+     "id": "runningThrow",
+     "title": "Spear Lunge",
+     "text": "I: One lunge. II: It staggers. III: Two charges: the second lunge comes straight after.",
+     "videos": [
+      "../../../docs/clips/abil24/huntress-runningThrow-I.mp4",
+      "../../../docs/clips/abil24/huntress-runningThrow-II.mp4",
+      "../../../docs/clips/abil24/huntress-runningThrow-III.mp4"
+     ]
+    },
+    {
+     "id": "bound",
+     "title": "Bound",
+     "text": "I: A leap back and a heavy javelin. II: The javelin pierces. III: She lands lightly: 2s faster.",
+     "videos": [
+      "../../../docs/clips/abil24/huntress-bound-I.mp4",
+      "../../../docs/clips/abil24/huntress-bound-II.mp4",
+      "../../../docs/clips/abil24/huntress-bound-III.mp4"
+     ]
+    },
+    {
+     "id": "prey",
+     "title": "Javelin Rain",
+     "text": "I: Three javelins. II: They stagger. III: Five javelins.",
+     "videos": [
+      "../../../docs/clips/abil24/huntress-prey-I.mp4",
+      "../../../docs/clips/abil24/huntress-prey-II.mp4",
+      "../../../docs/clips/abil24/huntress-prey-III.mp4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "marksman",
+   "kind": "report",
+   "rarity": "common",
+   "title": "Marksman: fresh look",
+   "text": "Each ability in a real little fight, filmed at I, II and III. Does each read well?",
+   "why": "You never got to these from 0.19 and those clips were on straw targets. These are the Book's own previews: the enemies walk up and swing, archers loose real arrows that fly and can miss. One film per tier, the tier's words under each.",
+   "pick": "Mark any ability that doesn't read well and say what's off; the rest stay.",
+   "videos": [
+    "../../../docs/clips/abil24/marksman-aimedShot-III.mp4"
+   ],
+   "parts": [
+    {
+     "id": "aimedShot",
+     "title": "Aimed Shot",
+     "text": "I: 2.5x through the first. II: through the whole line (same film as I here). III: knocks out the first.",
+     "videos": [
+      "../../../docs/clips/abil24/marksman-aimedShot-I.mp4",
+      "../../../docs/clips/abil24/marksman-aimedShot-III.mp4"
+     ]
+    },
+    {
+     "id": "bayonet",
+     "title": "Bayonet",
+     "text": "I: A thrust and a big shove. II: It staggers. III: Then a shot at it point blank.",
+     "videos": [
+      "../../../docs/clips/abil24/marksman-bayonet-I.mp4",
+      "../../../docs/clips/abil24/marksman-bayonet-II.mp4",
+      "../../../docs/clips/abil24/marksman-bayonet-III.mp4"
+     ]
+    },
+    {
+     "id": "ricochet",
+     "title": "Ricochet",
+     "text": "I: Bounces three times. II: Five times. III: Each bounce hits harder than the last.",
+     "videos": [
+      "../../../docs/clips/abil24/marksman-ricochet-I.mp4",
+      "../../../docs/clips/abil24/marksman-ricochet-II.mp4",
+      "../../../docs/clips/abil24/marksman-ricochet-III.mp4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ninja",
+   "kind": "report",
+   "rarity": "common",
+   "title": "Ninja: fresh look",
+   "text": "Each ability in a real little fight, filmed at I, II and III. Does each read well?",
+   "why": "You never got to these from 0.19 and those clips were on straw targets. These are the Book's own previews: the enemies walk up and swing, archers loose real arrows that fly and can miss. One film per tier, the tier's words under each.",
+   "pick": "Mark any ability that doesn't read well and say what's off; the rest stay.",
+   "videos": [
+    "../../../docs/clips/abil24/ninja-shurikenFan-III.mp4"
+   ],
+   "parts": [
+    {
+     "id": "shurikenFan",
+     "title": "Kunai Rain",
+     "text": "I: Eight kunai. II: Twelve. III: They poison.",
+     "videos": [
+      "../../../docs/clips/abil24/ninja-shurikenFan-I.mp4",
+      "../../../docs/clips/abil24/ninja-shurikenFan-II.mp4",
+      "../../../docs/clips/abil24/ninja-shurikenFan-III.mp4"
+     ]
+    },
+    {
+     "id": "substitution",
+     "title": "Substitution",
+     "text": "I: Escapes one blow. II: The smoke blinds those near. III: Ready again much sooner.",
+     "videos": [
+      "../../../docs/clips/abil24/ninja-substitution-I.mp4",
+      "../../../docs/clips/abil24/ninja-substitution-II.mp4",
+      "../../../docs/clips/abil24/ninja-substitution-III.mp4"
+     ]
+    },
+    {
+     "id": "caltrops",
+     "title": "Caltrops",
+     "text": "I: Nine caltrops. II: Fourteen, further out. III: They poison.",
+     "videos": [
+      "../../../docs/clips/abil24/ninja-caltrops-I.mp4",
+      "../../../docs/clips/abil24/ninja-caltrops-II.mp4",
+      "../../../docs/clips/abil24/ninja-caltrops-III.mp4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pirate",
+   "kind": "report",
+   "rarity": "common",
+   "title": "Pirate: fresh look",
+   "text": "Each ability in a real little fight, filmed at I, II and III. Does each read well?",
+   "why": "You never got to these from 0.19 and those clips were on straw targets. These are the Book's own previews: the enemies walk up and swing, archers loose real arrows that fly and can miss. One film per tier, the tier's words under each.",
+   "pick": "Mark any ability that doesn't read well and say what's off; the rest stay.",
+   "videos": [
+    "../../../docs/clips/abil24/pirate-pointBlank-III.mp4"
+   ],
+   "parts": [
+    {
+     "id": "pointBlank",
+     "title": "Point Blank",
+     "text": "I: A big hit and a shove. II: It staggers. III: The second pistol at another enemy.",
+     "videos": [
+      "../../../docs/clips/abil24/pirate-pointBlank-I.mp4",
+      "../../../docs/clips/abil24/pirate-pointBlank-II.mp4",
+      "../../../docs/clips/abil24/pirate-pointBlank-III.mp4"
+     ]
+    },
+    {
+     "id": "grog",
+     "title": "Grog",
+     "text": "I: takes 20% less, 5s. II: nothing knocks her about. III: tosses a bottle to a hurt friend.",
+     "videos": [
+      "../../../docs/clips/abil24/pirate-grog-I.mp4",
+      "../../../docs/clips/abil24/pirate-grog-II.mp4",
+      "../../../docs/clips/abil24/pirate-grog-III.mp4"
+     ]
+    },
+    {
+     "id": "broadside",
+     "title": "Broadside",
+     "text": "I: Three cannonballs. II: Bigger blasts. III: Five.",
+     "videos": [
+      "../../../docs/clips/abil24/pirate-broadside-I.mp4",
+      "../../../docs/clips/abil24/pirate-broadside-II.mp4",
+      "../../../docs/clips/abil24/pirate-broadside-III.mp4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "slinger",
+   "kind": "report",
+   "rarity": "common",
+   "title": "Slinger: fresh look",
+   "text": "Each ability in a real little fight, filmed at I, II and III. Does each read well?",
+   "why": "You never got to these from 0.19 and those clips were on straw targets. These are the Book's own previews: the enemies walk up and swing, archers loose real arrows that fly and can miss. One film per tier, the tier's words under each.",
+   "pick": "Mark any ability that doesn't read well and say what's off; the rest stay.",
+   "videos": [
+    "../../../docs/clips/abil24/slinger-stunStone-III.mp4"
+   ],
+   "parts": [
+    {
+     "id": "stunStone",
+     "title": "Stunning Stone",
+     "text": "I: Stunned for 0.9s. II: Stunned for 1.3s. III: It bounces on to a second head.",
+     "videos": [
+      "../../../docs/clips/abil24/slinger-stunStone-I.mp4",
+      "../../../docs/clips/abil24/slinger-stunStone-II.mp4",
+      "../../../docs/clips/abil24/slinger-stunStone-III.mp4"
+     ]
+    },
+    {
+     "id": "ramCharge",
+     "title": "Ram",
+     "text": "I: One ram. II: It staggers. III: Two rams.",
+     "videos": [
+      "../../../docs/clips/abil24/slinger-ramCharge-I.mp4",
+      "../../../docs/clips/abil24/slinger-ramCharge-II.mp4",
+      "../../../docs/clips/abil24/slinger-ramCharge-III.mp4"
+     ]
+    },
+    {
+     "id": "gravel",
+     "title": "Counting Sheep",
+     "text": "I: Five sheep. II: Eight sheep. III: Each one counts for more.",
+     "videos": [
+      "../../../docs/clips/abil24/slinger-gravel-I.mp4",
+      "../../../docs/clips/abil24/slinger-gravel-II.mp4",
+      "../../../docs/clips/abil24/slinger-gravel-III.mp4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trapper",
+   "kind": "report",
+   "rarity": "common",
+   "title": "Trapper: fresh look",
+   "text": "Each ability in a real little fight, filmed at I, II and III. Does each read well?",
+   "why": "You never got to these from 0.19 and those clips were on straw targets. These are the Book's own previews: the enemies walk up and swing, archers loose real arrows that fly and can miss. One film per tier, the tier's words under each.",
+   "pick": "Mark any ability that doesn't read well and say what's off; the rest stay.",
+   "videos": [
+    "../../../docs/clips/abil24/trapper-jawTrap-III.mp4"
+   ],
+   "parts": [
+    {
+     "id": "jawTrap",
+     "title": "Jaw Trap",
+     "text": "I: Holds it for 2s. II: Holds 3s and bites harder. III: Two traps.",
+     "videos": [
+      "../../../docs/clips/abil24/trapper-jawTrap-I.mp4",
+      "../../../docs/clips/abil24/trapper-jawTrap-II.mp4",
+      "../../../docs/clips/abil24/trapper-jawTrap-III.mp4"
+     ]
+    },
+    {
+     "id": "snareNet",
+     "title": "Double Barrel",
+     "text": "I: Twelve pellets. II: They stagger. III: Those close are knocked down.",
+     "videos": [
+      "../../../docs/clips/abil24/trapper-snareNet-I.mp4",
+      "../../../docs/clips/abil24/trapper-snareNet-II.mp4",
+      "../../../docs/clips/abil24/trapper-snareNet-III.mp4"
+     ]
+    },
+    {
+     "id": "tripwire",
+     "title": "Bush",
+     "text": "I: A bush for 3.5s. II: For 5s. III: He heals faster.",
+     "videos": [
+      "../../../docs/clips/abil24/trapper-tripwire-I.mp4",
+      "../../../docs/clips/abil24/trapper-tripwire-II.mp4",
+      "../../../docs/clips/abil24/trapper-tripwire-III.mp4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gladiator",
+   "kind": "report",
+   "rarity": "common",
+   "title": "Gladiator: fresh look",
+   "text": "Each ability in a real little fight, filmed at I, II and III. Does each read well?",
+   "why": "You never got to these from 0.19 and those clips were on straw targets. These are the Book's own previews: the enemies walk up and swing, archers loose real arrows that fly and can miss. One film per tier, the tier's words under each.",
+   "pick": "Mark any ability that doesn't read well and say what's off; the rest stay.",
+   "videos": [
+    "../../../docs/clips/abil24/gladiator-netThrow-III.mp4"
+   ],
+   "parts": [
+    {
+     "id": "netThrow",
+     "title": "Spear of Ares",
+     "text": "I: Through everything in the line. II: It staggers. III: It nails the last one hit to the spot.",
+     "videos": [
+      "../../../docs/clips/abil24/gladiator-netThrow-I.mp4",
+      "../../../docs/clips/abil24/gladiator-netThrow-II.mp4",
+      "../../../docs/clips/abil24/gladiator-netThrow-III.mp4"
+     ]
+    },
+    {
+     "id": "showboat",
+     "title": "Arena",
+     "text": "I: A ring for 5s. II: He heals 15%. III: Each blow he takes meanwhile is answered.",
+     "videos": [
+      "../../../docs/clips/abil24/gladiator-showboat-I.mp4",
+      "../../../docs/clips/abil24/gladiator-showboat-II.mp4",
+      "../../../docs/clips/abil24/gladiator-showboat-III.mp4"
+     ]
+    },
+    {
+     "id": "shieldRush",
+     "title": "Shield Rush",
+     "text": "I: A long rush and a slam. II: The rush knocks aside what else it meets. III: Stuns the one slammed.",
+     "videos": [
+      "../../../docs/clips/abil24/gladiator-shieldRush-I.mp4",
+      "../../../docs/clips/abil24/gladiator-shieldRush-II.mp4",
+      "../../../docs/clips/abil24/gladiator-shieldRush-III.mp4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jester",
+   "kind": "report",
+   "rarity": "common",
+   "title": "Jester: fresh look",
+   "text": "Each ability in a real little fight, filmed at I, II and III. Does each read well?",
+   "why": "You never got to these from 0.19 and those clips were on straw targets. These are the Book's own previews: the enemies walk up and swing, archers loose real arrows that fly and can miss. One film per tier, the tier's words under each.",
+   "pick": "Mark any ability that doesn't read well and say what's off; the rest stay.",
+   "videos": [
+    "../../../docs/clips/abil24/jester-mock-III.mp4"
+   ],
+   "parts": [
+    {
+     "id": "mock",
+     "title": "Swap",
+     "text": "I: haste and a shield of 20, the foe confused. II: longer, more. III: the foe is stunned too.",
+     "videos": [
+      "../../../docs/clips/abil24/jester-mock-I.mp4",
+      "../../../docs/clips/abil24/jester-mock-II.mp4",
+      "../../../docs/clips/abil24/jester-mock-III.mp4"
+     ]
+    },
+    {
+     "id": "befuddle",
+     "title": "Befuddle",
+     "text": "I: Ready every 10s. II: Every 8s. III: Every 6s, and the kick hurts more.",
+     "videos": [
+      "../../../docs/clips/abil24/jester-befuddle-I.mp4",
+      "../../../docs/clips/abil24/jester-befuddle-II.mp4",
+      "../../../docs/clips/abil24/jester-befuddle-III.mp4"
+     ]
+    },
+    {
+     "id": "juggle",
+     "title": "Juggling Act",
+     "text": "I: three balls. II: they daze. III: four, and the first hit is whisked to the next bounce.",
+     "videos": [
+      "../../../docs/clips/abil24/jester-juggle-I.mp4",
+      "../../../docs/clips/abil24/jester-juggle-II.mp4",
+      "../../../docs/clips/abil24/jester-juggle-III.mp4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "samurai",
+   "kind": "report",
+   "rarity": "common",
+   "title": "Samurai: fresh look",
+   "text": "Each ability in a real little fight, filmed at I, II and III. Does each read well?",
+   "why": "You never got to these from 0.19 and those clips were on straw targets. These are the Book's own previews: the enemies walk up and swing, archers loose real arrows that fly and can miss. One film per tier, the tier's words under each.",
+   "pick": "Mark any ability that doesn't read well and say what's off; the rest stay.",
+   "videos": [
+    "../../../docs/clips/abil24/samurai-iaido-III.mp4"
+   ],
+   "parts": [
+    {
+     "id": "iaido",
+     "title": "Iaido",
+     "text": "I: One cut through. II: Staggers them harder. III: He cuts back through again.",
+     "videos": [
+      "../../../docs/clips/abil24/samurai-iaido-I.mp4",
+      "../../../docs/clips/abil24/samurai-iaido-II.mp4",
+      "../../../docs/clips/abil24/samurai-iaido-III.mp4"
+     ]
+    },
+    {
+     "id": "focus",
+     "title": "Focus",
+     "text": "I: For 5s. II: For 7s. III: For 9s.",
+     "videos": [
+      "../../../docs/clips/abil24/samurai-focus-I.mp4",
+      "../../../docs/clips/abil24/samurai-focus-II.mp4",
+      "../../../docs/clips/abil24/samurai-focus-III.mp4"
+     ]
+    },
+    {
+     "id": "crescentCut",
+     "title": "Crescent Cut",
+     "text": "I: One heavy cut. II: It staggers. III: If it kills, he darts on to the next.",
+     "videos": [
+      "../../../docs/clips/abil24/samurai-crescentCut-I.mp4",
+      "../../../docs/clips/abil24/samurai-crescentCut-II.mp4",
+      "../../../docs/clips/abil24/samurai-crescentCut-III.mp4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "valkyrie",
+   "kind": "report",
+   "rarity": "common",
+   "title": "Valkyrie: fresh look",
+   "text": "Each ability in a real little fight, filmed at I, II and III. Does each read well?",
+   "why": "You never got to these from 0.19 and those clips were on straw targets. These are the Book's own previews: the enemies walk up and swing, archers loose real arrows that fly and can miss. One film per tier, the tier's words under each.",
+   "pick": "Mark any ability that doesn't read well and say what's off; the rest stay.",
+   "videos": [
+    "../../../docs/clips/abil24/valkyrie-valkyrieCall-III.mp4"
+   ],
+   "parts": [
+    {
+     "id": "valkyrieCall",
+     "title": "Valkyrie's Call",
+     "text": "I: back up at 25%, once a room. II: at 40%. III: she flies the two of them clear.",
+     "videos": [
+      "../../../docs/clips/abil24/valkyrie-valkyrieCall-I.mp4",
+      "../../../docs/clips/abil24/valkyrie-valkyrieCall-II.mp4",
+      "../../../docs/clips/abil24/valkyrie-valkyrieCall-III.mp4"
+     ]
+    },
+    {
+     "id": "spearThrow",
+     "title": "Spear of the Sky",
+     "text": "I: A shield of 28. II: The strikes shock. III: A shield of 45.",
+     "videos": [
+      "../../../docs/clips/abil24/valkyrie-spearThrow-I.mp4",
+      "../../../docs/clips/abil24/valkyrie-spearThrow-II.mp4",
+      "../../../docs/clips/abil24/valkyrie-spearThrow-III.mp4"
+     ]
+    },
+    {
+     "id": "skyDive",
+     "title": "Sky Dive",
+     "text": "I: A dive and a burst. II: It staggers those round. III: She heals 15% on landing.",
+     "videos": [
+      "../../../docs/clips/abil24/valkyrie-skyDive-I.mp4",
+      "../../../docs/clips/abil24/valkyrie-skyDive-II.mp4",
+      "../../../docs/clips/abil24/valkyrie-skyDive-III.mp4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "engineer",
+   "kind": "report",
+   "rarity": "common",
+   "title": "Engineer: fresh look",
+   "text": "Each ability in a real little fight, filmed at I, II and III. Does each read well?",
+   "why": "You never got to these from 0.19 and those clips were on straw targets. These are the Book's own previews: the enemies walk up and swing, archers loose real arrows that fly and can miss. One film per tier, the tier's words under each.",
+   "pick": "Mark any ability that doesn't read well and say what's off; the rest stay.",
+   "videos": [
+    "../../../docs/clips/abil24/engineer-deployTurret-III.mp4"
+   ],
+   "parts": [
+    {
+     "id": "deployTurret",
+     "title": "Deploy Turret",
+     "text": "I: One turret for 10s. II: It fires faster and lasts 16s. III: Two turrets.",
+     "videos": [
+      "../../../docs/clips/abil24/engineer-deployTurret-I.mp4",
+      "../../../docs/clips/abil24/engineer-deployTurret-II.mp4",
+      "../../../docs/clips/abil24/engineer-deployTurret-III.mp4"
+     ]
+    },
+    {
+     "id": "tinker",
+     "title": "Tinker",
+     "text": "I: A tower for 9s. II: For 12s. III: The medbay's drones heal half as much again.",
+     "videos": [
+      "../../../docs/clips/abil24/engineer-tinker-I.mp4",
+      "../../../docs/clips/abil24/engineer-tinker-II.mp4",
+      "../../../docs/clips/abil24/engineer-tinker-III.mp4"
+     ]
+    },
+    {
+     "id": "shockMine",
+     "title": "Wind-up Drones",
+     "text": "I: Four drones. II: They shock harder. III: Six drones.",
+     "videos": [
+      "../../../docs/clips/abil24/engineer-shockMine-I.mp4",
+      "../../../docs/clips/abil24/engineer-shockMine-II.mp4",
+      "../../../docs/clips/abil24/engineer-shockMine-III.mp4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "werewolf",
+   "kind": "report",
+   "rarity": "common",
+   "title": "Werewolf: fresh look",
+   "text": "Each ability in a real little fight, filmed at I, II and III. Does each read well?",
+   "why": "You never got to these from 0.19 and those clips were on straw targets. These are the Book's own previews: the enemies walk up and swing, archers loose real arrows that fly and can miss. One film per tier, the tier's words under each.",
+   "pick": "Mark any ability that doesn't read well and say what's off; the rest stay.",
+   "videos": [
+    "../../../docs/clips/abil24/werewolf-turnWolf-III.mp4"
+   ],
+   "parts": [
+    {
+     "id": "turnWolf",
+     "title": "Turn",
+     "text": "I: A wolf for 10s. II: For 14s. III: The claws make them bleed.",
+     "videos": [
+      "../../../docs/clips/abil24/werewolf-turnWolf-I.mp4",
+      "../../../docs/clips/abil24/werewolf-turnWolf-II.mp4",
+      "../../../docs/clips/abil24/werewolf-turnWolf-III.mp4"
+     ]
+    },
+    {
+     "id": "frenzy",
+     "title": "Frenzy",
+     "text": "I: up to 60% faster, heals up to 6%. II: heals up to 9%. III: at full speed he howls: staggered.",
+     "videos": [
+      "../../../docs/clips/abil24/werewolf-frenzy-I.mp4",
+      "../../../docs/clips/abil24/werewolf-frenzy-II.mp4",
+      "../../../docs/clips/abil24/werewolf-frenzy-III.mp4"
+     ]
+    },
+    {
+     "id": "pounce",
+     "title": "Pounce",
+     "text": "I: Pins it for 1s. II: Pins it for 1.6s; the cleave staggers. III: Mauls it while it's pinned.",
+     "videos": [
+      "../../../docs/clips/abil24/werewolf-pounce-I.mp4",
+      "../../../docs/clips/abil24/werewolf-pounce-II.mp4",
+      "../../../docs/clips/abil24/werewolf-pounce-III.mp4"
+     ]
+    }
+   ]
+  }
+ ]
+}

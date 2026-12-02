@@ -1,4 +1,4 @@
-2270 previews, 172.9s
+2270 previews, 52.5s
 threw: 0
 a loop where the move or trait never fired: 9
   hero:warhelm:trait:0  (fired in 0 of 2 loops)
@@ -12,52 +12,47 @@ a loop where the move or trait never fired: 9
   trinket:volatile::  (fired in 1 of 2 loops)
 not offered in the Book (never fires, so its button is left out): 0
 locked (shown as locked): 0 not counting heroes' tier 0
-abilities at tiers I-III: 540 runs of two loops, 37.0s
-  first go: 0.64 s on average, 4.1 s at the latest; 1.01 goes a loop; the hero's own brain chose it in 1037 of 1080 loops
-a loop where it didn't go within 2.5 s: 4
-  warlock:darkBargain  (2.7 2.4 2.7 0.6 2.7 0.6 s)
-  cultist:soulCandle  (1.4 2.0 1.4 1.6 1.4 2.9 s)
-  jester:befuddle  (4.1 1.3 4.1 1.4 1.5 0.6 s)
-  enchantress:sweetheart  (2.4 2.7 2.4 2.4 2.4 2.6 s)
+abilities at tiers I-III: 540 runs of two loops, 10.9s
+  first go: 0.65 s on average, 4.1 s at the latest; 1.01 goes a loop; the hero's own brain chose it in 1040 of 1080 loops
+a loop where it didn't go within 2.5 s: 5
+  wildmane:leap  (2.4 2.4 2.4 2.6 2.4 2.4 s)
+  warlock:darkBargain  (2.7 2.5 2.7 0.6 2.7 0.5 s)
+  cultist:soulCandle  (3.2 1.4 3.2 2.6 1.4 1.6 s)
+  jester:befuddle  (1.5 0.6 4.1 1.3 1.5 1.0 s)
+  enchantress:sweetheart  (2.4 2.4 2.4 2.5 2.4 2.5 s)
 not shown (a loop where it drew nothing and touched no one): 0
-drawn but reached no one (a loop where nothing it made touched a foe or a friend: a roll, a bush, a change of shape): 5
+drawn but reached no one (a loop where nothing it made touched a foe or a friend: a roll, a bush, a change of shape): 4
   archer:roll
   granny:oldBones
-  quartermaster:flare
   trapper:tripwire
   werewolf:turnWolf
 wrong scenario (a loop where the game's own scorer wouldn't have used it there): 2
   warlock:darkBargain
   enchantress:sweetheart
 cast by the stage (the brain didn't pick it by forceAt, though the scorer agreed): 4
-tiers identical (the same loop at two tiers: nothing on the stage changed): 2
-  marksman:aimedShot I=II  (I: Two and a half times the damage through the first enemy. | II: Through everything in the line. | III: Knocks out the first one hit.)
+tiers identical (the same loop at two tiers: nothing on the stage changed): 1
   werewolf:frenzy II=III  (I: Up to 60% faster / heals up to 6%. | II: Heals up to 9%. | III: At full speed he howls: everything near is staggered.)
-tiers that differ only in where things went (the same foes reached, statuses, buffs, heals, summons, sizes): 21
+tiers that differ only in where things went (the same foes reached, statuses, buffs, heals, summons, sizes): 17
   paladin:guard I~II  (I: Takes 40% of their damage for 5s. | II: Takes 60%. | III: Also heals them 10% when it starts.)
   granny:oldBones I~II  (I: Stays up at 1 HP once per room. | II: Heals 20% when it saves her. | III: Knocks everything around back too.)
+  oldguard:pommelStrike II~III  (I: One parry. | II: Two parries. | III: What he sends back hits 60% harder.)
+  bulwark:shieldWall II~III  (I: For 5s; allies near take 30% less. | II: For 7s. | III: Enemies that press against the shield are shoved back.)
   bearskin:hibernate I~II  (I: He sleeps and heals. | II: Nothing can touch him with a status while he sleeps. | III: He wakes with a roar that throws enemies back.)
-  shaman:rainDance II~III  (I: For 6s. | II: For 9s. | III: The spirits are 10% stronger.)
-  witch:cursedBrew II~III  (I: Cursed fumes for 6s. | II: Wider fumes. | III: Enemies that die in them burst, cursing those near.)
   beekeeper:swarm II~III  (I: Sleepy and slowed. | II: Sleepier. | III: They swing slower too.)
   beekeeper:honeyPot I~II  (I: A hive for 8s. | II: For 12s. | III: Its bees stay on their foes, stinging.)
   quartermaster:resupply I~II  (I: One crate: 4s sooner. | II: 6s sooner. | III: Two crates.)
-  quartermaster:oilBlades I~II  (I: 110 health, 10s. | II: 160 health, 14s. | III: Spikes: whatever strikes it is hurt.)
-  crossbowman:crankUp II~III  (I: Three charged bolts. | II: Bigger bursts. | III: Five bolts.)
   grenadier:blastOff I~II  (I: Throws him clear and hurts those near. | II: The blast staggers. | III: He lands with a second blast.)
   harpooner:rogueWave II~III  (I: Soaks and throws them back. | II: A bigger wave. | III: It leaves water on the floor.)
-  samurai:iaido I~II  (I: One cut through. | II: Staggers them harder. | III: He cuts back through again.)
-  valkyrie:spearThrow II~III  (I: A shield of 28. | II: The strikes shock. | III: A shield of 45.)
-  engineer:tinker I~II  (I: A tower for 9s. | II: For 12s. | III: The medbay's drones heal half as much again.)
+  marksman:aimedShot I~II  (I: Two and a half times the damage through the first enemy. | II: Through everything in the line. | III: Knocks out the first one hit.)
+  engineer:tinker I~II II~III  (I: A tower for 9s. | II: For 12s. | III: The medbay's drones heal half as much again.)
   werewolf:turnWolf I~II  (I: A wolf for 10s. | II: For 14s. | III: The claws make them bleed.)
   werewolf:pounce II~III  (I: Pins it for 1s. | II: Pins it for 1.6s; the cleave staggers. | III: Mauls it while it's pinned.)
-  clockwork:rewind II~III  (I: Back 3s (at most 35% of their health comes back). | II: Back 5s (at most 50%). | III: Once a room, a friend who has just fallen is turned back to before the blow that felled them.)
   airMage:gale I~II II~III  (I: Blows them back and whirls them. | II: Enemy shots in the lane are blown back at whoever loosed them. | III: A wider lane, and they are whirled half as much again.)
   warden:chainGang I~II  (I: Three enemies, for 5s. | II: Five enemies. | III: At the end he hauls them all in at once and they are knocked reeling.)
   waterMage:waterCannon II~III  (I: For 1.2s. | II: Wider, for 1.6s. | III: It follows the enemy it was aimed at, sweeping across whatever stands between.)
 blows on the hero side with nothing seen behind them (a target with no weapon, health set lower): 1
-  chef:greaseFire  2 (hero<-nothing, hero<-nothing)
-monster moves: 990 previews of two loops, 45.5s
+  shaman:spiritLink  1 (archer<-nothing)
+monster moves: 990 previews of two loops, 12.9s
   first go: 1.03 s on average, 6.9 s at the latest; 2.37 goes a loop
   a loop where it didn't go within 2.5 s: 37
   straw targets on the stage (never moving, never striking back): 0
@@ -110,7 +105,7 @@ monster moves: 990 previews of two loops, 45.5s
   the stage helped it (a target moved up to it, its health set lower): 0
   blows or health lost with nothing seen behind them (either side): 0
   a loop that showed only its plain blows (its own move never came): 34
-statuses: 44 previews of two loops, 1.1s
+statuses: 44 previews of two loops, 0.3s
   first go: 0.97 s on average, 3.3 s at the latest; 1.02 goes a loop
   a loop where it didn't go within 2.5 s: 2
   straw targets on the stage (never moving, never striking back): 0
