@@ -1,0 +1,18 @@
+﻿[
+ {"out":"docs/clips/e24-undead/study/liked-big.png","scale":3,"items":[
+  {"url":"/art/enemies/wolf.svg","label":"wolf","sizeU":88},
+  {"url":"/art/enemies/ent.svg","label":"ent","sizeU":88},
+  {"url":"/art/enemies/wisp.svg","label":"wisp","sizeU":88},
+  {"url":"/art/enemies/troll.svg","label":"troll","sizeU":88}]},
+ {"out":"docs/clips/e24-undead/study/undead-big.png","scale":3,"items":[
+  {"url":"/art/enemies/rattler.svg","label":"rattler","sizeU":88},
+  {"url":"/art/enemies/rattler-jawless-bow.svg","label":"bow","sizeU":88},
+  {"url":"/art/enemies/rattler-jawless-spear.svg","label":"spear","sizeU":88},
+  {"url":"/art/enemies/rattler-loosejaw.svg","label":"loosejaw","sizeU":88}]},
+ {"out":"docs/clips/e24-undead/study/undead2-big.png","scale":3,"items":[
+  {"url":"/art/enemies/ghost.svg","label":"ghost","sizeU":88},
+  {"url":"/art/enemies/mummy.svg","label":"mummy","sizeU":88},
+  {"url":"/art/enemies/icicle-wraith.svg","label":"icicle wraith","sizeU":88},
+  {"url":"/art/enemies/brute.svg","label":"brute","sizeU":88},
+  {"url":"/art/enemies/gaper.svg","label":"gaper","sizeU":88}]}
+]

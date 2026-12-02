@@ -11,8 +11,8 @@ const server = http.createServer((req, res) => {
   if (!file.startsWith(ROOT)) { res.writeHead(403); res.end(); return; }
   fs.readFile(file, (err, buf) => { if (err) { res.writeHead(404); res.end(); return; } res.writeHead(200, { 'Content-Type': TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-store' }); res.end(buf); });
 });
-await new Promise((r) => server.listen(PORT, '127.0.0.1', r));
-const list = JSON.parse(fs.readFileSync(path.resolve(ROOT, process.argv[2]), 'utf8')).filter((b) => !process.argv[3] || b.out.includes(process.argv[3]));
+await new Promise((r) => { server.once('error', () => r()); server.listen(PORT, '127.0.0.1', r); }); // (reuses tools/serve.mjs on the same port when it is running)
+const list = JSON.parse(fs.readFileSync(path.resolve(ROOT, process.argv[2]), "utf8").replace(/^﻿/, "")).filter((b) => !process.argv[3] || b.out.includes(process.argv[3]));
 const edge = await openEdge({ port: 19073 + Math.floor(Math.random() * 400) });
 try {
   const ctx = edge.browser.contexts()[0] || await edge.browser.newContext();
@@ -27,4 +27,4 @@ try {
     fs.writeFileSync(out, Buffer.from(url.split(',')[1], 'base64'));
     console.log('wrote', b.out);
   }
-} finally { await edge.close(); server.close(); }
+} finally { await edge.close(); try { server.close(); } catch {} }

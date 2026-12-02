@@ -1,0 +1,4 @@
+[
+ {"out":"docs/clips/e24-undead/first3/arena-v2.png","arena":"crypt","heroes":["paladin","archer","cleric"],"liked":["rattler","troll"],
+  "foes":[{"svg":"art/r24/e24-undead/skeleton-knight.svg","vr":24,"headR":60},{"svg":"art/r24/e24-undead/zombie.svg","vr":24,"headR":60},{"svg":"art/r24/e24-undead/mummy.svg","vr":25,"headR":60}],"gap":62,"zoom":1.6}
+]
