@@ -1,0 +1,53 @@
+1200 previews, 22.8s
+threw: 0
+a loop where the move or trait never fired: 5
+  hero:warhelm:trait:0  (fired in 0 of 2 loops)
+  hero:warhelm:trait:1  (fired in 0 of 2 loops)
+  hero:warhelm:trait:2  (fired in 0 of 2 loops)
+  hero:seer:trait:0  (fired in 1 of 2 loops)
+  hero:seer:trait:1  (fired in 1 of 2 loops)
+not offered in the Book (never fires, so its button is left out): 0
+locked (shown as locked): 0 not counting heroes' tier 0
+abilities at tiers I-III: 540 runs of two loops, 10.2s
+  first go: 0.73 s on average, 3.3 s at the latest; 1.01 goes a loop; the hero's own brain chose it in 1041 of 1080 loops
+a loop where it didn't go within 2.5 s: 6
+  necromancer:raiseDead  (0.3 0.4 0.3 2.6 0.3 0.4 s)
+  shade:shadowWalk  (1.7 0.4 1.7 0.5 2.5 0.4 s)
+  quartermaster:flare  (2.7 0.3 2.4 1.1 2.7 0.6 s)
+  ninja:substitution  (1.4 3.3 1.4 1.1 1.4 1.2 s)
+  slinger:stunStone  (1.7 1.2 1.7 1.6 2.7 0.5 s)
+  waterMage:bubbleShield  (1.4 1.9 1.4 1.5 1.4 2.7 s)
+not shown (a loop where it drew nothing and touched no one): 0
+drawn but reached no one (a loop where nothing it made touched a foe or a friend: a roll, a bush, a change of shape): 6
+  archer:frostArrow
+  archer:roll
+  quartermaster:flare
+  slinger:stunStone
+  trapper:tripwire
+  werewolf:turnWolf
+wrong scenario (a loop where the game's own scorer wouldn't have used it there): 1
+  archer:roll
+cast by the stage (the brain didn't pick it by forceAt, though the scorer agreed): 8
+tiers identical (the same loop at two tiers: nothing on the stage changed): 1
+  marksman:aimedShot I=II  (I: Two and a half times the damage through the first enemy. | II: Through everything in the line. | III: Knocks out the first one hit.)
+tiers that differ only in where things went (the same foes reached, statuses, buffs, heals, summons, sizes): 17
+  twinfang:backstab II~III  (I: A big hit from behind. | II: Poisons too. | III: A kill resets it.)
+  storm:chainLightning I~II  (I: Jumps 3 times. | II: Jumps 5 times. | III: Jumps back to enemies already hit.)
+  witch:cursedBrew II~III  (I: Cursed fumes for 6s. | II: Wider fumes. | III: Enemies that die in them burst, cursing those near.)
+  quartermaster:resupply I~II  (I: One crate: 4s sooner. | II: 6s sooner. | III: Two crates.)
+  quartermaster:oilBlades I~II  (I: 110 health, 10s. | II: 160 health, 14s. | III: Spikes: whatever strikes it is hurt.)
+  quartermaster:flare II~III  (I: Over one head for 3s. | II: The clang staggers. | III: It bounces on to a second head.)
+  crossbowman:crankUp II~III  (I: Three charged bolts. | II: Bigger bursts. | III: Five bolts.)
+  falconer:looseFalcon I~II  (I: Tracked for 6s. | II: It goes for the eyes: blinded. | III: Then it dives on a second enemy.)
+  falconer:keenEye II~III  (I: For 6s: 30% of his throws are critical hits. | II: He throws 30% faster. | III: Half of them are critical.)
+  harpooner:rogueWave II~III  (I: Soaks and throws them back. | II: A bigger wave. | III: It leaves water on the floor.)
+  marksman:ricochet I~II  (I: Bounces three times. | II: Five times. | III: Each bounce hits harder than the last.)
+  ninja:substitution I~II II~III  (I: Escapes one blow. | II: The smoke blinds those near. | III: Ready again much sooner.)
+  trapper:snareNet II~III  (I: Twelve pellets. | II: They stagger. | III: Those close are knocked down.)
+  valkyrie:spearThrow II~III  (I: A shield of 28. | II: The strikes shock. | III: A shield of 45.)
+  werewolf:turnWolf I~II  (I: A wolf for 10s. | II: For 14s. | III: The claws make them bleed.)
+  werewolf:frenzy II~III  (I: Up to 60% faster / heals up to 6%. | II: Heals up to 9%. | III: At full speed he howls: everything near is staggered.)
+  werewolf:pounce II~III  (I: Pins it for 1s. | II: Pins it for 1.6s; the cleave staggers. | III: Mauls it while it's pinned.)
+blows on the hero side with nothing seen behind them (a target with no weapon, health set lower): 2
+  warhelm:warHorn  1 (hero<-nothing)
+  chef:greaseFire  3 (hero<-nothing, hero<-nothing)

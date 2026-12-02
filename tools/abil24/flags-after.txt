@@ -1,0 +1,231 @@
+archer:barrage                I ok  |  II walksOnly  |  III walksOnly
+      walksOnly: hobgoblin moved 260
+      walksOnly: hobgoblin moved 286
+archer:frostArrow             I ok  |  II walksOnly  |  III walksOnly
+      walksOnly: hobgoblin moved 233
+      walksOnly: hobgoblin moved 349
+wildmane:cleave               I ok  |  II ok  |  III walksOnly
+      walksOnly: hobgoblin moved 190
+berserker:shockwave           I ok  |  II heroUnseen  |  III heroUnseen
+      heroUnseen: berserker->rattlerBow 180 off knock/noDodge
+      heroUnseen: berserker->rattlerBow 176 off knock/noDodge/stagger
+      heroUnseen: berserker->rattlerBow 175 off knock/noDodge/stagger
+berserker:whirl               I ok  |  II walksOnly  |  III ok
+      walksOnly: hobgoblin moved 434
+granny:hook                   I walksOnly  |  II walksOnly  |  III walksOnly
+      walksOnly: hobgoblin moved 243
+      walksOnly: orc moved 282
+      walksOnly: hobgoblin moved 268
+      walksOnly: orc moved 302
+granny:oldBones               I ok  |  II ok  |  III noReach
+      noReach: 
+pyromancer:flameWall          I walksOnly  |  II walksOnly  |  III walksOnly
+      walksOnly: hobgoblin moved 273
+      walksOnly: hobgoblin moved 264
+      walksOnly: hobgoblin moved 279
+      walksOnly: hobgoblin moved 276
+pyromancer:inferno            I walksOnly  |  II walksOnly  |  III ok
+      walksOnly: hobgoblin moved 219
+      walksOnly: hobgoblin moved 261
+      walksOnly: hobgoblin moved 235
+      walksOnly: hobgoblin moved 252
+frost:frostNova               I walksOnly  |  II walksOnly  |  III walksOnly
+      walksOnly: hobgoblin (held by the ability 2.5s) moved 59
+      walksOnly: hobgoblin (held by the ability 2.5s) moved 68
+      walksOnly: hobgoblin (held by the ability 1.6s) moved 147
+frost:iceWall                 I ok  |  II walksOnly  |  III walksOnly
+      walksOnly: hobgoblin moved 633
+      walksOnly: hobgoblin (held by the ability 3.0s) moved 447
+      walksOnly: goblin (held by the ability 5.4s) moved 438
+      walksOnly: hobgoblin (held by the ability 5.7s) moved 338
+storm:chainLightning          I ok  |  II walksOnly  |  III walksOnly
+      walksOnly: hobgoblin (held by the ability 0.3s) moved 184
+      walksOnly: hobgoblin (held by the ability 0.9s) moved 185
+      walksOnly: hobgoblin (held by the ability 0.9s) moved 218
+storm:thunderclap             I ok  |  II ok  |  III walksOnly
+      walksOnly: hobgoblin (held by the ability 1.0s) moved 216
+      walksOnly: hobgoblin (held by the ability 0.7s) moved 243
+druid:entangle                I walksOnly  |  II walksOnly  |  III ok
+      walksOnly: hobgoblin (held by the ability 1.6s) moved 167
+      walksOnly: hobgoblin (held by the ability 1.6s) moved 179
+      walksOnly: hobgoblin (held by the ability 1.6s) moved 172
+necromancer:boneSpear         I ok  |  II ok  |  III walksOnly
+      walksOnly: hobgoblin (held) moved 258
+oldguard:greatSweep           I ok  |  II ok  |  III walksOnly
+      walksOnly: hobgoblin (held by the ability 0.1s) moved 343
+bulwark:shieldWall            I walksOnly  |  II ok  |  III ok
+      walksOnly: hobgoblin moved 462
+rogueBandit:pickpocket        I walksOnly  |  II walksOnly  |  III walksOnly
+      walksOnly: hobgoblin (held) moved 298
+      walksOnly: hobgoblin moved 302
+      walksOnly: hobgoblin (held by the ability 0.1s) moved 319
+      walksOnly: hobgoblin (held) moved 266
+shade:blackout                I walksOnly  |  II walksOnly  |  III walksOnly
+      walksOnly: hobgoblin moved 348
+      walksOnly: hobgoblin moved 341
+      walksOnly: hobgoblin moved 352
+haymaker:pitchHay             I ok  |  II ok  |  III walksOnly
+      walksOnly: hobgoblin (held by the ability 0.1s) moved 642
+digger:dirtFling              I walksOnly  |  II walksOnly  |  III walksOnly
+      walksOnly: hobgoblin moved 288
+      walksOnly: hobgoblin moved 296
+      walksOnly: hobgoblin moved 281
+      walksOnly: hobgoblin moved 261
+      walksOnly: hobgoblin moved 274
+digger:burrow                 I ok  |  II walksOnly  |  III walksOnly
+      walksOnly: hobgoblin (held by the ability 0.1s) moved 246
+      walksOnly: hobgoblin (held by the ability 0.3s) moved 266
+      walksOnly: hobgoblin (held by the ability 0.3s) moved 343
+digger:spadeBat               I ok  |  II ok  |  III walksOnly
+      walksOnly: hobgoblin (held by the ability 2.3s) moved 129
+grandpa:harvest               I ok  |  II ok  |  III walksOnly
+      walksOnly: hobgoblin (held by the ability 0.1s) moved 242
+alchemist:acidFlask           I walksOnly  |  II ok  |  III ok
+      walksOnly: hobgoblin (held by the ability 1.8s) moved 520
+witch:frogHex                 I ok  |  II walksOnly  |  III ok
+      walksOnly: orc moved 375
+witch:cursedBrew              I ok  |  II ok  |  III tierSame
+      tierSame: II~III (Enemies that die in them burst, cursing those near.)
+warlock:darkBargain           I ok  |  II ok  |  III tierSame
+      tierSame: II~III (The imp grows on the blood: tougher.)
+monk:palmStrike               I ok  |  II walksOnly  |  III walksOnly
+      walksOnly: hobgoblin moved 314
+      walksOnly: hobgoblin moved 359
+chef:foodFight                I walksOnly  |  II walksOnly  |  III ok
+      walksOnly: orc moved 234
+      walksOnly: orc moved 227
+      walksOnly: orc moved 237
+beekeeper:swarm               I walksOnly  |  II ok  |  III walksOnly,tierSame
+      walksOnly: hobgoblin moved 275
+      walksOnly: hobgoblin moved 262
+      tierSame: II~III (They swing slower too.)
+beekeeper:honeyPot            I ok  |  II tierSame  |  III ok
+      tierSame: I~II (For 12s.)
+quartermaster:resupply        I ok  |  II tierSame  |  III ok
+      tierSame: I~II (6s sooner.)
+quartermaster:oilBlades       I ok  |  II tierSame  |  III ok
+      tierSame: I~II (160 health, 14s.)
+quartermaster:flare           I walksOnly  |  II ok  |  III ok
+      walksOnly: orc moved 340
+crossbowman:pinBolt           I ok  |  II ok  |  III walksOnly
+      walksOnly: hobgoblin (held) (held by the ability 2.5s) moved 192
+      walksOnly: hobgoblin (held) (held by the ability 2.5s) moved 196
+falconer:keenEye              I ok  |  II ok  |  III walksOnly
+      walksOnly: hobgoblin moved 725
+falconer:flock                I walksOnly  |  II walksOnly  |  III walksOnly
+      walksOnly: hobgoblin moved 223
+      walksOnly: hobgoblin moved 205
+      walksOnly: hobgoblin moved 225
+      walksOnly: hobgoblin moved 201
+      walksOnly: hobgoblin moved 253
+      walksOnly: hobgoblin moved 280
+grenadier:stickyBomb          I ok  |  II ok  |  III walksOnly
+      walksOnly: hobgoblin (held by the ability 0.3s) moved 322
+grenadier:blastOff            I ok  |  II tierSame  |  III ok
+      tierSame: I~II (The blast staggers.)
+harpooner:reelIn              I walksOnly  |  II ok  |  III ok
+      walksOnly: hobgoblin moved 243
+      walksOnly: goblin moved 321
+      walksOnly: orc moved 333
+harpooner:rogueWave           I walksOnly  |  II ok  |  III walksOnly,tierSame
+      walksOnly: hobgoblin moved 236
+      walksOnly: hobgoblin moved 288
+      tierSame: II~III (It leaves water on the floor.)
+huntress:bound                I walksOnly  |  II walksOnly  |  III ok
+      walksOnly: hobgoblin (held) moved 267
+      walksOnly: hobgoblin (held) moved 241
+huntress:prey                 I walksOnly  |  II walksOnly  |  III ok
+      walksOnly: hobgoblin moved 272
+      walksOnly: hobgoblin moved 352
+      walksOnly: hobgoblin (held by the ability 0.3s) moved 304
+marksman:aimedShot            I walksOnly  |  II walksOnly,tierSame  |  III walksOnly
+      walksOnly: hobgoblin (held) moved 178
+      tierSame: I~II (Through everything in the line.)
+      walksOnly: hobgoblin (held by the ability 1.5s) moved 138
+      walksOnly: hobgoblin (held) moved 127
+marksman:bayonet              I ok  |  II ok  |  III walksOnly
+      walksOnly: orc (held by the ability 0.1s) moved 318
+marksman:ricochet             I walksOnly  |  II walksOnly  |  III walksOnly
+      walksOnly: hobgoblin moved 226
+      walksOnly: hobgoblin moved 235
+ninja:caltrops                I walksOnly  |  II ok  |  III ok
+      walksOnly: hobgoblin (held by the ability 0.1s) moved 225
+      walksOnly: hobgoblin (held by the ability 0.4s) moved 208
+pirate:broadside              I ok  |  II ok  |  III walksOnly
+      walksOnly: hobgoblin (held by the ability 0.5s) moved 273
+slinger:ramCharge             I offScreen,walksOnly  |  II offScreen,walksOnly  |  III offScreen
+      offScreen: k2 at 515,175
+      walksOnly: hobgoblin (held by the ability 0.2s) moved 259
+      offScreen: k2 at 505,209
+      walksOnly: hobgoblin (held) (held by the ability 0.1s) moved 139
+      offScreen: k2 at 507,250
+      offScreen: k2 at 508,225
+slinger:gravel                I walksOnly  |  II walksOnly  |  III walksOnly
+      walksOnly: hobgoblin moved 332
+      walksOnly: hobgoblin (held by the ability 0.2s) moved 292
+      walksOnly: hobgoblin (held by the ability 2.0s) moved 136
+      walksOnly: hobgoblin (held by the ability 1.6s) moved 192
+      walksOnly: hobgoblin (held by the ability 1.9s) moved 164
+trapper:tripwire              I walksOnly  |  II walksOnly  |  III walksOnly
+      walksOnly: hobgoblin moved 252
+      walksOnly: hobgoblin moved 313
+gladiator:netThrow            I ok  |  II ok  |  III walksOnly
+      walksOnly: hobgoblin (held) (held by the ability 0.2s) moved 88
+valkyrie:spearThrow           I ok  |  II ok  |  III tierSame
+      tierSame: II~III (A shield of 45.)
+engineer:tinker               I ok  |  II tierSame  |  III ok
+      tierSame: I~II (For 12s.)
+werewolf:turnWolf             I ok  |  II tierSame  |  III ok
+      tierSame: I~II (For 14s.)
+werewolf:frenzy               I ok  |  II ok  |  III tierSame
+      tierSame: II=III (At full speed he howls: everything near is staggered.)
+werewolf:pounce               I ok  |  II ok  |  III tierSame
+      tierSame: II~III (Mauls it while it's pinned.)
+enchantress:sweetheart        I ok  |  II ok  |  III tierSame
+      tierSame: II~III (Two friends.)
+clockwork:stopClock           I walksOnly  |  II ok  |  III walksOnly
+      walksOnly: hobgoblin (held by the ability 1.4s) moved 194
+      walksOnly: goblin (held by the ability 2.0s) moved 248
+airMage:gale                  I ok  |  II walksOnly,tierSame  |  III walksOnly,tierSame
+      walksOnly: hobgoblin (held by the ability 0.2s) moved 389
+      tierSame: I~II (Enemy shots in the lane are blown back at whoever loosed them.)
+      walksOnly: hobgoblin moved 318
+      tierSame: II~III (A wider lane, and they are whirled half as much again.)
+airMage:updraft               I walksOnly  |  II walksOnly  |  III walksOnly
+      walksOnly: hobgoblin (held by the ability 2.0s) moved 189
+      walksOnly: hobgoblin (held by the ability 2.0s) moved 194
+      walksOnly: hobgoblin (held by the ability 2.0s) moved 180
+      walksOnly: hobgoblin (held by the ability 3.4s) moved 331
+      walksOnly: hobgoblin (held by the ability 3.4s) moved 323
+      walksOnly: hobgoblin (held by the ability 3.4s) moved 272
+warden:chainGang              I ok  |  II tierSame  |  III ok
+      tierSame: I~II (Five enemies.)
+telekinetic:hurl              I ok  |  II ok  |  III walksOnly
+      walksOnly: hobgoblin (held by the ability 2.4s) moved 233
+      walksOnly: hobgoblin (held by the ability 1.8s) moved 234
+telekinetic:levitate          I walksOnly  |  II ok  |  III walksOnly
+      walksOnly: orc (held by the ability 0.1s) moved 311
+      walksOnly: hobgoblin (held by the ability 3.5s) moved 266
+telekinetic:mindShield        I ok  |  II ok  |  III walksOnly
+      walksOnly: hobgoblin (held by the ability 0.1s) moved 307
+      walksOnly: hobgoblin (held by the ability 0.1s) moved 332
+earthMage:earthquake          I walksOnly  |  II ok  |  III walksOnly
+      walksOnly: hobgoblin (held by the ability 1.2s) moved 288
+      walksOnly: hobgoblin (held by the ability 3.4s) moved 342
+earthMage:stoneWall           I walksOnly  |  II walksOnly  |  III walksOnly
+      walksOnly: hobgoblin moved 734
+      walksOnly: hobgoblin (held by the ability 0.5s) moved 580
+      walksOnly: hobgoblin (held by the ability 0.8s) moved 543
+waterMage:waterDome           I walksOnly  |  II ok  |  III ok
+      walksOnly: hobgoblin moved 221
+waterMage:waterCannon         I ok  |  II walksOnly  |  III walksOnly,tierSame
+      walksOnly: hobgoblin (held) moved 232
+      walksOnly: hobgoblin (held) moved 221
+      tierSame: II~III (It follows the enemy it was aimed at, sweeping across whatever stands between.)
+
+180 abilities, 540 previews (tiers I-III, 2 loops each), 26.2s; abilities flagged: 70
+  heroUnseen   1
+  noReach      1
+  offScreen    1
+  tierSame     18
+  walksOnly    55
