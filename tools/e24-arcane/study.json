@@ -1,0 +1,7 @@
+[
+{"out":"docs/clips/e24-arcane/study/liked-a.png","fn":"side","spec":{"title":"Liked: Ent, Wolf, Dire wolf, Wisp, Troll (3x)","items":[{"url":"@ent","label":"Ent"},{"url":"@wolf","label":"Wolf"},{"url":"@direWolf","label":"Dire wolf"},{"url":"@wisp","label":"Wisp"},{"url":"@troll","label":"Troll"}]}},
+{"out":"docs/clips/e24-arcane/study/liked-b.png","fn":"side","spec":{"title":"Liked: Elder Ent, Alpha; today's golem, slime, gilded golem","big":2.4,"items":[{"url":"@elderEnt","label":"Elder Ent"},{"url":"@alpha","label":"Alpha"},{"url":"@golem","label":"Golem (now)"},{"url":"@slime","label":"Slime (now)"},{"url":"@gildedGolem","label":"Gilded golem"}]}},
+{"out":"docs/clips/e24-arcane/study/ent-big.png","fn":"big","spec":{"url":"@ent","title":"Ent (liked)"}},
+{"out":"docs/clips/e24-arcane/study/wolf-big.png","fn":"big","spec":{"url":"@wolf","title":"Wolf (liked)"}},
+{"out":"docs/clips/e24-arcane/study/arena.png","fn":"arena","spec":{"theme":"wildwood","units":[{"kind":"knight","x":120,"y":150,"team":"hero"},{"kind":"paladin","x":120,"y":250,"team":"hero"},{"kind":"archer","x":120,"y":350,"team":"hero"},{"kind":"ent","x":300,"y":140,"face":180},{"kind":"wolf","x":300,"y":260,"face":180},{"kind":"wisp","x":300,"y":350,"face":180},{"kind":"troll","x":460,"y":160,"face":180},{"kind":"golem","x":460,"y":300,"face":180},{"kind":"slime","x":400,"y":400,"face":180}]}}
+]
