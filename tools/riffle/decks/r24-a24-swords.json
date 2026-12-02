@@ -1,0 +1,881 @@
+{
+  "title": "Art: swords",
+  "topic": "art",
+  "stack": "r24-assets",
+  "order": 24,
+  "cards": [
+    {
+      "id": "r24-swords-report",
+      "kind": "report",
+      "rarity": "rare",
+      "title": "A sword maker",
+      "text": "123 swords from one maker: 21 shapes, 5 grades, 10 materials, 7 conditions, 12 school touches.",
+      "why": "Nothing is hand-drawn: each sword is a recipe, so any mix works. Each picture shows the sword large, then held by the plain person at game size. Pick favourites and say which shapes or effects miss.",
+      "image": "../../../docs/clips/a24-swords/named-ember-great.png"
+    },
+    {
+      "id": "r24-swords-shape",
+      "kind": "board",
+      "rarity": "uncommon",
+      "title": "Sword shapes",
+      "text": "Every kind of sword, plain steel. Lifted from our heroes' swords where we had one.",
+      "why": "Shape first: these must read apart at game size. Short sword, rapier and greatsword differ in length, width and hold; curved ones bend; the khopesh hooks.",
+      "pick": [
+        "arming",
+        "great",
+        "rapier",
+        "katana",
+        "khopesh",
+        "exec"
+      ],
+      "items": [
+        {
+          "id": "practice",
+          "label": "Wooden practice sword",
+          "image": "../../../docs/clips/a24-swords/shape-practice.png",
+          "text": "plain wood wooden practice sword"
+        },
+        {
+          "id": "short",
+          "label": "Short sword",
+          "image": "../../../docs/clips/a24-swords/shape-short.png",
+          "text": "plain steel short sword"
+        },
+        {
+          "id": "arming",
+          "label": "Arming sword",
+          "image": "../../../docs/clips/a24-swords/shape-arming.png",
+          "text": "plain steel arming sword"
+        },
+        {
+          "id": "long",
+          "label": "Longsword",
+          "image": "../../../docs/clips/a24-swords/shape-long.png",
+          "text": "plain steel longsword"
+        },
+        {
+          "id": "broad",
+          "label": "Broadsword",
+          "image": "../../../docs/clips/a24-swords/shape-broad.png",
+          "text": "plain steel broadsword"
+        },
+        {
+          "id": "leaf",
+          "label": "Leaf blade",
+          "image": "../../../docs/clips/a24-swords/shape-leaf.png",
+          "text": "plain steel leaf blade"
+        },
+        {
+          "id": "great",
+          "label": "Greatsword",
+          "image": "../../../docs/clips/a24-swords/shape-great.png",
+          "text": "plain steel greatsword"
+        },
+        {
+          "id": "claymore",
+          "label": "Claymore",
+          "image": "../../../docs/clips/a24-swords/shape-claymore.png",
+          "text": "plain steel claymore"
+        },
+        {
+          "id": "zwei",
+          "label": "Zweihander",
+          "image": "../../../docs/clips/a24-swords/shape-zwei.png",
+          "text": "plain steel zweihander"
+        },
+        {
+          "id": "flamberge",
+          "label": "Flamberge",
+          "image": "../../../docs/clips/a24-swords/shape-flamberge.png",
+          "text": "plain steel flamberge"
+        },
+        {
+          "id": "exec",
+          "label": "Executioner's sword",
+          "image": "../../../docs/clips/a24-swords/shape-exec.png",
+          "text": "plain steel executioner's sword"
+        },
+        {
+          "id": "rapier",
+          "label": "Rapier",
+          "image": "../../../docs/clips/a24-swords/shape-rapier.png",
+          "text": "plain steel rapier"
+        },
+        {
+          "id": "estoc",
+          "label": "Estoc",
+          "image": "../../../docs/clips/a24-swords/shape-estoc.png",
+          "text": "plain steel estoc"
+        },
+        {
+          "id": "sabre",
+          "label": "Sabre",
+          "image": "../../../docs/clips/a24-swords/shape-sabre.png",
+          "text": "plain steel sabre"
+        },
+        {
+          "id": "scimitar",
+          "label": "Scimitar",
+          "image": "../../../docs/clips/a24-swords/shape-scimitar.png",
+          "text": "plain steel scimitar"
+        },
+        {
+          "id": "falchion",
+          "label": "Falchion",
+          "image": "../../../docs/clips/a24-swords/shape-falchion.png",
+          "text": "plain steel falchion"
+        },
+        {
+          "id": "cutlass",
+          "label": "Cutlass",
+          "image": "../../../docs/clips/a24-swords/shape-cutlass.png",
+          "text": "plain steel cutlass"
+        },
+        {
+          "id": "katana",
+          "label": "Katana",
+          "image": "../../../docs/clips/a24-swords/shape-katana.png",
+          "text": "plain steel katana"
+        },
+        {
+          "id": "khopesh",
+          "label": "Khopesh",
+          "image": "../../../docs/clips/a24-swords/shape-khopesh.png",
+          "text": "plain steel khopesh"
+        },
+        {
+          "id": "forked",
+          "label": "Forked blade",
+          "image": "../../../docs/clips/a24-swords/shape-forked.png",
+          "text": "plain steel forked blade"
+        },
+        {
+          "id": "saw",
+          "label": "Saw blade",
+          "image": "../../../docs/clips/a24-swords/shape-saw.png",
+          "text": "plain steel saw blade"
+        }
+      ]
+    },
+    {
+      "id": "r24-swords-grade",
+      "kind": "board",
+      "rarity": "uncommon",
+      "title": "Grade steps",
+      "text": "Crude to legendary on five swords. Each step changes the guard, pommel or blade base.",
+      "why": "Your rule: a grade step changes a shape seen from above, colour never counts. Crude is lashed, fine gets ball ends, masterwork curves forward, legendary grows wings.",
+      "pick": [
+        "arming-master",
+        "arming-legend",
+        "rapier-legend",
+        "claymore-fine"
+      ],
+      "items": [
+        {
+          "id": "arming-crude",
+          "label": "Crude arming sword",
+          "image": "../../../docs/clips/a24-swords/grade-arming-crude.png",
+          "text": "crude steel arming sword"
+        },
+        {
+          "id": "arming-plain",
+          "label": "Plain arming sword",
+          "image": "../../../docs/clips/a24-swords/grade-arming-plain.png",
+          "text": "plain steel arming sword"
+        },
+        {
+          "id": "arming-fine",
+          "label": "Fine arming sword",
+          "image": "../../../docs/clips/a24-swords/grade-arming-fine.png",
+          "text": "fine steel arming sword"
+        },
+        {
+          "id": "arming-master",
+          "label": "Masterwork arming sword",
+          "image": "../../../docs/clips/a24-swords/grade-arming-master.png",
+          "text": "masterwork steel arming sword"
+        },
+        {
+          "id": "arming-legend",
+          "label": "Legendary arming sword",
+          "image": "../../../docs/clips/a24-swords/grade-arming-legend.png",
+          "text": "legendary steel arming sword"
+        },
+        {
+          "id": "rapier-crude",
+          "label": "Crude rapier",
+          "image": "../../../docs/clips/a24-swords/grade-rapier-crude.png",
+          "text": "crude steel rapier"
+        },
+        {
+          "id": "rapier-plain",
+          "label": "Plain rapier",
+          "image": "../../../docs/clips/a24-swords/grade-rapier-plain.png",
+          "text": "plain steel rapier"
+        },
+        {
+          "id": "rapier-fine",
+          "label": "Fine rapier",
+          "image": "../../../docs/clips/a24-swords/grade-rapier-fine.png",
+          "text": "fine steel rapier"
+        },
+        {
+          "id": "rapier-master",
+          "label": "Masterwork rapier",
+          "image": "../../../docs/clips/a24-swords/grade-rapier-master.png",
+          "text": "masterwork steel rapier"
+        },
+        {
+          "id": "rapier-legend",
+          "label": "Legendary rapier",
+          "image": "../../../docs/clips/a24-swords/grade-rapier-legend.png",
+          "text": "legendary steel rapier"
+        },
+        {
+          "id": "katana-crude",
+          "label": "Crude katana",
+          "image": "../../../docs/clips/a24-swords/grade-katana-crude.png",
+          "text": "crude steel katana"
+        },
+        {
+          "id": "katana-plain",
+          "label": "Plain katana",
+          "image": "../../../docs/clips/a24-swords/grade-katana-plain.png",
+          "text": "plain steel katana"
+        },
+        {
+          "id": "katana-fine",
+          "label": "Fine katana",
+          "image": "../../../docs/clips/a24-swords/grade-katana-fine.png",
+          "text": "fine steel katana"
+        },
+        {
+          "id": "katana-master",
+          "label": "Masterwork katana",
+          "image": "../../../docs/clips/a24-swords/grade-katana-master.png",
+          "text": "masterwork steel katana"
+        },
+        {
+          "id": "katana-legend",
+          "label": "Legendary katana",
+          "image": "../../../docs/clips/a24-swords/grade-katana-legend.png",
+          "text": "legendary steel katana"
+        },
+        {
+          "id": "claymore-crude",
+          "label": "Crude claymore",
+          "image": "../../../docs/clips/a24-swords/grade-claymore-crude.png",
+          "text": "crude steel claymore"
+        },
+        {
+          "id": "claymore-plain",
+          "label": "Plain claymore",
+          "image": "../../../docs/clips/a24-swords/grade-claymore-plain.png",
+          "text": "plain steel claymore"
+        },
+        {
+          "id": "claymore-fine",
+          "label": "Fine claymore",
+          "image": "../../../docs/clips/a24-swords/grade-claymore-fine.png",
+          "text": "fine steel claymore"
+        },
+        {
+          "id": "claymore-master",
+          "label": "Masterwork claymore",
+          "image": "../../../docs/clips/a24-swords/grade-claymore-master.png",
+          "text": "masterwork steel claymore"
+        },
+        {
+          "id": "claymore-legend",
+          "label": "Legendary claymore",
+          "image": "../../../docs/clips/a24-swords/grade-claymore-legend.png",
+          "text": "legendary steel claymore"
+        },
+        {
+          "id": "sabre-crude",
+          "label": "Crude sabre",
+          "image": "../../../docs/clips/a24-swords/grade-sabre-crude.png",
+          "text": "crude steel sabre"
+        },
+        {
+          "id": "sabre-plain",
+          "label": "Plain sabre",
+          "image": "../../../docs/clips/a24-swords/grade-sabre-plain.png",
+          "text": "plain steel sabre"
+        },
+        {
+          "id": "sabre-fine",
+          "label": "Fine sabre",
+          "image": "../../../docs/clips/a24-swords/grade-sabre-fine.png",
+          "text": "fine steel sabre"
+        },
+        {
+          "id": "sabre-master",
+          "label": "Masterwork sabre",
+          "image": "../../../docs/clips/a24-swords/grade-sabre-master.png",
+          "text": "masterwork steel sabre"
+        },
+        {
+          "id": "sabre-legend",
+          "label": "Legendary sabre",
+          "image": "../../../docs/clips/a24-swords/grade-sabre-legend.png",
+          "text": "legendary steel sabre"
+        }
+      ]
+    },
+    {
+      "id": "r24-swords-material",
+      "kind": "board",
+      "rarity": "uncommon",
+      "title": "Materials",
+      "text": "One fine sword in ten materials. Some also change shape: wood, bone, obsidian, crystal.",
+      "why": "Materials are allowed to be colour, but where it makes sense they also change the edge: wood rounds, obsidian is knapped, bone is knobbly, crystal is faceted, dark metal grows barbs.",
+      "pick": [
+        "obsidian",
+        "crystal",
+        "bone"
+      ],
+      "items": [
+        {
+          "id": "wood",
+          "label": "Wood sword",
+          "image": "../../../docs/clips/a24-swords/material-wood.png",
+          "text": "fine wood arming sword"
+        },
+        {
+          "id": "bronze",
+          "label": "Bronze sword",
+          "image": "../../../docs/clips/a24-swords/material-bronze.png",
+          "text": "fine bronze arming sword"
+        },
+        {
+          "id": "iron",
+          "label": "Iron sword",
+          "image": "../../../docs/clips/a24-swords/material-iron.png",
+          "text": "fine iron arming sword"
+        },
+        {
+          "id": "steel",
+          "label": "Steel sword",
+          "image": "../../../docs/clips/a24-swords/material-steel.png",
+          "text": "fine steel arming sword"
+        },
+        {
+          "id": "silver",
+          "label": "Silver sword",
+          "image": "../../../docs/clips/a24-swords/material-silver.png",
+          "text": "fine silver arming sword"
+        },
+        {
+          "id": "gold",
+          "label": "Gold sword",
+          "image": "../../../docs/clips/a24-swords/material-gold.png",
+          "text": "fine gold arming sword"
+        },
+        {
+          "id": "bone",
+          "label": "Bone sword",
+          "image": "../../../docs/clips/a24-swords/material-bone.png",
+          "text": "fine bone arming sword"
+        },
+        {
+          "id": "obsidian",
+          "label": "Obsidian sword",
+          "image": "../../../docs/clips/a24-swords/material-obsidian.png",
+          "text": "fine obsidian arming sword"
+        },
+        {
+          "id": "crystal",
+          "label": "Crystal sword",
+          "image": "../../../docs/clips/a24-swords/material-crystal.png",
+          "text": "fine crystal arming sword"
+        },
+        {
+          "id": "dark",
+          "label": "Dark metal sword",
+          "image": "../../../docs/clips/a24-swords/material-dark.png",
+          "text": "fine dark metal arming sword"
+        }
+      ]
+    },
+    {
+      "id": "r24-swords-condition",
+      "kind": "board",
+      "rarity": "uncommon",
+      "title": "Chipped, rusted, broken",
+      "text": "Chipped, notched, rusted, cracked, broken and hilt only.",
+      "why": "Broken and hilt only read at game size (a short blade). Chips and rust only read close up.",
+      "pick": [
+        "long-broken",
+        "long-notched",
+        "cutlass-rusted"
+      ],
+      "items": [
+        {
+          "id": "long-chipped",
+          "label": "Chipped longsword",
+          "image": "../../../docs/clips/a24-swords/condition-long-chipped.png",
+          "text": "chipped plain steel longsword"
+        },
+        {
+          "id": "long-notched",
+          "label": "Notched longsword",
+          "image": "../../../docs/clips/a24-swords/condition-long-notched.png",
+          "text": "notched plain steel longsword"
+        },
+        {
+          "id": "long-rusted",
+          "label": "Rusted longsword",
+          "image": "../../../docs/clips/a24-swords/condition-long-rusted.png",
+          "text": "rusted plain steel longsword"
+        },
+        {
+          "id": "long-cracked",
+          "label": "Cracked longsword",
+          "image": "../../../docs/clips/a24-swords/condition-long-cracked.png",
+          "text": "cracked plain steel longsword"
+        },
+        {
+          "id": "long-broken",
+          "label": "Broken blade longsword",
+          "image": "../../../docs/clips/a24-swords/condition-long-broken.png",
+          "text": "broken blade plain steel longsword"
+        },
+        {
+          "id": "long-hilt",
+          "label": "Hilt only longsword",
+          "image": "../../../docs/clips/a24-swords/condition-long-hilt.png",
+          "text": "hilt only plain steel longsword"
+        },
+        {
+          "id": "great-broken",
+          "label": "Broken greatsword",
+          "image": "../../../docs/clips/a24-swords/condition-great-broken.png",
+          "text": "broken blade fine steel greatsword"
+        },
+        {
+          "id": "cutlass-rusted",
+          "label": "Rusted cutlass",
+          "image": "../../../docs/clips/a24-swords/condition-cutlass-rusted.png",
+          "text": "rusted plain iron cutlass"
+        },
+        {
+          "id": "arming-crude-notched",
+          "label": "Notched crude sword",
+          "image": "../../../docs/clips/a24-swords/condition-arming-crude-notched.png",
+          "text": "notched crude iron arming sword"
+        }
+      ]
+    },
+    {
+      "id": "r24-swords-engraved",
+      "kind": "board",
+      "rarity": "uncommon",
+      "title": "Engraved swords",
+      "text": "Ten engraving patterns, gold inlay, runes, a temper line, gems and wraps.",
+      "why": "Engraving sits in a sunk panel down the blade so it reads as a stripe at game size; the pattern itself only shows close up.",
+      "pick": [
+        "great-inlay-scales",
+        "long-runed",
+        "broad-stars",
+        "broad-knot"
+      ],
+      "items": [
+        {
+          "id": "broad-vine",
+          "label": "Engraved: vine",
+          "image": "../../../docs/clips/a24-swords/engraved-broad-vine.png",
+          "text": "fine steel broadsword, engraved (vine)"
+        },
+        {
+          "id": "broad-knot",
+          "label": "Engraved: knotwork",
+          "image": "../../../docs/clips/a24-swords/engraved-broad-knot.png",
+          "text": "fine steel broadsword, engraved (knotwork)"
+        },
+        {
+          "id": "broad-waves",
+          "label": "Engraved: waves",
+          "image": "../../../docs/clips/a24-swords/engraved-broad-waves.png",
+          "text": "fine steel broadsword, engraved (waves)"
+        },
+        {
+          "id": "broad-stars",
+          "label": "Engraved: moon and stars",
+          "image": "../../../docs/clips/a24-swords/engraved-broad-stars.png",
+          "text": "fine steel broadsword, engraved (moon and stars)"
+        },
+        {
+          "id": "broad-scales",
+          "label": "Engraved: dragon scales",
+          "image": "../../../docs/clips/a24-swords/engraved-broad-scales.png",
+          "text": "fine steel broadsword, engraved (dragon scales)"
+        },
+        {
+          "id": "broad-chevron",
+          "label": "Engraved: chevrons",
+          "image": "../../../docs/clips/a24-swords/engraved-broad-chevron.png",
+          "text": "fine steel broadsword, engraved (chevrons)"
+        },
+        {
+          "id": "broad-script",
+          "label": "Engraved: script",
+          "image": "../../../docs/clips/a24-swords/engraved-broad-script.png",
+          "text": "fine steel broadsword, engraved (script)"
+        },
+        {
+          "id": "broad-sun",
+          "label": "Engraved: sun",
+          "image": "../../../docs/clips/a24-swords/engraved-broad-sun.png",
+          "text": "fine steel broadsword, engraved (sun)"
+        },
+        {
+          "id": "broad-flames",
+          "label": "Engraved: flames",
+          "image": "../../../docs/clips/a24-swords/engraved-broad-flames.png",
+          "text": "fine steel broadsword, engraved (flames)"
+        },
+        {
+          "id": "broad-eye",
+          "label": "Engraved: eyes",
+          "image": "../../../docs/clips/a24-swords/engraved-broad-eye.png",
+          "text": "fine steel broadsword, engraved (eyes)"
+        },
+        {
+          "id": "broad-inlay-vine",
+          "label": "Gold inlay: vine",
+          "image": "../../../docs/clips/a24-swords/engraved-broad-inlay-vine.png",
+          "text": "masterwork steel broadsword, gold inlay (vine)"
+        },
+        {
+          "id": "great-inlay-scales",
+          "label": "Gold inlay: dragon scales",
+          "image": "../../../docs/clips/a24-swords/engraved-great-inlay-scales.png",
+          "text": "masterwork steel greatsword, gold inlay (dragon scales)"
+        },
+        {
+          "id": "long-runed",
+          "label": "Runed longsword",
+          "image": "../../../docs/clips/a24-swords/engraved-long-runed.png",
+          "text": "fine steel longsword, runes, gem in the pommel"
+        },
+        {
+          "id": "katana-hamon",
+          "label": "Katana with a temper line",
+          "image": "../../../docs/clips/a24-swords/engraved-katana-hamon.png",
+          "text": "fine steel katana, temper line, tassel"
+        },
+        {
+          "id": "arming-gem-wrap",
+          "label": "Gem pommel, wrapped grip",
+          "image": "../../../docs/clips/a24-swords/engraved-arming-gem-wrap.png",
+          "text": "fine steel arming sword, gem in the pommel, wrapped grip, fuller"
+        },
+        {
+          "id": "sabre-engraved",
+          "label": "Engraved sabre",
+          "image": "../../../docs/clips/a24-swords/engraved-sabre-engraved.png",
+          "text": "masterwork steel sabre, engraved (knotwork), gem in the pommel"
+        }
+      ]
+    },
+    {
+      "id": "r24-swords-touch",
+      "kind": "board",
+      "rarity": "uncommon",
+      "title": "School touches",
+      "text": "The same sword with twelve school effects. Effects on the blade, never a recolour.",
+      "why": "Fire licks, frost crystals, lightning, a stream of water, stone crust, wind curls, a vine, holy rays, shadow smoke, poison ooze, blood runs, spirit wisps.",
+      "pick": [
+        "arming-fire",
+        "arming-frost",
+        "arming-storm",
+        "arming-holy"
+      ],
+      "items": [
+        {
+          "id": "arming-fire",
+          "label": "Fire sword",
+          "image": "../../../docs/clips/a24-swords/touch-arming-fire.png",
+          "text": "fine steel arming sword, fire touch"
+        },
+        {
+          "id": "arming-frost",
+          "label": "Frost sword",
+          "image": "../../../docs/clips/a24-swords/touch-arming-frost.png",
+          "text": "fine steel arming sword, frost touch"
+        },
+        {
+          "id": "arming-storm",
+          "label": "Lightning sword",
+          "image": "../../../docs/clips/a24-swords/touch-arming-storm.png",
+          "text": "fine steel arming sword, lightning touch"
+        },
+        {
+          "id": "arming-water",
+          "label": "Water sword",
+          "image": "../../../docs/clips/a24-swords/touch-arming-water.png",
+          "text": "fine steel arming sword, water touch"
+        },
+        {
+          "id": "arming-earth",
+          "label": "Earth sword",
+          "image": "../../../docs/clips/a24-swords/touch-arming-earth.png",
+          "text": "fine steel arming sword, earth touch"
+        },
+        {
+          "id": "arming-wind",
+          "label": "Wind sword",
+          "image": "../../../docs/clips/a24-swords/touch-arming-wind.png",
+          "text": "fine steel arming sword, wind touch"
+        },
+        {
+          "id": "arming-nature",
+          "label": "Nature sword",
+          "image": "../../../docs/clips/a24-swords/touch-arming-nature.png",
+          "text": "fine steel arming sword, nature touch"
+        },
+        {
+          "id": "arming-holy",
+          "label": "Holy sword",
+          "image": "../../../docs/clips/a24-swords/touch-arming-holy.png",
+          "text": "fine steel arming sword, holy touch"
+        },
+        {
+          "id": "arming-shadow",
+          "label": "Shadow sword",
+          "image": "../../../docs/clips/a24-swords/touch-arming-shadow.png",
+          "text": "fine steel arming sword, shadow touch"
+        },
+        {
+          "id": "arming-poison",
+          "label": "Poison sword",
+          "image": "../../../docs/clips/a24-swords/touch-arming-poison.png",
+          "text": "fine steel arming sword, poison touch"
+        },
+        {
+          "id": "arming-blood",
+          "label": "Blood sword",
+          "image": "../../../docs/clips/a24-swords/touch-arming-blood.png",
+          "text": "fine steel arming sword, blood touch"
+        },
+        {
+          "id": "arming-spirit",
+          "label": "Spirit sword",
+          "image": "../../../docs/clips/a24-swords/touch-arming-spirit.png",
+          "text": "fine steel arming sword, spirit touch"
+        }
+      ]
+    },
+    {
+      "id": "r24-swords-named",
+      "kind": "board",
+      "rarity": "uncommon",
+      "title": "Mixed pieces",
+      "text": "Mixes of everything, the way a unit would carry them. Includes the Knight's and the Old Guard's.",
+      "why": "Every one is just a spec for the generator: shape, material, grade, condition, decoration and school touch. Any mix works.",
+      "pick": [
+        "ember-great",
+        "frostbrand",
+        "stormzwei",
+        "sunblade"
+      ],
+      "items": [
+        {
+          "id": "knight",
+          "label": "Knight's sword",
+          "image": "../../../docs/clips/a24-swords/named-knight.png",
+          "text": "plain steel arming sword"
+        },
+        {
+          "id": "oldguard",
+          "label": "Old Guard's greatsword",
+          "image": "../../../docs/clips/a24-swords/named-oldguard.png",
+          "text": "fine steel greatsword, fuller"
+        },
+        {
+          "id": "peasant",
+          "label": "Peasant's stick sword",
+          "image": "../../../docs/clips/a24-swords/named-peasant.png",
+          "text": "crude wood wooden practice sword"
+        },
+        {
+          "id": "militia",
+          "label": "Militia's crude sword",
+          "image": "../../../docs/clips/a24-swords/named-militia.png",
+          "text": "chipped crude iron arming sword"
+        },
+        {
+          "id": "ember-great",
+          "label": "Ember greatsword",
+          "image": "../../../docs/clips/a24-swords/named-ember-great.png",
+          "text": "legendary dark metal greatsword, runes, fire touch"
+        },
+        {
+          "id": "frostbrand",
+          "label": "Frostbrand",
+          "image": "../../../docs/clips/a24-swords/named-frostbrand.png",
+          "text": "masterwork silver longsword, engraved (moon and stars), frost touch"
+        },
+        {
+          "id": "dragonbone",
+          "label": "Dragonbone blade",
+          "image": "../../../docs/clips/a24-swords/named-dragonbone.png",
+          "text": "legendary bone broadsword"
+        },
+        {
+          "id": "runeblade",
+          "label": "Legendary rune blade",
+          "image": "../../../docs/clips/a24-swords/named-runeblade.png",
+          "text": "legendary steel longsword, runes, fuller"
+        },
+        {
+          "id": "sunblade",
+          "label": "Sunblade",
+          "image": "../../../docs/clips/a24-swords/named-sunblade.png",
+          "text": "legendary gold arming sword, engraved (sun), holy touch"
+        },
+        {
+          "id": "stormzwei",
+          "label": "Storm zweihander",
+          "image": "../../../docs/clips/a24-swords/named-stormzwei.png",
+          "text": "masterwork steel zweihander, engraved (chevrons), lightning touch"
+        },
+        {
+          "id": "venom",
+          "label": "Venom falchion",
+          "image": "../../../docs/clips/a24-swords/named-venom.png",
+          "text": "fine dark metal falchion, poison touch"
+        },
+        {
+          "id": "shade-scimitar",
+          "label": "Shade scimitar",
+          "image": "../../../docs/clips/a24-swords/named-shade-scimitar.png",
+          "text": "masterwork obsidian scimitar, shadow touch"
+        },
+        {
+          "id": "crystal-rapier",
+          "label": "Crystal rapier",
+          "image": "../../../docs/clips/a24-swords/named-crystal-rapier.png",
+          "text": "legendary crystal rapier, spirit touch"
+        },
+        {
+          "id": "tide-cutlass",
+          "label": "Tide cutlass",
+          "image": "../../../docs/clips/a24-swords/named-tide-cutlass.png",
+          "text": "masterwork steel cutlass, engraved (waves), water touch"
+        },
+        {
+          "id": "blood-khopesh",
+          "label": "Blood khopesh",
+          "image": "../../../docs/clips/a24-swords/named-blood-khopesh.png",
+          "text": "masterwork bronze khopesh, engraved (eyes), blood touch"
+        },
+        {
+          "id": "grove-leaf",
+          "label": "Grove leaf blade",
+          "image": "../../../docs/clips/a24-swords/named-grove-leaf.png",
+          "text": "masterwork bronze leaf blade, engraved (vine), nature touch"
+        },
+        {
+          "id": "headsman",
+          "label": "Headsman's sword",
+          "image": "../../../docs/clips/a24-swords/named-headsman.png",
+          "text": "fine iron executioner's sword, engraved (script)"
+        },
+        {
+          "id": "saw-brigand",
+          "label": "Brigand's saw blade",
+          "image": "../../../docs/clips/a24-swords/named-saw-brigand.png",
+          "text": "rusted crude iron saw blade"
+        },
+        {
+          "id": "twin-fork",
+          "label": "Forked holy blade",
+          "image": "../../../docs/clips/a24-swords/named-twin-fork.png",
+          "text": "masterwork silver forked blade, gold inlay (chevrons), holy touch"
+        },
+        {
+          "id": "earth-great",
+          "label": "Stonecleaver",
+          "image": "../../../docs/clips/a24-swords/named-earth-great.png",
+          "text": "fine iron claymore, earth touch"
+        },
+        {
+          "id": "wind-sabre",
+          "label": "Gale sabre",
+          "image": "../../../docs/clips/a24-swords/named-wind-sabre.png",
+          "text": "legendary silver sabre, wind touch"
+        },
+        {
+          "id": "ronin",
+          "label": "Broken katana",
+          "image": "../../../docs/clips/a24-swords/named-ronin.png",
+          "text": "broken blade fine steel katana, temper line"
+        },
+        {
+          "id": "estoc-fine",
+          "label": "Duelist's estoc",
+          "image": "../../../docs/clips/a24-swords/named-estoc-fine.png",
+          "text": "masterwork steel estoc, engraved (script), gem in the pommel"
+        },
+        {
+          "id": "flame-flamberge",
+          "label": "Burning flamberge",
+          "image": "../../../docs/clips/a24-swords/named-flame-flamberge.png",
+          "text": "legendary steel flamberge, gold inlay (flames), fire touch"
+        }
+      ]
+    },
+    {
+      "id": "r24-swords-bodies",
+      "kind": "board",
+      "rarity": "uncommon",
+      "title": "On other builds",
+      "text": "Six swords on other builds. The hold follows the build.",
+      "why": "A long beard would hide a blade under it, so the sword is drawn over the body then.",
+      "pick": [
+        "brute-great",
+        "old-katana"
+      ],
+      "items": [
+        {
+          "id": "brute-great",
+          "label": "Brute with a greatsword",
+          "image": "../../../docs/clips/a24-swords/bodies-brute-great.png",
+          "text": "fine steel greatsword"
+        },
+        {
+          "id": "fem-rapier",
+          "label": "Rapier, feminine build",
+          "image": "../../../docs/clips/a24-swords/bodies-fem-rapier.png",
+          "text": "masterwork steel rapier"
+        },
+        {
+          "id": "old-katana",
+          "label": "Old build with a katana",
+          "image": "../../../docs/clips/a24-swords/bodies-old-katana.png",
+          "text": "masterwork steel katana, temper line"
+        },
+        {
+          "id": "young-practice",
+          "label": "Young build, practice sword",
+          "image": "../../../docs/clips/a24-swords/bodies-young-practice.png",
+          "text": "plain wood wooden practice sword"
+        },
+        {
+          "id": "fat-falchion",
+          "label": "Fat build, falchion",
+          "image": "../../../docs/clips/a24-swords/bodies-fat-falchion.png",
+          "text": "fine iron falchion"
+        },
+        {
+          "id": "skinny-sabre",
+          "label": "Skinny build, sabre",
+          "image": "../../../docs/clips/a24-swords/bodies-skinny-sabre.png",
+          "text": "fine steel sabre"
+        }
+      ]
+    }
+  ]
+}
