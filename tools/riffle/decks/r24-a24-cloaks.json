@@ -1,0 +1,1076 @@
+{
+ "title": "Back slot: cloaks and more",
+ "topic": "art",
+ "stack": "r24-assets",
+ "order": 24,
+ "cards": [
+  {
+   "id": "cloaks-capes",
+   "kind": "board",
+   "rarity": "rare",
+   "title": "Capes, plain to royal",
+   "text": "Eight capes. Each step changes length, width, hem or collar, not colour.",
+   "why": "Lifted from the Paladin, Dame and Old Guard capes: a fan behind the shoulders that lags behind turns. A rag square, short, half, pointed, long, pinned to the shoulders, royal with ermine. Each picture: alone, worn, game size.",
+   "pick": [
+    "cape",
+    "war-cape",
+    "royal-cape",
+    "half-cape"
+   ],
+   "items": [
+    {
+     "id": "rag-cape",
+     "label": "Rag cape",
+     "image": "../../../docs/clips/a24-cloaks/capes/rag-cape.png"
+    },
+    {
+     "id": "short-cape",
+     "label": "Short cape",
+     "image": "../../../docs/clips/a24-cloaks/capes/short-cape.png"
+    },
+    {
+     "id": "half-cape",
+     "label": "Half-cape",
+     "image": "../../../docs/clips/a24-cloaks/capes/half-cape.png"
+    },
+    {
+     "id": "cape",
+     "label": "Cape",
+     "image": "../../../docs/clips/a24-cloaks/capes/cape.png"
+    },
+    {
+     "id": "pointed-cape",
+     "label": "Pointed cape",
+     "image": "../../../docs/clips/a24-cloaks/capes/pointed-cape.png"
+    },
+    {
+     "id": "long-cape",
+     "label": "Long cape",
+     "image": "../../../docs/clips/a24-cloaks/capes/long-cape.png"
+    },
+    {
+     "id": "war-cape",
+     "label": "Pinned war cape",
+     "image": "../../../docs/clips/a24-cloaks/capes/war-cape.png"
+    },
+    {
+     "id": "royal-cape",
+     "label": "Royal cape",
+     "image": "../../../docs/clips/a24-cloaks/capes/royal-cape.png"
+    }
+   ]
+  },
+  {
+   "id": "cloaks-cloaks",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Cloaks and hoods",
+   "text": "Cloth over the shoulders too, most with a hood worn down or up.",
+   "why": "A cloak covers the shoulders and hangs behind; the hood lies on the back or goes over the head with the face in its opening. The deep cowl puts the face in shadow. Poncho, ranger with leaf-cut edges, pilgrim, high collar.",
+   "pick": [
+    "hooded-cloak-up",
+    "cowl",
+    "ranger-cloak",
+    "mage-cloak"
+   ],
+   "items": [
+    {
+     "id": "poncho",
+     "label": "Poncho",
+     "image": "../../../docs/clips/a24-cloaks/cloaks/poncho.png"
+    },
+    {
+     "id": "travel-cloak",
+     "label": "Travel cloak",
+     "image": "../../../docs/clips/a24-cloaks/cloaks/travel-cloak.png"
+    },
+    {
+     "id": "hooded-cloak",
+     "label": "Hooded cloak",
+     "image": "../../../docs/clips/a24-cloaks/cloaks/hooded-cloak.png"
+    },
+    {
+     "id": "cowl",
+     "label": "Deep cowl",
+     "image": "../../../docs/clips/a24-cloaks/cloaks/cowl.png"
+    },
+    {
+     "id": "ranger-cloak",
+     "label": "Ranger cloak",
+     "image": "../../../docs/clips/a24-cloaks/cloaks/ranger-cloak.png"
+    },
+    {
+     "id": "pilgrim-cloak",
+     "label": "Pilgrim cloak",
+     "image": "../../../docs/clips/a24-cloaks/cloaks/pilgrim-cloak.png"
+    },
+    {
+     "id": "mage-cloak",
+     "label": "High-collared cloak",
+     "image": "../../../docs/clips/a24-cloaks/cloaks/mage-cloak.png"
+    },
+    {
+     "id": "hooded-cloak-up",
+     "label": "Hooded cloak, hood up",
+     "image": "../../../docs/clips/a24-cloaks/cloaks/hooded-cloak-up.png"
+    },
+    {
+     "id": "travel-cloak-up",
+     "label": "Travel cloak, hood up",
+     "image": "../../../docs/clips/a24-cloaks/cloaks/travel-cloak-up.png"
+    }
+   ]
+  },
+  {
+   "id": "cloaks-mantles",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Mantles and shawls",
+   "text": "Short pieces that sit on the shoulders only.",
+   "why": "No long drape behind: they change the shoulder outline. Capelet, leaf-cut mantle, fringed shawl, fur collar, mail and scale mantles, a priest's stole.",
+   "pick": [
+    "dagged-mantle",
+    "shawl",
+    "mail-mantle"
+   ],
+   "items": [
+    {
+     "id": "capelet",
+     "label": "Capelet",
+     "image": "../../../docs/clips/a24-cloaks/mantles/capelet.png"
+    },
+    {
+     "id": "dagged-mantle",
+     "label": "Dagged mantle",
+     "image": "../../../docs/clips/a24-cloaks/mantles/dagged-mantle.png"
+    },
+    {
+     "id": "shawl",
+     "label": "Shawl",
+     "image": "../../../docs/clips/a24-cloaks/mantles/shawl.png"
+    },
+    {
+     "id": "tippet",
+     "label": "Fur collar",
+     "image": "../../../docs/clips/a24-cloaks/mantles/tippet.png"
+    },
+    {
+     "id": "mail-mantle",
+     "label": "Mail mantle",
+     "image": "../../../docs/clips/a24-cloaks/mantles/mail-mantle.png"
+    },
+    {
+     "id": "scale-mantle",
+     "label": "Scale mantle",
+     "image": "../../../docs/clips/a24-cloaks/mantles/scale-mantle.png"
+    },
+    {
+     "id": "stole",
+     "label": "Stole",
+     "image": "../../../docs/clips/a24-cloaks/mantles/stole.png"
+    }
+   ]
+  },
+  {
+   "id": "cloaks-pelts",
+   "kind": "board",
+   "rarity": "rare",
+   "title": "Pelts and beast heads",
+   "text": "Hides over the shoulders, paws at the sides, the head worn up or down the back.",
+   "why": "Lifted from the Bearskin: tufted hide edge, forepaws with claws, the beast's head as a helm. Scraps, sheepskin, plain hide, then wolf, bear, lion, stag, boar, ram, dire wolf, and a fox stole.",
+   "pick": [
+    "bear-pelt",
+    "lion-pelt",
+    "stag-pelt",
+    "fox-stole"
+   ],
+   "items": [
+    {
+     "id": "scrap-pelt",
+     "label": "Scrap pelt",
+     "image": "../../../docs/clips/a24-cloaks/pelts/scrap-pelt.png"
+    },
+    {
+     "id": "sheepskin",
+     "label": "Sheepskin",
+     "image": "../../../docs/clips/a24-cloaks/pelts/sheepskin.png"
+    },
+    {
+     "id": "hide",
+     "label": "Plain hide",
+     "image": "../../../docs/clips/a24-cloaks/pelts/hide.png"
+    },
+    {
+     "id": "wolf-pelt",
+     "label": "Wolf pelt",
+     "image": "../../../docs/clips/a24-cloaks/pelts/wolf-pelt.png"
+    },
+    {
+     "id": "bear-pelt",
+     "label": "Bear pelt",
+     "image": "../../../docs/clips/a24-cloaks/pelts/bear-pelt.png"
+    },
+    {
+     "id": "lion-pelt",
+     "label": "Lion pelt",
+     "image": "../../../docs/clips/a24-cloaks/pelts/lion-pelt.png"
+    },
+    {
+     "id": "stag-pelt",
+     "label": "Stag pelt",
+     "image": "../../../docs/clips/a24-cloaks/pelts/stag-pelt.png"
+    },
+    {
+     "id": "boar-pelt",
+     "label": "Boar pelt",
+     "image": "../../../docs/clips/a24-cloaks/pelts/boar-pelt.png"
+    },
+    {
+     "id": "ram-pelt",
+     "label": "Ram pelt",
+     "image": "../../../docs/clips/a24-cloaks/pelts/ram-pelt.png"
+    },
+    {
+     "id": "dire-pelt",
+     "label": "Dire wolf pelt",
+     "image": "../../../docs/clips/a24-cloaks/pelts/dire-pelt.png"
+    },
+    {
+     "id": "fox-stole",
+     "label": "Fox stole",
+     "image": "../../../docs/clips/a24-cloaks/pelts/fox-stole.png"
+    },
+    {
+     "id": "wolf-pelt-down",
+     "label": "Wolf pelt, head down the back",
+     "image": "../../../docs/clips/a24-cloaks/pelts/wolf-pelt-down.png"
+    },
+    {
+     "id": "bear-pelt-down",
+     "label": "Bear pelt, head down the back",
+     "image": "../../../docs/clips/a24-cloaks/pelts/bear-pelt-down.png"
+    }
+   ]
+  },
+  {
+   "id": "cloaks-feathers",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Feathered cloaks",
+   "text": "A feather fringe, a full feather cloak, a raven cloak with a feather collar.",
+   "why": "Feathers are rows laid along the hem, each pointing out over the edge, so the cloak still reads as one cloth. The last one has the ember touch on the hem.",
+   "pick": [
+    "feather-trim-cape",
+    "raven-cloak"
+   ],
+   "items": [
+    {
+     "id": "feather-trim-cape",
+     "label": "Feather-fringed cape",
+     "image": "../../../docs/clips/a24-cloaks/feathers/feather-trim-cape.png"
+    },
+    {
+     "id": "feather-cloak",
+     "label": "Feather cloak",
+     "image": "../../../docs/clips/a24-cloaks/feathers/feather-cloak.png"
+    },
+    {
+     "id": "raven-cloak",
+     "label": "Raven cloak",
+     "image": "../../../docs/clips/a24-cloaks/feathers/raven-cloak.png"
+    },
+    {
+     "id": "phoenix-cloak",
+     "label": "Feather cloak, ember touch",
+     "image": "../../../docs/clips/a24-cloaks/feathers/phoenix-cloak.png"
+    }
+   ]
+  },
+  {
+   "id": "cloaks-scarves",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Scarves",
+   "text": "A wrap round the neck and tails trailing back over the shoulder.",
+   "why": "Knitted with stripes and a fringe, a long silk one, a tattered one, and a face scarf pulled up over the mouth. The tails sway with the cape part.",
+   "pick": [
+    "face-scarf",
+    "scarf"
+   ],
+   "items": [
+    {
+     "id": "scarf",
+     "label": "Knitted scarf",
+     "image": "../../../docs/clips/a24-cloaks/scarves/scarf.png"
+    },
+    {
+     "id": "long-scarf",
+     "label": "Long silk scarf",
+     "image": "../../../docs/clips/a24-cloaks/scarves/long-scarf.png"
+    },
+    {
+     "id": "tattered-scarf",
+     "label": "Tattered scarf",
+     "image": "../../../docs/clips/a24-cloaks/scarves/tattered-scarf.png"
+    },
+    {
+     "id": "face-scarf",
+     "label": "Face scarf",
+     "image": "../../../docs/clips/a24-cloaks/scarves/face-scarf.png"
+    }
+   ]
+  },
+  {
+   "id": "cloaks-quivers",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Quivers",
+   "text": "From a tied bundle of arrows to a fine quiver, bolts and javelins.",
+   "why": "Lifted from the Archer's quiver: slung across the back, mouth by the right shoulder, a strap over the left. Each step changes the tube and what sticks out of it.",
+   "pick": [
+    "quiver",
+    "fine-quiver",
+    "javelin-quiver"
+   ],
+   "items": [
+    {
+     "id": "arrow-bundle",
+     "label": "Arrow bundle",
+     "image": "../../../docs/clips/a24-cloaks/quivers/arrow-bundle.png"
+    },
+    {
+     "id": "sack-quiver",
+     "label": "Sack quiver",
+     "image": "../../../docs/clips/a24-cloaks/quivers/sack-quiver.png"
+    },
+    {
+     "id": "quiver",
+     "label": "Quiver",
+     "image": "../../../docs/clips/a24-cloaks/quivers/quiver.png"
+    },
+    {
+     "id": "fine-quiver",
+     "label": "Fine quiver",
+     "image": "../../../docs/clips/a24-cloaks/quivers/fine-quiver.png"
+    },
+    {
+     "id": "bolt-case",
+     "label": "Bolt case",
+     "image": "../../../docs/clips/a24-cloaks/quivers/bolt-case.png"
+    },
+    {
+     "id": "javelin-quiver",
+     "label": "Javelin quiver",
+     "image": "../../../docs/clips/a24-cloaks/quivers/javelin-quiver.png"
+    }
+   ]
+  },
+  {
+   "id": "cloaks-scabbards",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "On the back: blades,.",
+   "text": "Sheathed blades with the hilt over the shoulder, an axe, a round shield.",
+   "why": "The sheath lies across the back, the hilt sits on the right shoulder where you can see it. Short, long, great, curved, two crossed, an axe, a round shield slung on the back.",
+   "pick": [
+    "greatsword-back",
+    "twin-swords-back",
+    "shield-back"
+   ],
+   "items": [
+    {
+     "id": "short-sword-back",
+     "label": "Short sword on the back",
+     "image": "../../../docs/clips/a24-cloaks/scabbards/short-sword-back.png"
+    },
+    {
+     "id": "longsword-back",
+     "label": "Longsword on the back",
+     "image": "../../../docs/clips/a24-cloaks/scabbards/longsword-back.png"
+    },
+    {
+     "id": "greatsword-back",
+     "label": "Greatsword on the back",
+     "image": "../../../docs/clips/a24-cloaks/scabbards/greatsword-back.png"
+    },
+    {
+     "id": "katana-back",
+     "label": "Curved blade on the back",
+     "image": "../../../docs/clips/a24-cloaks/scabbards/katana-back.png"
+    },
+    {
+     "id": "twin-swords-back",
+     "label": "Twin swords on the back",
+     "image": "../../../docs/clips/a24-cloaks/scabbards/twin-swords-back.png"
+    },
+    {
+     "id": "axe-back",
+     "label": "Axe on the back",
+     "image": "../../../docs/clips/a24-cloaks/scabbards/axe-back.png"
+    },
+    {
+     "id": "shield-back",
+     "label": "Round shield on the back",
+     "image": "../../../docs/clips/a24-cloaks/scabbards/shield-back.png"
+    }
+   ]
+  },
+  {
+   "id": "cloaks-packs",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Packs and bundles",
+   "text": "What a traveller carries: from a bindle to an adventurer's pack.",
+   "why": "Bindle on a stick, a sack over the shoulder, satchel, rucksack, rucksack with bedroll, a big pack with pan and lantern, a firewood frame, a herb basket. Straps show on the shoulders.",
+   "pick": [
+    "bindle",
+    "adventurer-pack",
+    "basket"
+   ],
+   "items": [
+    {
+     "id": "bindle",
+     "label": "Bindle",
+     "image": "../../../docs/clips/a24-cloaks/packs/bindle.png"
+    },
+    {
+     "id": "sack",
+     "label": "Sack over the shoulder",
+     "image": "../../../docs/clips/a24-cloaks/packs/sack.png"
+    },
+    {
+     "id": "satchel",
+     "label": "Satchel",
+     "image": "../../../docs/clips/a24-cloaks/packs/satchel.png"
+    },
+    {
+     "id": "rucksack",
+     "label": "Rucksack",
+     "image": "../../../docs/clips/a24-cloaks/packs/rucksack.png"
+    },
+    {
+     "id": "bedroll-pack",
+     "label": "Pack with bedroll",
+     "image": "../../../docs/clips/a24-cloaks/packs/bedroll-pack.png"
+    },
+    {
+     "id": "adventurer-pack",
+     "label": "Adventurer's pack",
+     "image": "../../../docs/clips/a24-cloaks/packs/adventurer-pack.png"
+    },
+    {
+     "id": "frame-pack",
+     "label": "Firewood frame",
+     "image": "../../../docs/clips/a24-cloaks/packs/frame-pack.png"
+    },
+    {
+     "id": "basket",
+     "label": "Back basket",
+     "image": "../../../docs/clips/a24-cloaks/packs/basket.png"
+    }
+   ]
+  },
+  {
+   "id": "cloaks-banners",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Back banners",
+   "text": "A pole behind the shoulder with a flag.",
+   "why": "Pennant, swallowtail, square banner with an emblem, two pennants, a standard. Drawn flat so the flag reads from above, the way the quiver is drawn lying back.",
+   "pick": [
+    "swallowtail",
+    "standard"
+   ],
+   "items": [
+    {
+     "id": "pennant",
+     "label": "Back pennant",
+     "image": "../../../docs/clips/a24-cloaks/banners/pennant.png"
+    },
+    {
+     "id": "swallowtail",
+     "label": "Swallowtail flag",
+     "image": "../../../docs/clips/a24-cloaks/banners/swallowtail.png"
+    },
+    {
+     "id": "square-banner",
+     "label": "Square banner",
+     "image": "../../../docs/clips/a24-cloaks/banners/square-banner.png"
+    },
+    {
+     "id": "twin-pennants",
+     "label": "Twin pennants",
+     "image": "../../../docs/clips/a24-cloaks/banners/twin-pennants.png"
+    },
+    {
+     "id": "standard",
+     "label": "Standard",
+     "image": "../../../docs/clips/a24-cloaks/banners/standard.png"
+    }
+   ]
+  },
+  {
+   "id": "cloaks-wings",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Wings as gear",
+   "text": "Feathered, bat, bone, brass and fairy wings from the upper back.",
+   "why": "One moulded wing a side, swept back, feathers along the trailing edge. Rare or legendary pieces. They sway with the cape part.",
+   "pick": [
+    "feather-wings",
+    "bat-wings",
+    "brass-wings"
+   ],
+   "items": [
+    {
+     "id": "small-wings",
+     "label": "Small wings",
+     "image": "../../../docs/clips/a24-cloaks/wings/small-wings.png"
+    },
+    {
+     "id": "feather-wings",
+     "label": "Feathered wings",
+     "image": "../../../docs/clips/a24-cloaks/wings/feather-wings.png"
+    },
+    {
+     "id": "great-wings",
+     "label": "Great wings",
+     "image": "../../../docs/clips/a24-cloaks/wings/great-wings.png"
+    },
+    {
+     "id": "bat-wings",
+     "label": "Bat wings",
+     "image": "../../../docs/clips/a24-cloaks/wings/bat-wings.png"
+    },
+    {
+     "id": "bone-wings",
+     "label": "Bone wings",
+     "image": "../../../docs/clips/a24-cloaks/wings/bone-wings.png"
+    },
+    {
+     "id": "brass-wings",
+     "label": "Brass wings",
+     "image": "../../../docs/clips/a24-cloaks/wings/brass-wings.png"
+    },
+    {
+     "id": "fairy-wings",
+     "label": "Fairy wings",
+     "image": "../../../docs/clips/a24-cloaks/wings/fairy-wings.png"
+    }
+   ]
+  },
+  {
+   "id": "cloaks-condition",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Wear and tear",
+   "text": "One cape clean, frayed, torn, patched, burnt; a cloak torn and burnt.",
+   "why": "Condition bites into the hem, so it changes the outline you see from above: fine teeth, tatters, a charred ragged edge with embers. Works on any cloth piece.",
+   "pick": [
+    "cape-condition-torn",
+    "cape-condition-burnt"
+   ],
+   "items": [
+    {
+     "id": "cape-condition-clean",
+     "label": "Cape, clean",
+     "image": "../../../docs/clips/a24-cloaks/condition/cape-condition-clean.png"
+    },
+    {
+     "id": "cape-condition-frayed",
+     "label": "Cape, frayed",
+     "image": "../../../docs/clips/a24-cloaks/condition/cape-condition-frayed.png"
+    },
+    {
+     "id": "cape-condition-torn",
+     "label": "Cape, torn",
+     "image": "../../../docs/clips/a24-cloaks/condition/cape-condition-torn.png"
+    },
+    {
+     "id": "cape-condition-patched",
+     "label": "Cape, patched",
+     "image": "../../../docs/clips/a24-cloaks/condition/cape-condition-patched.png"
+    },
+    {
+     "id": "cape-condition-burnt",
+     "label": "Cape, burnt hem",
+     "image": "../../../docs/clips/a24-cloaks/condition/cape-condition-burnt.png"
+    },
+    {
+     "id": "hooded-cloak-condition-torn",
+     "label": "Hooded cloak, torn",
+     "image": "../../../docs/clips/a24-cloaks/condition/hooded-cloak-condition-torn.png"
+    },
+    {
+     "id": "hooded-cloak-condition-burnt",
+     "label": "Hooded cloak, burnt hem",
+     "image": "../../../docs/clips/a24-cloaks/condition/hooded-cloak-condition-burnt.png"
+    }
+   ]
+  },
+  {
+   "id": "cloaks-material",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Materials",
+   "text": "One cape in ten materials, all in the same red so only the material changes.",
+   "why": "A material is its hem and surface: sackcloth frays, fur tufts, mail and scale edges, feather points, silk sheen. Colour is yours. Wool, linen, velvet and silk are close: say if they should differ more.",
+   "pick": [
+    "cape-material-fur",
+    "cape-material-mail",
+    "cape-material-feather"
+   ],
+   "items": [
+    {
+     "id": "cape-material-sack",
+     "label": "Cape in sackcloth",
+     "image": "../../../docs/clips/a24-cloaks/material/cape-material-sack.png"
+    },
+    {
+     "id": "cape-material-wool",
+     "label": "Cape in wool",
+     "image": "../../../docs/clips/a24-cloaks/material/cape-material-wool.png"
+    },
+    {
+     "id": "cape-material-linen",
+     "label": "Cape in linen",
+     "image": "../../../docs/clips/a24-cloaks/material/cape-material-linen.png"
+    },
+    {
+     "id": "cape-material-leather",
+     "label": "Cape in leather",
+     "image": "../../../docs/clips/a24-cloaks/material/cape-material-leather.png"
+    },
+    {
+     "id": "cape-material-fur",
+     "label": "Cape in fur",
+     "image": "../../../docs/clips/a24-cloaks/material/cape-material-fur.png"
+    },
+    {
+     "id": "cape-material-silk",
+     "label": "Cape in silk",
+     "image": "../../../docs/clips/a24-cloaks/material/cape-material-silk.png"
+    },
+    {
+     "id": "cape-material-velvet",
+     "label": "Cape in velvet",
+     "image": "../../../docs/clips/a24-cloaks/material/cape-material-velvet.png"
+    },
+    {
+     "id": "cape-material-mail",
+     "label": "Cape in mail",
+     "image": "../../../docs/clips/a24-cloaks/material/cape-material-mail.png"
+    },
+    {
+     "id": "cape-material-scale",
+     "label": "Cape in scale",
+     "image": "../../../docs/clips/a24-cloaks/material/cape-material-scale.png"
+    },
+    {
+     "id": "cape-material-feather",
+     "label": "Cape in feathers",
+     "image": "../../../docs/clips/a24-cloaks/material/cape-material-feather.png"
+    }
+   ]
+  },
+  {
+   "id": "cloaks-decor",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Trims, bands, emblems,.",
+   "text": "Edges, embroidered bands, a mark on the back, clasps on the shoulders.",
+   "why": "Trims: cloth band, gold, fur, tassels, feathers. Bands: dots, zigzag, chevrons, diamonds, crosses, stars, leaves. Emblems show above the head on long capes. Clasps sit where the shoulder is in view.",
+   "pick": [
+    "long-cape-trim-gold",
+    "long-cape-emblem-sun",
+    "war-cape-clasp-gem"
+   ],
+   "items": [
+    {
+     "id": "long-cape-trim-band",
+     "label": "Long cape, cloth band",
+     "image": "../../../docs/clips/a24-cloaks/decor/long-cape-trim-band.png"
+    },
+    {
+     "id": "long-cape-trim-gold",
+     "label": "Long cape, gold edge",
+     "image": "../../../docs/clips/a24-cloaks/decor/long-cape-trim-gold.png"
+    },
+    {
+     "id": "long-cape-trim-fur",
+     "label": "Long cape, fur edge",
+     "image": "../../../docs/clips/a24-cloaks/decor/long-cape-trim-fur.png"
+    },
+    {
+     "id": "long-cape-trim-tassels",
+     "label": "Long cape, tassels",
+     "image": "../../../docs/clips/a24-cloaks/decor/long-cape-trim-tassels.png"
+    },
+    {
+     "id": "long-cape-trim-feathers",
+     "label": "Long cape, feather fringe",
+     "image": "../../../docs/clips/a24-cloaks/decor/long-cape-trim-feathers.png"
+    },
+    {
+     "id": "long-cape-pattern-dots",
+     "label": "Long cape, dots band",
+     "image": "../../../docs/clips/a24-cloaks/decor/long-cape-pattern-dots.png"
+    },
+    {
+     "id": "long-cape-pattern-zigzag",
+     "label": "Long cape, zigzag band",
+     "image": "../../../docs/clips/a24-cloaks/decor/long-cape-pattern-zigzag.png"
+    },
+    {
+     "id": "long-cape-pattern-chevron",
+     "label": "Long cape, chevrons band",
+     "image": "../../../docs/clips/a24-cloaks/decor/long-cape-pattern-chevron.png"
+    },
+    {
+     "id": "long-cape-pattern-diamonds",
+     "label": "Long cape, diamonds band",
+     "image": "../../../docs/clips/a24-cloaks/decor/long-cape-pattern-diamonds.png"
+    },
+    {
+     "id": "long-cape-pattern-crosses",
+     "label": "Long cape, crosses band",
+     "image": "../../../docs/clips/a24-cloaks/decor/long-cape-pattern-crosses.png"
+    },
+    {
+     "id": "long-cape-pattern-stars",
+     "label": "Long cape, stars band",
+     "image": "../../../docs/clips/a24-cloaks/decor/long-cape-pattern-stars.png"
+    },
+    {
+     "id": "long-cape-pattern-leaves",
+     "label": "Long cape, leaves band",
+     "image": "../../../docs/clips/a24-cloaks/decor/long-cape-pattern-leaves.png"
+    },
+    {
+     "id": "long-cape-emblem-sun",
+     "label": "Long cape, sun on the back",
+     "image": "../../../docs/clips/a24-cloaks/decor/long-cape-emblem-sun.png"
+    },
+    {
+     "id": "long-cape-emblem-moon",
+     "label": "Long cape, moon on the back",
+     "image": "../../../docs/clips/a24-cloaks/decor/long-cape-emblem-moon.png"
+    },
+    {
+     "id": "long-cape-emblem-star",
+     "label": "Long cape, star on the back",
+     "image": "../../../docs/clips/a24-cloaks/decor/long-cape-emblem-star.png"
+    },
+    {
+     "id": "long-cape-emblem-cross",
+     "label": "Long cape, cross on the back",
+     "image": "../../../docs/clips/a24-cloaks/decor/long-cape-emblem-cross.png"
+    },
+    {
+     "id": "long-cape-emblem-skull",
+     "label": "Long cape, skull on the back",
+     "image": "../../../docs/clips/a24-cloaks/decor/long-cape-emblem-skull.png"
+    },
+    {
+     "id": "long-cape-emblem-tree",
+     "label": "Long cape, tree on the back",
+     "image": "../../../docs/clips/a24-cloaks/decor/long-cape-emblem-tree.png"
+    },
+    {
+     "id": "long-cape-emblem-eye",
+     "label": "Long cape, eye on the back",
+     "image": "../../../docs/clips/a24-cloaks/decor/long-cape-emblem-eye.png"
+    },
+    {
+     "id": "long-cape-emblem-crown",
+     "label": "Long cape, crown on the back",
+     "image": "../../../docs/clips/a24-cloaks/decor/long-cape-emblem-crown.png"
+    },
+    {
+     "id": "long-cape-emblem-shell",
+     "label": "Long cape, shell on the back",
+     "image": "../../../docs/clips/a24-cloaks/decor/long-cape-emblem-shell.png"
+    },
+    {
+     "id": "long-cape-emblem-wolf",
+     "label": "Long cape, wolf on the back",
+     "image": "../../../docs/clips/a24-cloaks/decor/long-cape-emblem-wolf.png"
+    },
+    {
+     "id": "long-cape-emblem-flame",
+     "label": "Long cape, flame on the back",
+     "image": "../../../docs/clips/a24-cloaks/decor/long-cape-emblem-flame.png"
+    },
+    {
+     "id": "war-cape-clasp-knot",
+     "label": "Pinned war cape, cord knot",
+     "image": "../../../docs/clips/a24-cloaks/decor/war-cape-clasp-knot.png"
+    },
+    {
+     "id": "war-cape-clasp-toggle",
+     "label": "Pinned war cape, wooden toggle",
+     "image": "../../../docs/clips/a24-cloaks/decor/war-cape-clasp-toggle.png"
+    },
+    {
+     "id": "war-cape-clasp-ring",
+     "label": "Pinned war cape, ring brooch",
+     "image": "../../../docs/clips/a24-cloaks/decor/war-cape-clasp-ring.png"
+    },
+    {
+     "id": "war-cape-clasp-gem",
+     "label": "Pinned war cape, jewelled brooch",
+     "image": "../../../docs/clips/a24-cloaks/decor/war-cape-clasp-gem.png"
+    },
+    {
+     "id": "war-cape-clasp-skull",
+     "label": "Pinned war cape, skull clasp",
+     "image": "../../../docs/clips/a24-cloaks/decor/war-cape-clasp-skull.png"
+    },
+    {
+     "id": "war-cape-clasp-chain",
+     "label": "Pinned war cape, twin brooches",
+     "image": "../../../docs/clips/a24-cloaks/decor/war-cape-clasp-chain.png"
+    }
+   ]
+  },
+  {
+   "id": "cloaks-touch",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "School touches on the hem",
+   "text": "Embers, icicles, drips, sparks, leaves, wisps, holy rays, poison.",
+   "why": "Your rule: a school shows as an effect, never a recolour. Same teal cape each time, only the hem effect changes.",
+   "pick": [
+    "long-cape-touch-ember",
+    "long-cape-touch-frost"
+   ],
+   "items": [
+    {
+     "id": "long-cape-touch-ember",
+     "label": "Long cape, embers on the hem",
+     "image": "../../../docs/clips/a24-cloaks/touch/long-cape-touch-ember.png"
+    },
+    {
+     "id": "long-cape-touch-frost",
+     "label": "Long cape, icicles on the hem",
+     "image": "../../../docs/clips/a24-cloaks/touch/long-cape-touch-frost.png"
+    },
+    {
+     "id": "long-cape-touch-drip",
+     "label": "Long cape, drips on the hem",
+     "image": "../../../docs/clips/a24-cloaks/touch/long-cape-touch-drip.png"
+    },
+    {
+     "id": "long-cape-touch-spark",
+     "label": "Long cape, sparks on the hem",
+     "image": "../../../docs/clips/a24-cloaks/touch/long-cape-touch-spark.png"
+    },
+    {
+     "id": "long-cape-touch-leaf",
+     "label": "Long cape, leaves on the hem",
+     "image": "../../../docs/clips/a24-cloaks/touch/long-cape-touch-leaf.png"
+    },
+    {
+     "id": "long-cape-touch-shadow",
+     "label": "Long cape, shadow wisps on the hem",
+     "image": "../../../docs/clips/a24-cloaks/touch/long-cape-touch-shadow.png"
+    },
+    {
+     "id": "long-cape-touch-holy",
+     "label": "Long cape, holy light on the hem",
+     "image": "../../../docs/clips/a24-cloaks/touch/long-cape-touch-holy.png"
+    },
+    {
+     "id": "long-cape-touch-poison",
+     "label": "Long cape, poison drips on the hem",
+     "image": "../../../docs/clips/a24-cloaks/touch/long-cape-touch-poison.png"
+    }
+   ]
+  },
+  {
+   "id": "cloaks-bodies",
+   "kind": "board",
+   "rarity": "common",
+   "title": "On every build",
+   "text": "A cape, hooded cloak, bear pelt and pack on the six other builds.",
+   "why": "Pieces stretch to each build's shoulders and keep the hem inside the box. Check the fat and brute ones most.",
+   "pick": [],
+   "items": [
+    {
+     "id": "cape-skinny",
+     "label": "Cape on the skinny build",
+     "image": "../../../docs/clips/a24-cloaks/bodies/cape-skinny.png"
+    },
+    {
+     "id": "hooded-skinny",
+     "label": "Hooded cloak, hood up, skinny build",
+     "image": "../../../docs/clips/a24-cloaks/bodies/hooded-skinny.png"
+    },
+    {
+     "id": "bear-skinny",
+     "label": "Bear pelt on the skinny build",
+     "image": "../../../docs/clips/a24-cloaks/bodies/bear-skinny.png"
+    },
+    {
+     "id": "pack-skinny",
+     "label": "Pack with bedroll, skinny build",
+     "image": "../../../docs/clips/a24-cloaks/bodies/pack-skinny.png"
+    },
+    {
+     "id": "cape-fat",
+     "label": "Cape on the fat build",
+     "image": "../../../docs/clips/a24-cloaks/bodies/cape-fat.png"
+    },
+    {
+     "id": "hooded-fat",
+     "label": "Hooded cloak, hood up, fat build",
+     "image": "../../../docs/clips/a24-cloaks/bodies/hooded-fat.png"
+    },
+    {
+     "id": "bear-fat",
+     "label": "Bear pelt on the fat build",
+     "image": "../../../docs/clips/a24-cloaks/bodies/bear-fat.png"
+    },
+    {
+     "id": "pack-fat",
+     "label": "Pack with bedroll, fat build",
+     "image": "../../../docs/clips/a24-cloaks/bodies/pack-fat.png"
+    },
+    {
+     "id": "cape-brute",
+     "label": "Cape on the brute build",
+     "image": "../../../docs/clips/a24-cloaks/bodies/cape-brute.png"
+    },
+    {
+     "id": "hooded-brute",
+     "label": "Hooded cloak, hood up, brute build",
+     "image": "../../../docs/clips/a24-cloaks/bodies/hooded-brute.png"
+    },
+    {
+     "id": "bear-brute",
+     "label": "Bear pelt on the brute build",
+     "image": "../../../docs/clips/a24-cloaks/bodies/bear-brute.png"
+    },
+    {
+     "id": "pack-brute",
+     "label": "Pack with bedroll, brute build",
+     "image": "../../../docs/clips/a24-cloaks/bodies/pack-brute.png"
+    },
+    {
+     "id": "cape-feminine",
+     "label": "Cape on the feminine build",
+     "image": "../../../docs/clips/a24-cloaks/bodies/cape-feminine.png"
+    },
+    {
+     "id": "hooded-feminine",
+     "label": "Hooded cloak, hood up, feminine build",
+     "image": "../../../docs/clips/a24-cloaks/bodies/hooded-feminine.png"
+    },
+    {
+     "id": "bear-feminine",
+     "label": "Bear pelt on the feminine build",
+     "image": "../../../docs/clips/a24-cloaks/bodies/bear-feminine.png"
+    },
+    {
+     "id": "pack-feminine",
+     "label": "Pack with bedroll, feminine build",
+     "image": "../../../docs/clips/a24-cloaks/bodies/pack-feminine.png"
+    },
+    {
+     "id": "cape-old",
+     "label": "Cape on the old build",
+     "image": "../../../docs/clips/a24-cloaks/bodies/cape-old.png"
+    },
+    {
+     "id": "hooded-old",
+     "label": "Hooded cloak, hood up, old build",
+     "image": "../../../docs/clips/a24-cloaks/bodies/hooded-old.png"
+    },
+    {
+     "id": "bear-old",
+     "label": "Bear pelt on the old build",
+     "image": "../../../docs/clips/a24-cloaks/bodies/bear-old.png"
+    },
+    {
+     "id": "pack-old",
+     "label": "Pack with bedroll, old build",
+     "image": "../../../docs/clips/a24-cloaks/bodies/pack-old.png"
+    },
+    {
+     "id": "cape-young",
+     "label": "Cape on the young build",
+     "image": "../../../docs/clips/a24-cloaks/bodies/cape-young.png"
+    },
+    {
+     "id": "hooded-young",
+     "label": "Hooded cloak, hood up, young build",
+     "image": "../../../docs/clips/a24-cloaks/bodies/hooded-young.png"
+    },
+    {
+     "id": "bear-young",
+     "label": "Bear pelt on the young build",
+     "image": "../../../docs/clips/a24-cloaks/bodies/bear-young.png"
+    },
+    {
+     "id": "pack-young",
+     "label": "Pack with bedroll, young build",
+     "image": "../../../docs/clips/a24-cloaks/bodies/pack-young.png"
+    }
+   ]
+  },
+  {
+   "id": "cloaks-hair",
+   "kind": "board",
+   "rarity": "common",
+   "title": "With long hair",
+   "text": "Tails of hair over a cape, hoods over long hair, a bun under a pelt.",
+   "why": "Hair tails hang over the cape. Weak spots: an afro pokes out of the hood, a bun shows over a beast head.",
+   "pick": [],
+   "items": [
+    {
+     "id": "cape-ponytail",
+     "label": "cape, ponytail hair",
+     "image": "../../../docs/clips/a24-cloaks/hair/cape-ponytail.png"
+    },
+    {
+     "id": "hooded-cloak-long",
+     "label": "hooded cloak, long hair",
+     "image": "../../../docs/clips/a24-cloaks/hair/hooded-cloak-long.png"
+    },
+    {
+     "id": "hooded-cloak-afro",
+     "label": "hooded cloak, afro hair",
+     "image": "../../../docs/clips/a24-cloaks/hair/hooded-cloak-afro.png"
+    },
+    {
+     "id": "tippet-braids",
+     "label": "tippet, braids hair",
+     "image": "../../../docs/clips/a24-cloaks/hair/tippet-braids.png"
+    },
+    {
+     "id": "quiver-backbraid",
+     "label": "quiver, backbraid hair",
+     "image": "../../../docs/clips/a24-cloaks/hair/quiver-backbraid.png"
+    },
+    {
+     "id": "wolf-pelt-bun",
+     "label": "wolf pelt, bun hair",
+     "image": "../../../docs/clips/a24-cloaks/hair/wolf-pelt-bun.png"
+    }
+   ]
+  },
+  {
+   "id": "cloaks-report",
+   "kind": "report",
+   "rarity": "uncommon",
+   "title": "Back slot: what is built",
+   "text": "73 back pieces in 11 families, plus condition, material, trim, band, emblem, clasp, school touch.",
+   "why": "All drawn in code, any mix works. Nothing is in the game yet (no creator). Weak: materials of soft cloth look alike; afro and bun hair poke through hoods and pelts; feather cloaks are busy up close.",
+   "images": [
+    "../../../docs/clips/a24-cloaks/capes/royal-cape.png",
+    "../../../docs/clips/a24-cloaks/pelts/bear-pelt.png",
+    "../../../docs/clips/a24-cloaks/cloaks/hooded-cloak-up.png"
+   ]
+  }
+ ]
+}
