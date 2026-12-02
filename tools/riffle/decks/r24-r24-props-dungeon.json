@@ -1,0 +1,341 @@
+{
+ "title": "Dungeon props (round 24)",
+ "topic": "art",
+ "stack": "r24-art",
+ "priority": 2,
+ "cards": [
+  {
+   "id": "report",
+   "kind": "report",
+   "rarity": "epic",
+   "title": "Dungeon props: the pool",
+   "text": "24 built obstacles, art only, each shown in a real room at game size beside the heroes.",
+   "why": "Nothing is wired into the game. Long pieces (table, bookcase, rack, coffin, tomb, fallen pillar, broken wall) take two cells.",
+   "items": [
+    {
+     "id": "arena-pillar",
+     "label": "Pillar",
+     "image": "../../../docs/clips/r24-props-dungeon/arena/pillar.png"
+    },
+    {
+     "id": "arena-statue-king",
+     "label": "Statue",
+     "image": "../../../docs/clips/r24-props-dungeon/arena/statue-king.png"
+    },
+    {
+     "id": "arena-well",
+     "label": "Well",
+     "image": "../../../docs/clips/r24-props-dungeon/arena/well.png"
+    },
+    {
+     "id": "arena-pillar-cracked",
+     "label": "Cracked pillar",
+     "image": "../../../docs/clips/r24-props-dungeon/arena/pillar-cracked.png"
+    },
+    {
+     "id": "arena-pillar-broken",
+     "label": "Broken pillar",
+     "image": "../../../docs/clips/r24-props-dungeon/arena/pillar-broken.png"
+    },
+    {
+     "id": "arena-pillar-toppled",
+     "label": "Fallen pillar",
+     "image": "../../../docs/clips/r24-props-dungeon/arena/pillar-toppled.png"
+    },
+    {
+     "id": "arena-statue-headless",
+     "label": "Headless statue",
+     "image": "../../../docs/clips/r24-props-dungeon/arena/statue-headless.png"
+    },
+    {
+     "id": "arena-crates-stacked",
+     "label": "Stacked crates",
+     "image": "../../../docs/clips/r24-props-dungeon/arena/crates-stacked.png"
+    },
+    {
+     "id": "arena-barrels",
+     "label": "Barrels",
+     "image": "../../../docs/clips/r24-props-dungeon/arena/barrels.png"
+    },
+    {
+     "id": "arena-table",
+     "label": "Table",
+     "image": "../../../docs/clips/r24-props-dungeon/arena/table.png"
+    },
+    {
+     "id": "arena-bookcase-fallen",
+     "label": "Fallen bookcase",
+     "image": "../../../docs/clips/r24-props-dungeon/arena/bookcase-fallen.png"
+    },
+    {
+     "id": "arena-weapon-rack",
+     "label": "Weapon rack",
+     "image": "../../../docs/clips/r24-props-dungeon/arena/weapon-rack.png"
+    },
+    {
+     "id": "arena-coffin",
+     "label": "Coffin",
+     "image": "../../../docs/clips/r24-props-dungeon/arena/coffin.png"
+    },
+    {
+     "id": "arena-mine-cart",
+     "label": "Mine cart",
+     "image": "../../../docs/clips/r24-props-dungeon/arena/mine-cart.png"
+    },
+    {
+     "id": "arena-altar",
+     "label": "Altar",
+     "image": "../../../docs/clips/r24-props-dungeon/arena/altar.png"
+    },
+    {
+     "id": "arena-sarcophagus",
+     "label": "Sarcophagus",
+     "image": "../../../docs/clips/r24-props-dungeon/arena/sarcophagus.png"
+    },
+    {
+     "id": "arena-grave",
+     "label": "Grave",
+     "image": "../../../docs/clips/r24-props-dungeon/arena/grave.png"
+    },
+    {
+     "id": "arena-candelabra",
+     "label": "Candelabrum",
+     "image": "../../../docs/clips/r24-props-dungeon/arena/candelabra.png"
+    },
+    {
+     "id": "arena-anvil",
+     "label": "Anvil",
+     "image": "../../../docs/clips/r24-props-dungeon/arena/anvil.png"
+    },
+    {
+     "id": "arena-forge",
+     "label": "Forge",
+     "image": "../../../docs/clips/r24-props-dungeon/arena/forge.png"
+    },
+    {
+     "id": "arena-rubble",
+     "label": "Rubble",
+     "image": "../../../docs/clips/r24-props-dungeon/arena/rubble.png"
+    },
+    {
+     "id": "arena-wall-broken",
+     "label": "Broken wall",
+     "image": "../../../docs/clips/r24-props-dungeon/arena/wall-broken.png"
+    },
+    {
+     "id": "arena-bones",
+     "label": "Bone pile",
+     "image": "../../../docs/clips/r24-props-dungeon/arena/bones.png"
+    },
+    {
+     "id": "arena-hoard",
+     "label": "Treasure heap",
+     "image": "../../../docs/clips/r24-props-dungeon/arena/hoard.png"
+    }
+   ]
+  },
+  {
+   "id": "pillars-and-statues",
+   "kind": "board",
+   "rarity": "rare",
+   "title": "Pillars and statues",
+   "text": "Built obstacles, art only. Each one large, then at game size beside the archer and the kept crate, barrel.",
+   "why": "Drawn the kept props way: seen from straight above, lit from the top left, darker right side, part shadows only on what is under them. The game lays the round floor shadow.",
+   "pick": [
+    "statue-king",
+    "pillar-cracked"
+   ],
+   "items": [
+    {
+     "id": "pillar",
+     "label": "Pillar",
+     "image": "../../../docs/clips/r24-props-dungeon/pieces/pillar.png",
+     "text": "A whole fluted column on its cut-cornered plinth, seen from straight above: the shaft’s fluted top, its."
+    },
+    {
+     "id": "statue-king",
+     "label": "Statue",
+     "image": "../../../docs/clips/r24-props-dungeon/pieces/statue-king.png",
+     "text": "An old bronze king gone green on a cut-cornered plinth, seen from above like the heroes: crown, cloak, both."
+    },
+    {
+     "id": "pillar-cracked",
+     "label": "Cracked pillar",
+     "image": "../../../docs/clips/r24-props-dungeon/pieces/pillar-cracked.png",
+     "text": "The whole column with a bite knocked out of its rim and a crack running across its top; the chips lie on the."
+    },
+    {
+     "id": "pillar-broken",
+     "label": "Broken pillar",
+     "image": "../../../docs/clips/r24-props-dungeon/pieces/pillar-broken.png",
+     "text": "A column snapped off low: the stump’s jagged fresh break, a short shadow, and the broken pieces fallen."
+    },
+    {
+     "id": "pillar-toppled",
+     "label": "Fallen pillar",
+     "image": "../../../docs/clips/r24-props-dungeon/pieces/pillar-toppled.png",
+     "text": "A whole column lying on the floor, two cells long: its drums parted at the joints, the square capital at one."
+    },
+    {
+     "id": "statue-headless",
+     "label": "Headless statue",
+     "image": "../../../docs/clips/r24-props-dungeon/pieces/statue-headless.png",
+     "text": "The bronze king with his head broken off at the neck: the snapped neck on his shoulders, the crowned head."
+    }
+   ]
+  },
+  {
+   "id": "wood",
+   "kind": "board",
+   "rarity": "rare",
+   "title": "Wood",
+   "text": "Built obstacles, art only. Each one large, then at game size beside the archer and the kept crate, barrel.",
+   "why": "Drawn the kept props way: seen from straight above, lit from the top left, darker right side, part shadows only on what is under them. The game lays the round floor shadow.",
+   "pick": [
+    "barrels",
+    "table",
+    "bookcase-fallen"
+   ],
+   "items": [
+    {
+     "id": "crates-stacked",
+     "label": "Stacked crates",
+     "image": "../../../docs/clips/r24-props-dungeon/pieces/crates-stacked.png",
+     "text": "A big crate with a smaller one set on top of it, turned a little: the top crate’s shadow falls across the."
+    },
+    {
+     "id": "barrels",
+     "label": "Barrels",
+     "image": "../../../docs/clips/r24-props-dungeon/pieces/barrels.png",
+     "text": "Three barrels stood together, one of them open with water in it; their hoops and lids, each shading the one."
+    },
+    {
+     "id": "table",
+     "label": "Table",
+     "image": "../../../docs/clips/r24-props-dungeon/pieces/table.png",
+     "text": "A long plank table laid for a meal, seen from above: a plate of bread, a tankard, a knife, a candle burning."
+    },
+    {
+     "id": "bookcase-fallen",
+     "label": "Fallen bookcase",
+     "image": "../../../docs/clips/r24-props-dungeon/pieces/bookcase-fallen.png",
+     "text": "A tall bookcase toppled onto its back, shelves facing up: its dark frame and four bays of books, some slid."
+    },
+    {
+     "id": "weapon-rack",
+     "label": "Weapon rack",
+     "image": "../../../docs/clips/r24-props-dungeon/pieces/weapon-rack.png",
+     "text": "A wooden rack two cells long with arms laid across it: two swords, a spear, an axe and a mace, their blades."
+    },
+    {
+     "id": "mine-cart",
+     "label": "Mine cart",
+     "image": "../../../docs/clips/r24-props-dungeon/pieces/mine-cart.png",
+     "text": "An iron-banded ore cart heaped with rock and a few gold-flecked lumps, standing on a short run of rail and."
+    }
+   ]
+  },
+  {
+   "id": "graves-and-shrines",
+   "kind": "board",
+   "rarity": "rare",
+   "title": "Graves and shrines",
+   "text": "Built obstacles, art only. Each one large, then at game size beside the archer and the kept crate, barrel.",
+   "why": "Drawn the kept props way: seen from straight above, lit from the top left, darker right side, part shadows only on what is under them. The game lays the round floor shadow.",
+   "pick": [
+    "altar",
+    "bones",
+    "coffin"
+   ],
+   "items": [
+    {
+     "id": "coffin",
+     "label": "Coffin",
+     "image": "../../../docs/clips/r24-props-dungeon/pieces/coffin.png",
+     "text": "A plain wooden coffin, the old six-sided shape, its lid nailed down and banded with iron, a cross burnt into."
+    },
+    {
+     "id": "altar",
+     "label": "Altar",
+     "image": "../../../docs/clips/r24-props-dungeon/pieces/altar.png",
+     "text": "A stone altar block with a red cloth laid down its middle and over its front edge, a gold chalice, a candle."
+    },
+    {
+     "id": "sarcophagus",
+     "label": "Sarcophagus",
+     "image": "../../../docs/clips/r24-props-dungeon/pieces/sarcophagus.png",
+     "text": "A long stone tomb, its heavy lid carved with the dead king lying in state: crown, hands folded on his sword."
+    },
+    {
+     "id": "grave",
+     "label": "Grave",
+     "image": "../../../docs/clips/r24-props-dungeon/pieces/grave.png",
+     "text": "A flat stone grave slab with a cross cut in it, and the round-topped headstone standing at its head, leaning."
+    },
+    {
+     "id": "bones",
+     "label": "Bone pile",
+     "image": "../../../docs/clips/r24-props-dungeon/pieces/bones.png",
+     "text": "A heap of old bones: three skulls looking up out of it, long bones crossed through, ribs, all the one aged."
+    },
+    {
+     "id": "hoard",
+     "label": "Treasure heap",
+     "image": "../../../docs/clips/r24-props-dungeon/pieces/hoard.png",
+     "text": "A heap of gold coin spilling over the floor, a jewelled goblet and a crown sunk in it, a red gem and a few."
+    }
+   ]
+  },
+  {
+   "id": "stone-and-iron",
+   "kind": "board",
+   "rarity": "rare",
+   "title": "Stone and iron",
+   "text": "Built obstacles, art only. Each one large, then at game size beside the archer and the kept crate, barrel.",
+   "why": "Drawn the kept props way: seen from straight above, lit from the top left, darker right side, part shadows only on what is under them. The game lays the round floor shadow.",
+   "pick": [
+    "forge",
+    "anvil",
+    "rubble"
+   ],
+   "items": [
+    {
+     "id": "well",
+     "label": "Well",
+     "image": "../../../docs/clips/r24-props-dungeon/pieces/well.png",
+     "text": "A round well: a ring of cut stones, the dark shaft with water far down, a windlass across it with its rope."
+    },
+    {
+     "id": "candelabra",
+     "label": "Candelabrum",
+     "image": "../../../docs/clips/r24-props-dungeon/pieces/candelabra.png",
+     "text": "A tall iron candle stand seen from above: five arms curling out from its stem, a burning candle on each."
+    },
+    {
+     "id": "anvil",
+     "label": "Anvil",
+     "image": "../../../docs/clips/r24-props-dungeon/pieces/anvil.png",
+     "text": "A smith’s anvil on a sawn tree stump, seen from above: the horn pointing left, the flat face, a hammer left."
+    },
+    {
+     "id": "forge",
+     "label": "Forge",
+     "image": "../../../docs/clips/r24-props-dungeon/pieces/forge.png",
+     "text": "A square stone forge with a bed of glowing coals sunk in its top, the leather bellows at its side and tongs."
+    },
+    {
+     "id": "rubble",
+     "label": "Rubble",
+     "image": "../../../docs/clips/r24-props-dungeon/pieces/rubble.png",
+     "text": "A heap of fallen cut stone: squared blocks with their faces and edges, broken bricks and grit, the top ones."
+    },
+    {
+     "id": "wall-broken",
+     "label": "Broken wall",
+     "image": "../../../docs/clips/r24-props-dungeon/pieces/wall-broken.png",
+     "text": "A run of old wall knocked down to waist height, two cells long: two courses of cut stone, broken off at both."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1513 @@
+[
+ {
+  "out": "docs/clips/r24-props-dungeon/arena/pillar.png",
+  "theme": "crypt",
+  "crop": [
+   20,
+   150,
+   350,
+   330
+  ],
+  "heroes": [
+   [
+    3.6,
+    3.4
+   ],
+   [
+    3.7,
+    4.6
+   ],
+   [
+    0.2,
+    5.6
+   ]
+  ],
+  "foes": [
+   {
+    "kind": "skeleton",
+    "at": [
+     2,
+     2.2
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "r24-props-dungeon/pillar",
+    "at": [
+     1.6,
+     4
+    ],
+    "sc": 1.2,
+    "r": 30
+   },
+   {
+    "old": "crate",
+    "at": [
+     4.6,
+     2.2
+    ]
+   },
+   {
+    "old": "barrel",
+    "at": [
+     0.2,
+     2.3
+    ]
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/r24-props-dungeon/arena/statue-king.png",
+  "theme": "crypt",
+  "crop": [
+   20,
+   150,
+   350,
+   330
+  ],
+  "heroes": [
+   [
+    3.6,
+    3.4
+   ],
+   [
+    3.7,
+    4.6
+   ],
+   [
+    0.2,
+    5.6
+   ]
+  ],
+  "foes": [
+   {
+    "kind": "skeleton",
+    "at": [
+     2,
+     2.2
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "r24-props-dungeon/statue-king",
+    "at": [
+     1.6,
+     4
+    ],
+    "sc": 1.3,
+    "r": 30
+   },
+   {
+    "old": "crate",
+    "at": [
+     4.6,
+     2.2
+    ]
+   },
+   {
+    "old": "barrel",
+    "at": [
+     0.2,
+     2.3
+    ]
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/r24-props-dungeon/arena/well.png",
+  "theme": "warren",
+  "crop": [
+   20,
+   150,
+   350,
+   330
+  ],
+  "heroes": [
+   [
+    3.6,
+    3.4
+   ],
+   [
+    3.7,
+    4.6
+   ],
+   [
+    0.2,
+    5.6
+   ]
+  ],
+  "foes": [
+   {
+    "kind": "skeleton",
+    "at": [
+     2,
+     2.2
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "r24-props-dungeon/well",
+    "at": [
+     1.6,
+     4
+    ],
+    "sc": 1.25,
+    "r": 30
+   },
+   {
+    "old": "crate",
+    "at": [
+     4.6,
+     2.2
+    ]
+   },
+   {
+    "old": "barrel",
+    "at": [
+     0.2,
+     2.3
+    ]
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/r24-props-dungeon/arena/pillar-cracked.png",
+  "theme": "crypt",
+  "crop": [
+   20,
+   150,
+   350,
+   330
+  ],
+  "heroes": [
+   [
+    3.6,
+    3.4
+   ],
+   [
+    3.7,
+    4.6
+   ],
+   [
+    0.2,
+    5.6
+   ]
+  ],
+  "foes": [
+   {
+    "kind": "skeleton",
+    "at": [
+     2,
+     2.2
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "r24-props-dungeon/pillar-cracked",
+    "at": [
+     1.6,
+     4
+    ],
+    "sc": 1.3,
+    "r": 30
+   },
+   {
+    "old": "crate",
+    "at": [
+     4.6,
+     2.2
+    ]
+   },
+   {
+    "old": "barrel",
+    "at": [
+     0.2,
+     2.3
+    ]
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/r24-props-dungeon/arena/pillar-broken.png",
+  "theme": "crypt",
+  "crop": [
+   20,
+   150,
+   350,
+   330
+  ],
+  "heroes": [
+   [
+    3.6,
+    3.4
+   ],
+   [
+    3.7,
+    4.6
+   ],
+   [
+    0.2,
+    5.6
+   ]
+  ],
+  "foes": [
+   {
+    "kind": "skeleton",
+    "at": [
+     2,
+     2.2
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "r24-props-dungeon/pillar-broken",
+    "at": [
+     1.6,
+     4
+    ],
+    "sc": 1.3,
+    "r": 30
+   },
+   {
+    "old": "crate",
+    "at": [
+     4.6,
+     2.2
+    ]
+   },
+   {
+    "old": "barrel",
+    "at": [
+     0.2,
+     2.3
+    ]
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/r24-props-dungeon/arena/pillar-toppled.png",
+  "theme": "crypt",
+  "crop": [
+   20,
+   150,
+   350,
+   330
+  ],
+  "heroes": [
+   [
+    3.6,
+    3.4
+   ],
+   [
+    3.7,
+    4.6
+   ],
+   [
+    0.2,
+    5.6
+   ]
+  ],
+  "foes": [
+   {
+    "kind": "skeleton",
+    "at": [
+     2,
+     2.2
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "r24-props-dungeon/pillar-toppled",
+    "at": [
+     1.6,
+     4
+    ],
+    "sc": 2.1,
+    "r": 30,
+    "sh": [
+     [
+      -52,
+      0,
+      22
+     ],
+     [
+      0,
+      0,
+      24
+     ],
+     [
+      52,
+      0,
+      22
+     ]
+    ]
+   },
+   {
+    "old": "crate",
+    "at": [
+     4.6,
+     2.2
+    ]
+   },
+   {
+    "old": "barrel",
+    "at": [
+     0.2,
+     2.3
+    ]
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/r24-props-dungeon/arena/statue-headless.png",
+  "theme": "crypt",
+  "crop": [
+   20,
+   150,
+   350,
+   330
+  ],
+  "heroes": [
+   [
+    3.6,
+    3.4
+   ],
+   [
+    3.7,
+    4.6
+   ],
+   [
+    0.2,
+    5.6
+   ]
+  ],
+  "foes": [
+   {
+    "kind": "skeleton",
+    "at": [
+     2,
+     2.2
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "r24-props-dungeon/statue-headless",
+    "at": [
+     1.6,
+     4
+    ],
+    "sc": 1.3,
+    "r": 30
+   },
+   {
+    "old": "crate",
+    "at": [
+     4.6,
+     2.2
+    ]
+   },
+   {
+    "old": "barrel",
+    "at": [
+     0.2,
+     2.3
+    ]
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/r24-props-dungeon/arena/crates-stacked.png",
+  "theme": "sewers",
+  "crop": [
+   20,
+   150,
+   350,
+   330
+  ],
+  "heroes": [
+   [
+    3.6,
+    3.4
+   ],
+   [
+    3.7,
+    4.6
+   ],
+   [
+    0.2,
+    5.6
+   ]
+  ],
+  "foes": [
+   {
+    "kind": "skeleton",
+    "at": [
+     2,
+     2.2
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "r24-props-dungeon/crates-stacked",
+    "at": [
+     1.6,
+     4
+    ],
+    "sc": 1.5,
+    "r": 30
+   },
+   {
+    "old": "crate",
+    "at": [
+     4.6,
+     2.2
+    ]
+   },
+   {
+    "old": "barrel",
+    "at": [
+     0.2,
+     2.3
+    ]
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/r24-props-dungeon/arena/barrels.png",
+  "theme": "sewers",
+  "crop": [
+   20,
+   150,
+   350,
+   330
+  ],
+  "heroes": [
+   [
+    3.6,
+    3.4
+   ],
+   [
+    3.7,
+    4.6
+   ],
+   [
+    0.2,
+    5.6
+   ]
+  ],
+  "foes": [
+   {
+    "kind": "skeleton",
+    "at": [
+     2,
+     2.2
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "r24-props-dungeon/barrels",
+    "at": [
+     1.6,
+     4
+    ],
+    "sc": 1.5,
+    "r": 30
+   },
+   {
+    "old": "crate",
+    "at": [
+     4.6,
+     2.2
+    ]
+   },
+   {
+    "old": "barrel",
+    "at": [
+     0.2,
+     2.3
+    ]
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/r24-props-dungeon/arena/table.png",
+  "theme": "warren",
+  "crop": [
+   20,
+   150,
+   350,
+   330
+  ],
+  "heroes": [
+   [
+    3.6,
+    3.4
+   ],
+   [
+    3.7,
+    4.6
+   ],
+   [
+    0.2,
+    5.6
+   ]
+  ],
+  "foes": [
+   {
+    "kind": "skeleton",
+    "at": [
+     2,
+     2.2
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "r24-props-dungeon/table",
+    "at": [
+     1.6,
+     4
+    ],
+    "sc": 2.1,
+    "r": 30,
+    "sh": [
+     [
+      -52,
+      0,
+      22
+     ],
+     [
+      0,
+      0,
+      24
+     ],
+     [
+      52,
+      0,
+      22
+     ]
+    ]
+   },
+   {
+    "old": "crate",
+    "at": [
+     4.6,
+     2.2
+    ]
+   },
+   {
+    "old": "barrel",
+    "at": [
+     0.2,
+     2.3
+    ]
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/r24-props-dungeon/arena/bookcase-fallen.png",
+  "theme": "spire",
+  "crop": [
+   20,
+   150,
+   350,
+   330
+  ],
+  "heroes": [
+   [
+    3.6,
+    3.4
+   ],
+   [
+    3.7,
+    4.6
+   ],
+   [
+    0.2,
+    5.6
+   ]
+  ],
+  "foes": [
+   {
+    "kind": "skeleton",
+    "at": [
+     2,
+     2.2
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "r24-props-dungeon/bookcase-fallen",
+    "at": [
+     1.6,
+     4
+    ],
+    "sc": 2.1,
+    "r": 30,
+    "sh": [
+     [
+      -52,
+      0,
+      22
+     ],
+     [
+      0,
+      0,
+      24
+     ],
+     [
+      52,
+      0,
+      22
+     ]
+    ]
+   },
+   {
+    "old": "crate",
+    "at": [
+     4.6,
+     2.2
+    ]
+   },
+   {
+    "old": "barrel",
+    "at": [
+     0.2,
+     2.3
+    ]
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/r24-props-dungeon/arena/weapon-rack.png",
+  "theme": "warren",
+  "crop": [
+   20,
+   150,
+   350,
+   330
+  ],
+  "heroes": [
+   [
+    3.6,
+    3.4
+   ],
+   [
+    3.7,
+    4.6
+   ],
+   [
+    0.2,
+    5.6
+   ]
+  ],
+  "foes": [
+   {
+    "kind": "skeleton",
+    "at": [
+     2,
+     2.2
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "r24-props-dungeon/weapon-rack",
+    "at": [
+     1.6,
+     4
+    ],
+    "sc": 2.1,
+    "r": 30,
+    "sh": [
+     [
+      -52,
+      0,
+      22
+     ],
+     [
+      0,
+      0,
+      24
+     ],
+     [
+      52,
+      0,
+      22
+     ]
+    ]
+   },
+   {
+    "old": "crate",
+    "at": [
+     4.6,
+     2.2
+    ]
+   },
+   {
+    "old": "barrel",
+    "at": [
+     0.2,
+     2.3
+    ]
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/r24-props-dungeon/arena/coffin.png",
+  "theme": "crypt",
+  "crop": [
+   20,
+   150,
+   350,
+   330
+  ],
+  "heroes": [
+   [
+    3.6,
+    3.4
+   ],
+   [
+    3.7,
+    4.6
+   ],
+   [
+    0.2,
+    5.6
+   ]
+  ],
+  "foes": [
+   {
+    "kind": "skeleton",
+    "at": [
+     2,
+     2.2
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "r24-props-dungeon/coffin",
+    "at": [
+     1.6,
+     4
+    ],
+    "sc": 2,
+    "r": 30,
+    "sh": [
+     [
+      -52,
+      0,
+      22
+     ],
+     [
+      0,
+      0,
+      24
+     ],
+     [
+      52,
+      0,
+      22
+     ]
+    ]
+   },
+   {
+    "old": "crate",
+    "at": [
+     4.6,
+     2.2
+    ]
+   },
+   {
+    "old": "barrel",
+    "at": [
+     0.2,
+     2.3
+    ]
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/r24-props-dungeon/arena/mine-cart.png",
+  "theme": "warren",
+  "crop": [
+   20,
+   150,
+   350,
+   330
+  ],
+  "heroes": [
+   [
+    3.6,
+    3.4
+   ],
+   [
+    3.7,
+    4.6
+   ],
+   [
+    0.2,
+    5.6
+   ]
+  ],
+  "foes": [
+   {
+    "kind": "skeleton",
+    "at": [
+     2,
+     2.2
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "r24-props-dungeon/mine-cart",
+    "at": [
+     1.6,
+     4
+    ],
+    "sc": 1.5,
+    "r": 30
+   },
+   {
+    "old": "crate",
+    "at": [
+     4.6,
+     2.2
+    ]
+   },
+   {
+    "old": "barrel",
+    "at": [
+     0.2,
+     2.3
+    ]
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/r24-props-dungeon/arena/altar.png",
+  "theme": "crypt",
+  "crop": [
+   20,
+   150,
+   350,
+   330
+  ],
+  "heroes": [
+   [
+    3.6,
+    3.4
+   ],
+   [
+    3.7,
+    4.6
+   ],
+   [
+    0.2,
+    5.6
+   ]
+  ],
+  "foes": [
+   {
+    "kind": "skeleton",
+    "at": [
+     2,
+     2.2
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "r24-props-dungeon/altar",
+    "at": [
+     1.6,
+     4
+    ],
+    "sc": 1.5,
+    "r": 30
+   },
+   {
+    "old": "crate",
+    "at": [
+     4.6,
+     2.2
+    ]
+   },
+   {
+    "old": "barrel",
+    "at": [
+     0.2,
+     2.3
+    ]
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/r24-props-dungeon/arena/sarcophagus.png",
+  "theme": "crypt",
+  "crop": [
+   20,
+   150,
+   350,
+   330
+  ],
+  "heroes": [
+   [
+    3.6,
+    3.4
+   ],
+   [
+    3.7,
+    4.6
+   ],
+   [
+    0.2,
+    5.6
+   ]
+  ],
+  "foes": [
+   {
+    "kind": "skeleton",
+    "at": [
+     2,
+     2.2
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "r24-props-dungeon/sarcophagus",
+    "at": [
+     1.6,
+     4
+    ],
+    "sc": 2,
+    "r": 30,
+    "sh": [
+     [
+      -52,
+      0,
+      22
+     ],
+     [
+      0,
+      0,
+      24
+     ],
+     [
+      52,
+      0,
+      22
+     ]
+    ]
+   },
+   {
+    "old": "crate",
+    "at": [
+     4.6,
+     2.2
+    ]
+   },
+   {
+    "old": "barrel",
+    "at": [
+     0.2,
+     2.3
+    ]
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/r24-props-dungeon/arena/grave.png",
+  "theme": "crypt",
+  "crop": [
+   20,
+   150,
+   350,
+   330
+  ],
+  "heroes": [
+   [
+    3.6,
+    3.4
+   ],
+   [
+    3.7,
+    4.6
+   ],
+   [
+    0.2,
+    5.6
+   ]
+  ],
+  "foes": [
+   {
+    "kind": "skeleton",
+    "at": [
+     2,
+     2.2
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "r24-props-dungeon/grave",
+    "at": [
+     1.6,
+     4
+    ],
+    "sc": 1.3,
+    "r": 30
+   },
+   {
+    "old": "crate",
+    "at": [
+     4.6,
+     2.2
+    ]
+   },
+   {
+    "old": "barrel",
+    "at": [
+     0.2,
+     2.3
+    ]
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/r24-props-dungeon/arena/candelabra.png",
+  "theme": "crypt",
+  "crop": [
+   20,
+   150,
+   350,
+   330
+  ],
+  "heroes": [
+   [
+    3.6,
+    3.4
+   ],
+   [
+    3.7,
+    4.6
+   ],
+   [
+    0.2,
+    5.6
+   ]
+  ],
+  "foes": [
+   {
+    "kind": "skeleton",
+    "at": [
+     2,
+     2.2
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "r24-props-dungeon/candelabra",
+    "at": [
+     1.6,
+     4
+    ],
+    "sc": 1.6,
+    "r": 30
+   },
+   {
+    "old": "crate",
+    "at": [
+     4.6,
+     2.2
+    ]
+   },
+   {
+    "old": "barrel",
+    "at": [
+     0.2,
+     2.3
+    ]
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/r24-props-dungeon/arena/anvil.png",
+  "theme": "foundry",
+  "crop": [
+   20,
+   150,
+   350,
+   330
+  ],
+  "heroes": [
+   [
+    3.6,
+    3.4
+   ],
+   [
+    3.7,
+    4.6
+   ],
+   [
+    0.2,
+    5.6
+   ]
+  ],
+  "foes": [
+   {
+    "kind": "skeleton",
+    "at": [
+     2,
+     2.2
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "r24-props-dungeon/anvil",
+    "at": [
+     1.6,
+     4
+    ],
+    "sc": 1.3,
+    "r": 30
+   },
+   {
+    "old": "crate",
+    "at": [
+     4.6,
+     2.2
+    ]
+   },
+   {
+    "old": "barrel",
+    "at": [
+     0.2,
+     2.3
+    ]
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/r24-props-dungeon/arena/forge.png",
+  "theme": "foundry",
+  "crop": [
+   20,
+   150,
+   350,
+   330
+  ],
+  "heroes": [
+   [
+    3.6,
+    3.4
+   ],
+   [
+    3.7,
+    4.6
+   ],
+   [
+    0.2,
+    5.6
+   ]
+  ],
+  "foes": [
+   {
+    "kind": "skeleton",
+    "at": [
+     2,
+     2.2
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "r24-props-dungeon/forge",
+    "at": [
+     1.6,
+     4
+    ],
+    "sc": 1.5,
+    "r": 30
+   },
+   {
+    "old": "crate",
+    "at": [
+     4.6,
+     2.2
+    ]
+   },
+   {
+    "old": "barrel",
+    "at": [
+     0.2,
+     2.3
+    ]
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/r24-props-dungeon/arena/rubble.png",
+  "theme": "crypt",
+  "crop": [
+   20,
+   150,
+   350,
+   330
+  ],
+  "heroes": [
+   [
+    3.6,
+    3.4
+   ],
+   [
+    3.7,
+    4.6
+   ],
+   [
+    0.2,
+    5.6
+   ]
+  ],
+  "foes": [
+   {
+    "kind": "skeleton",
+    "at": [
+     2,
+     2.2
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "r24-props-dungeon/rubble",
+    "at": [
+     1.6,
+     4
+    ],
+    "sc": 1.4,
+    "r": 30
+   },
+   {
+    "old": "crate",
+    "at": [
+     4.6,
+     2.2
+    ]
+   },
+   {
+    "old": "barrel",
+    "at": [
+     0.2,
+     2.3
+    ]
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/r24-props-dungeon/arena/wall-broken.png",
+  "theme": "crypt",
+  "crop": [
+   20,
+   150,
+   350,
+   330
+  ],
+  "heroes": [
+   [
+    3.6,
+    3.4
+   ],
+   [
+    3.7,
+    4.6
+   ],
+   [
+    0.2,
+    5.6
+   ]
+  ],
+  "foes": [
+   {
+    "kind": "skeleton",
+    "at": [
+     2,
+     2.2
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "r24-props-dungeon/wall-broken",
+    "at": [
+     1.6,
+     4
+    ],
+    "sc": 2.1,
+    "r": 30,
+    "sh": [
+     [
+      -52,
+      0,
+      22
+     ],
+     [
+      0,
+      0,
+      24
+     ],
+     [
+      52,
+      0,
+      22
+     ]
+    ]
+   },
+   {
+    "old": "crate",
+    "at": [
+     4.6,
+     2.2
+    ]
+   },
+   {
+    "old": "barrel",
+    "at": [
+     0.2,
+     2.3
+    ]
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/r24-props-dungeon/arena/bones.png",
+  "theme": "crypt",
+  "crop": [
+   20,
+   150,
+   350,
+   330
+  ],
+  "heroes": [
+   [
+    3.6,
+    3.4
+   ],
+   [
+    3.7,
+    4.6
+   ],
+   [
+    0.2,
+    5.6
+   ]
+  ],
+  "foes": [
+   {
+    "kind": "skeleton",
+    "at": [
+     2,
+     2.2
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "r24-props-dungeon/bones",
+    "at": [
+     1.6,
+     4
+    ],
+    "sc": 1.2,
+    "r": 30
+   },
+   {
+    "old": "crate",
+    "at": [
+     4.6,
+     2.2
+    ]
+   },
+   {
+    "old": "barrel",
+    "at": [
+     0.2,
+     2.3
+    ]
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/r24-props-dungeon/arena/hoard.png",
+  "theme": "spire",
+  "crop": [
+   20,
+   150,
+   350,
+   330
+  ],
+  "heroes": [
+   [
+    3.6,
+    3.4
+   ],
+   [
+    3.7,
+    4.6
+   ],
+   [
+    0.2,
+    5.6
+   ]
+  ],
+  "foes": [
+   {
+    "kind": "skeleton",
+    "at": [
+     2,
+     2.2
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "r24-props-dungeon/hoard",
+    "at": [
+     1.6,
+     4
+    ],
+    "sc": 1.3,
+    "r": 30
+   },
+   {
+    "old": "crate",
+    "at": [
+     4.6,
+     2.2
+    ]
+   },
+   {
+    "old": "barrel",
+    "at": [
+     0.2,
+     2.3
+    ]
+   }
+  ]
+ }
+]

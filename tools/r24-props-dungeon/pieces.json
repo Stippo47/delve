@@ -152,5 +152,115 @@
    1,
    1
   ]
+ },
+ {
+  "name": "altar",
+  "title": "Altar",
+  "fam": "shrines",
+  "what": "A stone altar block with a red cloth laid down its middle and over its front edge, a gold chalice, a candle burning at each back corner.",
+  "sc": 1.5,
+  "cells": [
+   1,
+   1
+  ]
+ },
+ {
+  "name": "sarcophagus",
+  "title": "Sarcophagus",
+  "fam": "graves",
+  "what": "A long stone tomb, its heavy lid carved with the dead king lying in state: crown, hands folded on his sword.",
+  "sc": 2,
+  "cells": [
+   2,
+   1
+  ]
+ },
+ {
+  "name": "grave",
+  "title": "Grave",
+  "fam": "graves",
+  "what": "A flat stone grave slab with a cross cut in it, and the round-topped headstone standing at its head, leaning a little.",
+  "sc": 1.3,
+  "cells": [
+   1,
+   1
+  ]
+ },
+ {
+  "name": "candelabra",
+  "title": "Candelabrum",
+  "fam": "lights",
+  "what": "A tall iron candle stand seen from above: five arms curling out from its stem, a burning candle on each, light pooled round it.",
+  "sc": 1.6,
+  "cells": [
+   1,
+   1
+  ]
+ },
+ {
+  "name": "anvil",
+  "title": "Anvil",
+  "fam": "smithy",
+  "what": "A smith’s anvil on a sawn tree stump, seen from above: the horn pointing left, the flat face, a hammer left lying on it.",
+  "sc": 1.3,
+  "cells": [
+   1,
+   1
+  ]
+ },
+ {
+  "name": "forge",
+  "title": "Forge",
+  "fam": "smithy",
+  "what": "A square stone forge with a bed of glowing coals sunk in its top, the leather bellows at its side and tongs left across the rim.",
+  "sc": 1.5,
+  "cells": [
+   1,
+   1
+  ]
+ },
+ {
+  "name": "rubble",
+  "title": "Rubble",
+  "fam": "ruins",
+  "what": "A heap of fallen cut stone: squared blocks with their faces and edges, broken bricks and grit, the top ones lying on the ones below.",
+  "sc": 1.4,
+  "cells": [
+   1,
+   1
+  ]
+ },
+ {
+  "name": "wall-broken",
+  "title": "Broken wall",
+  "fam": "ruins",
+  "what": "A run of old wall knocked down to waist height, two cells long: two courses of cut stone, broken off at both ends, its fallen blocks at its foot.",
+  "sc": 2.1,
+  "cells": [
+   2,
+   1
+  ]
+ },
+ {
+  "name": "bones",
+  "title": "Bone pile",
+  "fam": "graves",
+  "what": "A heap of old bones: three skulls looking up out of it, long bones crossed through, ribs, all the one aged ivory.",
+  "sc": 1.2,
+  "cells": [
+   1,
+   1
+  ]
+ },
+ {
+  "name": "hoard",
+  "title": "Treasure heap",
+  "fam": "treasure",
+  "what": "A heap of gold coin spilling over the floor, a jewelled goblet and a crown sunk in it, a red gem and a few loose coins at its foot.",
+  "sc": 1.3,
+  "cells": [
+   1,
+   1
+  ]
  }
 ]

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">
+  <!-- Anvil: A smith’s anvil on a sawn tree stump, seen from above: the horn pointing left, the flat face, a hammer left lying on it. (round 24, lane r24-props-dungeon) -->
+  <defs>
+    <radialGradient id="g1" cx="0.36" cy="0.34" r="0.85"><stop offset="0" stop-color="#B98049"/><stop offset="1" stop-color="#6A4122"/></radialGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#E8C08A"/><stop offset="1" stop-color="#B88650"/></linearGradient>
+    <clipPath id="c3"><circle cx="104" cy="104" r="62"/></clipPath>
+    <linearGradient id="g4" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#8C8894"/><stop offset="1" stop-color="#3A3640"/></linearGradient>
+    <linearGradient id="g5" x1="0.45" y1="0" x2="1" y2="0.25"><stop offset="0" stop-color="#1E1A22" stop-opacity="0"/><stop offset="1" stop-color="#1E1A22" stop-opacity="0.4"/></linearGradient>
+    <linearGradient id="g6" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#C9C6D0"/><stop offset="1" stop-color="#6E6A76"/></linearGradient>
+    <linearGradient id="g7" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#B98049"/><stop offset="1" stop-color="#6A4122"/></linearGradient>
+    <linearGradient id="g8" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9A4AE"/><stop offset="1" stop-color="#3A353E"/></linearGradient>
+  </defs>
+  <g id="sprite" stroke-linejoin="round">
+    <circle cx="104" cy="104" r="62" fill="url(#g1)"/>
+    <circle cx="104" cy="104" r="54" fill="url(#g2)"/>
+    <path d="M104 104 m-40 0 a40 40 0 1 0 80 0 a40 40 0 1 0 -80 0 M104 104 m-26 0 a26 26 0 1 0 52 0 a26 26 0 1 0 -52 0 M104 104 m-12 0 a12 12 0 1 0 24 0 a12 12 0 1 0 -24 0" fill="none" stroke="#A87644" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+    <path d="M150 110 L134 104 L126 108" fill="none" stroke="#FFFFFF" stroke-width="1.68" stroke-linecap="round" opacity="0.25" transform="translate(1.2 1.4)"/><path d="M150 110 L134 104 L126 108" fill="none" stroke="#6A4122" stroke-width="2.4" stroke-linecap="round" opacity="0.5"/>
+    <g clip-path="url(#c3)"><g transform="translate(8 11)"><path d="M18 96 Q40 82 66 80 L176 78 Q184 78 184 86 V122 Q184 130 176 130 L66 128 Q40 126 18 112 Q12 104 18 96 Z" fill="#2B2230" opacity="0.4"/></g></g>
+    <path d="M18 96 Q40 82 66 80 L176 78 Q184 78 184 86 V122 Q184 130 176 130 L66 128 Q40 126 18 112 Q12 104 18 96 Z" fill="url(#g4)"/>
+    <path d="M18 96 Q40 82 66 80 L176 78 Q184 78 184 86 V122 Q184 130 176 130 L66 128 Q40 126 18 112 Q12 104 18 96 Z" fill="url(#g5)"/>
+    <path d="M70 86 L172 84 Q176 84 176 88 V120 Q176 124 172 124 L70 122 Z" fill="url(#g6)"/>
+    <rect x="152" y="96" width="9" height="9" rx="1" fill="#2B2230"/>
+    <circle cx="138" cy="100" r="2.8" fill="#2B2230"/>
+    <path d="M28 98 Q46 88 70 88 L168 87" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+    <g transform="translate(104 104) rotate(-24)"><g transform="translate(3 4)"><rect x="-6" y="-2" width="12" height="50" rx="3" fill="#2B2230" opacity="0.35"/></g><rect x="-4" y="-2" width="8" height="48" rx="3" fill="url(#g7)"/><g transform="translate(3 4)"><rect x="-16" y="-14" width="32" height="15" rx="3" fill="#2B2230" opacity="0.35"/></g><rect x="-16" y="-14" width="32" height="15" rx="3" fill="url(#g8)"/><path d="M-13 -11 H13" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.4"/></g>
+  </g>
+</svg>

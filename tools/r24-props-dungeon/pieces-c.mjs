@@ -135,12 +135,12 @@ export const weaponRack = {
     for (const x of [16, 184]) A.add(slab(A, box(x - 9, 64, 18, 60), { k: 0.78, cx: x, cy: 94, top: WOOD.top, faces: WOOD.faces, rx: 2 }));
     A.add(rail({ fill: A.lin3('#E2AA6C', '#B97C46', '#7A4B28', 0.5, 0, 0, 0, 1) }), sheen('M16 86 H184', 2.5, 0.35));
     const steel = A.lin('#F2F5F8', '#8E96A2'), grip = A.lin('#8E5A30', '#4A2E1A');
-    const sw = (x, rot) => at(x, 92, rot, drop(path('M-4 -30 L4 -30 L4 30 L0 40 L-4 30 Z'), 3, 4, 0.3),
+    const sw = (x, rot) => at(x, 92, rot,
       path('M-4.5 -6 L4.5 -6 L4.5 30 L0 41 L-4.5 30 Z')({ fill: steel }), line('M0 -4 V32', '#6E7682', 1.4, 0.5),
       rect(-12, -10, 24, 5, 2)({ fill: A.lin(GOLD.band[0], GOLD.band[1]) }), rect(-2.5, -26, 5, 16, 2)({ fill: grip }), circle(0, -28, 4)({ fill: A.lin(GOLD.band[0], GOLD.band[1]) }));
-    const spear = (x) => at(x, 96, 4, drop(rect(-2.5, -46, 5, 82), 3, 4, 0.3), rect(-2.5, -46, 5, 78, 2)({ fill: grip }), path('M-6 30 L0 26 L6 30 L0 50 Z')({ fill: steel }));
-    const axe = (x) => at(x, 94, -6, drop(rect(-3, -36, 6, 66), 3, 4, 0.3), rect(-3, -36, 6, 62, 2.5)({ fill: grip }), path('M2 14 Q22 12 22 28 Q22 42 2 40 Z')({ fill: steel }), line('M4 16 V38', '#6E7682', 2, 0.5));
-    const mace = (x) => at(x, 94, 8, drop(rect(-3, -34, 6, 60), 3, 4, 0.3), rect(-3, -34, 6, 56, 2.5)({ fill: grip }), circle(0, 28, 11)({ fill: A.lin(IRON.lite, IRON.dark) }),
+    const spear = (x) => at(x, 96, 4, rect(-2.5, -46, 5, 78, 2)({ fill: grip }), path('M-6 30 L0 26 L6 30 L0 50 Z')({ fill: steel }));
+    const axe = (x) => at(x, 94, -6, rect(-3, -36, 6, 62, 2.5)({ fill: grip }), path('M2 14 Q22 12 22 28 Q22 42 2 40 Z')({ fill: steel }), line('M4 16 V38', '#6E7682', 2, 0.5));
+    const mace = (x) => at(x, 94, 8, rect(-3, -34, 6, 56, 2.5)({ fill: grip }), circle(0, 28, 11)({ fill: A.lin(IRON.lite, IRON.dark) }),
       ...[0, 1, 2, 3, 4, 5].map((i) => { const a = i / 6 * Math.PI * 2; return circle(Math.cos(a) * 10, 28 + Math.sin(a) * 10, 3.4)({ fill: IRON.lite }); }));
     A.add(sw(40, -4), spear(70), axe(100), sw(130, 5), mace(162));
   },
@@ -171,7 +171,7 @@ export const mineCart = {
     for (const x of [62, 138]) A.add(rect(x - 4, 6, 8, 188, 2)({ fill: A.lin(IRON.lite, IRON.dark, 0, 0, 1, 0) }));
     // the cart: a tub wider at the top (sides sloping out to its rim), iron rim and corner bands
     const P = box(40, 40, 120, 120);
-    A.add(A.in(g({}, rect(44, 6, 112, 188)({})), drop(poly(P), 6, 8, 0.4)));
+    A.add(A.in(g({}, rect(58, 6, 8, 188)({}), rect(134, 6, 8, 188)({})), drop(poly(P), 6, 8, 0.4)));
     A.add(slab(A, P, { k: 0.82, cx: 100, cy: 100, top: ['#5A4030', '#3A2618'], faces: ['#C98A50', '#A86E3C', '#6E4424', '#5A361C'], rx: 6 }));
     const rim = path(rounded(box(40, 40, 120, 120), 6));
     A.add(rim({ fill: 'none', stroke: A.lin(IRON.top[0], IRON.top[1]), 'stroke-width': 7 }));
