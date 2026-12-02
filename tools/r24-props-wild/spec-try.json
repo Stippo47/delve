@@ -1,0 +1,7 @@
+[
+ {"out":"docs/clips/r24-props-wild/try-big.png","theme":"wildwood","zoom":2.4,"cam":[2.5,4],
+  "things":[{"name":"r24-props-wild/boulder-moss","at":[2,3]},{"old":"rock-1","at":[3.1,3]},{"name":"r24-props-wild/stump","at":[2,4.1]},{"old":"barrel","at":[3.1,4.1]},{"name":"r24-props-wild/mushroom-big","at":[2,5.2]},{"old":"rock-4","at":[3.1,5.2]}]},
+ {"out":"docs/clips/r24-props-wild/try-arena.png","theme":"wildwood","clip":[0,1,6,6],"heroes":[[2.5,4.5],[1.4,5.0],[3.6,5.0]],
+  "foes":[{"kind":"wolf","at":[2.5,2.8]},{"kind":"ent","at":[4.4,2.4]}],
+  "things":[{"name":"r24-props-wild/boulder-moss","at":[1,1.5]},{"name":"r24-props-wild/stump","at":[2.5,1.5]},{"name":"r24-props-wild/mushroom-big","at":[4,1.5]},{"old":"rock","at":[1,3.3]},{"old":"barrel","at":[4.6,4]},{"old":"rock-4","at":[1,6.2]}]}
+]

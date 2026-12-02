@@ -1,0 +1,298 @@
+{
+ "title": "Round 24: natural props",
+ "topic": "art",
+ "stack": "r24-art",
+ "order": 1,
+ "priority": 2,
+ "cards": [
+  {
+   "id": "report",
+   "kind": "board",
+   "rarity": "rare",
+   "title": "Natural props in rooms",
+   "text": "Each prop at game size in its own dungeon floor, beside the party, a foe and one of the kept rocks.",
+   "why": "Art only, nothing wired. Shadows follow the one shadow rule: no bigger than 1.3 times the body. Dropped as weak: roots, stalagmites, a mesa rock, brown mushrooms.",
+   "items": [
+    {
+     "id": "boulder-moss-arena",
+     "label": "Mossy boulder",
+     "image": "../../../docs/clips/r24-props-wild/boulder-moss-arena.png"
+    },
+    {
+     "id": "boulder-cracked-arena",
+     "label": "Cracked boulder",
+     "image": "../../../docs/clips/r24-props-wild/boulder-cracked-arena.png"
+    },
+    {
+     "id": "boulder-geode-arena",
+     "label": "Geode boulder",
+     "image": "../../../docs/clips/r24-props-wild/boulder-geode-arena.png"
+    },
+    {
+     "id": "boulder-snow-arena",
+     "label": "Snowy boulder",
+     "image": "../../../docs/clips/r24-props-wild/boulder-snow-arena.png"
+    },
+    {
+     "id": "tree-arena",
+     "label": "Tree (crown)",
+     "image": "../../../docs/clips/r24-props-wild/tree-arena.png"
+    },
+    {
+     "id": "stump-arena",
+     "label": "Stump",
+     "image": "../../../docs/clips/r24-props-wild/stump-arena.png"
+    },
+    {
+     "id": "log-arena",
+     "label": "Fallen log",
+     "image": "../../../docs/clips/r24-props-wild/log-arena.png"
+    },
+    {
+     "id": "bramble-arena",
+     "label": "Thorn bush",
+     "image": "../../../docs/clips/r24-props-wild/bramble-arena.png"
+    },
+    {
+     "id": "mushroom-big-arena",
+     "label": "Toadstool",
+     "image": "../../../docs/clips/r24-props-wild/mushroom-big-arena.png"
+    },
+    {
+     "id": "crystals-arena",
+     "label": "Crystals",
+     "image": "../../../docs/clips/r24-props-wild/crystals-arena.png"
+    },
+    {
+     "id": "ice-chunks-arena",
+     "label": "Ice chunks",
+     "image": "../../../docs/clips/r24-props-wild/ice-chunks-arena.png"
+    },
+    {
+     "id": "lava-vent-arena",
+     "label": "Lava vent",
+     "image": "../../../docs/clips/r24-props-wild/lava-vent-arena.png"
+    },
+    {
+     "id": "basalt-arena",
+     "label": "Basalt columns",
+     "image": "../../../docs/clips/r24-props-wild/basalt-arena.png"
+    },
+    {
+     "id": "cactus-arena",
+     "label": "Barrel cacti",
+     "image": "../../../docs/clips/r24-props-wild/cactus-arena.png"
+    },
+    {
+     "id": "beast-skull-arena",
+     "label": "Beast skull",
+     "image": "../../../docs/clips/r24-props-wild/beast-skull-arena.png"
+    },
+    {
+     "id": "ribcage-arena",
+     "label": "Ribcage",
+     "image": "../../../docs/clips/r24-props-wild/ribcage-arena.png"
+    },
+    {
+     "id": "ant-mound-arena",
+     "label": "Termite mound",
+     "image": "../../../docs/clips/r24-props-wild/ant-mound-arena.png"
+    },
+    {
+     "id": "reeds-arena",
+     "label": "Reeds",
+     "image": "../../../docs/clips/r24-props-wild/reeds-arena.png"
+    },
+    {
+     "id": "lily-pads-arena",
+     "label": "Lily pads",
+     "image": "../../../docs/clips/r24-props-wild/lily-pads-arena.png"
+    },
+    {
+     "id": "web-arena",
+     "label": "Web",
+     "image": "../../../docs/clips/r24-props-wild/web-arena.png"
+    }
+   ]
+  },
+  {
+   "id": "rocks",
+   "kind": "board",
+   "rarity": "rare",
+   "title": "Boulders",
+   "text": "Large, on their own floor. Tick what you would keep; comment on what reads wrong.",
+   "why": "Seen from straight above, lit from the top left, one ink line from the game. Each is one moulded form, detail kept to what reads at game size.",
+   "pick": [
+    "boulder-moss",
+    "boulder-snow"
+   ],
+   "items": [
+    {
+     "id": "boulder-moss",
+     "label": "Mossy boulder",
+     "image": "../../../docs/clips/r24-props-wild/boulder-moss.png",
+     "text": "Moss grows over its top and spills down the left. Wildwood."
+    },
+    {
+     "id": "boulder-cracked",
+     "label": "Cracked boulder",
+     "image": "../../../docs/clips/r24-props-wild/boulder-cracked.png",
+     "text": "A forked crack across its top, a chip off its side. Warren."
+    },
+    {
+     "id": "boulder-geode",
+     "label": "Geode boulder",
+     "image": "../../../docs/clips/r24-props-wild/boulder-geode.png",
+     "text": "Split along its dark side, violet crystals glowing in the split."
+    },
+    {
+     "id": "boulder-snow",
+     "label": "Snowy boulder",
+     "image": "../../../docs/clips/r24-props-wild/boulder-snow.png",
+     "text": "A thick snow cap overhanging, icicles on the shaded lip. Frost."
+    }
+   ]
+  },
+  {
+   "id": "wood",
+   "kind": "board",
+   "rarity": "rare",
+   "title": "Trees and wood",
+   "text": "Large, on their own floor. Tick what you would keep; comment on what reads wrong.",
+   "why": "Seen from straight above, lit from the top left, one ink line from the game. Each is one moulded form, detail kept to what reads at game size.",
+   "pick": [
+    "log",
+    "mushroom-big",
+    "tree"
+   ],
+   "items": [
+    {
+     "id": "tree",
+     "label": "Tree (crown)",
+     "image": "../../../docs/clips/r24-props-wild/tree.png",
+     "text": "Only the crown, kept to one cell: it is the obstacle, so it never covers a fighter."
+    },
+    {
+     "id": "stump",
+     "label": "Stump",
+     "image": "../../../docs/clips/r24-props-wild/stump.png",
+     "text": "Ringed face with one crack, five roots of different lengths."
+    },
+    {
+     "id": "log",
+     "label": "Fallen log",
+     "image": "../../../docs/clips/r24-props-wild/log.png",
+     "text": "Two cells long: sawn end, broken end, branch stub, moss."
+    },
+    {
+     "id": "bramble",
+     "label": "Thorn bush",
+     "image": "../../../docs/clips/r24-props-wild/bramble.png",
+     "text": "A dark mound with thorns all round its edge, canes and red berries."
+    },
+    {
+     "id": "mushroom-big",
+     "label": "Toadstool",
+     "image": "../../../docs/clips/r24-props-wild/mushroom-big.png",
+     "text": "A great red toadstool with two young ones."
+    }
+   ]
+  },
+  {
+   "id": "cold-hot",
+   "kind": "board",
+   "rarity": "rare",
+   "title": "Ice and fire",
+   "text": "Large, on their own floor. Tick what you would keep; comment on what reads wrong.",
+   "why": "Seen from straight above, lit from the top left, one ink line from the game. Each is one moulded form, detail kept to what reads at game size.",
+   "pick": [
+    "crystals",
+    "lava-vent",
+    "basalt"
+   ],
+   "items": [
+    {
+     "id": "crystals",
+     "label": "Crystals",
+     "image": "../../../docs/clips/r24-props-wild/crystals.png",
+     "text": "Ice-blue shards bursting out of a rock seat. Frost."
+    },
+    {
+     "id": "ice-chunks",
+     "label": "Ice chunks",
+     "image": "../../../docs/clips/r24-props-wild/ice-chunks.png",
+     "text": "Ragged chunks heaped like boulders, as you asked: not spikes."
+    },
+    {
+     "id": "lava-vent",
+     "label": "Lava vent",
+     "image": "../../../docs/clips/r24-props-wild/lava-vent.png",
+     "text": "A black cone with a glowing crater and hot cracks. Ember."
+    },
+    {
+     "id": "basalt",
+     "label": "Basalt columns",
+     "image": "../../../docs/clips/r24-props-wild/basalt.png",
+     "text": "Six-sided column tops at three heights. Ember."
+    }
+   ]
+  },
+  {
+   "id": "desert-water",
+   "kind": "board",
+   "rarity": "rare",
+   "title": "Desert and water",
+   "text": "Large, on their own floor. Tick what you would keep; comment on what reads wrong.",
+   "why": "Seen from straight above, lit from the top left, one ink line from the game. Each is one moulded form, detail kept to what reads at game size.",
+   "pick": [
+    "cactus",
+    "beast-skull",
+    "lily-pads"
+   ],
+   "items": [
+    {
+     "id": "cactus",
+     "label": "Barrel cacti",
+     "image": "../../../docs/clips/r24-props-wild/cactus.png",
+     "text": "Three barrel cacti: ribs, spines, one pink flower. Dunes."
+    },
+    {
+     "id": "beast-skull",
+     "label": "Beast skull",
+     "image": "../../../docs/clips/r24-props-wild/beast-skull.png",
+     "text": "A huge horned skull from above. Dunes."
+    },
+    {
+     "id": "ribcage",
+     "label": "Ribcage",
+     "image": "../../../docs/clips/r24-props-wild/ribcage.png",
+     "text": "Two cells long: spine and ribs of a giant. Dunes."
+    },
+    {
+     "id": "ant-mound",
+     "label": "Termite mound",
+     "image": "../../../docs/clips/r24-props-wild/ant-mound.png",
+     "text": "A lumpy clay mound with chimney mouths. Dunes."
+    },
+    {
+     "id": "reeds",
+     "label": "Reeds",
+     "image": "../../../docs/clips/r24-props-wild/reeds.png",
+     "text": "Blades fanning over a mud tussock, cattail heads. Sewers."
+    },
+    {
+     "id": "lily-pads",
+     "label": "Lily pads",
+     "image": "../../../docs/clips/r24-props-wild/lily-pads.png",
+     "text": "Flat on water, no shadow, walked over. Five leaves and a flower."
+    },
+    {
+     "id": "web",
+     "label": "Web",
+     "image": "../../../docs/clips/r24-props-wild/web.png",
+     "text": "Flat on the floor, no shadow: spokes, frost beads, a wrapped catch."
+    }
+   ]
+  }
+ ]
+}
