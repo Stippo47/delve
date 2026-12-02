@@ -11,6 +11,8 @@ for f in js/*.js; do node --check $f || { echo BAD $f; exit 1; }; done
 if git diff --name-only HEAD~1 HEAD | xargs grep -Il -i -e isaiah -e mememonkey 2>/dev/null; then echo NAME FOUND; exit 1; fi
 git push -q
 [ -f tools/riffle/decks/$D ] && python "$HOME/.claude/skills/riffle/riffle.py" deck tools/riffle/decks/$D 2>&1 | tail -4
+cd ~ 2>/dev/null; cd - >/dev/null
+for j in "$W/tools/node_modules" "$W/node_modules"; do [ -e "$j" ] && cmd //c rmdir "$(cygpath -w "$j")" 2>/dev/null; done # links to the main checkout: unlink, never delete through them
 git worktree remove --force $W 2>/dev/null || { rm -rf $W; git worktree prune; }
 git branch -D $L >/dev/null
 echo "landed $L"
