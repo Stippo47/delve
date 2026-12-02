@@ -72,6 +72,9 @@ roll call (goblins, assassins, samurai, wide tanks), the rest as before. Contact
   holds steady instead of chasing, so the scattered stretches stay wide. That's the pull-back the designer accepted.
 - The camera trails a fast chase a little (spring + dead zone); the lead helps but doesn't remove it.
 - Callout with kinds mixed in one ring: rings of one colour for several kinds; the tags say which, but it's busier.
+- Films with the old title-card opening (werewolves, bomb rush, farmer-witch) keep round 20's own bars, which still
+  drop a name that doesn't fit (bomb rush's goblins show faces and a count only). Left as it was, as that opening's look.
+- Headless Edge died twice mid-film this round (rollcall test, Bone King); both were filmed again. film-pair.sh retries.
 - Films are large (12-70 MB): Riffle's squeeze will shrink them until the Riffle lane lands.
 
 ## Switches
