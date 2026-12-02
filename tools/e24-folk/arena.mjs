@@ -35,14 +35,14 @@ try {
       const byKind = (k) => us.find((u) => u.kind === k && !u.__placed);
       const cx = w.W / 2, cy = w.H / 2;
       const place = (kinds, x, face, gap) => { const n = kinds.length; kinds.forEach((k, i) => { const u = byKind(k); if (!u) return; u.__placed = true; u.x = x; u.y = cy + (i - (n - 1) / 2) * gap; u.facing = face; u.vx = u.vy = 0; u.aim = face; }); };
-      const rows = s.rows || 1, per = Math.ceil(red.length / rows), gap = s.gap || 62;
-      for (let r = 0; r < rows; r++) place(red.slice(r * per, (r + 1) * per), cx + 40 + r * (s.rowGap || 70), Math.PI, gap);
-      place(s.heroes, cx - 44, 0, gap);
+      const rows = s.rows || 1, per = Math.ceil(red.length / rows), gap = s.gap || 84;
+      for (let r = 0; r < rows; r++) place(red.slice(r * per, (r + 1) * per), cx + (s.ox ?? 70) + 60 + r * (s.rowGap || 84), Math.PI, gap);
+      place(s.heroes, cx + (s.ox ?? 70) - 60, 0, gap);
       for (const u of w.units) if (!u.__placed) { u.dead = true; u.x = cx; u.y = cy; }
       w.units = w.units.filter((u) => u.__placed);
-      if (s.clear !== false) { for (const key of ['props', 'obstacles', 'rocks', 'hazards']) if (Array.isArray(w[key])) w[key] = w[key].filter((p) => Math.hypot(p.x - cx, p.y - cy) > 200); }
+      if (s.clear !== false) { for (const key of ['props', 'obstacles', 'rocks', 'hazards', 'cells', 'decor', 'pillars']) if (Array.isArray(w[key])) w[key] = w[key].filter((p) => Math.hypot(p.x - cx, p.y - cy) > 200); }
       if (s.zoom) R.setZoom(s.zoom);
-      R.snapCamera();
+      GAME.run.fade = 0; R.snapCamera();
     }, s);
     for (let i = 0; i < 40; i++) { { const er = await page.evaluate(() => { try { GAME.recFrame(0); return null; } catch (e) { return String(e.stack || e); } }); if (er && i === 0) console.log('draw error', er); } await page.waitForTimeout(120); const ok = await page.evaluate(async () => { const P = await import('./js/parts.js'); return true; }); if (i > 12 && ok) break; }
     const out = path.resolve(ROOT, s.out); fs.mkdirSync(path.dirname(out), { recursive: true });
