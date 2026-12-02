@@ -55,11 +55,13 @@ export const SCENES = {
   // the hero in the middle, enemies closing from every side (rings round the hero)
   ring: { hero: [235, 175], foes: [F('melee', [345, 175]), F('fast', [120, 175]), F('melee', [235, 72]), F('fast', [235, 282]), F('melee', [345, 85])] },
   // a pack coming from far off (things thrown or cast at a spot)
-  pack: { hero: [90, 175], foes: [F('melee', [340, 175]), F('fast', [375, 125]), F('fast', [375, 228]), F('melee', [410, 175]), F('heavy', [430, 95])] },
+  // (round 24, lane abil24: closer in, and its far one a shooter: the designer, "make the dummies actually attack with
+  // attacks"; from where they stood the orc and the back two never reached the hero before the loop ended)
+  pack: { hero: [90, 175], foes: [F('melee', [285, 175]), F('fast', [315, 125]), F('fast', [315, 228]), F('melee', [350, 175]), F('shooter', [425, 95])] },
   // a line of them, one behind the other (things that go through)
-  line: { hero: [90, 175], foes: [F('melee', [245, 175]), F('melee', [320, 178], { hold: true }), F('heavy', [400, 172], { hold: true })] },
+  line: { hero: [90, 175], foes: [F('melee', [230, 175]), F('melee', [300, 178], { hold: true }), F('shooter', [375, 172], { hold: true })] }, // (round 24, lane abil24: closer in, the back one a shooter: the orc never reached the hero in a loop)
   // spread over the yard (things that jump from one to the next, or pick one out)
-  spread: { hero: [90, 175], foes: [F('melee', [250, 110]), F('fast', [290, 245]), F('melee', [345, 160]), F('shooter', [425, 88]), F('heavy', [415, 262])] },
+  spread: { hero: [90, 175], foes: [F('melee', [240, 110]), F('fast', [330, 230]), F('melee', [320, 160]), F('shooter', [425, 88]), F('heavy', [280, 275])] }, // (round 24, lane abil24: closer in)
   // shooters at the back, one fighter coming in (shields, walls, things that stop shots)
   shooters: { hero: [100, 175], foes: [F('shooter', [410, 95]), F('shooter', [420, 255]), F('melee', [330, 175])] },
   // casters at the back throwing spells (magic stoppers)
@@ -83,7 +85,7 @@ export const SCENES = {
   // a friend with statuses on it and its attacker
   statusFriend: { hero: [90, 110], friends: [{ at: [210, 262], hp: 0.5, st: { poison: 75, burn: 55 } }], foes: [F('poisoner', [300, 262], { on: 0 }), F('burner', [250, 320], { on: 0 }), F('fast', [330, 100])] },
   // bodies on the floor and enemies coming
-  corpse: { hero: [90, 175], corpses: [[205, 118], [215, 238]], foes: [F('melee', [345, 175]), F('fast', [385, 115]), F('fast', [385, 240]), F('melee', [425, 175])] },
+  corpse: { hero: [90, 175], corpses: [[205, 118], [215, 238]], foes: [F('melee', [310, 175]), F('fast', [350, 115]), F('fast', [350, 240]), F('shooter', [425, 175])] }, // (round 24, lane abil24: closer in, the back one a shooter)
   // one enemy nearly dead among others
   lowFoe: { hero: [100, 175], foes: [F('melee', [270, 175], { hp: 0.18, mortal: true }), F('melee', [330, 110], { hp: 0.22, mortal: true }), F('fast', [340, 245])] },
   // a friend fighting an enemy across the yard (an enemy busy with someone else)
@@ -125,7 +127,7 @@ export const ABILITY_SCENE = {
   // Plague Doctor
   miasma: S('pack'), cure: S('statusFriend'), leeches: S('selfHurt'),
   // Old Guard
-  greatSweep: S('front'), rallyCry: S('partyFight', { friends: [{ at: [185, 92], hp: 0.6, stun: 2.5, st: { stagger: 60 } }, { at: [185, 258], hp: 0.55, st: { stagger: 70 } }], foes: [F('heavy', [265, 92], { on: 0 }), F('heavy', [265, 258], { on: 1 }), F('melee', [400, 175])] }), pommelStrike: S('incomingShots'),
+  greatSweep: S('front'), rallyCry: S('partyFight', { friends: [{ at: [185, 92], hp: 0.6 }, { at: [185, 258], hp: 0.55 }], foes: [F('heavy', [240, 92], { on: 0, carry: { stagger: 60 }, stunHit: 2.5 }), F('heavy', [240, 258], { on: 1, carry: { stagger: 70 } }), F('melee', [400, 175])], readyAt: 1.1, forceAt: 3 }), // (round 24, lane abil24: the stun and the staggers struck on by the orcs in view, not there from the start) pommelStrike: S('incomingShots'),
   // Dame
   riposte: S('incoming', { foes: [F('heavy', [265, 175], { on: 'hero' }), F('melee', [45, 175], { on: 'hero' })] }), challenge: S('hurtFriend', { addFoes: [F('fast', [330, 300], { on: 0 })] }), disarm: S('front'),
   // Griffon
@@ -143,7 +145,7 @@ export const ABILITY_SCENE = {
   // Haymaker
   toss: S('pair'), pitchHay: S('front'), forkCharge: S('pack', { wall: WALL_R }),
   // Digger
-  dirtFling: S('front', { friends: [{ at: [175, 262], hp: 0.6, st: { burn: 40, poison: 40 } }], addFoes: [F('burner', [250, 320], { on: 0 })] }), burrow: S('spread'), spadeBat: S('front'),
+  dirtFling: S('front', { friends: [{ at: [175, 262], hp: 0.6, st: { burn: 40, poison: 40 } }], addFoes: [F('burner', [250, 320], { on: 0 }), F('poisoner', [110, 320], { on: 0 })] }), // (round 24, lane abil24: the poison's giver there too) burrow: S('spread'), spadeBat: S('front'),
   // Grandpa
   // (round 19, lane caster19: Bread Toss with Grandpa hurt too, so II's second loaf is tossed up and caught; Sheaves, Old
   // Tales' slot: hurt friends near the fight, enemies walking in through where the hay lands)
@@ -212,7 +214,7 @@ export const ABILITY_SCENE = {
   // Air Mage
   gale: S('front', { wall: WALL_R, addFoes: [F('shooter', [400, 70]), F('shooter', [400, 280])] }), updraft: S('pair'), cyclone: S('pack'),
   // Warden
-  manacle: S('casters', { addFoes: [F('shooter', [380, 175])] }), nullify: S('casters', { hero: [200, 175], friends: [{ at: [180, 280], hp: 0.6, st: { poison: 60, burn: 40 } }], foes: [F('caster', [330, 95]), F('caster', [340, 255]), F('poisoner', [270, 300], { on: 0 }), F('shooter', [420, 175])] }), chainGang: S('ring'),
+  manacle: S('casters', { addFoes: [F('shooter', [380, 175])] }), nullify: S('casters', { hero: [200, 175], friends: [{ at: [180, 280], hp: 0.6, st: { poison: 60, burn: 40 } }], foes: [F('caster', [330, 95]), F('caster', [340, 255]), F('poisoner', [270, 300], { on: 0 }), F('burner', [90, 300], { on: 0 })] }), // (round 24, lane abil24: the burn's giver there too, in the shooter's place) chainGang: S('ring'),
   // Telekinetic
   hurl: S('corpse'), levitate: S('spread'), mindShield: S('shooters', { friends: [{ at: [150, 250], hp: 0.35 }], addFoes: [F('melee', [240, 300], { on: 0 })] }),
   // Earth Mage

@@ -45,7 +45,7 @@ export function checkAbility(id, ab, tier, loops = LOOPS) {
   const flag = (k, why) => { cur.flags[k] = (cur.flags[k] || 0) + 1; if (cur.why.length < 6 && !cur.why.includes(k + ': ' + why)) cur.why.push(k + ': ' + why); };
   const keys = new Set(); let pend = [];
   const heroSide = (u) => S.hero && u && u.team === S.hero.team && !u.partOf;
-  const recent = (e) => !!(e.anim || e.act || (e.lastAttackT != null && S.w.time - e.lastAttackT < 1.2) || e.dashT > 0 || e.chargeT > 0 || Math.hypot(e.vx || 0, e.vy || 0) > 200);
+  const recent = (e) => !!(e.anim || e.act || (e.lastAttackT != null && S.w.time - e.lastAttackT < 2) || e.dashT > 0 || e.chargeT > 0 || Math.hypot(e.vx || 0, e.vy || 0) > 200);
   newLoop();
   AUDIT.on = (ev, w, u, src, amt, o = {}) => {
     if (w && w !== S.w) return;
@@ -54,7 +54,7 @@ export function checkAbility(id, ab, tier, loops = LOOPS) {
     if (u && u.team !== S.hero.team && (ev === 'swing' || ev === 'cast' || ev === 'abRun')) cur.foeSeen.set(u, true);
     if (ev === 'abRun' && u === S.hero && o.ab === ab && cur.cast == null) cur.cast = S.t;
     if ((ev === 'hurt' || ev === 'status') && u && u.team !== S.hero.team && ownerOf(src || o.by) === S.hero && cur.cast != null) cur.reached = true;
-    if ((ev === 'heal' || ev === 'buff') && cur.cast != null && S.t - cur.cast < 4) cur.reached = true;
+    if ((ev === 'heal' || ev === 'buff' || ev === 'hook') && cur.cast != null && S.t - cur.cast < 4) cur.reached = true;
     // the hero's side hitting a foe: is there anything to see at the one hit (a shot by it, a mark, a zone, a body)?
     if (ev === 'dealt' && u && u.team !== S.hero.team && src && ownerOf(src) === S.hero && !o.dot && !o.proc && !o.stk) {
       const gap = Math.hypot(src.x - u.x, src.y - u.y) - (src.r || 0) - (u.r || 0);

@@ -306,9 +306,17 @@ function heroStage(S, spec) {
       const e = spawn(w, kindOf(f.k), f.at[0], f.at[1], { mult: 1, hpMul: FOE_HP });
       e.aggro = true; e.dmgMul *= FOE_DMG; e.barAlways = true; e.spec = f; e.home = { x: f.at[0], y: f.at[1] };
       e.facing = Math.atan2(hy - e.y, hx - e.x);
+      // (round 24, lane abil24: it comes for its target from the first moment, no wandering about first: the designer,
+      // "make the dummies actually attack with attacks")
+      { const v = (f.on === 'hero' ? u : typeof f.on === 'number' ? friends[f.on] : null) || u; if (v) { e.target = v; e.mode = 'approach'; e.modeT = 0; e.thinkT = 0; e.facing = Math.atan2(v.y - e.y, v.x - e.x); } }
       if (f.hp) e.hp = e.maxHp * f.hp;
       if (f.hold || sc.holdFoes) { e.baseMove = e.moveMul; e.moveMul = 1e-4; } // held where it stands (a line to go through) until the ability has gone
       if (!f.mortal) e.trinketHooks = [...(e.trinketHooks || []), KEEP_UP];
+      // (round 24, lane abil24: carry / stunHit, what its blows put on in this scene, so a friend's stagger or stun is
+      // put on in view by the foe on it, not there from the start with no one having done it)
+      if (f.carry || f.stunHit) e.trinketHooks = [...(e.trinketHooks || []), { hit(w2, a, t, amt, oo) { if (oo.dot || oo.proc || !t || t.team === a.team) return;
+        for (const k in f.carry || {}) addStatus(w2, t, k, f.carry[k], a);
+        if (f.stunHit && !a._stunGiven) { a._stunGiven = true; stun(w2, t, f.stunHit); } } }];
       if (sc.charmed && foes.length < 3) { e.st.charm = 70; e.stBy = { ...(e.stBy || {}), charm: u }; }
       foes.push(e); return e;
     };
