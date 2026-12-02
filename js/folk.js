@@ -277,15 +277,15 @@ const FACE = {
     S.def(`<linearGradient id="gStub" x1="0" y1="112" x2="0" y2="153" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${c}" stop-opacity="0"/><stop offset="0.4" stop-color="${c}" stop-opacity="0.4"/><stop offset="1" stop-color="${c}" stop-opacity="0.58"/></linearGradient>`);
     S.raw(`<use href="#${P.head}" fill="url(#gStub)"/>`);
   } },
-  moustache: { noCurve: true, over(S, P) { S.shape(tache(131, 1, 1), { color: P.fc, hair: P.fh, shadow: 3, on: [P.head] }); } },
-  vandyke: { noCurve: true, over(S, P) { FACE.goatee.over(S, P); S.shape(tache(131, 0.82, 0), { color: P.fc, hair: P.fh, shadow: 3, on: [P.head] }); } },
+  moustache: { noCurve: true, ownTache: true, over(S, P) { if (P.noTache) return; /* (round 24, lane a24-facehair: a chosen moustache takes its place) */ S.shape(tache(131, 1, 1), { color: P.fc, hair: P.fh, shadow: 3, on: [P.head] }); } },
+  vandyke: { noCurve: true, ownTache: true, over(S, P) { FACE.goatee.over(S, P); if (P.noTache) return; /* (round 24, lane a24-facehair) */ S.shape(tache(131, 0.82, 0), { color: P.fc, hair: P.fh, shadow: 3, on: [P.head] }); } },
   goatee: { over(S, P) { S.shape('M 87 143.5 C 91 141.5 95 143.5 100 143.5 C 105 143.5 109 141.5 113 143.5 C 116 152 111 163 100 168 C 89 163 84 152 87 143.5 Z', { color: P.fc, hair: P.fh, shadow: 3 }); } },
   chops: { over(S, P) { for (const s of [-1, 1]) { const pts = [[55, 100], [62.5, 101.5], [65, 116], [71, 129], [80, 140], [78, 150.5], [66, 153], [53, 141], [49.5, 127], [54, 116]].map(([x, y]) => [s < 0 ? x : 200 - x, y]); S.shape(blob(s < 0 ? pts : pts.reverse(), 0.9), { color: P.fc, hair: P.fh, shadow: 3 }); } } },
   scruff: { over(S, P) { S.shape(horseshoe(2, 159, 143.5, 4), { color: P.fc, hair: P.fh, shadow: 3 }); } },
   full: { over(S, P) { S.shape(circles([[81, 159, 9.5], [100, 164, 10.5], [119, 159, 9.5]]), { color: P.fc, hair: P.fh, shadow: 4 }); S.shape(horseshoe(5, 166), { color: P.fc, hair: P.fh, shadow: 0 }); } },
-  long: { noCurve: true, over(S, P) {
+  long: { noCurve: true, ownTache: true, over(S, P) { // (round 24, lane a24-facehair: ownTache, and a chosen moustache takes its place)
     S.shape(`M 55 100 C 57 103 60 103.5 62 102 C 64 118 71 128 84 131 L 116 131 C 129 128 136 118 138 102 C 140 103.5 143 103 145 100 C 146 106 146.5 111 146 116 C 157 132 150 153 133 170 C 122 182 110 189 100 192 C 90 189 78 182 67 170 C 50 153 43 132 54 116 C 53.5 111 54 106 55 100 Z`, { color: P.fc, hair: P.fh, shadow: 4 });
-    S.shape(tache(133, 1.05, 2), { color: light(P.fc, 1.07), hair: false, shadow: 3, side: true });
+    if (!P.noTache) S.shape(tache(133, 1.05, 2), { color: light(P.fc, 1.07), hair: false, shadow: 3, side: true });
   } },
   braided: { over(S, P) {
     S.shape(circles([[100, 170, 8], [100, 182, 6.8], [100, 192, 5.6]]), { color: shade(P.fc, 0.93), hair: P.fh, shadow: 0 });
@@ -295,16 +295,250 @@ const FACE = {
   forked: { over(S, P) { S.shape('M 74 150 C 82 157 92 160 98.5 159 C 99 170 93 182 81 189 C 74 178 72 163 74 150 Z M 101.5 159 C 108 160 118 157 126 150 C 128 163 126 178 119 189 C 107 182 101 170 101.5 159 Z', { color: P.fc, hair: P.fh, shadow: 4 }); S.shape(horseshoe(4, 163), { color: P.fc, hair: P.fh, shadow: 0 }); } },
 };
 
+// ================================================================ round 24, lane a24-facehair: more hair, beards,
+// moustaches and hair colours. Everything above draws exactly as before; the new pieces only show when asked for.
+// New spec fields (all optional, left out of the key when unset): tache (a moustache of its own, over any beard, in
+// place of the beard's own), grey (greying: touch / salt / silver), beardCol (the beard's own hair colour).
+// Lifted from today's heroes: the Chef's handlebar, the Grenadier's and Pirate's puffy lobed moustaches, the
+// Marksman's thin moustache under the curve and pointed beard, the Warhelm's jagged beard, the Grandpa's long pointed
+// white beard with its lighter moustache, the Harpooner's cloud beard, the Shaman's beaded braids, the Wildmane's
+// spikes, the Dame's bound tail. Same rulings as above.
+export const HAIR_MORE = { // never rolled by randomFolk; HAIR_COLOURS (the game's colour picker) is left alone
+  raven: { name: 'Blue-black', c: '#2E2D3E' }, auburn: { name: 'Auburn', c: '#8A3A28' }, copper: { name: 'Copper', c: '#C25E2E' }, strawberry: { name: 'Strawberry', c: '#DE9A6A' },
+  ash: { name: 'Ash blonde', c: '#BCAE8E' }, flaxen: { name: 'Flaxen', c: '#EDDCA6' }, pepper: { name: 'Salt and pepper', c: '#6F6E76' }, silver: { name: 'Silver', c: '#C8CCD4' },
+  // dyes, kept apart like the fantasy skins (the same as js/tint.js's)
+  crimson: { name: 'Crimson', c: '#B03A3A', dye: true }, pink: { name: 'Pink', c: '#E08AB0', dye: true }, violet: { name: 'Violet', c: '#7A5AA8', dye: true },
+  blue: { name: 'Blue', c: '#4E74B8', dye: true }, teal: { name: 'Teal', c: '#3F9A94', dye: true }, green: { name: 'Green', c: '#5E9A48', dye: true },
+};
+export const GREYING = { touch: { name: 'Touch of grey', t: 0.28 }, salt: { name: 'Greying', t: 0.5 }, silver: { name: 'Mostly grey', t: 0.74 } };
+const GREY_TO = '#B7B6BC';
+const hairColOf = (k) => HAIR_COLOURS[k] || HAIR_MORE[k] || HAIR_COLOURS[BASE.hairCol];
+const hairHex = (k, grey) => { const c = hairColOf(k).c, g = GREYING[grey]; return g ? mixc(c, GREY_TO, g.t) : c; };
+const MORE_FIELDS = ['tache', 'grey', 'beardCol'];
+function normalMore(s) {
+  if (!TACHES[s.tache]) delete s.tache;
+  if (!GREYING[s.grey]) delete s.grey;
+  if (!HAIR_COLOURS[s.beardCol] && !HAIR_MORE[s.beardCol]) delete s.beardCol;
+}
+const describeMore = (s) => (s.tache ? `, ${TACHE_NAMES[s.tache].name.toLowerCase()} moustache` : '') + (s.beardCol ? `, ${hairColOf(s.beardCol).name.toLowerCase()} beard` : '') + (s.grey ? `, ${GREYING[s.grey].name.toLowerCase()}` : '');
+
+// ---------------------------------------------------------------- more hair
+Object.assign(HAIRS, {
+  undercut: { name: 'Undercut', r24: true }, sidecut: { name: 'Shaved sides', r24: true }, spiky: { name: 'Spiky', r24: true }, wild: { name: 'Wild mane', r24: true },
+  quiff: { name: 'Quiff', r24: true }, receding: { name: 'Receding', r24: true }, tonsure: { name: 'Tonsure', r24: true }, combover: { name: 'Comb-over', r24: true },
+  mullet: { name: 'Mullet', r24: true }, fringe: { name: 'Long with fringe', r24: true }, halfup: { name: 'Half up', r24: true }, curlylong: { name: 'Long curls', r24: true },
+  dreads: { name: 'Long dreadlocks', r24: true }, cornrows: { name: 'Cornrows', r24: true }, puffs: { name: 'Two puffs', r24: true }, crownbun: { name: 'Top bun', r24: true },
+  twinbuns: { name: 'Two buns', r24: true }, braidcrown: { name: 'Crown braid', r24: true }, sidebraid: { name: 'Side braid', r24: true }, vikingbraid: { name: 'Shaved with braid', r24: true },
+  wrapped: { name: 'Bound tail', r24: true },
+});
+// points round a centre, every other one further out (spikes and tufts); jit nudges each one
+const ring = (cx, cy, r0, r1, a0, a1, n, jit = []) => Array.from({ length: n }, (_, i) => { const a = (a0 + (a1 - a0) * i / (n - 1)) * Math.PI / 180, r = (i % 2 ? r1 : r0) + (jit[i % (jit.length || 1)] || 0); return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; });
+const along = (pts, n) => { // n points spaced evenly along a polyline
+  const L = [0]; for (let i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  return Array.from({ length: n }, (_, k) => { const d = L[L.length - 1] * k / (n - 1); let i = 1; while (i < L.length - 1 && L[i] < d) i++; const t = (d - L[i - 1]) / ((L[i] - L[i - 1]) || 1); return [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * t, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * t]; });
+};
+const wraps = (S, P, spine, idx, w) => { // metal bands round a braid or tail: short bars across it
+  for (const i of idx) { const a = spine[Math.max(0, i - 1)], b = spine[Math.min(spine.length - 1, i + 1)], ang = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI + 90;
+    S.shape(rr(0, 0, w, 5.2, 2.4), { color: METALS[P.metal][0], T: frame(spine[i][0], spine[i][1], ang), shadow: 1.6 }); }
+};
+const shavedCap = (S, P) => STYLE.shaved.cap(S, P);
+Object.assign(STYLE, {
+  undercut: { bare: true, cap(S, P) { // the sides and back cut to the scalp, the long top swept over to one side and down past the brow
+    shavedCap(S, P);
+    H(S, P, blob([[80, 93], [74, 76], [76, 56], [88, 43], [106, 37], [126, 40], [143, 53], [152, 74], [154, 98], [151, 118], [144, 126], [139, 112], [131, 99], [118, 92], [104, 90], [90, 93]]));
+  } },
+  sidecut: { bare: true, cap(S, P) { // a broad flat crop down the middle, the sides cut to the scalp (wider and smoother than the mohawk)
+    shavedCap(S, P);
+    H(S, P, blob(symCW([[100, 37], [85, 38.5], [75, 46], [71, 61], [71, 78], [74, 92], [82, 98], [91, 94], [100, 97]])));
+  } },
+  spiky: { top: 96, cap(S, P) { // long sharp spikes all round, standing well off the head (the Wildmane's)
+    const pts = ring(100, 84, 49, 71, 163, 377, 15, [0, 0, 1, -3, 2, 4, -1, 2, 0, -4, 3, 1, -2, 0, 0]);
+    H(S, P, poly(pts.concat([[146, 103], [139, 96], [134, 114], [124, 96], [115, 112], [104, 95], [95, 112], [85, 96], [76, 113], [66, 97], [61, 114], [54, 102]])));
+  } },
+  wild: { top: 97, ears: true, back(S, P) { // a big tufty mane behind and round the face, down to the shoulders
+    const tufts = Array.from({ length: 17 }, (_, i) => { const a = (122 + i * 18.5) * Math.PI / 180, r = 58 + (i % 3 === 1 ? 6 : 0); return [100 + r * Math.cos(a), 94 + r * Math.sin(a), 15 + (i % 2) * 2]; });
+    HB(S, P, circles(tufts.concat([[100, 92, 60]])), { col: shade(P.col, 0.9), name: 'hairBack' });
+  }, cap(S, P) {
+    const rim = Array.from({ length: 11 }, (_, i) => { const a = (172 + i * 19.6) * Math.PI / 180; return [100 + 48 * Math.cos(a), 84 + 48 * Math.sin(a), 13 + (i % 2) * 2]; });
+    H(S, P, slickCap + ' ' + circles(rim.concat(fringe(95, 6, 11, 58, 142, 12), [[100, 70, 34]])));
+  } },
+  quiff: { bare: true, top: 92, cap(S, P) { // short sides, the front swept up into a big rounded roll over the brow
+    shavedCap(S, P);
+    const top = H(S, P, blob(symCW([[100, 38], [84, 39], [72, 48], [67, 64], [68, 82], [72, 92], [100, 92]])));
+    S.shape(blob([[67, 98], [64, 80], [72, 64], [90, 57], [110, 57], [128, 64], [136, 80], [133, 94], [122, 102], [106, 104.5], [94, 104.5], [78, 102]]), { color: light(P.col, 1.08), hair: true, shadow: 6, on: [P.head, top] });
+  } },
+  receding: { top: 76, cap(S, P) { // the hairline far back at the temples, a peak left in the middle
+    H(S, P, CAP + ' C 150 98 147 90 141 88 C 133 86 128 76 119 72 C 110 69 104 76 100 82 C 96 76 90 69 81 72 C 72 76 67 86 59 88 C 53 90 50 98 49 106 Z');
+  } },
+  tonsure: { bare: true, cap(S, P) { // the monk's ring: the crown shaved bare, a band of hair all round it
+    H(S, P, CAP + ' C 149 99 132 92 100 92 C 68 92 51 99 49 106 Z ' + ell(100, 69, 30, 22.5), { rule: 'evenodd' });
+  } },
+  combover: { bare: true, cap(S, P) { // balding, a few long strands from over one ear laid across the bare top
+    STYLE.balding.cap(S, P);
+    const strands = [[[52, 96], [74, 64], [138, 70]], [[51, 86], [70, 54], [132, 58]], [[55, 76], [78, 46], [126, 50]]].map(([a, b, c], i) => ribbon(qcurve(a, b, c, 9), (t) => (4.8 - i * 0.3) * (1 - 0.55 * t * t)));
+    H(S, P, strands.join(' '), { shadow: 2.5 });
+  } },
+  mullet: { top: 93, back(S, P) { // short on top, long at the back: the long part shows behind the ears down to the shoulders
+    HB(S, P, 'M 46 104 C 40 78 60 50 100 50 C 140 50 160 78 154 104 C 162 118 170 140 166 160 C 163 172 152 174 147 164 C 144 156 141 150 139 146 L 61 146 C 59 150 56 156 53 164 C 48 174 37 172 34 160 C 30 140 38 118 46 104 Z', { col: shade(P.col, 0.9) });
+  }, cap(S, P) { STYLE.crop.cap(S, P); } },
+  fringe: { top: 104, ears: true, back(S, P) { STYLE.long.back(S, P); }, cap(S, P) { // long and straight, a blunt fringe cut straight across the brow
+    const locks = [-1, 1].map((s) => ribbon([[100 + s * 47, 96], [100 + s * 52, 112], [100 + s * 53.5, 130], [100 + s * 51.5, 148], [100 + s * 48, 162]], (t) => 9 + 1.5 * Math.sin(Math.PI * t) - 5 * t * t)).join(' ');
+    const lk = S.shape(locks, { color: shade(P.col, 0.94), hair: true, shadow: 3 });
+    S.shape(CAP + ' C 152 112 147 116 142 110 C 128 106 114 108 100 108 C 86 108 72 106 58 110 C 53 116 48 112 49 106 Z', { color: P.col, hair: true, shadow: 4, on: [P.head, lk] });
+  } },
+  halfup: { top: 88, ears: true, back(S, P) { STYLE.long.back(S, P); }, cap(S, P) { // long and loose, the top gathered into a small knot
+    STYLE.long.cap(S, P);
+    S.shape(circ(100, 54, 13.5), { color: shade(P.col, 0.88), hair: true, shadow: 5 });
+  } },
+  curlylong: { top: 96, ears: true, back(S, P) { // long curls: a mass of lobes behind the head and down both sides to the shoulders
+    const side = []; for (const s of [-1, 1]) for (const [x, y, r] of [[50, 102, 14], [54, 117, 13.5], [53, 132, 13], [57, 146, 12], [52, 158, 11], [61, 160, 9.5]]) side.push([100 + s * x, y, r]);
+    const rim = Array.from({ length: 11 }, (_, i) => { const a = (170 + i * 20) * Math.PI / 180; return [100 + 52 * Math.cos(a), 86 + 50 * Math.sin(a), 15]; });
+    HB(S, P, circles(rim.concat(side, [[100, 86, 54]])), { col: shade(P.col, 0.9), name: 'hairBack' });
+  }, cap(S, P) { STYLE.curly.cap(S, P); } },
+  dreads: { top: 95, ears: true, back(S, P) { // thick ropes all round, the long ones hanging over the shoulders, a metal cuff on a few
+    const rim = Array.from({ length: 8 }, (_, i) => { const a = (192 + i * 22.3) * Math.PI / 180; return [100 + 47 * Math.cos(a), 88 + 47 * Math.sin(a), 13]; });
+    const ropes = [], ends = [];
+    for (const s of [-1, 1]) for (const [x, y1, w, bend] of [[43, 176, 7.6, -3], [53.5, 166, 7.2, 1], [62, 156, 6.8, 3], [36, 150, 7, -6]]) { const sp = qcurve([100 + s * (x - 4), 90], [100 + s * (x + bend), (90 + y1) / 2], [100 + s * x, y1], 7); ropes.push(ribbon(sp, (t) => w * (1 - 0.18 * t))); ends.push(sp); }
+    HB(S, P, circles(rim) + ' ' + ropes.join(' ') + ' ' + ell(100, 88, 51, 47), { col: shade(P.col, 0.92) });
+    ends.forEach((sp, i) => { if (i % 4 === 0 || i % 4 === 2) wraps(S, P, sp, [5], 15); });
+  }, cap(S, P) { H(S, P, CAP + ' C 149 99 132 91 100 91 C 68 91 51 99 49 106 Z ' + circles(fringe(93, 5, 9.4, 64, 136, 7))); } },
+  cornrows: { bare: true, cap(S, P) { // rows of tight braids from the brow straight back over the scalp
+    shavedCap(S, P);
+    const rows = [];
+    for (let k = 0; k < 6; k++) { const u = (k - 2.5) / 2.5, x0 = 100 + u * 34, y0 = 92 + u * u * 8, x1 = 100 + u * 20, y1 = 45 + u * u * 6;
+      along(qcurve([x0, y0], [100 + u * 36, 64], [x1, y1], 9), 8).forEach(([x, y], i) => rows.push([x, y, 6.2 - i * 0.12])); }
+    H(S, P, circles(rows), { shadow: 2.5 });
+  } },
+  puffs: { top: 90, cap(S, P) { // tight curls pulled up into two round puffs on top
+    H(S, P, slickCap + ' ' + circles(fringe(90, 6, 7, 64, 136, 6)));
+    for (const s of [-1, 1]) { const cx = 100 + s * 30, cy = 54, lobes = Array.from({ length: 9 }, (_, i) => { const a = i * 40 * Math.PI / 180; return [cx + 15 * Math.cos(a), cy + 15 * Math.sin(a), 9.5]; });
+      S.shape(circles(lobes.concat([[cx, cy, 17]])), { color: P.col, hair: true, shadow: 4.5 }); }
+  } },
+  crownbun: { top: 84, cap(S, P) { H(S, P, slickCap); S.shape(circ(100, 58, 18), { color: shade(P.col, 0.88), hair: true, shadow: 6 }); } }, // the hair pulled up into a bun on the crown
+  twinbuns: { top: 88, cap(S, P) { H(S, P, partCap); for (const s of [-1, 1]) S.shape(circ(100 + s * 35, 52, 16), { color: shade(P.col, 0.88), hair: true, shadow: 5.5 }); } },
+  braidcrown: { top: 86, cap(S, P) { // parted, a braid wound round the head like a crown
+    H(S, P, partCap);
+    const pts = Array.from({ length: 22 }, (_, i) => { const a = (i / 22) * Math.PI * 2 + 0.07; return [100 + 47 * Math.cos(a), 73 + 25 * Math.sin(a), 7.4]; });
+    S.shape(circles(pts), { color: shade(P.col, 0.93), hair: true, shadow: 3.5 });
+  } },
+  sidebraid: { top: 88, back(S, P) { // one thick braid from under the hair, over the right shoulder
+    const sp = along([[149, 108], [156, 126], [156, 146], [149, 166], [141, 180]], 7);
+    HB(S, P, circles(sp.map(([x, y], i) => [x, y, 10.5 - i * 0.65])), { col: shade(P.col, 0.93) });
+    wraps(S, P, sp, [6], 12);
+  }, cap(S, P) { H(S, P, partCap); } },
+  vikingbraid: { bare: true, tail(S, P) { // the sides cut, the top left long and braided down the back, rings on the braid
+    const sp = [[100, 46], [102, 33], [101, 20.5], [99.5, 9], [100, -1]];
+    HB(S, P, circles(sp.map(([x, y], i) => [x, y, 11.5 - i * 1.4])), { col: shade(P.col, 0.92), shadow: 0 });
+    wraps(S, P, sp, [2, 4], 14);
+  }, cap(S, P) { shavedCap(S, P); H(S, P, blob(symCW([[100, 40], [88, 41], [80, 48], [77, 62], [78, 78], [82, 90], [91, 94], [100, 92]]))); } },
+  wrapped: { top: 86, tail(S, P) { // the Dame's: a long tail bound in rings down its length
+    const sp = qcurve([100, 52], [101, 30], [99, 3], 9);
+    HB(S, P, ribbon(sp, (t) => 9.5 - 3.5 * t), { col: shade(P.col, 0.92), shadow: 0 });
+    wraps(S, P, sp, [2, 4, 6], 21);
+  }, cap(S, P) { H(S, P, slickCap); } },
+});
+
+// ---------------------------------------------------------------- more facial hair
+Object.assign(BEARDS, {
+  heavystubble: { name: 'Heavy stubble', r24: true }, chinstrap: { name: 'Chin strap', r24: true }, soulpatch: { name: 'Soul patch', r24: true }, goatlong: { name: 'Goat beard', r24: true },
+  pointed: { name: 'Pointed beard', r24: true }, spade: { name: 'Spade beard', r24: true }, cloud: { name: 'Cloud beard', r24: true }, bushy: { name: 'Bushy beard', r24: true },
+  jagged: { name: 'Jagged beard', r24: true }, twinbraid: { name: 'Two beard braids', r24: true }, beaded: { name: 'Beaded beard', r24: true }, wizard: { name: 'Wizard beard', r24: true },
+  burnsides: { name: 'Big sideburns', r24: true },
+});
+// the jaw's edge for each head shape, from the left sideburn round the chin to the right one (for the thin chin strap)
+const JAW = {
+  round: [[55, 100], [55.5, 114], [60, 128], [68, 139.5], [80, 148], [100, 152.5], [120, 148], [132, 139.5], [140, 128], [144.5, 114], [145, 100]],
+  oval: [[56, 100], [56.5, 114], [61, 127], [69, 138.5], [80, 147], [100, 152.5], [120, 147], [131, 138.5], [139, 127], [143.5, 114], [144, 100]],
+  square: [[55, 100], [55, 114], [57.5, 128], [66, 141], [80, 149.5], [100, 151.6], [120, 149.5], [134, 141], [142.5, 128], [145, 114], [145, 100]],
+  full: [[54.5, 100], [54.5, 116], [56, 130], [64, 142], [80, 150], [100, 152.8], [120, 150], [136, 142], [144, 130], [145.5, 116], [145.5, 100]],
+};
+// a beard round the jaw as one shape with its sideburns: the inner edge round the mouth, then `outer` (right sideburn
+// round the bottom to the left one)
+const INNER = [[55, 100], [61.5, 102], [63.5, 117], [70.5, 130], [85, 141], [100, 143.5], [115, 141], [129.5, 130], [136.5, 117], [138.5, 102], [145, 100]];
+const jawBeard = (outer, smooth = true) => smooth ? blob(INNER.concat(outer), 0.75) : poly(INNER.concat(outer));
+const B4 = (S, P, d, o = {}) => S.shape(d, { color: P.fc, hair: P.fh, shadow: 4, ...o });
+// the Grandpa's lighter moustache on a long beard (a chosen moustache takes its place)
+const ownTache = (S, P, y = 133) => { if (!P.noTache) S.shape(tache(y, 1.05, 2), { color: light(P.fc, 1.07), hair: false, shadow: 3, side: true }); };
+Object.assign(FACE, {
+  heavystubble: { on(S, P) { // stubble grown dark: the jaw, the sideburns and the upper lip
+    const c = mixc(P.fc, P.skin.base, 0.18);
+    S.def(`<linearGradient id="gStub2" x1="0" y1="104" x2="0" y2="153" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${c}" stop-opacity="0"/><stop offset="0.3" stop-color="${c}" stop-opacity="0.5"/><stop offset="1" stop-color="${c}" stop-opacity="0.72"/></linearGradient>`);
+    S.raw(`<use href="#${P.head}" fill="url(#gStub2)"/><g clip-path="url(#headClip)"><path d="${tache(132, 1.02, 1)}" fill="${c}" opacity="0.3"/><path d="${horseshoe(0, 152)}" fill="${c}" opacity="0.3"/></g>`);
+  } },
+  chinstrap: { over(S, P) { B4(S, P, ribbon(JAW[P.headName] || JAW.round, (t) => 4.2 + 1.2 * Math.sin(Math.PI * t)), { shadow: 2.5 }); } }, // a thin line of beard along the jaw, ear to ear
+  soulpatch: { over(S, P) { B4(S, P, blob([[100, 142], [106, 143.5], [105.5, 150], [100, 156], [94.5, 150], [94, 143.5]], 0.9), { shadow: 2 }); } }, // a small tuft under the lip
+  goatlong: { over(S, P) { B4(S, P, 'M 88 145 C 93 142.5 107 142.5 112 145 C 116 159 110 178 100 193 C 90 178 84 159 88 145 Z'); } }, // a goat's: long, narrow, from the chin only
+  pointed: { over(S, P) { B4(S, P, blob([[80, 148], [120, 148], [116, 162], [106, 176], [100, 184], [94, 176], [84, 162]], 0.8)); B4(S, P, horseshoe(2, 158, 143.5, 3), { shadow: 0 }); } }, // the Marksman's: trimmed, coming to a point
+  spade: { over(S, P) { B4(S, P, blob([[68, 146], [100, 148], [132, 146], [137, 166], [134, 182], [118, 186], [100, 187], [82, 186], [66, 182], [63, 166]], 0.7)); B4(S, P, horseshoe(5, 166), { shadow: 0 }); } }, // broad, with a flat square bottom
+  cloud: { over(S, P) { // the Harpooner's: short and puffed out in round lobes all along the jaw
+    B4(S, P, circles([[58, 112, 8.5], [61, 126, 10.5], [68, 139, 11.5], [80, 150, 12], [93, 156, 12], [107, 156, 12], [120, 150, 12], [132, 139, 11.5], [139, 126, 10.5], [142, 112, 8.5]]));
+    B4(S, P, horseshoe(1, 152), { shadow: 0 });
+  } },
+  bushy: { over(S, P) { // big and untamed: wide past the cheeks, its edge in soft tufts
+    const tufts = Array.from({ length: 11 }, (_, i) => { const a = (8 + i * 16.4) * Math.PI / 180; return [100 + 47 * Math.cos(a), 124 + 50 * Math.sin(a), 12.5 + (i % 2) * 2.5]; });
+    B4(S, P, circles(tufts));
+    B4(S, P, horseshoe(7, 172), { shadow: 0 });
+  } },
+  jagged: { over(S, P) { // the Warhelm's: full, its bottom cut in sharp points
+    B4(S, P, jawBeard([[146, 98], [148.5, 116], [147, 133], [141, 150], [133, 163], [125, 159], [119, 177], [110, 166], [100, 186], [90, 166], [81, 177], [75, 159], [67, 163], [59, 150], [53, 133], [51.5, 116], [54, 98]], false));
+  } },
+  twinbraid: { over(S, P) { // a full beard ending in two braids, each with a ring, hanging from under it
+    for (const s of [-1, 1]) { const sp = along([[100 + s * 11, 160], [100 + s * 13, 176], [100 + s * 12, 192], [100 + s * 10, 203]], 5);
+      S.shape(circles(sp.map(([x, y], i) => [x, y, 7.6 - i * 0.7])), { color: shade(P.fc, 0.93), hair: P.fh, shadow: 3 }); wraps(S, P, sp, [3], 12); }
+    FACE.full.over(S, P);
+  } },
+  beaded: { noCurve: true, ownTache: true, over(S, P) { // the long beard with metal beads threaded on it
+    FACE.long.over(S, P);
+    for (const [x, y] of [[84, 162], [100, 176], [116, 162], [92, 186], [108, 186]]) S.shape(rr(x, y, 7.5, 9, 3.2), { color: METALS[P.metal][0], shadow: 2, decor: `<rect x="${f(x - 2.6)}" y="${f(y - 3.6)}" width="1.6" height="5" rx="0.8" fill="${METALS[P.metal][1]}" opacity="0.8"/>` });
+  } },
+  wizard: { noCurve: true, ownTache: true, over(S, P) { // the Grandpa's, grown on: very long, narrowing to a point down the chest
+    B4(S, P, jawBeard([[146, 98], [148, 118], [143, 140], [134, 160], [123, 178], [113, 194], [104, 207], [98, 209], [92, 196], [80, 178], [67, 160], [57, 140], [52, 118], [54, 98]]));
+    ownTache(S, P);
+  } },
+  burnsides: { over(S, P) { // big bushy sideburns puffed out over the cheeks (with a moustache they join up)
+    for (const s of [-1, 1]) B4(S, P, circles([[57, 106, 7.5], [58, 119, 10], [61, 133, 11.5], [70, 144, 11], [82, 149, 8.5]].map(([x, y, r]) => [s < 0 ? x : 200 - x, y, r])), { shadow: 3.5 });
+  } },
+});
+
+// ---------------------------------------------------------------- moustaches (spec.tache): any of them over any beard
+// puffy: covers the face's curve; thin: sits just under it, the curve left showing
+const TACHE_NAMES = {
+  plain: { name: 'Plain' }, handlebar: { name: 'Handlebar' }, walrus: { name: 'Walrus' }, lobed: { name: 'Puffy' }, horseshoe: { name: 'Horseshoe' },
+  pencil: { name: 'Pencil' }, english: { name: 'Waxed' }, fumanchu: { name: 'Long drooping' },
+};
+export const TACHES_LIST = TACHE_NAMES;
+const T3 = (S, P, d, o = {}) => S.shape(d, { color: P.fc, hair: P.fh, shadow: 3, ...o });
+const halves = (half) => [-1, 1].map((s) => ribbon(half.map(([x, y]) => [100 + s * x, y]), half.w)).join(' ');
+const TACHES = {
+  plain: { puffy: true, draw(S, P) { T3(S, P, tache(131, 1, 1)); } },
+  handlebar: { puffy: true, draw(S, P) { // the Chef's: thick in the middle, the ends swept out and curled up
+    const half = [[0, 137], [10, 141.5], [22, 142], [32, 137.5], [37, 129.5], [35, 123], [30.5, 122.5]]; half.w = (t) => 6.6 - 4.4 * t;
+    T3(S, P, halves(half) + ' ' + circles([[100 - 30.5, 123.5, 2.9], [100 + 30.5, 123.5, 2.9]]));
+  } },
+  walrus: { puffy: true, draw(S, P) { // big and heavy, hanging down over the mouth in a soft fringe
+    T3(S, P, blob(symCW([[100, 126], [89, 124], [76, 127.5], [68, 136], [67.5, 146], [73, 152], [80, 149], [86, 153], [93, 150], [100, 153]]), 0.85));
+  } },
+  lobed: { puffy: true, draw(S, P) { T3(S, P, circles([[100, 135, 7.2], [90, 133.5, 8.4], [79, 135.5, 8.4], [69.5, 140, 7], [110, 133.5, 8.4], [121, 135.5, 8.4], [130.5, 140, 7]])); } }, // the Grenadier's and Pirate's
+  horseshoe: { puffy: true, draw(S, P) { // across the lip and straight down both sides of the mouth past the chin
+    const half = [[0, 134.5], [10, 133.5], [18.5, 136], [22, 144], [22.5, 154], [22, 163]]; half.w = (t) => 5.6 - 1.2 * t;
+    T3(S, P, halves(half));
+  } },
+  pencil: { draw(S, P) { const half = [[0, 142.2], [9, 141.2], [18, 142.2], [23, 143.6]]; half.w = (t) => 3 - 0.9 * t; T3(S, P, halves(half), { shadow: 1.8 }); } }, // the Marksman's: a thin line under the curve
+  english: { draw(S, P) { const half = [[0, 141.6], [11, 141.2], [24, 139], [36, 135], [44, 131.5]]; half.w = (t) => 4.4 - 3.4 * t; T3(S, P, halves(half), { shadow: 2 }); } }, // waxed out straight into long points
+  fumanchu: { draw(S, P) { const half = [[0, 141.8], [8, 142.2], [14, 146], [16.5, 155], [17.5, 165], [19.5, 174]]; half.w = (t) => 3.3 - 1.9 * t; T3(S, P, halves(half), { shadow: 2.4 }); } }, // thin, its ends hanging long below the chin
+};
+
 // ---------------------------------------------------------------- the figure
 export function normal(spec = {}) { // every field filled in, unknown names put back to the base's
   const s = { ...BASE, ...spec };
-  if (!BODIES[s.body]) s.body = BASE.body; if (!SKINS[s.skin]) s.skin = BASE.skin; if (!HAIRS[s.hair]) s.hair = BASE.hair; if (!HAIR_COLOURS[s.hairCol]) s.hairCol = BASE.hairCol;
+  if (!BODIES[s.body]) s.body = BASE.body; if (!SKINS[s.skin]) s.skin = BASE.skin; if (!HAIRS[s.hair]) s.hair = BASE.hair; if (!HAIR_COLOURS[s.hairCol] && !HAIR_MORE[s.hairCol]) s.hairCol = BASE.hairCol; /* (round 24, lane a24-facehair: the new colours too) */
   if (!BEARDS[s.beard]) s.beard = BASE.beard; if (!TUNICS[s.tunic]) s.tunic = BASE.tunic; if (!CLOTHS[s.cloth]) s.cloth = BASE.cloth; if (!METALS[s.metal]) s.metal = BASE.metal;
   s.jewels = (Array.isArray(s.jewels) ? s.jewels : []).filter((j) => JEWELS[j]);
   if (s.cloth2 && !CLOTHS[s.cloth2]) delete s.cloth2;
+  normalMore(s); // (round 24, lane a24-facehair: moustache, greying, beard colour; left out when unset)
   return s;
 }
-const describe = (s) => `${BODIES[s.body].name} build, ${SKINS[s.skin].name.toLowerCase()} skin, ${HAIRS[s.hair].name.toLowerCase()}${s.hair === 'bald' ? '' : ' (' + HAIR_COLOURS[s.hairCol].name.toLowerCase() + ')'}, ${BEARDS[s.beard].name.toLowerCase()}, ${TUNICS[s.tunic].name.toLowerCase()} in ${CLOTHS[s.cloth].name.toLowerCase()}${s.jewels.length ? ', ' + s.jewels.map((j) => JEWELS[j].name.toLowerCase()).join(', ') : ''}`;
+const describe = (s) => `${BODIES[s.body].name} build, ${SKINS[s.skin].name.toLowerCase()} skin, ${HAIRS[s.hair].name.toLowerCase()}${s.hair === 'bald' ? '' : ' (' + hairColOf(s.hairCol).name.toLowerCase() + ')'}, ${BEARDS[s.beard].name.toLowerCase()}, ${TUNICS[s.tunic].name.toLowerCase()} in ${CLOTHS[s.cloth].name.toLowerCase()}${s.jewels.length ? ', ' + s.jewels.map((j) => JEWELS[j].name.toLowerCase()).join(', ') : ''}${describeMore(s)}`; // (round 24, lane a24-facehair: describeMore)
 
 export function folkSvg(specIn) {
   const sp = normal(specIn), B = bodyOf(sp.body), st = STYLE[sp.hair] || {}, fa = FACE[sp.beard] || {};
@@ -312,7 +546,10 @@ export function folkSvg(specIn) {
   const skin = skinDefs(S, SKINS[sp.skin].c, st.bare ? 95 : st.top || 95, SKINS[sp.skin].fantasy);
   const cloth = CLOTHS[sp.cloth].c, cloth2 = CLOTHS[sp.cloth2 || ({ oat: 'rust', flax: 'woad', brown: 'ochre', grey: 'rust', moss: 'oat', rust: 'oat', woad: 'flax', ochre: 'brown', plum: 'flax' })[sp.cloth]].c;
   const [metal, glint] = METALS[sp.metal], has = (j) => sp.jewels.includes(j);
-  const P = { col: HAIR_COLOURS[sp.hairCol].c, fc: HAIR_COLOURS[sp.hairCol].c, fh: true, skin, B, metal: sp.metal, headD: HEADS[sp.head && HEADS[sp.head] ? sp.head : B.head] };
+  const P = { col: hairHex(sp.hairCol, sp.grey), fc: hairHex(sp.beardCol || sp.hairCol, sp.grey), fh: true, skin, B, metal: sp.metal, headD: HEADS[sp.head && HEADS[sp.head] ? sp.head : B.head] };
+  // (round 24, lane a24-facehair: greying and a beard colour of its own; a chosen moustache in place of the beard's own)
+  const ta = TACHES[sp.tache]; P.headName = sp.head && HEADS[sp.head] ? sp.head : B.head; if (ta) P.noTache = true;
+  const noCurve = ta ? !!(ta.puffy || (fa.noCurve && !fa.ownTache)) : fa.noCurve;
   const T = B.scale ? `translate(100 104) scale(${B.scale}) translate(-100 -104)` : null;
   const gold = (d, o = {}) => S.shape(d, { color: metal, shadow: 2, ...o });
 
@@ -382,9 +619,10 @@ export function folkSvg(specIn) {
   if (fa.on) fa.on(S, P);
   if (st.cap) st.cap(S, P);
   // the one curve on the face (the designer calls it the nose); a puffy moustache covers it
-  if (!fa.noCurve) S.raw(`<path d="M96 136.5 Q100 139 104 136.5" fill="none" stroke="${B.rosy ? mixc(skin.mouth, '#C2605A', 0.35) : skin.mouth}" stroke-width="2.5" stroke-linecap="round"/>`);
+  if (!noCurve) S.raw(`<path d="M96 136.5 Q100 139 104 136.5" fill="none" stroke="${B.rosy ? mixc(skin.mouth, '#C2605A', 0.35) : skin.mouth}" stroke-width="2.5" stroke-linecap="round"/>`);
   if (has('nosering')) S.raw(`<circle cx="100" cy="142.2" r="3.4" fill="none" stroke="${metal}" stroke-width="2.3"/>`);
   if (fa.over) fa.over(S, P);
+  if (ta) ta.draw(S, P); // (round 24, lane a24-facehair: the moustache, over the beard)
   // on the head: a band round the brow, rings in the ears
   if (has('headband')) { // a strip of cloth tied round the brow, its knot and two ends at the side
     S.shape(ribbon([[150, 100], [159, 95], [167, 87]], (t) => 2.2 + 1.6 * t) + ' ' + ribbon([[150, 102], [160, 103], [169, 99]], (t) => 2.2 + 1.6 * t) + ' ' + circ(151.5, 100.5, 5), { color: shade(cloth2, 0.9), shadow: 2 });
@@ -422,8 +660,9 @@ function bellyKnot(S, B, rope) {
 
 // ---------------------------------------------------------------- a folk as a short string, and a random one
 const ORDER = ['body', 'skin', 'hair', 'hairCol', 'beard', 'tunic', 'cloth', 'metal'];
-export const folkKey = (spec) => { const s = normal(spec); return ORDER.map((k) => s[k]).join('.') + '.' + s.jewels.join('+'); };
-export function parseFolkKey(key) { const p = String(key).replace(/^folk:/, '').split('.'), s = {}; ORDER.forEach((k, i) => { s[k] = p[i]; }); s.jewels = (p[ORDER.length] || '').split('+').filter(Boolean); return normal(s); }
+// (round 24, lane a24-facehair: the new fields go in one more segment, only when set, so every old key stays as it was)
+export const folkKey = (spec) => { const s = normal(spec), x = MORE_FIELDS.filter((k) => s[k]).map((k) => k + '=' + s[k]).join(','); return ORDER.map((k) => s[k]).join('.') + '.' + s.jewels.join('+') + (x ? '.' + x : ''); };
+export function parseFolkKey(key) { const p = String(key).replace(/^folk:/, '').split('.'), s = {}; ORDER.forEach((k, i) => { s[k] = p[i]; }); s.jewels = (p[ORDER.length] || '').split('+').filter(Boolean); for (const kv of (p[ORDER.length + 1] || '').split(',')) { const [k, v] = kv.split('='); if (MORE_FIELDS.includes(k)) s[k] = v; } return normal(s); }
 export const folkUrl = (spec) => 'folk:' + folkKey(spec);
 export const isFolkUrl = (url) => typeof url === 'string' && url.startsWith('folk:');
 
