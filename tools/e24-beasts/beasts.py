@@ -15,7 +15,7 @@ def hump(fur, cx, cy, R, n, depth, sy, sweep=18):
 # ------------------------------------------------------------------ bears
 BEARS = {
     "bear": dict(fur="#7A5A44", hump="#8C6B52", snout="#9A7A5E", muzzle="#CDB494", ear="#5A4032", claw="#E4DCCB"),
-    "cave-bear": dict(fur="#5E5A58", hump="#77716C", snout="#7C7672", muzzle="#B4ABA2", ear="#423E3E", claw="#E8E2D6"),
+    "cave-bear": dict(fur="#5E5A58", hump="#8E8780", snout="#7C7672", muzzle="#B4ABA2", ear="#423E3E", claw="#E8E2D6"),
 }
 
 
@@ -26,10 +26,12 @@ def bear(name="bear", armour=False, scars=False):
                     "haunches and wider at the shoulders, a stub tail, a tufted shoulder hump, a big round skull with "
                     "small round ears, a broad snout with a pale muzzle and a big dark nose, two heavy forepaws with "
                     "four short claws under the shoulders.",
-            "cave-bear": "CAVE BEAR: the old grey giant of the caves: the bear's build, longer-skulled and heavier in "
-                         "the shoulder, a ridge of stiff hair down the back, a grey coat and three old claw scars.",
-            "war-bear": "WAR BEAR: the brown bear in armour: a riveted iron plate over the hump, a spiked collar, an "
-                        "iron brow cap; the bear's own snout and paws."}[name]
+            "cave-bear": "CAVE BEAR: the old grey giant of the caves: the bear's build made bigger in the shoulder: a "
+                         "great shaggy mane of pointed tufts over the shoulders (the dire wolf's, heavier), a pale ridge "
+                         "of stiff hair down the spine, a longer domed skull, a grey coat and three old claw scars.",
+            "war-bear": "WAR BEAR: the brown bear barded for war: a riveted iron back-plate in three overlapping lames "
+                        "over the back and hump with two spikes jutting out at each side, and an iron chamfron down the "
+                        "bridge of the snout; the bear's own ears, muzzle and paws."}[name]
     S = Sprite(desc + " Parts: #back (stub tail), #arm-l / #arm-r (forepaws, under the body), #body. " + LAYOUT)
     cave = name == "cave-bear"
     S.group("back", (100, 32), "stub tail")
@@ -40,32 +42,40 @@ def bear(name="bear", armour=False, scars=False):
     S.group("body")
     body = blob(sym([(100, 28), (76, 32), (58, 46), (52, 70), (54, 94), (48, 114), (50, 136), (64, 152), (100, 158)]), 0.95)
     S.shape(body, fur, shadow=0, decor=f'<path d="{ell(100, 74, 24, 40)}" fill="{shade(fur, 0.82)}" opacity="0.5"/>')
-    if cave:   # a ridge of stiff hair down the spine
-        S.shape(tufts(100, 70, 16, 7, 0.3, 0, 0.7, 2.6, 0.6), shade(fur, 0.8), shadow=2, sop=0.2)
-    hd = cloud(100, 118, 44, 16, 0.5, 11)
-    S.shape(hd, c["hump"], shadow=3, sop=0.2, T="translate(100 118) scale(1.12 0.72) translate(-100 -118)",
-            decor=f'<path d="{cloud(100, 112, 34, 13, 0.5, 14)}" fill="{light(c["hump"], 1.07)}" opacity="0.5"/>')
-    if armour:
-        plate = blob(sym([(100, 82), (76, 85), (58, 96), (56, 110), (68, 114), (100, 110)]), 0.85)
-        S.shape(plate, "#8E96A4", shadow=3,
-                decor="".join(f'<circle cx="{x}" cy="{y}" r="3" fill="#E4E8EE"/>' for x, y in ((70, 102), (86, 95), (114, 95), (130, 102)))
-                + strokes("M 64 98 Q 100 84 136 98", "#C9CED8", 3, 0.6))
+    if cave:   # a pale ridge of stiff hair down the spine, then the great mane
+        S.shape(tufts(100, 70, 12, 8, 0.4, 0, 1.0, 3.6, 0.6), light(fur, 1.22), shadow=2, sop=0.2)
+        S.shape(tufts(100, 116, 60, 12, 0.26, 0, 1.0, 0.8, 0.8, sweep=22), c["hump"], shadow=3, sop=0.2,
+                decor=f'<path d="{tufts(100, 118, 42, 11, 0.22, 14, 1.0, 0.8, 0.8, sweep=20)}" fill="{light(c["hump"], 1.08)}" opacity="0.55"/>')
+    else:
+        hd = cloud(100, 118, 44, 16, 0.5, 11)
+        S.shape(hd, c["hump"], shadow=3, sop=0.2, T="translate(100 118) scale(1.12 0.72) translate(-100 -118)",
+                decor=f'<path d="{cloud(100, 112, 34, 13, 0.5, 14)}" fill="{light(c["hump"], 1.07)}" opacity="0.5"/>')
+    if armour:   # the back-plate: three overlapping lames, rivets, two spikes out at each side
+        for sd in (-1, 1):
+            for y, a in ((66, 70), (90, 84)):
+                S.shape(blob([(-6, 0), (0, 20), (6, 0)], 0.55), "#C9CED8", T=frame(100 + sd * 44, y, -sd * a), shadow=2, sop=0.25,
+                        decor='<path d="M 0 0 L 6 0 L 0 20 Z" fill="#7A8290" opacity="0.5"/>')
+        plate = blob(sym([(100, 44), (78, 46), (60, 58), (54, 80), (56, 100), (68, 110), (100, 112)]), 0.9)
+        lames = "".join(strokes(f"M 52 {y} Q 100 {y + 12} 148 {y}", "#5E6674", 3, 0.6) for y in (68, 88))
+        rivets = "".join(f'<circle cx="{x}" cy="{y}" r="2.6" fill="#EEF1F5"/>' for x, y in ((66, 60), (134, 60), (62, 82), (138, 82), (66, 102), (134, 102)))
+        S.shape(plate, "#8E96A4", shadow=3, sop=0.3,
+                decor=lames + rivets + strokes("M 100 48 L 100 108", "#C9CED8", 4, 0.6) + f'<path d="{ell(80, 62, 8, 14)}" fill="#FFFFFF" opacity="0.2"/>')
     for s in (-1, 1):
         S.shape(circ(100 + s * 27, 124, 12), fur, shadow=2, sop=0.18,
                 decor=f'<path d="{circ(100 + s * 27.5, 125, 6.5)}" fill="{c["ear"]}" opacity="0.9"/>')
-    skull = ell(100, 143, 34, 30) if not cave else ell(100, 144, 32, 31)
+    skull = ell(100, 143, 34, 30) if not cave else ell(100, 144, 31, 34)
     scar = ""
     if scars:
         scar = "".join(strokes(f"M {118 + i * 8} {122 + i * 2} Q {112 + i * 8} {136 + i * 2} {116 + i * 8} {152 + i * 2}", "#35302F", 3.5, 0.5) for i in range(3))
     S.shape(skull, fur, shadow=3, sop=0.15, decor=scar)
-    if armour:
-        cap = blob(sym([(100, 116), (82, 118), (72, 128), (76, 136), (100, 133)]), 0.85)
-        S.shape(cap, "#8E96A4", shadow=2, decor=strokes("M 100 119 L 100 132", "#C9CED8", 3, 0.7))
-    sy = 4 if cave else 0
+    sy = 6 if cave else 0
     sn = blob([(100, 140), (115, 145), (120, 162 + sy), (114, 180 + sy), (100, 187 + sy), (86, 180 + sy), (80, 162 + sy), (85, 145)], 0.9)
     S.shape(sn, c["snout"], shadow=4,
             decor=f'<path d="M 76 {168 + sy} C 88 {176 + sy} 112 {176 + sy} 124 {168 + sy} L 124 {196 + sy} L 76 {196 + sy} Z" fill="{c["muzzle"]}"/>'
                   + strokes(f"M 100 146 L 100 {166 + sy}", light(c["snout"], 1.15), 5, 0.6))
+    if armour:   # the chamfron down the bridge of the snout
+        S.shape(blob(sym([(100, 118), (90, 120), (86, 134), (90, 160), (96, 168), (100, 168)]), 0.85), "#8E96A4", shadow=3, sop=0.3,
+                decor=strokes("M 100 122 L 100 164", "#C9CED8", 3.5, 0.7) + '<circle cx="100" cy="130" r="3" fill="#EEF1F5"/>')
     nose(S, 100, 181 + sy, 11, 7.5)
     return save(name, S)
 
