@@ -1894,3 +1894,8 @@ just on swords another on cloaks, another on hats, another on facial hair."
 Lanes: abil24 (previews), creator24 (plan, third pass), and asset pools a24-swords, -daggers, -axes, -blunt, -polearms,
 -ranged, -casters, -shields, -hats, -cloaks, -facehair (extends folk.js), -body, -charms (rules ~/Dev/delve-wt/COMMON-assets24.md):
 code generators in new js/gear-<pool>.js files, top-down in the heroes' style, not wired into the game yet.
+The designer, then: "Sure make a bunch of enemy art. Really try to not produce low quality stuff. Take time on it cause
+last time I let you go off on art on opus it was quite poor. Don't make any functionality." / "Yes on the room art and
+obstacles art." Lead: art lanes on Fable (repeated Opus art failures), study-three-critique process, ~15-25 pieces
+each, art only (~/Dev/delve-wt/COMMON-art24.md): e24-beasts, e24-folk (bandits redone first), e24-undead, e24-arcane,
+r24-floors, r24-props-dungeon, r24-props-wild.
