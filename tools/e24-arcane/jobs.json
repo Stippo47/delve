@@ -1,0 +1,482 @@
+[
+{
+"out": "docs/clips/e24-arcane/fire-elemental.png",
+"fn": "big",
+"spec": {
+"url": "art/r24/e24-arcane/fire-elemental.svg",
+"sizeU": 124,
+"title": "Fire elemental",
+"sub": "Elementals  (e24-arcane, round 24)"
+}
+},
+{
+"out": "docs/clips/e24-arcane/iron-golem.png",
+"fn": "big",
+"spec": {
+"url": "art/r24/e24-arcane/iron-golem.svg",
+"sizeU": 136,
+"title": "Iron golem",
+"sub": "Golems  (e24-arcane, round 24)"
+}
+},
+{
+"out": "docs/clips/e24-arcane/toadstool-brute.png",
+"fn": "big",
+"spec": {
+"url": "art/r24/e24-arcane/toadstool-brute.svg",
+"sizeU": 118,
+"title": "Toadstool brute",
+"sub": "Mushroom folk  (e24-arcane, round 24)"
+}
+},
+{
+"out": "docs/clips/e24-arcane/frost-elemental.png",
+"fn": "big",
+"spec": {
+"url": "art/r24/e24-arcane/frost-elemental.svg",
+"sizeU": 124,
+"title": "Frost elemental",
+"sub": "Elementals  (e24-arcane, round 24)"
+}
+},
+{
+"out": "docs/clips/e24-arcane/earth-elemental.png",
+"fn": "big",
+"spec": {
+"url": "art/r24/e24-arcane/earth-elemental.svg",
+"sizeU": 132,
+"title": "Earth elemental",
+"sub": "Elementals  (e24-arcane, round 24)"
+}
+},
+{
+"out": "docs/clips/e24-arcane/air-elemental.png",
+"fn": "big",
+"spec": {
+"url": "art/r24/e24-arcane/air-elemental.svg",
+"sizeU": 120,
+"title": "Air elemental",
+"sub": "Elementals  (e24-arcane, round 24)"
+}
+},
+{
+"out": "docs/clips/e24-arcane/water-elemental.png",
+"fn": "big",
+"spec": {
+"url": "art/r24/e24-arcane/water-elemental.svg",
+"sizeU": 124,
+"title": "Water elemental",
+"sub": "Elementals  (e24-arcane, round 24)"
+}
+},
+{
+"out": "docs/clips/e24-arcane/storm-elemental.png",
+"fn": "big",
+"spec": {
+"url": "art/r24/e24-arcane/storm-elemental.svg",
+"sizeU": 124,
+"title": "Storm elemental",
+"sub": "Elementals  (e24-arcane, round 24)"
+}
+},
+{
+"out": "docs/clips/e24-arcane/crystal-golem.png",
+"fn": "big",
+"spec": {
+"url": "art/r24/e24-arcane/crystal-golem.svg",
+"sizeU": 132,
+"title": "Crystal golem",
+"sub": "Golems  (e24-arcane, round 24)"
+}
+},
+{
+"out": "docs/clips/e24-arcane/clay-golem.png",
+"fn": "big",
+"spec": {
+"url": "art/r24/e24-arcane/clay-golem.svg",
+"sizeU": 128,
+"title": "Clay golem",
+"sub": "Golems  (e24-arcane, round 24)"
+}
+},
+{
+"out": "docs/clips/e24-arcane/living-armour.png",
+"fn": "big",
+"spec": {
+"url": "art/r24/e24-arcane/living-armour.svg",
+"sizeU": 120,
+"title": "Living armour",
+"sub": "Animated  (e24-arcane, round 24)"
+}
+},
+{
+"out": "docs/clips/e24-arcane/grimoire.png",
+"fn": "big",
+"spec": {
+"url": "art/r24/e24-arcane/grimoire.svg",
+"sizeU": 84,
+"title": "Grimoire",
+"sub": "Animated  (e24-arcane, round 24)"
+}
+},
+{
+"out": "docs/clips/e24-arcane/haunted-blade.png",
+"fn": "big",
+"spec": {
+"url": "art/r24/e24-arcane/haunted-blade.svg",
+"sizeU": 104,
+"title": "Haunted blade",
+"sub": "Animated  (e24-arcane, round 24)"
+}
+},
+{
+"out": "docs/clips/e24-arcane/demon-brute.png",
+"fn": "big",
+"spec": {
+"url": "art/r24/e24-arcane/demon-brute.svg",
+"sizeU": 136,
+"title": "Demon brute",
+"sub": "Fiends  (e24-arcane, round 24)"
+}
+},
+{
+"out": "docs/clips/e24-arcane/watcher.png",
+"fn": "big",
+"spec": {
+"url": "art/r24/e24-arcane/watcher.svg",
+"sizeU": 112,
+"title": "Watcher",
+"sub": "Eldritch  (e24-arcane, round 24)"
+}
+},
+{
+"out": "docs/clips/e24-arcane/tar-ooze.png",
+"fn": "big",
+"spec": {
+"url": "art/r24/e24-arcane/tar-ooze.svg",
+"sizeU": 120,
+"title": "Tar ooze",
+"sub": "Oozes  (e24-arcane, round 24)"
+}
+},
+{
+"out": "docs/clips/e24-arcane/pixie.png",
+"fn": "big",
+"spec": {
+"url": "art/r24/e24-arcane/pixie.svg",
+"sizeU": 64,
+"title": "Pixie",
+"sub": "Fey  (e24-arcane, round 24)"
+}
+},
+{
+"out": "docs/clips/e24-arcane/sporeling.png",
+"fn": "big",
+"spec": {
+"url": "art/r24/e24-arcane/sporeling.svg",
+"sizeU": 82,
+"title": "Sporeling",
+"sub": "Mushroom folk  (e24-arcane, round 24)"
+}
+},
+{
+"out": "docs/clips/e24-arcane/snapjaw.png",
+"fn": "big",
+"spec": {
+"url": "art/r24/e24-arcane/snapjaw.svg",
+"sizeU": 128,
+"title": "Snapjaw",
+"sub": "Plants  (e24-arcane, round 24)"
+}
+},
+{
+"out": "docs/clips/e24-arcane/bramble-brute.png",
+"fn": "big",
+"spec": {
+"url": "art/r24/e24-arcane/bramble-brute.svg",
+"sizeU": 132,
+"title": "Bramble brute",
+"sub": "Plants  (e24-arcane, round 24)"
+}
+},
+{
+"out": "docs/clips/e24-arcane/arena-made.png",
+"fn": "arena",
+"spec": {
+"theme": "foundry",
+"W": 640,
+"H": 494,
+"units": [
+{
+"kind": "knight",
+"x": 140,
+"y": 360,
+"team": "hero"
+},
+{
+"kind": "rogue",
+"x": 260,
+"y": 380,
+"team": "hero"
+},
+{
+"kind": "archer",
+"x": 380,
+"y": 360,
+"team": "hero"
+},
+{
+"kind": "ent",
+"x": 520,
+"y": 380,
+"face": 180
+},
+{
+"url": "art/r24/e24-arcane/crystal-golem.svg",
+"sizeU": 132,
+"x": 90.0,
+"y": 170,
+"face": 90
+},
+{
+"url": "art/r24/e24-arcane/clay-golem.svg",
+"sizeU": 128,
+"x": 205.0,
+"y": 220,
+"face": 90
+},
+{
+"url": "art/r24/e24-arcane/living-armour.svg",
+"sizeU": 120,
+"x": 320.0,
+"y": 170,
+"face": 90
+},
+{
+"url": "art/r24/e24-arcane/grimoire.svg",
+"sizeU": 84,
+"x": 435.0,
+"y": 220,
+"face": 90
+},
+{
+"url": "art/r24/e24-arcane/haunted-blade.svg",
+"sizeU": 104,
+"x": 550.0,
+"y": 170,
+"face": 90
+}
+]
+}
+},
+{
+"out": "docs/clips/e24-arcane/arena-wild.png",
+"fn": "arena",
+"spec": {
+"theme": "wildwood",
+"W": 640,
+"H": 494,
+"units": [
+{
+"kind": "knight",
+"x": 140,
+"y": 360,
+"team": "hero"
+},
+{
+"kind": "rogue",
+"x": 260,
+"y": 380,
+"team": "hero"
+},
+{
+"kind": "archer",
+"x": 380,
+"y": 360,
+"team": "hero"
+},
+{
+"kind": "ent",
+"x": 520,
+"y": 380,
+"face": 180
+},
+{
+"url": "art/r24/e24-arcane/demon-brute.svg",
+"sizeU": 136,
+"x": 90.0,
+"y": 170,
+"face": 90
+},
+{
+"url": "art/r24/e24-arcane/watcher.svg",
+"sizeU": 112,
+"x": 166.66666666666669,
+"y": 220,
+"face": 90
+},
+{
+"url": "art/r24/e24-arcane/tar-ooze.svg",
+"sizeU": 120,
+"x": 243.33333333333334,
+"y": 170,
+"face": 90
+},
+{
+"url": "art/r24/e24-arcane/pixie.svg",
+"sizeU": 64,
+"x": 320.0,
+"y": 220,
+"face": 90
+},
+{
+"url": "art/r24/e24-arcane/sporeling.svg",
+"sizeU": 82,
+"x": 396.6666666666667,
+"y": 170,
+"face": 90
+},
+{
+"url": "art/r24/e24-arcane/snapjaw.svg",
+"sizeU": 128,
+"x": 473.33333333333337,
+"y": 220,
+"face": 90
+},
+{
+"url": "art/r24/e24-arcane/bramble-brute.svg",
+"sizeU": 132,
+"x": 550.0,
+"y": 170,
+"face": 90
+}
+]
+}
+},
+{
+"out": "docs/clips/e24-arcane/arena-first3.png",
+"fn": "arena",
+"spec": {
+"theme": "ember",
+"W": 640,
+"H": 494,
+"units": [
+{
+"kind": "knight",
+"x": 140,
+"y": 360,
+"team": "hero"
+},
+{
+"kind": "rogue",
+"x": 260,
+"y": 380,
+"team": "hero"
+},
+{
+"kind": "archer",
+"x": 380,
+"y": 360,
+"team": "hero"
+},
+{
+"kind": "ent",
+"x": 520,
+"y": 380,
+"face": 180
+},
+{
+"url": "art/r24/e24-arcane/fire-elemental.svg",
+"sizeU": 124,
+"x": 90.0,
+"y": 170,
+"face": 90
+},
+{
+"url": "art/r24/e24-arcane/iron-golem.svg",
+"sizeU": 136,
+"x": 320.0,
+"y": 220,
+"face": 90
+},
+{
+"url": "art/r24/e24-arcane/toadstool-brute.svg",
+"sizeU": 118,
+"x": 550.0,
+"y": 170,
+"face": 90
+}
+]
+}
+},
+{
+"out": "docs/clips/e24-arcane/arena-elements.png",
+"fn": "arena",
+"spec": {
+"theme": "spire",
+"W": 640,
+"H": 494,
+"units": [
+{
+"kind": "knight",
+"x": 140,
+"y": 360,
+"team": "hero"
+},
+{
+"kind": "rogue",
+"x": 260,
+"y": 380,
+"team": "hero"
+},
+{
+"kind": "archer",
+"x": 380,
+"y": 360,
+"team": "hero"
+},
+{
+"kind": "ent",
+"x": 520,
+"y": 380,
+"face": 180
+},
+{
+"url": "art/r24/e24-arcane/frost-elemental.svg",
+"sizeU": 124,
+"x": 90.0,
+"y": 170,
+"face": 90
+},
+{
+"url": "art/r24/e24-arcane/earth-elemental.svg",
+"sizeU": 132,
+"x": 205.0,
+"y": 220,
+"face": 90
+},
+{
+"url": "art/r24/e24-arcane/air-elemental.svg",
+"sizeU": 120,
+"x": 320.0,
+"y": 170,
+"face": 90
+},
+{
+"url": "art/r24/e24-arcane/water-elemental.svg",
+"sizeU": 124,
+"x": 435.0,
+"y": 220,
+"face": 90
+},
+{
+"url": "art/r24/e24-arcane/storm-elemental.svg",
+"sizeU": 124,
+"x": 550.0,
+"y": 170,
+"face": 90
+}
+]
+}
+}
+]

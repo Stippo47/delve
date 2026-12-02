@@ -1,0 +1,3 @@
+[
+{"out":"docs/clips/e24-arcane/first3/side-1.png","fn":"side","spec":{"title":"First three beside liked: Ent, Troll, Wisp | Fire elemental, Iron golem, Toadstool brute","items":[{"url":"@ent","label":"Ent (liked)","liked":true},{"url":"@troll","label":"Troll (liked)","liked":true},{"url":"@wisp","label":"Wisp (liked)","liked":true},{"url":"art/r24/e24-arcane/fire-elemental.svg","sizeU":124,"label":"Fire elemental"},{"url":"art/r24/e24-arcane/iron-golem.svg","sizeU":136,"label":"Iron golem"},{"url":"art/r24/e24-arcane/toadstool-brute.svg","sizeU":118,"label":"Toadstool brute"}]}}
+]
