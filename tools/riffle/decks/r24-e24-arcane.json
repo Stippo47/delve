@@ -1,0 +1,228 @@
+{
+  "title": "Round 24: magical and made foes",
+  "topic": "art",
+  "stack": "r24-art",
+  "priority": 2,
+  "cards": [
+    {
+      "id": "report",
+      "kind": "report",
+      "rarity": "rare",
+      "title": "Magical and made foes",
+      "text": "20 new foes: elementals, golems, animated things, a demon, an eye, fungi, plants, an ooze, a pixie.",
+      "why": "Art only, nothing wired. Each was drawn beside the Ent, Troll, Wisp and stone golem and redone until it read at game size; the in-arena shots show them at real size by the heroes. Weak spots are said plainly in the details.",
+      "details": "# Round 24 art lane e24-arcane: magical and made foes\n\nArt only. SVGs in `art/r24/e24-arcane/`, built by `tools/e24-arcane/src/arcane.py` (on the A2 library the liked foes\nwere made with: `lib.py`, `common.py`, plus `kit.py`). Pictures by `tools/e24-arcane/jobs.py` + `shots.mjs` (a\nthrowaway preview page, `tools/e24-arcane/page.html`, that draws each file with the game's own part renderer and\noutline, and stands pieces in a copy of a real arena). Nothing is wired into the game.\n\n    python tools/e24-arcane/src/arcane.py            # every SVG\n    python tools/e24-arcane/jobs.py [name ...]        # write jobs.json\n    node tools/e24-arcane/shots.mjs tools/e24-arcane/jobs.json\n\n## 1. Study: what makes the liked ones good\nPictures: `docs/clips/e24-arcane/study/` (liked-a, liked-b, ent-big, wolf-big, arena, others).\n\n- **Two or three big masses, nothing else.** The Ent is a leaf crown (scalloped cloud) behind, one bark shoulder\n  mass, one bark head in front, two arms with knotty hands. The Troll: a hump, a mane patch, a small head, two fists.\n  The Wisp: one orb, one flame tail, two flame wisps. Every silhouette is readable as a blob at 40 px.\n- **The head sits forward, low and big.** The body reads as shoulders/back seen from above; the head overlaps it at\n  the front. If the head is small, the back reads as a face (I hit this on the iron golem).\n- **Hands forward at the sides**, big (a third of the head's width or more), simple shapes, never fussy fingers.\n- **Shading is the house recipe**: a top-left-lit vertical gradient, a darker right-side overlay, an ink contact\n  shadow (about 30 %) dropped down onto what lies under each part, one faint catch-light. No rim lights, no texture.\n- **Detail is low-contrast and clipped inside**: bark streaks at 45 % opacity, moss as flat patches, a few cracks.\n  Nothing detailed carries the outline; only the silhouette does.\n- **Palette**: mid values, a little desaturated (bark #8A6A4A, moss #6E8E4A, troll teal); one accent at most\n  (the golem's amber rune, the wisp's core). Darks stay above the floor's darkest so the ink line separates.\n- **Faces**: heroes have none; the liked foes have no eyes (ent, troll, wolves, wisp). The designer's notes ask the\n  same (\"No eyes\" on imp and devil, slimes \"remove eyes\"), with the exceptions he named (ghosts can have eyes; the\n  demon's mouth that read as an eye \"looked good\").\n- **What gets rejected**: piles of primitives, slight recolours, detail that doesn't read at game size, things that\n  read as something else (round spots reading as eyes, a crown of spikes reading as hair).\n\n## 2. First three, with honest critique\nBoard: `docs/clips/e24-arcane/first3/side-1.png` (beside Ent, Troll, Wisp), big pictures, `arena-first3.png`.\n\n**Fire elemental.** v1: a starburst of thin straight spikes (read as a hedgehog or a sun) and two black shoulder\nstones with Y-shaped cracks, which read as a pair of eyes. v2: fewer tongues, the stones merged into a black\nheadband: read as a flaming-haired head. v3: generated tongues with a curl: the curve maths made pinched triangle\nflaps. v4 (kept): the flame outline drawn by hand the way the wisp's tail is (uneven tongues leaning out, the tallest\noff the middle), a lighter inner flame, a broken basalt shell of three plates with jagged thin cracks (the fire kind's\nmark: stone carried in flame), a white-hot core for a head, no face. Still off: the core's contact shadow is a heavy\ncrescent at full size.\n\n**Iron golem.** v1: two round smokestacks at the back read as frog eyes; the grate as a mouth on a face. v2: one\nsquat chimney; but the small helm read as a snout on a big face (the chest), and the rivets (pale disc + dark dot)\nread as googly eyes everywhere. v3: rivets as dark domes with a glint; knuckle plates instead of radiator grooves; the\nhelm 1.3x bigger and darker so it reads as a head; a brass crest made a nose and mouth, so it went. Kept: big dark\nbucket helm, a furnace grate visor, a thin brass lip, broad riveted pauldrons, square fists. Distinct from the stone\ngolems (hard plate edges, rivets, furnace light, no boulders).\n\n**Toadstool brute.** v1 read well at once (the cap is a strong silhouette) but the two sprouts on its back read as\nteddy-bear ears and the gill skirt spread past the cap at the sides. v2: the sprouts moved off to one side, the gills\nonly as a lip at the front; spot shading made rounder so spots don't read as eyes.\n\n## 3. Widening the pool (each piece checked the same way: beside liked ones, big, at game size, in an arena)\nBoards I critiqued from: `docs/clips/e24-arcane/boards/` (elementals, made, wild). What changed after looking:\n- **Elementals**: one shared build (bright core for a head, no face; two element fists), a different body and one\n  \"mark\" per element. Air v1 streamers looped into bunny ears; v2 made them pointed crescents all turning one way\n  (a vortex). Air and storm clouds of a few big puffs read as teddy-bear ears and their brow strokes as closed eyes:\n  rebuilt as many small lobes, strokes gone. Water v1 crest read as a beanie, v2 a beaded tiara of drops; now splash\n  lobes and three loose drops. Frost's snow cap was too close to the ice colour; now white on a deeper blue.\n- **Crystal golem** v1 had two round geodes on the shoulders = two eyes; now prism clusters. **Clay golem** v1 had a\n  slip drip down the middle (read badly) and the head lost inside the body; now a troll-like hump with the head pushed\n  forward, flat slip daubs, no strokes on the fists (they read as frowns).\n- **Living armour**: the empty neck v1 read as one big glossy eyeball; now a glowing hole with ghost-light streaming\n  back out of it (the wisp's flame in violet). The sword was cut off by the frame; shortened, given a point.\n- **Demon brute** v1 drew no body (a bug) and the head was the whole figure; now a hump in the imp's colours, a small\n  head forward, big pale horns, tail straight back (the designer's note on demon tails), no eyes.\n- **Sporeling** v1 was a brown dome whose dark peak read as a target and whose front edge stroke read as a smile; now\n  a golden chanterelle (frilled funnel cap), a different mushroom from the toadstool, not a small copy.\n- **Pixie**: dust specks got the ink outline and became black blobs; removed. **Watcher**: tentacles crossed into\n  antlers and a curve under the eye made a face; spread out, curve gone. **Bramble brute** v1 was a green turtle with\n  strokes; now thick vines wound over a dark core with shadows and thorns, one rose (never a pair: eyes).\n\n## 4. The pieces\nSVGs `art/r24/e24-arcane/<name>.svg`; pictures `docs/clips/e24-arcane/<name>.png` (large, then game size in four\nfacings on a light and a dark floor) and `arena-<group>.png` (in a real room beside the heroes and the liked Ent).\nSize = the room units it was drawn at (the Ent is 127, the Troll 133).\n\n| name | what it is | what makes it different | size |\n|---|---|---|---|\n| fire-elemental | flame spirit | hand-drawn flame tongues like the wisp's tail, a broken basalt shell, white-hot core | 124 |\n| frost-elemental | ice spirit | faceted ice, a cluster of shards breaking out behind, a cap of snow | 124 |\n| earth-elemental | walking hill | soil mound with turf, amber crystals, a river-stone head, boulder fists | 132 |\n| air-elemental | whirlwind | cloud body, three pointed streamers all turning one way | 120 |\n| water-elemental | living splash | smooth water body, splash lobes and drops thrown back, bubbles | 124 |\n| storm-elemental | thundercloud | slate cloud, three yellow bolts forking out of its back, spark fists | 124 |\n| iron-golem | foundry construct | riveted plate, chimney, dark bucket helm with a furnace-grate visor | 136 |\n| crystal-golem | amethyst construct | gem facets, prism clusters, cut-gem head with the golem rune | 132 |\n| clay-golem | terracotta construct | soft hump with finger gouges, slip daubs, rune pressed into the head | 128 |\n| living-armour | empty plate | no head: ghost-light rising out of the open neck; broadsword | 120 |\n| grimoire | flying spellbook | covers flap as wings, pages fan, violet sigil, ribbon tail | 84 |\n| haunted-blade | flying greatsword | broad notched blade, chained grip, violet gem, ghost tail | 104 |\n| demon-brute | big demon | the liked imp's colours and horns on a troll-like hump; ember maw; straight tail | 136 |\n| watcher | eldritch eye | one big slit-pupil eye in a fleshy orb, horn nubs, six tentacles | 112 |\n| tar-ooze | ooze | a wide flat tar puddle with a helm, ribs and a coin half-sunk in it | 120 |\n| pixie | fey | dragonfly wings, a rose for hair, petal dress | 64 |\n| toadstool-brute | mushroom folk | one great spotted red cap as head and body, stalk arms | 118 |\n| sporeling | mushroom folk | small golden chanterelle with a frilled funnel cap | 82 |\n| snapjaw | plant | a walking flytrap: leaf rosette like the Ent's crown, red-mouthed trap | 128 |\n| bramble-brute | plant | thick woven vines with thorns, one rose, the Ent's knot-hole mouth | 132 |\n\n## 5. Still off, said plainly\n- **Air elemental** is the weakest: at game size it is a pale puff with two curved horns; \"wind\" only reads at the\n  large size. On the pale spire floor it is low contrast.\n- **Tar ooze** is a dark lump at game size; the sunk helm and ribs only read large.\n- **Pixie** reads as a flower-headed bug more than a person; fine for a swarm foe, not as a named fey.\n- **Sporeling**'s cap can read as an orange flower.\n- **Earth elemental** has no glowing core, unlike the other five (its stone head is the head); a deliberate break.\n- **Demon brute**'s head is a plain ball; the horns sit on the shoulders more than on the head.\n- **Grimoire**'s tilted covers look a little crumpled at large size.\n- The fire elemental's core casts a heavy crescent shadow at large size.\n- The water elemental's three drops are separate islands of the #back part (each gets its own ink ring).\n- Nothing here has a wind-up pose; each is drawn with the game's usual part groups (#back, #arm-l, #arm-r, #body).\n\n## 6. Favourites\nSnapjaw, crystal golem, fire elemental, living armour, watcher, toadstool brute.\n\n## 7. Deck\nDraft, not sent: `tools/riffle/decks/r24-e24-arcane.json` (`python tools/e24-arcane/deck.py`), a report card with the\narena shots and five boards by family.\n",
+      "items": [
+        {
+          "id": "made",
+          "label": "Made",
+          "image": "../../../docs/clips/e24-arcane/arena-made.png"
+        },
+        {
+          "id": "wild",
+          "label": "Wild",
+          "image": "../../../docs/clips/e24-arcane/arena-wild.png"
+        },
+        {
+          "id": "first3",
+          "label": "First3",
+          "image": "../../../docs/clips/e24-arcane/arena-first3.png"
+        },
+        {
+          "id": "elements",
+          "label": "Elements",
+          "image": "../../../docs/clips/e24-arcane/arena-elements.png"
+        }
+      ]
+    },
+    {
+      "id": "elementals",
+      "kind": "board",
+      "rarity": "rare",
+      "title": "Elementals",
+      "text": "Same build (core head, two fists), a different body and mark for each element.",
+      "why": "Tick the ones worth keeping; say what's off on the rest. Each picture: large, then game size in four facings.",
+      "pick": [
+        "fire-elemental",
+        "storm-elemental",
+        "frost-elemental"
+      ],
+      "items": [
+        {
+          "id": "fire-elemental",
+          "label": "Fire elemental",
+          "image": "../../../docs/clips/e24-arcane/fire-elemental.png",
+          "text": "Flame body, a broken basalt shell, white-hot core. No face."
+        },
+        {
+          "id": "frost-elemental",
+          "label": "Frost elemental",
+          "image": "../../../docs/clips/e24-arcane/frost-elemental.png",
+          "text": "Cut ice, shards behind, snow on its shoulders."
+        },
+        {
+          "id": "earth-elemental",
+          "label": "Earth elemental",
+          "image": "../../../docs/clips/e24-arcane/earth-elemental.png",
+          "text": "A walking hill: turf, amber crystals, a river-stone head."
+        },
+        {
+          "id": "air-elemental",
+          "label": "Air elemental",
+          "image": "../../../docs/clips/e24-arcane/air-elemental.png",
+          "text": "A cloud whose streamers all turn one way, like a whirlwind."
+        },
+        {
+          "id": "water-elemental",
+          "label": "Water elemental",
+          "image": "../../../docs/clips/e24-arcane/water-elemental.png",
+          "text": "Splash lobes and loose drops thrown behind it."
+        },
+        {
+          "id": "storm-elemental",
+          "label": "Storm elemental",
+          "image": "../../../docs/clips/e24-arcane/storm-elemental.png",
+          "text": "A thundercloud with bolts forking out of its back."
+        }
+      ]
+    },
+    {
+      "id": "golems",
+      "kind": "board",
+      "rarity": "rare",
+      "title": "Golems",
+      "text": "Three new materials beside the liked stone golems; two keep the family rune.",
+      "why": "Tick the ones worth keeping; say what's off on the rest. Each picture: large, then game size in four facings.",
+      "pick": [
+        "crystal-golem",
+        "iron-golem"
+      ],
+      "items": [
+        {
+          "id": "iron-golem",
+          "label": "Iron golem",
+          "image": "../../../docs/clips/e24-arcane/iron-golem.png",
+          "text": "Riveted plate, a chimney, a furnace grate for a visor."
+        },
+        {
+          "id": "crystal-golem",
+          "label": "Crystal golem",
+          "image": "../../../docs/clips/e24-arcane/crystal-golem.png",
+          "text": "One cut amethyst; prisms on its shoulders; the golem rune."
+        },
+        {
+          "id": "clay-golem",
+          "label": "Clay golem",
+          "image": "../../../docs/clips/e24-arcane/clay-golem.png",
+          "text": "Soft terracotta, finger gouges, the rune pressed in."
+        }
+      ]
+    },
+    {
+      "id": "animated",
+      "kind": "board",
+      "rarity": "rare",
+      "title": "Animated things",
+      "text": "Armour, a book and a sword with no one inside.",
+      "why": "Tick the ones worth keeping; say what's off on the rest. Each picture: large, then game size in four facings.",
+      "pick": [
+        "living-armour"
+      ],
+      "items": [
+        {
+          "id": "living-armour",
+          "label": "Living armour",
+          "image": "../../../docs/clips/e24-arcane/living-armour.png",
+          "text": "Headless plate; ghost-light rises out of the empty neck."
+        },
+        {
+          "id": "grimoire",
+          "label": "Grimoire",
+          "image": "../../../docs/clips/e24-arcane/grimoire.png",
+          "text": "A spellbook flapping its covers like wings."
+        },
+        {
+          "id": "haunted-blade",
+          "label": "Haunted blade",
+          "image": "../../../docs/clips/e24-arcane/haunted-blade.png",
+          "text": "A greatsword flying point first, a ghost tail behind."
+        }
+      ]
+    },
+    {
+      "id": "fiends",
+      "kind": "board",
+      "rarity": "rare",
+      "title": "Fiend and eldritch",
+      "text": "A demon in the liked imp's colours, and one eye-thing.",
+      "why": "Tick the ones worth keeping; say what's off on the rest. Each picture: large, then game size in four facings.",
+      "pick": [
+        "watcher"
+      ],
+      "items": [
+        {
+          "id": "demon-brute",
+          "label": "Demon brute",
+          "image": "../../../docs/clips/e24-arcane/demon-brute.png",
+          "text": "The liked imp grown big: its colours, horns, a straight tail."
+        },
+        {
+          "id": "watcher",
+          "label": "Watcher",
+          "image": "../../../docs/clips/e24-arcane/watcher.png",
+          "text": "One big eye in a fleshy orb, six tentacles behind."
+        }
+      ]
+    },
+    {
+      "id": "growing",
+      "kind": "board",
+      "rarity": "rare",
+      "title": "Fungi, plants, ooze, fey",
+      "text": "Mushroom folk, two plants in the Ent's family, a tar ooze, a pixie.",
+      "why": "Tick the ones worth keeping; say what's off on the rest. Each picture: large, then game size in four facings.",
+      "pick": [
+        "snapjaw",
+        "toadstool-brute"
+      ],
+      "items": [
+        {
+          "id": "toadstool-brute",
+          "label": "Toadstool brute",
+          "image": "../../../docs/clips/e24-arcane/toadstool-brute.png",
+          "text": "One great spotted cap that is head and body."
+        },
+        {
+          "id": "sporeling",
+          "label": "Sporeling",
+          "image": "../../../docs/clips/e24-arcane/sporeling.png",
+          "text": "A small chanterelle with a frilled funnel cap."
+        },
+        {
+          "id": "snapjaw",
+          "label": "Snapjaw",
+          "image": "../../../docs/clips/e24-arcane/snapjaw.png",
+          "text": "A walking flytrap in the Ent's family."
+        },
+        {
+          "id": "bramble-brute",
+          "label": "Bramble brute",
+          "image": "../../../docs/clips/e24-arcane/bramble-brute.png",
+          "text": "Woven bramble, thorns, one rose. The Ent's mouth."
+        },
+        {
+          "id": "tar-ooze",
+          "label": "Tar ooze",
+          "image": "../../../docs/clips/e24-arcane/tar-ooze.png",
+          "text": "A wide tar puddle with a helm, ribs and a coin sunk in it."
+        },
+        {
+          "id": "pixie",
+          "label": "Pixie",
+          "image": "../../../docs/clips/e24-arcane/pixie.png",
+          "text": "Tiny fey: dragonfly wings, a rose for hair. No eyes."
+        }
+      ]
+    }
+  ]
+}

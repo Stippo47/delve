@@ -197,3 +197,66 @@ def snapjaw():
             S.shape(rpoly([(0, -3.5), (13, 0), (0, 3.5)], 1.2), "#F2EAD0", T=f"translate({f(x)} {f(y)}) rotate({0 if s > 0 else 180} 0 0) rotate({s * (20 * t - 10)})",
                     shadow=0, side=False)
     return S
+
+
+# ==================================================================== bramble brute
+def thorn_hand(S, cx, cy, a, col):
+    """The Ent's gnarled wooden hand (grove8.wood_hand), in vine, with a thorn on the knuckle."""
+    T = frame(cx, cy, a)
+    for dx, L in ((-8, 16), (0, 20), (8, 16)):
+        S.shape(blob([(dx - 3.5, 4), (dx + 3.5, 4), (dx + 2, L), (dx, L + 4), (dx - 2, L)], 0.7), shade(col, 0.85), T=T, shadow=0)
+    S.shape(blob([(-15, -12), (0, -16), (15, -12), (16, 4), (8, 12), (-8, 12), (-16, 4)], 0.85), col, T=T, shadow=3,
+            decor=f'<path d="{ell(-5, -4, 4, 3)}" fill="{shade(col, 0.7)}" opacity="0.6"/>')
+    S.shape(rpoly([(-4, -12), (4, -12), (0, -24)], 1.5), "#E8DCC0", T=T, shadow=1, side=False)
+
+
+@piece("bramble-brute", 132, "Bramble brute", "Plants")
+def bramble_brute():
+    S = Sprite("BRAMBLE BRUTE (round 24, e24-arcane): a hunched beast of woven bramble in the Ent's family, seen from "
+               "above: one mass of dark green-brown vines wound round each other, pale thorns all along its outline, a "
+               "single big wild rose blooming on one shoulder and a bud on the other side's back, a hooded head of "
+               "tangled vine with the Ent's dark knot-hole mouth under it, and two thorned wooden hands. No eyes. "
+               "#arm-l/#arm-r, #body. " + LAY)
+    VINE, DVINE, THORN, ROSE = "#5E7A3E", "#3E5228", "#E8DCC0", "#D8506E"
+    for gid, s in (("arm-l", -1), ("arm-r", 1)):
+        S.group(gid, (100 + s * 58, 104), "a vine arm and thorned hand")
+        S.shape(band_taper([(100 + s * 58, 100), (100 + s * 70, 128), (100 + s * 60, 152)], 28, 22), VINE, shadow=0,
+                decor=strokes(f"M {100 + s * 52} 106 Q {100 + s * 76} 120 {100 + s * 58} 146 M {100 + s * 70} 104 Q {100 + s * 56} 124 {100 + s * 66} 146",
+                              DVINE, 3, 0.6))
+        thorn_hand(S, 100 + s * 58, 162, s * -6, "#6E5A3E")
+    S.group("body")
+    outline = [(24, 110), (28, 80), (52, 58), (84, 48), (116, 48), (148, 58), (172, 80), (176, 110), (160, 134), (130, 144),
+               (100, 146), (70, 144), (40, 134)]
+    for i in range(len(outline)):   # thorns poking out all round the back edge
+        (x0, y0), (x1, y1) = outline[i], outline[(i + 1) % len(outline)]
+        mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+        if my > 120:
+            continue
+        ang = math.degrees(math.atan2(my - 100, mx - 100)) - 90
+        S.shape(rpoly([(-5, 0), (5, 0), (0, 15)], 1.5), THORN, T=f"translate({f(mx)} {f(my)}) rotate({f(ang)}) translate(0 -4)", shadow=0, side=False)
+    S.shape(blob(outline, 0.9), "#46582E", shadow=0, decor=hi(70, 64, 24, 8, 0.12, a=-15))
+    # thick vines wound over the dark core, each casting its shadow on what is under it, thorns along them
+    vines = [[(28, 104), (52, 72), (90, 56), (130, 56)], [(172, 106), (150, 74), (112, 62), (72, 70)],
+             [(40, 128), (70, 98), (112, 88), (160, 92)], [(160, 128), (128, 104), (84, 106), (44, 112)],
+             [(98, 48), (88, 76), (96, 104)]]
+    for i, sp in enumerate(vines):
+        pts = curve(sp[0], sp[1], sp[2], 7) + ([sp[3]] if len(sp) > 3 else [])
+        S.shape(band_taper(pts, 15, 11), VINE, shadow=3,
+                decor=strokes("M " + " L ".join(f"{f(x)} {f(y - 2)}" for x, y in pts[1:-1]), "#8EA65E", 2.2, 0.5))
+        for j in (2, 4):
+            (x0, y0), (x1, y1) = pts[j - 1], pts[j + 1]
+            ang = math.degrees(math.atan2(y1 - y0, x1 - x0)) + (180 if (i + j) % 2 else 0)
+            S.shape(rpoly([(-4, 0), (4, 0), (0, 12)], 1.2), THORN, T=f"translate({f(pts[j][0])} {f(pts[j][1])}) rotate({f(ang - 90)}) translate(0 5)",
+                    shadow=1, side=False)
+    # one wild rose on the left shoulder, a bud at the right of the back (never a matched pair: they'd read as eyes)
+    S.shape(cloud(58, 84, 15, 6, 0.8, 10), ROSE, shadow=4,
+            decor=strokes("M 58 84 m -2 0 a 2.5 2.5 0 1 1 4 2 a 6 6 0 1 1 -9 -5 a 10 10 0 1 1 13 9", "#9A2844", 2.4, 0.75)
+            + hi(52, 78, 5, 3, 0.3))
+    S.shape(ell(142, 66, 6, 8), ROSE, T="rotate(30 142 66)", shadow=3)
+    S.shape(blob([(136, 72), (142, 62), (148, 72), (142, 78)], 0.8), "#6E9A44", shadow=0)
+    # the hooded head: tangled vine over a dark hollow, pushed forward
+    S.shape(blob([(100, 96), (126, 102), (136, 124), (128, 148), (100, 158), (72, 148), (64, 124), (74, 102)], 0.9), "#6A8648",
+            shadow=6, sop=0.4,
+            decor=strokes("M 72 118 Q 100 98 130 116 M 70 132 Q 96 112 134 130", DVINE, 4, 0.55) + hi(88, 108, 10, 5, 0.2))
+    S.shape(blob([(90, 140), (100, 137), (110, 140), (112, 149), (100, 154), (88, 149)], 0.9), fill="#241C1A", shadow=0, side=False)
+    return S

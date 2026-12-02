@@ -7,7 +7,7 @@ from kit import PIECES, save, ROOT
 # in-arena shots: name -> (room theme, pieces)
 ARENAS = {
     "made": ("foundry", ["crystal-golem", "clay-golem", "living-armour", "grimoire", "haunted-blade"]),
-    "wild": ("wildwood", ["demon-brute", "watcher", "tar-ooze", "pixie", "sporeling", "snapjaw"]),
+    "wild": ("wildwood", ["demon-brute", "watcher", "tar-ooze", "pixie", "sporeling", "snapjaw", "bramble-brute"]),
     "first3": ("ember", ["fire-elemental", "iron-golem", "toadstool-brute"]),
     "elements": ("spire", ["frost-elemental", "earth-elemental", "air-elemental", "water-elemental", "storm-elemental"]),
 }
