@@ -24,6 +24,7 @@ export { TAU };
 export const LD = () => (view.rot ? [0.7071, -0.7071] : [-0.7071, -0.7071]);
 let LV = null; // inside a wall strip: the light in the strip's own axes
 const light = () => LV || LD();
+export const lightNow = () => light();
 function faceK(nx, ny) { const sx = view.rot ? ny : nx, sy = view.rot ? -nx : ny; return sx * -0.5 + sy * -0.866; }
 
 // ---------------------------------------------------------------- shapes
