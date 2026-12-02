@@ -1,0 +1,68 @@
+[
+{
+"out": "docs/clips/e24-arcane/iron-golem.png",
+"fn": "big",
+"spec": {
+"url": "art/r24/e24-arcane/iron-golem.svg",
+"sizeU": 136,
+"title": "Iron golem",
+"sub": "Golems  (e24-arcane, round 24)"
+}
+},
+{
+"out": "docs/clips/e24-arcane/arena-first3.png",
+"fn": "arena",
+"spec": {
+"theme": "ember",
+"W": 640,
+"H": 494,
+"units": [
+{
+"kind": "knight",
+"x": 140,
+"y": 360,
+"team": "hero"
+},
+{
+"kind": "rogue",
+"x": 260,
+"y": 380,
+"team": "hero"
+},
+{
+"kind": "archer",
+"x": 380,
+"y": 360,
+"team": "hero"
+},
+{
+"kind": "ent",
+"x": 520,
+"y": 380,
+"face": 180
+},
+{
+"url": "art/r24/e24-arcane/fire-elemental.svg",
+"sizeU": 124,
+"x": 120,
+"y": 170,
+"face": 90
+},
+{
+"url": "art/r24/e24-arcane/iron-golem.svg",
+"sizeU": 136,
+"x": 260,
+"y": 220,
+"face": 90
+},
+{
+"url": "art/r24/e24-arcane/toadstool-brute.svg",
+"sizeU": 118,
+"x": 400,
+"y": 170,
+"face": 90
+}
+]
+}
+}
+]
