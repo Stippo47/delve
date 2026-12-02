@@ -1,0 +1,192 @@
+[
+ {
+  "out": "docs/clips/e24-undead/arena-skeletons.png",
+  "arena": "crypt",
+  "heroes": [
+   "paladin",
+   "archer",
+   "cleric"
+  ],
+  "liked": [
+   "rattler",
+   "rattlerBow"
+  ],
+  "foes": [
+   {
+    "svg": "art/r24/e24-undead/skeleton-knight.svg",
+    "vr": 24,
+    "headR": 60
+   },
+   {
+    "svg": "art/r24/e24-undead/skeleton-shield.svg",
+    "vr": 24,
+    "headR": 60
+   },
+   {
+    "svg": "art/r24/e24-undead/skeleton-mage.svg",
+    "vr": 24,
+    "headR": 60
+   },
+   {
+    "svg": "art/r24/e24-undead/skeleton-crossbow.svg",
+    "vr": 24,
+    "headR": 60
+   }
+  ],
+  "gap": 70,
+  "rows": 2,
+  "rowGap": 80
+ },
+ {
+  "out": "docs/clips/e24-undead/arena-bone-beasts.png",
+  "arena": "crypt",
+  "heroes": [
+   "paladin",
+   "archer",
+   "cleric"
+  ],
+  "liked": [
+   "rattler",
+   "wolf"
+  ],
+  "foes": [
+   {
+    "svg": "art/r24/e24-undead/bone-giant.svg",
+    "vr": 32,
+    "headR": 60
+   },
+   {
+    "svg": "art/r24/e24-undead/bone-hound.svg",
+    "vr": 24,
+    "headR": 60
+   },
+   {
+    "svg": "art/r24/e24-undead/bone-rat.svg",
+    "vr": 13,
+    "headR": 60
+   },
+   {
+    "svg": "art/r24/e24-undead/bone-golem.svg",
+    "vr": 34,
+    "headR": 60
+   }
+  ],
+  "gap": 70,
+  "rows": 2,
+  "rowGap": 80
+ },
+ {
+  "out": "docs/clips/e24-undead/arena-zombies.png",
+  "arena": "crypt",
+  "heroes": [
+   "paladin",
+   "archer",
+   "cleric"
+  ],
+  "liked": [
+   "rattler",
+   "troll"
+  ],
+  "foes": [
+   {
+    "svg": "art/r24/e24-undead/zombie.svg",
+    "vr": 24,
+    "headR": 60
+   },
+   {
+    "svg": "art/r24/e24-undead/zombie-bloated.svg",
+    "vr": 30,
+    "headR": 60
+   },
+   {
+    "svg": "art/r24/e24-undead/zombie-crawler.svg",
+    "vr": 24,
+    "headR": 60
+   },
+   {
+    "svg": "art/r24/e24-undead/ghoul.svg",
+    "vr": 24,
+    "headR": 60
+   }
+  ],
+  "gap": 70,
+  "rows": 2,
+  "rowGap": 80
+ },
+ {
+  "out": "docs/clips/e24-undead/arena-graves.png",
+  "arena": "crypt",
+  "heroes": [
+   "paladin",
+   "archer",
+   "cleric"
+  ],
+  "liked": [
+   "ghost",
+   "rattler"
+  ],
+  "foes": [
+   {
+    "svg": "art/r24/e24-undead/gravedigger.svg",
+    "vr": 24,
+    "headR": 60
+   },
+   {
+    "svg": "art/r24/e24-undead/plague-bearer.svg",
+    "vr": 24,
+    "headR": 60
+   },
+   {
+    "svg": "art/r24/e24-undead/mummy.svg",
+    "vr": 24,
+    "headR": 60
+   },
+   {
+    "svg": "art/r24/e24-undead/wraith.svg",
+    "vr": 24,
+    "headR": 60
+   }
+  ],
+  "gap": 70,
+  "rows": 2,
+  "rowGap": 80
+ },
+ {
+  "out": "docs/clips/e24-undead/arena-court.png",
+  "arena": "crypt",
+  "heroes": [
+   "paladin",
+   "archer",
+   "cleric"
+  ],
+  "liked": [
+   "ghost",
+   "rattler"
+  ],
+  "foes": [
+   {
+    "svg": "art/r24/e24-undead/banshee.svg",
+    "vr": 24,
+    "headR": 60
+   },
+   {
+    "svg": "art/r24/e24-undead/lich.svg",
+    "vr": 24,
+    "headR": 60
+   },
+   {
+    "svg": "art/r24/e24-undead/death-knight.svg",
+    "vr": 26,
+    "headR": 60
+   },
+   {
+    "svg": "art/r24/e24-undead/possessed-armour.svg",
+    "vr": 26,
+    "headR": 60
+   }
+  ],
+  "gap": 70,
+  "rows": 2,
+  "rowGap": 80
+ }
+]

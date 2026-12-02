@@ -1,0 +1,222 @@
+[
+ {
+  "out": "docs/clips/e24-undead/skeleton-knight.png",
+  "scale": 5,
+  "labels": false,
+  "items": [
+   {
+    "url": "/art/r24/e24-undead/skeleton-knight.svg",
+    "sizeU": 88
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/e24-undead/skeleton-shield.png",
+  "scale": 5,
+  "labels": false,
+  "items": [
+   {
+    "url": "/art/r24/e24-undead/skeleton-shield.svg",
+    "sizeU": 88
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/e24-undead/skeleton-mage.png",
+  "scale": 5,
+  "labels": false,
+  "items": [
+   {
+    "url": "/art/r24/e24-undead/skeleton-mage.svg",
+    "sizeU": 88
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/e24-undead/skeleton-crossbow.png",
+  "scale": 5,
+  "labels": false,
+  "items": [
+   {
+    "url": "/art/r24/e24-undead/skeleton-crossbow.svg",
+    "sizeU": 88
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/e24-undead/bone-giant.png",
+  "scale": 5,
+  "labels": false,
+  "items": [
+   {
+    "url": "/art/r24/e24-undead/bone-giant.svg",
+    "sizeU": 88
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/e24-undead/bone-hound.png",
+  "scale": 5,
+  "labels": false,
+  "items": [
+   {
+    "url": "/art/r24/e24-undead/bone-hound.svg",
+    "sizeU": 88
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/e24-undead/bone-rat.png",
+  "scale": 5,
+  "labels": false,
+  "items": [
+   {
+    "url": "/art/r24/e24-undead/bone-rat.svg",
+    "sizeU": 88
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/e24-undead/zombie.png",
+  "scale": 5,
+  "labels": false,
+  "items": [
+   {
+    "url": "/art/r24/e24-undead/zombie.svg",
+    "sizeU": 88
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/e24-undead/zombie-bloated.png",
+  "scale": 5,
+  "labels": false,
+  "items": [
+   {
+    "url": "/art/r24/e24-undead/zombie-bloated.svg",
+    "sizeU": 88
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/e24-undead/zombie-crawler.png",
+  "scale": 5,
+  "labels": false,
+  "items": [
+   {
+    "url": "/art/r24/e24-undead/zombie-crawler.svg",
+    "sizeU": 88
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/e24-undead/ghoul.png",
+  "scale": 5,
+  "labels": false,
+  "items": [
+   {
+    "url": "/art/r24/e24-undead/ghoul.svg",
+    "sizeU": 88
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/e24-undead/gravedigger.png",
+  "scale": 5,
+  "labels": false,
+  "items": [
+   {
+    "url": "/art/r24/e24-undead/gravedigger.svg",
+    "sizeU": 88
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/e24-undead/plague-bearer.png",
+  "scale": 5,
+  "labels": false,
+  "items": [
+   {
+    "url": "/art/r24/e24-undead/plague-bearer.svg",
+    "sizeU": 88
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/e24-undead/mummy.png",
+  "scale": 5,
+  "labels": false,
+  "items": [
+   {
+    "url": "/art/r24/e24-undead/mummy.svg",
+    "sizeU": 88
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/e24-undead/wraith.png",
+  "scale": 5,
+  "labels": false,
+  "items": [
+   {
+    "url": "/art/r24/e24-undead/wraith.svg",
+    "sizeU": 88
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/e24-undead/banshee.png",
+  "scale": 5,
+  "labels": false,
+  "items": [
+   {
+    "url": "/art/r24/e24-undead/banshee.svg",
+    "sizeU": 88
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/e24-undead/lich.png",
+  "scale": 5,
+  "labels": false,
+  "items": [
+   {
+    "url": "/art/r24/e24-undead/lich.svg",
+    "sizeU": 88
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/e24-undead/death-knight.png",
+  "scale": 5,
+  "labels": false,
+  "items": [
+   {
+    "url": "/art/r24/e24-undead/death-knight.svg",
+    "sizeU": 88
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/e24-undead/possessed-armour.png",
+  "scale": 5,
+  "labels": false,
+  "items": [
+   {
+    "url": "/art/r24/e24-undead/possessed-armour.svg",
+    "sizeU": 88
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/e24-undead/bone-golem.png",
+  "scale": 5,
+  "labels": false,
+  "items": [
+   {
+    "url": "/art/r24/e24-undead/bone-golem.svg",
+    "sizeU": 88
+   }
+  ]
+ }
+]
