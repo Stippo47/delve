@@ -55,11 +55,11 @@ export const SCENES = {
   // the hero in the middle, enemies closing from every side (rings round the hero)
   ring: { hero: [235, 175], foes: [F('melee', [345, 175]), F('fast', [120, 175]), F('melee', [235, 72]), F('fast', [235, 282]), F('melee', [345, 85])] },
   // a pack coming from far off (things thrown or cast at a spot)
-  // (round 24, lane abil24: closer in, and its far one a shooter: the designer, "make the dummies actually attack with
-  // attacks"; from where they stood the orc and the back two never reached the hero before the loop ended)
-  pack: { hero: [90, 175], foes: [F('melee', [285, 175]), F('fast', [315, 125]), F('fast', [315, 228]), F('melee', [350, 175]), F('shooter', [425, 95])] },
+  // (round 24, lane abil24: its far one a shooter, the orc never reached the hero before the loop ended: the designer,
+  // "make the dummies actually attack with attacks". The rest kept as far off, so what is thrown at them flies a way)
+  pack: { hero: [90, 175], foes: [F('melee', [340, 175]), F('fast', [375, 125]), F('fast', [375, 228]), F('melee', [410, 175]), F('shooter', [430, 95])] },
   // a line of them, one behind the other (things that go through)
-  line: { hero: [90, 175], foes: [F('melee', [230, 175]), F('melee', [300, 178], { hold: true }), F('shooter', [375, 172], { hold: true })] }, // (round 24, lane abil24: closer in, the back one a shooter: the orc never reached the hero in a loop)
+  line: { hero: [90, 175], foes: [F('melee', [245, 175]), F('melee', [320, 178], { hold: true }), F('shooter', [400, 172], { hold: true })] }, // (round 24, lane abil24: the back one a shooter: the orc never reached the hero in a loop)
   // spread over the yard (things that jump from one to the next, or pick one out)
   spread: { hero: [90, 175], foes: [F('melee', [240, 110]), F('fast', [330, 230]), F('melee', [320, 160]), F('shooter', [425, 88]), F('heavy', [280, 275])] }, // (round 24, lane abil24: closer in)
   // shooters at the back, one fighter coming in (shields, walls, things that stop shots)
@@ -85,7 +85,7 @@ export const SCENES = {
   // a friend with statuses on it and its attacker
   statusFriend: { hero: [90, 110], friends: [{ at: [210, 262], hp: 0.5, st: { poison: 75, burn: 55 } }], foes: [F('poisoner', [300, 262], { on: 0 }), F('burner', [250, 320], { on: 0 }), F('fast', [330, 100])] },
   // bodies on the floor and enemies coming
-  corpse: { hero: [90, 175], corpses: [[205, 118], [215, 238]], foes: [F('melee', [310, 175]), F('fast', [350, 115]), F('fast', [350, 240]), F('shooter', [425, 175])] }, // (round 24, lane abil24: closer in, the back one a shooter)
+  corpse: { hero: [90, 175], corpses: [[205, 118], [215, 238]], foes: [F('melee', [345, 175]), F('fast', [385, 115]), F('fast', [385, 240]), F('shooter', [425, 175])] }, // (round 24, lane abil24: the back one a shooter)
   // one enemy nearly dead among others
   lowFoe: { hero: [100, 175], foes: [F('melee', [270, 175], { hp: 0.18, mortal: true }), F('melee', [330, 110], { hp: 0.22, mortal: true }), F('fast', [340, 245])] },
   // a friend fighting an enemy across the yard (an enemy busy with someone else)

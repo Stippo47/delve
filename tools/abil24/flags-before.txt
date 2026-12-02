@@ -316,7 +316,7 @@ waterMage:waterCannon         I walksOnly  |  II walksOnly  |  III ok
       walksOnly: orc (held) moved 214
       walksOnly: orc (held) moved 215
 
-180 abilities, 540 previews (tiers I-III, 2 loops each), 22.4s; abilities flagged: 86
+180 abilities, 540 previews (tiers I-III, 2 loops each), 51.4s; abilities flagged: 86
   noReach      1
   offScreen    1
   preSt        3

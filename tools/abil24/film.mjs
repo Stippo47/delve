@@ -28,7 +28,7 @@ const errors = [], log = [];
 try {
   const page = await (await edge.browser.newContext({ viewport: { width: W + 20, height: H + 20 }, deviceScaleFactor: DPR })).newPage();
   page.on('pageerror', (e) => errors.push('pageerror: ' + e)); page.on('console', (m) => { if (m.type() === 'error' && !/404/.test(m.text())) errors.push('console: ' + m.text()); });
-  await page.goto(`http://localhost:${port}/?seed=4`);
+  await page.goto(`http://localhost:${port}/${opt('path', '')}?seed=4`); // (--path docs/clips/abil24/basegame/: another copy of the game served under this one, for before films)
   await page.waitForFunction(() => window.GAME && GAME.ready, null, { timeout: 120000 });
   await page.evaluate(async ([W, H]) => {
     const { makePlayer } = await import('./js/preview.js');

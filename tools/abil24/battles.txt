@@ -1,0 +1,2 @@
+example: a in 14.7s
+538 battles, 0 problems, 8 ran out of time
