@@ -69,7 +69,8 @@ export function layout(canvas, w, topPad, bottomPad = 10, sidePad = 10) {
   const slack = (view.camSlack || 0) / s; // (round 20, lane show20: video mode lets the camera past the wall by its labels' height, so a unit by the wall isn't under one)
   const fit = (v, half, size, sl = 0) => { const lo = half - pad - sl, hi = size - half + pad + sl; return lo > hi ? size / 2 : clamp(v, lo, hi); };
   if (w.camAt) { tx = w.camAt.x; ty = w.camAt.y; } // lane C (convoy.js): the camera rides with the wagon
-  tx = fit(tx, halfX, w.W, view.rot ? slack : slack * 0.6); ty = fit(ty, halfY, w.H, view.rot ? slack * 0.6 : slack); // (round 20, lane show20: less slack across the screen: a fight by a side wall stays nearer the middle, with a strip of wall)
+  const exact = !!(w.camAt && w.camExact); // (round 24, lane video24: video mode's camera does its own fit and easing; taken as it is)
+  if (!exact) { tx = fit(tx, halfX, w.W, view.rot ? slack : slack * 0.6); ty = fit(ty, halfY, w.H, view.rot ? slack * 0.6 : slack); } // (round 20, lane show20: less slack across the screen: a fight by a side wall stays nearer the middle, with a strip of wall)
   // the player's drag wins for a while, then the camera eases back to the party
   const now = performance.now(), fdt = Math.min(0.1, (now - (view.lastT || now)) / 1000); view.lastT = now;
   if (view.manualT > 0) {
@@ -80,7 +81,7 @@ export function layout(canvas, w, topPad, bottomPad = 10, sidePad = 10) {
     if (view.manualY != null) { view.manualY = loose(view.manualY, halfY, w.H); ty = view.manualY; }
   } else { view.manual = null; view.manualY = null; }
   const ease = view.manualT > 0 ? 0.35 : 0.06;
-  const snap = view.camX == null || view.camY == null || view.snap;
+  const snap = exact || view.camX == null || view.camY == null || view.snap; // (round 24, lane video24: exact)
   view.camX = snap ? tx : view.camX + (tx - view.camX) * ease;
   view.camY = snap ? ty : view.camY + (ty - view.camY) * ease;
   view.snap = false;

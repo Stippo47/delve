@@ -16,6 +16,7 @@ import { portrait } from './inspect.js';
 import { step } from './sim.js';
 import { setSeed } from './util.js';
 import { WIN, drawCrown, winScreen } from './wincard.js'; // (round 23, lane fixes23: the winner screen redone)
+import { INTRO_CAM, drawIntro } from './video-intros.js'; // (round 24, lane video24: more openings)
 
 const P = new URLSearchParams(typeof location !== 'undefined' ? location.search : '');
 // Round 21 (lane show21; the designer: "I don't like the replay. I don't like the introduction/ set up to the fight.
@@ -29,9 +30,17 @@ const P = new URLSearchParams(typeof location !== 'undefined' ? location.search 
 //   &replay=close   the last two seconds again, slower, close on the two who settled it, then the crown (film tool)
 //   &replay=none    no replay: the last second at half speed with the camera leaning in, then the crown
 //   &replay=old     round 20's replay (half speed, a little closer, dark bars and a rewind sign), kept to compare
+// Round 24 (lane video24; the designer: "I also want a few variants of the intro. The camera position can stay but the
+// overlay/ui stuff can change."): three more openings, each riding one of the camera moves above (js/video-intros.js):
+//   &intro=versus    (the board's camera) the two sides' panels close in on a crest in the middle, then shrink into the bars
+//   &intro=callout   (the board's camera) a tag for each kind points at its fighters in the room, then flies to its bar
+//   &intro=rollcall  (the drop's camera) the bars build themselves as the fighters land, each face flying up from its landing
+// Round 24 (lane video24): &vcam=old the camera as it was (to compare); the new one keeps a margin round the fight, holds
+// still through small moves (a dead zone) and eases with a critically damped spring. Wide frames (landscape) put both
+// side bars along the top, Blue's left and Red's right. &labels=0 leaves out the side bars (the openings and the crown stay).
 export const INTRO_DEFAULT = 'drop', REPLAY_DEFAULT = 'freeze';
 export const VIDEO = { on: P.get('video') === '1', slow: +P.get('slow') || 0, speed: +P.get('vspeed') || 1, replay: false, card: P.get('card') !== '0', labels: P.get('labels') !== '0', tags: P.get('tags') !== '0',
-  intro: P.get('intro') || INTRO_DEFAULT, rp: P.get('replay') || REPLAY_DEFAULT, focus: null }; // (round 21, lane show21: intro, rp, and the last blow's victim and killer from the film tool's search, show.js lastBlow)
+  intro: P.get('intro') || INTRO_DEFAULT, rp: P.get('replay') || REPLAY_DEFAULT, focus: null, cam: P.get('vcam') || 'new' }; // (round 21, lane show21: intro, rp, and the last blow's victim and killer from the film tool's search, show.js lastBlow) (round 24, lane video24: cam)
 const CARD_T = 3.4;          // the title card: 1.4 s of the line-up, then 3, 2, 1 (two thirds of a second each)
 const END_T = 3.2;           // the crown, after the last blow
 const FONT = '"Trebuchet MS", "Segoe UI", system-ui, sans-serif';
@@ -57,8 +66,10 @@ export function startShowRun(save, scn, seed, names = null) {
   s.vt = 0; s.steps = 0; s.card = VIDEO.card && scn.card !== false; s.labels = VIDEO.labels && scn.labels !== false;
   s.cam = null; run.fade = 0; // (battle.js fades a fight in as it steps: the title card does that here)
   // (round 21, lane show21) which opening, and how long it holds the fight back
-  s.intro = s.card ? VIDEO.intro : 'none'; s.introT = s.intro === 'card' ? CARD_T : s.intro === 'board' ? BOARD_T : 0; s.fz = 0;
-  if (s.intro === 'drop') dropPlan(run);
+  s.intro = s.card ? VIDEO.intro : 'none'; s.fz = 0;
+  s.introCam = INTRO_CAM[s.intro] || s.intro; // (round 24, lane video24: a new opening rides an old one's camera and clock)
+  s.introT = s.introCam === 'card' ? CARD_T : s.introCam === 'board' ? BOARD_T : 0;
+  if (s.introCam === 'drop') dropPlan(run);
   return run;
 }
 // (round 21, lane show21) &intro=drop: when each fighter lands. Blue's first, then Red's, each side in a sweep round the
@@ -103,8 +114,10 @@ export function videoTail(run, dt) { if (run.phase !== 'fight' && run.endT >= 1.
 // everyone fits between the two side labels; a small side (a lone hero against a horde) and a boss are always kept
 // in. Eased, so it never jerks.
 const LABEL_SPACE = 100; // screen px each label takes, top and bottom
-export function videoCamera(run, dt) {
+export function videoCamera(run, dt) { if (VIDEO.cam === 'old') videoCameraOld(run, dt); else videoCamera24(run, dt); } // (round 24, lane video24)
+function videoCameraOld(run, dt) {
   const w = run.world, s = run.show;
+  w.camExact = false; // (round 24, lane video24: render.js eases and fits it, as before)
   const sides = ['a', 'b'].map((sd) => standing(run, sd).filter((u) => !u.ethereal || u.kit));
   const pts = [];
   for (let si = 0; si < 2; si++) {
@@ -136,12 +149,127 @@ export function videoCamera(run, dt) {
   // after the last blow the winners sit a little above the middle, clear of the winner's face below them
   if (run.phase !== 'fight' && !(shot && shot.still)) { if (view.rot) tx -= (ch * 0.1) / (base * zoom); else ty += (ch * 0.1) / (base * zoom); }
   if (!s.cam) s.cam = { x: tx, y: ty, z: zoom };
-  const ek = shot && shot.ease || (s.intro === 'board' && s.vt < BOARD_FOLD + 1.2 ? [0.3, 0.4] : s.vt < s.introT + 0.05 && s.intro !== 'card' ? [0.01, 0.01] : [0.55, 1.0]), k = 1 - Math.exp(-dt / ek[0]), kz = 1 - Math.exp(-dt / ek[1]); // (round 21, lane show21: a shot can ease faster)
+  const ek = shot && shot.ease || (s.introCam === 'board' && s.vt < BOARD_FOLD + 1.2 ? [0.3, 0.4] : s.vt < s.introT + 0.05 && s.introCam !== 'card' ? [0.01, 0.01] : [0.55, 1.0]), k = 1 - Math.exp(-dt / ek[0]), kz = 1 - Math.exp(-dt / ek[1]); // (round 21, lane show21: a shot can ease faster)
   s.cam.x += (tx - s.cam.x) * k; s.cam.y += (ty - s.cam.y) * k;
   s.cam.z += (zoom - s.cam.z) * kz;
   view.zoom = s.cam.z; view.camSlack = s.labels ? LABEL_SPACE : 0;
   w.camAt = { x: s.cam.x, y: s.cam.y };
   dropHide(run); // (round 21, lane show21: &intro=drop, the fighters not landed yet are left out of this frame's drawing)
+}
+
+// ---------------------------------------------------------------- round 24 (lane video24): the camera, smoother
+// The designer: "I would even add more of a min buffer on the camera so there is a bit more blank space on the side of
+// the camera. Also move a lot smoother. Should not have small jitter from fine movements."
+// Same aim as before (where the sides meet, everyone kept in), in five steps:
+//  1. the aim, smoothed (a fighter's step or a swing barely moves it);
+//  2. a dead zone: the goal moves only by as much as the aim leaves a box round it (a tenth of the view), and the zoom
+//     only when the fit is off by more than a few percent (out sooner than in, so no one leaves the frame);
+//  3. a lead when the whole fight drifts one way, so the camera doesn't trail behind it;
+//  4. a critically damped spring from where the camera is to the goal (it speeds up and slows down smoothly, never
+//     overshoots, never jumps when the goal does);
+//  5. the framing fits the free part of the frame (between the bars, or under them in a wide frame) less a margin, and
+//     leaves more room round the fight than before.
+// The opening's moves, the last blow and the close replay take the same path as before (eased the same, no dead zone).
+const MARGIN = 16;            // screen px kept blank round the framed fight
+const PAD_X = 70, PAD_Y = 60;  // room units round the fight's extent (were 60 / 50): with the margin, about a sixth more room round a close fight
+const AIM_T = 0.35;           // the aim's smoothing (s)
+const DEAD = 0.1;             // the dead zone, as a share of the half view
+const ZOUT = 0.04, ZIN = 0.06; // the zoom's dead zone (log): out when the fit wants 4% wider, in at 6% closer
+const SPRING_T = 0.85, SPRING_TZ = 0.95; // the spring's times (s): about how long a move takes
+const LEAD_T = 0.7;           // how long the lead's speed is smoothed over (s)
+const LAG_T = 0.539;          // render.js's old 0.06-a-frame ease at 30 fps, kept for the shots
+export const TOPBAR = 84;     // (wide frames) the strip the two bars take along the top
+export const isWide = () => !!view.cw && !view.rot;
+// The part of the frame the fight is framed in (screen px): between the bars (portrait), under them (wide), or all of it.
+// After the fight, the part above the winner's card (it sits at 0.62 of the height).
+function freeRect(run, after = false) {
+  const cw = view.cw || 360, ch = view.ch || 640, s = run.show;
+  const F = !s.labels ? { x0: 0, y0: 0, x1: cw, y1: ch } : isWide() ? { x0: 0, y0: TOPBAR, x1: cw, y1: ch } : { x0: 0, y0: LABEL_SPACE, x1: cw, y1: ch - LABEL_SPACE };
+  if (after) F.y1 = Math.min(F.y1, ch * 0.6);
+  return F;
+}
+// the free part's length along the room's x and across it (portrait: the room's x runs up the screen)
+const spans = (F) => (view.rot ? [F.y1 - F.y0, F.x1 - F.x0] : [F.x1 - F.x0, F.y1 - F.y0]);
+function sdamp(cur, goal, v, T, dt) { // a critically damped spring (as game engines' SmoothDamp)
+  const om = 2 / T, x = om * dt, e = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x), d = cur - goal, tmp = (v + om * d) * dt;
+  return [goal + (d + tmp) * e, (v - om * tmp) * e];
+}
+// keep the room's walls from coming further into the free part than a strip (the camera's centre, room units)
+function clampC(c, half, size, blank) { const pad = 26, lo = half - pad - blank, hi = size - half + pad + blank; return lo > hi ? size / 2 : Math.max(lo, Math.min(hi, c)); }
+function videoCamera24(run, dt) {
+  const w = run.world, s = run.show, base = view.base || 1, shot = framing(run), F = freeRect(run, run.phase !== 'fight' && !(shot && shot.still)), [along, across] = spans(F);
+  // the aim and the fit, as before
+  const sides = ['a', 'b'].map((sd) => standing(run, sd).filter((u) => !u.ethereal || u.kit));
+  const pts = [];
+  for (let si = 0; si < 2; si++) {
+    const us = sides[si], them = sides[1 - si];
+    for (const u of us) {
+      let d = 9e9; for (const e of them) { const q = Math.hypot(e.x - u.x, e.y - u.y); if (q < d) d = q; }
+      const keep = us.length <= 6 || !!u.def.boss || !!u.nameTag;
+      pts.push({ x: u.x, y: u.y, r: (u.vr || u.r) * (u.vr > 40 ? 1.5 : 1) /* (a big body's drawing reaches well past its size) */, wt: (keep ? 2 : 1) * Math.exp(-Math.min(d, 2000) / 320) / us.length, keep });
+    }
+  }
+  let tx = w.W / 2, ty = w.H / 2, ex = 300, ey = 200;
+  if (shot) { tx = shot.x; ty = shot.y; ex = shot.ex; ey = shot.ey; }
+  else if (pts.length) {
+    let sw = 0; tx = ty = 0; for (const p of pts) { tx += p.x * p.wt; ty += p.y * p.wt; sw += p.wt; }
+    if (sw > 1e-9) { tx /= sw; ty /= sw; } else { tx = pts[0].x; ty = pts[0].y; }
+    const dx = [], dy = [];
+    for (const p of pts) { dx.push([Math.abs(p.x - tx) + p.r, p.keep]); dy.push([Math.abs(p.y - ty) + p.r, p.keep]); }
+    const ext = (arr) => { const kept = arr.filter((a) => a[1]).map((a) => a[0]), rest = arr.map((a) => a[0]).sort((a, b) => a - b); return Math.max(0, ...kept, rest[Math.floor(rest.length * 0.8)] || 0); };
+    ex = ext(dx) + PAD_X; ey = ext(dy) + PAD_Y;
+  }
+  let zoom;
+  if (shot) { const scale = Math.min(across / (2 * ey), along / (2 * ex)); zoom = Math.max(shot.lo ?? 0.2, Math.min(shot.hi ?? 2.6, (scale / base) * (shot.k || 1))); if (!shot.wide) zoom = Math.max(0.42 * ZOOM_K, zoom * ZOOM_K); }
+  else { const scale = Math.min((across - 2 * MARGIN) / (2 * ey), (along - 2 * MARGIN) / (2 * ex)); zoom = Math.max(0.42 * ZOOM_K, Math.min(VIDEO.replay ? 1.5 : 1.3, (scale / base) * (VIDEO.replay ? 1.3 : 1)) * ZOOM_K); }
+  // (after the last blow the winners are framed above the winner's card: freeRect)
+  // the room's centre as the camera sees it, clamped to the walls for a zoom
+  // (it may look past a wall by up to a third of the half view, so a fight in a corner sits nearer the middle; it used to
+  // stop at the wall)
+  const clampXY = (x, y, z) => { const sc = base * z, ha = along / (2 * sc), hc = across / (2 * sc); return [clampC(x, ha, w.W, ha * 0.33 + (view.rot ? 0 : 50) / sc), clampC(y, hc, w.H, hc * 0.33 + (view.rot ? 60 : 0) / sc)]; };
+  const legacy = !!shot || (s.introCam === 'board' && s.vt < BOARD_FOLD + 1.2) || (s.vt < s.introT + 0.05 && s.introCam !== 'card');
+  let C = s.c24;
+  if (!C) { const [cx, cy] = clampXY(tx, ty, zoom); C = s.c24 = { ax: tx, ay: ty, az: Math.log(zoom), gx: tx, gy: ty, gz: Math.log(zoom), x: cx, y: cy, lz: Math.log(zoom), vx: 0, vy: 0, vz: 0, mx: tx, my: ty, mz: zoom, legacy: true }; }
+  const px = C.x, py = C.y, pz = C.lz;
+  if (legacy) {
+    // the shots and the opening's moves: as before (an ease to the target, then render.js's ease of the centre)
+    const ek = shot && shot.ease || (s.introCam === 'board' && s.vt < BOARD_FOLD + 1.2 ? [0.3, 0.4] : s.vt < s.introT + 0.05 && s.introCam !== 'card' ? [0.01, 0.01] : [0.55, 1.0]);
+    if (!C.legacy) { C.mx = C.x; C.my = C.y; C.mz = Math.exp(C.lz); }
+    const k = 1 - Math.exp(-dt / ek[0]), kz = 1 - Math.exp(-dt / ek[1]);
+    C.mx += (tx - C.mx) * k; C.my += (ty - C.my) * k; C.mz += (zoom - C.mz) * kz;
+    const [cx, cy] = clampXY(C.mx, C.my, C.mz), kl = 1 - Math.exp(-dt / LAG_T);
+    C.x += (cx - C.x) * kl; C.y += (cy - C.y) * kl; C.lz = Math.log(C.mz);
+    C.ax = C.gx = tx; C.ay = C.gy = ty; C.az = C.gz = Math.log(zoom); C.vax = C.vay = 0; C.pax = C.pay = null;
+  } else {
+    // 1. the aim, smoothed
+    C.pax = C.ax; C.pay = C.ay;
+    const ka = 1 - Math.exp(-dt / AIM_T);
+    C.ax += (tx - C.ax) * ka; C.ay += (ty - C.ay) * ka; C.az += (Math.log(zoom) - C.az) * ka;
+    // 2. the dead zone (in room units: a tenth of the half view at the goal's zoom)
+    const sc = base * Math.exp(C.gz), hx = DEAD * along / (2 * sc), hy = DEAD * across / (2 * sc);
+    const drag = (g, a, h) => (a > g + h ? a - h : a < g - h ? a + h : g);
+    C.gx = drag(C.gx, C.ax, hx); C.gy = drag(C.gy, C.ay, hy);
+    const dz = C.az - C.gz; if (dz < -ZOUT) C.gz = C.az + ZOUT * 0.4; else if (dz > ZIN) C.gz = C.az - ZIN * 0.4;
+    // 3. a lead: when the fight drifts one way (a mob chasing across the room), the aim's speed, smoothed over most of a
+    // second, carried ahead by about as long as the steps above lag; a twitch averages out of it
+    const kv = 1 - Math.exp(-dt / LEAD_T), ivx = (C.ax - (C.pax ?? C.ax)) / Math.max(dt, 1e-3), ivy = (C.ay - (C.pay ?? C.ay)) / Math.max(dt, 1e-3);
+    C.vax = (C.vax || 0) + (ivx - (C.vax || 0)) * kv; C.vay = (C.vay || 0) + (ivy - (C.vay || 0)) * kv;
+    const ahead = (SPRING_T + AIM_T) * 0.85, lim = (k, h) => Math.max(-h, Math.min(h, k));
+    const lx = lim(C.vax * ahead, 0.4 * along / (2 * sc)), ly = lim(C.vay * ahead, 0.4 * across / (2 * sc));
+    // 4. the spring, to the goal (and its lead) clamped to the walls
+    const [gx, gy] = clampXY(C.gx + lx, C.gy + ly, Math.exp(C.gz));
+    if (C.legacy) { C.vx = (C.x - (C.px ?? C.x)) / Math.max(dt, 1e-3); C.vy = (C.y - (C.py ?? C.y)) / Math.max(dt, 1e-3); C.vz = (C.lz - (C.pz ?? C.lz)) / Math.max(dt, 1e-3); }
+    [C.x, C.vx] = sdamp(C.x, gx, C.vx, SPRING_T, dt); [C.y, C.vy] = sdamp(C.y, gy, C.vy, SPRING_T, dt); [C.lz, C.vz] = sdamp(C.lz, C.gz, C.vz, SPRING_TZ, dt);
+  }
+  C.legacy = legacy; C.px = px; C.py = py; C.pz = pz;
+  C.dbg = { tx, ty, ex, ey, zoom, along, across, base, legacy }; // (for the film tools: what it aimed at)
+  // 5. where the room's centre goes on screen: the free part's middle
+  const z = Math.exp(C.lz), sc = base * z, cw = view.cw || 360, ch = view.ch || 640, fx = (F.x0 + F.x1) / 2, fy = (F.y0 + F.y1) / 2;
+  view.zoom = z; view.camSlack = 0;
+  w.camAt = view.rot ? { x: C.x + (fy - ch / 2) / sc, y: C.y - (fx - cw / 2) / sc } : { x: C.x - (fx - cw / 2) / sc, y: C.y - (fy - ch / 2) / sc };
+  w.camExact = true; // (render.js takes it as it is: no second ease, no second fit)
+  s.cam = { x: C.x, y: C.y, z };
+  dropHide(run);
 }
 // (round 21, lane show21) A shot the camera should take instead of framing the fight, or null: the opening's wide
 // view of the whole room (&intro=board), the last blow up close (&replay=freeze, and leaning in with &replay=none),
@@ -150,7 +278,7 @@ const unitAt = (run, sd, i) => (i >= 0 && run.sides[sd] && run.sides[sd][i]) || 
 function framing(run) {
   const s = run.show, w = run.world;
   if (VIDEO.shotFn) { const o = VIDEO.shotFn(run); if (o) return o; } // (round 22, lane tell22: a film tool's own camera, tools/tell22/close.mjs; never set in the game)
-  if (s.intro === 'board' && s.vt < BOARD_FOLD) return { x: w.W / 2, y: w.H / 2, ex: w.W / 2 + 30, ey: w.H / 2 + 30, lo: 0.2, still: true, wide: true /* (round 22, lane fixes22: the whole room, not pulled back) */, ease: [0.05, 0.05] };
+  if (s.introCam === 'board' && s.vt < BOARD_FOLD) return { x: w.W / 2, y: w.H / 2, ex: w.W / 2 + 30, ey: w.H / 2 + 30, lo: 0.2, still: true, wide: true /* (round 22, lane fixes22: the whole room, not pulled back) */, ease: [0.05, 0.05] };
   const b = s.blow || VIDEO.focus; if (!b) return null;
   const v = unitAt(run, b.side, b.v), kk = unitAt(run, b.side === 'a' ? 'b' : 'a', b.k);
   const vx = v ? v.x : b.x, vy = v ? v.y : b.y;
@@ -219,7 +347,7 @@ const nameOf = (x) => (DEFS[x.k] ? (x.rank === 2 ? 'Major ' : x.rank === 1 ? 'El
 // A side's label: its faces and names, how many are still up, and a bar of its strength left.
 function sideLabel(g, run, sd, cw, ch, fade, top) {
   const col = SIDES[sd].color, all = kindsOf(run, sd), list = all.slice(0, 4);
-  let up = standing(run, sd).length; const st = strength(run, sd), H = 74, y0 = top ? 14 : ch - H - 14;
+  const N = labelNums(run, sd); let up = N.up; const st = N.st, H = 74 /* (round 24, lane video24: frozen at the end) */, y0 = top ? 14 : ch - H - 14;
   const win = run.phase !== 'fight' && run.winner === sd, lose = run.phase !== 'fight' && run.winner && run.winner !== sd;
   g.save(); g.globalAlpha = fade * (lose ? 0.55 : 1);
   g.fillStyle = 'rgba(16,14,26,0.62)'; rr(g, 12, y0, cw - 24, H, 18); g.fill();
@@ -239,8 +367,7 @@ function sideLabel(g, run, sd, cw, ch, fade, top) {
   // (waves still to come count: dots for everyone the side will field, lit while up or still to come)
   const pend = run.show.waves.filter((wv) => (wv.side === 'blue' ? 'a' : wv.side === 'red' ? 'b' : wv.side) === sd).reduce((t, wv) => t + (wv.n || 1), 0);
   const sent = (run.show.scn.waves || []).filter((wv) => (wv.side === 'blue' ? 'a' : wv.side === 'red' ? 'b' : wv.side) === sd).reduce((t, wv) => t + (wv.n || 1), 0);
-  const total = run.start[sd] + sent, dy = named ? cy + 15 : cy;
-  up += pend;
+  const total = N.total, dy = named ? cy + 15 : cy; void pend; void sent;
   g.fillStyle = col;
   const dot = Math.min(17, (right - x) / Math.max(1, total));
   if (total <= 12) { for (let i = 0; i < total; i++) { g.globalAlpha = fade * (i < up ? 1 : 0.22) * (lose ? 0.55 : 1); g.beginPath(); g.arc(x + 7 + i * dot, dy, Math.min(6.5, dot * 0.4), 0, Math.PI * 2); g.fill(); } g.globalAlpha = fade; }
@@ -339,17 +466,25 @@ export function videoOverlay(ctx, run) {
   g.save(); g.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
   dropBack(run); // (round 21, lane show21: everyone back as they were, before anything steps)
   const carding = s.intro === 'card' && s.vt < CARD_T; // (round 21, lane show21: only round 20's own card)
-  if (s.intro === 'drop' && s.vt < s.introT + 0.6) dropDust(g, run); // (round 21, lane show21)
+  if (s.introCam === 'drop' && s.vt < s.introT + 0.6) dropDust(g, run); // (round 21, lane show21)
   if (VIDEO.tags && !carding) nameTags(g, run);
   if (VIDEO.replay && run.phase === 'fight' && VIDEO.rp === 'old') rewindMark(g, run, cw, ch); // (round 21, lane show21: round 20's replay only)
   if (VIDEO.rp === 'freeze' && !VIDEO.replay && run.phase !== 'fight') freezeFx(g, run, cw, ch); // (round 21, lane show21)
   if (run.phase !== 'fight') veil(g, run, cw, ch);
   const closeRp = VIDEO.replay && VIDEO.rp === 'close' && run.phase === 'fight'; // (round 21, lane show21: no labels over the close replay: their counts would run backwards)
-  if (s.labels && !carding && !closeRp) {
+  if (!carding && !closeRp) {
     // (round 21, lane show21: round 20's labels with round 20's card; the game's own panels otherwise)
-    const f = s.intro === 'card' ? ease((s.vt - CARD_T) / 0.5) : s.intro === 'board' ? ease((s.vt - BOARD_FOLD - 0.26) / 0.12) : 1;
-    if (s.intro === 'card') { sideLabel(g, run, 'b', cw, ch, f, true); sideLabel(g, run, 'a', cw, ch, f, false); }
-    else { if (s.intro === 'board' && f < 1) boardCards(g, run, cw, ch); if (f > 0) { panelLabel(g, run, 'b', cw, ch, f, true); panelLabel(g, run, 'a', cw, ch, f, false); } }
+    // (round 24, lane video24: the openings drawn whether or not the bars are; a wide frame has both bars along the top)
+    const H = introHelp();
+    let f = 1;
+    if (s.intro === 'card') f = ease((s.vt - CARD_T) / 0.5);
+    else if (INTRO_CAM[s.intro]) f = drawIntro(g, run, cw, ch, H, 0);
+    else if (s.intro === 'board') { f = ease((s.vt - BOARD_FOLD - 0.26) / 0.12); if (f < 1) boardCards(g, run, cw, ch); }
+    if (s.labels && f > 0) {
+      if (s.intro === 'card' && !isWide()) { sideLabel(g, run, 'b', cw, ch, f, true); sideLabel(g, run, 'a', cw, ch, f, false); }
+      else { panelLabel(g, run, 'b', barRect('b', cw, ch), f); panelLabel(g, run, 'a', barRect('a', cw, ch), f); }
+    }
+    if (INTRO_CAM[s.intro]) drawIntro(g, run, cw, ch, H, 1);
   }
   if (closeRp) replayChip(g, run, cw, ch); // (round 21, lane show21)
   if (carding) titleCard(g, run, cw, ch);
@@ -374,10 +509,11 @@ function panel(g, x, y, w, h, sd) {
   g.restore();
 }
 // the side's colour along the panel's top, as long as its strength left (the panel's own top line is the bar)
-function topLine(g, x, y, w, sd, st) {
+function topLine(g, x, y, w, sd, st, mirror = false) {
   g.save(); rr(g, x, y, w, 40, 16); g.clip();
   g.fillStyle = SIDE_D[sd]; g.fillRect(x, y, w, 4);
-  g.fillStyle = SIDE_C[sd]; g.fillRect(x, y, w * Math.max(0, Math.min(1, st)), 4);
+  const f = w * Math.max(0, Math.min(1, st));
+  g.fillStyle = SIDE_C[sd]; g.fillRect(mirror ? x + w - f : x, y, f, 4); // (round 24, lane video24: the right-hand bar of a wide frame drains towards its own edge)
   g.restore();
 }
 function tile(g, k, x, y, r, rank = 0, dim = 1) {
@@ -393,56 +529,95 @@ function tile(g, k, x, y, r, rank = 0, dim = 1) {
 }
 const LH = 64; // a side label's height
 const sideOfWave = (wv) => (wv.side === 'blue' ? 'a' : wv.side === 'red' ? 'b' : wv.side);
-function panelLabel(g, run, sd, cw, ch, fade, top) {
-  const s = run.show, list = kindsOf(run, sd).slice(0, 4), x0 = 10, w = cw - 20, y0 = top ? 10 : ch - LH - 10;
-  const win = run.phase !== 'fight' && run.winner === sd, lose = run.phase !== 'fight' && run.winner && run.winner !== sd;
+// (round 24, lane video24) Where a side's bar sits: portrait, Red's along the top and Blue's along the bottom; wide (the
+// designer: "When horizontal. Both of the side bars should go onto the top of the screen. Split left and right."),
+// both along the top, Blue's on the left and Red's on the right, the right one mirrored (faces at its outer edge).
+export function barRect(sd, cw, ch) {
+  if (isWide()) { const w = (cw - 30) / 2; return sd === 'a' ? { x: 10, y: 10, w, h: LH, top: true, mirror: false } : { x: cw - 10 - w, y: 10, w, h: LH, top: true, mirror: true }; }
+  return sd === 'b' ? { x: 10, y: 10, w: cw - 20, h: LH, top: true, mirror: false } : { x: 10, y: ch - LH - 10, w: cw - 20, h: LH, top: false, mirror: false };
+}
+// where a bar's faces go (the first kind outermost)
+export function labelSlots(R, n) {
+  const fr = 19, step = n === 1 ? 0 : 27, cy = R.y + R.h / 2 + 2, xs = [];
+  for (let i = 0; i < n; i++) xs.push(R.mirror ? R.x + R.w - 12 - fr - i * step : R.x + 12 + fr + i * step);
+  return { xs, cy, fr };
+}
+// (round 24, lane video24) how many a side has up, and its strength; frozen when the fight ends (the room goes on moving
+// under the winner's card: Momma Spider's eggs kept hatching, x6 to x10, and the Gladiator side's bar filled back up)
+function labelNums(run, sd) {
+  const s = run.show;
+  if (run.phase !== 'fight' && s.endNums && s.endNums[sd]) return s.endNums[sd];
   const dropping = s.drop && s.vt < s.introT;
   let up = standing(run, sd).length;
   if (dropping) { up = 0; for (const [u, t] of s.drop) if (t <= s.vt && run.sides[sd].includes(u)) up++; } // (the count fills as they land)
   const st = dropping ? up / Math.max(1, run.start[sd]) : strength(run, sd);
-  g.save(); g.globalAlpha = fade * (lose ? 0.6 : 1);
-  panel(g, x0, y0, w, LH, sd); topLine(g, x0, y0, w, sd, st);
-  const cy = y0 + LH / 2 + 2, right = x0 + w - (win ? 54 : 14);
-  const fr = 19, step = list.length === 1 ? 0 : 27;
-  let x = x0 + 12 + fr;
-  for (let i = list.length - 1; i >= 0; i--) tile(g, list[i].k, x + i * step, cy, fr, list[i].rank || 0, lose ? 0.55 : 1);
-  x += (list.length - 1) * step + fr + 10;
-  const label = list.length === 1 ? nameOf(list[0]) : list.map((q) => (DEFS[q.k] ? DEFS[q.k].name : q.k)).join(' + ');
-  let size = 16; g.font = `850 ${size}px ${GFONT}`; while (size > 12 && g.measureText(label).width > right - x) { size--; g.font = `850 ${size}px ${GFONT}`; }
-  const named = g.measureText(label).width <= right - x;
-  if (named) gtext(g, label, x, cy - 10, size, lose ? '#9BA2C0' : '#F2E8D2');
   const pend = s.waves.filter((wv) => sideOfWave(wv) === sd).reduce((t, wv) => t + (wv.n || 1), 0);
   const sent = (s.scn.waves || []).filter((wv) => sideOfWave(wv) === sd).reduce((t, wv) => t + (wv.n || 1), 0);
-  const total = run.start[sd] + sent, dy = named ? cy + 11 : cy, base = fade * (lose ? 0.6 : 1);
-  if (!dropping) up += pend; else up += sent;
-  if (total <= 12) {
-    const dot = Math.min(15, (right - x) / Math.max(1, total));
-    for (let i = 0; i < total; i++) { g.globalAlpha = base * (i < up ? 1 : 0.5); g.fillStyle = i < up ? SIDE_C[sd] : '#3B4478'; g.beginPath(); g.arc(x + 5 + i * dot, dy, Math.min(5, dot * 0.36), 0, Math.PI * 2); g.fill(); }
-    g.globalAlpha = base;
-  } else gtext(g, `×${up}`, x, dy, named ? 15 : 20, '#FFD77A', 'left', 900);
-  if (win) crown(g, x0 + w - 30, cy, 15, 1);
+  const o = { up: up + (dropping ? sent : pend), st, total: run.start[sd] + sent };
+  if (run.phase !== 'fight') (s.endNums || (s.endNums = {}))[sd] = o;
+  return o;
+}
+// A side's bar in rect R. o (the openings): wk its width so far (0..1, from its outer edge), tileA(i) each face's
+// alpha, nameA the words' alpha, countA the dots' or count's.
+export function panelLabel(g, run, sd, R, fade, o = {}) {
+  const list = kindsOf(run, sd).slice(0, 4), n = list.length;
+  const win = run.phase !== 'fight' && run.winner === sd, lose = run.phase !== 'fight' && run.winner && run.winner !== sd;
+  const N = labelNums(run, sd), wk = o.wk ?? 1; if (wk <= 0) return;
+  const W = Math.max(R.h * 0.6, R.w * wk), X = R.mirror ? R.x + R.w - W : R.x;
+  g.save(); g.globalAlpha = fade * (lose ? 0.6 : 1);
+  panel(g, X, R.y, W, R.h, sd); topLine(g, X, R.y, W, sd, N.st, R.mirror);
+  g.save(); rr(g, X, R.y, W, R.h, 16); g.clip();
+  const { xs, cy, fr } = labelSlots(R, n);
+  for (let i = n - 1; i >= 0; i--) { const a = o.tileA ? o.tileA(i) : 1; if (a <= 0) continue; g.save(); g.globalAlpha *= a; tile(g, list[i].k, xs[i], cy, fr, list[i].rank || 0, lose ? 0.55 : 1); g.restore(); }
+  const inner = n ? (R.mirror ? xs[n - 1] - fr - 10 : xs[n - 1] + fr + 10) : (R.mirror ? R.x + R.w - 14 : R.x + 14);
+  const lo = R.mirror ? R.x + (win ? 54 : 14) : inner, hi = R.mirror ? inner : R.x + R.w - (win ? 54 : 14), room = hi - lo;
+  const al = R.mirror ? 'right' : 'left', tx = R.mirror ? hi : lo, nameA = o.nameA ?? 1;
+  let label = n === 1 ? nameOf(list[0]) : list.map((q) => (DEFS[q.k] ? DEFS[q.k].name : q.k)).join(' + ');
+  let size = 16; g.font = `850 ${size}px ${GFONT}`; while (size > 12 && g.measureText(label).width > room) { size--; g.font = `850 ${size}px ${GFONT}`; }
+  // (round 24, lane video24: when all the names won't fit, the first and how many more kinds, rather than no words at all)
+  if (n > 1 && g.measureText(label).width > room) { (run.show.shortName || (run.show.shortName = {}))[sd] = 1; label = `${DEFS[list[0].k] ? DEFS[list[0].k].name : list[0].k} +${n - 1}`; size = 16; g.font = `850 ${size}px ${GFONT}`; while (size > 12 && g.measureText(label).width > room) { size--; g.font = `850 ${size}px ${GFONT}`; } }
+  const named = g.measureText(label).width <= room;
+  const base = fade * (lose ? 0.6 : 1);
+  if (named && nameA > 0) { g.globalAlpha = base * nameA; gtext(g, label, tx, cy - 10, size, lose ? '#9BA2C0' : '#F2E8D2', al); g.globalAlpha = base; }
+  const dy = named ? cy + 11 : cy, up = N.up, total = N.total, countA = o.countA ?? 1;
+  g.globalAlpha = base * countA;
+  if (countA > 0 && total <= 12) {
+    const dot = Math.min(15, room / Math.max(1, total));
+    for (let i = 0; i < total; i++) { g.globalAlpha = base * countA * (i < up ? 1 : 0.5); g.fillStyle = i < up ? SIDE_C[sd] : '#3B4478'; g.beginPath(); g.arc(R.mirror ? tx - 5 - i * dot : tx + 5 + i * dot, dy, Math.min(5, dot * 0.36), 0, Math.PI * 2); g.fill(); }
+  } else if (countA > 0) gtext(g, `×${up}`, tx, dy, named ? 15 : 20, '#FFD77A', al, 900);
+  g.globalAlpha = base;
+  g.restore();
+  if (win) crown(g, R.mirror ? R.x + 30 : R.x + R.w - 30, cy, 15, 1);
   g.restore();
 }
+// (round 24, lane video24) what js/video-intros.js draws with
+let HELP = null;
+function introHelp() { return HELP || (HELP = { view, toScreen, rr, ease, panel, topLine, tile, gtext, kindsOf, nameOf, barRect, labelSlots, panelLabel, isWide, GFONT, SIDE_C, SIDE_D, RANK_RIM, BOARD_FOLD, LH }); }
 // &intro=board: each side's line-up on a card at its own edge, as the battle setup page lists it (a row a kind: its
 // face, its name, how many), sliding in; from BOARD_FOLD the cards fold down into the side labels.
 function boardCards(g, run, cw, ch) {
-  const t = run.show.vt, fold = ease((t - BOARD_FOLD) / 0.35);
-  for (const [sd, top] of [['b', true], ['a', false]]) {
+  const t = run.show.vt, labels = run.show.labels;
+  // (round 24, lane video24: without the bars (&labels=0) the cards slide back out instead of folding; a wide frame's two
+  // cards hang side by side from the top, each over its own bar)
+  const fold = labels ? ease((t - BOARD_FOLD) / 0.35) : 0, away = labels ? 0 : ease((t - BOARD_FOLD) / 0.4);
+  for (const sd of ['b', 'a']) {
+    const R = barRect(sd, cw, ch), top = R.top, first = sd === 'b';
     const all = kindsOf(run, sd), rows = all.slice(0, all.length > 3 ? 2 : 3), more = all.slice(rows.length);
     const rowH = 72, H0 = 14 + rows.length * rowH + (more.length ? 44 : 0) + 6, H = H0 + (LH - H0) * fold;
-    const a = ease((t - (top ? 0.05 : 0.2)) / 0.4), x0 = 10, w = cw - 20;
-    const y0 = top ? 10 - (1 - a) * (H + 30) : ch - 10 - H + (1 - a) * (H + 30);
-    g.save(); g.globalAlpha = 1 - ease((fold - 0.75) / 0.25);
+    const a = ease((t - (first ? 0.05 : 0.2)) / 0.4) * (1 - away), x0 = R.x, w = R.w;
+    const y0 = top ? R.y - (1 - a) * (H + 30) : R.y + R.h - H + (1 - a) * (H + 30);
+    const cnt = w < 340 ? 22 : 28; // (a half-width card's counts a little smaller)
+    g.save(); g.globalAlpha = labels ? 1 - ease((t - BOARD_FOLD - 0.26) / 0.12) : 1; // (round 24, lane video24: gone as the bar comes in over it; it used to go a few frames before, a blink with neither)
     panel(g, x0, y0, w, H, sd); topLine(g, x0, y0, w, sd, 1);
     g.save(); rr(g, x0, y0, w, H, 16); g.clip();
     rows.forEach((q, i) => {
-      const ra = ease((t - (top ? 0.15 : 0.3) - i * 0.08) / 0.3), cy = y0 + 10 + rowH * i + rowH / 2, x = x0 + 14 + (1 - ra) * 30;
+      const ra = ease((t - (first ? 0.15 : 0.3) - i * 0.08) / 0.3), cy = y0 + 10 + rowH * i + rowH / 2, x = x0 + 14 + (1 - ra) * 30;
       g.save(); g.globalAlpha *= ra * Math.max(0, 1 - fold * 2.5);
       g.fillStyle = '#1F2440'; rr(g, x0 + 8, cy - rowH / 2 + 3, w - 16, rowH - 6, 14); g.fill(); g.lineWidth = 1; g.strokeStyle = q.rank ? RANK_RIM[q.rank] : '#2E3560'; g.stroke();
       tile(g, q.k, x + 26, cy, 27, q.rank || 0);
       let fs = 21; const nm = nameOf(q); g.font = `850 ${fs}px ${GFONT}`; while (fs > 12 && g.measureText(nm).width > w - 140) { fs--; g.font = `850 ${fs}px ${GFONT}`; }
       gtext(g, nm, x + 66, cy, fs);
-      if (q.n > 1) gtext(g, `×${q.n}`, x0 + w - 24, cy, 28, '#FFD77A', 'right', 900);
+      if (q.n > 1) gtext(g, `×${q.n}`, x0 + w - 24, cy, cnt, '#FFD77A', 'right', 900);
       g.restore();
     });
     if (more.length) { const cy = y0 + 10 + rowH * rows.length + 22; more.slice(0, 8).forEach((q, i) => tile(g, q.k, x0 + 34 + i * 40, cy, 16, q.rank || 0)); }
