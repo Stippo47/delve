@@ -1,0 +1,37 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><base href="/"><title>e24-undead pictures</title>
+<style>body{margin:0;background:#EDE6D8}</style></head>
+<body>
+<script type="module">
+// Round 24 art lane e24-undead: pictures of art files drawn by the game's own part renderer (js/parts.js), so the outline
+// is the game's. Preview only: nothing here is used by the game.
+// window.row(spec) -> PNG data URL. spec: { items: [{url, label, sizeU}], scale (x game size), bg, cellU }
+import { getRig, paintRig, loadArt } from '/js/parts.js';
+const PXU = 414 / 494 * 0.8 * 2; // device px per room unit (iPhone 11, default zoom)
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function ready(url, px, sizeU) {
+  await loadArt(url);
+  for (let i = 0; i < 150; i++) { const s = getRig(url, px, sizeU); const want = px * 248 / 220; if (s && s.ready && Math.abs(s.px - want) / want < 0.15) return s; await sleep(40); }
+  return getRig(url, px, sizeU);
+}
+function draw(g, set, cx, cy, k, deg = 0) { g.save(); g.translate(cx, cy); g.rotate(deg * Math.PI / 180); g.transform(k, 0, 0, k, -100 * k, -100 * k); paintRig(g, set, {}, 'normal'); g.restore(); }
+window.row = async (spec) => {
+  const sc = spec.scale || 1, items = spec.items, pad = spec.pad ?? 20, lab = spec.labels === false ? 0 : 30;
+  const cells = items.map((it) => Math.ceil(PXU * sc * (it.sizeU || 88) * (spec.span || 1.16)));
+  const H = Math.max(...cells) + pad * 2 + lab, W = cells.reduce((a, b) => a + b, 0) + pad * 2;
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  g.fillStyle = spec.bg || '#D9D0BF'; g.fillRect(0, 0, W, H);
+  let x = pad;
+  for (let i = 0; i < items.length; i++) {
+    const it = items[i], k = PXU * sc * (it.sizeU || 88) / 220, set = await ready(it.url, 220 * k, it.sizeU || 88);
+    // a soft ground shadow, as the game's
+    g.save(); g.globalAlpha = 0.16; g.fillStyle = '#2B2230'; g.beginPath(); g.ellipse(x + cells[i] / 2, pad + (H - lab - pad * 2) / 2 + 6 * k, 70 * k, 66 * k, 0, 0, 7); if (spec.shadow !== false) g.fill(); g.restore();
+    if (set) draw(g, set, x + cells[i] / 2, pad + (H - lab - pad * 2) / 2, k, it.deg || 0);
+    if (lab) { g.fillStyle = spec.ink || '#2B2230'; g.font = '600 15px Segoe UI, system-ui, sans-serif'; const t = it.label || ''; g.fillText(t, x + cells[i] / 2 - g.measureText(t).width / 2, H - 12); }
+    x += cells[i];
+  }
+  return c.toDataURL('image/png');
+};
+window.pageReady = true;
+</script>
+</body></html>
