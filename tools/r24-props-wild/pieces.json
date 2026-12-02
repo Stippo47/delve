@@ -1,0 +1,26 @@
+{
+ "boulder-moss": {
+  "theme": "wildwood",
+  "sc": 1.2,
+  "r": 33,
+  "sh": null,
+  "what": "a two-humped boulder with a blanket of moss slipping off its top-left",
+  "flat": false
+ },
+ "stump": {
+  "theme": "wildwood",
+  "sc": 1.2,
+  "r": 31,
+  "sh": null,
+  "what": "a cut tree stump from above: ringed face, bark wall, five roots of different lengths",
+  "flat": false
+ },
+ "mushroom-big": {
+  "theme": "wildwood",
+  "sc": 1.2,
+  "r": 31,
+  "sh": null,
+  "what": "a great red toadstool from above with two young ones under its rim",
+  "flat": false
+ }
+}

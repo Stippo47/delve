@@ -1,0 +1,7 @@
+[
+ {"out":"docs/clips/r24-props-wild/study-arena-wildwood.png","theme":"wildwood","heroes":[[2.5,4.5],[1.5,5.2],[3.5,5.2]],
+  "foes":[{"kind":"wolf","at":[2.5,2.6]},{"kind":"ent","at":[4.4,2.4]},{"kind":"direWolf","at":[0.8,2.6]}],
+  "things":[{"old":"rock","at":[1,1]},{"old":"rock-2","at":[2.5,1]},{"old":"rock-3","at":[4,1]},{"old":"rock-4","at":[1,6.5]},{"old":"barrel","at":[2.5,6.5]},{"old":"brazier","at":[4,6.5]},{"old":"crate","at":[5,4]}]},
+ {"out":"docs/clips/r24-props-wild/study-big-rocks.png","theme":"wildwood","zoom":2.6,"cam":[2.5,4],"heroes":[[2.5,4.9]],
+  "things":[{"old":"rock-1","at":[2,3.2]},{"old":"rock-3","at":[3,3.2]},{"old":"rock-4","at":[2,4.2]},{"old":"barrel","at":[3,4.2]}]}
+]
