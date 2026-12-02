@@ -1,0 +1,195 @@
+{
+ "title": "Round 24: humanoid foes",
+ "topic": "art",
+ "stack": "r24-art",
+ "order": 60,
+ "priority": 1,
+ "cards": [
+  {
+   "id": "folk-report",
+   "kind": "report",
+   "title": "Humanoid foes: in arena",
+   "text": "17 new humanoid foes in the heroes' build, stood beside heroes at game size. Art only, nothing wired.",
+   "why": "Each shot is the real game at phone size: heroes in the front row, my pieces and a liked foe behind. The roster icons at the bottom are placeholders from the preview tool, not the new art.",
+   "items": [
+    {
+     "id": "arena-greenskins",
+     "label": "Greenskins",
+     "image": "../../../docs/clips/e24-folk/arena-greenskins.png"
+    },
+    {
+     "id": "arena-outlaws",
+     "label": "Cult and outlaws",
+     "image": "../../../docs/clips/e24-folk/arena-outlaws.png"
+    },
+    {
+     "id": "arena-beastfolk",
+     "label": "Beast-folk, dwarf",
+     "image": "../../../docs/clips/e24-folk/arena-beastfolk.png"
+    }
+   ]
+  },
+  {
+   "id": "folk-cult",
+   "kind": "board",
+   "title": "The cult",
+   "text": "Crimson hoods, blank bone masks, one leader with antlers. Not the cultist hero's look.",
+   "why": "Tick the ones that work, or none and say what's off.",
+   "pick": [
+    "cult-hierophant"
+   ],
+   "items": [
+    {
+     "id": "cult-acolyte",
+     "label": "Acolyte",
+     "image": "../../../docs/clips/e24-folk/cult-acolyte.png",
+     "text": "Blank mask, sickle, prayer beads."
+    },
+    {
+     "id": "cult-hierophant",
+     "label": "Hierophant",
+     "image": "../../../docs/clips/e24-folk/cult-hierophant.png",
+     "text": "Gold mask, antler crown, sun-ring staff. Bigger."
+    }
+   ]
+  },
+  {
+   "id": "folk-outlaws",
+   "kind": "board",
+   "title": "Outlaws",
+   "text": "Humans who are not the bandits: crew, raiders, a deserter, a poacher.",
+   "why": "Tick the ones that work, or none and say what's off.",
+   "pick": [
+    "deserter-knight"
+   ],
+   "items": [
+    {
+     "id": "pirate-deckhand",
+     "label": "Deckhand",
+     "image": "../../../docs/clips/e24-folk/pirate-deckhand.png",
+     "text": "The pirate captain's crew: striped rag, hook, belaying pin."
+    },
+    {
+     "id": "sea-raider",
+     "label": "Sea raider",
+     "image": "../../../docs/clips/e24-folk/sea-raider.png",
+     "text": "Nasal helm, braided blond beard, axe and shield."
+    },
+    {
+     "id": "deserter-knight",
+     "label": "Deserter",
+     "image": "../../../docs/clips/e24-folk/deserter-knight.png",
+     "text": "Rusty bascinet, mail hood, scarred face, notched sword."
+    },
+    {
+     "id": "poacher",
+     "label": "Poacher",
+     "image": "../../../docs/clips/e24-folk/poacher.png",
+     "text": "Hide hood with a fur ruff, heavy crossbow."
+    }
+   ]
+  },
+  {
+   "id": "folk-goblins",
+   "kind": "board",
+   "title": "Goblins, hobgoblin",
+   "text": "Today's goblin and hobgoblin as the base, in the heroes' build. Goblins drawn small.",
+   "why": "Tick the ones that work, or none and say what's off.",
+   "pick": [
+    "goblin-pothelm"
+   ],
+   "items": [
+    {
+     "id": "goblin-cutter",
+     "label": "Cutter",
+     "image": "../../../docs/clips/e24-folk/goblin-cutter.png",
+     "text": "Bare head, one greasy lock, nose ring, knife and a stolen purse."
+    },
+    {
+     "id": "goblin-pothelm",
+     "label": "Pot-helm",
+     "image": "../../../docs/clips/e24-folk/goblin-pothelm.png",
+     "text": "A cooking pot for a helmet, long spear."
+    },
+    {
+     "id": "hobgoblin",
+     "label": "Hobgoblin",
+     "image": "../../../docs/clips/e24-folk/hobgoblin.png",
+     "text": "Olive-ochre, half-helm with a red crest, shield and short sword."
+    }
+   ]
+  },
+  {
+   "id": "folk-orcs",
+   "kind": "board",
+   "title": "Orcs",
+   "text": "Deep green, heavy jaw, tusks at the sides of the mouth. A bit bigger than a hero.",
+   "why": "Tick the ones that work, or none and say what's off.",
+   "pick": [
+    "orc-shaman"
+   ],
+   "items": [
+    {
+     "id": "orc-warrior",
+     "label": "Warrior",
+     "image": "../../../docs/clips/e24-folk/orc-warrior.png",
+     "text": "Black topknot, iron pauldron, cleaver."
+    },
+    {
+     "id": "orc-shaman",
+     "label": "Shaman",
+     "image": "../../../docs/clips/e24-folk/orc-shaman.png",
+     "text": "Grey mane, feathers, fur mantle, green spirit-fire staff."
+    },
+    {
+     "id": "orc-berserker",
+     "label": "Berserker",
+     "image": "../../../docs/clips/e24-folk/orc-berserker.png",
+     "text": "Bald, red warpaint band, braids, two hand axes."
+    }
+   ]
+  },
+  {
+   "id": "folk-beasts",
+   "kind": "board",
+   "title": "Beast-folk and a dwarf",
+   "text": "Snouted heads moulded as one shape, no eyes. The jackal keeps its old shape and colours.",
+   "why": "Tick the ones that work, or none and say what's off. The jackal is a cleaner build of the old one, not a new idea.",
+   "pick": [
+    "gnoll"
+   ],
+   "items": [
+    {
+     "id": "kobold",
+     "label": "Kobold",
+     "image": "../../../docs/clips/e24-folk/kobold.png",
+     "text": "Small, rust scales, candle on a cap, pick."
+    },
+    {
+     "id": "lizardfolk",
+     "label": "Lizardfolk",
+     "image": "../../../docs/clips/e24-folk/lizardfolk.png",
+     "text": "Long snout, frill, bone spear."
+    },
+    {
+     "id": "gnoll",
+     "label": "Gnoll",
+     "image": "../../../docs/clips/e24-folk/gnoll.png",
+     "text": "Spotted hyena head, mane, stone flail."
+    },
+    {
+     "id": "jackal-guard",
+     "label": "Jackal guard",
+     "image": "../../../docs/clips/e24-folk/jackal-guard.png",
+     "text": "Redo: one moulded head, gold-lined ears, banded collar."
+    },
+    {
+     "id": "dwarf-delver",
+     "label": "Dwarf delver",
+     "image": "../../../docs/clips/e24-folk/dwarf-delver.png",
+     "text": "Wide, mining helm with a lamp, big beard, heavy pick."
+    }
+   ]
+  }
+ ]
+}

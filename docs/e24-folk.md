@@ -1,8 +1,11 @@
 # e24-folk: humanoid foes (round 24, art only)
 
-Lane pool: humanoid enemies in the heroes' build. First a proper bandit family to replace art/enemies/bandit*.svg
-("Overall the bandits were all bad quality", Bandit Chief "Meh. Could be done better"), then cultists, raiders,
-deserters, poachers, goblins, orcs, small folk, lizardfolk, gnolls, dwarves. Art only: new SVGs in art/r24/e24-folk/,
+Lane pool: humanoid enemies in the heroes' build: cultists, raiders, deserters, poachers, goblins, orcs, small folk,
+lizardfolk, gnolls, dwarves. **Correction mid-lane:** the bandits had already been redone (round 19,
+tools/art-heroart/A2/bandit19.py); the "all bad quality" quote was about older ones. The bandit work below (study and
+first three) is kept as a record of the process only: the six bandit SVGs were removed from art/r24, their scripts
+(bandits24.py, bandits24b.py) are marked DROPPED, and today's bandits became part of the bar and the base style
+(the comparison sheets put today's spear bandit beside every new piece). Art only: new SVGs in art/r24/e24-folk/,
 tools in tools/e24-folk/, pictures in docs/clips/e24-folk/ (git-ignored).
 
 Tools: `tools/e24-folk/folk24.py` (shared pieces on top of the heroes' A2 library), `bandits24.py` and the other family
@@ -31,7 +34,7 @@ jackal, large and at game size (tools/e24-folk/study/*.png).
 - **Faces**: the heroes' head path, no eyes, brows or blush, one small mouth curve; beards and moustaches are single
   soft shapes.
 
-What was wrong with today's bandits (art/enemies/bandit*.svg), judged the same way:
+What I first took to be wrong with today's bandits (written before the correction above; these are the round-19 redo, which the designer accepts):
 - Every one has the same big red triangle mask over the same face: at game size they are seven copies of one red
   shape with different hats ("samey", "slight recolours").
 - The hats are busy and muddy: fur texture lines, stitching dashes, studs, brown on brown on brown (the axe bandit's
@@ -71,3 +74,63 @@ gone; the mantle's edge in soft tufts so it reads as fur; the wolf head one moul
 his brow (a darker saddle, a lighter muzzle, a small nose pad at the tip, two fangs either side), the ears up behind; a
 big braided red beard and moustache; oxblood sash; a heavy plain falchion. Drawn bigger than a hero (112 room units
 against 86). At game size: grey fur ring, ears, red beard: reads as the boss of the gang and nothing like the pirate.
+
+## 3. The pool after the correction: 17 pieces
+
+All in art/r24/e24-folk/, built by tools/e24-folk/greens24.py, orcs24.py, folk24b.py, outlaws24.py on folk24.py.
+Pictures: docs/clips/e24-folk/<name>.png (900 px, one piece each) and arena-greenskins / arena-outlaws /
+arena-beastfolk.png (the real game at phone size, heroes in front). Draft deck: tools/riffle/decks/r24-e24-folk.json
+(not sent). Sizes (room units, a hero is 86): tools/e24-folk/sizes.json.
+
+| Piece | What it is | What makes it different |
+|---|---|---|
+| cult-acolyte | crimson hood and robe, blank bone-white mask, sickle, prayer beads | the blank mask: a face with nothing on it; nothing like the cultist hero's black hood and gold eye |
+| cult-hierophant | the cult's leader, bigger: gilded mask, bone antler crown, gold-trimmed robe, sun-ring staff | the antlers give a boss silhouette |
+| pirate-deckhand | the pirate captain's crew: striped head rag, stubble, gold hoop, boarding hook, belaying pin | no hat or coat; the stripes read at game size |
+| sea-raider | conical nasal helm, braided blond beard, fur collar, bearded axe, half-painted round shield | Norse, beard-led |
+| deserter-knight | rusty dented bascinet, mail hood round a scarred stubbled face, torn blue tabard, notched longsword two-handed | a knight you can see the face of: fallen, not shining |
+| poacher | hide hood with a fur ruff, heavy crossbow in both hands | crossbow and ruff; today's bandit poacher has a green feathered hood and a bow |
+| goblin-cutter | small; bare green head, one greasy lock, nose ring, rusty knife, stolen purse | the plain base goblin in the heroes' build |
+| goblin-pothelm | small; a cooking pot as a helmet, long spear | the pot |
+| hobgoblin | olive-ochre, iron half-helm with nasal and red crest, short tusks, round shield, short sword | drilled soldier |
+| orc-warrior | deep green, heavy jaw, side tusks, black hair in a topknot, iron pauldron, cleaver | |
+| orc-shaman | grey tufted mane, black and red feathers, fur mantle, green spirit-fire staff | |
+| orc-berserker | bald, red warpaint band across the face, braids over the shoulders, two hand axes | bare head and paint |
+| kobold | small; rust scales, blunt snout, little horns, candle on a cap, pick | |
+| lizardfolk | long snouted head, dark bands over the skull, orange frill, leather harness, bone spear | |
+| gnoll | spotted hyena head with a dark muzzle, tall ears, back mane, stone flail | |
+| jackal-guard | redo of the jackal ("Good overall shape and colours, bad quality"): same black head, gold ears, collar, spear, shield; one moulded head with a long snout, a nemes behind | a cleaner build, not a new idea |
+| dwarf-delver | wide and low, iron mining helm with a lamp, big dark beard with gold bands, heavy pick | |
+
+### What I changed after critique (beyond the bandits above)
+
+- Goblin: a thin stick nose read as a line and three hair wisps read as a brush: now a short fat nose, one lock. The
+  heroes' face gradient is dark at the top (where hair shades it), so bald heads looked banded: bald heads (goblin,
+  orcs) now use a plain lit fill (folk24.face(bald=...)).
+- Hobgoblin: a red slash across the shield read as a "no" sign: now a half-painted shield; the nasal is a short drop.
+- Orcs: bald green domes read as green balls; a thin black crest read as a horn or a chimney. The warrior and shaman
+  now have a hair cap with a tufted hairline like the heroes'; the shaman's white handprint read as a skull and his
+  cheek chevrons as eyes, and a fang necklace under the chin read as teeth: all three gone. The berserker's braids
+  stuck up like antennae: now they fall forward over the shoulders; a red cross of paint read as a target: one band.
+- Cultist: a gold ring on the mask's brow read as one eye: now a single gold line.
+- Kobold and lizardfolk: a lighter belly shape on the snout read as a tongue (twice): removed. The lizard's first heads
+  read as a spade and then as a sleepy face (brow bumps like shut eyes): now a long head widest at the jaw, banded.
+- Gnoll: round ears on a short snout read as a teddy bear: longer snout, tall ears, dark muzzle tip, mane behind.
+- Deserter: a closed great helm read as a mailbox with a sword: now an open bascinet over mail, the face showing,
+  the gauntlets drawn after the body so they show on the sword.
+- Poacher: a brace of hares behind the head read as bunny ears; a scarf over the mouth hid the face; a green hood
+  was too close to today's bandit poacher: hares and scarf gone, hood brown, crossbow drawn after the body.
+- Deckhand: the rag's knot ends stood up like antennae: now they trail back to one side.
+
+### What still looks off
+
+- goblin-cutter is plain: a green head with ears. Fine as fodder, not a highlight.
+- lizardfolk is the weakest: better than the spade, but the head is still a soft blob more than a lizard.
+- jackal-guard is close to today's jackal; the new nemes is mostly hidden behind the head.
+- kobold is small and busy at game size (cap, candle, horns, snout all at once).
+- deserter's mail rings are a texture, kept faint; drop them if they read as noise.
+- Orc warrior and shaman share one hair shape (black vs grey); the props tell them apart.
+
+### Favourites
+
+cult-hierophant, cult-acolyte, deserter-knight, goblin-pothelm, gnoll, orc-shaman.

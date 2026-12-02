@@ -139,7 +139,7 @@ def lizardfolk():
     claw_hand(S, 0, 50, SC, T=T)
     claw_hand(S, 0, 92, SC, T=T)
     S.group("body")
-    S.shape(SHOULDERS, "#2E6458", decor=hi(56, 92, 18, 6, 0.18) + strokes("M 40 86 L 150 136", "#5E4630", 8, 0.95))
+    S.shape(SHOULDERS, "#8A6A48", decor=hi(56, 92, 18, 6, 0.18) + strokes("M 40 86 L 150 136", "#5E4630", 8, 0.95))
     LHEAD = blob([(60, 66), (72, 52), (100, 48), (128, 52), (140, 66), (146, 90), (142, 110), (128, 130), (118, 156), (112, 174), (100, 182),
                   (88, 174), (82, 156), (72, 130), (58, 110), (54, 90)], 0.8)
     S.shape(LHEAD, SC, shadow=5, decor=hi(80, 70, 14, 10, 0.22, -25)
@@ -216,7 +216,42 @@ def dwarf():
     return save("dwarf-delver", S)
 
 
-ALL = {"cultist": cultist, "leader": cult_leader, "kobold": kobold, "lizard": lizardfolk, "gnoll": gnoll, "dwarf": dwarf}
+def jackal():
+    """The jackal guard, redone (the designer: "Good overall shape and colours, bad quality"): kept the black jackal
+    head, gold ears, the broad teal-and-gold collar, the gold spear and round shield; rebuilt as one moulded head with a
+    long narrow snout, tall ears lined gold, the collar as a clean ring of bands over the shoulders."""
+    S = Sprite("JACKAL GUARD (e24-folk, redo): a black jackal head with a long snout and tall gold-lined ears, a broad collar "
+               "in teal, gold and terracotta bands, a gold-headed spear in the right fist, a round gold shield in the left.")
+    SC = "#2E2A34"
+    S.add_def(SPIRIT)
+    S.group("arm-r", PR, "the spear")
+    T = frame(150, 60, -3)
+    S.shape(rr(0, 72, 7, 156, 3.5), "#7A5030", T=T, shadow=0)
+    S.shape(blob([(0, 130), (10, 144), (8, 160), (0, 174), (-8, 160), (-10, 144)], 0.7), fill="url(#gGold)", T=T, shadow=0, side=False,
+            decor='<path d="M 0 126 V 178 H 12 V 126 Z" fill="#A8741E" opacity="0.5"/>')
+    claw_hand(S, 0, 84, "#3E3A44", T=T)
+    S.group("body")
+    S.shape(SHOULDERS, "#EDE3CC", decor=hi(56, 92, 18, 6, 0.2))
+    col = "M 30 106 C 30 86 60 78 100 78 C 140 78 170 86 170 106 C 170 126 140 136 100 136 C 60 136 30 126 30 106 Z"
+    S.shape(col, "#2E8A8A", shadow=2, decor=strokes("M 34 112 C 60 126 140 126 166 112", "#D9A441", 7, 1)
+            + strokes("M 40 120 C 64 132 136 132 160 120", "#B85A3A", 5, 1))
+    # the nemes headcloth: falling from behind the head over the collar, gold and blue stripes
+    nem = "M 62 70 C 80 56 120 56 138 70 L 156 116 C 140 110 126 108 118 112 L 100 96 L 82 112 C 74 108 60 110 44 116 Z"
+    S.shape(nem, "#D9A441", shadow=3, decor="".join(strokes(f"M {100 + s_ * k} 60 L {100 + s_ * (k * 1.9 + 8)} 116", "#2E5A8A", 6, 1)
+                                                  for s_ in (-1, 1) for k in (16, 30)))
+    for s_ in (-1, 1):   # the ears, tall, standing up behind the crown (seen from above they point back)
+        S.shape(blob([(100 + s_ * 18, 62), (100 + s_ * 30, 18), (100 + s_ * 44, 58)], 0.6), SC, shadow=2,
+                decor=f'<path d="{blob([(100 + s_ * 24, 56), (100 + s_ * 30, 28), (100 + s_ * 38, 56)], 0.6)}" fill="#D9A441"/>')
+    S.shape(snout_head(74, 28, 42, 50, 118), SC, shadow=5, decor=hi(82, 70, 12, 9, 0.18, -25)
+            + strokes("M 100 60 V 150", "#D9A441", 3, 0.8))
+    S.shape(ell(100, 170, 6, 4.5), "#141218", shadow=2, side=False, decor=hi(98, 168, 2, 1.2, 0.4))
+    S.group("arm-l", PL, "the shield")
+    S.shape(circ(46, 152, 30), fill="url(#gGold)", shadow=0, side=False,
+            decor=f'<path d="{ring(46, 152, 22, 18)}" fill="#A8741E" fill-rule="evenodd"/>' + f'<path d="{circ(46, 152, 7)}" fill="#2E8A8A"/>')
+    return save("jackal-guard", S)
+
+
+ALL = {"jackal": jackal, "cultist": cultist, "leader": cult_leader, "kobold": kobold, "lizard": lizardfolk, "gnoll": gnoll, "dwarf": dwarf}
 
 if __name__ == "__main__":
     import sys as _s
