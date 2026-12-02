@@ -16,7 +16,7 @@ try {
   await page.evaluate((i) => import('./js/video.js').then((V) => Object.assign(V.VIDEO, { intro: i })), opt('intro', 'board'));
   await page.evaluate(([scn, seed]) => { GAME.record(true); GAME.startShow(scn, seed); }, [scn, +opt('seed', 1000)]);
   for (let i = 0, k = 0; k < at.length; i++) {
-    const r = await page.evaluate(async () => { GAME.recFrame(1 / 30); const { view } = await import('./js/render.js'); const R = GAME.run, C = R.show.c24 || {}; return { vt: R.show.vt, dbg: C.dbg, x: C.x, y: C.y, gx: C.gx, gy: C.gy, z: view.zoom, base: view.base, scale: view.scale, camX: view.camX, camY: view.camY, W: R.world.W, H: R.world.H, units: R.world.units.filter((u) => !u.dead).map((u) => [u.kind, Math.round(u.x), Math.round(u.y), Math.round(u.vr || u.r)]) }; });
+    const r = await page.evaluate(async () => { GAME.recFrame(1 / 30); const { view } = await import('./js/render.js'); const R = GAME.run, C = R.show.c24 || {}; return { vt: R.show.vt, dbg: C.dbg, az: C.az, gz: C.gz, lz: C.lz, x: C.x, y: C.y, gx: C.gx, gy: C.gy, z: view.zoom, base: view.base, scale: view.scale, camX: view.camX, camY: view.camY, W: R.world.W, H: R.world.H, units: R.world.units.filter((u) => !u.dead).map((u) => [u.kind, Math.round(u.x), Math.round(u.y), Math.round(u.vr || u.r)]) }; });
     if (r.vt >= at[k]) { console.log(JSON.stringify(r)); k++; }
   }
 } finally { await edge.close(); }

@@ -572,8 +572,10 @@ export function panelLabel(g, run, sd, R, fade, o = {}) {
   const inner = n ? (R.mirror ? xs[n - 1] - fr - 10 : xs[n - 1] + fr + 10) : (R.mirror ? R.x + R.w - 14 : R.x + 14);
   const lo = R.mirror ? R.x + (win ? 54 : 14) : inner, hi = R.mirror ? inner : R.x + R.w - (win ? 54 : 14), room = hi - lo;
   const al = R.mirror ? 'right' : 'left', tx = R.mirror ? hi : lo, nameA = o.nameA ?? 1;
-  const label = n === 1 ? nameOf(list[0]) : list.map((q) => (DEFS[q.k] ? DEFS[q.k].name : q.k)).join(' + ');
+  let label = n === 1 ? nameOf(list[0]) : list.map((q) => (DEFS[q.k] ? DEFS[q.k].name : q.k)).join(' + ');
   let size = 16; g.font = `850 ${size}px ${GFONT}`; while (size > 12 && g.measureText(label).width > room) { size--; g.font = `850 ${size}px ${GFONT}`; }
+  // (round 24, lane video24: when all the names won't fit, the first and how many more kinds, rather than no words at all)
+  if (n > 1 && g.measureText(label).width > room) { (run.show.shortName || (run.show.shortName = {}))[sd] = 1; label = `${DEFS[list[0].k] ? DEFS[list[0].k].name : list[0].k} +${n - 1}`; size = 16; g.font = `850 ${size}px ${GFONT}`; while (size > 12 && g.measureText(label).width > room) { size--; g.font = `850 ${size}px ${GFONT}`; } }
   const named = g.measureText(label).width <= room;
   const base = fade * (lose ? 0.6 : 1);
   if (named && nameA > 0) { g.globalAlpha = base * nameA; gtext(g, label, tx, cy - 10, size, lose ? '#9BA2C0' : '#F2E8D2', al); g.globalAlpha = base; }

@@ -1,0 +1,471 @@
+{
+ "title": "Showcase films, round 2",
+ "topic": "builds",
+ "stack": "r24",
+ "order": 1,
+ "cards": [
+  {
+   "id": "camera",
+   "kind": "report",
+   "rarity": "rare",
+   "title": "A smoother camera",
+   "text": "Same pull-back, more room round the fight, and it no longer twitches with every small move.",
+   "why": "You asked for more blank space round the fight, much smoother moves and no small jitter. Left is the old camera, right the new, on the same goblin fight.",
+   "details": "How: the camera's aim is smoothed, then it holds still until the fight really moves (a dead zone), then it eases there on a spring that speeds up and slows down gently. It looks ahead when the whole fight drifts one way, so it doesn't trail behind.\n\nMeasured frame by frame on this fight: the biggest jolt between frames went from 3.6 to 0.26 pixels, small back-and-forth wobbles from 27 to 10, and the zoom changing its mind from 12 times to 2.\n\nThe openings, the freeze on the last blow and the close replay move as before.",
+   "videos": [
+    {
+     "src": "../../../docs/clips/video24/camera/goblins-before-after.mp4",
+     "sides": [
+      "Before",
+      "After"
+     ]
+    }
+   ],
+   "images": [
+    "../../../docs/clips/video24/camera/camera-path.png"
+   ],
+   "parts": [
+    {
+     "id": "jitter",
+     "title": "No small jitter",
+     "text": "The chart: the old camera (red) wiggles, the new (blue) runs in smooth curves.",
+     "images": [
+      "../../../docs/clips/video24/camera/camera-path.png"
+     ]
+    },
+    {
+     "id": "margin",
+     "title": "More room round the fight",
+     "text": "About a sixth more space round the fighters on average; still pulls back as far when they spread."
+    },
+    {
+     "id": "corner",
+     "title": "Fights by a wall",
+     "text": "It may look a little past a wall now, so a fight in a corner sits nearer the middle."
+    },
+    {
+     "id": "lag",
+     "title": "Still a little behind a chase",
+     "text": "When everyone runs one way it trails slightly; much less than before the fix, not gone."
+    }
+   ]
+  },
+  {
+   "id": "wide",
+   "kind": "report",
+   "rarity": "rare",
+   "title": "Wide: both bars on top",
+   "text": "In wide films both side bars sit along the top, Blue left and Red right, and the room uses the rest.",
+   "why": "You asked for the bars split left and right along the top. Red's bar is mirrored so the two face each other. The openings and the winner's card work in wide too.",
+   "videos": [
+    "../../../docs/clips/video24/films/21-wide-titans.mp4",
+    "../../../docs/clips/video24/films/23-wide-tanks.mp4"
+   ],
+   "parts": [
+    {
+     "id": "bars",
+     "title": "Bars along the top",
+     "text": "Troll vs yeti, with the face-off opening.",
+     "videos": [
+      "../../../docs/clips/video24/films/21-wide-titans.mp4"
+     ]
+    },
+    {
+     "id": "long",
+     "title": "Long names",
+     "text": "Three kinds don't fit half a bar: it shows the first and how many more, “Storm Mage +2”.",
+     "videos": [
+      "../../../docs/clips/video24/films/23-wide-tanks.mp4"
+     ]
+    },
+    {
+     "id": "end",
+     "title": "The winner's card",
+     "text": "No bar at the bottom to cover now; the winners are framed above the card.",
+     "videos": [
+      "../../../docs/clips/video24/films/22-wide-troll.mp4"
+     ]
+    },
+    {
+     "id": "nobars",
+     "title": "Wide without bars",
+     "text": "The room fills the whole frame.",
+     "videos": [
+      "../../../docs/clips/video24/films/21-wide-titans-nobars.mp4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "intro",
+   "kind": "options",
+   "rarity": "epic",
+   "title": "Pick an opening",
+   "text": "Three new openings on the same fight, same camera moves. Watch the first 2.5 s of each.",
+   "why": "The face-off gives the matchup the most weight in two seconds and reads at phone size. Pointer tags explain more but get busy in mixed crowds. Roll call is the quietest. Today's drop-in stays too.",
+   "pick": "versus",
+   "videos": [
+    "../../../docs/clips/video24/intros/openings-side-by-side.mp4",
+    "../../../docs/clips/video24/intros/versus.mp4",
+    "../../../docs/clips/video24/intros/callout.mp4",
+    "../../../docs/clips/video24/intros/rollcall.mp4",
+    "../../../docs/clips/video24/intros/versus-wide.mp4"
+   ],
+   "options": [
+    {
+     "id": "versus",
+     "label": "Face-off",
+     "text": "The two sides' panels close in on a gold crest, then shrink into the bars.",
+     "image": "../../../docs/clips/video24/intros/opt-versus.png"
+    },
+    {
+     "id": "callout",
+     "label": "Pointer tags",
+     "text": "A tag points at each kind in the room, then flies to its bar.",
+     "image": "../../../docs/clips/video24/intros/opt-callout.png"
+    },
+    {
+     "id": "rollcall",
+     "label": "Roll call",
+     "text": "The bars build as fighters land; faces fly up from the floor.",
+     "image": "../../../docs/clips/video24/intros/opt-rollcall.png"
+    },
+    {
+     "id": "drop",
+     "label": "Keep the drop-in",
+     "text": "Today's: fighters land, the bars are there from the start.",
+     "image": "../../../docs/clips/video24/intros/opt-drop.png"
+    }
+   ]
+  },
+  {
+   "id": "films",
+   "kind": "board",
+   "rarity": "rare",
+   "title": "All 26, with and without",
+   "text": "Every film again with the new camera, each with its name bars and without. Tick the ones you'd post.",
+   "why": "The Bone King and dragonborn are in now (two minutes each). Films without bars keep the opening and the winner's crown. Spider's count and Gladiator's bar no longer change on the winner screen.",
+   "details": "Openings used: face-off for Berserker, Dragonborn, Necromancer and wide troll vs yeti; pointer tags for Haymaker, Monk, Bone King and wide archers; roll call for goblins, assassins, samurai and wide tanks; the rest as last time. The four that open on the last moments are silent (that opening can't carry sound yet).",
+   "pick": [
+    "16-king",
+    "06-dragonborn",
+    "21-wide-titans",
+    "05-goblins-nobars"
+   ],
+   "items": [
+    {
+     "id": "01-rats",
+     "label": "73 rats on a Paladin",
+     "video": "../../../docs/clips/video24/films/01-rats.mp4",
+     "text": "26 s, opens on the last moments, silent."
+    },
+    {
+     "id": "01-rats-nobars",
+     "label": "73 rats on a Paladin, no bars",
+     "video": "../../../docs/clips/video24/films/01-rats-nobars.mp4",
+     "text": "26 s, opens on the last moments, silent."
+    },
+    {
+     "id": "02-berserker",
+     "label": "Berserker in a ring",
+     "video": "../../../docs/clips/video24/films/02-berserker.mp4",
+     "text": "35 s, face-off opening."
+    },
+    {
+     "id": "02-berserker-nobars",
+     "label": "Berserker in a ring, no bars",
+     "video": "../../../docs/clips/video24/films/02-berserker-nobars.mp4",
+     "text": "35 s, face-off opening."
+    },
+    {
+     "id": "03-haymaker",
+     "label": "Haymaker and bandits",
+     "video": "../../../docs/clips/video24/films/03-haymaker.mp4",
+     "text": "46 s, pointer tags opening."
+    },
+    {
+     "id": "03-haymaker-nobars",
+     "label": "Haymaker and bandits, no bars",
+     "video": "../../../docs/clips/video24/films/03-haymaker-nobars.mp4",
+     "text": "46 s, pointer tags opening."
+    },
+    {
+     "id": "04-werewolves",
+     "label": "Werewolf pack",
+     "video": "../../../docs/clips/video24/films/04-werewolves.mp4",
+     "text": "48 s, title card."
+    },
+    {
+     "id": "04-werewolves-nobars",
+     "label": "Werewolf pack, no bars",
+     "video": "../../../docs/clips/video24/films/04-werewolves-nobars.mp4",
+     "text": "48 s, title card."
+    },
+    {
+     "id": "05-goblins",
+     "label": "The goblin mob",
+     "video": "../../../docs/clips/video24/films/05-goblins.mp4",
+     "text": "45 s, roll call opening."
+    },
+    {
+     "id": "05-goblins-nobars",
+     "label": "The goblin mob, no bars",
+     "video": "../../../docs/clips/video24/films/05-goblins-nobars.mp4",
+     "text": "45 s, roll call opening."
+    },
+    {
+     "id": "06-dragonborn",
+     "label": "Dragonborn and imps",
+     "video": "../../../docs/clips/video24/films/06-dragonborn.mp4",
+     "text": "121 s, face-off opening."
+    },
+    {
+     "id": "06-dragonborn-nobars",
+     "label": "Dragonborn and imps, no bars",
+     "video": "../../../docs/clips/video24/films/06-dragonborn-nobars.mp4",
+     "text": "121 s, face-off opening."
+    },
+    {
+     "id": "06-speed-armour",
+     "label": "Fast vs armoured",
+     "video": "../../../docs/clips/video24/films/06-speed-armour.mp4",
+     "text": "46 s, opens on the last moments, silent."
+    },
+    {
+     "id": "06-speed-armour-nobars",
+     "label": "Fast vs armoured, no bars",
+     "video": "../../../docs/clips/video24/films/06-speed-armour-nobars.mp4",
+     "text": "46 s, opens on the last moments, silent."
+    },
+    {
+     "id": "07-peasants",
+     "label": "Peasant revolt",
+     "video": "../../../docs/clips/video24/films/07-peasants.mp4",
+     "text": "44 s, line-up cards."
+    },
+    {
+     "id": "07-peasants-nobars",
+     "label": "Peasant revolt, no bars",
+     "video": "../../../docs/clips/video24/films/07-peasants-nobars.mp4",
+     "text": "44 s, line-up cards."
+    },
+    {
+     "id": "08-wurm",
+     "label": "Wurm and villagers",
+     "video": "../../../docs/clips/video24/films/08-wurm.mp4",
+     "text": "55 s, drop-in opening."
+    },
+    {
+     "id": "08-wurm-nobars",
+     "label": "Wurm and villagers, no bars",
+     "video": "../../../docs/clips/video24/films/08-wurm-nobars.mp4",
+     "text": "55 s, drop-in opening."
+    },
+    {
+     "id": "09-monk",
+     "label": "Monk and ogres",
+     "video": "../../../docs/clips/video24/films/09-monk.mp4",
+     "text": "46 s, pointer tags opening."
+    },
+    {
+     "id": "09-monk-nobars",
+     "label": "Monk and ogres, no bars",
+     "video": "../../../docs/clips/video24/films/09-monk-nobars.mp4",
+     "text": "46 s, pointer tags opening."
+    },
+    {
+     "id": "10-glass",
+     "label": "Glass cannons",
+     "video": "../../../docs/clips/video24/films/10-glass.mp4",
+     "text": "38 s, opens on the last moments, silent."
+    },
+    {
+     "id": "10-glass-nobars",
+     "label": "Glass cannons, no bars",
+     "video": "../../../docs/clips/video24/films/10-glass-nobars.mp4",
+     "text": "38 s, opens on the last moments, silent."
+    },
+    {
+     "id": "11-assassins",
+     "label": "Assassins",
+     "video": "../../../docs/clips/video24/films/11-assassins.mp4",
+     "text": "57 s, roll call opening."
+    },
+    {
+     "id": "11-assassins-nobars",
+     "label": "Assassins, no bars",
+     "video": "../../../docs/clips/video24/films/11-assassins-nobars.mp4",
+     "text": "57 s, roll call opening."
+    },
+    {
+     "id": "12-slimes",
+     "label": "Slime split",
+     "video": "../../../docs/clips/video24/films/12-slimes.mp4",
+     "text": "29 s, drop-in opening."
+    },
+    {
+     "id": "12-slimes-nobars",
+     "label": "Slime split, no bars",
+     "video": "../../../docs/clips/video24/films/12-slimes-nobars.mp4",
+     "text": "29 s, drop-in opening."
+    },
+    {
+     "id": "13-bombs",
+     "label": "Bomb rush",
+     "video": "../../../docs/clips/video24/films/13-bombs.mp4",
+     "text": "30 s, title card."
+    },
+    {
+     "id": "13-bombs-nobars",
+     "label": "Bomb rush, no bars",
+     "video": "../../../docs/clips/video24/films/13-bombs-nobars.mp4",
+     "text": "30 s, title card."
+    },
+    {
+     "id": "14-necro",
+     "label": "Necromancer",
+     "video": "../../../docs/clips/video24/films/14-necro.mp4",
+     "text": "39 s, face-off opening."
+    },
+    {
+     "id": "14-necro-nobars",
+     "label": "Necromancer, no bars",
+     "video": "../../../docs/clips/video24/films/14-necro-nobars.mp4",
+     "text": "39 s, face-off opening."
+    },
+    {
+     "id": "15-frost",
+     "label": "Frost and shatter",
+     "video": "../../../docs/clips/video24/films/15-frost.mp4",
+     "text": "31 s, opens on the last moments, silent."
+    },
+    {
+     "id": "15-frost-nobars",
+     "label": "Frost and shatter, no bars",
+     "video": "../../../docs/clips/video24/films/15-frost-nobars.mp4",
+     "text": "31 s, opens on the last moments, silent."
+    },
+    {
+     "id": "16-king",
+     "label": "The Bone King",
+     "video": "../../../docs/clips/video24/films/16-king.mp4",
+     "text": "0 s, pointer tags opening."
+    },
+    {
+     "id": "16-king-nobars",
+     "label": "The Bone King, no bars",
+     "video": "../../../docs/clips/video24/films/16-king-nobars.mp4",
+     "text": "130 s, pointer tags opening."
+    },
+    {
+     "id": "16-bear",
+     "label": "Bear and digger",
+     "video": "../../../docs/clips/video24/films/16-bear.mp4",
+     "text": "42 s, drop-in opening."
+    },
+    {
+     "id": "16-bear-nobars",
+     "label": "Bear and digger, no bars",
+     "video": "../../../docs/clips/video24/films/16-bear-nobars.mp4",
+     "text": "42 s, drop-in opening."
+    },
+    {
+     "id": "17-spider",
+     "label": "Momma Spider",
+     "video": "../../../docs/clips/video24/films/17-spider.mp4",
+     "text": "55 s, line-up cards."
+    },
+    {
+     "id": "17-spider-nobars",
+     "label": "Momma Spider, no bars",
+     "video": "../../../docs/clips/video24/films/17-spider-nobars.mp4",
+     "text": "55 s, line-up cards."
+    },
+    {
+     "id": "18-samurai",
+     "label": "Samurai waves",
+     "video": "../../../docs/clips/video24/films/18-samurai.mp4",
+     "text": "45 s, roll call opening."
+    },
+    {
+     "id": "18-samurai-nobars",
+     "label": "Samurai waves, no bars",
+     "video": "../../../docs/clips/video24/films/18-samurai-nobars.mp4",
+     "text": "45 s, roll call opening."
+    },
+    {
+     "id": "19-gladiator",
+     "label": "Gladiator gauntlet",
+     "video": "../../../docs/clips/video24/films/19-gladiator.mp4",
+     "text": "33 s, drop-in opening."
+    },
+    {
+     "id": "19-gladiator-nobars",
+     "label": "Gladiator gauntlet, no bars",
+     "video": "../../../docs/clips/video24/films/19-gladiator-nobars.mp4",
+     "text": "33 s, drop-in opening."
+    },
+    {
+     "id": "20-bard",
+     "label": "Villager army, bard",
+     "video": "../../../docs/clips/video24/films/20-bard.mp4",
+     "text": "55 s, line-up cards."
+    },
+    {
+     "id": "20-bard-nobars",
+     "label": "Villager army, bard, no bars",
+     "video": "../../../docs/clips/video24/films/20-bard-nobars.mp4",
+     "text": "55 s, line-up cards."
+    },
+    {
+     "id": "21-wide-titans",
+     "label": "Wide: troll vs yeti",
+     "video": "../../../docs/clips/video24/films/21-wide-titans.mp4",
+     "text": "43 s, face-off opening."
+    },
+    {
+     "id": "21-wide-titans-nobars",
+     "label": "Wide: troll vs yeti, no bars",
+     "video": "../../../docs/clips/video24/films/21-wide-titans-nobars.mp4",
+     "text": "43 s, face-off opening."
+    },
+    {
+     "id": "22-wide-troll",
+     "label": "Wide: archers vs troll",
+     "video": "../../../docs/clips/video24/films/22-wide-troll.mp4",
+     "text": "29 s, pointer tags opening."
+    },
+    {
+     "id": "22-wide-troll-nobars",
+     "label": "Wide: archers vs troll, no bars",
+     "video": "../../../docs/clips/video24/films/22-wide-troll-nobars.mp4",
+     "text": "29 s, pointer tags opening."
+    },
+    {
+     "id": "23-wide-tanks",
+     "label": "Wide: tanks vs casters",
+     "video": "../../../docs/clips/video24/films/23-wide-tanks.mp4",
+     "text": "42 s, roll call opening."
+    },
+    {
+     "id": "23-wide-tanks-nobars",
+     "label": "Wide: tanks vs casters, no bars",
+     "video": "../../../docs/clips/video24/films/23-wide-tanks-nobars.mp4",
+     "text": "42 s, roll call opening."
+    },
+    {
+     "id": "24-farmer-witch",
+     "label": "Farmer vs witch",
+     "video": "../../../docs/clips/video24/films/24-farmer-witch.mp4",
+     "text": "42 s, title card."
+    },
+    {
+     "id": "24-farmer-witch-nobars",
+     "label": "Farmer vs witch, no bars",
+     "video": "../../../docs/clips/video24/films/24-farmer-witch-nobars.mp4",
+     "text": "42 s, title card."
+    }
+   ]
+  }
+ ]
+}
