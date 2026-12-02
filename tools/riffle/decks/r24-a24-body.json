@@ -1,0 +1,890 @@
+{
+  "title": "Body gear",
+  "topic": "art",
+  "stack": "r24-assets",
+  "order": 2,
+  "cards": [
+    {
+      "id": "about",
+      "kind": "report",
+      "rarity": "uncommon",
+      "title": "Body gear",
+      "text": "117 pictures of the body slot, from sack tunic to legendary plate, every piece built by code from a few.",
+      "why": "Seen from above, the head hides the chest, so a coat is two shoulder lobes. Grades change what shows past the head: bulk, edge, collar, hem, plates on the shoulders, cuffs. Colour is your picker, never a grade. Each picture: the piece alone, worn, then at game size.",
+      "details": "Any mix works: a robe with plate shoulders, mail with a ruff, a vest that is torn and trimmed. Conditions: worn, torn, patched, dented, rusted, burnt. Decoration: trim, rivets, studs, emblem, embroidery.\n\nLifted from today's art: the sack tunic and plain person (folk.js), the Paladin's round shoulder plates, the Samurai's laced plate stacks, the Monk's sash and hand wraps, the Valkyrie's scale rows.\n\nStill rough: sack, linen tunic and shirt look alike at game size apart from the cuffs; fur edges are spiky like the Bearskin's."
+    },
+    {
+      "id": "tunics",
+      "kind": "board",
+      "rarity": "common",
+      "title": "Tunics, shirts, vests",
+      "text": "Sack tunic, Patched sack, Torn sack, Linen tunic and 12 more.",
+      "why": "The early ladder needs many small steps. Seen from above only the shoulders show, so steps here are a collar, a skirt below a belt, a vest over a shirt, cuffs, a pouch.",
+      "pick": [
+        "vest-cloth",
+        "belted-pouch",
+        "coat-officer",
+        "apron"
+      ],
+      "items": [
+        {
+          "id": "sack",
+          "label": "Sack tunic",
+          "image": "../../../docs/clips/a24-body/tunics/sack.png",
+          "text": "The peasant's start (folk.js's tunic, lifted): rough weave, lumpy edge."
+        },
+        {
+          "id": "sack-patched",
+          "label": "Patched sack",
+          "image": "../../../docs/clips/a24-body/tunics/sack-patched.png",
+          "text": "Two sewn-on patches, rubbed shoulders."
+        },
+        {
+          "id": "sack-torn",
+          "label": "Torn sack",
+          "image": "../../../docs/clips/a24-body/tunics/sack-torn.png",
+          "text": "Bites out of both shoulder edges, gaping slashes."
+        },
+        {
+          "id": "linen",
+          "label": "Linen tunic",
+          "image": "../../../docs/clips/a24-body/tunics/linen.png",
+          "text": "Smooth cloth, a stitched seam over each shoulder."
+        },
+        {
+          "id": "linen-collar",
+          "label": "Linen, neat collar",
+          "image": "../../../docs/clips/a24-body/tunics/linen-collar.png",
+          "text": "A stitched collar ring round the neck."
+        },
+        {
+          "id": "belted",
+          "label": "Belted tunic",
+          "image": "../../../docs/clips/a24-body/tunics/belted.png",
+          "text": "A flared skirt below the belt, the belt end at the hip."
+        },
+        {
+          "id": "belted-pouch",
+          "label": "Belted, pouch",
+          "image": "../../../docs/clips/a24-body/tunics/belted-pouch.png",
+          "text": "A pouch hangs off the belt, out past the side."
+        },
+        {
+          "id": "shirt",
+          "label": "Shirt",
+          "image": "../../../docs/clips/a24-body/tunics/shirt.png",
+          "text": "Pale, plain cuffs on the wrists."
+        },
+        {
+          "id": "shirt-rolled",
+          "label": "Shirt, rolled sleeves",
+          "image": "../../../docs/clips/a24-body/tunics/shirt-rolled.png",
+          "text": "Thick rolled sleeves at the wrists."
+        },
+        {
+          "id": "vest-cloth",
+          "label": "Cloth vest",
+          "image": "../../../docs/clips/a24-body/tunics/vest-cloth.png",
+          "text": "A vest over a shirt: the shirt's sleeves show at the shoulder tips."
+        },
+        {
+          "id": "vest-leather",
+          "label": "Leather vest",
+          "image": "../../../docs/clips/a24-body/tunics/vest-leather.png",
+          "text": "The same cut in leather, stitched edge."
+        },
+        {
+          "id": "vest-fur",
+          "label": "Fur-lined vest",
+          "image": "../../../docs/clips/a24-body/tunics/vest-fur.png",
+          "text": "A small fur collar round the neck."
+        },
+        {
+          "id": "coat",
+          "label": "Long coat",
+          "image": "../../../docs/clips/a24-body/tunics/coat.png",
+          "text": "A standing collar, a long skirt, wide turned-back cuffs."
+        },
+        {
+          "id": "coat-officer",
+          "label": "Officer's coat",
+          "image": "../../../docs/clips/a24-body/tunics/coat-officer.png",
+          "text": "Gold epaulettes with fringes, a gold trim."
+        },
+        {
+          "id": "apron",
+          "label": "Work apron",
+          "image": "../../../docs/clips/a24-body/tunics/apron.png",
+          "text": "Apron straps over the shoulders, the bib and pocket below the chin."
+        },
+        {
+          "id": "apron-smith",
+          "label": "Smith's apron",
+          "image": "../../../docs/clips/a24-body/tunics/apron-smith.png",
+          "text": "Heavy leather bib over a grey shirt."
+        }
+      ]
+    },
+    {
+      "id": "robes",
+      "kind": "board",
+      "rarity": "common",
+      "title": "Robes and dresses",
+      "text": "Plain robe, Robe with a cowl, Monk robe, Monk robe and sash and 11 more.",
+      "why": "A robe's long hem shows in front and behind the body, and its wide sleeves round the hands. Collars, stoles and sashes set the kind of robe.",
+      "pick": [
+        "robe-cowl",
+        "monk-sash",
+        "priest-high",
+        "archmage",
+        "gown"
+      ],
+      "items": [
+        {
+          "id": "robe",
+          "label": "Plain robe",
+          "image": "../../../docs/clips/a24-body/robes/robe.png",
+          "text": "A long round hem front and back, bell sleeves, a rope belt."
+        },
+        {
+          "id": "robe-cowl",
+          "label": "Robe with a cowl",
+          "image": "../../../docs/clips/a24-body/robes/robe-cowl.png",
+          "text": "The hood worn down: a thick fold round the back of the head."
+        },
+        {
+          "id": "monk",
+          "label": "Monk robe",
+          "image": "../../../docs/clips/a24-body/robes/monk.png",
+          "text": "Saffron, hand wraps (the Monk's), one shoulder left bare."
+        },
+        {
+          "id": "monk-sash",
+          "label": "Monk robe and sash",
+          "image": "../../../docs/clips/a24-body/robes/monk-sash.png",
+          "text": "A maroon sash over the left shoulder (the Monk's)."
+        },
+        {
+          "id": "priest",
+          "label": "Priest robe",
+          "image": "../../../docs/clips/a24-body/robes/priest.png",
+          "text": "Cream, a coloured collar, bell sleeves."
+        },
+        {
+          "id": "priest-stole",
+          "label": "Priest with stole",
+          "image": "../../../docs/clips/a24-body/robes/priest-stole.png",
+          "text": "A red stole over both shoulders, its ends hanging in front."
+        },
+        {
+          "id": "priest-high",
+          "label": "High priest",
+          "image": "../../../docs/clips/a24-body/robes/priest-high.png",
+          "text": "A short red mantle with gold trim, gold collar."
+        },
+        {
+          "id": "wizard",
+          "label": "Wizard robe",
+          "image": "../../../docs/clips/a24-body/robes/wizard.png",
+          "text": "Starred cloth, a gold collar, bell sleeves."
+        },
+        {
+          "id": "wizard-collar",
+          "label": "Wizard, high collar",
+          "image": "../../../docs/clips/a24-body/robes/wizard-collar.png",
+          "text": "A stiff collar standing up behind the head."
+        },
+        {
+          "id": "archmage",
+          "label": "Archmage",
+          "image": "../../../docs/clips/a24-body/robes/archmage.png",
+          "text": "A taller collar, huge gold-trimmed sleeves."
+        },
+        {
+          "id": "cultist",
+          "label": "Cultist robe",
+          "image": "../../../docs/clips/a24-body/robes/cultist.png",
+          "text": "Dark, ragged edges and hem, ragged sleeves."
+        },
+        {
+          "id": "cultist-hood",
+          "label": "Hooded cultist",
+          "image": "../../../docs/clips/a24-body/robes/cultist-hood.png",
+          "text": "A red-lined cowl round the head."
+        },
+        {
+          "id": "dress",
+          "label": "Plain dress",
+          "image": "../../../docs/clips/a24-body/robes/dress.png",
+          "text": "Puffed shoulders, a long skirt."
+        },
+        {
+          "id": "dress-apron",
+          "label": "Dress and apron",
+          "image": "../../../docs/clips/a24-body/robes/dress-apron.png",
+          "text": "Apron straps over the puffs."
+        },
+        {
+          "id": "gown",
+          "label": "Gown",
+          "image": "../../../docs/clips/a24-body/robes/gown.png",
+          "text": "A wide folded skirt, a ruff, bigger puffs, lace cuffs."
+        }
+      ]
+    },
+    {
+      "id": "padded",
+      "kind": "board",
+      "rarity": "common",
+      "title": "Padded coats",
+      "text": "Quilted vest, Padded coat, Gambeson, Old gambeson.",
+      "why": "The padded coat steps: each one bulkier, its edge puffing more between the stitches, then a standing collar.",
+      "pick": [
+        "quilted",
+        "padded",
+        "gambeson"
+      ],
+      "items": [
+        {
+          "id": "quilted",
+          "label": "Quilted vest",
+          "image": "../../../docs/clips/a24-body/padded/quilted.png",
+          "text": "Thin quilting, smooth edge: the first step past cloth."
+        },
+        {
+          "id": "padded",
+          "label": "Padded coat",
+          "image": "../../../docs/clips/a24-body/padded/padded.png",
+          "text": "Bulkier, the edge puffed between stitches, padded cuffs."
+        },
+        {
+          "id": "gambeson",
+          "label": "Gambeson",
+          "image": "../../../docs/clips/a24-body/padded/gambeson.png",
+          "text": "Thicker again, deep puffs, a standing collar."
+        },
+        {
+          "id": "gambeson-worn",
+          "label": "Old gambeson",
+          "image": "../../../docs/clips/a24-body/padded/gambeson-worn.png",
+          "text": "The same, patched and rubbed."
+        }
+      ]
+    },
+    {
+      "id": "leather",
+      "kind": "board",
+      "rarity": "common",
+      "title": "Leather, hide and fur",
+      "text": "Leather jerkin, Leather armour, Boiled leather, Studded jerkin and 7 more.",
+      "why": "Leather adds shoulder caps, then two-plate shoulders. Hide is pieced and ragged; fur grows from a vest to a whole pelt.",
+      "pick": [
+        "leather",
+        "boiled",
+        "hide-bone",
+        "pelt"
+      ],
+      "items": [
+        {
+          "id": "jerkin",
+          "label": "Leather jerkin",
+          "image": "../../../docs/clips/a24-body/leather/jerkin.png",
+          "text": "Stitched edge, laces at the shoulders."
+        },
+        {
+          "id": "leather",
+          "label": "Leather armour",
+          "image": "../../../docs/clips/a24-body/leather/leather.png",
+          "text": "Hard leather caps on the shoulders, bracers."
+        },
+        {
+          "id": "boiled",
+          "label": "Boiled leather",
+          "image": "../../../docs/clips/a24-body/leather/boiled.png",
+          "text": "Two-plate leather shoulders, a leather gorget."
+        },
+        {
+          "id": "studded",
+          "label": "Studded jerkin",
+          "image": "../../../docs/clips/a24-body/leather/studded.png",
+          "text": "Rows of steel studs, studded bracers."
+        },
+        {
+          "id": "studded-armour",
+          "label": "Studded armour",
+          "image": "../../../docs/clips/a24-body/leather/studded-armour.png",
+          "text": "Big studded caps on the shoulders."
+        },
+        {
+          "id": "hide",
+          "label": "Hide wrap",
+          "image": "../../../docs/clips/a24-body/leather/hide.png",
+          "text": "Pieces sewn together, ragged edge, thongs."
+        },
+        {
+          "id": "hide-armour",
+          "label": "Hide armour",
+          "image": "../../../docs/clips/a24-body/leather/hide-armour.png",
+          "text": "A fur collar."
+        },
+        {
+          "id": "hide-bone",
+          "label": "Hide and bone",
+          "image": "../../../docs/clips/a24-body/leather/hide-bone.png",
+          "text": "Bone plates and tusks on the shoulders."
+        },
+        {
+          "id": "fur-vest",
+          "label": "Fur vest",
+          "image": "../../../docs/clips/a24-body/leather/fur-vest.png",
+          "text": "A soft fur edge over a shirt."
+        },
+        {
+          "id": "fur-mantle",
+          "label": "Fur mantle",
+          "image": "../../../docs/clips/a24-body/leather/fur-mantle.png",
+          "text": "Thicker fur, wider shoulders."
+        },
+        {
+          "id": "pelt",
+          "label": "Great pelt",
+          "image": "../../../docs/clips/a24-body/leather/pelt.png",
+          "text": "A whole pelt, the bear's paws hanging over the shoulders."
+        }
+      ]
+    },
+    {
+      "id": "metal",
+      "kind": "board",
+      "rarity": "common",
+      "title": "Mail, scale, lamellar",
+      "text": "Mail shirt, Mail with collar, Hauberk, Scale shirt and 6 more.",
+      "why": "Each metal has its own surface and edge: mail has a toothed edge, scale a scalloped one, lamellar rows of small plates.",
+      "pick": [
+        "mail-collar",
+        "hauberk",
+        "dragonscale",
+        "brigandine-pauldrons"
+      ],
+      "items": [
+        {
+          "id": "mail",
+          "label": "Mail shirt",
+          "image": "../../../docs/clips/a24-body/metal/mail.png",
+          "text": "Rings over padding, a toothed edge, padding at the tips."
+        },
+        {
+          "id": "mail-collar",
+          "label": "Mail with collar",
+          "image": "../../../docs/clips/a24-body/metal/mail-collar.png",
+          "text": "A mail collar round the neck."
+        },
+        {
+          "id": "hauberk",
+          "label": "Hauberk",
+          "image": "../../../docs/clips/a24-body/metal/hauberk.png",
+          "text": "Long: a mail skirt front and back, mail cuffs."
+        },
+        {
+          "id": "scale",
+          "label": "Scale shirt",
+          "image": "../../../docs/clips/a24-body/metal/scale.png",
+          "text": "Bronze scales, scalloped edge."
+        },
+        {
+          "id": "scale-armour",
+          "label": "Scale armour",
+          "image": "../../../docs/clips/a24-body/metal/scale-armour.png",
+          "text": "Scaled round plates on the shoulders."
+        },
+        {
+          "id": "dragonscale",
+          "label": "Dragon scale",
+          "image": "../../../docs/clips/a24-body/metal/dragonscale.png",
+          "text": "Big green scales, horn spikes, gold gorget."
+        },
+        {
+          "id": "lamellar",
+          "label": "Lamellar vest",
+          "image": "../../../docs/clips/a24-body/metal/lamellar.png",
+          "text": "Rows of small plates, orange lacing."
+        },
+        {
+          "id": "lamellar-armour",
+          "label": "Lamellar armour",
+          "image": "../../../docs/clips/a24-body/metal/lamellar-armour.png",
+          "text": "Two-row plate stacks on the shoulders."
+        },
+        {
+          "id": "brigandine",
+          "label": "Brigandine",
+          "image": "../../../docs/clips/a24-body/metal/brigandine.png",
+          "text": "Red cloth riveted over plates, a standing collar."
+        },
+        {
+          "id": "brigandine-pauldrons",
+          "label": "Brigandine, pauldrons",
+          "image": "../../../docs/clips/a24-body/metal/brigandine-pauldrons.png",
+          "text": "Small round iron plates on the shoulders."
+        }
+      ]
+    },
+    {
+      "id": "plate",
+      "kind": "board",
+      "rarity": "common",
+      "title": "The knight line",
+      "text": "Breastplate, Breastplate, gorget, Crude knight armour, Knight armour and 4 more.",
+      "why": "Your knight line: crude (mismatched plates), knight (the Paladin's matched plates), fine (three-plate shoulders), legendary (flared, ridged, gold edged).",
+      "pick": [
+        "crude",
+        "knight",
+        "fine",
+        "legendary"
+      ],
+      "items": [
+        {
+          "id": "breastplate",
+          "label": "Breastplate",
+          "image": "../../../docs/clips/a24-body/plate/breastplate.png",
+          "text": "A steel plate over a padded coat, buckled straps."
+        },
+        {
+          "id": "breastplate-gorget",
+          "label": "Breastplate, gorget",
+          "image": "../../../docs/clips/a24-body/plate/breastplate-gorget.png",
+          "text": "A steel ring round the neck."
+        },
+        {
+          "id": "crude",
+          "label": "Crude knight armour",
+          "image": "../../../docs/clips/a24-body/plate/crude.png",
+          "text": "Mismatched: one round plate, one crooked square one."
+        },
+        {
+          "id": "knight",
+          "label": "Knight armour",
+          "image": "../../../docs/clips/a24-body/plate/knight.png",
+          "text": "Matched round plates (the Paladin's), vambraces."
+        },
+        {
+          "id": "fine",
+          "label": "Fine plate",
+          "image": "../../../docs/clips/a24-body/plate/fine.png",
+          "text": "Three-plate shoulders, a gorget."
+        },
+        {
+          "id": "legendary",
+          "label": "Legendary plate",
+          "image": "../../../docs/clips/a24-body/plate/legendary.png",
+          "text": "Flared, ridged shoulders, gold trim, high gorget, flared cuffs."
+        },
+        {
+          "id": "tabard-mail",
+          "label": "Tabard over mail",
+          "image": "../../../docs/clips/a24-body/plate/tabard-mail.png",
+          "text": "A red cloth over mail, a gold stripe down the front."
+        },
+        {
+          "id": "tabard-plate",
+          "label": "Tabard over plate",
+          "image": "../../../docs/clips/a24-body/plate/tabard-plate.png",
+          "text": "The same over plate, round plates on top."
+        }
+      ]
+    },
+    {
+      "id": "east",
+      "kind": "board",
+      "rarity": "common",
+      "title": "Samurai and gladiator",
+      "text": "Foot soldier's, Samurai armour, General, Gladiator harness and 2 more.",
+      "why": "The Samurai's plate stacks gain a row a grade. The gladiator goes from straps to a plated arm on one side to a raised shoulder plate.",
+      "pick": [
+        "samurai",
+        "champion"
+      ],
+      "items": [
+        {
+          "id": "ashigaru",
+          "label": "Foot soldier's",
+          "image": "../../../docs/clips/a24-body/east/ashigaru.png",
+          "text": "Two-row shoulder plates, laced."
+        },
+        {
+          "id": "samurai",
+          "label": "Samurai armour",
+          "image": "../../../docs/clips/a24-body/east/samurai.png",
+          "text": "Three-row shoulder plates and a neck guard (the Samurai's)."
+        },
+        {
+          "id": "general",
+          "label": "General",
+          "image": "../../../docs/clips/a24-body/east/general.png",
+          "text": "Four rows, flaring out, gold edged."
+        },
+        {
+          "id": "harness",
+          "label": "Gladiator harness",
+          "image": "../../../docs/clips/a24-body/east/harness.png",
+          "text": "Bare shoulders, a chest strap with a ring, wrist straps."
+        },
+        {
+          "id": "manica",
+          "label": "Harness and manica",
+          "image": "../../../docs/clips/a24-body/east/manica.png",
+          "text": "A plated arm guard on one shoulder."
+        },
+        {
+          "id": "champion",
+          "label": "Champion",
+          "image": "../../../docs/clips/a24-body/east/champion.png",
+          "text": "Bronze, a curved shoulder plate standing up."
+        }
+      ]
+    },
+    {
+      "id": "pauldrons",
+      "kind": "board",
+      "rarity": "common",
+      "title": "Pauldrons, any coat",
+      "text": "Leather caps, Round plates, Layered plates, Spiked and 10 more.",
+      "why": "Pauldrons are their own part: any of these on any coat. Here all on the same padded coat.",
+      "pick": [
+        "p-lames",
+        "p-spiked",
+        "p-mismatch",
+        "p-epaulette"
+      ],
+      "items": [
+        {
+          "id": "p-cap",
+          "label": "Leather caps",
+          "image": "../../../docs/clips/a24-body/pauldrons/p-cap.png",
+          "text": "Small and stitched."
+        },
+        {
+          "id": "p-round",
+          "label": "Round plates",
+          "image": "../../../docs/clips/a24-body/pauldrons/p-round.png",
+          "text": "The Paladin's."
+        },
+        {
+          "id": "p-lames",
+          "label": "Layered plates",
+          "image": "../../../docs/clips/a24-body/pauldrons/p-lames.png",
+          "text": "Three plates down the arm."
+        },
+        {
+          "id": "p-spiked",
+          "label": "Spiked",
+          "image": "../../../docs/clips/a24-body/pauldrons/p-spiked.png",
+          "text": "Two plates, three spikes, blackened."
+        },
+        {
+          "id": "p-flared",
+          "label": "Flared and ridged",
+          "image": "../../../docs/clips/a24-body/pauldrons/p-flared.png",
+          "text": "Wider, a raised ridge."
+        },
+        {
+          "id": "p-mismatch",
+          "label": "Mismatched",
+          "image": "../../../docs/clips/a24-body/pauldrons/p-mismatch.png",
+          "text": "Whatever was to hand."
+        },
+        {
+          "id": "p-sode",
+          "label": "Plate stacks",
+          "image": "../../../docs/clips/a24-body/pauldrons/p-sode.png",
+          "text": "The Samurai's sode."
+        },
+        {
+          "id": "p-manica",
+          "label": "One-arm manica",
+          "image": "../../../docs/clips/a24-body/pauldrons/p-manica.png",
+          "text": "One shoulder only."
+        },
+        {
+          "id": "p-fur",
+          "label": "Fur bunches",
+          "image": "../../../docs/clips/a24-body/pauldrons/p-fur.png",
+          "text": "A bunch of fur on each."
+        },
+        {
+          "id": "p-bone",
+          "label": "Bone and tusk",
+          "image": "../../../docs/clips/a24-body/pauldrons/p-bone.png",
+          "text": "A tied-on plate and a tusk."
+        },
+        {
+          "id": "p-scale",
+          "label": "Scaled",
+          "image": "../../../docs/clips/a24-body/pauldrons/p-scale.png",
+          "text": "Round, bronze scales."
+        },
+        {
+          "id": "p-paws",
+          "label": "Bear paws",
+          "image": "../../../docs/clips/a24-body/pauldrons/p-paws.png",
+          "text": "Paws and claws."
+        },
+        {
+          "id": "p-epaulette",
+          "label": "Epaulettes",
+          "image": "../../../docs/clips/a24-body/pauldrons/p-epaulette.png",
+          "text": "Gold, fringed."
+        },
+        {
+          "id": "p-mantle",
+          "label": "Short mantle",
+          "image": "../../../docs/clips/a24-body/pauldrons/p-mantle.png",
+          "text": "A cloth band over both."
+        }
+      ]
+    },
+    {
+      "id": "straps",
+      "kind": "board",
+      "rarity": "common",
+      "title": "Belts, collars, cuffs",
+      "text": "Sash, Baldric, Bandolier, Crossed straps and 10 more.",
+      "why": "Belts only show on a belly; elsewhere what hangs off them shows. Sashes and straps go over the shoulders. Collars ring the neck, cuffs sit on the wrists.",
+      "pick": [
+        "s-sash",
+        "s-bandolier",
+        "c-ruff",
+        "u-bell"
+      ],
+      "items": [
+        {
+          "id": "s-sash",
+          "label": "Sash",
+          "image": "../../../docs/clips/a24-body/straps/s-sash.png",
+          "text": "Over one shoulder, across the chest."
+        },
+        {
+          "id": "s-baldric",
+          "label": "Baldric",
+          "image": "../../../docs/clips/a24-body/straps/s-baldric.png",
+          "text": "A sword belt over the other shoulder, a buckle."
+        },
+        {
+          "id": "s-bandolier",
+          "label": "Bandolier",
+          "image": "../../../docs/clips/a24-body/straps/s-bandolier.png",
+          "text": "Three pouches on a strap."
+        },
+        {
+          "id": "s-xstraps",
+          "label": "Crossed straps",
+          "image": "../../../docs/clips/a24-body/straps/s-xstraps.png",
+          "text": "A strap over each shoulder."
+        },
+        {
+          "id": "s-belt-fat",
+          "label": "Belt and buckle",
+          "image": "../../../docs/clips/a24-body/straps/s-belt-fat.png",
+          "text": "Seen on a belly; a pouch at the hip."
+        },
+        {
+          "id": "s-rope",
+          "label": "Rope belt",
+          "image": "../../../docs/clips/a24-body/straps/s-rope.png",
+          "text": "Knot and ends at the hip."
+        },
+        {
+          "id": "c-ruff",
+          "label": "Ruff",
+          "image": "../../../docs/clips/a24-body/straps/c-ruff.png",
+          "text": "Pleated ring."
+        },
+        {
+          "id": "c-fur",
+          "label": "Fur collar",
+          "image": "../../../docs/clips/a24-body/straps/c-fur.png",
+          "text": "Soft ring."
+        },
+        {
+          "id": "c-cowl",
+          "label": "Cowl",
+          "image": "../../../docs/clips/a24-body/straps/c-cowl.png",
+          "text": "A hood worn down."
+        },
+        {
+          "id": "c-gorget",
+          "label": "Gorget",
+          "image": "../../../docs/clips/a24-body/straps/c-gorget.png",
+          "text": "Steel rings round the neck."
+        },
+        {
+          "id": "u-bell",
+          "label": "Bell sleeves",
+          "image": "../../../docs/clips/a24-body/straps/u-bell.png",
+          "text": "Wide sleeves the hands come out of."
+        },
+        {
+          "id": "u-bracers",
+          "label": "Bracers",
+          "image": "../../../docs/clips/a24-body/straps/u-bracers.png",
+          "text": "Studded leather."
+        },
+        {
+          "id": "u-vambrace",
+          "label": "Vambraces",
+          "image": "../../../docs/clips/a24-body/straps/u-vambrace.png",
+          "text": "Flared steel."
+        },
+        {
+          "id": "u-wraps",
+          "label": "Hand wraps",
+          "image": "../../../docs/clips/a24-body/straps/u-wraps.png",
+          "text": "The Monk's."
+        }
+      ]
+    },
+    {
+      "id": "condition",
+      "kind": "board",
+      "rarity": "common",
+      "title": "Wear and decoration",
+      "text": "Knight armour, new, Dented, Rusted, Burnt and 8 more.",
+      "why": "Condition and decoration go on any piece: torn and burnt bite the edge, dents push a plate in, rust gathers at the edges.",
+      "pick": [
+        "k-dented",
+        "k-rusted",
+        "d-emblem"
+      ],
+      "items": [
+        {
+          "id": "k-new",
+          "label": "Knight armour, new",
+          "image": "../../../docs/clips/a24-body/condition/k-new.png",
+          "text": "As made."
+        },
+        {
+          "id": "k-dented",
+          "label": "Dented",
+          "image": "../../../docs/clips/a24-body/condition/k-dented.png",
+          "text": "Dents and a pushed-in plate edge."
+        },
+        {
+          "id": "k-rusted",
+          "label": "Rusted",
+          "image": "../../../docs/clips/a24-body/condition/k-rusted.png",
+          "text": "Rust gathered at the edges."
+        },
+        {
+          "id": "k-burnt",
+          "label": "Burnt",
+          "image": "../../../docs/clips/a24-body/condition/k-burnt.png",
+          "text": "Scorched, embers in the padding."
+        },
+        {
+          "id": "l-burnt",
+          "label": "Burnt tunic",
+          "image": "../../../docs/clips/a24-body/condition/l-burnt.png",
+          "text": "Charred, ragged edge."
+        },
+        {
+          "id": "r-torn",
+          "label": "Torn robe",
+          "image": "../../../docs/clips/a24-body/condition/r-torn.png",
+          "text": "Bites out of the shoulders."
+        },
+        {
+          "id": "d-trim",
+          "label": "Trim",
+          "image": "../../../docs/clips/a24-body/condition/d-trim.png",
+          "text": "A coloured edge on coat and plates."
+        },
+        {
+          "id": "d-rivets",
+          "label": "Rivets",
+          "image": "../../../docs/clips/a24-body/condition/d-rivets.png",
+          "text": "A row of rivets round the edge."
+        },
+        {
+          "id": "d-emblem",
+          "label": "Emblem",
+          "image": "../../../docs/clips/a24-body/condition/d-emblem.png",
+          "text": "A badge on each shoulder plate."
+        },
+        {
+          "id": "d-embroidery",
+          "label": "Embroidery",
+          "image": "../../../docs/clips/a24-body/condition/d-embroidery.png",
+          "text": "Stitched gold diamonds along a trim."
+        },
+        {
+          "id": "d-studs",
+          "label": "Studs",
+          "image": "../../../docs/clips/a24-body/condition/d-studs.png",
+          "text": "Studs on padding."
+        },
+        {
+          "id": "d-gilded",
+          "label": "Gilded plate",
+          "image": "../../../docs/clips/a24-body/condition/d-gilded.png",
+          "text": "Blackened plate, gold edges and badges."
+        }
+      ]
+    },
+    {
+      "id": "builds",
+      "kind": "board",
+      "rarity": "common",
+      "title": "On every build",
+      "text": "Knight armour, average, Knight armour, skinny, Knight armour, feminine, Knight armour, young and 3 more.",
+      "why": "One spec on every build: the coat is grown from that body's own shoulders, the plates sized to fit.",
+      "pick": [
+        "b-fat",
+        "b-brute"
+      ],
+      "items": [
+        {
+          "id": "b-average",
+          "label": "Knight armour, average",
+          "image": "../../../docs/clips/a24-body/builds/b-average.png",
+          "text": "The same spec on the average build: the coat follows its shoulders."
+        },
+        {
+          "id": "b-skinny",
+          "label": "Knight armour, skinny",
+          "image": "../../../docs/clips/a24-body/builds/b-skinny.png",
+          "text": "The same spec on the skinny build: the coat follows its shoulders."
+        },
+        {
+          "id": "b-feminine",
+          "label": "Knight armour, feminine",
+          "image": "../../../docs/clips/a24-body/builds/b-feminine.png",
+          "text": "The same spec on the feminine build: the coat follows its shoulders."
+        },
+        {
+          "id": "b-young",
+          "label": "Knight armour, young",
+          "image": "../../../docs/clips/a24-body/builds/b-young.png",
+          "text": "The same spec on the young build: the coat follows its shoulders."
+        },
+        {
+          "id": "b-old",
+          "label": "Knight armour, old",
+          "image": "../../../docs/clips/a24-body/builds/b-old.png",
+          "text": "The same spec on the old build: the coat follows its shoulders."
+        },
+        {
+          "id": "b-fat",
+          "label": "Knight armour, fat",
+          "image": "../../../docs/clips/a24-body/builds/b-fat.png",
+          "text": "The same spec on the fat build: the coat follows its shoulders."
+        },
+        {
+          "id": "b-brute",
+          "label": "Knight armour, brute",
+          "image": "../../../docs/clips/a24-body/builds/b-brute.png",
+          "text": "The same spec on the brute build: the coat follows its shoulders."
+        }
+      ]
+    }
+  ]
+}
