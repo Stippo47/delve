@@ -1,0 +1,266 @@
+[
+ {
+  "name": "pillar",
+  "title": "Pillar",
+  "fam": "pillars",
+  "what": "A whole fluted column on its cut-cornered plinth, seen from straight above: the shaft’s fluted top, its shadow thrown on the plinth.",
+  "sc": 1.2,
+  "cells": [
+   1,
+   1
+  ]
+ },
+ {
+  "name": "statue-king",
+  "title": "Statue",
+  "fam": "statues",
+  "what": "An old bronze king gone green on a cut-cornered plinth, seen from above like the heroes: crown, cloak, both hands on a sword set point down.",
+  "sc": 1.3,
+  "cells": [
+   1,
+   1
+  ]
+ },
+ {
+  "name": "well",
+  "title": "Well",
+  "fam": "water",
+  "what": "A round well: a ring of cut stones, the dark shaft with water far down, a windlass across it with its rope, crank and bucket.",
+  "sc": 1.25,
+  "cells": [
+   1,
+   1
+  ]
+ },
+ {
+  "name": "pillar-cracked",
+  "title": "Cracked pillar",
+  "fam": "pillars",
+  "what": "The whole column with a bite knocked out of its rim and a crack running across its top; the chips lie on the plinth below.",
+  "sc": 1.3,
+  "cells": [
+   1,
+   1
+  ]
+ },
+ {
+  "name": "pillar-broken",
+  "title": "Broken pillar",
+  "fam": "pillars",
+  "what": "A column snapped off low: the stump’s jagged fresh break, a short shadow, and the broken pieces fallen across the plinth and off it.",
+  "sc": 1.3,
+  "cells": [
+   1,
+   1
+  ]
+ },
+ {
+  "name": "pillar-toppled",
+  "title": "Fallen pillar",
+  "fam": "pillars",
+  "what": "A whole column lying on the floor, two cells long: its drums parted at the joints, the square capital at one end, the snapped base at the other.",
+  "sc": 2.1,
+  "cells": [
+   2,
+   1
+  ]
+ },
+ {
+  "name": "statue-headless",
+  "title": "Headless statue",
+  "fam": "statues",
+  "what": "The bronze king with his head broken off at the neck: the snapped neck on his shoulders, the crowned head lying on the plinth by his feet.",
+  "sc": 1.3,
+  "cells": [
+   1,
+   1
+  ]
+ },
+ {
+  "name": "crates-stacked",
+  "title": "Stacked crates",
+  "fam": "crates and barrels",
+  "what": "A big crate with a smaller one set on top of it, turned a little: the top crate’s shadow falls across the lower one.",
+  "sc": 1.5,
+  "cells": [
+   1,
+   1
+  ]
+ },
+ {
+  "name": "barrels",
+  "title": "Barrels",
+  "fam": "crates and barrels",
+  "what": "Three barrels stood together, one of them open with water in it; their hoops and lids, each shading the one beside it.",
+  "sc": 1.5,
+  "cells": [
+   1,
+   1
+  ]
+ },
+ {
+  "name": "table",
+  "title": "Table",
+  "fam": "furniture",
+  "what": "A long plank table laid for a meal, seen from above: a plate of bread, a tankard, a knife, a candle burning in a dish.",
+  "sc": 2.1,
+  "cells": [
+   2,
+   1
+  ]
+ },
+ {
+  "name": "bookcase-fallen",
+  "title": "Fallen bookcase",
+  "fam": "furniture",
+  "what": "A tall bookcase toppled onto its back, shelves facing up: its dark frame and four bays of books, some slid loose.",
+  "sc": 2.1,
+  "cells": [
+   2,
+   1
+  ]
+ },
+ {
+  "name": "weapon-rack",
+  "title": "Weapon rack",
+  "fam": "furniture",
+  "what": "A wooden rack two cells long with arms laid across it: two swords, a spear, an axe and a mace, their blades toward the front.",
+  "sc": 2.1,
+  "cells": [
+   2,
+   1
+  ]
+ },
+ {
+  "name": "coffin",
+  "title": "Coffin",
+  "fam": "graves",
+  "what": "A plain wooden coffin, the old six-sided shape, its lid nailed down and banded with iron, a cross burnt into it.",
+  "sc": 2,
+  "cells": [
+   2,
+   1
+  ]
+ },
+ {
+  "name": "mine-cart",
+  "title": "Mine cart",
+  "fam": "mine",
+  "what": "An iron-banded ore cart heaped with rock and a few gold-flecked lumps, standing on a short run of rail and sleepers.",
+  "sc": 1.5,
+  "cells": [
+   1,
+   1
+  ]
+ },
+ {
+  "name": "altar",
+  "title": "Altar",
+  "fam": "shrines",
+  "what": "A stone altar block with a red cloth laid down its middle and over its front edge, a gold chalice, a candle burning at each back corner.",
+  "sc": 1.5,
+  "cells": [
+   1,
+   1
+  ]
+ },
+ {
+  "name": "sarcophagus",
+  "title": "Sarcophagus",
+  "fam": "graves",
+  "what": "A long stone tomb, its heavy lid carved with the dead king lying in state: crown, hands folded on his sword.",
+  "sc": 2,
+  "cells": [
+   2,
+   1
+  ]
+ },
+ {
+  "name": "grave",
+  "title": "Grave",
+  "fam": "graves",
+  "what": "A flat stone grave slab with a cross cut in it, and the round-topped headstone standing at its head, leaning a little.",
+  "sc": 1.3,
+  "cells": [
+   1,
+   1
+  ]
+ },
+ {
+  "name": "candelabra",
+  "title": "Candelabrum",
+  "fam": "lights",
+  "what": "A tall iron candle stand seen from above: five arms curling out from its stem, a burning candle on each, light pooled round it.",
+  "sc": 1.6,
+  "cells": [
+   1,
+   1
+  ]
+ },
+ {
+  "name": "anvil",
+  "title": "Anvil",
+  "fam": "smithy",
+  "what": "A smith’s anvil on a sawn tree stump, seen from above: the horn pointing left, the flat face, a hammer left lying on it.",
+  "sc": 1.3,
+  "cells": [
+   1,
+   1
+  ]
+ },
+ {
+  "name": "forge",
+  "title": "Forge",
+  "fam": "smithy",
+  "what": "A square stone forge with a bed of glowing coals sunk in its top, the leather bellows at its side and tongs left across the rim.",
+  "sc": 1.5,
+  "cells": [
+   1,
+   1
+  ]
+ },
+ {
+  "name": "rubble",
+  "title": "Rubble",
+  "fam": "ruins",
+  "what": "A heap of fallen cut stone: squared blocks with their faces and edges, broken bricks and grit, the top ones lying on the ones below.",
+  "sc": 1.4,
+  "cells": [
+   1,
+   1
+  ]
+ },
+ {
+  "name": "wall-broken",
+  "title": "Broken wall",
+  "fam": "ruins",
+  "what": "A run of old wall knocked down to waist height, two cells long: two courses of cut stone, broken off at both ends, its fallen blocks at its foot.",
+  "sc": 2.1,
+  "cells": [
+   2,
+   1
+  ]
+ },
+ {
+  "name": "bones",
+  "title": "Bone pile",
+  "fam": "graves",
+  "what": "A heap of old bones: three skulls looking up out of it, long bones crossed through, ribs, all the one aged ivory.",
+  "sc": 1.2,
+  "cells": [
+   1,
+   1
+  ]
+ },
+ {
+  "name": "hoard",
+  "title": "Treasure heap",
+  "fam": "treasure",
+  "what": "A heap of gold coin spilling over the floor, a jewelled goblet and a crown sunk in it, a red gem and a few loose coins at its foot.",
+  "sc": 1.3,
+  "cells": [
+   1,
+   1
+  ]
+ }
+]

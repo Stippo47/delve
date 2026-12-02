@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">
+  <!-- Candelabrum: A tall iron candle stand seen from above: five arms curling out from its stem, a burning candle on each, light pooled round it. (round 24, lane r24-props-dungeon) -->
+  <defs>
+    <radialGradient id="g1" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFB34A" stop-opacity="0.4"/><stop offset="1" stop-color="#FFB34A" stop-opacity="0"/></radialGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#A9A4AE"/><stop offset="1" stop-color="#3A353E"/></linearGradient>
+    <linearGradient id="g3" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#FFF6E0"/><stop offset="1" stop-color="#D9C8A4"/></linearGradient>
+  </defs>
+  <g id="light">
+    <circle cx="100" cy="100" r="92" fill="url(#g1)"/>
+  </g>
+  <g id="sprite" stroke-linejoin="round">
+    <path d="M100 100 Q121.5 79.1 113.6 56.1 M100 100 Q126.5 114 146 99.3 M100 100 Q94.9 129.6 114.8 143.5 M100 100 Q70.3 104.3 63.2 127.6 M100 100 Q86.8 73.1 62.4 73.5" fill="none" stroke="#3A353E" stroke-width="7" stroke-linecap="round"/><path d="M100 100 Q121.5 79.1 113.6 56.1 M100 100 Q126.5 114 146 99.3 M100 100 Q94.9 129.6 114.8 143.5 M100 100 Q70.3 104.3 63.2 127.6 M100 100 Q86.8 73.1 62.4 73.5" fill="none" stroke="#A9A4AE" stroke-width="2.4" stroke-linecap="round" opacity="0.6" transform="translate(-1 -1)"/>
+    <circle cx="100" cy="100" r="12" fill="url(#g2)"/>
+    <circle cx="98" cy="98" r="5" fill="#FFFFFF" opacity="0.25"/>
+    <circle cx="113.6" cy="56.1" r="11" fill="url(#g2)"/>
+    <g transform="translate(1.5 2.5)"><circle cx="113.6" cy="56.1" r="7.5" fill="#2B2230" opacity="0.35"/></g>
+    <circle cx="113.6" cy="56.1" r="7.5" fill="url(#g3)"/>
+    <circle cx="113.6" cy="56.1" r="4.1" fill="#E9DCC0"/>
+    <path d="M113.6 57.1 m-4.6 0 c0 -6.5 4.7 -10.2 4.7 -13 c0 2.8 4.7 6.5 4.7 13 a4.7 4.7 0 0 1 -9.3 0 Z" fill="#FF8A3D"/>
+    <path d="M113.6 56.6 m-2.7 0 c0 -3.8 2.7 -5.9 2.7 -7.6 c0 1.6 2.7 3.8 2.7 7.6 a2.7 2.7 0 0 1 -5.4 0 Z" fill="#FFE08A"/>
+    <circle cx="146" cy="99.3" r="11" fill="url(#g2)"/>
+    <g transform="translate(1.5 2.5)"><circle cx="146" cy="99.3" r="7.5" fill="#2B2230" opacity="0.35"/></g>
+    <circle cx="146" cy="99.3" r="7.5" fill="url(#g3)"/>
+    <circle cx="146" cy="99.3" r="4.1" fill="#E9DCC0"/>
+    <path d="M146 100.3 m-4.6 0 c0 -6.5 4.7 -10.2 4.7 -13 c0 2.8 4.7 6.5 4.7 13 a4.7 4.7 0 0 1 -9.3 0 Z" fill="#FF8A3D"/>
+    <path d="M146 99.8 m-2.7 0 c0 -3.8 2.7 -5.9 2.7 -7.6 c0 1.6 2.7 3.8 2.7 7.6 a2.7 2.7 0 0 1 -5.4 0 Z" fill="#FFE08A"/>
+    <circle cx="114.8" cy="143.5" r="11" fill="url(#g2)"/>
+    <g transform="translate(1.5 2.5)"><circle cx="114.8" cy="143.5" r="7.5" fill="#2B2230" opacity="0.35"/></g>
+    <circle cx="114.8" cy="143.5" r="7.5" fill="url(#g3)"/>
+    <circle cx="114.8" cy="143.5" r="4.1" fill="#E9DCC0"/>
+    <path d="M114.8 144.5 m-4.6 0 c0 -6.5 4.7 -10.2 4.7 -13 c0 2.8 4.7 6.5 4.7 13 a4.7 4.7 0 0 1 -9.3 0 Z" fill="#FF8A3D"/>
+    <path d="M114.8 144 m-2.7 0 c0 -3.8 2.7 -5.9 2.7 -7.6 c0 1.6 2.7 3.8 2.7 7.6 a2.7 2.7 0 0 1 -5.4 0 Z" fill="#FFE08A"/>
+    <circle cx="63.2" cy="127.6" r="11" fill="url(#g2)"/>
+    <g transform="translate(1.5 2.5)"><circle cx="63.2" cy="127.6" r="7.5" fill="#2B2230" opacity="0.35"/></g>
+    <circle cx="63.2" cy="127.6" r="7.5" fill="url(#g3)"/>
+    <circle cx="63.2" cy="127.6" r="4.1" fill="#E9DCC0"/>
+    <path d="M63.2 128.6 m-4.6 0 c0 -6.5 4.7 -10.2 4.7 -13 c0 2.8 4.7 6.5 4.7 13 a4.7 4.7 0 0 1 -9.3 0 Z" fill="#FF8A3D"/>
+    <path d="M63.2 128.1 m-2.7 0 c0 -3.8 2.7 -5.9 2.7 -7.6 c0 1.6 2.7 3.8 2.7 7.6 a2.7 2.7 0 0 1 -5.4 0 Z" fill="#FFE08A"/>
+    <circle cx="62.4" cy="73.5" r="11" fill="url(#g2)"/>
+    <g transform="translate(1.5 2.5)"><circle cx="62.4" cy="73.5" r="7.5" fill="#2B2230" opacity="0.35"/></g>
+    <circle cx="62.4" cy="73.5" r="7.5" fill="url(#g3)"/>
+    <circle cx="62.4" cy="73.5" r="4.1" fill="#E9DCC0"/>
+    <path d="M62.4 74.5 m-4.6 0 c0 -6.5 4.7 -10.2 4.7 -13 c0 2.8 4.7 6.5 4.7 13 a4.7 4.7 0 0 1 -9.3 0 Z" fill="#FF8A3D"/>
+    <path d="M62.4 74 m-2.7 0 c0 -3.8 2.7 -5.9 2.7 -7.6 c0 1.6 2.7 3.8 2.7 7.6 a2.7 2.7 0 0 1 -5.4 0 Z" fill="#FFE08A"/>
+  </g>
+</svg>

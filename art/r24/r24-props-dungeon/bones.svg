@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">
+  <!-- Bone pile: A heap of old bones: three skulls looking up out of it, long bones crossed through, ribs, all the one aged ivory. (round 24, lane r24-props-dungeon) -->
+  <defs>
+    <radialGradient id="g1" cx="0.4" cy="0.38" r="0.75"><stop offset="0" stop-color="#D9CDB4"/><stop offset="1" stop-color="#8E806A"/></radialGradient>
+    <clipPath id="c2"><path d="M30 110 Q32 62 76 50 Q110 40 140 56 Q176 74 170 116 Q164 152 118 160 Q70 166 44 146 Q28 132 30 110 Z"/></clipPath>
+    <clipPath id="c3"><path d="M30 110 Q32 62 76 50 Q110 40 140 56 Q176 74 170 116 Q164 152 118 160 Q70 166 44 146 Q28 132 30 110 Z"/></clipPath>
+    <clipPath id="c4"><path d="M30 110 Q32 62 76 50 Q110 40 140 56 Q176 74 170 116 Q164 152 118 160 Q70 166 44 146 Q28 132 30 110 Z"/></clipPath>
+    <clipPath id="c5"><path d="M30 110 Q32 62 76 50 Q110 40 140 56 Q176 74 170 116 Q164 152 118 160 Q70 166 44 146 Q28 132 30 110 Z"/></clipPath>
+    <linearGradient id="g6" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#F2EBDA"/><stop offset="1" stop-color="#CFC4AC"/></linearGradient>
+  </defs>
+  <g id="sprite" stroke-linejoin="round">
+    <path d="M30 110 Q32 62 76 50 Q110 40 140 56 Q176 74 170 116 Q164 152 118 160 Q70 166 44 146 Q28 132 30 110 Z" fill="url(#g1)"/>
+    <g clip-path="url(#c2)"><path d="M50 80 Q60 92 52 108 M70 134 Q86 128 92 144 M140 80 Q130 96 146 110 M118 128 Q132 134 128 150" fill="none" stroke="#7A6E58" stroke-width="3" stroke-linecap="round" opacity="0.45"/></g>
+    <g clip-path="url(#c3)"><path d="M36 150 L112 72" stroke="#2B2230" stroke-width="9" stroke-linecap="round" opacity="0.3" transform="translate(3 5)"/></g>
+    <path d="M36 150 L112 72" stroke="#9C8F78" stroke-width="9" stroke-linecap="round"/>
+    <path d="M36 150 L112 72" stroke="#F2EBDA" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="36" cy="150" r="7" fill="#CFC4AC"/>
+    <circle cx="112" cy="72" r="7" fill="#CFC4AC"/>
+    <circle cx="34.5" cy="148.5" r="3" fill="#FFFFFF" opacity="0.5"/>
+    <g clip-path="url(#c4)"><path d="M84 52 L168 128" stroke="#2B2230" stroke-width="9" stroke-linecap="round" opacity="0.3" transform="translate(3 5)"/></g>
+    <path d="M84 52 L168 128" stroke="#9C8F78" stroke-width="9" stroke-linecap="round"/>
+    <path d="M84 52 L168 128" stroke="#F2EBDA" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="84" cy="52" r="7" fill="#CFC4AC"/>
+    <circle cx="168" cy="128" r="7" fill="#CFC4AC"/>
+    <circle cx="82.5" cy="50.5" r="3" fill="#FFFFFF" opacity="0.5"/>
+    <g clip-path="url(#c5)"><path d="M48 76 L120 156" stroke="#2B2230" stroke-width="9" stroke-linecap="round" opacity="0.3" transform="translate(3 5)"/></g>
+    <path d="M48 76 L120 156" stroke="#9C8F78" stroke-width="9" stroke-linecap="round"/>
+    <path d="M48 76 L120 156" stroke="#F2EBDA" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="48" cy="76" r="7" fill="#CFC4AC"/>
+    <circle cx="120" cy="156" r="7" fill="#CFC4AC"/>
+    <circle cx="46.5" cy="74.5" r="3" fill="#FFFFFF" opacity="0.5"/>
+    <g transform="translate(74 96) rotate(-14)"><g transform="translate(3 5)"><circle cx="0" cy="0" r="17.9" fill="#2B2230" opacity="0.38"/></g><path d="M-17.85 0 A17.85 17.85 0 1 1 17.85 0 Q17.85 12.600000000000001 8.4 15.75 L8.4 22.05 H-8.4 L-8.4 15.75 Q-17.85 12.600000000000001 -17.85 0 Z" fill="url(#g6)"/><ellipse cx="-6.8" cy="3.2" rx="5.3" ry="5.8" fill="#2B2230"/><ellipse cx="6.8" cy="3.2" rx="5.3" ry="5.8" fill="#2B2230"/><path d="M0 10.5 l-2.625 4.2 h5.25 Z" fill="#2B2230"/><path d="M-5.25 19.95 V22.05 M0 19.95 V22.05 M5.25 19.95 V22.05" fill="none" stroke="#6E6250" stroke-width="1.5750000000000002" stroke-linecap="round" opacity="0.8"/><path d="M-12.600000000000001 -6.300000000000001 Q-8.4 -13.65 0 -14.700000000000001" fill="none" stroke="#FFFFFF" stroke-width="2.7300000000000004" stroke-linecap="round" opacity="0.5"/></g>
+    <g transform="translate(128 104) rotate(18)"><g transform="translate(3 5)"><circle cx="0" cy="0" r="17" fill="#2B2230" opacity="0.38"/></g><path d="M-17 0 A17 17 0 1 1 17 0 Q17 12 8 15 L8 21 H-8 L-8 15 Q-17 12 -17 0 Z" fill="url(#g6)"/><ellipse cx="-6.5" cy="3" rx="5" ry="5.5" fill="#2B2230"/><ellipse cx="6.5" cy="3" rx="5" ry="5.5" fill="#2B2230"/><path d="M0 10 l-2.5 4 h5 Z" fill="#2B2230"/><path d="M-5 19 V21 M0 19 V21 M5 19 V21" fill="none" stroke="#6E6250" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/><path d="M-12 -6 Q-8 -13 0 -14" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" opacity="0.5"/></g>
+    <g transform="translate(98 136) rotate(4)"><g transform="translate(3 5)"><circle cx="0" cy="0" r="15.3" fill="#2B2230" opacity="0.38"/></g><path d="M-15.3 0 A15.3 15.3 0 1 1 15.3 0 Q15.3 10.8 7.2 13.5 L7.2 18.900000000000002 H-7.2 L-7.2 13.5 Q-15.3 10.8 -15.3 0 Z" fill="url(#g6)"/><ellipse cx="-5.9" cy="2.7" rx="4.5" ry="5" fill="#2B2230"/><ellipse cx="5.9" cy="2.7" rx="4.5" ry="5" fill="#2B2230"/><path d="M0 9 l-2.25 3.6 h4.5 Z" fill="#2B2230"/><path d="M-4.5 17.1 V18.900000000000002 M0 17.1 V18.900000000000002 M4.5 17.1 V18.900000000000002" fill="none" stroke="#6E6250" stroke-width="1.35" stroke-linecap="round" opacity="0.8"/><path d="M-10.8 -5.4 Q-7.2 -11.700000000000001 0 -12.6" fill="none" stroke="#FFFFFF" stroke-width="2.3400000000000003" stroke-linecap="round" opacity="0.5"/></g>
+  </g>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">
+  <!-- Fallen pillar: A whole column lying on the floor, two cells long: its drums parted at the joints, the square capital at one end, the snapped base at the other. (round 24, lane r24-props-dungeon) -->
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF6EC"/><stop offset="0.4" stop-color="#E0D6C4"/><stop offset="1" stop-color="#8E8270"/></linearGradient>
+    <clipPath id="c2"><rect x="12" y="82" width="52" height="38" rx="7"/></clipPath>
+    <clipPath id="c3"><rect x="67" y="82" width="48" height="38" rx="7"/></clipPath>
+    <clipPath id="c4"><rect x="118" y="82" width="46" height="38" rx="7"/></clipPath>
+    <linearGradient id="g5" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#EDE6D7"/><stop offset="1" stop-color="#A99D89"/></linearGradient>
+    <clipPath id="c6"><path d="M162 73 Q162 70 165 70 L187 70 Q190 70 190 73 L190 129 Q190 132 187 132 L165 132 Q162 132 162 129 Z"/></clipPath>
+    <linearGradient id="g7" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#F4EEE2"/><stop offset="1" stop-color="#C4B8A3"/></linearGradient>
+  </defs>
+  <g id="sprite" stroke-linejoin="round">
+    <rect x="12" y="82" width="52" height="38" rx="7" fill="url(#g1)"/>
+    <g clip-path="url(#c2)"><path d="M12 90 H64 M12 99 H64 M12 108 H64" fill="none" stroke="#8A7E6C" stroke-width="1.8" stroke-linecap="round" opacity="0.45"/><rect x="12" y="112" width="52" height="10" fill="#5E5244" opacity="0.25"/></g>
+    <path d="M18 87 H58" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+    <rect x="67" y="82" width="48" height="38" rx="7" fill="url(#g1)"/>
+    <g clip-path="url(#c3)"><path d="M67 90 H115 M67 99 H115 M67 108 H115" fill="none" stroke="#8A7E6C" stroke-width="1.8" stroke-linecap="round" opacity="0.45"/><rect x="67" y="112" width="48" height="10" fill="#5E5244" opacity="0.25"/></g>
+    <path d="M73 87 H109" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+    <rect x="118" y="82" width="46" height="38" rx="7" fill="url(#g1)"/>
+    <g clip-path="url(#c4)"><path d="M118 90 H164 M118 99 H164 M118 108 H164" fill="none" stroke="#8A7E6C" stroke-width="1.8" stroke-linecap="round" opacity="0.45"/><rect x="118" y="112" width="46" height="10" fill="#5E5244" opacity="0.25"/></g>
+    <path d="M124 87 H158" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+    <rect x="63.5" y="84" width="4" height="34" rx="2" fill="#4E463C" opacity="0.7"/>
+    <rect x="114.5" y="84" width="4" height="34" rx="2" fill="#4E463C" opacity="0.7"/>
+    <path d="M12 82 L18 86 L13 93 L20 100 L12 107 L17 114 L12 120 L8 113 L5 101 L8 88 Z" fill="url(#g5)"/>
+    <path d="M162 73 Q162 70 165 70 L187 70 Q190 70 190 73 L190 129 Q190 132 187 132 L165 132 Q162 132 162 129 Z" fill="#8E8270"/>
+    <g clip-path="url(#c6)"><polygon points="162,70 190,70 187.2,76.2 164.8,76.2" fill="#D9D0C0"/><polygon points="190,70 190,132 187.2,125.8 187.2,76.2" fill="#776C5C"/><polygon points="190,132 162,132 164.8,125.8 187.2,125.8" fill="#776C5C"/><polygon points="162,132 162,70 164.8,76.2 164.8,125.8" fill="#D9D0C0"/></g>
+    <path d="M164.8 78.6 Q164.8 76.2 167.2 76.2 L184.8 76.2 Q187.2 76.2 187.2 78.6 L187.2 123.4 Q187.2 125.8 184.8 125.8 L167.2 125.8 Q164.8 125.8 164.8 123.4 Z" fill="url(#g7)"/>
+  </g>
+</svg>

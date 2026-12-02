@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">
+  <!-- Altar: A stone altar block with a red cloth laid down its middle and over its front edge, a gold chalice, a candle burning at each back corner. (round 24, lane r24-props-dungeon) -->
+  <defs>
+    <radialGradient id="g1" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFC86A" stop-opacity="0.45"/><stop offset="1" stop-color="#FFC86A" stop-opacity="0"/></radialGradient>
+    <clipPath id="c2"><path d="M33.9 46.1 Q36 44 39 44 L161 44 Q164 44 166.1 46.1 L171.9 51.9 Q174 54 174 57 L174 143 Q174 146 171.9 148.1 L166.1 153.9 Q164 156 161 156 L39 156 Q36 156 33.9 153.9 L28.1 148.1 Q26 146 26 143 L26 57 Q26 54 28.1 51.9 Z"/></clipPath>
+    <linearGradient id="g3" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#ABA295"/><stop offset="1" stop-color="#7E7468"/></linearGradient>
+    <clipPath id="c4"><path d="M39 50.6 Q41.1 48.5 44.1 48.5 L155.9 48.5 Q158.9 48.5 161 50.6 L166 55.6 Q168.1 57.7 168.1 60.7 L168.1 139.3 Q168.1 142.3 166 144.4 L161 149.4 Q158.9 151.5 155.9 151.5 L44.1 151.5 Q41.1 151.5 39 149.4 L34 144.4 Q31.9 142.3 31.9 139.3 L31.9 60.7 Q31.9 57.7 34 55.6 Z"/></clipPath>
+    <linearGradient id="g5" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#C8483E"/><stop offset="1" stop-color="#8E2A2C"/></linearGradient>
+    <linearGradient id="g6" x1="0.45" y1="0" x2="1" y2="0.25"><stop offset="0" stop-color="#6E1E22" stop-opacity="0"/><stop offset="1" stop-color="#6E1E22" stop-opacity="0.5"/></linearGradient>
+    <linearGradient id="g7" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#FFE38A"/><stop offset="1" stop-color="#E0A82A"/></linearGradient>
+    <linearGradient id="g8" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#FFF6E0"/><stop offset="1" stop-color="#D9C8A4"/></linearGradient>
+  </defs>
+  <g id="light">
+    <circle cx="48" cy="64" r="40" fill="url(#g1)"/>
+    <circle cx="152" cy="64" r="40" fill="url(#g1)"/>
+  </g>
+  <g id="sprite" stroke-linejoin="round">
+    <path d="M33.9 46.1 Q36 44 39 44 L161 44 Q164 44 166.1 46.1 L171.9 51.9 Q174 54 174 57 L174 143 Q174 146 171.9 148.1 L166.1 153.9 Q164 156 161 156 L39 156 Q36 156 33.9 153.9 L28.1 148.1 Q26 146 26 143 L26 57 Q26 54 28.1 51.9 Z" fill="#685F55"/>
+    <g clip-path="url(#c2)"><polygon points="36,44 164,44 158.9,48.5 41.1,48.5" fill="#BDB4A6"/><polygon points="164,44 174,54 168.1,57.7 158.9,48.5" fill="#958C7F"/><polygon points="174,54 174,146 168.1,142.3 168.1,57.7" fill="#554D44"/><polygon points="174,146 164,156 158.9,151.5 168.1,142.3" fill="#554D44"/><polygon points="164,156 36,156 41.1,151.5 158.9,151.5" fill="#554D44"/><polygon points="36,156 26,146 31.9,142.3 41.1,151.5" fill="#685F55"/><polygon points="26,146 26,54 31.9,57.7 31.9,142.3" fill="#BDB4A6"/><polygon points="26,54 36,44 41.1,48.5 31.9,57.7" fill="#BDB4A6"/></g>
+    <path d="M39.2 50.4 Q41.1 48.5 43.9 48.5 L156.1 48.5 Q158.9 48.5 160.8 50.4 L166.1 55.7 Q168.1 57.7 168.1 60.4 L168.1 139.6 Q168.1 142.3 166.1 144.3 L160.8 149.6 Q158.9 151.5 156.1 151.5 L43.9 151.5 Q41.1 151.5 39.2 149.6 L33.9 144.3 Q31.9 142.3 31.9 139.6 L31.9 60.4 Q31.9 57.7 33.9 55.7 Z" fill="url(#g3)"/>
+    <g clip-path="url(#c4)"><g transform="translate(3 4)"><path d="M76 46 H124 V158 L118 166 L112 158 L106 166 L100 158 L94 166 L88 158 L82 166 L76 158 Z" fill="#2B2230" opacity="0.3"/></g></g>
+    <path d="M76 46 H124 V158 L118 166 L112 158 L106 166 L100 158 L94 166 L88 158 L82 166 L76 158 Z" fill="url(#g5)"/>
+    <path d="M76 46 H124 V158 L118 166 L112 158 L106 166 L100 158 L94 166 L88 158 L82 166 L76 158 Z" fill="url(#g6)"/>
+    <path d="M80 50 V154 M120 50 V154" fill="none" stroke="#F2C14E" stroke-width="3" stroke-linecap="butt" opacity="0.9"/>
+    <rect x="76" y="148" width="48" height="8" fill="#6E1E22" opacity="0.45"/>
+    <g transform="translate(3 5)"><circle cx="100" cy="96" r="15" fill="#2B2230" opacity="0.38"/></g>
+    <circle cx="100" cy="96" r="15" fill="url(#g7)"/>
+    <circle cx="100" cy="96" r="10.5" fill="#5E1420"/>
+    <ellipse cx="96.5" cy="92.5" rx="4" ry="1.6" transform="rotate(-35 96.5 92.5)" fill="#FFFFFF" opacity="0.45"/>
+    <circle cx="100" cy="96" r="13" fill="none" stroke="#A86A16" stroke-width="1.2" opacity="0.5"/>
+    <g transform="translate(1.5 2.5)"><circle cx="48" cy="64" r="9" fill="#2B2230" opacity="0.35"/></g>
+    <circle cx="48" cy="64" r="9" fill="url(#g8)"/>
+    <circle cx="48" cy="64" r="5" fill="#E9DCC0"/>
+    <path d="M48 65 m-5.6 0 c0 -7.8 5.6 -12.3 5.6 -15.6 c0 3.3 5.6 7.8 5.6 15.6 a5.6 5.6 0 0 1 -11.2 0 Z" fill="#FF8A3D"/>
+    <path d="M48 64.5 m-3.2 0 c0 -4.5 3.2 -7.1 3.2 -9.1 c0 1.9 3.2 4.5 3.2 9.1 a3.2 3.2 0 0 1 -6.5 0 Z" fill="#FFE08A"/>
+    <g transform="translate(1.5 2.5)"><circle cx="152" cy="64" r="9" fill="#2B2230" opacity="0.35"/></g>
+    <circle cx="152" cy="64" r="9" fill="url(#g8)"/>
+    <circle cx="152" cy="64" r="5" fill="#E9DCC0"/>
+    <path d="M152 65 m-5.6 0 c0 -7.8 5.6 -12.3 5.6 -15.6 c0 3.3 5.6 7.8 5.6 15.6 a5.6 5.6 0 0 1 -11.2 0 Z" fill="#FF8A3D"/>
+    <path d="M152 64.5 m-3.2 0 c0 -4.5 3.2 -7.1 3.2 -9.1 c0 1.9 3.2 4.5 3.2 9.1 a3.2 3.2 0 0 1 -6.5 0 Z" fill="#FFE08A"/>
+    <g transform="translate(1.5 2.5)"><circle cx="40" cy="84" r="6" fill="#2B2230" opacity="0.35"/></g>
+    <circle cx="40" cy="84" r="6" fill="url(#g8)"/>
+    <circle cx="40" cy="84" r="3.3" fill="#E9DCC0"/>
+    <path d="M40 85 m-3.7 0 c0 -5.2 3.7 -8.2 3.7 -10.4 c0 2.2 3.7 5.2 3.7 10.4 a3.7 3.7 0 0 1 -7.4 0 Z" fill="#FF8A3D"/>
+    <path d="M40 84.5 m-2.2 0 c0 -3 2.2 -4.8 2.2 -6 c0 1.3 2.2 3 2.2 6 a2.2 2.2 0 0 1 -4.3 0 Z" fill="#FFE08A"/>
+    <path d="M36 52 H64" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.35"/>
+  </g>
+</svg>
