@@ -83,7 +83,11 @@ class Svg:
 
     # ---- emit
     def add(self, s):
-        self.out.append(s)
+        self.out.append(('a', s))
+
+    def decal(self, s):
+        """Painted over what is drawn before, never outlined (only matters in a file with own-outlined parts)."""
+        self.out.append(('d', s))
 
     def path(self, d, fill, op=None, tr='', extra=''):
         return '<path d="%s" fill="%s"%s%s%s/>' % (d, fill, '' if op is None else ' opacity="%s"' % f(op), tr, extra)
@@ -112,9 +116,56 @@ class Svg:
     def piece(self, s):
         """A part outlined on its own (data-ink="own"): where it lies over the part before, its line shows."""
         self.own = True
-        self.out.append('<g data-ink="own">%s</g>' % s)
+        self.out.append(('o', s))
 
     def text(self):
         return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">\n'
                 '  <!-- %s -->\n  <defs>\n    %s\n  </defs>\n%s  <g id="sprite" stroke-linejoin="round">\n    %s\n  </g>\n</svg>\n'
-                % (self.note, '\n    '.join(self.defs), ''.join('  %s\n' % p for p in self.pre), '\n    '.join(self.out)))
+                % (self.note, '\n    '.join(self.defs), ''.join('  %s\n' % p for p in self.pre), '\n    '.join(self.items())))
+
+    def items(self):
+        # a file with own-outlined parts outlines only those: so there every plain part is made one too
+        return [('<g data-ink="own">%s</g>' % s) if (k == 'o' or (k == 'a' and self.own)) else s for k, s in self.out]
+
+
+def scallop(pts, bulge=1.0):
+    """A closed path through the points, each span an outward arc (the Ent's leafy crown: lobes). bulge scales the arc
+    radius against half the span (1 = half circles, more = flatter)."""
+    d = 'M%s %s' % (f(pts[0][0]), f(pts[0][1]))
+    n = len(pts)
+    for i in range(n):
+        a, b = pts[i], pts[(i + 1) % n]
+        r = math.hypot(b[0] - a[0], b[1] - a[1]) / 2 * bulge
+        d += ' A%s %s 0 0 1 %s %s' % (f(r), f(r), f(b[0]), f(b[1]))
+    return d + ' Z'
+
+
+def tube(pts, w0, w1, k=1.0, n=24, wf=None):
+    """A tapering tube along a centre line (Catmull-Rom through pts), w0 wide at the start, w1 at the end, round tip.
+    Returns a smooth closed path (one form)."""
+    # sample the centre line
+    m = len(pts)
+    ext = [pts[0]] + list(pts) + [pts[-1]]
+    cl = []
+    for i in range(m - 1):
+        p0, p1, p2, p3 = ext[i], ext[i + 1], ext[i + 2], ext[i + 3]
+        for s in range(n):
+            t = s / n
+            t2, t3 = t * t, t * t * t
+            cl.append(tuple(0.5 * ((2 * p1[j]) + (-p0[j] + p2[j]) * t + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * t2 + (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * t3) for j in (0, 1)))
+    cl.append(pts[-1])
+    L, R = [], []
+    N = len(cl)
+    for i, (x, y) in enumerate(cl):
+        a = cl[max(0, i - 1)]; b = cl[min(N - 1, i + 1)]
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        d = math.hypot(dx, dy) or 1
+        nx, ny = -dy / d, dx / d
+        w = (wf(i / (N - 1)) if wf else (w0 + (w1 - w0) * i / (N - 1))) / 2
+        L.append((x + nx * w, y + ny * w)); R.append((x - nx * w, y - ny * w))
+    # round end cap
+    ex, ey = cl[-1]; px, py = cl[-2]
+    dx, dy = ex - px, ey - py; d = math.hypot(dx, dy) or 1
+    tip = (ex + dx / d * w1 / 2, ey + dy / d * w1 / 2)
+    pts2 = L[::3] + [L[-1], tip, R[-1]] + R[::-3][1:]
+    return poly(pts2)

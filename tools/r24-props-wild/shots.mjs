@@ -4,6 +4,7 @@
 // with a slash is fetched from art/r24/, and a pillar may carry its own scale and shadow discs.
 //   node tools/r24-props-wild/shots.mjs <spec.json> [--port 9077] [--only a,b]
 // spec: [{ out, theme, env (1), zoom (0.8 = the game's), clip: [col, row, cols, rows],
+//          crop: [x, y, w, h] (css px of the 390x844 phone screen; clip is unreliable),
 //          cam: [col, row], cols (6), rows (9),
 //          heroes: [[col,row,facing?], ...] (the party's paladin, archer, twinfang in that order),
 //          foes: [{ kind, at: [col,row], facing }],
@@ -103,7 +104,7 @@ try {
     }, s);
     const out = path.resolve(root, s.out);
     fs.mkdirSync(path.dirname(out), { recursive: true });
-    let clip;
+    let clip = s.crop ? { x: s.crop[0], y: s.crop[1], width: s.crop[2], height: s.crop[3] } : undefined;
     if (box) { const x = Math.max(0, box.x), y = Math.max(0, box.y); clip = { x, y, width: Math.min(W - x, box.width), height: Math.min(H - y, box.height) }; }
     await page.screenshot({ path: out, clip });
     console.log('->', path.relative(root, out));

@@ -1,0 +1,1836 @@
+[
+{
+"out": "docs/clips/r24-props-wild/boulder-moss.png",
+"theme": "wildwood",
+"zoom": 3.0,
+"cam": [
+2.5,
+4
+],
+"nodecor": true,
+"crop": [
+45,
+232,
+300,
+300
+],
+"things": [
+{
+"name": "r24-props-wild/boulder-moss",
+"sc": 1.2,
+"r": 33,
+"sh": null,
+"flat": false,
+"at": [
+2.5,
+4
+]
+}
+]
+},
+{
+"out": "docs/clips/r24-props-wild/boulder-moss-arena.png",
+"theme": "wildwood",
+"zoom": 0.8,
+"cam": [
+2.5,
+4
+],
+"crop": [
+0,
+222,
+390,
+400
+],
+"heroes": [
+[
+2.5,
+5.2
+],
+[
+1.4,
+5.7
+],
+[
+3.6,
+5.7
+]
+],
+"foes": [
+{
+"kind": "wolf",
+"at": [
+4.4,
+2.6
+]
+}
+],
+"things": [
+{
+"name": "r24-props-wild/boulder-moss",
+"sc": 1.2,
+"r": 33,
+"sh": null,
+"flat": false,
+"at": [
+2.5,
+3.2
+]
+},
+{
+"old": "rock-1",
+"at": [
+0.6,
+2.6
+]
+}
+]
+},
+{
+"out": "docs/clips/r24-props-wild/stump.png",
+"theme": "wildwood",
+"zoom": 3.0,
+"cam": [
+2.5,
+4
+],
+"nodecor": true,
+"crop": [
+45,
+232,
+300,
+300
+],
+"things": [
+{
+"name": "r24-props-wild/stump",
+"sc": 1.2,
+"r": 31,
+"sh": null,
+"flat": false,
+"at": [
+2.5,
+4
+]
+}
+]
+},
+{
+"out": "docs/clips/r24-props-wild/stump-arena.png",
+"theme": "wildwood",
+"zoom": 0.8,
+"cam": [
+2.5,
+4
+],
+"crop": [
+0,
+222,
+390,
+400
+],
+"heroes": [
+[
+2.5,
+5.2
+],
+[
+1.4,
+5.7
+],
+[
+3.6,
+5.7
+]
+],
+"foes": [
+{
+"kind": "wolf",
+"at": [
+4.4,
+2.6
+]
+}
+],
+"things": [
+{
+"name": "r24-props-wild/stump",
+"sc": 1.2,
+"r": 31,
+"sh": null,
+"flat": false,
+"at": [
+2.5,
+3.2
+]
+},
+{
+"old": "rock-1",
+"at": [
+0.6,
+2.6
+]
+}
+]
+},
+{
+"out": "docs/clips/r24-props-wild/mushroom-big.png",
+"theme": "wildwood",
+"zoom": 3.0,
+"cam": [
+2.5,
+4
+],
+"nodecor": true,
+"crop": [
+45,
+232,
+300,
+300
+],
+"things": [
+{
+"name": "r24-props-wild/mushroom-big",
+"sc": 1.2,
+"r": 31,
+"sh": null,
+"flat": false,
+"at": [
+2.5,
+4
+]
+}
+]
+},
+{
+"out": "docs/clips/r24-props-wild/mushroom-big-arena.png",
+"theme": "wildwood",
+"zoom": 0.8,
+"cam": [
+2.5,
+4
+],
+"crop": [
+0,
+222,
+390,
+400
+],
+"heroes": [
+[
+2.5,
+5.2
+],
+[
+1.4,
+5.7
+],
+[
+3.6,
+5.7
+]
+],
+"foes": [
+{
+"kind": "wolf",
+"at": [
+4.4,
+2.6
+]
+}
+],
+"things": [
+{
+"name": "r24-props-wild/mushroom-big",
+"sc": 1.2,
+"r": 31,
+"sh": null,
+"flat": false,
+"at": [
+2.5,
+3.2
+]
+},
+{
+"old": "rock-1",
+"at": [
+0.6,
+2.6
+]
+}
+]
+},
+{
+"out": "docs/clips/r24-props-wild/log.png",
+"theme": "wildwood",
+"zoom": 1.5,
+"cam": [
+2.5,
+4
+],
+"nodecor": true,
+"crop": [
+45,
+232,
+300,
+300
+],
+"things": [
+{
+"name": "r24-props-wild/log",
+"sc": 2.4,
+"r": 22,
+"sh": [
+[
+-62,
+-4,
+17
+],
+[
+-31,
+-2,
+18
+],
+[
+0,
+0,
+18
+],
+[
+31,
+1,
+18
+],
+[
+62,
+3,
+16
+]
+],
+"flat": false,
+"at": [
+2.5,
+4
+]
+}
+]
+},
+{
+"out": "docs/clips/r24-props-wild/log-arena.png",
+"theme": "wildwood",
+"zoom": 0.8,
+"cam": [
+2.5,
+4
+],
+"crop": [
+0,
+222,
+390,
+400
+],
+"heroes": [
+[
+2.5,
+5.2
+],
+[
+1.4,
+5.7
+],
+[
+3.6,
+5.7
+]
+],
+"foes": [
+{
+"kind": "wolf",
+"at": [
+4.4,
+2.6
+]
+}
+],
+"things": [
+{
+"name": "r24-props-wild/log",
+"sc": 2.4,
+"r": 22,
+"sh": [
+[
+-62,
+-4,
+17
+],
+[
+-31,
+-2,
+18
+],
+[
+0,
+0,
+18
+],
+[
+31,
+1,
+18
+],
+[
+62,
+3,
+16
+]
+],
+"flat": false,
+"at": [
+2.5,
+3.2
+]
+},
+{
+"old": "rock-1",
+"at": [
+0.6,
+2.6
+]
+}
+]
+},
+{
+"out": "docs/clips/r24-props-wild/tree.png",
+"theme": "wildwood",
+"zoom": 3.0,
+"cam": [
+2.5,
+4
+],
+"nodecor": true,
+"crop": [
+45,
+232,
+300,
+300
+],
+"things": [
+{
+"name": "r24-props-wild/tree",
+"sc": 1.2,
+"r": 34,
+"sh": null,
+"flat": false,
+"at": [
+2.5,
+4
+]
+}
+]
+},
+{
+"out": "docs/clips/r24-props-wild/tree-arena.png",
+"theme": "wildwood",
+"zoom": 0.8,
+"cam": [
+2.5,
+4
+],
+"crop": [
+0,
+222,
+390,
+400
+],
+"heroes": [
+[
+2.5,
+5.2
+],
+[
+1.4,
+5.7
+],
+[
+3.6,
+5.7
+]
+],
+"foes": [
+{
+"kind": "wolf",
+"at": [
+4.4,
+2.6
+]
+}
+],
+"things": [
+{
+"name": "r24-props-wild/tree",
+"sc": 1.2,
+"r": 34,
+"sh": null,
+"flat": false,
+"at": [
+2.5,
+3.2
+]
+},
+{
+"old": "rock-1",
+"at": [
+0.6,
+2.6
+]
+}
+]
+},
+{
+"out": "docs/clips/r24-props-wild/bramble.png",
+"theme": "wildwood",
+"zoom": 3.0,
+"cam": [
+2.5,
+4
+],
+"nodecor": true,
+"crop": [
+45,
+232,
+300,
+300
+],
+"things": [
+{
+"name": "r24-props-wild/bramble",
+"sc": 1.2,
+"r": 30,
+"sh": null,
+"flat": false,
+"at": [
+2.5,
+4
+]
+}
+]
+},
+{
+"out": "docs/clips/r24-props-wild/bramble-arena.png",
+"theme": "wildwood",
+"zoom": 0.8,
+"cam": [
+2.5,
+4
+],
+"crop": [
+0,
+222,
+390,
+400
+],
+"heroes": [
+[
+2.5,
+5.2
+],
+[
+1.4,
+5.7
+],
+[
+3.6,
+5.7
+]
+],
+"foes": [
+{
+"kind": "wolf",
+"at": [
+4.4,
+2.6
+]
+}
+],
+"things": [
+{
+"name": "r24-props-wild/bramble",
+"sc": 1.2,
+"r": 30,
+"sh": null,
+"flat": false,
+"at": [
+2.5,
+3.2
+]
+},
+{
+"old": "rock-1",
+"at": [
+0.6,
+2.6
+]
+}
+]
+},
+{
+"out": "docs/clips/r24-props-wild/boulder-cracked.png",
+"theme": "warren",
+"zoom": 3.0,
+"cam": [
+2.5,
+4
+],
+"nodecor": true,
+"crop": [
+45,
+232,
+300,
+300
+],
+"things": [
+{
+"name": "r24-props-wild/boulder-cracked",
+"sc": 1.2,
+"r": 33,
+"sh": null,
+"flat": false,
+"at": [
+2.5,
+4
+]
+}
+]
+},
+{
+"out": "docs/clips/r24-props-wild/boulder-cracked-arena.png",
+"theme": "warren",
+"zoom": 0.8,
+"cam": [
+2.5,
+4
+],
+"crop": [
+0,
+222,
+390,
+400
+],
+"heroes": [
+[
+2.5,
+5.2
+],
+[
+1.4,
+5.7
+],
+[
+3.6,
+5.7
+]
+],
+"foes": [
+{
+"kind": "goblin",
+"at": [
+4.4,
+2.6
+]
+}
+],
+"things": [
+{
+"name": "r24-props-wild/boulder-cracked",
+"sc": 1.2,
+"r": 33,
+"sh": null,
+"flat": false,
+"at": [
+2.5,
+3.2
+]
+},
+{
+"old": "rock-4",
+"at": [
+0.6,
+2.6
+]
+}
+]
+},
+{
+"out": "docs/clips/r24-props-wild/crystals.png",
+"theme": "frost",
+"zoom": 3.0,
+"cam": [
+2.5,
+4
+],
+"nodecor": true,
+"crop": [
+45,
+232,
+300,
+300
+],
+"things": [
+{
+"name": "r24-props-wild/crystals",
+"sc": 1.2,
+"r": 32,
+"sh": null,
+"flat": false,
+"at": [
+2.5,
+4
+]
+}
+]
+},
+{
+"out": "docs/clips/r24-props-wild/crystals-arena.png",
+"theme": "frost",
+"zoom": 0.8,
+"cam": [
+2.5,
+4
+],
+"crop": [
+0,
+222,
+390,
+400
+],
+"heroes": [
+[
+2.5,
+5.2
+],
+[
+1.4,
+5.7
+],
+[
+3.6,
+5.7
+]
+],
+"foes": [
+{
+"kind": "frostWolf",
+"at": [
+4.4,
+2.6
+]
+}
+],
+"things": [
+{
+"name": "r24-props-wild/crystals",
+"sc": 1.2,
+"r": 32,
+"sh": null,
+"flat": false,
+"at": [
+2.5,
+3.2
+]
+},
+{
+"old": "rock-1",
+"at": [
+0.6,
+2.6
+]
+}
+]
+},
+{
+"out": "docs/clips/r24-props-wild/boulder-geode.png",
+"theme": "warren",
+"zoom": 3.0,
+"cam": [
+2.5,
+4
+],
+"nodecor": true,
+"crop": [
+45,
+232,
+300,
+300
+],
+"things": [
+{
+"name": "r24-props-wild/boulder-geode",
+"sc": 1.2,
+"r": 33,
+"sh": null,
+"flat": false,
+"at": [
+2.5,
+4
+]
+}
+]
+},
+{
+"out": "docs/clips/r24-props-wild/boulder-geode-arena.png",
+"theme": "warren",
+"zoom": 0.8,
+"cam": [
+2.5,
+4
+],
+"crop": [
+0,
+222,
+390,
+400
+],
+"heroes": [
+[
+2.5,
+5.2
+],
+[
+1.4,
+5.7
+],
+[
+3.6,
+5.7
+]
+],
+"foes": [
+{
+"kind": "goblin",
+"at": [
+4.4,
+2.6
+]
+}
+],
+"things": [
+{
+"name": "r24-props-wild/boulder-geode",
+"sc": 1.2,
+"r": 33,
+"sh": null,
+"flat": false,
+"at": [
+2.5,
+3.2
+]
+},
+{
+"old": "rock-4",
+"at": [
+0.6,
+2.6
+]
+}
+]
+},
+{
+"out": "docs/clips/r24-props-wild/boulder-snow.png",
+"theme": "frost",
+"zoom": 3.0,
+"cam": [
+2.5,
+4
+],
+"nodecor": true,
+"crop": [
+45,
+232,
+300,
+300
+],
+"things": [
+{
+"name": "r24-props-wild/boulder-snow",
+"sc": 1.2,
+"r": 33,
+"sh": null,
+"flat": false,
+"at": [
+2.5,
+4
+]
+}
+]
+},
+{
+"out": "docs/clips/r24-props-wild/boulder-snow-arena.png",
+"theme": "frost",
+"zoom": 0.8,
+"cam": [
+2.5,
+4
+],
+"crop": [
+0,
+222,
+390,
+400
+],
+"heroes": [
+[
+2.5,
+5.2
+],
+[
+1.4,
+5.7
+],
+[
+3.6,
+5.7
+]
+],
+"foes": [
+{
+"kind": "frostWolf",
+"at": [
+4.4,
+2.6
+]
+}
+],
+"things": [
+{
+"name": "r24-props-wild/boulder-snow",
+"sc": 1.2,
+"r": 33,
+"sh": null,
+"flat": false,
+"at": [
+2.5,
+3.2
+]
+},
+{
+"old": "rock-1",
+"at": [
+0.6,
+2.6
+]
+}
+]
+},
+{
+"out": "docs/clips/r24-props-wild/ice-chunks.png",
+"theme": "frost",
+"zoom": 3.0,
+"cam": [
+2.5,
+4
+],
+"nodecor": true,
+"crop": [
+45,
+232,
+300,
+300
+],
+"things": [
+{
+"name": "r24-props-wild/ice-chunks",
+"sc": 1.2,
+"r": 33,
+"sh": null,
+"flat": false,
+"at": [
+2.5,
+4
+]
+}
+]
+},
+{
+"out": "docs/clips/r24-props-wild/ice-chunks-arena.png",
+"theme": "frost",
+"zoom": 0.8,
+"cam": [
+2.5,
+4
+],
+"crop": [
+0,
+222,
+390,
+400
+],
+"heroes": [
+[
+2.5,
+5.2
+],
+[
+1.4,
+5.7
+],
+[
+3.6,
+5.7
+]
+],
+"foes": [
+{
+"kind": "frostWolf",
+"at": [
+4.4,
+2.6
+]
+}
+],
+"things": [
+{
+"name": "r24-props-wild/ice-chunks",
+"sc": 1.2,
+"r": 33,
+"sh": null,
+"flat": false,
+"at": [
+2.5,
+3.2
+]
+},
+{
+"old": "rock-1",
+"at": [
+0.6,
+2.6
+]
+}
+]
+},
+{
+"out": "docs/clips/r24-props-wild/lava-vent.png",
+"theme": "ember",
+"zoom": 3.0,
+"cam": [
+2.5,
+4
+],
+"nodecor": true,
+"crop": [
+45,
+232,
+300,
+300
+],
+"things": [
+{
+"name": "r24-props-wild/lava-vent",
+"sc": 1.2,
+"r": 33,
+"sh": null,
+"flat": false,
+"at": [
+2.5,
+4
+]
+}
+]
+},
+{
+"out": "docs/clips/r24-props-wild/lava-vent-arena.png",
+"theme": "ember",
+"zoom": 0.8,
+"cam": [
+2.5,
+4
+],
+"crop": [
+0,
+222,
+390,
+400
+],
+"heroes": [
+[
+2.5,
+5.2
+],
+[
+1.4,
+5.7
+],
+[
+3.6,
+5.7
+]
+],
+"foes": [
+{
+"kind": "imp",
+"at": [
+4.4,
+2.6
+]
+}
+],
+"things": [
+{
+"name": "r24-props-wild/lava-vent",
+"sc": 1.2,
+"r": 33,
+"sh": null,
+"flat": false,
+"at": [
+2.5,
+3.2
+]
+},
+{
+"old": "magma-boulder",
+"at": [
+0.6,
+2.6
+]
+}
+]
+},
+{
+"out": "docs/clips/r24-props-wild/basalt.png",
+"theme": "ember",
+"zoom": 3.0,
+"cam": [
+2.5,
+4
+],
+"nodecor": true,
+"crop": [
+45,
+232,
+300,
+300
+],
+"things": [
+{
+"name": "r24-props-wild/basalt",
+"sc": 1.2,
+"r": 33,
+"sh": null,
+"flat": false,
+"at": [
+2.5,
+4
+]
+}
+]
+},
+{
+"out": "docs/clips/r24-props-wild/basalt-arena.png",
+"theme": "ember",
+"zoom": 0.8,
+"cam": [
+2.5,
+4
+],
+"crop": [
+0,
+222,
+390,
+400
+],
+"heroes": [
+[
+2.5,
+5.2
+],
+[
+1.4,
+5.7
+],
+[
+3.6,
+5.7
+]
+],
+"foes": [
+{
+"kind": "imp",
+"at": [
+4.4,
+2.6
+]
+}
+],
+"things": [
+{
+"name": "r24-props-wild/basalt",
+"sc": 1.2,
+"r": 33,
+"sh": null,
+"flat": false,
+"at": [
+2.5,
+3.2
+]
+},
+{
+"old": "magma-boulder",
+"at": [
+0.6,
+2.6
+]
+}
+]
+},
+{
+"out": "docs/clips/r24-props-wild/cactus.png",
+"theme": "dunes",
+"zoom": 3.0,
+"cam": [
+2.5,
+4
+],
+"nodecor": true,
+"crop": [
+45,
+232,
+300,
+300
+],
+"things": [
+{
+"name": "r24-props-wild/cactus",
+"sc": 1.2,
+"r": 30,
+"sh": null,
+"flat": false,
+"at": [
+2.5,
+4
+]
+}
+]
+},
+{
+"out": "docs/clips/r24-props-wild/cactus-arena.png",
+"theme": "dunes",
+"zoom": 0.8,
+"cam": [
+2.5,
+4
+],
+"crop": [
+0,
+222,
+390,
+400
+],
+"heroes": [
+[
+2.5,
+5.2
+],
+[
+1.4,
+5.7
+],
+[
+3.6,
+5.7
+]
+],
+"foes": [
+{
+"kind": "scarab",
+"at": [
+4.4,
+2.6
+]
+}
+],
+"things": [
+{
+"name": "r24-props-wild/cactus",
+"sc": 1.2,
+"r": 30,
+"sh": null,
+"flat": false,
+"at": [
+2.5,
+3.2
+]
+},
+{
+"old": "rock-1",
+"at": [
+0.6,
+2.6
+]
+}
+]
+},
+{
+"out": "docs/clips/r24-props-wild/beast-skull.png",
+"theme": "dunes",
+"zoom": 3.0,
+"cam": [
+2.5,
+4
+],
+"nodecor": true,
+"crop": [
+45,
+232,
+300,
+300
+],
+"things": [
+{
+"name": "r24-props-wild/beast-skull",
+"sc": 1.2,
+"r": 34,
+"sh": null,
+"flat": false,
+"at": [
+2.5,
+4
+]
+}
+]
+},
+{
+"out": "docs/clips/r24-props-wild/beast-skull-arena.png",
+"theme": "dunes",
+"zoom": 0.8,
+"cam": [
+2.5,
+4
+],
+"crop": [
+0,
+222,
+390,
+400
+],
+"heroes": [
+[
+2.5,
+5.2
+],
+[
+1.4,
+5.7
+],
+[
+3.6,
+5.7
+]
+],
+"foes": [
+{
+"kind": "scarab",
+"at": [
+4.4,
+2.6
+]
+}
+],
+"things": [
+{
+"name": "r24-props-wild/beast-skull",
+"sc": 1.2,
+"r": 34,
+"sh": null,
+"flat": false,
+"at": [
+2.5,
+3.2
+]
+},
+{
+"old": "rock-1",
+"at": [
+0.6,
+2.6
+]
+}
+]
+},
+{
+"out": "docs/clips/r24-props-wild/ribcage.png",
+"theme": "dunes",
+"zoom": 1.5,
+"cam": [
+2.5,
+4
+],
+"nodecor": true,
+"crop": [
+45,
+232,
+300,
+300
+],
+"things": [
+{
+"name": "r24-props-wild/ribcage",
+"sc": 2.4,
+"r": 24,
+"sh": [
+[
+-54,
+0,
+20
+],
+[
+-18,
+0,
+22
+],
+[
+18,
+0,
+22
+],
+[
+54,
+0,
+20
+]
+],
+"flat": false,
+"at": [
+2.5,
+4
+]
+}
+]
+},
+{
+"out": "docs/clips/r24-props-wild/ribcage-arena.png",
+"theme": "dunes",
+"zoom": 0.8,
+"cam": [
+2.5,
+4
+],
+"crop": [
+0,
+222,
+390,
+400
+],
+"heroes": [
+[
+2.5,
+5.2
+],
+[
+1.4,
+5.7
+],
+[
+3.6,
+5.7
+]
+],
+"foes": [
+{
+"kind": "scarab",
+"at": [
+4.4,
+2.6
+]
+}
+],
+"things": [
+{
+"name": "r24-props-wild/ribcage",
+"sc": 2.4,
+"r": 24,
+"sh": [
+[
+-54,
+0,
+20
+],
+[
+-18,
+0,
+22
+],
+[
+18,
+0,
+22
+],
+[
+54,
+0,
+20
+]
+],
+"flat": false,
+"at": [
+2.5,
+3.2
+]
+},
+{
+"old": "rock-1",
+"at": [
+0.6,
+2.6
+]
+}
+]
+},
+{
+"out": "docs/clips/r24-props-wild/ant-mound.png",
+"theme": "dunes",
+"zoom": 3.0,
+"cam": [
+2.5,
+4
+],
+"nodecor": true,
+"crop": [
+45,
+232,
+300,
+300
+],
+"things": [
+{
+"name": "r24-props-wild/ant-mound",
+"sc": 1.2,
+"r": 32,
+"sh": null,
+"flat": false,
+"at": [
+2.5,
+4
+]
+}
+]
+},
+{
+"out": "docs/clips/r24-props-wild/ant-mound-arena.png",
+"theme": "dunes",
+"zoom": 0.8,
+"cam": [
+2.5,
+4
+],
+"crop": [
+0,
+222,
+390,
+400
+],
+"heroes": [
+[
+2.5,
+5.2
+],
+[
+1.4,
+5.7
+],
+[
+3.6,
+5.7
+]
+],
+"foes": [
+{
+"kind": "scarab",
+"at": [
+4.4,
+2.6
+]
+}
+],
+"things": [
+{
+"name": "r24-props-wild/ant-mound",
+"sc": 1.2,
+"r": 32,
+"sh": null,
+"flat": false,
+"at": [
+2.5,
+3.2
+]
+},
+{
+"old": "rock-1",
+"at": [
+0.6,
+2.6
+]
+}
+]
+},
+{
+"out": "docs/clips/r24-props-wild/reeds.png",
+"theme": "sewers",
+"zoom": 3.0,
+"cam": [
+2.5,
+4
+],
+"nodecor": true,
+"crop": [
+45,
+232,
+300,
+300
+],
+"things": [
+{
+"name": "r24-props-wild/reeds",
+"sc": 1.2,
+"r": 30,
+"sh": null,
+"flat": false,
+"at": [
+2.5,
+4
+]
+}
+]
+},
+{
+"out": "docs/clips/r24-props-wild/reeds-arena.png",
+"theme": "sewers",
+"zoom": 0.8,
+"cam": [
+2.5,
+4
+],
+"crop": [
+0,
+222,
+390,
+400
+],
+"heroes": [
+[
+2.5,
+5.2
+],
+[
+1.4,
+5.7
+],
+[
+3.6,
+5.7
+]
+],
+"foes": [
+{
+"kind": "rat",
+"at": [
+4.4,
+2.6
+]
+}
+],
+"things": [
+{
+"name": "r24-props-wild/reeds",
+"sc": 1.2,
+"r": 30,
+"sh": null,
+"flat": false,
+"at": [
+2.5,
+3.2
+]
+},
+{
+"old": "rock-2",
+"at": [
+0.6,
+2.6
+]
+}
+]
+},
+{
+"out": "docs/clips/r24-props-wild/lily-pads.png",
+"theme": "sewers",
+"zoom": 3.0,
+"cam": [
+2.5,
+4
+],
+"nodecor": true,
+"crop": [
+45,
+232,
+300,
+300
+],
+"things": [
+{
+"name": "r24-props-wild/lily-pads",
+"sc": 1.2,
+"r": 30,
+"sh": null,
+"flat": true,
+"at": [
+2.5,
+4
+]
+}
+]
+},
+{
+"out": "docs/clips/r24-props-wild/lily-pads-arena.png",
+"theme": "sewers",
+"zoom": 0.8,
+"cam": [
+2.5,
+4
+],
+"crop": [
+0,
+222,
+390,
+400
+],
+"heroes": [
+[
+2.5,
+5.2
+],
+[
+1.4,
+5.7
+],
+[
+3.6,
+5.7
+]
+],
+"foes": [
+{
+"kind": "rat",
+"at": [
+4.4,
+2.6
+]
+}
+],
+"things": [
+{
+"name": "r24-props-wild/lily-pads",
+"sc": 1.2,
+"r": 30,
+"sh": null,
+"flat": true,
+"at": [
+2.5,
+3.2
+]
+},
+{
+"old": "rock-2",
+"at": [
+0.6,
+2.6
+]
+}
+]
+},
+{
+"out": "docs/clips/r24-props-wild/web.png",
+"theme": "frost",
+"zoom": 3.0,
+"cam": [
+2.5,
+4
+],
+"nodecor": true,
+"crop": [
+45,
+232,
+300,
+300
+],
+"things": [
+{
+"name": "r24-props-wild/web",
+"sc": 1.2,
+"r": 30,
+"sh": null,
+"flat": true,
+"at": [
+2.5,
+4
+]
+}
+]
+},
+{
+"out": "docs/clips/r24-props-wild/web-arena.png",
+"theme": "frost",
+"zoom": 0.8,
+"cam": [
+2.5,
+4
+],
+"crop": [
+0,
+222,
+390,
+400
+],
+"heroes": [
+[
+2.5,
+5.2
+],
+[
+1.4,
+5.7
+],
+[
+3.6,
+5.7
+]
+],
+"foes": [
+{
+"kind": "frostWolf",
+"at": [
+4.4,
+2.6
+]
+}
+],
+"things": [
+{
+"name": "r24-props-wild/web",
+"sc": 1.2,
+"r": 30,
+"sh": null,
+"flat": true,
+"at": [
+2.5,
+3.2
+]
+},
+{
+"old": "rock-1",
+"at": [
+0.6,
+2.6
+]
+}
+]
+}
+]
