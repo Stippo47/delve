@@ -2,7 +2,7 @@
 and liked foes). python tools/e24-arcane/jobs.py [name ...]"""
 import json, sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / "src"))
-import arcane
+import build
 from kit import PIECES
 names = sys.argv[1:] or list(PIECES)
 jobs = []
@@ -10,7 +10,7 @@ for n in names:
     fn, size, title, fam = PIECES[n]
     jobs.append({"out": f"docs/clips/e24-arcane/{n}.png", "fn": "big",
                  "spec": {"url": f"art/r24/e24-arcane/{n}.svg", "sizeU": size, "title": title, "sub": f"{fam}  (e24-arcane, round 24)"}})
-ARENAS = getattr(arcane, "ARENAS", {})
+ARENAS = build.ARENAS
 for key, (theme, group) in ARENAS.items():
     if sys.argv[1:] and not any(g in names for g in group):
         continue

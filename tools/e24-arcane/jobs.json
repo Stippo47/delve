@@ -1,19 +1,29 @@
 [
 {
-"out": "docs/clips/e24-arcane/iron-golem.png",
+"out": "docs/clips/e24-arcane/frost-elemental.png",
 "fn": "big",
 "spec": {
-"url": "art/r24/e24-arcane/iron-golem.svg",
-"sizeU": 136,
-"title": "Iron golem",
-"sub": "Golems  (e24-arcane, round 24)"
+"url": "art/r24/e24-arcane/frost-elemental.svg",
+"sizeU": 124,
+"title": "Frost elemental",
+"sub": "Elementals  (e24-arcane, round 24)"
 }
 },
 {
-"out": "docs/clips/e24-arcane/arena-first3.png",
+"out": "docs/clips/e24-arcane/air-elemental.png",
+"fn": "big",
+"spec": {
+"url": "art/r24/e24-arcane/air-elemental.svg",
+"sizeU": 120,
+"title": "Air elemental",
+"sub": "Elementals  (e24-arcane, round 24)"
+}
+},
+{
+"out": "docs/clips/e24-arcane/arena-elements.png",
 "fn": "arena",
 "spec": {
-"theme": "ember",
+"theme": "spire",
 "W": 640,
 "H": 494,
 "units": [
@@ -42,23 +52,37 @@
 "face": 180
 },
 {
-"url": "art/r24/e24-arcane/fire-elemental.svg",
+"url": "art/r24/e24-arcane/frost-elemental.svg",
 "sizeU": 124,
-"x": 120,
+"x": 100,
 "y": 170,
 "face": 90
 },
 {
-"url": "art/r24/e24-arcane/iron-golem.svg",
-"sizeU": 136,
-"x": 260,
+"url": "art/r24/e24-arcane/earth-elemental.svg",
+"sizeU": 132,
+"x": 210,
 "y": 220,
 "face": 90
 },
 {
-"url": "art/r24/e24-arcane/toadstool-brute.svg",
-"sizeU": 118,
-"x": 400,
+"url": "art/r24/e24-arcane/air-elemental.svg",
+"sizeU": 120,
+"x": 320,
+"y": 170,
+"face": 90
+},
+{
+"url": "art/r24/e24-arcane/water-elemental.svg",
+"sizeU": 124,
+"x": 430,
+"y": 220,
+"face": 90
+},
+{
+"url": "art/r24/e24-arcane/storm-elemental.svg",
+"sizeU": 124,
+"x": 540,
 "y": 170,
 "face": 90
 }

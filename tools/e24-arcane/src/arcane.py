@@ -195,13 +195,3 @@ def toadstool_brute():
             + hi(70, 56, 26, 14, 0.2, a=-25))
     return S
 
-
-if __name__ == "__main__":
-    names = sys.argv[1:] or list(PIECES)
-    for n in names:
-        fn = PIECES[n][0]
-        print(save(n, fn()).relative_to(ROOT).as_posix())
-
-
-ARENAS = {"first3": ("ember", ["fire-elemental", "iron-golem", "toadstool-brute"])}
-

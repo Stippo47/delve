@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">
+<!-- AIR ELEMENTAL (round 24, e24-arcane): a gust seen from above: a pale body of cloud, round puffs at the front that pull out behind into curling streamers of wind (the air kind's mark: everything streams and curls), a white core for a head (no face) and two small whirlwind fists. #back (the streamers, sway), #arm-l/#arm-r, #body. Parts in draw order inside #sprite; the game draws the outline. Facing = DOWN (+y), centre (100,100). -->
+<defs>
+<radialGradient id="gHand" cx="0.38" cy="0.35" r="0.75"><stop offset="0" stop-color="#F8D4B2"/><stop offset="1" stop-color="#DFA57F"/></radialGradient><linearGradient id="gUnder" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A2E2A" stop-opacity="0.5"/><stop offset="0.45" stop-color="#5A2E2A" stop-opacity="0"/></linearGradient><linearGradient id="gFace" x1="0" y1="95" x2="0" y2="153" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#B07560"/><stop offset="0.2" stop-color="#D9A27F"/><stop offset="0.45" stop-color="#F2C7A0"/><stop offset="0.85" stop-color="#F4CBA6"/><stop offset="1" stop-color="#E6B590"/></linearGradient><linearGradient id="gFaceSide" x1="100" y1="0" x2="156" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8A4E36" stop-opacity="0"/><stop offset="1" stop-color="#8A4E36" stop-opacity="0.28"/></linearGradient>
+<path id="s1" d="M 154.6 106 C 158.9 105.7 157.5 95.8 157.8 91.5 C 158.2 87.3 158 78.6 157.1 73.9 C 156.2 69.3 153.5 61 151.3 56.6 C 149 52.2 144 44.8 140.5 40.9 C 137.1 37.1 129.9 31 125.4 28.1 C 120.9 25.2 109.6 20 106.9 19.3 C 104.1 18.6 103 20.6 104.7 22.7 C 106.5 24.8 116.6 31.3 119.9 34.8 C 123.2 38.3 127.7 45 129.7 48.7 C 131.6 52.4 133.7 59.2 134.3 62.7 C 135 66.3 134.9 72.3 134.5 75.3 C 134.1 78.3 132.5 82.8 131.2 85.2 C 130 87.6 121.9 90.9 125 93.7 C 128.1 96.4 150.2 106.2 154.6 106 Z"/>
+<linearGradient id="g1" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#B1C8D3"/><stop offset="1" stop-color="#7AA2B5"/></linearGradient>
+<linearGradient id="g2" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#375867" stop-opacity="0"/><stop offset="1" stop-color="#375867" stop-opacity="0.42"/></linearGradient>
+<clipPath id="c1"><use href="#s1"/></clipPath>
+<path id="s2" d="M 121.9 54.9 C 123.5 50.7 113.4 46.5 109.3 43.9 C 105.3 41.4 96.4 37.1 91.2 35.7 C 86 34.3 76.2 33 70.5 33.2 C 64.9 33.3 54.6 35 48.9 36.8 C 43.2 38.7 33.2 43.4 28 46.8 C 22.8 50.2 11.8 60.1 9.7 62.7 C 7.5 65.2 9 67 12 65.9 C 15 64.8 26.8 56.6 32.1 54.5 C 37.4 52.3 46.8 50.3 51.7 49.9 C 56.6 49.4 65 50.2 69.1 51.1 C 73.3 52.1 79.8 54.9 82.8 56.8 C 85.8 58.6 89.9 62.4 91.8 64.9 C 93.8 67.4 93.4 76.8 97.4 75.5 C 101.5 74.2 120.3 59.1 121.9 54.9 Z"/>
+<linearGradient id="g3" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#D2E1E8"/><stop offset="1" stop-color="#92B8C8"/></linearGradient>
+<linearGradient id="g4" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3B677A" stop-opacity="0"/><stop offset="1" stop-color="#3B677A" stop-opacity="0.42"/></linearGradient>
+<clipPath id="c2"><use href="#s2"/></clipPath>
+<path id="s3" d="M 60.1 67.1 C 56.6 64.4 50.7 72.7 47.4 75.8 C 44.1 78.8 38.2 85.6 35.6 89.8 C 33 94 29.3 102.4 28 107.3 C 26.6 112.3 25.4 121.8 25.4 127.2 C 25.5 132.6 26.8 142.5 28.4 147.9 C 29.9 153.3 35.3 165.4 37 167.9 C 38.6 170.4 40.8 169.6 40.8 166.7 C 40.8 163.9 37.2 151.5 36.9 146.4 C 36.6 141.3 37.7 132.8 38.7 128.5 C 39.7 124.2 42.8 117.3 44.7 114 C 46.7 110.8 50.9 106 53.3 103.9 C 55.7 101.8 60.1 99.4 62.8 98.4 C 65.5 97.3 73.9 100.3 73.5 96.2 C 73.2 92 63.6 69.8 60.1 67.1 Z"/>
+<clipPath id="c3"><use href="#s3"/></clipPath>
+<path id="s4" d="M 39.7 104.2 C 36 106.5 33.1 122.6 32.6 128.6 C 32.1 134.5 33.5 146.4 36 148.9 C 38.6 151.4 49.9 149.4 52 147.1 C 54 144.8 50.3 136.1 51.4 131.4 C 52.5 126.7 61.9 115.4 60.3 111.8 C 58.8 108.1 43.4 102 39.7 104.2 Z"/>
+<linearGradient id="g5" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#F4F9FB"/><stop offset="1" stop-color="#A8D0DD"/></linearGradient>
+<linearGradient id="g6" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#377D94" stop-opacity="0"/><stop offset="1" stop-color="#377D94" stop-opacity="0.42"/></linearGradient>
+<path id="s5" d="M 27 154 A 17 17 0 1 0 61 154 A 17 17 0 1 0 27 154 Z"/>
+<clipPath id="u5"><use href="#s1"/><use href="#s2"/><use href="#s3"/><use href="#s4"/></clipPath>
+<clipPath id="c5"><use href="#s5"/></clipPath>
+<path id="s6" d="M 139.7 111.8 C 138.1 115.4 147.5 126.7 148.6 131.4 C 149.7 136.1 146 144.8 148 147.1 C 150.1 149.4 161.4 151.4 164 148.9 C 166.5 146.4 167.9 134.5 167.4 128.6 C 166.9 122.6 164 106.5 160.3 104.2 C 156.6 102 141.2 108.1 139.7 111.8 Z"/>
+<path id="s7" d="M 139 154 A 17 17 0 1 0 173 154 A 17 17 0 1 0 139 154 Z"/>
+<clipPath id="u7"><use href="#s1"/><use href="#s2"/><use href="#s3"/><use href="#s4"/><use href="#s5"/><use href="#s6"/></clipPath>
+<clipPath id="c7"><use href="#s7"/></clipPath>
+<path id="s8" d="M 100 56 A 16 16 0 0 1 125.1 62.2 A 16 16 0 0 1 144.4 79.3 A 16 16 0 0 1 153.6 103.5 A 16 16 0 0 1 150.5 129.1 A 16 16 0 0 1 135.8 150.4 A 16 16 0 0 1 112.9 162.4 A 16 16 0 0 1 87.1 162.4 A 16 16 0 0 1 64.2 150.4 A 16 16 0 0 1 49.5 129.1 A 16 16 0 0 1 46.4 103.5 A 16 16 0 0 1 55.6 79.3 A 16 16 0 0 1 74.9 62.2 A 16 16 0 0 1 100 56 Z"/>
+<clipPath id="c8"><use href="#s8"/></clipPath>
+<radialGradient id="gAirCore" cx="0.42" cy="0.4" r="0.7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.6" stop-color="#F2FAFC"/><stop offset="1" stop-color="#BCD6E0"/></radialGradient>
+<path id="s9" d="M 78 124 A 22 22 0 1 0 122 124 A 22 22 0 1 0 78 124 Z"/>
+<clipPath id="u9"><use href="#s1"/><use href="#s2"/><use href="#s3"/><use href="#s4"/><use href="#s5"/><use href="#s6"/><use href="#s7"/><use href="#s8"/></clipPath>
+<clipPath id="c9"><use href="#s9"/></clipPath>
+</defs>
+<g id="sprite">
+<g id="back" data-pivot="100 90"><!-- wind streamers -->
+<use href="#s1" fill="url(#g1)"/><use href="#s1" fill="url(#g2)"/><g clip-path="url(#c1)"><path d="M 144.5 88.4 L 145.8 74.6 L 142.8 59.7 L 135.1 44.8 L 122.6 31.5" fill="none" stroke="#F2FAFC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/></g>
+<use href="#s2" fill="url(#g3)"/><use href="#s2" fill="url(#g4)"/><g clip-path="url(#c2)"><path d="M 100.6 54.4 L 87 46.2 L 69.8 42.2 L 50.3 43.4 L 30 50.6" fill="none" stroke="#F2FAFC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/></g>
+<use href="#s3" fill="url(#g1)"/><use href="#s3" fill="url(#g2)"/><g clip-path="url(#c3)"><path d="M 55.1 87.1 L 44.5 96.9 L 36.4 110.7 L 32.1 127.8 L 32.7 147.2" fill="none" stroke="#F2FAFC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/></g>
+</g>
+<g id="arm-l" data-pivot="50 110"><!-- a whirlwind fist -->
+<use href="#s4" fill="url(#g5)"/><use href="#s4" fill="url(#g6)"/>
+<g clip-path="url(#u5)"><use href="#s5" transform="translate(0 3) " fill="#2B2230" opacity="0.3"/></g><use href="#s5" fill="url(#g5)"/><use href="#s5" fill="url(#g6)"/><g clip-path="url(#c5)"><path d="M 34 148 A 10 10 0 1 0 46 164 A 6 6 0 1 0 48 154" fill="none" stroke="#9BB8C6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/><path d="M 33 148 A 6 4 0 1 0 45 148 A 6 4 0 1 0 33 148 Z" fill="#FFFFFF" opacity="0.5"/></g>
+</g>
+<g id="arm-r" data-pivot="150 110"><!-- a whirlwind fist -->
+<use href="#s6" fill="url(#g5)"/><use href="#s6" fill="url(#g6)"/>
+<g clip-path="url(#u7)"><use href="#s7" transform="translate(0 3) " fill="#2B2230" opacity="0.3"/></g><use href="#s7" fill="url(#g5)"/><use href="#s7" fill="url(#g6)"/><g clip-path="url(#c7)"><path d="M 166 148 A 10 10 0 1 1 154 164 A 6 6 0 1 1 152 154" fill="none" stroke="#9BB8C6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/><path d="M 145 148 A 6 4 0 1 0 157 148 A 6 4 0 1 0 145 148 Z" fill="#FFFFFF" opacity="0.5"/></g>
+</g>
+<g id="body">
+<use href="#s8" fill="url(#g5)"/><use href="#s8" fill="url(#g6)"/><g clip-path="url(#c8)"><path d="M 44 150 A 56 22 0 1 0 156 150 A 56 22 0 1 0 44 150 Z" fill="#9BB8C6" opacity="0.35"/><path d="M 60 80 A 16 8 0 1 0 92 80 A 16 8 0 1 0 60 80 Z" fill="#FFFFFF" opacity="0.45"/></g>
+<g clip-path="url(#u9)"><use href="#s9" transform="translate(0 5) " fill="#2B2230" opacity="0.3"/></g><use href="#s9" fill="url(#gAirCore)"/><g clip-path="url(#c9)"><path d="M 83.8 116 A 9.2 7 0 1 0 102.2 116 A 9.2 7 0 1 0 83.8 116 Z" fill="#FFFFFF" opacity="0.55"/></g>
+</g>
+</g>
+</svg>
