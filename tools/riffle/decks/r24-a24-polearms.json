@@ -1,0 +1,1515 @@
+{
+ "title": "Polearms and spears",
+ "topic": "art",
+ "stack": "r24-assets",
+ "order": 24,
+ "cards": [
+  {
+   "id": "report",
+   "kind": "report",
+   "rarity": "rare",
+   "title": "Polearms: the pool",
+   "text": "36 kinds of spear, fork, bill, halberd and scythe blade, each in grades, built in code so any mix works.",
+   "why": "Every picture is one item: alone and large, then held by the plain base person close up and at game size. Grades change the shape (cord, socket, collar, iron strips, a new head), never the colour. Schools are effects on the head. Pin anything that would not read in a fight.",
+   "images": [
+    "../../../docs/clips/a24-polearms/mix-tide-trident.png",
+    "../../../docs/clips/a24-polearms/family-halberd.png"
+   ]
+  },
+  {
+   "id": "map-spear-halberd-axe",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Spear to halberd to axe",
+   "text": "Your example, every step between: spear, spear with an axe beard, halberd, bardiche, long axe.",
+   "why": "The weapon map joins neighbours, so a unit moves weapon to weapon through the shapes between. Each step changes the head's outline seen from above, so they read apart at game size.",
+   "pick": [
+    "spear",
+    "bearded",
+    "halberd"
+   ],
+   "items": [
+    {
+     "id": "spear",
+     "label": "Spear",
+     "image": "../../../docs/clips/a24-polearms/family-spear.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/family-spear.png",
+     "text": "The Bulwark's kite head on a plain socket."
+    },
+    {
+     "id": "bearded",
+     "label": "Bearded spear",
+     "image": "../../../docs/clips/a24-polearms/family-bearded.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/family-bearded.png",
+     "text": "Halfway: a spear head with an axe's beard."
+    },
+    {
+     "id": "halberd",
+     "label": "Halberd",
+     "image": "../../../docs/clips/a24-polearms/family-halberd.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/family-halberd.png",
+     "text": "Spike on top, axe blade one side, fluke the other."
+    },
+    {
+     "id": "bardiche",
+     "label": "Bardiche",
+     "image": "../../../docs/clips/a24-polearms/family-bardiche.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/family-bardiche.png",
+     "text": "A long crescent blade fixed low and high."
+    },
+    {
+     "id": "longaxe",
+     "label": "Long axe",
+     "image": "../../../docs/clips/a24-polearms/family-longaxe.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/family-longaxe.png",
+     "text": "The axe end of the line: a broad head, no spike."
+    }
+   ]
+  },
+  {
+   "id": "map-billhook-halberd",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Billhook to halberd",
+   "text": "As history went: the hedger's billhook grew into the war bill and halberd, then poleaxe and hammer.",
+   "why": "The weapon map joins neighbours, so a unit moves weapon to weapon through the shapes between. Each step changes the head's outline seen from above, so they read apart at game size.",
+   "pick": [
+    "billhook",
+    "bill",
+    "guisarme"
+   ],
+   "items": [
+    {
+     "id": "billhook",
+     "label": "Billhook",
+     "image": "../../../docs/clips/a24-polearms/family-billhook.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/family-billhook.png",
+     "text": "The hedger's hooked blade on a short staff."
+    },
+    {
+     "id": "bill",
+     "label": "War bill",
+     "image": "../../../docs/clips/a24-polearms/family-bill.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/family-bill.png",
+     "text": "The billhook grown up: hook, top spike, back spike."
+    },
+    {
+     "id": "guisarme",
+     "label": "Guisarme",
+     "image": "../../../docs/clips/a24-polearms/family-guisarme.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/family-guisarme.png",
+     "text": "A long curved blade, a thorn hooking back."
+    },
+    {
+     "id": "halberd",
+     "label": "Halberd",
+     "image": "../../../docs/clips/a24-polearms/family-halberd.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/family-halberd.png",
+     "text": "Spike on top, axe blade one side, fluke the other."
+    },
+    {
+     "id": "poleaxe",
+     "label": "Poleaxe",
+     "image": "../../../docs/clips/a24-polearms/family-poleaxe.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/family-poleaxe.png",
+     "text": "A short axe, a toothed hammer, a spike."
+    },
+    {
+     "id": "lucerne",
+     "label": "Lucerne hammer",
+     "image": "../../../docs/clips/a24-polearms/family-lucerne.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/family-lucerne.png",
+     "text": "Spike, three-toothed hammer, curved fluke."
+    }
+   ]
+  },
+  {
+   "id": "map-fork-trident-harpoon",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Fork to trident",
+   "text": "Farm fork to military fork, the trident in the middle, harpoon and boat hook beyond.",
+   "why": "The weapon map joins neighbours, so a unit moves weapon to weapon through the shapes between. Each step changes the head's outline seen from above, so they read apart at game size.",
+   "pick": [
+    "hayfork",
+    "pitchfork",
+    "milfork"
+   ],
+   "items": [
+    {
+     "id": "hayfork",
+     "label": "Hayfork",
+     "image": "../../../docs/clips/a24-polearms/family-hayfork.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/family-hayfork.png",
+     "text": "A forked branch, two wooden tines."
+    },
+    {
+     "id": "pitchfork",
+     "label": "Pitchfork",
+     "image": "../../../docs/clips/a24-polearms/family-pitchfork.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/family-pitchfork.png",
+     "text": "The Haymaker's fork: a bar, three tines."
+    },
+    {
+     "id": "milfork",
+     "label": "Military fork",
+     "image": "../../../docs/clips/a24-polearms/family-milfork.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/family-milfork.png",
+     "text": "Two long straight prongs and a side hook."
+    },
+    {
+     "id": "trident",
+     "label": "Trident",
+     "image": "../../../docs/clips/a24-polearms/family-trident.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/family-trident.png",
+     "text": "Three barbed prongs off a bar."
+    },
+    {
+     "id": "harpoon",
+     "label": "Harpoon",
+     "image": "../../../docs/clips/a24-polearms/family-harpoon.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/family-harpoon.png",
+     "text": "The Harpooner's barbed head, the rope tied on."
+    },
+    {
+     "id": "boathook",
+     "label": "Boat hook",
+     "image": "../../../docs/clips/a24-polearms/family-boathook.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/family-boathook.png",
+     "text": "A spike and a hook curling back."
+    }
+   ]
+  },
+  {
+   "id": "map-stick-spear-pike",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Stick to pike and lance",
+   "text": "From a sharpened stick: javelin, spear, winged spear, pike, lance.",
+   "why": "The weapon map joins neighbours, so a unit moves weapon to weapon through the shapes between. Each step changes the head's outline seen from above, so they read apart at game size.",
+   "pick": [
+    "stick",
+    "javelin",
+    "spear"
+   ],
+   "items": [
+    {
+     "id": "stick",
+     "label": "Sharpened stick",
+     "image": "../../../docs/clips/a24-polearms/family-stick.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/family-stick.png",
+     "text": "The shaft whittled to a point. Every spear starts here."
+    },
+    {
+     "id": "javelin",
+     "label": "Javelin",
+     "image": "../../../docs/clips/a24-polearms/family-javelin.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/family-javelin.png",
+     "text": "The Huntress's slim leaf on a short thin shaft, held near the middle."
+    },
+    {
+     "id": "spear",
+     "label": "Spear",
+     "image": "../../../docs/clips/a24-polearms/family-spear.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/family-spear.png",
+     "text": "The Bulwark's kite head on a plain socket."
+    },
+    {
+     "id": "winged",
+     "label": "Winged spear",
+     "image": "../../../docs/clips/a24-polearms/family-winged.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/family-winged.png",
+     "text": "The Bulwark's own: the kite head over a bar of wings."
+    },
+    {
+     "id": "pike",
+     "label": "Pike",
+     "image": "../../../docs/clips/a24-polearms/family-pike.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/family-pike.png",
+     "text": "Very long, a small narrow head, iron strips down the shaft."
+    },
+    {
+     "id": "lance",
+     "label": "Lance",
+     "image": "../../../docs/clips/a24-polearms/family-lance.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/family-lance.png",
+     "text": "Thick at the hand, a cone guard over it, tapering to a small point."
+    }
+   ]
+  },
+  {
+   "id": "map-spear-broad",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Broad spear heads",
+   "text": "Spears whose head grows: boar spear, partisan, ox-tongue, then side blades.",
+   "why": "The weapon map joins neighbours, so a unit moves weapon to weapon through the shapes between. Each step changes the head's outline seen from above, so they read apart at game size.",
+   "pick": [
+    "spear",
+    "boar",
+    "partisan"
+   ],
+   "items": [
+    {
+     "id": "spear",
+     "label": "Spear",
+     "image": "../../../docs/clips/a24-polearms/family-spear.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/family-spear.png",
+     "text": "The Bulwark's kite head on a plain socket."
+    },
+    {
+     "id": "boar",
+     "label": "Boar spear",
+     "image": "../../../docs/clips/a24-polearms/family-boar.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/family-boar.png",
+     "text": "A broad leaf and a lashed wooden peg across."
+    },
+    {
+     "id": "partisan",
+     "label": "Partisan",
+     "image": "../../../docs/clips/a24-polearms/family-partisan.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/family-partisan.png",
+     "text": "A broad blade with two lobes at its foot."
+    },
+    {
+     "id": "oxtongue",
+     "label": "Ox-tongue spear",
+     "image": "../../../docs/clips/a24-polearms/family-oxtongue.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/family-oxtongue.png",
+     "text": "One very wide, long, straight-sided blade."
+    },
+    {
+     "id": "ranseur",
+     "label": "Ranseur",
+     "image": "../../../docs/clips/a24-polearms/family-ranseur.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/family-ranseur.png",
+     "text": "A spike with two side blades reaching forward."
+    },
+    {
+     "id": "corseque",
+     "label": "Corseque",
+     "image": "../../../docs/clips/a24-polearms/family-corseque.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/family-corseque.png",
+     "text": "A blade with two bat wings swept back."
+    }
+   ]
+  },
+  {
+   "id": "map-scythe-glaive",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Scythe to glaive",
+   "text": "The farm scythe, its blade turned forward, then fauchard, glaive, naginata, crescent blade.",
+   "why": "The weapon map joins neighbours, so a unit moves weapon to weapon through the shapes between. Each step changes the head's outline seen from above, so they read apart at game size.",
+   "pick": [
+    "scythe",
+    "warscythe",
+    "fauchard"
+   ],
+   "items": [
+    {
+     "id": "scythe",
+     "label": "Farm scythe",
+     "image": "../../../docs/clips/a24-polearms/family-scythe.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/family-scythe.png",
+     "text": "The Granny's: a long crescent out to the side."
+    },
+    {
+     "id": "warscythe",
+     "label": "War scythe",
+     "image": "../../../docs/clips/a24-polearms/family-warscythe.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/family-warscythe.png",
+     "text": "The scythe blade turned to point forward."
+    },
+    {
+     "id": "fauchard",
+     "label": "Fauchard",
+     "image": "../../../docs/clips/a24-polearms/family-fauchard.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/family-fauchard.png",
+     "text": "A sickle's curve on a pole, a thorn behind."
+    },
+    {
+     "id": "glaive",
+     "label": "Glaive",
+     "image": "../../../docs/clips/a24-polearms/family-glaive.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/family-glaive.png",
+     "text": "A single-edged blade, a spur on its back."
+    },
+    {
+     "id": "naginata",
+     "label": "Naginata",
+     "image": "../../../docs/clips/a24-polearms/family-naginata.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/family-naginata.png",
+     "text": "A slender curved blade over a round guard."
+    },
+    {
+     "id": "guandao",
+     "label": "Crescent blade",
+     "image": "../../../docs/clips/a24-polearms/family-guandao.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/family-guandao.png",
+     "text": "A broad curved blade, a notched back, a curl."
+    }
+   ]
+  },
+  {
+   "id": "grades-spear",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Spear grades",
+   "text": "Spear, rough to master: each step changes the shape.",
+   "why": "Rough is lashed on with cord on a knobbly stick, crude a thick plain socket and a blunt head, plain the true head and a collar, fine adds iron strips down the shaft and a butt cap, master a new head outline and a stone in a flared collar.",
+   "pick": [
+    "spear-3",
+    "spear-4"
+   ],
+   "items": [
+    {
+     "id": "spear-0",
+     "label": "Spear: rough",
+     "image": "../../../docs/clips/a24-polearms/grade-spear-0.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-spear-0.png",
+     "text": "Rough spear (flint head, birch shaft)"
+    },
+    {
+     "id": "spear-1",
+     "label": "Spear: crude",
+     "image": "../../../docs/clips/a24-polearms/grade-spear-1.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-spear-1.png",
+     "text": "Crude spear (iron head, ash shaft)"
+    },
+    {
+     "id": "spear-2",
+     "label": "Spear: plain",
+     "image": "../../../docs/clips/a24-polearms/grade-spear-2.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-spear-2.png",
+     "text": "Plain spear (iron head, ash shaft)"
+    },
+    {
+     "id": "spear-3",
+     "label": "Spear: fine",
+     "image": "../../../docs/clips/a24-polearms/grade-spear-3.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-spear-3.png",
+     "text": "Fine spear (steel head, ash shaft)"
+    },
+    {
+     "id": "spear-4",
+     "label": "Spear: master",
+     "image": "../../../docs/clips/a24-polearms/grade-spear-4.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-spear-4.png",
+     "text": "Master spear (steel head, ash shaft)"
+    }
+   ]
+  },
+  {
+   "id": "grades-javelin",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Javelin grades",
+   "text": "Javelin, rough to master: each step changes the shape.",
+   "why": "Rough is lashed on with cord on a knobbly stick, crude a thick plain socket and a blunt head, plain the true head and a collar, fine adds iron strips down the shaft and a butt cap, master a new head outline and a stone in a flared collar.",
+   "pick": [
+    "javelin-3",
+    "javelin-4"
+   ],
+   "items": [
+    {
+     "id": "javelin-0",
+     "label": "Javelin: rough",
+     "image": "../../../docs/clips/a24-polearms/grade-javelin-0.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-javelin-0.png",
+     "text": "Rough javelin (flint head, birch shaft)"
+    },
+    {
+     "id": "javelin-1",
+     "label": "Javelin: crude",
+     "image": "../../../docs/clips/a24-polearms/grade-javelin-1.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-javelin-1.png",
+     "text": "Crude javelin (iron head, ash shaft)"
+    },
+    {
+     "id": "javelin-2",
+     "label": "Javelin: plain",
+     "image": "../../../docs/clips/a24-polearms/grade-javelin-2.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-javelin-2.png",
+     "text": "Plain javelin (iron head, ash shaft)"
+    },
+    {
+     "id": "javelin-3",
+     "label": "Javelin: fine",
+     "image": "../../../docs/clips/a24-polearms/grade-javelin-3.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-javelin-3.png",
+     "text": "Fine javelin (steel head, ash shaft)"
+    },
+    {
+     "id": "javelin-4",
+     "label": "Javelin: master",
+     "image": "../../../docs/clips/a24-polearms/grade-javelin-4.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-javelin-4.png",
+     "text": "Master javelin (steel head, ash shaft)"
+    }
+   ]
+  },
+  {
+   "id": "grades-winged",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Winged spear grades",
+   "text": "Winged spear, crude to master: each step changes the shape.",
+   "why": "Rough is lashed on with cord on a knobbly stick, crude a thick plain socket and a blunt head, plain the true head and a collar, fine adds iron strips down the shaft and a butt cap, master a new head outline and a stone in a flared collar.",
+   "pick": [
+    "winged-3",
+    "winged-4"
+   ],
+   "items": [
+    {
+     "id": "winged-1",
+     "label": "Winged spear: crude",
+     "image": "../../../docs/clips/a24-polearms/grade-winged-1.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-winged-1.png",
+     "text": "Crude winged spear (iron head, ash shaft)"
+    },
+    {
+     "id": "winged-2",
+     "label": "Winged spear: plain",
+     "image": "../../../docs/clips/a24-polearms/grade-winged-2.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-winged-2.png",
+     "text": "Plain winged spear (iron head, ash shaft)"
+    },
+    {
+     "id": "winged-3",
+     "label": "Winged spear: fine",
+     "image": "../../../docs/clips/a24-polearms/grade-winged-3.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-winged-3.png",
+     "text": "Fine winged spear (steel head, ash shaft)"
+    },
+    {
+     "id": "winged-4",
+     "label": "Winged spear: master",
+     "image": "../../../docs/clips/a24-polearms/grade-winged-4.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-winged-4.png",
+     "text": "Master winged spear (steel head, ash shaft)"
+    }
+   ]
+  },
+  {
+   "id": "grades-pike",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Pike grades",
+   "text": "Pike, crude to master: each step changes the shape.",
+   "why": "Rough is lashed on with cord on a knobbly stick, crude a thick plain socket and a blunt head, plain the true head and a collar, fine adds iron strips down the shaft and a butt cap, master a new head outline and a stone in a flared collar.",
+   "pick": [
+    "pike-3",
+    "pike-4"
+   ],
+   "items": [
+    {
+     "id": "pike-1",
+     "label": "Pike: crude",
+     "image": "../../../docs/clips/a24-polearms/grade-pike-1.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-pike-1.png",
+     "text": "Crude pike (iron head, ash shaft)"
+    },
+    {
+     "id": "pike-2",
+     "label": "Pike: plain",
+     "image": "../../../docs/clips/a24-polearms/grade-pike-2.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-pike-2.png",
+     "text": "Plain pike (iron head, ash shaft)"
+    },
+    {
+     "id": "pike-3",
+     "label": "Pike: fine",
+     "image": "../../../docs/clips/a24-polearms/grade-pike-3.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-pike-3.png",
+     "text": "Fine pike (steel head, ash shaft)"
+    },
+    {
+     "id": "pike-4",
+     "label": "Pike: master",
+     "image": "../../../docs/clips/a24-polearms/grade-pike-4.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-pike-4.png",
+     "text": "Master pike (steel head, ash shaft)"
+    }
+   ]
+  },
+  {
+   "id": "grades-partisan",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Partisan grades",
+   "text": "Partisan, plain to master: each step changes the shape.",
+   "why": "Rough is lashed on with cord on a knobbly stick, crude a thick plain socket and a blunt head, plain the true head and a collar, fine adds iron strips down the shaft and a butt cap, master a new head outline and a stone in a flared collar.",
+   "pick": [
+    "partisan-3",
+    "partisan-4"
+   ],
+   "items": [
+    {
+     "id": "partisan-2",
+     "label": "Partisan: plain",
+     "image": "../../../docs/clips/a24-polearms/grade-partisan-2.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-partisan-2.png",
+     "text": "Plain partisan (iron head, ash shaft)"
+    },
+    {
+     "id": "partisan-3",
+     "label": "Partisan: fine",
+     "image": "../../../docs/clips/a24-polearms/grade-partisan-3.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-partisan-3.png",
+     "text": "Fine partisan (steel head, ash shaft)"
+    },
+    {
+     "id": "partisan-4",
+     "label": "Partisan: master",
+     "image": "../../../docs/clips/a24-polearms/grade-partisan-4.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-partisan-4.png",
+     "text": "Master partisan (steel head, ash shaft)"
+    }
+   ]
+  },
+  {
+   "id": "grades-lance",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Lance grades",
+   "text": "Lance, crude to master: each step changes the shape.",
+   "why": "Rough is lashed on with cord on a knobbly stick, crude a thick plain socket and a blunt head, plain the true head and a collar, fine adds iron strips down the shaft and a butt cap, master a new head outline and a stone in a flared collar.",
+   "pick": [
+    "lance-3",
+    "lance-4"
+   ],
+   "items": [
+    {
+     "id": "lance-1",
+     "label": "Lance: crude",
+     "image": "../../../docs/clips/a24-polearms/grade-lance-1.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-lance-1.png",
+     "text": "Crude lance (iron head, ash shaft)"
+    },
+    {
+     "id": "lance-2",
+     "label": "Lance: plain",
+     "image": "../../../docs/clips/a24-polearms/grade-lance-2.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-lance-2.png",
+     "text": "Plain lance (iron head, ash shaft)"
+    },
+    {
+     "id": "lance-3",
+     "label": "Lance: fine",
+     "image": "../../../docs/clips/a24-polearms/grade-lance-3.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-lance-3.png",
+     "text": "Fine lance (steel head, ash shaft)"
+    },
+    {
+     "id": "lance-4",
+     "label": "Lance: master",
+     "image": "../../../docs/clips/a24-polearms/grade-lance-4.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-lance-4.png",
+     "text": "Master lance (steel head, ash shaft)"
+    }
+   ]
+  },
+  {
+   "id": "grades-gig",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Fishing spear grades",
+   "text": "Fishing spear, rough to fine: each step changes the shape.",
+   "why": "Rough is lashed on with cord on a knobbly stick, crude a thick plain socket and a blunt head, plain the true head and a collar, fine adds iron strips down the shaft and a butt cap, master a new head outline and a stone in a flared collar.",
+   "pick": [
+    "gig-2",
+    "gig-3"
+   ],
+   "items": [
+    {
+     "id": "gig-0",
+     "label": "Fishing spear: rough",
+     "image": "../../../docs/clips/a24-polearms/grade-gig-0.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-gig-0.png",
+     "text": "Rough fishing spear (flint head, birch shaft)"
+    },
+    {
+     "id": "gig-1",
+     "label": "Fishing spear: crude",
+     "image": "../../../docs/clips/a24-polearms/grade-gig-1.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-gig-1.png",
+     "text": "Crude fishing spear (iron head, ash shaft)"
+    },
+    {
+     "id": "gig-2",
+     "label": "Fishing spear: plain",
+     "image": "../../../docs/clips/a24-polearms/grade-gig-2.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-gig-2.png",
+     "text": "Plain fishing spear (iron head, ash shaft)"
+    },
+    {
+     "id": "gig-3",
+     "label": "Fishing spear: fine",
+     "image": "../../../docs/clips/a24-polearms/grade-gig-3.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-gig-3.png",
+     "text": "Fine fishing spear (steel head, ash shaft)"
+    }
+   ]
+  },
+  {
+   "id": "grades-pitchfork",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Pitchfork grades",
+   "text": "Pitchfork, crude to fine: each step changes the shape.",
+   "why": "Rough is lashed on with cord on a knobbly stick, crude a thick plain socket and a blunt head, plain the true head and a collar, fine adds iron strips down the shaft and a butt cap, master a new head outline and a stone in a flared collar.",
+   "pick": [
+    "pitchfork-2",
+    "pitchfork-3"
+   ],
+   "items": [
+    {
+     "id": "pitchfork-1",
+     "label": "Pitchfork: crude",
+     "image": "../../../docs/clips/a24-polearms/grade-pitchfork-1.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-pitchfork-1.png",
+     "text": "Crude pitchfork (iron head, ash shaft)"
+    },
+    {
+     "id": "pitchfork-2",
+     "label": "Pitchfork: plain",
+     "image": "../../../docs/clips/a24-polearms/grade-pitchfork-2.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-pitchfork-2.png",
+     "text": "Plain pitchfork (iron head, ash shaft)"
+    },
+    {
+     "id": "pitchfork-3",
+     "label": "Pitchfork: fine",
+     "image": "../../../docs/clips/a24-polearms/grade-pitchfork-3.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-pitchfork-3.png",
+     "text": "Fine pitchfork (steel head, ash shaft)"
+    }
+   ]
+  },
+  {
+   "id": "grades-trident",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Trident grades",
+   "text": "Trident, rough to master: each step changes the shape.",
+   "why": "Rough is lashed on with cord on a knobbly stick, crude a thick plain socket and a blunt head, plain the true head and a collar, fine adds iron strips down the shaft and a butt cap, master a new head outline and a stone in a flared collar.",
+   "pick": [
+    "trident-3",
+    "trident-4"
+   ],
+   "items": [
+    {
+     "id": "trident-0",
+     "label": "Trident: rough",
+     "image": "../../../docs/clips/a24-polearms/grade-trident-0.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-trident-0.png",
+     "text": "Rough trident (flint head, birch shaft)"
+    },
+    {
+     "id": "trident-1",
+     "label": "Trident: crude",
+     "image": "../../../docs/clips/a24-polearms/grade-trident-1.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-trident-1.png",
+     "text": "Crude trident (iron head, ash shaft)"
+    },
+    {
+     "id": "trident-2",
+     "label": "Trident: plain",
+     "image": "../../../docs/clips/a24-polearms/grade-trident-2.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-trident-2.png",
+     "text": "Plain trident (iron head, ash shaft)"
+    },
+    {
+     "id": "trident-3",
+     "label": "Trident: fine",
+     "image": "../../../docs/clips/a24-polearms/grade-trident-3.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-trident-3.png",
+     "text": "Fine trident (steel head, ash shaft)"
+    },
+    {
+     "id": "trident-4",
+     "label": "Trident: master",
+     "image": "../../../docs/clips/a24-polearms/grade-trident-4.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-trident-4.png",
+     "text": "Master trident (steel head, ash shaft)"
+    }
+   ]
+  },
+  {
+   "id": "grades-harpoon",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Harpoon grades",
+   "text": "Harpoon, rough to master: each step changes the shape.",
+   "why": "Rough is lashed on with cord on a knobbly stick, crude a thick plain socket and a blunt head, plain the true head and a collar, fine adds iron strips down the shaft and a butt cap, master a new head outline and a stone in a flared collar.",
+   "pick": [
+    "harpoon-3",
+    "harpoon-4"
+   ],
+   "items": [
+    {
+     "id": "harpoon-0",
+     "label": "Harpoon: rough",
+     "image": "../../../docs/clips/a24-polearms/grade-harpoon-0.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-harpoon-0.png",
+     "text": "Rough harpoon (bone head, birch shaft)"
+    },
+    {
+     "id": "harpoon-1",
+     "label": "Harpoon: crude",
+     "image": "../../../docs/clips/a24-polearms/grade-harpoon-1.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-harpoon-1.png",
+     "text": "Crude harpoon (iron head, ash shaft)"
+    },
+    {
+     "id": "harpoon-2",
+     "label": "Harpoon: plain",
+     "image": "../../../docs/clips/a24-polearms/grade-harpoon-2.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-harpoon-2.png",
+     "text": "Plain harpoon (iron head, ash shaft)"
+    },
+    {
+     "id": "harpoon-3",
+     "label": "Harpoon: fine",
+     "image": "../../../docs/clips/a24-polearms/grade-harpoon-3.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-harpoon-3.png",
+     "text": "Fine harpoon (steel head, ash shaft)"
+    },
+    {
+     "id": "harpoon-4",
+     "label": "Harpoon: master",
+     "image": "../../../docs/clips/a24-polearms/grade-harpoon-4.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-harpoon-4.png",
+     "text": "Master harpoon (steel head, ash shaft)"
+    }
+   ]
+  },
+  {
+   "id": "grades-bill",
+   "kind": "board",
+   "rarity": "common",
+   "title": "War bill grades",
+   "text": "War bill, plain to master: each step changes the shape.",
+   "why": "Rough is lashed on with cord on a knobbly stick, crude a thick plain socket and a blunt head, plain the true head and a collar, fine adds iron strips down the shaft and a butt cap, master a new head outline and a stone in a flared collar.",
+   "pick": [
+    "bill-3",
+    "bill-4"
+   ],
+   "items": [
+    {
+     "id": "bill-2",
+     "label": "War bill: plain",
+     "image": "../../../docs/clips/a24-polearms/grade-bill-2.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-bill-2.png",
+     "text": "Plain war bill (iron head, ash shaft)"
+    },
+    {
+     "id": "bill-3",
+     "label": "War bill: fine",
+     "image": "../../../docs/clips/a24-polearms/grade-bill-3.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-bill-3.png",
+     "text": "Fine war bill (steel head, ash shaft)"
+    },
+    {
+     "id": "bill-4",
+     "label": "War bill: master",
+     "image": "../../../docs/clips/a24-polearms/grade-bill-4.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-bill-4.png",
+     "text": "Master war bill (steel head, ash shaft)"
+    }
+   ]
+  },
+  {
+   "id": "grades-halberd",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Halberd grades",
+   "text": "Halberd, crude to master: each step changes the shape.",
+   "why": "Rough is lashed on with cord on a knobbly stick, crude a thick plain socket and a blunt head, plain the true head and a collar, fine adds iron strips down the shaft and a butt cap, master a new head outline and a stone in a flared collar.",
+   "pick": [
+    "halberd-3",
+    "halberd-4"
+   ],
+   "items": [
+    {
+     "id": "halberd-1",
+     "label": "Halberd: crude",
+     "image": "../../../docs/clips/a24-polearms/grade-halberd-1.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-halberd-1.png",
+     "text": "Crude halberd (iron head, ash shaft)"
+    },
+    {
+     "id": "halberd-2",
+     "label": "Halberd: plain",
+     "image": "../../../docs/clips/a24-polearms/grade-halberd-2.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-halberd-2.png",
+     "text": "Plain halberd (iron head, ash shaft)"
+    },
+    {
+     "id": "halberd-3",
+     "label": "Halberd: fine",
+     "image": "../../../docs/clips/a24-polearms/grade-halberd-3.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-halberd-3.png",
+     "text": "Fine halberd (steel head, ash shaft)"
+    },
+    {
+     "id": "halberd-4",
+     "label": "Halberd: master",
+     "image": "../../../docs/clips/a24-polearms/grade-halberd-4.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-halberd-4.png",
+     "text": "Master halberd (steel head, ash shaft)"
+    }
+   ]
+  },
+  {
+   "id": "grades-glaive",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Glaive grades",
+   "text": "Glaive, crude to master: each step changes the shape.",
+   "why": "Rough is lashed on with cord on a knobbly stick, crude a thick plain socket and a blunt head, plain the true head and a collar, fine adds iron strips down the shaft and a butt cap, master a new head outline and a stone in a flared collar.",
+   "pick": [
+    "glaive-3",
+    "glaive-4"
+   ],
+   "items": [
+    {
+     "id": "glaive-1",
+     "label": "Glaive: crude",
+     "image": "../../../docs/clips/a24-polearms/grade-glaive-1.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-glaive-1.png",
+     "text": "Crude glaive (iron head, ash shaft)"
+    },
+    {
+     "id": "glaive-2",
+     "label": "Glaive: plain",
+     "image": "../../../docs/clips/a24-polearms/grade-glaive-2.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-glaive-2.png",
+     "text": "Plain glaive (iron head, ash shaft)"
+    },
+    {
+     "id": "glaive-3",
+     "label": "Glaive: fine",
+     "image": "../../../docs/clips/a24-polearms/grade-glaive-3.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-glaive-3.png",
+     "text": "Fine glaive (steel head, ash shaft)"
+    },
+    {
+     "id": "glaive-4",
+     "label": "Glaive: master",
+     "image": "../../../docs/clips/a24-polearms/grade-glaive-4.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-glaive-4.png",
+     "text": "Master glaive (steel head, ash shaft)"
+    }
+   ]
+  },
+  {
+   "id": "grades-naginata",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Naginata grades",
+   "text": "Naginata, plain to master: each step changes the shape.",
+   "why": "Rough is lashed on with cord on a knobbly stick, crude a thick plain socket and a blunt head, plain the true head and a collar, fine adds iron strips down the shaft and a butt cap, master a new head outline and a stone in a flared collar.",
+   "pick": [
+    "naginata-3",
+    "naginata-4"
+   ],
+   "items": [
+    {
+     "id": "naginata-2",
+     "label": "Naginata: plain",
+     "image": "../../../docs/clips/a24-polearms/grade-naginata-2.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-naginata-2.png",
+     "text": "Plain naginata (iron head, black lacquer shaft)"
+    },
+    {
+     "id": "naginata-3",
+     "label": "Naginata: fine",
+     "image": "../../../docs/clips/a24-polearms/grade-naginata-3.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-naginata-3.png",
+     "text": "Fine naginata (steel head, black lacquer shaft)"
+    },
+    {
+     "id": "naginata-4",
+     "label": "Naginata: master",
+     "image": "../../../docs/clips/a24-polearms/grade-naginata-4.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-naginata-4.png",
+     "text": "Master naginata (steel head, black lacquer shaft)"
+    }
+   ]
+  },
+  {
+   "id": "grades-warscythe",
+   "kind": "board",
+   "rarity": "common",
+   "title": "War scythe grades",
+   "text": "War scythe, crude to fine: each step changes the shape.",
+   "why": "Rough is lashed on with cord on a knobbly stick, crude a thick plain socket and a blunt head, plain the true head and a collar, fine adds iron strips down the shaft and a butt cap, master a new head outline and a stone in a flared collar.",
+   "pick": [
+    "warscythe-2",
+    "warscythe-3"
+   ],
+   "items": [
+    {
+     "id": "warscythe-1",
+     "label": "War scythe: crude",
+     "image": "../../../docs/clips/a24-polearms/grade-warscythe-1.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-warscythe-1.png",
+     "text": "Crude war scythe (iron head, ash shaft)"
+    },
+    {
+     "id": "warscythe-2",
+     "label": "War scythe: plain",
+     "image": "../../../docs/clips/a24-polearms/grade-warscythe-2.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-warscythe-2.png",
+     "text": "Plain war scythe (iron head, ash shaft)"
+    },
+    {
+     "id": "warscythe-3",
+     "label": "War scythe: fine",
+     "image": "../../../docs/clips/a24-polearms/grade-warscythe-3.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-warscythe-3.png",
+     "text": "Fine war scythe (steel head, ash shaft)"
+    }
+   ]
+  },
+  {
+   "id": "grades-boar",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Boar spear grades",
+   "text": "Boar spear, crude to fine: each step changes the shape.",
+   "why": "Rough is lashed on with cord on a knobbly stick, crude a thick plain socket and a blunt head, plain the true head and a collar, fine adds iron strips down the shaft and a butt cap, master a new head outline and a stone in a flared collar.",
+   "pick": [
+    "boar-2",
+    "boar-3"
+   ],
+   "items": [
+    {
+     "id": "boar-1",
+     "label": "Boar spear: crude",
+     "image": "../../../docs/clips/a24-polearms/grade-boar-1.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-boar-1.png",
+     "text": "Crude boar spear (iron head, ash shaft)"
+    },
+    {
+     "id": "boar-2",
+     "label": "Boar spear: plain",
+     "image": "../../../docs/clips/a24-polearms/grade-boar-2.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-boar-2.png",
+     "text": "Plain boar spear (iron head, ash shaft)"
+    },
+    {
+     "id": "boar-3",
+     "label": "Boar spear: fine",
+     "image": "../../../docs/clips/a24-polearms/grade-boar-3.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/grade-boar-3.png",
+     "text": "Fine boar spear (steel head, ash shaft)"
+    }
+   ]
+  },
+  {
+   "id": "condition",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Worn and broken",
+   "text": "Chipped, bent, cracked, mended with cord, snapped head, broken half-shaft.",
+   "why": "Each is a shape: a bite out of the edge, the head turned, a splinter standing out, a cord wrap, a jagged end. Nothing is only made darker.",
+   "pick": [
+    "snapped",
+    "broken",
+    "mended"
+   ],
+   "items": [
+    {
+     "id": "chipped",
+     "label": "Spear: chipped edge",
+     "image": "../../../docs/clips/a24-polearms/condition-chipped.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/condition-chipped.png",
+     "text": "Plain spear (iron head, ash shaft), chipped edge"
+    },
+    {
+     "id": "bent",
+     "label": "Spear: bent head",
+     "image": "../../../docs/clips/a24-polearms/condition-bent.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/condition-bent.png",
+     "text": "Plain spear (iron head, ash shaft), bent head"
+    },
+    {
+     "id": "cracked",
+     "label": "Spear: cracked shaft",
+     "image": "../../../docs/clips/a24-polearms/condition-cracked.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/condition-cracked.png",
+     "text": "Plain spear (iron head, ash shaft), cracked shaft"
+    },
+    {
+     "id": "mended",
+     "label": "Spear: mended shaft",
+     "image": "../../../docs/clips/a24-polearms/condition-mended.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/condition-mended.png",
+     "text": "Plain spear (iron head, ash shaft), mended shaft"
+    },
+    {
+     "id": "snapped",
+     "label": "Spear: snapped head",
+     "image": "../../../docs/clips/a24-polearms/condition-snapped.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/condition-snapped.png",
+     "text": "Plain spear (iron head, ash shaft), snapped head"
+    },
+    {
+     "id": "broken",
+     "label": "Spear: broken half-shaft",
+     "image": "../../../docs/clips/a24-polearms/condition-broken.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/condition-broken.png",
+     "text": "Plain spear (iron head, ash shaft), broken half-shaft"
+    },
+    {
+     "id": "fork-snapped",
+     "label": "Pitchfork: snapped",
+     "image": "../../../docs/clips/a24-polearms/condition-fork-snapped.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/condition-fork-snapped.png",
+     "text": "Plain pitchfork (iron head, ash shaft), snapped head"
+    },
+    {
+     "id": "halberd-chipped",
+     "label": "Halberd: chipped",
+     "image": "../../../docs/clips/a24-polearms/condition-halberd-chipped.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/condition-halberd-chipped.png",
+     "text": "Plain halberd (iron head, ash shaft), chipped edge"
+    },
+    {
+     "id": "trident-bent",
+     "label": "Trident: bent",
+     "image": "../../../docs/clips/a24-polearms/condition-trident-bent.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/condition-trident-bent.png",
+     "text": "Plain trident (iron head, ash shaft), bent head"
+    },
+    {
+     "id": "glaive-broken",
+     "label": "Glaive: broken half-shaft",
+     "image": "../../../docs/clips/a24-polearms/condition-glaive-broken.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/condition-glaive-broken.png",
+     "text": "Plain glaive (iron head, ash shaft), broken half-shaft"
+    }
+   ]
+  },
+  {
+   "id": "deco",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Decoration",
+   "text": "Pennant, banner, tassel, ribbons, feathers, bands, leather grip, engraving, pierced holes, charms.",
+   "why": "The cloth trails back along the shaft as it would when running forward. Engraving is a close-up thing; pierced holes and the cloth read small.",
+   "pick": [
+    "pennant",
+    "tassel",
+    "pierced"
+   ],
+   "items": [
+    {
+     "id": "pennant",
+     "label": "Pennant",
+     "image": "../../../docs/clips/a24-polearms/deco-pennant.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/deco-pennant.png",
+     "text": "Plain spear (iron head, ash shaft), pennant"
+    },
+    {
+     "id": "banner",
+     "label": "Banner",
+     "image": "../../../docs/clips/a24-polearms/deco-banner.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/deco-banner.png",
+     "text": "Plain spear (iron head, ash shaft), banner"
+    },
+    {
+     "id": "tassel",
+     "label": "Tassel",
+     "image": "../../../docs/clips/a24-polearms/deco-tassel.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/deco-tassel.png",
+     "text": "Plain spear (iron head, ash shaft), tassel"
+    },
+    {
+     "id": "ribbons",
+     "label": "Ribbons",
+     "image": "../../../docs/clips/a24-polearms/deco-ribbons.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/deco-ribbons.png",
+     "text": "Plain spear (iron head, ash shaft), ribbons"
+    },
+    {
+     "id": "feathers",
+     "label": "Feathers",
+     "image": "../../../docs/clips/a24-polearms/deco-feathers.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/deco-feathers.png",
+     "text": "Plain spear (iron head, ash shaft), feathers"
+    },
+    {
+     "id": "bands",
+     "label": "Metal bands",
+     "image": "../../../docs/clips/a24-polearms/deco-bands.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/deco-bands.png",
+     "text": "Plain spear (iron head, ash shaft), metal bands"
+    },
+    {
+     "id": "wrap",
+     "label": "Leather grip",
+     "image": "../../../docs/clips/a24-polearms/deco-wrap.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/deco-wrap.png",
+     "text": "Plain spear (iron head, ash shaft), leather grip"
+    },
+    {
+     "id": "engraved",
+     "label": "Engraved",
+     "image": "../../../docs/clips/a24-polearms/deco-engraved.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/deco-engraved.png",
+     "text": "Plain halberd (iron head, ash shaft), engraved"
+    },
+    {
+     "id": "pierced",
+     "label": "Pierced",
+     "image": "../../../docs/clips/a24-polearms/deco-pierced.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/deco-pierced.png",
+     "text": "Fine halberd (steel head, ash shaft), pierced"
+    },
+    {
+     "id": "charms",
+     "label": "Charms",
+     "image": "../../../docs/clips/a24-polearms/deco-charms.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/deco-charms.png",
+     "text": "Plain spear (iron head, ash shaft), charms"
+    }
+   ]
+  },
+  {
+   "id": "school",
+   "kind": "board",
+   "rarity": "common",
+   "title": "School touches",
+   "text": "The trident with each school as an effect: drips, flames, ice, sparks, light, smoke, poison, a vine.",
+   "why": "You asked for the theme as an effect on the weapon, never a new colour. The head stays steel; the touch comes off its points and edges.",
+   "pick": [
+    "water",
+    "fire",
+    "storm"
+   ],
+   "items": [
+    {
+     "id": "water",
+     "label": "Trident: water touch",
+     "image": "../../../docs/clips/a24-polearms/school-water.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/school-water.png",
+     "text": "Fine trident (steel head, ash shaft), water touch"
+    },
+    {
+     "id": "fire",
+     "label": "Trident: fire touch",
+     "image": "../../../docs/clips/a24-polearms/school-fire.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/school-fire.png",
+     "text": "Fine trident (steel head, ash shaft), fire touch"
+    },
+    {
+     "id": "frost",
+     "label": "Trident: frost touch",
+     "image": "../../../docs/clips/a24-polearms/school-frost.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/school-frost.png",
+     "text": "Fine trident (steel head, ash shaft), frost touch"
+    },
+    {
+     "id": "storm",
+     "label": "Trident: storm touch",
+     "image": "../../../docs/clips/a24-polearms/school-storm.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/school-storm.png",
+     "text": "Fine trident (steel head, ash shaft), storm touch"
+    },
+    {
+     "id": "holy",
+     "label": "Trident: radiant touch",
+     "image": "../../../docs/clips/a24-polearms/school-holy.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/school-holy.png",
+     "text": "Fine trident (steel head, ash shaft), radiant touch"
+    },
+    {
+     "id": "shadow",
+     "label": "Trident: shadow touch",
+     "image": "../../../docs/clips/a24-polearms/school-shadow.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/school-shadow.png",
+     "text": "Fine trident (steel head, ash shaft), shadow touch"
+    },
+    {
+     "id": "poison",
+     "label": "Trident: poison touch",
+     "image": "../../../docs/clips/a24-polearms/school-poison.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/school-poison.png",
+     "text": "Fine trident (steel head, ash shaft), poison touch"
+    },
+    {
+     "id": "nature",
+     "label": "Trident: nature touch",
+     "image": "../../../docs/clips/a24-polearms/school-nature.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/school-nature.png",
+     "text": "Fine trident (steel head, ash shaft), nature touch"
+    }
+   ]
+  },
+  {
+   "id": "material",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Head materials",
+   "text": "Flint, bone, obsidian (lashed on), bronze, iron, steel, gilded.",
+   "why": "Material is its own pick beside the grade. Flint is knapped, bone ridged, obsidian glassy, so close up they differ in more than colour.",
+   "pick": [
+    "flint",
+    "bronze",
+    "obsidian"
+   ],
+   "items": [
+    {
+     "id": "flint",
+     "label": "Spear: flint",
+     "image": "../../../docs/clips/a24-polearms/material-flint.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/material-flint.png",
+     "text": "Rough spear (flint head, birch shaft)"
+    },
+    {
+     "id": "bone",
+     "label": "Spear: bone",
+     "image": "../../../docs/clips/a24-polearms/material-bone.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/material-bone.png",
+     "text": "Rough spear (bone head, birch shaft)"
+    },
+    {
+     "id": "bronze",
+     "label": "Spear: bronze",
+     "image": "../../../docs/clips/a24-polearms/material-bronze.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/material-bronze.png",
+     "text": "Plain spear (bronze head, ash shaft)"
+    },
+    {
+     "id": "iron",
+     "label": "Spear: iron",
+     "image": "../../../docs/clips/a24-polearms/material-iron.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/material-iron.png",
+     "text": "Plain spear (iron head, ash shaft)"
+    },
+    {
+     "id": "steel",
+     "label": "Spear: steel",
+     "image": "../../../docs/clips/a24-polearms/material-steel.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/material-steel.png",
+     "text": "Plain spear (steel head, ash shaft)"
+    },
+    {
+     "id": "gold",
+     "label": "Spear: gilded",
+     "image": "../../../docs/clips/a24-polearms/material-gold.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/material-gold.png",
+     "text": "Plain spear (gilded head, ash shaft)"
+    },
+    {
+     "id": "obsidian",
+     "label": "Spear: obsidian",
+     "image": "../../../docs/clips/a24-polearms/material-obsidian.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/material-obsidian.png",
+     "text": "Rough spear (obsidian head, birch shaft)"
+    }
+   ]
+  },
+  {
+   "id": "shaft",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Shafts",
+   "text": "Ash, dark oak, birch, bamboo with nodes, black lacquer, iron.",
+   "why": "Mostly colour, so these are a colour pick, not a grade. Bamboo has its nodes and birch its bark marks.",
+   "pick": [
+    "bamboo",
+    "black"
+   ],
+   "items": [
+    {
+     "id": "ash",
+     "label": "Shaft: ash",
+     "image": "../../../docs/clips/a24-polearms/shaft-ash.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/shaft-ash.png",
+     "text": "Plain spear (iron head, ash shaft)"
+    },
+    {
+     "id": "oak",
+     "label": "Shaft: dark oak",
+     "image": "../../../docs/clips/a24-polearms/shaft-oak.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/shaft-oak.png",
+     "text": "Plain spear (iron head, dark oak shaft)"
+    },
+    {
+     "id": "birch",
+     "label": "Shaft: birch",
+     "image": "../../../docs/clips/a24-polearms/shaft-birch.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/shaft-birch.png",
+     "text": "Plain spear (iron head, birch shaft)"
+    },
+    {
+     "id": "bamboo",
+     "label": "Shaft: bamboo",
+     "image": "../../../docs/clips/a24-polearms/shaft-bamboo.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/shaft-bamboo.png",
+     "text": "Plain spear (iron head, bamboo shaft)"
+    },
+    {
+     "id": "black",
+     "label": "Shaft: black lacquer",
+     "image": "../../../docs/clips/a24-polearms/shaft-black.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/shaft-black.png",
+     "text": "Plain spear (iron head, black lacquer shaft)"
+    },
+    {
+     "id": "iron",
+     "label": "Shaft: iron",
+     "image": "../../../docs/clips/a24-polearms/shaft-iron.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/shaft-iron.png",
+     "text": "Plain spear (iron head, iron shaft)"
+    }
+   ]
+  },
+  {
+   "id": "mix",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Finished pieces",
+   "text": "Mixes of everything, named as a shop or a drop would: Tide trident, Ember glaive, Storm halberd.",
+   "why": "Any family, grade, material, condition, decoration and school go together. The Tide trident is your example: a barbed trident with the water touch.",
+   "pick": [
+    "tide-trident",
+    "storm-halberd",
+    "old-pitchfork"
+   ],
+   "items": [
+    {
+     "id": "tide-trident",
+     "label": "Tide trident",
+     "image": "../../../docs/clips/a24-polearms/mix-tide-trident.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/mix-tide-trident.png",
+     "text": "Your example: a barbed trident with the water touch. Drips off every point, a run of water down the shaft."
+    },
+    {
+     "id": "ember-glaive",
+     "label": "Ember glaive",
+     "image": "../../../docs/clips/a24-polearms/mix-ember-glaive.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/mix-ember-glaive.png",
+     "text": "Fine glaive (steel head, ash shaft), tassel, fire touch"
+    },
+    {
+     "id": "frost-pike",
+     "label": "Frost pike",
+     "image": "../../../docs/clips/a24-polearms/mix-frost-pike.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/mix-frost-pike.png",
+     "text": "Fine pike (steel head, ash shaft), pennant, frost touch"
+    },
+    {
+     "id": "storm-halberd",
+     "label": "Storm halberd",
+     "image": "../../../docs/clips/a24-polearms/mix-storm-halberd.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/mix-storm-halberd.png",
+     "text": "Fine halberd (steel head, ash shaft), banner, storm touch"
+    },
+    {
+     "id": "holy-partisan",
+     "label": "Radiant partisan",
+     "image": "../../../docs/clips/a24-polearms/mix-holy-partisan.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/mix-holy-partisan.png",
+     "text": "Master partisan (gilded head, ash shaft), tassel, radiant touch"
+    },
+    {
+     "id": "shadow-naginata",
+     "label": "Shadow naginata",
+     "image": "../../../docs/clips/a24-polearms/mix-shadow-naginata.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/mix-shadow-naginata.png",
+     "text": "Fine naginata (steel head, black lacquer shaft), ribbons, shadow touch"
+    },
+    {
+     "id": "venom-harpoon",
+     "label": "Venom harpoon",
+     "image": "../../../docs/clips/a24-polearms/mix-venom-harpoon.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/mix-venom-harpoon.png",
+     "text": "Fine harpoon (steel head, ash shaft), poison touch"
+    },
+    {
+     "id": "thorn-hayfork",
+     "label": "Thorn hayfork",
+     "image": "../../../docs/clips/a24-polearms/mix-thorn-hayfork.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/mix-thorn-hayfork.png",
+     "text": "Crude hayfork (fire-hardened wood head, ash shaft), nature touch"
+    },
+    {
+     "id": "old-pitchfork",
+     "label": "Grandad's pitchfork",
+     "image": "../../../docs/clips/a24-polearms/mix-old-pitchfork.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/mix-old-pitchfork.png",
+     "text": "Plain pitchfork (iron head, ash shaft), mended shaft, leather grip"
+    },
+    {
+     "id": "deserter-spear",
+     "label": "Deserter's spear",
+     "image": "../../../docs/clips/a24-polearms/mix-deserter-spear.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/mix-deserter-spear.png",
+     "text": "Crude spear (iron head, ash shaft), broken half-shaft, charms"
+    },
+    {
+     "id": "tourney-lance",
+     "label": "Tourney lance",
+     "image": "../../../docs/clips/a24-polearms/mix-tourney-lance.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/mix-tourney-lance.png",
+     "text": "Crude lance (iron head, birch shaft), pennant"
+    },
+    {
+     "id": "hunter-javelin",
+     "label": "Hunter's javelin",
+     "image": "../../../docs/clips/a24-polearms/mix-hunter-javelin.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/mix-hunter-javelin.png",
+     "text": "Fine javelin (flint head, ash shaft), feathers"
+    },
+    {
+     "id": "obsidian-spear",
+     "label": "Obsidian spear",
+     "image": "../../../docs/clips/a24-polearms/mix-obsidian-spear.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/mix-obsidian-spear.png",
+     "text": "Fine spear (obsidian head, black lacquer shaft), charms"
+    },
+    {
+     "id": "bamboo-yari",
+     "label": "Bamboo spear",
+     "image": "../../../docs/clips/a24-polearms/mix-bamboo-yari.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/mix-bamboo-yari.png",
+     "text": "Plain spear (iron head, bamboo shaft), tassel"
+    },
+    {
+     "id": "bronze-winged",
+     "label": "Bronze winged spear",
+     "image": "../../../docs/clips/a24-polearms/mix-bronze-winged.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/mix-bronze-winged.png",
+     "text": "Fine winged spear (bronze head, dark oak shaft), ribbons"
+    },
+    {
+     "id": "chipped-bill",
+     "label": "Old war bill",
+     "image": "../../../docs/clips/a24-polearms/mix-chipped-bill.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/mix-chipped-bill.png",
+     "text": "Plain war bill (iron head, dark oak shaft), chipped edge"
+    },
+    {
+     "id": "master-halberd",
+     "label": "Master halberd",
+     "image": "../../../docs/clips/a24-polearms/mix-master-halberd.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/mix-master-halberd.png",
+     "text": "Master halberd (steel head, ash shaft), engraved, tassel"
+    },
+    {
+     "id": "sea-gig",
+     "label": "Reed fishing spear",
+     "image": "../../../docs/clips/a24-polearms/mix-sea-gig.png",
+     "thumb": "../../../docs/clips/a24-polearms/thumbs/mix-sea-gig.png",
+     "text": "Rough fishing spear (flint head, bamboo shaft), water touch"
+    }
+   ]
+  }
+ ]
+}
