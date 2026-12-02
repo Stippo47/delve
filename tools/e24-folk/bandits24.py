@@ -24,7 +24,7 @@ def thug():
     S.shape(SHOULDERS, JERK, decor=hi(56, 92, 18, 6, 0.2)
             + strokes("M 56 80 C 60 100 62 120 60 138", DLEATHER, 9, 0.95) + strokes("M 144 80 C 140 100 138 120 140 138", DLEATHER, 9, 0.95)
             + "".join(f'<path d="{circ(x, 120, 2.6)}" fill="#C9A050"/>' for x in (60, 140)))
-    face(S, sk, ears=False, decor=stubble("#3A2620", 0.32, 118))
+    face(S, sk, ears=False, decor=stubble("#3A2620", 0.2, 120))
     # sideburns and stubble: one shape with the hair at the temples, thinning down the jaw
     for s_ in (-1, 1):
         S.shape(blob([(100 + s_ * 46, 92), (100 + s_ * 49, 112), (100 + s_ * 44, 130), (100 + s_ * 38, 128), (100 + s_ * 40, 110), (100 + s_ * 38, 94)], 0.8),

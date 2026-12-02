@@ -1,0 +1,3 @@
+[{"out":"docs/clips/e24-folk/arena-bandits.png","arena":"wildwood","heroes":["paladin","archer","rogueBandit","berserker"],"liked":["wolf"],
+  "foes":[{"svg":"art/r24/e24-folk/bandit-thug.svg"},{"svg":"art/r24/e24-folk/bandit-archer.svg"},{"svg":"art/r24/e24-folk/bandit-cutthroat.svg"},
+          {"svg":"art/r24/e24-folk/bandit-torch.svg"},{"svg":"art/r24/e24-folk/bandit-brute.svg","vr":26.5},{"svg":"art/r24/e24-folk/bandit-chief.svg","vr":27.5}],"rows":2,"gap":92}]
