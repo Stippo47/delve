@@ -1,4 +1,4 @@
-"""e24-folk: the bandit family. One mark on all of them, the oxblood cloth (a neckerchief, a hood lining, a sash), on
+"""DROPPED (round 24): the designer says the bandits were already redone in round 19 (art/enemies/bandit*.svg); this family is not part of the lane any more. Kept only as a record of the study. e24-folk: the bandit family. One mark on all of them, the oxblood cloth (a neckerchief, a hood lining, a sash), on
 dirty leather and olive; each member a different head shape and weapon so they read apart at game size."""
 from folk24 import *
 

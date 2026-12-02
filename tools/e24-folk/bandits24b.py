@@ -1,4 +1,4 @@
-"""e24-folk: the bandit family, part two (cutthroat, brute, torch)."""
+"""DROPPED (round 24): the designer says the bandits were already redone in round 19 (art/enemies/bandit*.svg); this family is not part of the lane any more. Kept only as a record of the study. e24-folk: the bandit family, part two (cutthroat, brute, torch)."""
 from folk24 import *
 
 
