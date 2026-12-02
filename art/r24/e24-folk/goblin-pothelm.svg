@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">
+<!-- GOBLIN POT-HELM (e24-folk): a dented cooking pot as a helmet, its handle out behind, the ears out under its rim, a long nose, a long spear forward in both fists. -->
+<defs>
+<radialGradient id="gHand" cx="0.38" cy="0.35" r="0.75"><stop offset="0" stop-color="#F8D4B2"/><stop offset="1" stop-color="#DFA57F"/></radialGradient><linearGradient id="gUnder" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A2E2A" stop-opacity="0.5"/><stop offset="0.45" stop-color="#5A2E2A" stop-opacity="0"/></linearGradient><linearGradient id="gFace" x1="0" y1="95" x2="0" y2="153" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#B07560"/><stop offset="0.2" stop-color="#D9A27F"/><stop offset="0.45" stop-color="#F2C7A0"/><stop offset="0.85" stop-color="#F4CBA6"/><stop offset="1" stop-color="#E6B590"/></linearGradient><linearGradient id="gFaceSide" x1="100" y1="0" x2="156" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8A4E36" stop-opacity="0"/><stop offset="1" stop-color="#8A4E36" stop-opacity="0.28"/></linearGradient>
+<linearGradient id="gFace_goblin" x1="0" y1="95" x2="0" y2="153" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5E7426"/><stop offset="0.2" stop-color="#7C9632"/><stop offset="0.45" stop-color="#9AB644"/><stop offset="0.85" stop-color="#A0BC4A"/><stop offset="1" stop-color="#8AA63E"/></linearGradient><radialGradient id="gHand_goblin" cx="0.38" cy="0.35" r="0.75"><stop offset="0" stop-color="#B2CA58"/><stop offset="1" stop-color="#84A038"/></radialGradient>
+<path id="s1" d="M 0 -10 H 0 A 3.5 3.5 0 0 1 3.5 -6.5 V 146.5 A 3.5 3.5 0 0 1 0 150 H 0 A 3.5 3.5 0 0 1 -3.5 146.5 V -6.5 A 3.5 3.5 0 0 1 0 -10 Z"/>
+<linearGradient id="g1" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#A97544"/><stop offset="1" stop-color="#865B33"/></linearGradient>
+<linearGradient id="g2" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#47301A" stop-opacity="0"/><stop offset="1" stop-color="#47301A" stop-opacity="0.42"/></linearGradient>
+<path id="s2" d="M -3 118 H 3 A 2 2 0 0 1 5 120 V 124 A 2 2 0 0 1 3 126 H -3 A 2 2 0 0 1 -5 124 V 120 A 2 2 0 0 1 -3 118 Z"/>
+<linearGradient id="g3" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#75512E"/><stop offset="1" stop-color="#5D4023"/></linearGradient>
+<linearGradient id="g4" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#312111" stop-opacity="0"/><stop offset="1" stop-color="#312111" stop-opacity="0.42"/></linearGradient>
+<path id="s3" d="M 0 126 C 1.9 126 7.3 133.2 8 136 C 8.7 138.8 6.9 146.7 6 150 C 5.1 153.3 1.4 164 0 164 C -1.4 164 -5.1 153.3 -6 150 C -6.9 146.7 -8.7 138.8 -8 136 C -7.3 133.2 -1.9 126 0 126 Z"/>
+<linearGradient id="g5" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#C2B8AB"/><stop offset="1" stop-color="#A1917C"/></linearGradient>
+<linearGradient id="g6" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#584D3E" stop-opacity="0"/><stop offset="1" stop-color="#584D3E" stop-opacity="0.42"/></linearGradient>
+<clipPath id="c3"><use href="#s3" transform="translate(132 60) rotate(-4)"/></clipPath>
+<path id="s4" d="M -1 41 H 1 A 8 8 0 0 1 9 49 V 55 A 8 8 0 0 1 1 63 H -1 A 8 8 0 0 1 -9 55 V 49 A 8 8 0 0 1 -1 41 Z"/>
+<clipPath id="u4"><use href="#s1" transform="translate(132 60) rotate(-4)"/><use href="#s2" transform="translate(132 60) rotate(-4)"/><use href="#s3" transform="translate(132 60) rotate(-4)"/></clipPath>
+<path id="s5" d="M -1 81 H 1 A 8 8 0 0 1 9 89 V 95 A 8 8 0 0 1 1 103 H -1 A 8 8 0 0 1 -9 95 V 89 A 8 8 0 0 1 -1 81 Z"/>
+<clipPath id="u5"><use href="#s1" transform="translate(132 60) rotate(-4)"/><use href="#s2" transform="translate(132 60) rotate(-4)"/><use href="#s3" transform="translate(132 60) rotate(-4)"/><use href="#s4" transform="translate(132 60) rotate(-4)"/></clipPath>
+<path id="s6" d="M 26 108 C 26 82 54 76 100 76 C 146 76 174 82 174 108 C 174 134 146 140 100 140 C 54 140 26 134 26 108 Z"/>
+<clipPath id="u6"><use href="#s1" transform="translate(132 60) rotate(-4)"/><use href="#s2" transform="translate(132 60) rotate(-4)"/><use href="#s3" transform="translate(132 60) rotate(-4)"/><use href="#s4" transform="translate(132 60) rotate(-4)"/><use href="#s5" transform="translate(132 60) rotate(-4)"/></clipPath>
+<linearGradient id="g7" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#797558"/><stop offset="1" stop-color="#5F5C44"/></linearGradient>
+<linearGradient id="g8" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#323023" stop-opacity="0"/><stop offset="1" stop-color="#323023" stop-opacity="0.42"/></linearGradient>
+<clipPath id="c6"><use href="#s6"/></clipPath>
+<path id="s7" d="M 59.2 98.1 C 55.6 95.3 41.5 99 32.7 99.1 C 23.8 99.2 5.2 98.2 0.2 98.5 C -4.7 98.9 -4.9 99.7 -0.2 101.5 C 4.4 103.3 22.6 108 31.1 110.5 C 39.7 113 52.6 119.8 56.8 117.9 C 61 116.1 62.8 100.9 59.2 98.1 Z"/>
+<linearGradient id="g9" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#A5BF54"/><stop offset="1" stop-color="#869F38"/></linearGradient>
+<linearGradient id="g10" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#47541C" stop-opacity="0"/><stop offset="1" stop-color="#47541C" stop-opacity="0.42"/></linearGradient>
+<clipPath id="c7"><use href="#s7"/></clipPath>
+<path id="s8" d="M 143.2 117.9 C 147.4 119.8 160.3 113 168.9 110.5 C 177.4 108 195.6 103.3 200.2 101.5 C 204.9 99.7 204.7 98.9 199.8 98.5 C 194.8 98.2 176.2 99.2 167.3 99.1 C 158.5 99 144.4 95.3 140.8 98.1 C 137.2 100.9 139 116.1 143.2 117.9 Z"/>
+<clipPath id="c8"><use href="#s8"/></clipPath>
+<path id="s9" d="M 100 47.8 C 129.6 47.8 147.8 68.7 147.8 98.3 C 147.8 122.6 136.5 140 120.9 147.8 C 113.9 151.3 107 153.1 100 153.1 C 93 153.1 86.1 151.3 79.1 147.8 C 63.5 140 52.1 122.6 52.1 98.3 C 52.1 68.7 70.4 47.8 100 47.8 Z"/>
+<clipPath id="u9"><use href="#s1" transform="translate(132 60) rotate(-4)"/><use href="#s2" transform="translate(132 60) rotate(-4)"/><use href="#s3" transform="translate(132 60) rotate(-4)"/><use href="#s4" transform="translate(132 60) rotate(-4)"/><use href="#s5" transform="translate(132 60) rotate(-4)"/><use href="#s6"/><use href="#s7"/><use href="#s8"/></clipPath>
+<clipPath id="c9"><use href="#s9"/></clipPath>
+<path id="s10" d="M 89 104 C 86.2 106.1 91.1 113.8 92 118 C 92.9 122.2 93.1 129.9 95 132 C 97 134.1 103 134.1 105 132 C 106.9 129.9 107.1 122.2 108 118 C 108.9 113.8 113.8 106.1 111 104 C 108.2 101.9 91.8 101.9 89 104 Z"/>
+<clipPath id="u10"><use href="#s1" transform="translate(132 60) rotate(-4)"/><use href="#s2" transform="translate(132 60) rotate(-4)"/><use href="#s3" transform="translate(132 60) rotate(-4)"/><use href="#s4" transform="translate(132 60) rotate(-4)"/><use href="#s5" transform="translate(132 60) rotate(-4)"/><use href="#s6"/><use href="#s7"/><use href="#s8"/><use href="#s9"/></clipPath>
+<linearGradient id="g11" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#B0C960"/><stop offset="1" stop-color="#94B038"/></linearGradient>
+<linearGradient id="g12" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4E5E1C" stop-opacity="0"/><stop offset="1" stop-color="#4E5E1C" stop-opacity="0.42"/></linearGradient>
+<clipPath id="c10"><use href="#s10"/></clipPath>
+<path id="s11" d="M 73.3 62.3 C 71.7 59.2 59.4 49.8 54.7 46.4 C 50 43 40.9 37 38.1 36.6 C 35.3 36.2 32.4 41.1 33.9 43.4 C 35.4 45.7 44.9 50.1 49.3 53.6 C 53.6 57.1 63.5 68.6 66.7 69.7 C 69.9 70.9 74.9 65.4 73.3 62.3 Z"/>
+<linearGradient id="g13" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#51545A"/><stop offset="1" stop-color="#3F4147"/></linearGradient>
+<linearGradient id="g14" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#212225" stop-opacity="0"/><stop offset="1" stop-color="#212225" stop-opacity="0.42"/></linearGradient>
+<path id="s12" d="M 46 76 A 54 38 0 1 0 154 76 A 54 38 0 1 0 46 76 Z"/>
+<clipPath id="u12"><use href="#s1" transform="translate(132 60) rotate(-4)"/><use href="#s2" transform="translate(132 60) rotate(-4)"/><use href="#s3" transform="translate(132 60) rotate(-4)"/><use href="#s4" transform="translate(132 60) rotate(-4)"/><use href="#s5" transform="translate(132 60) rotate(-4)"/><use href="#s6"/><use href="#s7"/><use href="#s8"/><use href="#s9"/><use href="#s10"/><use href="#s11"/></clipPath>
+<linearGradient id="g15" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#676A72"/><stop offset="1" stop-color="#51525A"/></linearGradient>
+<linearGradient id="g16" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2A2B2F" stop-opacity="0"/><stop offset="1" stop-color="#2A2B2F" stop-opacity="0.42"/></linearGradient>
+<clipPath id="c12"><use href="#s12"/></clipPath>
+<path id="s13" d="M 46 86 C 60 104 140 104 154 86 L 156 92 C 142 112 58 112 44 92 Z"/>
+<clipPath id="u13"><use href="#s1" transform="translate(132 60) rotate(-4)"/><use href="#s2" transform="translate(132 60) rotate(-4)"/><use href="#s3" transform="translate(132 60) rotate(-4)"/><use href="#s4" transform="translate(132 60) rotate(-4)"/><use href="#s5" transform="translate(132 60) rotate(-4)"/><use href="#s6"/><use href="#s7"/><use href="#s8"/><use href="#s9"/><use href="#s10"/><use href="#s11"/><use href="#s12"/></clipPath>
+</defs>
+<g id="sprite">
+<g id="arm-r" data-pivot="154 108"><!-- the spear, both fists -->
+<use href="#s1" transform="translate(132 60) rotate(-4)" fill="url(#g1)"/><use href="#s1" transform="translate(132 60) rotate(-4)" fill="url(#g2)"/>
+<use href="#s2" transform="translate(132 60) rotate(-4)" fill="url(#g3)"/><use href="#s2" transform="translate(132 60) rotate(-4)" fill="url(#g4)"/>
+<use href="#s3" transform="translate(132 60) rotate(-4)" fill="url(#g5)"/><use href="#s3" transform="translate(132 60) rotate(-4)" fill="url(#g6)"/><g clip-path="url(#c3)"><g transform="translate(132 60) rotate(-4)"><path d="M 0 120 V 170 H 12 V 120 Z" fill="#7E7466"/></g></g>
+<g clip-path="url(#u4)"><use href="#s4" transform="translate(0 3) translate(132 60) rotate(-4)" fill="#2B2230" opacity="0.3"/></g><use href="#s4" transform="translate(132 60) rotate(-4)" fill="url(#gHand_goblin)"/>
+<g clip-path="url(#u5)"><use href="#s5" transform="translate(0 3) translate(132 60) rotate(-4)" fill="#2B2230" opacity="0.3"/></g><use href="#s5" transform="translate(132 60) rotate(-4)" fill="url(#gHand_goblin)"/>
+</g>
+<g id="body">
+<g clip-path="url(#u6)"><use href="#s6" transform="translate(0 4) " fill="#2B2230" opacity="0.3"/></g><use href="#s6" fill="url(#g7)"/><use href="#s6" fill="url(#g8)"/><g clip-path="url(#c6)"><path d="M 38 92 A 18 6 0 1 0 74 92 A 18 6 0 1 0 38 92 Z" fill="#FFFFF4" opacity="0.16"/></g>
+<use href="#s7" fill="url(#g9)"/><use href="#s7" fill="url(#g10)"/><g clip-path="url(#c7)"><path d="M 52 109 L 11.6 101.6" fill="none" stroke="#758B31" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/></g>
+<use href="#s8" fill="url(#g9)"/><use href="#s8" fill="url(#g10)"/><g clip-path="url(#c8)"><path d="M 148 109 L 188.4 101.6" fill="none" stroke="#758B31" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/></g>
+<g clip-path="url(#u9)"><use href="#s9" transform="translate(0 5) " fill="#2B2230" opacity="0.3"/></g><use href="#s9" fill="url(#gFace_goblin)"/><g clip-path="url(#c9)"><rect x="100" y="40" width="56" height="120" fill="url(#gFaceSide)"/></g>
+<g clip-path="url(#u10)"><use href="#s10" transform="translate(0 3) " fill="#2B2230" opacity="0.3"/></g><use href="#s10" fill="url(#g11)"/><use href="#s10" fill="url(#g12)"/><g clip-path="url(#c10)"><path d="M 94.5 113.8 A 2.5 7 0 1 0 99.5 113.8 A 2.5 7 0 1 0 94.5 113.8 Z" fill="#FFFFF4" opacity="0.25"/></g>
+<use href="#s11" fill="url(#g13)"/><use href="#s11" fill="url(#g14)"/>
+<g clip-path="url(#u12)"><use href="#s12" transform="translate(0 5) " fill="#2B2230" opacity="0.3"/></g><use href="#s12" fill="url(#g15)"/><use href="#s12" fill="url(#g16)"/><g clip-path="url(#c12)"><path d="M 62 62 A 18 9 0 1 0 98 62 A 18 9 0 1 0 62 62 Z" fill="#FFFFF4" opacity="0.25" transform="rotate(-20 80 62)"/><path d="M 120 58 C 126 66 126 74 122 80" fill="none" stroke="#3E4046" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/></g>
+<g clip-path="url(#u13)"><use href="#s13" transform="translate(0 2) " fill="#2B2230" opacity="0.3"/></g><use href="#s13" fill="url(#g13)"/><use href="#s13" fill="url(#g14)"/>
+</g>
+<g id="arm-l" data-pivot="46 108"><!-- (both fists are on the spear) -->
+</g>
+</g>
+</svg>

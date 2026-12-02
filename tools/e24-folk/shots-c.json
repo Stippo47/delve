@@ -1,0 +1,122 @@
+[
+ {
+  "out": "docs/clips/e24-folk/arena-greenskins.png",
+  "arena": "wildwood",
+  "heroes": [
+   "paladin",
+   "archer",
+   "berserker",
+   "cleric"
+  ],
+  "liked": [
+   "troll"
+  ],
+  "foes": [
+   {
+    "svg": "art/r24/e24-folk/goblin-cutter.svg",
+    "vr": 16.2
+   },
+   {
+    "svg": "art/r24/e24-folk/goblin-pothelm.svg",
+    "vr": 16.2
+   },
+   {
+    "svg": "art/r24/e24-folk/hobgoblin.svg",
+    "vr": 22.1
+   },
+   {
+    "svg": "art/r24/e24-folk/orc-warrior.svg",
+    "vr": 24.5
+   },
+   {
+    "svg": "art/r24/e24-folk/orc-shaman.svg",
+    "vr": 23.6
+   },
+   {
+    "svg": "art/r24/e24-folk/orc-berserker.svg",
+    "vr": 24.5
+   }
+  ],
+  "rows": 2,
+  "gap": 92
+ },
+ {
+  "out": "docs/clips/e24-folk/arena-outlaws.png",
+  "arena": "crypt",
+  "heroes": [
+   "paladin",
+   "huntress",
+   "rogueBandit",
+   "pirate"
+  ],
+  "liked": [
+   "bandit",
+   "wolf"
+  ],
+  "foes": [
+   {
+    "svg": "art/r24/e24-folk/cult-acolyte.svg",
+    "vr": 21.2
+   },
+   {
+    "svg": "art/r24/e24-folk/cult-hierophant.svg",
+    "vr": 25.5
+   },
+   {
+    "svg": "art/r24/e24-folk/pirate-deckhand.svg",
+    "vr": 21.2
+   },
+   {
+    "svg": "art/r24/e24-folk/sea-raider.svg",
+    "vr": 22.6
+   },
+   {
+    "svg": "art/r24/e24-folk/deserter-knight.svg",
+    "vr": 22.6
+   },
+   {
+    "svg": "art/r24/e24-folk/poacher.svg",
+    "vr": 21.2
+   }
+  ],
+  "rows": 2,
+  "gap": 92
+ },
+ {
+  "out": "docs/clips/e24-folk/arena-beastfolk.png",
+  "arena": "wildwood",
+  "heroes": [
+   "paladin",
+   "archer",
+   "samurai",
+   "druid"
+  ],
+  "liked": [
+   "direWolf"
+  ],
+  "foes": [
+   {
+    "svg": "art/r24/e24-folk/kobold.svg",
+    "vr": 15.2
+   },
+   {
+    "svg": "art/r24/e24-folk/lizardfolk.svg",
+    "vr": 22.6
+   },
+   {
+    "svg": "art/r24/e24-folk/gnoll.svg",
+    "vr": 23.6
+   },
+   {
+    "svg": "art/r24/e24-folk/jackal-guard.svg",
+    "vr": 22.6
+   },
+   {
+    "svg": "art/r24/e24-folk/dwarf-delver.svg",
+    "vr": 21.6
+   }
+  ],
+  "rows": 2,
+  "gap": 92
+ }
+]
