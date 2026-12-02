@@ -1,0 +1,7 @@
+08-wurm wurm-villagers drop 360 640
+09-monk monk-ogre card 360 640
+10-glass glass-cannons hook 360 640
+11-assassins assassins board 360 640
+12-slimes slime-split drop 360 640
+13-bombs bomb-rush card 360 640
+14-necro necro-snowball drop 360 640

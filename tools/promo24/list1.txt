@@ -1,0 +1,7 @@
+01-rats rats-paladin hook 360 640
+02-berserker berserker-ring drop 360 640
+03-haymaker haymaker-bandits board 360 640
+04-werewolves werewolf-pack card 360 640
+05-goblins mob-goblins drop 360 640
+06-dragonborn dragonborn-imps hook 360 640
+07-peasants peasant-revolt board 360 640

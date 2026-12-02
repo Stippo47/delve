@@ -1,0 +1,6 @@
+15-frost frost-shatter hook 360 640
+16-king bone-king drop 360 640
+17-spider momma-spider board 360 640
+18-samurai samurai-waves card 360 640
+19-gladiator gladiator-gauntlet drop 360 640
+20-bard villager-army-bard board 360 640

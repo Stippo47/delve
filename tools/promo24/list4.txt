@@ -1,0 +1,3 @@
+21-wide-titans titans drop 640 360
+22-wide-troll archers-troll board 640 360
+23-wide-tanks tanks-vs-casters drop 640 360

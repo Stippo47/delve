@@ -1,0 +1,3 @@
+06-speed-armour speed-vs-armour hook 360 640
+16-bear bear-digger drop 360 640
+24-farmer-witch farmer-witch card 360 640

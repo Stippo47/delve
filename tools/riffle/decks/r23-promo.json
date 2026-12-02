@@ -1,0 +1,216 @@
+{
+ "title": "Showcase films",
+ "topic": "builds",
+ "stack": "r23-promo",
+ "order": 1,
+ "cards": [
+  {
+   "id": "about",
+   "kind": "report",
+   "rarity": "uncommon",
+   "title": "24 showcase films",
+   "text": "21 tall films for Shorts and Reels, 3 wide for YouTube, from today's game. 26 to 57 seconds each.",
+   "why": "To see how Delve would look posted. Each is a full fight from video mode: an opening, the fight with the camera following it, a slowed close replay of the last blow, then the winner's crown. Films play silent here; the next card has four soundtracks.",
+   "details": "Openings vary so you can compare them: fighters dropping in, a title board, a matchup card, or a teaser of the last moments with a quick rewind.\n\nWhat a first check of every film found:\n- Nothing broken: no bodies through walls or floors, no glitches worth stopping for.\n- The camera fits everyone in, so when a fight spreads across the room the fighters get small (goblins, assassins, bard, bear, glass cannons).\n- The wide films were never designed for: the name bars take most of the height and the room sits small in the middle. Wide would need its own layout.\n- Spider: the winner screen keeps the fight running behind it, so its spider count changes.\n- Gladiator: the red bar fills back up on the winner screen.\n\nDropped: the Bone King and dragonborn fights, which run 90 seconds or more, too long for a short.",
+   "videos": [
+    "../../../docs/clips/promo24/17-spider.mp4"
+   ]
+  },
+  {
+   "id": "sound",
+   "kind": "report",
+   "rarity": "common",
+   "title": "How they sound",
+   "text": "Four of the films' soundtracks: the game's music and sound effects, as a post would have them.",
+   "why": "Riffle plays films silent, so these are separate. Tap one while its film plays to get a feel for it.",
+   "audio": [
+    {
+     "src": "../../../docs/clips/promo24/sound/02-berserker.m4a",
+     "label": "Berserker"
+    },
+    {
+     "src": "../../../docs/clips/promo24/sound/08-wurm.m4a",
+     "label": "Wurm"
+    },
+    {
+     "src": "../../../docs/clips/promo24/sound/16-bear.m4a",
+     "label": "Bear and digger"
+    },
+    {
+     "src": "../../../docs/clips/promo24/sound/21-wide-titans.m4a",
+     "label": "Troll vs yeti"
+    }
+   ]
+  },
+  {
+   "id": "pick",
+   "kind": "board",
+   "rarity": "rare",
+   "title": "Which would you post?",
+   "text": "Tick the ones you'd post. Comment on any to say what's off.",
+   "why": "Shows which fights and openings make good videos, and what to fix first: the camera when a fight spreads out, or a proper wide layout.",
+   "pick": [
+    "01-rats",
+    "08-wurm",
+    "17-spider",
+    "07-peasants",
+    "24-farmer-witch"
+   ],
+   "items": [
+    {
+     "id": "01-rats",
+     "label": "73 rats on a Paladin",
+     "video": "../../../docs/clips/promo24/01-rats.mp4",
+     "text": "Opens on the last moments, rewinds, then the fight."
+    },
+    {
+     "id": "02-berserker",
+     "label": "Berserker in a ring",
+     "video": "../../../docs/clips/promo24/02-berserker.mp4",
+     "text": "One berserker spinning through goblins."
+    },
+    {
+     "id": "03-haymaker",
+     "label": "Haymaker and bandits",
+     "video": "../../../docs/clips/promo24/03-haymaker.mp4",
+     "text": "18 bandits ring him; a quiet middle stretch."
+    },
+    {
+     "id": "04-werewolves",
+     "label": "Werewolf pack",
+     "video": "../../../docs/clips/promo24/04-werewolves.mp4",
+     "text": "The werewolf gets buried under the pile for a while."
+    },
+    {
+     "id": "05-goblins",
+     "label": "The goblin mob",
+     "video": "../../../docs/clips/promo24/05-goblins.mp4",
+     "text": "Spread out across the room; small figures for long."
+    },
+    {
+     "id": "06-speed-armour",
+     "label": "Fast vs armoured",
+     "video": "../../../docs/clips/promo24/06-speed-armour.mp4",
+     "text": "Opens on the last moments. Small fighters mid-fight."
+    },
+    {
+     "id": "07-peasants",
+     "label": "Peasant revolt",
+     "video": "../../../docs/clips/promo24/07-peasants.mp4",
+     "text": "Tight camera on the brute and the villagers."
+    },
+    {
+     "id": "08-wurm",
+     "label": "Wurm and villagers",
+     "video": "../../../docs/clips/promo24/08-wurm.mp4",
+     "text": "The wurm dives under and comes up; busy."
+    },
+    {
+     "id": "09-monk",
+     "label": "Monk and ogres",
+     "video": "../../../docs/clips/promo24/09-monk.mp4",
+     "text": "The ogres win. Readable throughout."
+    },
+    {
+     "id": "10-glass",
+     "label": "Glass cannons",
+     "video": "../../../docs/clips/promo24/10-glass.mp4",
+     "text": "Opens on the last moments. Far away for the first 18 s."
+    },
+    {
+     "id": "11-assassins",
+     "label": "Assassins",
+     "video": "../../../docs/clips/promo24/11-assassins.mp4",
+     "text": "Long, and small dark figures on a brown floor."
+    },
+    {
+     "id": "12-slimes",
+     "label": "Slime split",
+     "video": "../../../docs/clips/promo24/12-slimes.mp4",
+     "text": "The Pyromancer burns them down fast."
+    },
+    {
+     "id": "13-bombs",
+     "label": "Bomb rush",
+     "video": "../../../docs/clips/promo24/13-bombs.mp4",
+     "text": "Short and loud."
+    },
+    {
+     "id": "14-necro",
+     "label": "Necromancer",
+     "video": "../../../docs/clips/promo24/14-necro.mp4",
+     "text": "Few skeletons rise; the Paladin does most of it."
+    },
+    {
+     "id": "15-frost",
+     "label": "Frost and shatter",
+     "video": "../../../docs/clips/promo24/15-frost.mp4",
+     "text": "Opens on the last moments. A pile of bandits at the end."
+    },
+    {
+     "id": "16-bear",
+     "label": "Bear and digger",
+     "video": "../../../docs/clips/promo24/16-bear.mp4",
+     "text": "Two fighters in a big sand room; slow."
+    },
+    {
+     "id": "17-spider",
+     "label": "Momma Spider",
+     "video": "../../../docs/clips/promo24/17-spider.mp4",
+     "text": "Big spiders, webs and vines; busy."
+    },
+    {
+     "id": "18-samurai",
+     "label": "Samurai waves",
+     "video": "../../../docs/clips/promo24/18-samurai.mp4",
+     "text": "Waves only show on the red bar; ends in a duel."
+    },
+    {
+     "id": "19-gladiator",
+     "label": "Gladiator gauntlet",
+     "video": "../../../docs/clips/promo24/19-gladiator.mp4",
+     "text": "One or two foes at a time."
+    },
+    {
+     "id": "20-bard",
+     "label": "Villager army, bard",
+     "video": "../../../docs/clips/promo24/20-bard.mp4",
+     "text": "Far away for most of it."
+    },
+    {
+     "id": "24-farmer-witch",
+     "label": "Farmer vs witch",
+     "video": "../../../docs/clips/promo24/24-farmer-witch.mp4",
+     "text": "He gets turned into a frog."
+    },
+    {
+     "id": "21-wide-titans",
+     "label": "Wide: troll vs yeti",
+     "video": "../../../docs/clips/promo24/21-wide-titans.mp4",
+     "text": "Wide for YouTube. The room sits small in the middle."
+    },
+    {
+     "id": "22-wide-troll",
+     "label": "Wide: archers vs troll",
+     "video": "../../../docs/clips/promo24/22-wide-troll.mp4",
+     "text": "Wide. Small room, big empty sides."
+    },
+    {
+     "id": "23-wide-tanks",
+     "label": "Wide: tanks vs casters",
+     "video": "../../../docs/clips/promo24/23-wide-tanks.mp4",
+     "text": "Wide. A thin column of room; tiny fighters."
+    }
+   ]
+  },
+  {
+   "id": "next",
+   "kind": "question",
+   "rarity": "uncommon",
+   "title": "What to fix first",
+   "text": "Should the camera stay closer when a fight spreads out, even if some fighters go off screen?",
+   "why": "In about half the films the camera pulls back to fit everyone, and the fighters shrink to specks. Closer means bigger, clearer fights, but now and then a fighter at the edge is out of view.",
+   "pick": "Yes: follow the busiest fighting up close, and only pull back for a lone fighter or a boss."
+  }
+ ]
+}
