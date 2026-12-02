@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">
-  <!-- MUSHROOM-BIG (round 24, lane r24-props-wild): a great red toadstool from above with two young ones under its rim. Seen from straight above; drawn at sc 1.2 (1.2 = one cell), collider r 31 room units. Made by tools/r24-props-wild/gen.py. -->
+  <!-- MUSHROOM-BIG (round 24, lane r24-props-wild): a great red toadstool from above with two young ones beside it. Seen from straight above; drawn at sc 1.2 (1.2 = one cell), collider r 22 room units. Made by tools/r24-props-wild/gen.py. -->
   <defs>
     <radialGradient id="r1" cx="0.4" cy="0.3" r="0.7"><stop offset="0" stop-color="#F58252"/><stop offset="0.6" stop-color="#D9523A"/><stop offset="1" stop-color="#A8322C"/></radialGradient>
     <clipPath id="c2"><path d="M193 150 C193 156.4 186.7 165.5 180.9 168.9 C175.1 172.3 163.8 173.5 158.3 170.3 C152.8 167.2 147.9 156.7 147.9 150 C148 143.3 153 133.3 158.5 130.1 C164 126.9 175.4 127.4 181.2 130.7 C186.9 134 193 143.6 193 150 Z"/></clipPath>

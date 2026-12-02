@@ -2,7 +2,7 @@
  "boulder-moss": {
   "theme": "wildwood",
   "sc": 1.2,
-  "r": 33,
+  "r": 24,
   "sh": null,
   "what": "a round boulder under a cushion of moss that grows over its top and spills down the left",
   "flat": false,
@@ -11,18 +11,18 @@
  "stump": {
   "theme": "wildwood",
   "sc": 1.2,
-  "r": 31,
+  "r": 20,
   "sh": null,
-  "what": "a cut tree stump from above: ringed face split by one crack, bark wall, four broad roots gripping the floor",
+  "what": "a cut tree stump from above: ringed face split by one crack, bark wall, five roots of different lengths gripping the floor",
   "flat": false,
   "cells": 1
  },
  "mushroom-big": {
   "theme": "wildwood",
   "sc": 1.2,
-  "r": 31,
+  "r": 22,
   "sh": null,
-  "what": "a great red toadstool from above with two young ones under its rim",
+  "what": "a great red toadstool from above with two young ones beside it",
   "flat": false,
   "cells": 1
  },
@@ -64,7 +64,7 @@
  "tree": {
   "theme": "wildwood",
   "sc": 1.2,
-  "r": 34,
+  "r": 27,
   "sh": null,
   "what": "an oak seen from above: only its crown, kept to one cell, so the crown is the obstacle and never covers a fighter",
   "flat": false,
@@ -73,7 +73,7 @@
  "bramble": {
   "theme": "wildwood",
   "sc": 1.2,
-  "r": 30,
+  "r": 20,
   "sh": null,
   "what": "a thorn bush: a dark tangled mound bristling with pale thorns all round, canes looping over it, a few red berries",
   "flat": false,
@@ -82,7 +82,7 @@
  "boulder-cracked": {
   "theme": "warren",
   "sc": 1.2,
-  "r": 33,
+  "r": 24,
   "sh": null,
   "what": "a big faceted boulder with a forked crack across its top and a chip broken off its side",
   "flat": false,
@@ -90,8 +90,8 @@
  },
  "crystals": {
   "theme": "frost",
-  "sc": 1.2,
-  "r": 32,
+  "sc": 1.45,
+  "r": 20,
   "sh": null,
   "what": "a cluster of ice-blue crystals bursting out of a rock seat, points outward, one great shard and smaller ones",
   "flat": false,
@@ -100,7 +100,7 @@
  "boulder-geode": {
   "theme": "warren",
   "sc": 1.2,
-  "r": 33,
+  "r": 24,
   "sh": null,
   "what": "a grey boulder burst open along its shaded side: a seam of big violet crystals glowing in the split",
   "flat": false,
@@ -109,7 +109,7 @@
  "boulder-snow": {
   "theme": "frost",
   "sc": 1.2,
-  "r": 33,
+  "r": 24,
   "sh": null,
   "what": "a boulder under a thick cap of snow, the drift soft-edged and overhanging, icicles off its shaded lip",
   "flat": false,
@@ -118,7 +118,7 @@
  "ice-chunks": {
   "theme": "frost",
   "sc": 1.2,
-  "r": 33,
+  "r": 20,
   "sh": null,
   "what": "ragged ice blocks heaped like boulders (the designer: \"ice chunks, ragged, not spikes\"): flat lit tops, a crack, frozen bubbles",
   "flat": false,
@@ -127,7 +127,7 @@
  "lava-vent": {
   "theme": "ember",
   "sc": 1.2,
-  "r": 33,
+  "r": 24,
   "sh": null,
   "what": "a squat cone of black rock with a glowing mouth: lava welling in its crater, hot cracks running down its sides",
   "flat": false,
@@ -136,7 +136,7 @@
  "basalt": {
   "theme": "ember",
   "sc": 1.2,
-  "r": 33,
+  "r": 22,
   "sh": null,
   "what": "a knot of basalt columns seen end-on: six-sided tops at different heights, the tallest lit, heat in the seams",
   "flat": false,
@@ -145,7 +145,7 @@
  "cactus": {
   "theme": "dunes",
   "sc": 1.2,
-  "r": 30,
+  "r": 20,
   "sh": null,
   "what": "a clump of barrel cacti from above: ribbed round tops with spine dots, one crowned with a pink flower",
   "flat": false,
@@ -154,7 +154,7 @@
  "beast-skull": {
   "theme": "dunes",
   "sc": 1.2,
-  "r": 34,
+  "r": 18,
   "sh": null,
   "what": "the skull of a huge horned beast, seen from above: broad brow dome, long snout, two horns sweeping back and out",
   "flat": false,
@@ -193,7 +193,7 @@
  "ant-mound": {
   "theme": "dunes",
   "sc": 1.2,
-  "r": 32,
+  "r": 24,
   "sh": null,
   "what": "a termite mound from above: a lumpy clay tower with chimneys, their mouths dark, small tunnel holes in the packed earth",
   "flat": false,
@@ -202,7 +202,7 @@
  "reeds": {
   "theme": "sewers",
   "sc": 1.2,
-  "r": 30,
+  "r": 16,
   "sh": null,
   "what": "a clump of reeds on a mud tussock: blades fanning out and bending over, brown cattail heads standing up among them",
   "flat": false,

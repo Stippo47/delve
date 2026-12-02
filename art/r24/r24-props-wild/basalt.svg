@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">
-  <!-- BASALT (round 24, lane r24-props-wild): a knot of basalt columns seen end-on: six-sided tops at different heights, the tallest lit, heat in the seams. Seen from straight above; drawn at sc 1.2 (1.2 = one cell), collider r 33 room units. Made by tools/r24-props-wild/gen.py. -->
+  <!-- BASALT (round 24, lane r24-props-wild): a knot of basalt columns seen end-on: six-sided tops at different heights, the tallest lit, heat in the seams. Seen from straight above; drawn at sc 1.2 (1.2 = one cell), collider r 22 room units. Made by tools/r24-props-wild/gen.py. -->
   <defs>
     <linearGradient id="g1" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#5A4A4A"/><stop offset="1" stop-color="#2A2026"/></linearGradient>
     <linearGradient id="g2" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#7A6862"/><stop offset="1" stop-color="#4A3C3C"/></linearGradient>

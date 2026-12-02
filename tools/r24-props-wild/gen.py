@@ -45,7 +45,7 @@ MOSS_HI = '#B4D46C'
 
 
 # ------------------------------------------------------------------------------------------------ the Wildwood
-@piece('boulder-moss', 'wildwood', r=33, what='a round boulder under a cushion of moss that grows over its top and spills down the left')
+@piece('boulder-moss', 'wildwood', r=24, what='a round boulder under a cushion of moss that grows over its top and spills down the left')
 def boulder_moss(S):
     body = smooth([(30, 98), (40, 66), (64, 42), (100, 30), (138, 36), (164, 60), (176, 96), (170, 132), (148, 160), (112, 174), (76, 168), (46, 150), (32, 124)])
     top = smooth([(70, 96), (74, 70), (96, 54), (126, 56), (146, 74), (146, 98), (128, 114), (98, 116), (78, 110)])
@@ -93,7 +93,7 @@ def root_outline(cx, cy, base, roots):
     return pts
 
 
-@piece('stump', 'wildwood', r=31, what='a cut tree stump from above: ringed face split by one crack, bark wall, four broad roots gripping the floor')
+@piece('stump', 'wildwood', r=20, what='a cut tree stump from above: ringed face split by one crack, bark wall, five roots of different lengths gripping the floor')
 def stump(S):
     cx, cy = 100, 98
     roots = [(18, 30, 13), (96, 14, 15), (158, 26, 12), (222, 16, 14), (292, 24, 12)]
@@ -139,7 +139,7 @@ def cap(S, cx, cy, R, wob, sp, stops=CAP, rot=0.0, hi=True):
     return S.form(d, S.rg(stops, cx=0.36, cy=0.32, r=0.72), shade=(R * 0.2, R * 0.24, 0.2), shade_col='#5A1A24', inner=inner)
 
 
-@piece('mushroom-big', 'wildwood', r=31, what='a great red toadstool from above with two young ones under its rim')
+@piece('mushroom-big', 'wildwood', r=22, what='a great red toadstool from above with two young ones beside it')
 def mushroom_big(S):
     S.piece(cap(S, 170, 150, 23, [1, 0.95, 1.02, 0.96, 1, 0.97], [(0.1, 200, 6), (0.62, 40, 4.5), (0.62, 160, 4.5)], hi=False))
     S.piece(cap(S, 32, 62, 17, [1, 0.96, 1.02, 0.97, 1, 0.95], [(0.15, 220, 4.5), (0.6, 60, 3.5)], hi=False))
@@ -177,7 +177,7 @@ def log(S):
         S.line(ell(21, 100, 8, 18)[0], '#A9773F', 2.5, 0.6), S.line(ell(22, 100, 3.5, 9)[0], '#A9773F', 2.5, 0.6)]))
 
 
-@piece('tree', 'wildwood', r=34, what='an oak seen from above: only its crown, kept to one cell, so the crown is the obstacle and never covers a fighter')
+@piece('tree', 'wildwood', r=27, what='an oak seen from above: only its crown, kept to one cell, so the crown is the obstacle and never covers a fighter')
 def tree(S):
     out = scallop(ring(100, 100, [74, 80, 72, 82, 76, 70, 80, 74, 78, 72, 80], rot=0.3), 1.1)
     mid = scallop(ring(88, 86, [46, 52, 44, 50, 46, 42, 50, 44, 48], rot=0.6), 1.1)
@@ -193,7 +193,7 @@ def tree(S):
     ]))
 
 
-@piece('bramble', 'wildwood', r=30, what='a thorn bush: a dark tangled mound bristling with pale thorns all round, canes looping over it, a few red berries')
+@piece('bramble', 'wildwood', r=20, what='a thorn bush: a dark tangled mound bristling with pale thorns all round, canes looping over it, a few red berries')
 def bramble(S):
     # the silhouette: a lobed mound whose rim is broken by thorns (one fused outline)
     pts = []
@@ -217,7 +217,7 @@ def bramble(S):
     ]))
 
 
-@piece('boulder-cracked', 'warren', r=33, what='a big faceted boulder with a forked crack across its top and a chip broken off its side')
+@piece('boulder-cracked', 'warren', r=24, what='a big faceted boulder with a forked crack across its top and a chip broken off its side')
 def boulder_cracked(S):
     body = smooth([(28, 104), (36, 66), (66, 38), (108, 28), (146, 40), (170, 70), (178, 108), (164, 146), (132, 170), (90, 174), (54, 160), (34, 136)], k=0.8)
     top = smooth([(56, 96), (64, 66), (92, 50), (126, 52), (148, 74), (146, 104), (120, 120), (84, 120)], k=0.8)
@@ -275,7 +275,7 @@ def shard(S, cx, cy, ang, ln, w, cols=CRY, dk=CRY_DK):
     ])
 
 
-@piece('crystals', 'frost', r=32, what='a cluster of ice-blue crystals bursting out of a rock seat, points outward, one great shard and smaller ones')
+@piece('crystals', 'frost', sc=1.45, r=20, what='a cluster of ice-blue crystals bursting out of a rock seat, points outward, one great shard and smaller ones')
 def crystals(S):
     seat = blob(100, 108, [44, 40, 46, 42, 44, 38, 46, 40], rot=0.3)
     S.add(S.form(seat, S.lg('#8E8A9A', '#4E4A5C'), shade=(10, 12, 0.3)))
@@ -285,7 +285,7 @@ def crystals(S):
     S.piece(shard(S, 100, 100, 330, 30, 13))
 
 
-@piece('boulder-geode', 'warren', r=33, what='a grey boulder burst open along its shaded side: a seam of big violet crystals glowing in the split')
+@piece('boulder-geode', 'warren', r=24, what='a grey boulder burst open along its shaded side: a seam of big violet crystals glowing in the split')
 def boulder_geode(S):
     body = smooth([(30, 100), (40, 64), (70, 38), (110, 30), (148, 42), (172, 72), (178, 110), (160, 148), (124, 172), (82, 172), (48, 152), (32, 128)], k=0.85)
     seam = smooth([(138, 46), (166, 74), (176, 112), (160, 150), (122, 172), (96, 160), (118, 140), (132, 108), (128, 74)], k=0.9)
@@ -303,7 +303,7 @@ def boulder_geode(S):
     S.pre.append('<ellipse id="glow" cx="150" cy="112" rx="40" ry="60" fill="#C07AFF" opacity="0.2"/>')
 
 
-@piece('boulder-snow', 'frost', r=33, what='a boulder under a thick cap of snow, the drift soft-edged and overhanging, icicles off its shaded lip')
+@piece('boulder-snow', 'frost', r=24, what='a boulder under a thick cap of snow, the drift soft-edged and overhanging, icicles off its shaded lip')
 def boulder_snow(S):
     body = smooth([(30, 102), (38, 66), (66, 40), (106, 30), (146, 40), (172, 70), (178, 108), (162, 146), (126, 170), (84, 172), (48, 154), (32, 128)], k=0.85)
     snow = smooth([(30, 98), (40, 60), (74, 36), (118, 30), (154, 46), (166, 76), (156, 98), (146, 104), (136, 114), (120, 112), (106, 124), (88, 120), (72, 128), (56, 120), (40, 122)], k=0.95)
@@ -320,7 +320,7 @@ ICE = ('#E6F8FF', '#8CC8EA')
 ICE_DK = '#4A8CC0'
 
 
-@piece('ice-chunks', 'frost', r=33, what='ragged ice blocks heaped like boulders (the designer: "ice chunks, ragged, not spikes"): flat lit tops, a crack, frozen bubbles')
+@piece('ice-chunks', 'frost', r=20, what='ragged ice blocks heaped like boulders (the designer: "ice chunks, ragged, not spikes"): flat lit tops, a crack, frozen bubbles')
 def ice_chunks(S):
     chunks = [
         (rag(62, 72, [36, 28, 40, 30, 26, 38, 32, 35, 29], rot=0.3), rag(56, 66, [22, 17, 24, 18, 16, 23, 19], rot=0.6)),
@@ -347,11 +347,11 @@ BASALT_TOP = ('#7A6862', '#4A3C3C')
 LAVA = '#FFB43A'
 
 
-@piece('lava-vent', 'ember', r=33, what='a squat cone of black rock with a glowing mouth: lava welling in its crater, hot cracks running down its sides')
+@piece('lava-vent', 'ember', r=24, what='a squat cone of black rock with a glowing mouth: lava welling in its crater, hot cracks running down its sides')
 def lava_vent(S):
     body = smooth(ring(100, 102, [76, 70, 78, 72, 74, 68, 78, 71, 75], rot=0.2), k=0.9)
-    rim = blob(94, 94, [44, 41, 46, 42, 44, 40, 45], rot=0.3)
-    mouth = blob(92, 92, [30, 28, 32, 29, 30, 27, 31], rot=0.5)
+    rim = smooth(ring(94, 96, [50, 40, 54, 44, 38, 52, 42, 48, 40], rot=0.3), k=0.8)
+    mouth = smooth(ring(92, 94, [36, 26, 38, 30, 24, 36, 28, 34, 27], rot=0.4), k=0.8)
     cracks = ['M128 120 L146 132 L152 150 L166 158', 'M60 128 L50 146 L36 152', 'M124 62 L142 50 L162 54', 'M66 66 L52 52']
     S.pre.append('<ellipse id="glow" cx="94" cy="94" rx="70" ry="66" fill="#FF8A2A" opacity="0.22"/>')
     S.add(S.form(body, S.lg(*BASALT), shade=(16, 18, 0.32), shade_col='#120A10', inner=[
@@ -359,12 +359,12 @@ def lava_vent(S):
         tr(6, 9, S.path(rim, '#120A10', 0.4)),
         S.path(rim, S.lg(*BASALT_TOP)),
         S.glint('M60 86 C62 70 72 58 86 54', 4, 0.3),
-        S.path(mouth, S.rg([(0, '#FFF6C8'), (0.4, '#FFC24A'), (0.8, '#F07A26'), (1, '#C8401A')], cx=0.56, cy=0.58, r=0.6)),
-        '<g clip-path="url(#%s)">' % S.clip(mouth) + tr(-8, -9, S.line(mouth, '#7A2A14', 7, 0.45)) + '</g>',
+        S.path(mouth, S.rg([(0, '#FFF6C8'), (0.4, '#FFC24A'), (0.8, '#F07A26'), (1, '#C8401A')], cx=0.5, cy=0.5, r=0.62)),
+        S.line(mouth, '#FFE08A', 3, 0.6),
     ]))
 
 
-@piece('basalt', 'ember', r=33, what='a knot of basalt columns seen end-on: six-sided tops at different heights, the tallest lit, heat in the seams')
+@piece('basalt', 'ember', r=22, what='a knot of basalt columns seen end-on: six-sided tops at different heights, the tallest lit, heat in the seams')
 def basalt(S):
     def hexa(cx, cy, r, rot=0.0):
         return [(cx + math.cos(rot + i * math.pi / 3) * r, cy + math.sin(rot + i * math.pi / 3) * r) for i in range(6)]
@@ -385,7 +385,7 @@ SAND = ('#E8C48A', '#B8894E')
 SAND_TOP = ('#F6DCA8', '#D8B276')
 
 
-@piece('cactus', 'dunes', r=30, what='a clump of barrel cacti from above: ribbed round tops with spine dots, one crowned with a pink flower')
+@piece('cactus', 'dunes', r=20, what='a clump of barrel cacti from above: ribbed round tops with spine dots, one crowned with a pink flower')
 def cactus(S):
     def barrel(cx, cy, R, ribs, flower=False):
         foot = scallop(ring(cx, cy, [R] * ribs, rot=0.2), 1.6)
@@ -411,7 +411,7 @@ BONE = ('#FBF1DC', '#CDB894')
 BONE_DK = '#8E7656'
 
 
-@piece('beast-skull', 'dunes', r=34, what='the skull of a huge horned beast, seen from above: broad brow dome, long snout, two horns sweeping back and out')
+@piece('beast-skull', 'dunes', r=18, what='the skull of a huge horned beast, seen from above: broad brow dome, long snout, two horns sweeping back and out')
 def beast_skull(S):
     horn_l = tube([(70, 78), (44, 66), (24, 76), (18, 100)], 26, 9)
     horn_r = tube([(130, 78), (156, 66), (176, 76), (182, 100)], 26, 9)
@@ -446,7 +446,7 @@ def ribcage(S):
         S.glint('M30 96 C70 92 110 94 160 98', 3, 0.5)]))
 
 
-@piece('ant-mound', 'dunes', r=32, what='a termite mound from above: a lumpy clay tower with chimneys, their mouths dark, small tunnel holes in the packed earth')
+@piece('ant-mound', 'dunes', r=24, what='a termite mound from above: a lumpy clay tower with chimneys, their mouths dark, small tunnel holes in the packed earth')
 def ant_mound(S):
     body = scallop(ring(100, 104, [70, 64, 74, 66, 72, 62, 74, 68, 70, 64], rot=0.3), 1.35)
     lumps = [(90, 88, 34), (128, 112, 22), (68, 126, 20), (132, 70, 16)]
@@ -462,7 +462,7 @@ def ant_mound(S):
     S.add(S.form(body, S.lg('#C88A56', '#7E4E2C'), shade=(14, 16, 0.3), shade_col='#4A2A16', inner=inner))
 
 
-@piece('reeds', 'sewers', r=30, what='a clump of reeds on a mud tussock: blades fanning out and bending over, brown cattail heads standing up among them')
+@piece('reeds', 'sewers', r=16, what='a clump of reeds on a mud tussock: blades fanning out and bending over, brown cattail heads standing up among them')
 def reeds(S):
     import random
     rnd = random.Random(7)

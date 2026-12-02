@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">
-  <!-- REEDS (round 24, lane r24-props-wild): a clump of reeds on a mud tussock: blades fanning out and bending over, brown cattail heads standing up among them. Seen from straight above; drawn at sc 1.2 (1.2 = one cell), collider r 30 room units. Made by tools/r24-props-wild/gen.py. -->
+  <!-- REEDS (round 24, lane r24-props-wild): a clump of reeds on a mud tussock: blades fanning out and bending over, brown cattail heads standing up among them. Seen from straight above; drawn at sc 1.2 (1.2 = one cell), collider r 16 room units. Made by tools/r24-props-wild/gen.py. -->
   <defs>
     <linearGradient id="g1" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#6A5A3A"/><stop offset="1" stop-color="#3A2E20"/></linearGradient>
     <clipPath id="c2"><path d="M143.1 112.7 C140.9 123.9 125 137.6 112.7 141.9 C100.5 146.2 78.5 146.2 69.5 138.5 C60.6 130.8 56.1 108.4 58.8 95.7 C61.6 83 74.8 65.8 86 62.3 C97.2 58.8 116.3 66.4 125.8 74.8 C135.3 83.2 145.3 101.5 143.1 112.7 Z"/></clipPath>

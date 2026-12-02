@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">
-  <!-- ANT-MOUND (round 24, lane r24-props-wild): a termite mound from above: a lumpy clay tower with chimneys, their mouths dark, small tunnel holes in the packed earth. Seen from straight above; drawn at sc 1.2 (1.2 = one cell), collider r 32 room units. Made by tools/r24-props-wild/gen.py. -->
+  <!-- ANT-MOUND (round 24, lane r24-props-wild): a termite mound from above: a lumpy clay tower with chimneys, their mouths dark, small tunnel holes in the packed earth. Seen from straight above; drawn at sc 1.2 (1.2 = one cell), collider r 24 room units. Made by tools/r24-props-wild/gen.py. -->
   <defs>
     <linearGradient id="g1" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#E0A870"/><stop offset="1" stop-color="#B47444"/></linearGradient>
     <linearGradient id="g2" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#E0A870"/><stop offset="1" stop-color="#B47444"/></linearGradient>

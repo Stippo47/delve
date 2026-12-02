@@ -18,7 +18,7 @@
 {
 "name": "r24-props-wild/boulder-moss",
 "sc": 1.2,
-"r": 33,
+"r": 24,
 "sh": null,
 "flat": false,
 "at": [
@@ -69,7 +69,7 @@
 {
 "name": "r24-props-wild/boulder-moss",
 "sc": 1.2,
-"r": 33,
+"r": 24,
 "sh": null,
 "flat": false,
 "at": [
@@ -105,7 +105,7 @@
 {
 "name": "r24-props-wild/stump",
 "sc": 1.2,
-"r": 31,
+"r": 20,
 "sh": null,
 "flat": false,
 "at": [
@@ -156,7 +156,7 @@
 {
 "name": "r24-props-wild/stump",
 "sc": 1.2,
-"r": 31,
+"r": 20,
 "sh": null,
 "flat": false,
 "at": [
@@ -192,7 +192,7 @@
 {
 "name": "r24-props-wild/mushroom-big",
 "sc": 1.2,
-"r": 31,
+"r": 22,
 "sh": null,
 "flat": false,
 "at": [
@@ -243,7 +243,7 @@
 {
 "name": "r24-props-wild/mushroom-big",
 "sc": 1.2,
-"r": 31,
+"r": 22,
 "sh": null,
 "flat": false,
 "at": [
@@ -418,7 +418,7 @@
 {
 "name": "r24-props-wild/tree",
 "sc": 1.2,
-"r": 34,
+"r": 27,
 "sh": null,
 "flat": false,
 "at": [
@@ -469,7 +469,7 @@
 {
 "name": "r24-props-wild/tree",
 "sc": 1.2,
-"r": 34,
+"r": 27,
 "sh": null,
 "flat": false,
 "at": [
@@ -505,7 +505,7 @@
 {
 "name": "r24-props-wild/bramble",
 "sc": 1.2,
-"r": 30,
+"r": 20,
 "sh": null,
 "flat": false,
 "at": [
@@ -556,7 +556,7 @@
 {
 "name": "r24-props-wild/bramble",
 "sc": 1.2,
-"r": 30,
+"r": 20,
 "sh": null,
 "flat": false,
 "at": [
@@ -592,7 +592,7 @@
 {
 "name": "r24-props-wild/boulder-cracked",
 "sc": 1.2,
-"r": 33,
+"r": 24,
 "sh": null,
 "flat": false,
 "at": [
@@ -643,7 +643,7 @@
 {
 "name": "r24-props-wild/boulder-cracked",
 "sc": 1.2,
-"r": 33,
+"r": 24,
 "sh": null,
 "flat": false,
 "at": [
@@ -678,8 +678,8 @@
 "things": [
 {
 "name": "r24-props-wild/crystals",
-"sc": 1.2,
-"r": 32,
+"sc": 1.45,
+"r": 20,
 "sh": null,
 "flat": false,
 "at": [
@@ -729,8 +729,8 @@
 "things": [
 {
 "name": "r24-props-wild/crystals",
-"sc": 1.2,
-"r": 32,
+"sc": 1.45,
+"r": 20,
 "sh": null,
 "flat": false,
 "at": [
@@ -766,7 +766,7 @@
 {
 "name": "r24-props-wild/boulder-geode",
 "sc": 1.2,
-"r": 33,
+"r": 24,
 "sh": null,
 "flat": false,
 "at": [
@@ -817,7 +817,7 @@
 {
 "name": "r24-props-wild/boulder-geode",
 "sc": 1.2,
-"r": 33,
+"r": 24,
 "sh": null,
 "flat": false,
 "at": [
@@ -853,7 +853,7 @@
 {
 "name": "r24-props-wild/boulder-snow",
 "sc": 1.2,
-"r": 33,
+"r": 24,
 "sh": null,
 "flat": false,
 "at": [
@@ -904,7 +904,7 @@
 {
 "name": "r24-props-wild/boulder-snow",
 "sc": 1.2,
-"r": 33,
+"r": 24,
 "sh": null,
 "flat": false,
 "at": [
@@ -940,7 +940,7 @@
 {
 "name": "r24-props-wild/ice-chunks",
 "sc": 1.2,
-"r": 33,
+"r": 20,
 "sh": null,
 "flat": false,
 "at": [
@@ -991,7 +991,7 @@
 {
 "name": "r24-props-wild/ice-chunks",
 "sc": 1.2,
-"r": 33,
+"r": 20,
 "sh": null,
 "flat": false,
 "at": [
@@ -1027,7 +1027,7 @@
 {
 "name": "r24-props-wild/lava-vent",
 "sc": 1.2,
-"r": 33,
+"r": 24,
 "sh": null,
 "flat": false,
 "at": [
@@ -1078,7 +1078,7 @@
 {
 "name": "r24-props-wild/lava-vent",
 "sc": 1.2,
-"r": 33,
+"r": 24,
 "sh": null,
 "flat": false,
 "at": [
@@ -1114,7 +1114,7 @@
 {
 "name": "r24-props-wild/basalt",
 "sc": 1.2,
-"r": 33,
+"r": 22,
 "sh": null,
 "flat": false,
 "at": [
@@ -1165,7 +1165,7 @@
 {
 "name": "r24-props-wild/basalt",
 "sc": 1.2,
-"r": 33,
+"r": 22,
 "sh": null,
 "flat": false,
 "at": [
@@ -1201,7 +1201,7 @@
 {
 "name": "r24-props-wild/cactus",
 "sc": 1.2,
-"r": 30,
+"r": 20,
 "sh": null,
 "flat": false,
 "at": [
@@ -1252,7 +1252,7 @@
 {
 "name": "r24-props-wild/cactus",
 "sc": 1.2,
-"r": 30,
+"r": 20,
 "sh": null,
 "flat": false,
 "at": [
@@ -1288,7 +1288,7 @@
 {
 "name": "r24-props-wild/beast-skull",
 "sc": 1.2,
-"r": 34,
+"r": 18,
 "sh": null,
 "flat": false,
 "at": [
@@ -1339,7 +1339,7 @@
 {
 "name": "r24-props-wild/beast-skull",
 "sc": 1.2,
-"r": 34,
+"r": 18,
 "sh": null,
 "flat": false,
 "at": [
@@ -1504,7 +1504,7 @@
 {
 "name": "r24-props-wild/ant-mound",
 "sc": 1.2,
-"r": 32,
+"r": 24,
 "sh": null,
 "flat": false,
 "at": [
@@ -1555,7 +1555,7 @@
 {
 "name": "r24-props-wild/ant-mound",
 "sc": 1.2,
-"r": 32,
+"r": 24,
 "sh": null,
 "flat": false,
 "at": [
@@ -1591,7 +1591,7 @@
 {
 "name": "r24-props-wild/reeds",
 "sc": 1.2,
-"r": 30,
+"r": 16,
 "sh": null,
 "flat": false,
 "at": [
@@ -1642,7 +1642,7 @@
 {
 "name": "r24-props-wild/reeds",
 "sc": 1.2,
-"r": 30,
+"r": 16,
 "sh": null,
 "flat": false,
 "at": [

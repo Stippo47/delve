@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">
-  <!-- BOULDER-GEODE (round 24, lane r24-props-wild): a grey boulder burst open along its shaded side: a seam of big violet crystals glowing in the split. Seen from straight above; drawn at sc 1.2 (1.2 = one cell), collider r 33 room units. Made by tools/r24-props-wild/gen.py. -->
+  <!-- BOULDER-GEODE (round 24, lane r24-props-wild): a grey boulder burst open along its shaded side: a seam of big violet crystals glowing in the split. Seen from straight above; drawn at sc 1.2 (1.2 = one cell), collider r 24 room units. Made by tools/r24-props-wild/gen.py. -->
   <defs>
     <linearGradient id="g1" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#B272EA"/><stop offset="1" stop-color="#6A2E9E"/></linearGradient>
     <linearGradient id="g2" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#F6DCFF"/><stop offset="1" stop-color="#B272EA"/></linearGradient>
