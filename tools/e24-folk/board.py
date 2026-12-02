@@ -15,8 +15,11 @@ def size(n):
     return SIZE.get(n, HERO)
 
 
-def cmp(names, out=None, refs=("bandit", "paladin")):
-    items = [(r + " (hero)", H / f"{r}.svg", HERO) for r in refs] + [(n, N / f"{n}.svg", size(n)) for n in names]
+REFS = [("bandit (today's foe)", E / "bandit-spear.svg", 22 * 220 / 54), ("paladin (hero)", H / "paladin.svg", HERO)]
+
+
+def cmp(names, out=None, refs=None):
+    items = list(refs or REFS) + [(n, N / f"{n}.svg", size(n)) for n in names]
     row("cmp-" + "-".join(names)[:60], items, out or (TMP / ("cmp-" + "-".join(names)[:60] + ".png")), big=4)
 
 
