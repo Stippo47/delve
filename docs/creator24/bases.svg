@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 2000" width="2000" height="2000" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="2000" height="2000" fill="#1E2433"/>
+<text x="28" y="52" fill="#E9ECF2" font-size="38" font-weight="700" text-anchor="start" >Base weapons: everything grows from six</text>
+<text x="28" y="96" fill="#AEB6C8" font-size="25" font-weight="400" text-anchor="start" >Middle: your five base weapons, and the knife from your note. Out from each: what it grows into, then that one's variations.</text>
+<text x="28" y="132" fill="#AEB6C8" font-size="25" font-weight="400" text-anchor="start" >Yellow line: a link you named. Grey: mine. Dashed: a second way in (two parents). Material is a separate ladder (next pictures).</text>
+<line x1="1000" y1="760" x2="943" y2="604" stroke="#FFD84A" stroke-width="5"/>
+<line x1="943" y1="604" x2="840" y2="411" stroke="#8792AA" stroke-width="3.5"/>
+<line x1="1000" y1="760" x2="1102" y2="602" stroke="#FFD84A" stroke-width="5"/>
+<line x1="1102" y1="602" x2="1045" y2="372" stroke="#FFD84A" stroke-width="5"/>
+<line x1="1045" y1="372" x2="1170" y2="208" stroke="#8792AA" stroke-width="3.5"/>
+<line x1="1102" y1="602" x2="1170" y2="208" stroke="#8792AA" stroke-width="3.5" stroke-dasharray="12 9"/>
+<line x1="1102" y1="602" x2="1240" y2="417" stroke="#8792AA" stroke-width="3.5"/>
+<line x1="1000" y1="760" x2="1191" y2="705" stroke="#FFD84A" stroke-width="5"/>
+<line x1="1217" y1="885" x2="1191" y2="705" stroke="#FFD84A" stroke-width="5" stroke-dasharray="12 9"/>
+<line x1="1000" y1="760" x2="790" y2="646" stroke="#FFD84A" stroke-width="5"/>
+<line x1="1217" y1="885" x2="1410" y2="690" stroke="#FFD84A" stroke-width="5"/>
+<line x1="1102" y1="602" x2="1447" y2="395" stroke="#8792AA" stroke-width="3.5"/>
+<line x1="1410" y1="690" x2="1447" y2="395" stroke="#8792AA" stroke-width="3.5" stroke-dasharray="12 9"/>
+<line x1="1410" y1="690" x2="1599" y2="542" stroke="#8792AA" stroke-width="3.5"/>
+<line x1="1217" y1="885" x2="1437" y2="868" stroke="#FFD84A" stroke-width="5"/>
+<line x1="1437" y1="868" x2="1658" y2="771" stroke="#8792AA" stroke-width="3.5"/>
+<line x1="1437" y1="868" x2="1753" y2="904" stroke="#8792AA" stroke-width="3.5"/>
+<line x1="1217" y1="885" x2="1470" y2="1010" stroke="#8792AA" stroke-width="3.5"/>
+<line x1="1470" y1="1010" x2="1713" y2="1110" stroke="#8792AA" stroke-width="3.5"/>
+<line x1="1217" y1="1135" x2="1415" y2="1231" stroke="#FFD84A" stroke-width="5"/>
+<line x1="1415" y1="1231" x2="1677" y2="1256" stroke="#8792AA" stroke-width="3.5"/>
+<line x1="1415" y1="1231" x2="1580" y2="1401" stroke="#8792AA" stroke-width="3.5"/>
+<line x1="1217" y1="1135" x2="1233" y2="1383" stroke="#8792AA" stroke-width="3.5"/>
+<line x1="1000" y1="1260" x2="1233" y2="1383" stroke="#8792AA" stroke-width="3.5" stroke-dasharray="12 9"/>
+<line x1="1000" y1="1260" x2="1108" y2="1519" stroke="#8792AA" stroke-width="3.5"/>
+<line x1="1000" y1="1260" x2="951" y2="1477" stroke="#8792AA" stroke-width="3.5"/>
+<line x1="1233" y1="1383" x2="1239" y2="1668" stroke="#8792AA" stroke-width="3.5"/>
+<line x1="1000" y1="1260" x2="807" y2="1683" stroke="#8792AA" stroke-width="3.5"/>
+<line x1="783" y1="1135" x2="640" y2="1357" stroke="#8792AA" stroke-width="3.5"/>
+<line x1="640" y1="1357" x2="521" y2="1506" stroke="#8792AA" stroke-width="3.5"/>
+<line x1="783" y1="1135" x2="525" y2="1222" stroke="#8792AA" stroke-width="3.5"/>
+<line x1="640" y1="1357" x2="380" y2="1312" stroke="#8792AA" stroke-width="3.5"/>
+<line x1="783" y1="1135" x2="580" y2="1025" stroke="#8792AA" stroke-width="3.5"/>
+<line x1="783" y1="885" x2="580" y2="1025" stroke="#8792AA" stroke-width="3.5" stroke-dasharray="12 9"/>
+<line x1="783" y1="885" x2="530" y2="839" stroke="#FFD84A" stroke-width="5"/>
+<line x1="790" y1="646" x2="530" y2="839" stroke="#FFD84A" stroke-width="5" stroke-dasharray="12 9"/>
+<line x1="783" y1="885" x2="569" y2="719" stroke="#FFD84A" stroke-width="5"/>
+<line x1="783" y1="885" x2="443" y2="951" stroke="#FFD84A" stroke-width="5"/>
+<line x1="443" y1="951" x2="208" y2="899" stroke="#FFD84A" stroke-width="5"/>
+<line x1="530" y1="839" x2="314" y2="733" stroke="#FFD84A" stroke-width="5"/>
+<line x1="530" y1="839" x2="355" y2="607" stroke="#8792AA" stroke-width="3.5"/>
+<line x1="783" y1="885" x2="625" y2="594" stroke="#8792AA" stroke-width="3.5"/>
+<line x1="625" y1="594" x2="565" y2="315" stroke="#8792AA" stroke-width="3.5"/>
+<rect x="876" y="727" width="249" height="66" rx="16" fill="#D9C08A" stroke="#FFD84A" stroke-width="5"/>
+<text x="1000" y="759" fill="#10131B" font-size="27" font-weight="700" text-anchor="middle">Stick</text>
+<text x="1000" y="780" fill="#1E2433" font-size="18" text-anchor="middle">mid reach, blunt, quick</text>
+<rect x="1117" y="852" width="198" height="66" rx="16" fill="#D9C08A" stroke="#FFD84A" stroke-width="5"/>
+<text x="1217" y="884" fill="#10131B" font-size="27" font-weight="700" text-anchor="middle">Wooden club</text>
+<text x="1217" y="905" fill="#1E2433" font-size="18" text-anchor="middle">close, blunt, slow</text>
+<rect x="1133" y="1102" width="168" height="66" rx="16" fill="#D9C08A" stroke="#FFD84A" stroke-width="5"/>
+<text x="1217" y="1134" fill="#10131B" font-size="27" font-weight="700" text-anchor="middle">Slingshot</text>
+<text x="1217" y="1155" fill="#1E2433" font-size="18" text-anchor="middle">far, one pellet</text>
+<rect x="886" y="1227" width="229" height="66" rx="16" fill="#D9C08A" stroke="#FFD84A" stroke-width="5"/>
+<text x="1000" y="1259" fill="#10131B" font-size="27" font-weight="700" text-anchor="middle">Rock</text>
+<text x="1000" y="1280" fill="#1E2433" font-size="18" text-anchor="middle">lobbed over the front</text>
+<rect x="697" y="1102" width="173" height="66" rx="16" fill="#D9C08A" stroke="#FFD84A" stroke-width="5"/>
+<text x="783" y="1134" fill="#10131B" font-size="27" font-weight="700" text-anchor="middle">Amber wand</text>
+<text x="783" y="1155" fill="#1E2433" font-size="18" text-anchor="middle">weak sparks</text>
+<rect x="684" y="852" width="198" height="66" rx="16" fill="#D9C08A" stroke="#FFD84A" stroke-width="5"/>
+<text x="783" y="884" fill="#10131B" font-size="27" font-weight="700" text-anchor="middle">Knife</text>
+<text x="783" y="905" fill="#1E2433" font-size="18" text-anchor="middle">close, sharp, fast</text>
+<rect x="857" y="582" width="172" height="43" rx="16" fill="#86B4E8" stroke="#10131B" stroke-width="3"/>
+<text x="943" y="612" fill="#10131B" font-size="23" font-weight="700" text-anchor="middle">Wooden sword</text>
+<rect x="729" y="381" width="221" height="60" rx="16" fill="#86B4E8" stroke="#10131B" stroke-width="3"/>
+<text x="840" y="411" fill="#10131B" font-size="23" font-weight="700" text-anchor="middle">Sword</text>
+<text x="840" y="429" fill="#1E2433" font-size="16" text-anchor="middle">variations: next picture</text>
+<rect x="1060" y="581" width="84" height="43" rx="16" fill="#86B4E8" stroke="#10131B" stroke-width="3"/>
+<text x="1102" y="611" fill="#10131B" font-size="23" font-weight="700" text-anchor="middle">Spear</text>
+<rect x="977" y="350" width="135" height="43" rx="16" fill="#86B4E8" stroke="#10131B" stroke-width="3"/>
+<text x="1045" y="380" fill="#10131B" font-size="23" font-weight="700" text-anchor="middle">Pitchfork</text>
+<rect x="1116" y="186" width="109" height="43" rx="16" fill="#86B4E8" stroke="#10131B" stroke-width="3"/>
+<text x="1170" y="216" fill="#10131B" font-size="23" font-weight="700" text-anchor="middle">Trident</text>
+<rect x="1185" y="387" width="109" height="60" rx="16" fill="#8ACB78" stroke="#10131B" stroke-width="3"/>
+<text x="1240" y="416" fill="#10131B" font-size="23" font-weight="700" text-anchor="middle">Javelin</text>
+<text x="1240" y="434" fill="#1E2433" font-size="16" text-anchor="middle">thrown</text>
+<rect x="1141" y="675" width="100" height="60" rx="16" fill="#E0A060" stroke="#10131B" stroke-width="3"/>
+<text x="1191" y="704" fill="#10131B" font-size="23" font-weight="700" text-anchor="middle">Torch</text>
+<text x="1191" y="722" fill="#1E2433" font-size="16" text-anchor="middle">fire touch</text>
+<rect x="736" y="616" width="109" height="60" rx="16" fill="#86B4E8" stroke="#10131B" stroke-width="3"/>
+<text x="790" y="646" fill="#10131B" font-size="23" font-weight="700" text-anchor="middle">Stake</text>
+<text x="790" y="664" fill="#1E2433" font-size="16" text-anchor="middle">dagger base</text>
+<rect x="1380" y="668" width="59" height="43" rx="16" fill="#86B4E8" stroke="#10131B" stroke-width="3"/>
+<text x="1410" y="698" fill="#10131B" font-size="23" font-weight="700" text-anchor="middle">Axe</text>
+<rect x="1392" y="365" width="109" height="60" rx="16" fill="#86B4E8" stroke="#10131B" stroke-width="3"/>
+<text x="1447" y="395" fill="#10131B" font-size="23" font-weight="700" text-anchor="middle">Halberd</text>
+<text x="1447" y="413" fill="#1E2433" font-size="16" text-anchor="middle">spear + axe</text>
+<rect x="1532" y="521" width="135" height="43" rx="16" fill="#86B4E8" stroke="#10131B" stroke-width="3"/>
+<text x="1599" y="550" fill="#10131B" font-size="23" font-weight="700" text-anchor="middle">Great axe</text>
+<rect x="1389" y="846" width="97" height="43" rx="16" fill="#E0A060" stroke="#10131B" stroke-width="3"/>
+<text x="1437" y="876" fill="#10131B" font-size="23" font-weight="700" text-anchor="middle">Hammer</text>
+<rect x="1591" y="749" width="135" height="43" rx="16" fill="#E0A060" stroke="#10131B" stroke-width="3"/>
+<text x="1658" y="779" fill="#10131B" font-size="23" font-weight="700" text-anchor="middle">Warhammer</text>
+<rect x="1717" y="883" width="71" height="43" rx="16" fill="#E0A060" stroke="#10131B" stroke-width="3"/>
+<text x="1753" y="912" fill="#10131B" font-size="23" font-weight="700" text-anchor="middle">Maul</text>
+<rect x="1434" y="988" width="71" height="43" rx="16" fill="#E0A060" stroke="#10131B" stroke-width="3"/>
+<text x="1470" y="1018" fill="#10131B" font-size="23" font-weight="700" text-anchor="middle">Mace</text>
+<rect x="1671" y="1089" width="84" height="43" rx="16" fill="#E0A060" stroke="#10131B" stroke-width="3"/>
+<text x="1713" y="1118" fill="#10131B" font-size="23" font-weight="700" text-anchor="middle">Flail</text>
+<rect x="1386" y="1209" width="59" height="43" rx="16" fill="#8ACB78" stroke="#10131B" stroke-width="3"/>
+<text x="1415" y="1239" fill="#10131B" font-size="23" font-weight="700" text-anchor="middle">Bow</text>
+<rect x="1622" y="1235" width="109" height="43" rx="16" fill="#8ACB78" stroke="#10131B" stroke-width="3"/>
+<text x="1677" y="1264" fill="#10131B" font-size="23" font-weight="700" text-anchor="middle">Longbow</text>
+<rect x="1519" y="1380" width="122" height="43" rx="16" fill="#8ACB78" stroke="#10131B" stroke-width="3"/>
+<text x="1580" y="1409" fill="#10131B" font-size="23" font-weight="700" text-anchor="middle">Crossbow</text>
+<rect x="1183" y="1353" width="100" height="60" rx="16" fill="#8ACB78" stroke="#10131B" stroke-width="3"/>
+<text x="1233" y="1383" fill="#10131B" font-size="23" font-weight="700" text-anchor="middle">Sling</text>
+<text x="1233" y="1401" fill="#1E2433" font-size="16" text-anchor="middle">stone shot</text>
+<rect x="1071" y="1489" width="74" height="60" rx="16" fill="#C8D860" stroke="#10131B" stroke-width="3"/>
+<text x="1108" y="1518" fill="#10131B" font-size="23" font-weight="700" text-anchor="middle">Bomb</text>
+<text x="1108" y="1536" fill="#1E2433" font-size="16" text-anchor="middle">Alchemy</text>
+<rect x="909" y="1448" width="84" height="60" rx="16" fill="#C8D860" stroke="#10131B" stroke-width="3"/>
+<text x="951" y="1477" fill="#10131B" font-size="23" font-weight="700" text-anchor="middle">Flask</text>
+<text x="951" y="1495" fill="#1E2433" font-size="16" text-anchor="middle">Alchemy</text>
+<rect x="1189" y="1638" width="100" height="60" rx="16" fill="#C8D860" stroke="#10131B" stroke-width="3"/>
+<text x="1239" y="1667" fill="#10131B" font-size="23" font-weight="700" text-anchor="middle">Bolas</text>
+<text x="1239" y="1685" fill="#1E2433" font-size="16" text-anchor="middle">wraps legs</text>
+<rect x="702" y="1653" width="210" height="60" rx="16" fill="#C8D860" stroke="#10131B" stroke-width="3"/>
+<text x="807" y="1682" fill="#10131B" font-size="23" font-weight="700" text-anchor="middle">Throwing stones</text>
+<text x="807" y="1700" fill="#1E2433" font-size="16" text-anchor="middle">more, sharper</text>
+<rect x="547" y="1328" width="186" height="60" rx="16" fill="#B48AE8" stroke="#10131B" stroke-width="3"/>
+<text x="640" y="1357" fill="#10131B" font-size="23" font-weight="700" text-anchor="middle">Wand</text>
+<text x="640" y="1375" fill="#1E2433" font-size="16" text-anchor="middle">school sets its head</text>
+<rect x="462" y="1477" width="117" height="60" rx="16" fill="#B48AE8" stroke="#10131B" stroke-width="3"/>
+<text x="521" y="1506" fill="#10131B" font-size="23" font-weight="700" text-anchor="middle">Orb</text>
+<text x="521" y="1524" fill="#1E2433" font-size="16" text-anchor="middle">spells wider</text>
+<rect x="385" y="1192" width="281" height="60" rx="16" fill="#B48AE8" stroke="#10131B" stroke-width="3"/>
+<text x="525" y="1221" fill="#10131B" font-size="23" font-weight="700" text-anchor="middle">Staff</text>
+<text x="525" y="1239" fill="#1E2433" font-size="16" text-anchor="middle">wand on a stick: spells heavier</text>
+<rect x="317" y="1283" width="126" height="60" rx="16" fill="#B48AE8" stroke="#10131B" stroke-width="3"/>
+<text x="380" y="1312" fill="#10131B" font-size="23" font-weight="700" text-anchor="middle">Tome</text>
+<text x="380" y="1330" fill="#1E2433" font-size="16" text-anchor="middle">spells longer</text>
+<rect x="494" y="995" width="172" height="60" rx="16" fill="#B48AE8" stroke="#10131B" stroke-width="3"/>
+<text x="580" y="1024" fill="#10131B" font-size="23" font-weight="700" text-anchor="middle">Ritual knife</text>
+<text x="580" y="1042" fill="#1E2433" font-size="16" text-anchor="middle">Hex, Occult</text>
+<rect x="482" y="817" width="97" height="43" rx="16" fill="#86B4E8" stroke="#10131B" stroke-width="3"/>
+<text x="530" y="847" fill="#10131B" font-size="23" font-weight="700" text-anchor="middle">Dagger</text>
+<rect x="476" y="698" width="185" height="43" rx="16" fill="#86B4E8" stroke="#10131B" stroke-width="3"/>
+<text x="569" y="727" fill="#10131B" font-size="23" font-weight="700" text-anchor="middle">Kitchen knife</text>
+<rect x="344" y="930" width="198" height="43" rx="16" fill="#8ACB78" stroke="#10131B" stroke-width="3"/>
+<text x="443" y="960" fill="#10131B" font-size="23" font-weight="700" text-anchor="middle">Throwing knife</text>
+<rect x="109" y="877" width="198" height="43" rx="16" fill="#8ACB78" stroke="#10131B" stroke-width="3"/>
+<text x="208" y="907" fill="#10131B" font-size="23" font-weight="700" text-anchor="middle">Throwing stars</text>
+<rect x="221" y="703" width="186" height="60" rx="16" fill="#86B4E8" stroke="#10131B" stroke-width="3"/>
+<text x="314" y="732" fill="#10131B" font-size="23" font-weight="700" text-anchor="middle">Sai</text>
+<text x="314" y="750" fill="#1E2433" font-size="16" text-anchor="middle">from dagger or knife</text>
+<rect x="269" y="586" width="172" height="43" rx="16" fill="#86B4E8" stroke="#10131B" stroke-width="3"/>
+<text x="355" y="615" fill="#10131B" font-size="23" font-weight="700" text-anchor="middle">Twin daggers</text>
+<rect x="577" y="572" width="97" height="43" rx="16" fill="#86B4E8" stroke="#10131B" stroke-width="3"/>
+<text x="625" y="602" fill="#10131B" font-size="23" font-weight="700" text-anchor="middle">Sickle</text>
+<rect x="460" y="285" width="212" height="60" rx="16" fill="#86B4E8" stroke="#10131B" stroke-width="3"/>
+<text x="565" y="314" fill="#10131B" font-size="23" font-weight="700" text-anchor="middle">Scythe</text>
+<text x="565" y="332" fill="#1E2433" font-size="16" text-anchor="middle">a sickle on a long haft</text>
+<rect x="28" y="1938" width="28" height="28" rx="7" fill="#D9C08A" stroke="#10131B" stroke-width="2"/>
+<text x="66" y="1960" fill="#E9ECF2" font-size="24" font-weight="400" text-anchor="start" >base weapon</text>
+<rect x="264.8" y="1938" width="28" height="28" rx="7" fill="#86B4E8" stroke="#10131B" stroke-width="2"/>
+<text x="303" y="1960" fill="#E9ECF2" font-size="24" font-weight="400" text-anchor="start" >sharp</text>
+<rect x="422.4" y="1938" width="28" height="28" rx="7" fill="#E0A060" stroke="#10131B" stroke-width="2"/>
+<text x="460" y="1960" fill="#E9ECF2" font-size="24" font-weight="400" text-anchor="start" >blunt</text>
+<rect x="580.0" y="1938" width="28" height="28" rx="7" fill="#8ACB78" stroke="#10131B" stroke-width="2"/>
+<text x="618" y="1960" fill="#E9ECF2" font-size="24" font-weight="400" text-anchor="start" >shot or thrown</text>
+<rect x="856.4" y="1938" width="28" height="28" rx="7" fill="#C8D860" stroke="#10131B" stroke-width="2"/>
+<text x="894" y="1960" fill="#E9ECF2" font-size="24" font-weight="400" text-anchor="start" >lobbed</text>
+<rect x="1027.2" y="1938" width="28" height="28" rx="7" fill="#B48AE8" stroke="#10131B" stroke-width="2"/>
+<text x="1065" y="1960" fill="#E9ECF2" font-size="24" font-weight="400" text-anchor="start" >spell focus</text>
+</svg>

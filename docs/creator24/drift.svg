@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1900" width="1800" height="1900" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="1800" height="1900" fill="#1E2433"/>
+<text x="28" y="52" fill="#E9ECF2" font-size="38" font-weight="700" text-anchor="start" >One peasant's drift: your ranger-to-rogue example</text>
+<text x="28" y="96" fill="#AEB6C8" font-size="25" font-weight="400" text-anchor="start" >Wren is born leaning Hunt (and restless). Every dot is where she stands after that level; the name follows the spot.</text>
+<text x="28" y="132" fill="#AEB6C8" font-size="25" font-weight="400" text-anchor="start" >Nobody chose "rogue" for her: a good dagger she could use, then the skills it opened, moved her.</text>
+<path d="M900,930 L575.0,367.1 A650,650 0 0 1 1225.0,367.1 Z" fill="#5B82BC" opacity="0.16"/>
+<path d="M900,930 L1225.0,367.1 A650,650 0 0 1 1550.0,930.0 Z" fill="#C2563D" opacity="0.16"/>
+<path d="M900,930 L1550.0,930.0 A650,650 0 0 1 1225.0,1492.9 Z" fill="#6E9C45" opacity="0.16"/>
+<path d="M900,930 L1225.0,1492.9 A650,650 0 0 1 575.0,1492.9 Z" fill="#3E9C8E" opacity="0.16"/>
+<path d="M900,930 L575.0,1492.9 A650,650 0 0 1 250.0,930.0 Z" fill="#7C5CBC" opacity="0.16"/>
+<path d="M900,930 L250.0,930.0 A650,650 0 0 1 575.0,367.1 Z" fill="#C9A23A" opacity="0.16"/>
+<line x1="900" y1="930" x2="575" y2="367" stroke="#3A4358" stroke-width="2"/>
+<line x1="900" y1="930" x2="1225" y2="367" stroke="#3A4358" stroke-width="2"/>
+<line x1="900" y1="930" x2="1550" y2="930" stroke="#3A4358" stroke-width="2"/>
+<line x1="900" y1="930" x2="1225" y2="1493" stroke="#3A4358" stroke-width="2"/>
+<line x1="900" y1="930" x2="575" y2="1493" stroke="#3A4358" stroke-width="2"/>
+<line x1="900" y1="930" x2="250" y2="930" stroke="#3A4358" stroke-width="2"/>
+<circle cx="900" cy="930" r="650" fill="none" stroke="#5A6680" stroke-width="4"/>
+<circle cx="900" cy="930" r="234" fill="none" stroke="#56607A" stroke-width="2.5" stroke-dasharray="10 8"/>
+<circle cx="900" cy="930" r="429" fill="none" stroke="#56607A" stroke-width="2.5" stroke-dasharray="10 8"/>
+<text x="900" y="236" fill="#5B82BC" font-size="46.0" font-weight="800" text-anchor="middle" >GUARD</text>
+<text x="900" y="266" fill="#AEB6C8" font-size="19.0" font-weight="400" text-anchor="middle" >stands in front, takes the hits, keeps friends safe</text>
+<text x="1513" y="590" fill="#C2563D" font-size="46.0" font-weight="800" text-anchor="middle" >STRIKE</text>
+<text x="1513" y="620" fill="#AEB6C8" font-size="19.0" font-weight="400" text-anchor="middle" >charges in and hits hard up close</text>
+<text x="1513" y="1298" fill="#6E9C45" font-size="46.0" font-weight="800" text-anchor="middle" >HUNT</text>
+<text x="1513" y="1328" fill="#AEB6C8" font-size="19.0" font-weight="400" text-anchor="middle" >picks targets from far off</text>
+<text x="900" y="1652" fill="#3E9C8E" font-size="46.0" font-weight="800" text-anchor="middle" >TRICK</text>
+<text x="900" y="1682" fill="#AEB6C8" font-size="19.0" font-weight="400" text-anchor="middle" >slips round, strikes from behind, steals, dodges</text>
+<text x="287" y="1298" fill="#7C5CBC" font-size="46.0" font-weight="800" text-anchor="middle" >CAST</text>
+<text x="287" y="1328" fill="#AEB6C8" font-size="19.0" font-weight="400" text-anchor="middle" >hurts and bends the fight with spells</text>
+<text x="287" y="590" fill="#C9A23A" font-size="46.0" font-weight="800" text-anchor="middle" >MEND</text>
+<text x="287" y="620" fill="#AEB6C8" font-size="19.0" font-weight="400" text-anchor="middle" >heals, shields and lifts friends</text>
+<circle cx="1049" cy="413" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="825" cy="317" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="1004" cy="548" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="900" cy="445" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="705" cy="441" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="975" cy="317" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="900" cy="589" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="1159" cy="780" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="1273" cy="542" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="1393" cy="558" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="1186" cy="859" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="1422" cy="801" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="1269" cy="717" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="1175" cy="573" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="1285" cy="790" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="1195" cy="760" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="1308" cy="887" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="1468" cy="689" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="1422" cy="1059" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="1468" cy="1171" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="1276" cy="973" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="1199" cy="1060" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="1378" cy="1228" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="1126" cy="1234" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="1424" cy="1093" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="1393" cy="1302" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="1225" cy="1343" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="1292" cy="1335" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="1273" cy="1318" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="1020" cy="1322" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="751" cy="1447" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="1094" cy="1304" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="779" cy="1465" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="986" cy="1377" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="378" cy="1059" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="497" cy="1302" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="524" cy="973" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="556" cy="1228" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="620" cy="1230" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="585" cy="1152" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="605" cy="1100" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="508" cy="1335" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="365" cy="1239" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="470" cy="1079" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="422" cy="1228" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="527" cy="1318" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="379" cy="855" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="674" cy="626" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="470" cy="781" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="605" cy="760" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="462" cy="576" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="376" cy="767" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="475" cy="720" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="536" cy="775" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="508" cy="930" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="527" cy="542" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="467" cy="892" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="531" cy="717" r="6" fill="#8792AA" opacity="0.55"/>
+<circle cx="716" cy="576" r="6" fill="#8792AA" opacity="0.55"/>
+<text x="1237" y="1349" fill="#AEB6C8" font-size="19" font-weight="400" text-anchor="start" font-style="italic" >Ninja</text>
+<text x="763" y="1453" fill="#AEB6C8" font-size="19" font-weight="400" text-anchor="start" font-style="italic" >Jester</text>
+<text x="539" y="1324" fill="#AEB6C8" font-size="19" font-weight="400" text-anchor="start" font-style="italic" >Witch</text>
+<text x="998" y="1383" fill="#AEB6C8" font-size="19" font-weight="400" text-anchor="start" font-style="italic" >Twinfang</text>
+<path d="M900,930 L1069,1028 L1165,1095 L1226,1167 L1100,1250 L1047,1333 L918,1450" fill="none" stroke="#FFD84A" stroke-width="6" stroke-linejoin="round"/>
+<line x1="918" y1="1450" x2="751" y2="1447" stroke="#FFD84A" stroke-width="4" stroke-dasharray="10 8"/>
+<circle cx="751" cy="1447" r="9" fill="none" stroke="#FFD84A" stroke-width="3"/>
+<text x="735" y="1481" fill="#FFD84A" font-size="21" font-weight="600" text-anchor="end" >full rogue: near the Jester</text>
+<line x1="918" y1="1450" x2="527" y2="1318" stroke="#FFD84A" stroke-width="4" stroke-dasharray="10 8"/>
+<circle cx="527" cy="1318" r="9" fill="none" stroke="#FFD84A" stroke-width="3"/>
+<text x="511" y="1378" fill="#FFD84A" font-size="21" font-weight="600" text-anchor="end" >or a hex touch: towards the Witch</text>
+<circle cx="900" cy="930" r="12" fill="#FFD84A" stroke="#10131B" stroke-width="3"/>
+<rect x="825" y="910" width="150" height="44" rx="16" fill="#C9B48A" stroke="#10131B" stroke-width="3"/>
+<text x="900" y="941" fill="#10131B" font-size="26" font-weight="700" text-anchor="middle">Peasant</text>
+<circle cx="1069" cy="1028" r="12" fill="#FFD84A" stroke="#10131B" stroke-width="3"/>
+<text x="1091" y="1014" fill="#E9ECF2" font-size="22" font-weight="700" text-anchor="start" >L1 picks up a slingshot</text>
+<text x="1091" y="1042" fill="#FFD84A" font-size="22" font-weight="700" text-anchor="start" >= Hunter</text>
+<circle cx="1165" cy="1095" r="12" fill="#FFD84A" stroke="#10131B" stroke-width="3"/>
+<text x="1189" y="1095" fill="#E9ECF2" font-size="22" font-weight="700" text-anchor="start" >L3 crude bow, hood</text>
+<text x="1189" y="1123" fill="#FFD84A" font-size="22" font-weight="700" text-anchor="start" >= Hunter</text>
+<circle cx="1226" cy="1167" r="12" fill="#FFD84A" stroke="#10131B" stroke-width="3"/>
+<text x="1250" y="1175" fill="#E9ECF2" font-size="22" font-weight="700" text-anchor="start" >L5 good bow; skips the iron sword</text>
+<text x="1250" y="1203" fill="#FFD84A" font-size="22" font-weight="700" text-anchor="start" >= Archer</text>
+<circle cx="1100" cy="1250" r="12" fill="#FFD84A" stroke="#10131B" stroke-width="3"/>
+<text x="1124" y="1276" fill="#E9ECF2" font-size="22" font-weight="700" text-anchor="start" >L7 takes a fine dagger</text>
+<text x="1124" y="1304" fill="#FFD84A" font-size="22" font-weight="700" text-anchor="start" >= Archer-Thief</text>
+<circle cx="1047" cy="1333" r="12" fill="#FFD84A" stroke="#10131B" stroke-width="3"/>
+<text x="1023" y="1303" fill="#E9ECF2" font-size="22" font-weight="700" text-anchor="end" >L9 learns Smoke Bomb</text>
+<text x="1023" y="1331" fill="#FFD84A" font-size="22" font-weight="700" text-anchor="end" >= Thief-Archer</text>
+<circle cx="918" cy="1450" r="12" fill="#FFD84A" stroke="#10131B" stroke-width="3"/>
+<text x="944" y="1456" fill="#E9ECF2" font-size="22" font-weight="700" text-anchor="start" >L12 twin daggers, cloak</text>
+<text x="944" y="1484" fill="#FFD84A" font-size="22" font-weight="700" text-anchor="start" >= Rogue</text>
+<text x="28" y="1770" fill="#AEB6C8" font-size="22" font-weight="400" text-anchor="start" >Why the dagger and not the sword: a dagger is a Trick weapon, Trick is next to Hunt, and Wren already had Roll (a Trick skill).</text>
+<text x="28" y="1806" fill="#AEB6C8" font-size="22" font-weight="400" text-anchor="start" >The iron sword was better than anything she held, but it pulls to Strike, two steps away: Bram the Brawler took it.</text>
+<text x="28" y="1842" fill="#AEB6C8" font-size="22" font-weight="400" text-anchor="start" >A split title (Archer-Thief) shows while the second direction is at least half the first. The stronger one is named first.</text>
+</svg>
