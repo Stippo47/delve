@@ -62,3 +62,15 @@ def paw(S, fur, cx, cy, a, k=1.0, claws=3, claw=CLAW, cl=9, pad=None):
 def nose(S, x, y, rx=8.5, ry=6.5, col=INKC, dot="#6A6278"):
     S.shape(ell(x, y, rx, ry), col, shadow=2, side=False,
             decor=f'<circle cx="{f(x - rx * 0.35)}" cy="{f(y - ry * 0.3)}" r="{f(rx * 0.28)}" fill="{dot}"/>')
+
+
+def ragged(cx, cy, rx, ry, n=14, depth=0.12, seed=1, t=0.7, rot=0):
+    """A soft ragged oval (a shaggy coat): n clumps round an ellipse, each clump's tip a little in or out (fixed
+    pseudo-random by seed), rounded valleys between; no thin spikes, unlike tufts() stretched."""
+    pts = []
+    for i in range(2 * n):
+        a = math.radians(rot + 360 * i / (2 * n) - 90)
+        j = ((i * 7919 + seed * 104729) % 97) / 97 - 0.5
+        k = 1 + (0.06 * j if i % 2 == 0 else -depth + 0.04 * j)
+        pts.append((cx + rx * k * math.cos(a), cy + ry * k * math.sin(a)))
+    return blob(pts, t)

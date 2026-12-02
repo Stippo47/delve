@@ -30,7 +30,7 @@ try {
     he.forEach((u, i) => { u.x = cx - 170; u.y = cy - (he.length - 1) * 55 + i * 110; u.facing = 0; u.mvA = 0; });
     const sz = (u) => u.vr * 220 / (u.def.headR || 60) * 0.62;
     const rows = []; let row = [], wsum = 0;
-    for (const u of fo) { if (row.length && wsum + sz(u) > 760) { rows.push(row); row = []; wsum = 0; } row.push(u); wsum += sz(u) + gap; }
+    for (const u of fo) { if (row.length && wsum + sz(u) > +(window.__rowW || 520)) { rows.push(row); row = []; wsum = 0; } row.push(u); wsum += sz(u) + gap; }
     if (row.length) rows.push(row);
     let x = cx - 40;
     for (const r of rows) {
