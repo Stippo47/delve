@@ -1,0 +1,1493 @@
+{
+  "title": "Round 24: headwear",
+  "topic": "art",
+  "stack": "r24-assets",
+  "cards": [
+    {
+      "id": "report",
+      "kind": "report",
+      "rarity": "epic",
+      "title": "Headwear: 44 pieces",
+      "text": "44 head pieces, each in 4 steps, any material, wear and extras. Built in code, sits on any hair style.",
+      "why": "For the unit creator's head slot. Each step changes the outline seen from above, never just the colour. Lifted from the Haymaker, Warhelm, Valkyrie, Samurai, Gladiator, Pirate, Witch, Archer and Crossbowman.",
+      "details": "Hair under a piece is cut where it would stick out above it, so braids, side locks, tails and beards still come out from under it. Crowns, bands and masks leave hair as it is.\n\nStill weak: the pinned brim on the farmer's hat, the demon and fox masks are simple, the sallet's tail reads as a brim."
+    },
+    {
+      "id": "hats",
+      "kind": "board",
+      "rarity": "rare",
+      "title": "Brimmed hats",
+      "text": "Straw, farmer, cone, cap, beret, plumed, tricorn, bicorne, wizard, witch, top hat, fur, jester, mitre.",
+      "why": "Every brimmed hat stands on the Haymaker's brim (your \"use farmers as base\"). Each picture: the piece alone, worn, and at game size.",
+      "pick": [
+        "strawhat-g1",
+        "kasa-g1",
+        "tricorn-g2",
+        "witch-g1",
+        "tophat-g2",
+        "jester-g2"
+      ],
+      "details": "Picks: the clearest outlines at game size.",
+      "items": [
+        {
+          "id": "strawhat-g0",
+          "label": "Frayed straw",
+          "image": "../../../docs/clips/a24-hats/strawhat-g0.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/strawhat-g0.png",
+          "text": "Straw hat, step 1 of 4."
+        },
+        {
+          "id": "strawhat-g1",
+          "label": "Straw hat",
+          "image": "../../../docs/clips/a24-hats/strawhat-g1.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/strawhat-g1.png",
+          "text": "Straw hat, step 2 of 4."
+        },
+        {
+          "id": "strawhat-g2",
+          "label": "Wide straw hat",
+          "image": "../../../docs/clips/a24-hats/strawhat-g2.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/strawhat-g2.png",
+          "text": "Straw hat, step 3 of 4."
+        },
+        {
+          "id": "strawhat-g3",
+          "label": "Sun hat",
+          "image": "../../../docs/clips/a24-hats/strawhat-g3.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/strawhat-g3.png",
+          "text": "Straw hat, step 4 of 4."
+        },
+        {
+          "id": "farmhat-g0",
+          "label": "Floppy felt",
+          "image": "../../../docs/clips/a24-hats/farmhat-g0.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/farmhat-g0.png",
+          "text": "Farmer's hat, step 1 of 4."
+        },
+        {
+          "id": "farmhat-g1",
+          "label": "Farmer's hat",
+          "image": "../../../docs/clips/a24-hats/farmhat-g1.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/farmhat-g1.png",
+          "text": "Farmer's hat, step 2 of 4."
+        },
+        {
+          "id": "farmhat-g2",
+          "label": "Pinned brim",
+          "image": "../../../docs/clips/a24-hats/farmhat-g2.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/farmhat-g2.png",
+          "text": "Farmer's hat, step 3 of 4."
+        },
+        {
+          "id": "farmhat-g3",
+          "label": "Plumed brim",
+          "image": "../../../docs/clips/a24-hats/farmhat-g3.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/farmhat-g3.png",
+          "text": "Farmer's hat, step 4 of 4."
+        },
+        {
+          "id": "kasa-g0",
+          "label": "Rough cone",
+          "image": "../../../docs/clips/a24-hats/kasa-g0.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/kasa-g0.png",
+          "text": "Conical hat, step 1 of 4."
+        },
+        {
+          "id": "kasa-g1",
+          "label": "Conical hat",
+          "image": "../../../docs/clips/a24-hats/kasa-g1.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/kasa-g1.png",
+          "text": "Conical hat, step 2 of 4."
+        },
+        {
+          "id": "kasa-g2",
+          "label": "Tiered cone",
+          "image": "../../../docs/clips/a24-hats/kasa-g2.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/kasa-g2.png",
+          "text": "Conical hat, step 3 of 4."
+        },
+        {
+          "id": "kasa-g3",
+          "label": "War hat",
+          "image": "../../../docs/clips/a24-hats/kasa-g3.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/kasa-g3.png",
+          "text": "Conical hat, step 4 of 4."
+        },
+        {
+          "id": "cap-g0",
+          "label": "Cloth cap",
+          "image": "../../../docs/clips/a24-hats/cap-g0.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/cap-g0.png",
+          "text": "Cap, step 1 of 4."
+        },
+        {
+          "id": "cap-g1",
+          "label": "Peaked cap",
+          "image": "../../../docs/clips/a24-hats/cap-g1.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/cap-g1.png",
+          "text": "Cap, step 2 of 4."
+        },
+        {
+          "id": "cap-g2",
+          "label": "Panel cap",
+          "image": "../../../docs/clips/a24-hats/cap-g2.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/cap-g2.png",
+          "text": "Cap, step 3 of 4."
+        },
+        {
+          "id": "cap-g3",
+          "label": "Officer cap",
+          "image": "../../../docs/clips/a24-hats/cap-g3.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/cap-g3.png",
+          "text": "Cap, step 4 of 4."
+        },
+        {
+          "id": "beret-g0",
+          "label": "Floppy cap",
+          "image": "../../../docs/clips/a24-hats/beret-g0.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/beret-g0.png",
+          "text": "Beret, step 1 of 4."
+        },
+        {
+          "id": "beret-g1",
+          "label": "Beret",
+          "image": "../../../docs/clips/a24-hats/beret-g1.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/beret-g1.png",
+          "text": "Beret, step 2 of 4."
+        },
+        {
+          "id": "beret-g2",
+          "label": "Pinned beret",
+          "image": "../../../docs/clips/a24-hats/beret-g2.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/beret-g2.png",
+          "text": "Beret, step 3 of 4."
+        },
+        {
+          "id": "beret-g3",
+          "label": "Plumed beret",
+          "image": "../../../docs/clips/a24-hats/beret-g3.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/beret-g3.png",
+          "text": "Beret, step 4 of 4."
+        },
+        {
+          "id": "cavalier-g0",
+          "label": "One feather",
+          "image": "../../../docs/clips/a24-hats/cavalier-g0.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/cavalier-g0.png",
+          "text": "Feathered hat, step 1 of 4."
+        },
+        {
+          "id": "cavalier-g1",
+          "label": "Plumed hat",
+          "image": "../../../docs/clips/a24-hats/cavalier-g1.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/cavalier-g1.png",
+          "text": "Feathered hat, step 2 of 4."
+        },
+        {
+          "id": "cavalier-g2",
+          "label": "Two plumes",
+          "image": "../../../docs/clips/a24-hats/cavalier-g2.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/cavalier-g2.png",
+          "text": "Feathered hat, step 3 of 4."
+        },
+        {
+          "id": "cavalier-g3",
+          "label": "Grand plumes",
+          "image": "../../../docs/clips/a24-hats/cavalier-g3.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/cavalier-g3.png",
+          "text": "Feathered hat, step 4 of 4."
+        },
+        {
+          "id": "tricorn-g0",
+          "label": "Battered tricorn",
+          "image": "../../../docs/clips/a24-hats/tricorn-g0.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/tricorn-g0.png",
+          "text": "Tricorn, step 1 of 4."
+        },
+        {
+          "id": "tricorn-g1",
+          "label": "Tricorn",
+          "image": "../../../docs/clips/a24-hats/tricorn-g1.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/tricorn-g1.png",
+          "text": "Tricorn, step 2 of 4."
+        },
+        {
+          "id": "tricorn-g2",
+          "label": "Braided tricorn",
+          "image": "../../../docs/clips/a24-hats/tricorn-g2.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/tricorn-g2.png",
+          "text": "Tricorn, step 3 of 4."
+        },
+        {
+          "id": "tricorn-g3",
+          "label": "Captain's tricorn",
+          "image": "../../../docs/clips/a24-hats/tricorn-g3.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/tricorn-g3.png",
+          "text": "Tricorn, step 4 of 4."
+        },
+        {
+          "id": "bicorne-g0",
+          "label": "Plain bicorne",
+          "image": "../../../docs/clips/a24-hats/bicorne-g0.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/bicorne-g0.png",
+          "text": "Bicorne, step 1 of 4."
+        },
+        {
+          "id": "bicorne-g1",
+          "label": "Edged bicorne",
+          "image": "../../../docs/clips/a24-hats/bicorne-g1.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/bicorne-g1.png",
+          "text": "Bicorne, step 2 of 4."
+        },
+        {
+          "id": "bicorne-g2",
+          "label": "Cockade bicorne",
+          "image": "../../../docs/clips/a24-hats/bicorne-g2.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/bicorne-g2.png",
+          "text": "Bicorne, step 3 of 4."
+        },
+        {
+          "id": "bicorne-g3",
+          "label": "Admiral's bicorne",
+          "image": "../../../docs/clips/a24-hats/bicorne-g3.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/bicorne-g3.png",
+          "text": "Bicorne, step 4 of 4."
+        },
+        {
+          "id": "wizard-g0",
+          "label": "Floppy cone",
+          "image": "../../../docs/clips/a24-hats/wizard-g0.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/wizard-g0.png",
+          "text": "Wizard hat, step 1 of 4."
+        },
+        {
+          "id": "wizard-g1",
+          "label": "Wizard hat",
+          "image": "../../../docs/clips/a24-hats/wizard-g1.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/wizard-g1.png",
+          "text": "Wizard hat, step 2 of 4."
+        },
+        {
+          "id": "wizard-g2",
+          "label": "Starry hat",
+          "image": "../../../docs/clips/a24-hats/wizard-g2.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/wizard-g2.png",
+          "text": "Wizard hat, step 3 of 4."
+        },
+        {
+          "id": "wizard-g3",
+          "label": "Archmage hat",
+          "image": "../../../docs/clips/a24-hats/wizard-g3.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/wizard-g3.png",
+          "text": "Wizard hat, step 4 of 4."
+        },
+        {
+          "id": "witch-g0",
+          "label": "Crumpled hat",
+          "image": "../../../docs/clips/a24-hats/witch-g0.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/witch-g0.png",
+          "text": "Witch hat, step 1 of 4."
+        },
+        {
+          "id": "witch-g1",
+          "label": "Witch hat",
+          "image": "../../../docs/clips/a24-hats/witch-g1.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/witch-g1.png",
+          "text": "Witch hat, step 2 of 4."
+        },
+        {
+          "id": "witch-g2",
+          "label": "Buckled hat",
+          "image": "../../../docs/clips/a24-hats/witch-g2.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/witch-g2.png",
+          "text": "Witch hat, step 3 of 4."
+        },
+        {
+          "id": "witch-g3",
+          "label": "Coven hat",
+          "image": "../../../docs/clips/a24-hats/witch-g3.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/witch-g3.png",
+          "text": "Witch hat, step 4 of 4."
+        },
+        {
+          "id": "tophat-g0",
+          "label": "Crushed top hat",
+          "image": "../../../docs/clips/a24-hats/tophat-g0.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/tophat-g0.png",
+          "text": "Top hat, step 1 of 4."
+        },
+        {
+          "id": "tophat-g1",
+          "label": "Top hat",
+          "image": "../../../docs/clips/a24-hats/tophat-g1.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/tophat-g1.png",
+          "text": "Top hat, step 2 of 4."
+        },
+        {
+          "id": "tophat-g2",
+          "label": "Tall top hat",
+          "image": "../../../docs/clips/a24-hats/tophat-g2.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/tophat-g2.png",
+          "text": "Top hat, step 3 of 4."
+        },
+        {
+          "id": "tophat-g3",
+          "label": "Grand top hat",
+          "image": "../../../docs/clips/a24-hats/tophat-g3.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/tophat-g3.png",
+          "text": "Top hat, step 4 of 4."
+        },
+        {
+          "id": "furhat-g0",
+          "label": "Coonskin cap",
+          "image": "../../../docs/clips/a24-hats/furhat-g0.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/furhat-g0.png",
+          "text": "Fur hat, step 1 of 4."
+        },
+        {
+          "id": "furhat-g1",
+          "label": "Fur cap",
+          "image": "../../../docs/clips/a24-hats/furhat-g1.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/furhat-g1.png",
+          "text": "Fur hat, step 2 of 4."
+        },
+        {
+          "id": "furhat-g2",
+          "label": "Ear-flap hat",
+          "image": "../../../docs/clips/a24-hats/furhat-g2.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/furhat-g2.png",
+          "text": "Fur hat, step 3 of 4."
+        },
+        {
+          "id": "furhat-g3",
+          "label": "Tall fur hat",
+          "image": "../../../docs/clips/a24-hats/furhat-g3.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/furhat-g3.png",
+          "text": "Fur hat, step 4 of 4."
+        },
+        {
+          "id": "jester-g0",
+          "label": "Sack cap",
+          "image": "../../../docs/clips/a24-hats/jester-g0.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/jester-g0.png",
+          "text": "Jester's cap, step 1 of 4."
+        },
+        {
+          "id": "jester-g1",
+          "label": "Two-horned cap",
+          "image": "../../../docs/clips/a24-hats/jester-g1.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/jester-g1.png",
+          "text": "Jester's cap, step 2 of 4."
+        },
+        {
+          "id": "jester-g2",
+          "label": "Three-horned cap",
+          "image": "../../../docs/clips/a24-hats/jester-g2.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/jester-g2.png",
+          "text": "Jester's cap, step 3 of 4."
+        },
+        {
+          "id": "jester-g3",
+          "label": "Motley cap",
+          "image": "../../../docs/clips/a24-hats/jester-g3.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/jester-g3.png",
+          "text": "Jester's cap, step 4 of 4."
+        },
+        {
+          "id": "mitre-g0",
+          "label": "Skullcap",
+          "image": "../../../docs/clips/a24-hats/mitre-g0.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/mitre-g0.png",
+          "text": "Mitre, step 1 of 4."
+        },
+        {
+          "id": "mitre-g1",
+          "label": "Low mitre",
+          "image": "../../../docs/clips/a24-hats/mitre-g1.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/mitre-g1.png",
+          "text": "Mitre, step 2 of 4."
+        },
+        {
+          "id": "mitre-g2",
+          "label": "Mitre",
+          "image": "../../../docs/clips/a24-hats/mitre-g2.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/mitre-g2.png",
+          "text": "Mitre, step 3 of 4."
+        },
+        {
+          "id": "mitre-g3",
+          "label": "Jewelled mitre",
+          "image": "../../../docs/clips/a24-hats/mitre-g3.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/mitre-g3.png",
+          "text": "Mitre, step 4 of 4."
+        }
+      ]
+    },
+    {
+      "id": "cloth",
+      "kind": "board",
+      "rarity": "rare",
+      "title": "Hoods and cloth",
+      "text": "Bandana, headband, turban, kerchief, hood, leather hood, mail coif, beast pelt.",
+      "why": "Hoods are the Archer's, kept close to the head (not puffy). The face shows through the opening, with a fringe where the hair has one.",
+      "pick": [
+        "hood-g1",
+        "hood-g3",
+        "coif-g3",
+        "peltHood-g1",
+        "bandana-g2"
+      ],
+      "details": "Picks: the hood ladder and the wolf pelt read best.",
+      "items": [
+        {
+          "id": "bandana-g0",
+          "label": "Rag",
+          "image": "../../../docs/clips/a24-hats/bandana-g0.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/bandana-g0.png",
+          "text": "Bandana, step 1 of 4."
+        },
+        {
+          "id": "bandana-g1",
+          "label": "Bandana",
+          "image": "../../../docs/clips/a24-hats/bandana-g1.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/bandana-g1.png",
+          "text": "Bandana, step 2 of 4."
+        },
+        {
+          "id": "bandana-g2",
+          "label": "Spotted bandana",
+          "image": "../../../docs/clips/a24-hats/bandana-g2.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/bandana-g2.png",
+          "text": "Bandana, step 3 of 4."
+        },
+        {
+          "id": "bandana-g3",
+          "label": "Coin bandana",
+          "image": "../../../docs/clips/a24-hats/bandana-g3.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/bandana-g3.png",
+          "text": "Bandana, step 4 of 4."
+        },
+        {
+          "id": "headband-g0",
+          "label": "Rag strip",
+          "image": "../../../docs/clips/a24-hats/headband-g0.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/headband-g0.png",
+          "text": "Headband, step 1 of 4."
+        },
+        {
+          "id": "headband-g1",
+          "label": "Headband",
+          "image": "../../../docs/clips/a24-hats/headband-g1.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/headband-g1.png",
+          "text": "Headband, step 2 of 4."
+        },
+        {
+          "id": "headband-g2",
+          "label": "Studded band",
+          "image": "../../../docs/clips/a24-hats/headband-g2.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/headband-g2.png",
+          "text": "Headband, step 3 of 4."
+        },
+        {
+          "id": "headband-g3",
+          "label": "Feathered band",
+          "image": "../../../docs/clips/a24-hats/headband-g3.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/headband-g3.png",
+          "text": "Headband, step 4 of 4."
+        },
+        {
+          "id": "turban-g0",
+          "label": "Head wrap",
+          "image": "../../../docs/clips/a24-hats/turban-g0.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/turban-g0.png",
+          "text": "Turban, step 1 of 4."
+        },
+        {
+          "id": "turban-g1",
+          "label": "Turban",
+          "image": "../../../docs/clips/a24-hats/turban-g1.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/turban-g1.png",
+          "text": "Turban, step 2 of 4."
+        },
+        {
+          "id": "turban-g2",
+          "label": "Jewelled turban",
+          "image": "../../../docs/clips/a24-hats/turban-g2.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/turban-g2.png",
+          "text": "Turban, step 3 of 4."
+        },
+        {
+          "id": "turban-g3",
+          "label": "Grand turban",
+          "image": "../../../docs/clips/a24-hats/turban-g3.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/turban-g3.png",
+          "text": "Turban, step 4 of 4."
+        },
+        {
+          "id": "kerchief-g0",
+          "label": "Rag scarf",
+          "image": "../../../docs/clips/a24-hats/kerchief-g0.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/kerchief-g0.png",
+          "text": "Kerchief, step 1 of 4."
+        },
+        {
+          "id": "kerchief-g1",
+          "label": "Kerchief",
+          "image": "../../../docs/clips/a24-hats/kerchief-g1.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/kerchief-g1.png",
+          "text": "Kerchief, step 2 of 4."
+        },
+        {
+          "id": "kerchief-g2",
+          "label": "Bordered kerchief",
+          "image": "../../../docs/clips/a24-hats/kerchief-g2.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/kerchief-g2.png",
+          "text": "Kerchief, step 3 of 4."
+        },
+        {
+          "id": "kerchief-g3",
+          "label": "Veil",
+          "image": "../../../docs/clips/a24-hats/kerchief-g3.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/kerchief-g3.png",
+          "text": "Kerchief, step 4 of 4."
+        },
+        {
+          "id": "hood-g0",
+          "label": "Sack hood",
+          "image": "../../../docs/clips/a24-hats/hood-g0.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/hood-g0.png",
+          "text": "Hood, step 1 of 4."
+        },
+        {
+          "id": "hood-g1",
+          "label": "Hood",
+          "image": "../../../docs/clips/a24-hats/hood-g1.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/hood-g1.png",
+          "text": "Hood, step 2 of 4."
+        },
+        {
+          "id": "hood-g2",
+          "label": "Dagged hood",
+          "image": "../../../docs/clips/a24-hats/hood-g2.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/hood-g2.png",
+          "text": "Hood, step 3 of 4."
+        },
+        {
+          "id": "hood-g3",
+          "label": "Long-tailed hood",
+          "image": "../../../docs/clips/a24-hats/hood-g3.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/hood-g3.png",
+          "text": "Hood, step 4 of 4."
+        },
+        {
+          "id": "leatherhood-g0",
+          "label": "Hide hood",
+          "image": "../../../docs/clips/a24-hats/leatherhood-g0.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/leatherhood-g0.png",
+          "text": "Leather hood, step 1 of 4."
+        },
+        {
+          "id": "leatherhood-g1",
+          "label": "Leather hood",
+          "image": "../../../docs/clips/a24-hats/leatherhood-g1.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/leatherhood-g1.png",
+          "text": "Leather hood, step 2 of 4."
+        },
+        {
+          "id": "leatherhood-g2",
+          "label": "Scalloped hood",
+          "image": "../../../docs/clips/a24-hats/leatherhood-g2.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/leatherhood-g2.png",
+          "text": "Leather hood, step 3 of 4."
+        },
+        {
+          "id": "leatherhood-g3",
+          "label": "Ranger's hood",
+          "image": "../../../docs/clips/a24-hats/leatherhood-g3.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/leatherhood-g3.png",
+          "text": "Leather hood, step 4 of 4."
+        },
+        {
+          "id": "coif-g0",
+          "label": "Padded cap",
+          "image": "../../../docs/clips/a24-hats/coif-g0.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/coif-g0.png",
+          "text": "Mail coif, step 1 of 4."
+        },
+        {
+          "id": "coif-g1",
+          "label": "Mail coif",
+          "image": "../../../docs/clips/a24-hats/coif-g1.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/coif-g1.png",
+          "text": "Mail coif, step 2 of 4."
+        },
+        {
+          "id": "coif-g2",
+          "label": "Banded coif",
+          "image": "../../../docs/clips/a24-hats/coif-g2.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/coif-g2.png",
+          "text": "Mail coif, step 3 of 4."
+        },
+        {
+          "id": "coif-g3",
+          "label": "Coif and cap",
+          "image": "../../../docs/clips/a24-hats/coif-g3.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/coif-g3.png",
+          "text": "Mail coif, step 4 of 4."
+        },
+        {
+          "id": "peltHood-g0",
+          "label": "Pelt",
+          "image": "../../../docs/clips/a24-hats/peltHood-g0.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/peltHood-g0.png",
+          "text": "Pelt hood, step 1 of 4."
+        },
+        {
+          "id": "peltHood-g1",
+          "label": "Wolf pelt",
+          "image": "../../../docs/clips/a24-hats/peltHood-g1.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/peltHood-g1.png",
+          "text": "Pelt hood, step 2 of 4."
+        },
+        {
+          "id": "peltHood-g2",
+          "label": "Bear pelt",
+          "image": "../../../docs/clips/a24-hats/peltHood-g2.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/peltHood-g2.png",
+          "text": "Pelt hood, step 3 of 4."
+        },
+        {
+          "id": "peltHood-g3",
+          "label": "Great beast pelt",
+          "image": "../../../docs/clips/a24-hats/peltHood-g3.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/peltHood-g3.png",
+          "text": "Pelt hood, step 4 of 4."
+        }
+      ]
+    },
+    {
+      "id": "helms",
+      "kind": "board",
+      "rarity": "rare",
+      "title": "Helms",
+      "text": "Leather cap, pot, kettle, nasal, great helm, barbute, sallet, horned, winged, kabuto, arena, morion, skull.",
+      "why": "Helms use the Warhelm's bowl, split light and dark on the centre line. Steps: crude, plain, fine, grand, each a new outline (horns grow, crests and plates are added).",
+      "pick": [
+        "pothelm-g0",
+        "kettle-g1",
+        "nasal-g1",
+        "greathelm-g1",
+        "horned-g3",
+        "barbute-g3"
+      ],
+      "details": "Picks: a clear peasant-to-knight line.",
+      "items": [
+        {
+          "id": "leathercap-g0",
+          "label": "Skull cap",
+          "image": "../../../docs/clips/a24-hats/leathercap-g0.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/leathercap-g0.png",
+          "text": "Leather cap, step 1 of 4."
+        },
+        {
+          "id": "leathercap-g1",
+          "label": "Ear-flap cap",
+          "image": "../../../docs/clips/a24-hats/leathercap-g1.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/leathercap-g1.png",
+          "text": "Leather cap, step 2 of 4."
+        },
+        {
+          "id": "leathercap-g2",
+          "label": "Banded cap",
+          "image": "../../../docs/clips/a24-hats/leathercap-g2.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/leathercap-g2.png",
+          "text": "Leather cap, step 3 of 4."
+        },
+        {
+          "id": "leathercap-g3",
+          "label": "Reinforced cap",
+          "image": "../../../docs/clips/a24-hats/leathercap-g3.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/leathercap-g3.png",
+          "text": "Leather cap, step 4 of 4."
+        },
+        {
+          "id": "pothelm-g0",
+          "label": "Cooking pot",
+          "image": "../../../docs/clips/a24-hats/pothelm-g0.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/pothelm-g0.png",
+          "text": "Pot helm, step 1 of 4."
+        },
+        {
+          "id": "pothelm-g1",
+          "label": "Pot helm",
+          "image": "../../../docs/clips/a24-hats/pothelm-g1.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/pothelm-g1.png",
+          "text": "Pot helm, step 2 of 4."
+        },
+        {
+          "id": "pothelm-g2",
+          "label": "Rimmed pot",
+          "image": "../../../docs/clips/a24-hats/pothelm-g2.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/pothelm-g2.png",
+          "text": "Pot helm, step 3 of 4."
+        },
+        {
+          "id": "pothelm-g3",
+          "label": "Ridged pot",
+          "image": "../../../docs/clips/a24-hats/pothelm-g3.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/pothelm-g3.png",
+          "text": "Pot helm, step 4 of 4."
+        },
+        {
+          "id": "kettle-g0",
+          "label": "Narrow kettle",
+          "image": "../../../docs/clips/a24-hats/kettle-g0.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/kettle-g0.png",
+          "text": "Kettle hat, step 1 of 4."
+        },
+        {
+          "id": "kettle-g1",
+          "label": "Kettle hat",
+          "image": "../../../docs/clips/a24-hats/kettle-g1.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/kettle-g1.png",
+          "text": "Kettle hat, step 2 of 4."
+        },
+        {
+          "id": "kettle-g2",
+          "label": "Ridged kettle",
+          "image": "../../../docs/clips/a24-hats/kettle-g2.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/kettle-g2.png",
+          "text": "Kettle hat, step 3 of 4."
+        },
+        {
+          "id": "kettle-g3",
+          "label": "Fluted kettle",
+          "image": "../../../docs/clips/a24-hats/kettle-g3.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/kettle-g3.png",
+          "text": "Kettle hat, step 4 of 4."
+        },
+        {
+          "id": "nasal-g0",
+          "label": "Iron cone",
+          "image": "../../../docs/clips/a24-hats/nasal-g0.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/nasal-g0.png",
+          "text": "Nasal helm, step 1 of 4."
+        },
+        {
+          "id": "nasal-g1",
+          "label": "Nasal helm",
+          "image": "../../../docs/clips/a24-hats/nasal-g1.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/nasal-g1.png",
+          "text": "Nasal helm, step 2 of 4."
+        },
+        {
+          "id": "nasal-g2",
+          "label": "Banded nasal",
+          "image": "../../../docs/clips/a24-hats/nasal-g2.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/nasal-g2.png",
+          "text": "Nasal helm, step 3 of 4."
+        },
+        {
+          "id": "nasal-g3",
+          "label": "Nasal and mail",
+          "image": "../../../docs/clips/a24-hats/nasal-g3.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/nasal-g3.png",
+          "text": "Nasal helm, step 4 of 4."
+        },
+        {
+          "id": "greathelm-g0",
+          "label": "Bucket helm",
+          "image": "../../../docs/clips/a24-hats/greathelm-g0.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/greathelm-g0.png",
+          "text": "Great helm, step 1 of 4."
+        },
+        {
+          "id": "greathelm-g1",
+          "label": "Great helm",
+          "image": "../../../docs/clips/a24-hats/greathelm-g1.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/greathelm-g1.png",
+          "text": "Great helm, step 2 of 4."
+        },
+        {
+          "id": "greathelm-g2",
+          "label": "Sugarloaf helm",
+          "image": "../../../docs/clips/a24-hats/greathelm-g2.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/greathelm-g2.png",
+          "text": "Great helm, step 3 of 4."
+        },
+        {
+          "id": "greathelm-g3",
+          "label": "Crested helm",
+          "image": "../../../docs/clips/a24-hats/greathelm-g3.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/greathelm-g3.png",
+          "text": "Great helm, step 4 of 4."
+        },
+        {
+          "id": "barbute-g0",
+          "label": "Open helm",
+          "image": "../../../docs/clips/a24-hats/barbute-g0.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/barbute-g0.png",
+          "text": "Barbute, step 1 of 4."
+        },
+        {
+          "id": "barbute-g1",
+          "label": "Barbute",
+          "image": "../../../docs/clips/a24-hats/barbute-g1.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/barbute-g1.png",
+          "text": "Barbute, step 2 of 4."
+        },
+        {
+          "id": "barbute-g2",
+          "label": "Keeled barbute",
+          "image": "../../../docs/clips/a24-hats/barbute-g2.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/barbute-g2.png",
+          "text": "Barbute, step 3 of 4."
+        },
+        {
+          "id": "barbute-g3",
+          "label": "Crested barbute",
+          "image": "../../../docs/clips/a24-hats/barbute-g3.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/barbute-g3.png",
+          "text": "Barbute, step 4 of 4."
+        },
+        {
+          "id": "sallet-g0",
+          "label": "Open sallet",
+          "image": "../../../docs/clips/a24-hats/sallet-g0.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/sallet-g0.png",
+          "text": "Sallet, step 1 of 4."
+        },
+        {
+          "id": "sallet-g1",
+          "label": "Visored sallet",
+          "image": "../../../docs/clips/a24-hats/sallet-g1.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/sallet-g1.png",
+          "text": "Sallet, step 2 of 4."
+        },
+        {
+          "id": "sallet-g2",
+          "label": "Long-tailed sallet",
+          "image": "../../../docs/clips/a24-hats/sallet-g2.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/sallet-g2.png",
+          "text": "Sallet, step 3 of 4."
+        },
+        {
+          "id": "sallet-g3",
+          "label": "Sallet and bevor",
+          "image": "../../../docs/clips/a24-hats/sallet-g3.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/sallet-g3.png",
+          "text": "Sallet, step 4 of 4."
+        },
+        {
+          "id": "horned-g0",
+          "label": "Nub-horned cap",
+          "image": "../../../docs/clips/a24-hats/horned-g0.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/horned-g0.png",
+          "text": "Horned helm, step 1 of 4."
+        },
+        {
+          "id": "horned-g1",
+          "label": "Horned helm",
+          "image": "../../../docs/clips/a24-hats/horned-g1.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/horned-g1.png",
+          "text": "Horned helm, step 2 of 4."
+        },
+        {
+          "id": "horned-g2",
+          "label": "Ram's helm",
+          "image": "../../../docs/clips/a24-hats/horned-g2.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/horned-g2.png",
+          "text": "Horned helm, step 3 of 4."
+        },
+        {
+          "id": "horned-g3",
+          "label": "Great-horned helm",
+          "image": "../../../docs/clips/a24-hats/horned-g3.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/horned-g3.png",
+          "text": "Horned helm, step 4 of 4."
+        },
+        {
+          "id": "winged-g0",
+          "label": "Feathered cap",
+          "image": "../../../docs/clips/a24-hats/winged-g0.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/winged-g0.png",
+          "text": "Winged helm, step 1 of 4."
+        },
+        {
+          "id": "winged-g1",
+          "label": "Winged helm",
+          "image": "../../../docs/clips/a24-hats/winged-g1.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/winged-g1.png",
+          "text": "Winged helm, step 2 of 4."
+        },
+        {
+          "id": "winged-g2",
+          "label": "Great-winged helm",
+          "image": "../../../docs/clips/a24-hats/winged-g2.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/winged-g2.png",
+          "text": "Winged helm, step 3 of 4."
+        },
+        {
+          "id": "winged-g3",
+          "label": "Crested winged helm",
+          "image": "../../../docs/clips/a24-hats/winged-g3.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/winged-g3.png",
+          "text": "Winged helm, step 4 of 4."
+        },
+        {
+          "id": "kabuto-g0",
+          "label": "Footman's kabuto",
+          "image": "../../../docs/clips/a24-hats/kabuto-g0.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/kabuto-g0.png",
+          "text": "Kabuto, step 1 of 4."
+        },
+        {
+          "id": "kabuto-g1",
+          "label": "Kabuto",
+          "image": "../../../docs/clips/a24-hats/kabuto-g1.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/kabuto-g1.png",
+          "text": "Kabuto, step 2 of 4."
+        },
+        {
+          "id": "kabuto-g2",
+          "label": "Moon-crest kabuto",
+          "image": "../../../docs/clips/a24-hats/kabuto-g2.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/kabuto-g2.png",
+          "text": "Kabuto, step 3 of 4."
+        },
+        {
+          "id": "kabuto-g3",
+          "label": "General's kabuto",
+          "image": "../../../docs/clips/a24-hats/kabuto-g3.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/kabuto-g3.png",
+          "text": "Kabuto, step 4 of 4."
+        },
+        {
+          "id": "gladiator-g0",
+          "label": "Grille helm",
+          "image": "../../../docs/clips/a24-hats/gladiator-g0.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/gladiator-g0.png",
+          "text": "Gladiator helm, step 1 of 4."
+        },
+        {
+          "id": "gladiator-g1",
+          "label": "Crested helm",
+          "image": "../../../docs/clips/a24-hats/gladiator-g1.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/gladiator-g1.png",
+          "text": "Gladiator helm, step 2 of 4."
+        },
+        {
+          "id": "gladiator-g2",
+          "label": "Finned helm",
+          "image": "../../../docs/clips/a24-hats/gladiator-g2.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/gladiator-g2.png",
+          "text": "Gladiator helm, step 3 of 4."
+        },
+        {
+          "id": "gladiator-g3",
+          "label": "Champion's helm",
+          "image": "../../../docs/clips/a24-hats/gladiator-g3.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/gladiator-g3.png",
+          "text": "Gladiator helm, step 4 of 4."
+        },
+        {
+          "id": "morion-g0",
+          "label": "Cabasset",
+          "image": "../../../docs/clips/a24-hats/morion-g0.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/morion-g0.png",
+          "text": "Morion, step 1 of 4."
+        },
+        {
+          "id": "morion-g1",
+          "label": "Morion",
+          "image": "../../../docs/clips/a24-hats/morion-g1.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/morion-g1.png",
+          "text": "Morion, step 2 of 4."
+        },
+        {
+          "id": "morion-g2",
+          "label": "High-combed morion",
+          "image": "../../../docs/clips/a24-hats/morion-g2.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/morion-g2.png",
+          "text": "Morion, step 3 of 4."
+        },
+        {
+          "id": "morion-g3",
+          "label": "Etched morion",
+          "image": "../../../docs/clips/a24-hats/morion-g3.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/morion-g3.png",
+          "text": "Morion, step 4 of 4."
+        },
+        {
+          "id": "skullhelm-g0",
+          "label": "Goat skull",
+          "image": "../../../docs/clips/a24-hats/skullhelm-g0.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/skullhelm-g0.png",
+          "text": "Skull helm, step 1 of 4."
+        },
+        {
+          "id": "skullhelm-g1",
+          "label": "Ox skull",
+          "image": "../../../docs/clips/a24-hats/skullhelm-g1.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/skullhelm-g1.png",
+          "text": "Skull helm, step 2 of 4."
+        },
+        {
+          "id": "skullhelm-g2",
+          "label": "Beast skull",
+          "image": "../../../docs/clips/a24-hats/skullhelm-g2.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/skullhelm-g2.png",
+          "text": "Skull helm, step 3 of 4."
+        },
+        {
+          "id": "skullhelm-g3",
+          "label": "Dragon skull",
+          "image": "../../../docs/clips/a24-hats/skullhelm-g3.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/skullhelm-g3.png",
+          "text": "Skull helm, step 4 of 4."
+        }
+      ]
+    },
+    {
+      "id": "crowns",
+      "kind": "board",
+      "rarity": "rare",
+      "title": "Crowns and wreaths",
+      "text": "Crown, circlet, tiara, laurel, flower crown, antler headdress.",
+      "why": "These sit on top of the hair and leave it as it is. The antlers are the Poacher's ones you liked.",
+      "pick": [
+        "crown-g2",
+        "crown-g3",
+        "laurel-g2",
+        "antlers-g2"
+      ],
+      "details": "Picks: crowns and antlers stand out most.",
+      "items": [
+        {
+          "id": "crown-g0",
+          "label": "Spiked band",
+          "image": "../../../docs/clips/a24-hats/crown-g0.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/crown-g0.png",
+          "text": "Crown, step 1 of 4."
+        },
+        {
+          "id": "crown-g1",
+          "label": "Crown",
+          "image": "../../../docs/clips/a24-hats/crown-g1.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/crown-g1.png",
+          "text": "Crown, step 2 of 4."
+        },
+        {
+          "id": "crown-g2",
+          "label": "Fleured crown",
+          "image": "../../../docs/clips/a24-hats/crown-g2.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/crown-g2.png",
+          "text": "Crown, step 3 of 4."
+        },
+        {
+          "id": "crown-g3",
+          "label": "Arched crown",
+          "image": "../../../docs/clips/a24-hats/crown-g3.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/crown-g3.png",
+          "text": "Crown, step 4 of 4."
+        },
+        {
+          "id": "circlet-g0",
+          "label": "Wire circlet",
+          "image": "../../../docs/clips/a24-hats/circlet-g0.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/circlet-g0.png",
+          "text": "Circlet, step 1 of 4."
+        },
+        {
+          "id": "circlet-g1",
+          "label": "Circlet",
+          "image": "../../../docs/clips/a24-hats/circlet-g1.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/circlet-g1.png",
+          "text": "Circlet, step 2 of 4."
+        },
+        {
+          "id": "circlet-g2",
+          "label": "Peaked circlet",
+          "image": "../../../docs/clips/a24-hats/circlet-g2.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/circlet-g2.png",
+          "text": "Circlet, step 3 of 4."
+        },
+        {
+          "id": "circlet-g3",
+          "label": "Winged circlet",
+          "image": "../../../docs/clips/a24-hats/circlet-g3.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/circlet-g3.png",
+          "text": "Circlet, step 4 of 4."
+        },
+        {
+          "id": "tiara-g0",
+          "label": "Comb",
+          "image": "../../../docs/clips/a24-hats/tiara-g0.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/tiara-g0.png",
+          "text": "Tiara, step 1 of 4."
+        },
+        {
+          "id": "tiara-g1",
+          "label": "Tiara",
+          "image": "../../../docs/clips/a24-hats/tiara-g1.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/tiara-g1.png",
+          "text": "Tiara, step 2 of 4."
+        },
+        {
+          "id": "tiara-g2",
+          "label": "Jewelled tiara",
+          "image": "../../../docs/clips/a24-hats/tiara-g2.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/tiara-g2.png",
+          "text": "Tiara, step 3 of 4."
+        },
+        {
+          "id": "tiara-g3",
+          "label": "Sunburst tiara",
+          "image": "../../../docs/clips/a24-hats/tiara-g3.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/tiara-g3.png",
+          "text": "Tiara, step 4 of 4."
+        },
+        {
+          "id": "laurel-g0",
+          "label": "Twig wreath",
+          "image": "../../../docs/clips/a24-hats/laurel-g0.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/laurel-g0.png",
+          "text": "Wreath, step 1 of 4."
+        },
+        {
+          "id": "laurel-g1",
+          "label": "Laurel wreath",
+          "image": "../../../docs/clips/a24-hats/laurel-g1.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/laurel-g1.png",
+          "text": "Wreath, step 2 of 4."
+        },
+        {
+          "id": "laurel-g2",
+          "label": "Full laurel",
+          "image": "../../../docs/clips/a24-hats/laurel-g2.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/laurel-g2.png",
+          "text": "Wreath, step 3 of 4."
+        },
+        {
+          "id": "laurel-g3",
+          "label": "Ribboned laurel",
+          "image": "../../../docs/clips/a24-hats/laurel-g3.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/laurel-g3.png",
+          "text": "Wreath, step 4 of 4."
+        },
+        {
+          "id": "flowercrown-g0",
+          "label": "Daisy chain",
+          "image": "../../../docs/clips/a24-hats/flowercrown-g0.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/flowercrown-g0.png",
+          "text": "Flower crown, step 1 of 4."
+        },
+        {
+          "id": "flowercrown-g1",
+          "label": "Flower crown",
+          "image": "../../../docs/clips/a24-hats/flowercrown-g1.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/flowercrown-g1.png",
+          "text": "Flower crown, step 2 of 4."
+        },
+        {
+          "id": "flowercrown-g2",
+          "label": "Blossom crown",
+          "image": "../../../docs/clips/a24-hats/flowercrown-g2.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/flowercrown-g2.png",
+          "text": "Flower crown, step 3 of 4."
+        },
+        {
+          "id": "flowercrown-g3",
+          "label": "Trailing crown",
+          "image": "../../../docs/clips/a24-hats/flowercrown-g3.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/flowercrown-g3.png",
+          "text": "Flower crown, step 4 of 4."
+        },
+        {
+          "id": "antlers-g0",
+          "label": "Spikes",
+          "image": "../../../docs/clips/a24-hats/antlers-g0.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/antlers-g0.png",
+          "text": "Antler headdress, step 1 of 4."
+        },
+        {
+          "id": "antlers-g1",
+          "label": "Forked antlers",
+          "image": "../../../docs/clips/a24-hats/antlers-g1.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/antlers-g1.png",
+          "text": "Antler headdress, step 2 of 4."
+        },
+        {
+          "id": "antlers-g2",
+          "label": "Stag antlers",
+          "image": "../../../docs/clips/a24-hats/antlers-g2.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/antlers-g2.png",
+          "text": "Antler headdress, step 3 of 4."
+        },
+        {
+          "id": "antlers-g3",
+          "label": "Great antlers",
+          "image": "../../../docs/clips/a24-hats/antlers-g3.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/antlers-g3.png",
+          "text": "Antler headdress, step 4 of 4."
+        }
+      ]
+    },
+    {
+      "id": "masks",
+      "kind": "board",
+      "rarity": "rare",
+      "title": "Masks on the head",
+      "text": "A fox, a demon and a carved mask, worn tipped back on the head.",
+      "why": "Worn pushed up so the face still shows. Steps add paint, cords, horns and gold.",
+      "pick": [
+        "foxmask-g1",
+        "onimask-g2"
+      ],
+      "details": "Picks: the fox and the horned demon.",
+      "items": [
+        {
+          "id": "foxmask-g0",
+          "label": "Carved fox",
+          "image": "../../../docs/clips/a24-hats/foxmask-g0.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/foxmask-g0.png",
+          "text": "Fox mask, step 1 of 4."
+        },
+        {
+          "id": "foxmask-g1",
+          "label": "Fox mask",
+          "image": "../../../docs/clips/a24-hats/foxmask-g1.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/foxmask-g1.png",
+          "text": "Fox mask, step 2 of 4."
+        },
+        {
+          "id": "foxmask-g2",
+          "label": "Tasselled fox",
+          "image": "../../../docs/clips/a24-hats/foxmask-g2.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/foxmask-g2.png",
+          "text": "Fox mask, step 3 of 4."
+        },
+        {
+          "id": "foxmask-g3",
+          "label": "Gilded fox",
+          "image": "../../../docs/clips/a24-hats/foxmask-g3.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/foxmask-g3.png",
+          "text": "Fox mask, step 4 of 4."
+        },
+        {
+          "id": "onimask-g0",
+          "label": "Carved demon",
+          "image": "../../../docs/clips/a24-hats/onimask-g0.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/onimask-g0.png",
+          "text": "Demon mask, step 1 of 4."
+        },
+        {
+          "id": "onimask-g1",
+          "label": "Demon mask",
+          "image": "../../../docs/clips/a24-hats/onimask-g1.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/onimask-g1.png",
+          "text": "Demon mask, step 2 of 4."
+        },
+        {
+          "id": "onimask-g2",
+          "label": "Horned demon",
+          "image": "../../../docs/clips/a24-hats/onimask-g2.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/onimask-g2.png",
+          "text": "Demon mask, step 3 of 4."
+        },
+        {
+          "id": "onimask-g3",
+          "label": "Gilded demon",
+          "image": "../../../docs/clips/a24-hats/onimask-g3.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/onimask-g3.png",
+          "text": "Demon mask, step 4 of 4."
+        },
+        {
+          "id": "woodmask-g0",
+          "label": "Bark mask",
+          "image": "../../../docs/clips/a24-hats/woodmask-g0.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/woodmask-g0.png",
+          "text": "Tribal mask, step 1 of 4."
+        },
+        {
+          "id": "woodmask-g1",
+          "label": "Carved mask",
+          "image": "../../../docs/clips/a24-hats/woodmask-g1.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/woodmask-g1.png",
+          "text": "Tribal mask, step 2 of 4."
+        },
+        {
+          "id": "woodmask-g2",
+          "label": "Feathered mask",
+          "image": "../../../docs/clips/a24-hats/woodmask-g2.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/woodmask-g2.png",
+          "text": "Tribal mask, step 3 of 4."
+        },
+        {
+          "id": "woodmask-g3",
+          "label": "Sun mask",
+          "image": "../../../docs/clips/a24-hats/woodmask-g3.png",
+          "thumb": "../../../docs/clips/a24-hats/thumbs/woodmask-g3.png",
+          "text": "Tribal mask, step 4 of 4."
+        }
+      ]
+    },
+    {
+      "id": "wear",
+      "kind": "board",
+      "rarity": "rare",
+      "title": "Hair, wear and materials",
+      "text": "One piece per picture: on twelve heads, worn down, in each material, with each extra.",
+      "why": "Checks that any mix works: hair styles under it, dents, tears, cracks and patches, every material, extra feathers, plumes, horns and wings.",
+      "pick": [
+        "fit-hood",
+        "fit-horned",
+        "cond-horned",
+        "mat-crown"
+      ],
+      "details": "Picks: the hair fit and the dents read best.",
+      "items": [
+        {
+          "id": "fit-strawhat",
+          "label": "Hair: strawhat",
+          "image": "../../../docs/clips/a24-hats/fit-strawhat.png"
+        },
+        {
+          "id": "fit-horned",
+          "label": "Hair: horned",
+          "image": "../../../docs/clips/a24-hats/fit-horned.png"
+        },
+        {
+          "id": "fit-hood",
+          "label": "Hair: hood",
+          "image": "../../../docs/clips/a24-hats/fit-hood.png"
+        },
+        {
+          "id": "fit-bandana",
+          "label": "Hair: bandana",
+          "image": "../../../docs/clips/a24-hats/fit-bandana.png"
+        },
+        {
+          "id": "fit-kettle",
+          "label": "Hair: kettle",
+          "image": "../../../docs/clips/a24-hats/fit-kettle.png"
+        },
+        {
+          "id": "fit-crown",
+          "label": "Hair: crown",
+          "image": "../../../docs/clips/a24-hats/fit-crown.png"
+        },
+        {
+          "id": "fit-headband",
+          "label": "Hair: headband",
+          "image": "../../../docs/clips/a24-hats/fit-headband.png"
+        },
+        {
+          "id": "fit-coif",
+          "label": "Hair: coif",
+          "image": "../../../docs/clips/a24-hats/fit-coif.png"
+        },
+        {
+          "id": "fit-tricorn",
+          "label": "Hair: tricorn",
+          "image": "../../../docs/clips/a24-hats/fit-tricorn.png"
+        },
+        {
+          "id": "fit-witch",
+          "label": "Hair: witch",
+          "image": "../../../docs/clips/a24-hats/fit-witch.png"
+        },
+        {
+          "id": "fit-turban",
+          "label": "Hair: turban",
+          "image": "../../../docs/clips/a24-hats/fit-turban.png"
+        },
+        {
+          "id": "fit-greathelm",
+          "label": "Hair: greathelm",
+          "image": "../../../docs/clips/a24-hats/fit-greathelm.png"
+        },
+        {
+          "id": "cond-strawhat",
+          "label": "Wear: strawhat",
+          "image": "../../../docs/clips/a24-hats/cond-strawhat.png"
+        },
+        {
+          "id": "cond-horned",
+          "label": "Wear: horned",
+          "image": "../../../docs/clips/a24-hats/cond-horned.png"
+        },
+        {
+          "id": "cond-hood",
+          "label": "Wear: hood",
+          "image": "../../../docs/clips/a24-hats/cond-hood.png"
+        },
+        {
+          "id": "cond-kettle",
+          "label": "Wear: kettle",
+          "image": "../../../docs/clips/a24-hats/cond-kettle.png"
+        },
+        {
+          "id": "cond-skullhelm",
+          "label": "Wear: skullhelm",
+          "image": "../../../docs/clips/a24-hats/cond-skullhelm.png"
+        },
+        {
+          "id": "cond-wizard",
+          "label": "Wear: wizard",
+          "image": "../../../docs/clips/a24-hats/cond-wizard.png"
+        },
+        {
+          "id": "mat-horned",
+          "label": "Made of: horned",
+          "image": "../../../docs/clips/a24-hats/mat-horned.png"
+        },
+        {
+          "id": "mat-kasa",
+          "label": "Made of: kasa",
+          "image": "../../../docs/clips/a24-hats/mat-kasa.png"
+        },
+        {
+          "id": "mat-crown",
+          "label": "Made of: crown",
+          "image": "../../../docs/clips/a24-hats/mat-crown.png"
+        },
+        {
+          "id": "mat-hood",
+          "label": "Made of: hood",
+          "image": "../../../docs/clips/a24-hats/mat-hood.png"
+        },
+        {
+          "id": "mat-strawhat",
+          "label": "Made of: strawhat",
+          "image": "../../../docs/clips/a24-hats/mat-strawhat.png"
+        },
+        {
+          "id": "mat-laurel",
+          "label": "Made of: laurel",
+          "image": "../../../docs/clips/a24-hats/mat-laurel.png"
+        },
+        {
+          "id": "deco-pothelm",
+          "label": "Extras: pothelm",
+          "image": "../../../docs/clips/a24-hats/deco-pothelm.png"
+        },
+        {
+          "id": "deco-strawhat",
+          "label": "Extras: strawhat",
+          "image": "../../../docs/clips/a24-hats/deco-strawhat.png"
+        },
+        {
+          "id": "deco-headband",
+          "label": "Extras: headband",
+          "image": "../../../docs/clips/a24-hats/deco-headband.png"
+        },
+        {
+          "id": "deco-nasal",
+          "label": "Extras: nasal",
+          "image": "../../../docs/clips/a24-hats/deco-nasal.png"
+        }
+      ]
+    }
+  ]
+}
