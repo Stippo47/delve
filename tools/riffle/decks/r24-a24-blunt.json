@@ -1,1027 +1,1019 @@
 {
-  "title": "Round 24: blunt weapons",
-  "topic": "art",
-  "stack": "r24-assets",
-  "order": 24,
-  "cards": [
+ "title": "Round 24: blunt weapons",
+ "topic": "art",
+ "stack": "r24-assets",
+ "order": 24,
+ "cards": [
+  {
+   "id": "report",
+   "kind": "report",
+   "rarity": "rare",
+   "title": "Blunt weapons: the pool",
+   "text": "54 shapes in 16 families, each in any material, wear, trim and school touch.",
+   "why": "Built from code so any mix works, lifted from the clubs, maces, hammers, flail and pan the heroes hold today. Each picture: the weapon alone, then held by the plain person at game size.",
+   "details": "Every step up a family changes the outline seen from above; colour is never a step. On the stick and the club (your base weapons) the material is what is fitted to the wood: a lashed stone, bone teeth, a bronze, iron or gold cap. A school touch is an effect on the head (flames and embers, a glow, crackling bolts, a crust of rock, ice), never a recolour. Nothing is wired into the game yet."
+  },
+  {
+   "id": "stick",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "The stick, your first bas…",
+   "text": "Twig to shillelagh: each step a new outline (shoot, knots, lumps, a burl, a root knob).",
+   "why": "5 steps, each a new shape seen from above. Pictures: alone, then held at game size.",
+   "pick": [
+    "stick-1",
+    "stick-4"
+   ],
+   "items": [
     {
-      "id": "report",
-      "kind": "report",
-      "rarity": "rare",
-      "title": "Blunt weapons: the pool",
-      "text": "54 shapes in 16 families, each in any material, wear, trim and school touch.",
-      "why": "Built from code so any mix works, lifted from the clubs, maces, hammers, flail and pan the heroes hold today. Each picture: the weapon alone, then held by the plain person at game size.",
-      "details": "Every step up a family changes the outline seen from above; colour is never a step. On the stick and the club (your base weapons) the material is what is fitted to the wood: a lashed stone, bone teeth, a bronze, iron or gold cap. A school touch is an effect on the head (flames and embers, a glow, crackling bolts, a crust of rock, ice), never a recolour. Nothing is wired into the game yet."
+     "id": "stick-0",
+     "label": "1 Twig",
+     "image": "../../../docs/clips/a24-blunt/stick-0.png",
+     "text": "thin, crooked, a side shoot with a leaf"
     },
     {
-      "id": "stick",
-      "kind": "board",
-      "rarity": "uncommon",
-      "title": "The stick, your first bas…",
-      "text": "Twig to shillelagh: each step a new outline (shoot, knots, lumps, a burl, a root knob).",
-      "why": "5 steps, each a new shape seen from above. Pictures: alone, then held at game size.",
-      "pick": [
-        "stick-1",
-        "stick-4"
-      ],
-      "items": [
-        {
-          "id": "stick-0",
-          "label": "1 Twig",
-          "image": "../../../docs/clips/a24-blunt/stick-0.png",
-          "text": "thin, crooked, a side shoot with a leaf"
-        },
-        {
-          "id": "stick-1",
-          "label": "2 Stick",
-          "image": "../../../docs/clips/a24-blunt/stick-1.png",
-          "text": "straight and stripped, two knots and a trimmed stub"
-        },
-        {
-          "id": "stick-2",
-          "label": "3 Knotted stick",
-          "image": "../../../docs/clips/a24-blunt/stick-2.png",
-          "text": "thicker, lumpy with knots all along"
-        },
-        {
-          "id": "stick-3",
-          "label": "4 Knobstick",
-          "image": "../../../docs/clips/a24-blunt/stick-3.png",
-          "text": "a stick ending in a round burl"
-        },
-        {
-          "id": "stick-4",
-          "label": "5 Shillelagh",
-          "image": "../../../docs/clips/a24-blunt/stick-4.png",
-          "text": "a heavy root knob studded with knots"
-        }
-      ]
+     "id": "stick-1",
+     "label": "2 Stick",
+     "image": "../../../docs/clips/a24-blunt/stick-1.png",
+     "text": "straight and stripped, two knots and a trimmed stub"
     },
     {
-      "id": "cudgel",
-      "kind": "board",
-      "rarity": "uncommon",
-      "title": "Cudgels: the short heavy…",
-      "text": "Log stub, tapered cudgel, a carved bulb, a lead cap.",
-      "why": "4 steps, each a new shape seen from above. Pictures: alone, then held at game size.",
-      "pick": [
-        "cudgel-2"
-      ],
-      "items": [
-        {
-          "id": "cudgel-0",
-          "label": "1 Log stub",
-          "image": "../../../docs/clips/a24-blunt/cudgel-0.png",
-          "text": "a short sawn log, flat end"
-        },
-        {
-          "id": "cudgel-1",
-          "label": "2 Cudgel",
-          "image": "../../../docs/clips/a24-blunt/cudgel-1.png",
-          "text": "tapers out to a rounded heavy end"
-        },
-        {
-          "id": "cudgel-2",
-          "label": "3 Bulb cudgel",
-          "image": "../../../docs/clips/a24-blunt/cudgel-2.png",
-          "text": "a carved neck ring, the end swells to a bulb"
-        },
-        {
-          "id": "cudgel-3",
-          "label": "4 Leaded cudgel",
-          "image": "../../../docs/clips/a24-blunt/cudgel-3.png",
-          "text": "a metal cap on the end, riveted"
-        }
-      ]
+     "id": "stick-2",
+     "label": "3 Knotted stick",
+     "image": "../../../docs/clips/a24-blunt/stick-2.png",
+     "text": "thicker, lumpy with knots all along"
     },
     {
-      "id": "club",
-      "kind": "board",
-      "rarity": "uncommon",
-      "title": "The club, your second base",
-      "text": "Branch, hewn, smooth (Bearskin's shape), war club, knotted great club.",
-      "why": "5 steps, each a new shape seen from above. Pictures: alone, then held at game size.",
-      "pick": [
-        "club-0",
-        "club-3"
-      ],
-      "items": [
-        {
-          "id": "club-0",
-          "label": "1 Tree branch",
-          "image": "../../../docs/clips/a24-blunt/club-0.png",
-          "text": "rough branch, cut stubs, a forked end"
-        },
-        {
-          "id": "club-1",
-          "label": "2 Hewn club",
-          "image": "../../../docs/clips/a24-blunt/club-1.png",
-          "text": "chopped to shape, flat facets, a chopped end"
-        },
-        {
-          "id": "club-2",
-          "label": "3 Club",
-          "image": "../../../docs/clips/a24-blunt/club-2.png",
-          "text": "smooth, tapered, round-ended (Bearskin's club)"
-        },
-        {
-          "id": "club-3",
-          "label": "4 War club",
-          "image": "../../../docs/clips/a24-blunt/club-3.png",
-          "text": "big bulb, a carved collar and a knob at the grip"
-        },
-        {
-          "id": "club-4",
-          "label": "5 Great knotted club",
-          "image": "../../../docs/clips/a24-blunt/club-4.png",
-          "text": "a huge head bristling with knurls"
-        }
-      ]
+     "id": "stick-3",
+     "label": "4 Knobstick",
+     "image": "../../../docs/clips/a24-blunt/stick-3.png",
+     "text": "a stick ending in a round burl"
     },
     {
-      "id": "spiked",
-      "kind": "board",
-      "rarity": "uncommon",
-      "title": "Spiked clubs",
-      "text": "Bent nails, rows of spikes, then long spikes and a band.",
-      "why": "3 steps, each a new shape seen from above. Pictures: alone, then held at game size.",
-      "pick": [
-        "spiked-1"
-      ],
-      "items": [
-        {
-          "id": "spiked-0",
-          "label": "1 Nail club",
-          "image": "../../../docs/clips/a24-blunt/spiked-0.png",
-          "text": "a club with a few bent nails hammered through"
-        },
-        {
-          "id": "spiked-1",
-          "label": "2 Spiked club",
-          "image": "../../../docs/clips/a24-blunt/spiked-1.png",
-          "text": "rows of iron spikes down both sides and the tip"
-        },
-        {
-          "id": "spiked-2",
-          "label": "3 War spiked club",
-          "image": "../../../docs/clips/a24-blunt/spiked-2.png",
-          "text": "war club with long spikes and an iron band"
-        }
-      ]
-    },
-    {
-      "id": "bone",
-      "kind": "board",
-      "rarity": "uncommon",
-      "title": "Bone clubs",
-      "text": "A thighbone, then an ogre bone with lashed fangs.",
-      "why": "2 steps, each a new shape seen from above. Pictures: alone, then held at game size.",
-      "pick": [
-        "bone-0"
-      ],
-      "items": [
-        {
-          "id": "bone-0",
-          "label": "1 Thighbone",
-          "image": "../../../docs/clips/a24-blunt/bone-0.png",
-          "text": "a big leg bone, knobbed at both ends"
-        },
-        {
-          "id": "bone-1",
-          "label": "2 Ogre bone",
-          "image": "../../../docs/clips/a24-blunt/bone-1.png",
-          "text": "a huge bone with fangs lashed on"
-        }
-      ]
-    },
-    {
-      "id": "mace",
-      "kind": "board",
-      "rarity": "uncommon",
-      "title": "Maces",
-      "text": "Knobkerrie, ball, knobbed, flanged (Tower's), winged.",
-      "why": "5 steps, each a new shape seen from above. Pictures: alone, then held at game size.",
-      "pick": [
-        "mace-0",
-        "mace-3"
-      ],
-      "items": [
-        {
-          "id": "mace-0",
-          "label": "1 Knobkerrie",
-          "image": "../../../docs/clips/a24-blunt/mace-0.png",
-          "text": "a thin stick with a carved ball end, all one piece"
-        },
-        {
-          "id": "mace-1",
-          "label": "2 Ball mace",
-          "image": "../../../docs/clips/a24-blunt/mace-1.png",
-          "text": "a plain round metal head on a collar"
-        },
-        {
-          "id": "mace-2",
-          "label": "3 Knobbed mace",
-          "image": "../../../docs/clips/a24-blunt/mace-2.png",
-          "text": "a round head ringed with knobs"
-        },
-        {
-          "id": "mace-3",
-          "label": "4 Flanged mace",
-          "image": "../../../docs/clips/a24-blunt/mace-3.png",
-          "text": "steel flanges and a crown knob (Tower's mace)"
-        },
-        {
-          "id": "mace-4",
-          "label": "5 Winged mace",
-          "image": "../../../docs/clips/a24-blunt/mace-4.png",
-          "text": "six tall swept flanges, a crown knob, long langets"
-        }
-      ]
-    },
-    {
-      "id": "star",
-      "kind": "board",
-      "rarity": "uncommon",
-      "title": "Morning stars",
-      "text": "A nailed wooden ball, an iron star, a great star with a top spike.",
-      "why": "3 steps, each a new shape seen from above. Pictures: alone, then held at game size.",
-      "pick": [
-        "star-1"
-      ],
-      "items": [
-        {
-          "id": "star-0",
-          "label": "1 Spiked bat",
-          "image": "../../../docs/clips/a24-blunt/star-0.png",
-          "text": "a wooden ball end with nails driven through"
-        },
-        {
-          "id": "star-1",
-          "label": "2 Morning star",
-          "image": "../../../docs/clips/a24-blunt/star-1.png",
-          "text": "an iron ball with eight cone spikes"
-        },
-        {
-          "id": "star-2",
-          "label": "3 Great morning star",
-          "image": "../../../docs/clips/a24-blunt/star-2.png",
-          "text": "a bigger ball, ten spikes, a four-sided top spike, langets"
-        }
-      ]
-    },
-    {
-      "id": "flail",
-      "kind": "board",
-      "rarity": "uncommon",
-      "title": "Flails",
-      "text": "Grain flail, ball and chain, spiked (Berserker's), twin, triple.",
-      "why": "5 steps, each a new shape seen from above. Pictures: alone, then held at game size.",
-      "pick": [
-        "flail-0",
-        "flail-2"
-      ],
-      "items": [
-        {
-          "id": "flail-0",
-          "label": "1 Grain flail",
-          "image": "../../../docs/clips/a24-blunt/flail-0.png",
-          "text": "a handle and a swinging stick tied with leather"
-        },
-        {
-          "id": "flail-1",
-          "label": "2 Flail",
-          "image": "../../../docs/clips/a24-blunt/flail-1.png",
-          "text": "a chain and a smooth iron ball"
-        },
-        {
-          "id": "flail-2",
-          "label": "3 Spiked flail",
-          "image": "../../../docs/clips/a24-blunt/flail-2.png",
-          "text": "a longer chain, a spiked ball with a top spike (Berserker's)"
-        },
-        {
-          "id": "flail-3",
-          "label": "4 Twin flail",
-          "image": "../../../docs/clips/a24-blunt/flail-3.png",
-          "text": "two chains, two spiked balls"
-        },
-        {
-          "id": "flail-4",
-          "label": "5 Triple flail",
-          "image": "../../../docs/clips/a24-blunt/flail-4.png",
-          "text": "a disc and three chains of spiked balls"
-        }
-      ]
-    },
-    {
-      "id": "hammer",
-      "kind": "board",
-      "rarity": "uncommon",
-      "title": "Hammers",
-      "text": "Mallet, smith's hammer, war hammer (Griffon's), Warhelm's, lucerne.",
-      "why": "5 steps, each a new shape seen from above. Pictures: alone, then held at game size.",
-      "pick": [
-        "hammer-1",
-        "hammer-3"
-      ],
-      "items": [
-        {
-          "id": "hammer-0",
-          "label": "1 Mallet",
-          "image": "../../../docs/clips/a24-blunt/hammer-0.png",
-          "text": "a wooden barrel head"
-        },
-        {
-          "id": "hammer-1",
-          "label": "2 Smith's hammer",
-          "image": "../../../docs/clips/a24-blunt/hammer-1.png",
-          "text": "one flat face, one wedge peen"
-        },
-        {
-          "id": "hammer-2",
-          "label": "3 War hammer",
-          "image": "../../../docs/clips/a24-blunt/hammer-2.png",
-          "text": "a long square block with chamfered faces (Griffon's)"
-        },
-        {
-          "id": "hammer-3",
-          "label": "4 Bearded war hammer",
-          "image": "../../../docs/clips/a24-blunt/hammer-3.png",
-          "text": "a flared striking face and a beak spike (Warhelm's)"
-        },
-        {
-          "id": "hammer-4",
-          "label": "5 Lucerne hammer",
-          "image": "../../../docs/clips/a24-blunt/hammer-4.png",
-          "text": "a three-pronged face, a long beak, a top spike"
-        }
-      ]
-    },
-    {
-      "id": "pick",
-      "kind": "board",
-      "rarity": "uncommon",
-      "title": "War picks",
-      "text": "Miner's pick, war pick, crow's beak.",
-      "why": "3 steps, each a new shape seen from above. Pictures: alone, then held at game size.",
-      "pick": [
-        "pick-1"
-      ],
-      "items": [
-        {
-          "id": "pick-0",
-          "label": "1 Miner's pick",
-          "image": "../../../docs/clips/a24-blunt/pick-0.png",
-          "text": "a curved double point"
-        },
-        {
-          "id": "pick-1",
-          "label": "2 War pick",
-          "image": "../../../docs/clips/a24-blunt/pick-1.png",
-          "text": "a straight beak and a small hammer face"
-        },
-        {
-          "id": "pick-2",
-          "label": "3 Crow's beak",
-          "image": "../../../docs/clips/a24-blunt/pick-2.png",
-          "text": "a long hooked beak, a toothed face, a short top spike"
-        }
-      ]
-    },
-    {
-      "id": "maul",
-      "kind": "board",
-      "rarity": "uncommon",
-      "title": "Mauls (two hands)",
-      "text": "Sledgehammer, banded maul, great hammer.",
-      "why": "3 steps, each a new shape seen from above. Pictures: alone, then held at game size.",
-      "pick": [
-        "maul-0"
-      ],
-      "items": [
-        {
-          "id": "maul-0",
-          "label": "1 Sledgehammer",
-          "image": "../../../docs/clips/a24-blunt/maul-0.png",
-          "text": "a plain heavy block on a long haft"
-        },
-        {
-          "id": "maul-1",
-          "label": "2 Maul",
-          "image": "../../../docs/clips/a24-blunt/maul-1.png",
-          "text": "a big barrel head with two bands"
-        },
-        {
-          "id": "maul-2",
-          "label": "3 Great hammer",
-          "image": "../../../docs/clips/a24-blunt/maul-2.png",
-          "text": "flared double faces, a top spike, langets"
-        }
-      ]
-    },
-    {
-      "id": "staff",
-      "kind": "board",
-      "rarity": "uncommon",
-      "title": "Staves (two hands)",
-      "text": "A rough pole, a shod quarterstaff, an iron-capped war staff.",
-      "why": "3 steps, each a new shape seen from above. Pictures: alone, then held at game size.",
-      "pick": [
-        "staff-1"
-      ],
-      "items": [
-        {
-          "id": "staff-0",
-          "label": "1 Pole",
-          "image": "../../../docs/clips/a24-blunt/staff-0.png",
-          "text": "a long rough pole"
-        },
-        {
-          "id": "staff-1",
-          "label": "2 Quarterstaff",
-          "image": "../../../docs/clips/a24-blunt/staff-1.png",
-          "text": "smooth, capped with ferrules at both ends"
-        },
-        {
-          "id": "staff-2",
-          "label": "3 War staff",
-          "image": "../../../docs/clips/a24-blunt/staff-2.png",
-          "text": "iron-shod knobbed ends"
-        }
-      ]
-    },
-    {
-      "id": "greatclub",
-      "kind": "board",
-      "rarity": "uncommon",
-      "title": "Great clubs (two hands)",
-      "text": "A whole young trunk, then an ogre club.",
-      "why": "2 steps, each a new shape seen from above. Pictures: alone, then held at game size.",
-      "pick": [
-        "greatclub-0"
-      ],
-      "items": [
-        {
-          "id": "greatclub-0",
-          "label": "1 Tree trunk",
-          "image": "../../../docs/clips/a24-blunt/greatclub-0.png",
-          "text": "a young trunk, root knobs at the heavy end"
-        },
-        {
-          "id": "greatclub-1",
-          "label": "2 Ogre club",
-          "image": "../../../docs/clips/a24-blunt/greatclub-1.png",
-          "text": "a trunk club with iron bands and big spikes"
-        }
-      ]
-    },
-    {
-      "id": "pin",
-      "kind": "board",
-      "rarity": "uncommon",
-      "title": "Rolling pins",
-      "text": "A plain pin, then a handled one.",
-      "why": "2 steps, each a new shape seen from above. Pictures: alone, then held at game size.",
-      "pick": [
-        "pin-1"
-      ],
-      "items": [
-        {
-          "id": "pin-0",
-          "label": "1 Rolling pin",
-          "image": "../../../docs/clips/a24-blunt/pin-0.png",
-          "text": "a plain thick dowel"
-        },
-        {
-          "id": "pin-1",
-          "label": "2 Handled rolling pin",
-          "image": "../../../docs/clips/a24-blunt/pin-1.png",
-          "text": "a fat barrel with a handle at each end"
-        }
-      ]
-    },
-    {
-      "id": "pan",
-      "kind": "board",
-      "rarity": "uncommon",
-      "title": "Frying pans",
-      "text": "Skillet, the Chef's pan, a cast pan with spouts.",
-      "why": "3 steps, each a new shape seen from above. Pictures: alone, then held at game size.",
-      "pick": [
-        "pan-1"
-      ],
-      "items": [
-        {
-          "id": "pan-0",
-          "label": "1 Skillet",
-          "image": "../../../docs/clips/a24-blunt/pan-0.png",
-          "text": "a small pan on a short handle"
-        },
-        {
-          "id": "pan-1",
-          "label": "2 Frying pan",
-          "image": "../../../docs/clips/a24-blunt/pan-1.png",
-          "text": "a big black pan (the Chef's)"
-        },
-        {
-          "id": "pan-2",
-          "label": "3 Cast pan",
-          "image": "../../../docs/clips/a24-blunt/pan-2.png",
-          "text": "pour spouts, a thick rim and a helper loop"
-        }
-      ]
-    },
-    {
-      "id": "tenderizer",
-      "kind": "board",
-      "rarity": "uncommon",
-      "title": "Meat mallet",
-      "text": "A kitchen hammer with toothed faces.",
-      "why": "1 steps, each a new shape seen from above. Pictures: alone, then held at game size.",
-      "pick": [
-        "tenderizer-0"
-      ],
-      "items": [
-        {
-          "id": "tenderizer-0",
-          "label": "1 Meat mallet",
-          "image": "../../../docs/clips/a24-blunt/tenderizer-0.png",
-          "text": "a block head with toothed faces"
-        }
-      ]
-    },
-    {
-      "id": "materials",
-      "kind": "board",
-      "rarity": "uncommon",
-      "title": "Material levels",
-      "text": "Stick and club take fittings; maces and hammers change head.",
-      "why": "Your base weapons: rough wood, wood, dark oak, then stone lashed on, bone teeth, a bronze, iron, steel or gold cap. A stone head is a chipped lump, a bone head a knuckle of lobes.",
-      "pick": [
-        "mat-club-stone",
-        "mat-club-iron",
-        "mat-mace-stone"
-      ],
-      "items": [
-        {
-          "id": "mat-stick-crude",
-          "label": "Rough wood stick",
-          "image": "../../../docs/clips/a24-blunt/mat-stick-crude.png",
-          "text": "Material level on the plain stick."
-        },
-        {
-          "id": "mat-stick-oak",
-          "label": "Dark oak stick",
-          "image": "../../../docs/clips/a24-blunt/mat-stick-oak.png",
-          "text": "Material level on the plain stick."
-        },
-        {
-          "id": "mat-stick-stone",
-          "label": "Stone stick",
-          "image": "../../../docs/clips/a24-blunt/mat-stick-stone.png",
-          "text": "Material level on the plain stick."
-        },
-        {
-          "id": "mat-stick-bone",
-          "label": "Bone stick",
-          "image": "../../../docs/clips/a24-blunt/mat-stick-bone.png",
-          "text": "Material level on the plain stick."
-        },
-        {
-          "id": "mat-stick-bronze",
-          "label": "Bronze stick",
-          "image": "../../../docs/clips/a24-blunt/mat-stick-bronze.png",
-          "text": "Material level on the plain stick."
-        },
-        {
-          "id": "mat-stick-iron",
-          "label": "Iron stick",
-          "image": "../../../docs/clips/a24-blunt/mat-stick-iron.png",
-          "text": "Material level on the plain stick."
-        },
-        {
-          "id": "mat-stick-gold",
-          "label": "Gold stick",
-          "image": "../../../docs/clips/a24-blunt/mat-stick-gold.png",
-          "text": "Material level on the plain stick."
-        },
-        {
-          "id": "mat-club-crude",
-          "label": "Rough wood club",
-          "image": "../../../docs/clips/a24-blunt/mat-club-crude.png",
-          "text": "Material level on the club."
-        },
-        {
-          "id": "mat-club-oak",
-          "label": "Dark oak club",
-          "image": "../../../docs/clips/a24-blunt/mat-club-oak.png",
-          "text": "Material level on the club."
-        },
-        {
-          "id": "mat-club-stone",
-          "label": "Stone club",
-          "image": "../../../docs/clips/a24-blunt/mat-club-stone.png",
-          "text": "Material level on the club."
-        },
-        {
-          "id": "mat-club-bone",
-          "label": "Bone club",
-          "image": "../../../docs/clips/a24-blunt/mat-club-bone.png",
-          "text": "Material level on the club."
-        },
-        {
-          "id": "mat-club-bronze",
-          "label": "Bronze club",
-          "image": "../../../docs/clips/a24-blunt/mat-club-bronze.png",
-          "text": "Material level on the club."
-        },
-        {
-          "id": "mat-club-iron",
-          "label": "Iron club",
-          "image": "../../../docs/clips/a24-blunt/mat-club-iron.png",
-          "text": "Material level on the club."
-        },
-        {
-          "id": "mat-club-steel",
-          "label": "Steel club",
-          "image": "../../../docs/clips/a24-blunt/mat-club-steel.png",
-          "text": "Material level on the club."
-        },
-        {
-          "id": "mat-club-gold",
-          "label": "Gold club",
-          "image": "../../../docs/clips/a24-blunt/mat-club-gold.png",
-          "text": "Material level on the club."
-        },
-        {
-          "id": "mat-mace-wood",
-          "label": "Wood ball mace",
-          "image": "../../../docs/clips/a24-blunt/mat-mace-wood.png",
-          "text": "The ball mace in other materials: stone and bone are lashed on."
-        },
-        {
-          "id": "mat-mace-stone",
-          "label": "Stone ball mace",
-          "image": "../../../docs/clips/a24-blunt/mat-mace-stone.png",
-          "text": "The ball mace in other materials: stone and bone are lashed on."
-        },
-        {
-          "id": "mat-mace-bone",
-          "label": "Bone ball mace",
-          "image": "../../../docs/clips/a24-blunt/mat-mace-bone.png",
-          "text": "The ball mace in other materials: stone and bone are lashed on."
-        },
-        {
-          "id": "mat-mace-bronze",
-          "label": "Bronze ball mace",
-          "image": "../../../docs/clips/a24-blunt/mat-mace-bronze.png",
-          "text": "The ball mace in other materials: stone and bone are lashed on."
-        },
-        {
-          "id": "mat-mace-steel",
-          "label": "Steel ball mace",
-          "image": "../../../docs/clips/a24-blunt/mat-mace-steel.png",
-          "text": "The ball mace in other materials: stone and bone are lashed on."
-        },
-        {
-          "id": "mat-mace-gold",
-          "label": "Gold ball mace",
-          "image": "../../../docs/clips/a24-blunt/mat-mace-gold.png",
-          "text": "The ball mace in other materials: stone and bone are lashed on."
-        },
-        {
-          "id": "mat-hammer-stone",
-          "label": "Stone war hammer",
-          "image": "../../../docs/clips/a24-blunt/mat-hammer-stone.png",
-          "text": "The war hammer in other materials."
-        },
-        {
-          "id": "mat-hammer-bronze",
-          "label": "Bronze war hammer",
-          "image": "../../../docs/clips/a24-blunt/mat-hammer-bronze.png",
-          "text": "The war hammer in other materials."
-        },
-        {
-          "id": "mat-hammer-black",
-          "label": "Black iron war hammer",
-          "image": "../../../docs/clips/a24-blunt/mat-hammer-black.png",
-          "text": "The war hammer in other materials."
-        },
-        {
-          "id": "mat-hammer-gold",
-          "label": "Gold war hammer",
-          "image": "../../../docs/clips/a24-blunt/mat-hammer-gold.png",
-          "text": "The war hammer in other materials."
-        },
-        {
-          "id": "mat-pan-bronze",
-          "label": "Bronze frying pan",
-          "image": "../../../docs/clips/a24-blunt/mat-pan-bronze.png",
-          "text": "A copper-bright pan and a steel one."
-        },
-        {
-          "id": "mat-pan-steel",
-          "label": "Steel frying pan",
-          "image": "../../../docs/clips/a24-blunt/mat-pan-steel.png",
-          "text": "A copper-bright pan and a steel one."
-        },
-        {
-          "id": "mat-pin-stone",
-          "label": "Stone handled rolling pin",
-          "image": "../../../docs/clips/a24-blunt/mat-pin-stone.png",
-          "text": "A marble rolling pin."
-        }
-      ]
-    },
-    {
-      "id": "wear",
-      "kind": "board",
-      "rarity": "uncommon",
-      "title": "Wear and damage",
-      "text": "Cracked, splintered, bent, dented, chipped.",
-      "why": "Damage is cut out of the outline (bites, dents, a split end) or bends the haft, so it reads at game size, not just a line drawn on.",
-      "pick": [
-        "cond-club-splintered",
-        "cond-stick-bent"
-      ],
-      "items": [
-        {
-          "id": "cond-club-cracked",
-          "label": "Cracked club",
-          "image": "../../../docs/clips/a24-blunt/cond-club-cracked.png",
-          "text": "A crack across the head and a bite out of its edge."
-        },
-        {
-          "id": "cond-club-splintered",
-          "label": "Splintered war club",
-          "image": "../../../docs/clips/a24-blunt/cond-club-splintered.png",
-          "text": "The end split open, slivers standing out."
-        },
-        {
-          "id": "cond-stick-bent",
-          "label": "Bent knobstick",
-          "image": "../../../docs/clips/a24-blunt/cond-stick-bent.png",
-          "text": "Bent: the head kinks off the line of the haft."
-        },
-        {
-          "id": "cond-mace-dented",
-          "label": "Dented flanged mace",
-          "image": "../../../docs/clips/a24-blunt/cond-mace-dented.png",
-          "text": "Dents bitten into the flanges, dimples on the faces."
-        },
-        {
-          "id": "cond-mace-bent",
-          "label": "Bent ball mace",
-          "image": "../../../docs/clips/a24-blunt/cond-mace-bent.png",
-          "text": "A bent haft."
-        },
-        {
-          "id": "cond-hammer-chipped",
-          "label": "Chipped war hammer",
-          "image": "../../../docs/clips/a24-blunt/cond-hammer-chipped.png",
-          "text": "Chips out of the head's edges."
-        },
-        {
-          "id": "cond-hammer-splintered",
-          "label": "Splintered bearded war ha…",
-          "image": "../../../docs/clips/a24-blunt/cond-hammer-splintered.png",
-          "text": "A metal head can't splinter, so the haft splits just below it."
-        },
-        {
-          "id": "cond-maul-cracked",
-          "label": "Cracked sledgehammer",
-          "image": "../../../docs/clips/a24-blunt/cond-maul-cracked.png",
-          "text": "A cracked sledge."
-        },
-        {
-          "id": "cond-star-dented",
-          "label": "Dented morning star",
-          "image": "../../../docs/clips/a24-blunt/cond-star-dented.png",
-          "text": "A dented morning star."
-        },
-        {
-          "id": "cond-pan-dented",
-          "label": "Dented frying pan",
-          "image": "../../../docs/clips/a24-blunt/cond-pan-dented.png",
-          "text": "A well-used pan."
-        }
-      ]
-    },
-    {
-      "id": "trim",
-      "kind": "board",
-      "rarity": "uncommon",
-      "title": "Trim",
-      "text": "Studs, bands, engraving, wrapped grips, a set stone.",
-      "why": "Studs and bands like Bearskin's club; a leather wrap with a loose end; any mix.",
-      "pick": [
-        "dec-club-studs",
-        "dec-warclub-all"
-      ],
-      "items": [
-        {
-          "id": "dec-club-studs",
-          "label": "Club with studs",
-          "image": "../../../docs/clips/a24-blunt/dec-club-studs.png",
-          "text": "Studs (Bearskin's club)."
-        },
-        {
-          "id": "dec-club-bands",
-          "label": "Club with bands",
-          "image": "../../../docs/clips/a24-blunt/dec-club-bands.png",
-          "text": "Iron bands round the head."
-        },
-        {
-          "id": "dec-warclub-all",
-          "label": "War club with studs and b…",
-          "image": "../../../docs/clips/a24-blunt/dec-warclub-all.png",
-          "text": "Studs, bands and a wrapped grip together."
-        },
-        {
-          "id": "dec-mace-engraving",
-          "label": "Flanged mace with engravi…",
-          "image": "../../../docs/clips/a24-blunt/dec-mace-engraving.png",
-          "text": "Engraved flanges."
-        },
-        {
-          "id": "dec-mace-wrap",
-          "label": "Ball mace with wrapped gr…",
-          "image": "../../../docs/clips/a24-blunt/dec-mace-wrap.png",
-          "text": "A leather-wrapped grip with a loose end."
-        },
-        {
-          "id": "dec-hammer-gem",
-          "label": "Steel war hammer with set…",
-          "image": "../../../docs/clips/a24-blunt/dec-hammer-gem.png",
-          "text": "A set stone and engraving."
-        },
-        {
-          "id": "dec-hammer-bands",
-          "label": "Mallet with bands",
-          "image": "../../../docs/clips/a24-blunt/dec-hammer-bands.png",
-          "text": "An iron-banded mallet."
-        },
-        {
-          "id": "dec-stick-wrap",
-          "label": "Knobstick with wrapped gr…",
-          "image": "../../../docs/clips/a24-blunt/dec-stick-wrap.png",
-          "text": "A knobstick, banded and wrapped."
-        },
-        {
-          "id": "dec-maul-studs",
-          "label": "Dark oak maul with studs…",
-          "image": "../../../docs/clips/a24-blunt/dec-maul-studs.png",
-          "text": "A wooden maul, studded and banded."
-        },
-        {
-          "id": "dec-staff-wrap",
-          "label": "Quarterstaff with wrapped…",
-          "image": "../../../docs/clips/a24-blunt/dec-staff-wrap.png",
-          "text": "A wrapped, carved quarterstaff."
-        }
-      ]
-    },
-    {
-      "id": "touch",
-      "kind": "board",
-      "rarity": "uncommon",
-      "title": "School touches",
-      "text": "Fire, holy, lightning, earth, frost: effects on the head.",
-      "why": "Never a recolour (your rule). The effect sits on the head with the soft effect outline, so the game can animate it later.",
-      "pick": [
-        "touch-club-fire",
-        "touch-hammer-storm"
-      ],
-      "items": [
-        {
-          "id": "touch-club-fire",
-          "label": "Club, fire touch",
-          "image": "../../../docs/clips/a24-blunt/touch-club-fire.png",
-          "text": "Fire: flames lick off the head, embers rise."
-        },
-        {
-          "id": "touch-mace-holy",
-          "label": "Flanged mace, holy touch",
-          "image": "../../../docs/clips/a24-blunt/touch-mace-holy.png",
-          "text": "Holy: a soft glow and sparkles round the head."
-        },
-        {
-          "id": "touch-hammer-storm",
-          "label": "Bearded war hammer, light…",
-          "image": "../../../docs/clips/a24-blunt/touch-hammer-storm.png",
-          "text": "Lightning: bolts crackle off the head (Warhelm's storm)."
-        },
-        {
-          "id": "touch-maul-earth",
-          "label": "Sledgehammer, earth touch",
-          "image": "../../../docs/clips/a24-blunt/touch-maul-earth.png",
-          "text": "Earth: rock clings to the head, grit and dust fall."
-        },
-        {
-          "id": "touch-star-frost",
-          "label": "Morning star, frost touch",
-          "image": "../../../docs/clips/a24-blunt/touch-star-frost.png",
-          "text": "Frost: ice shards and rime."
-        },
-        {
-          "id": "touch-stick-fire",
-          "label": "Knobstick, fire touch",
-          "image": "../../../docs/clips/a24-blunt/touch-stick-fire.png",
-          "text": "A fire-touched knobstick: a torch in the making."
-        },
-        {
-          "id": "touch-flail-storm",
-          "label": "Spiked flail, lightning t…",
-          "image": "../../../docs/clips/a24-blunt/touch-flail-storm.png",
-          "text": "Lightning on a flail."
-        },
-        {
-          "id": "touch-bone-holy",
-          "label": "Thighbone, holy touch",
-          "image": "../../../docs/clips/a24-blunt/touch-bone-holy.png",
-          "text": "A holy relic bone."
-        },
-        {
-          "id": "touch-club-earth",
-          "label": "Stone war club, earth tou…",
-          "image": "../../../docs/clips/a24-blunt/touch-club-earth.png",
-          "text": "A stone-capped war club with an earth touch."
-        },
-        {
-          "id": "touch-pan-fire",
-          "label": "Frying pan, fire touch",
-          "image": "../../../docs/clips/a24-blunt/touch-pan-fire.png",
-          "text": "A pan with fire under it: still a pan, now a hot one."
-        }
-      ]
-    },
-    {
-      "id": "mixes",
-      "kind": "board",
-      "rarity": "uncommon",
-      "title": "Any mix",
-      "text": "Material, wear, trim and touch on one weapon.",
-      "why": "Five random-feeling mixes to show nothing breaks when the axes stack.",
-      "pick": [
-        "mix-1"
-      ],
-      "items": [
-        {
-          "id": "mix-1",
-          "label": "Cracked dark oak great kn…",
-          "image": "../../../docs/clips/a24-blunt/mix-1.png",
-          "text": "Any mix works: a cracked, banded great club, fire touch."
-        },
-        {
-          "id": "mix-2",
-          "label": "Gold winged mace with set…",
-          "image": "../../../docs/clips/a24-blunt/mix-2.png",
-          "text": "A gold winged mace, gem and wrap, holy touch."
-        },
-        {
-          "id": "mix-3",
-          "label": "Bent rough wood spiked cl…",
-          "image": "../../../docs/clips/a24-blunt/mix-3.png",
-          "text": "A bent, rough spiked club."
-        },
-        {
-          "id": "mix-4",
-          "label": "Chipped ogre club, earth…",
-          "image": "../../../docs/clips/a24-blunt/mix-4.png",
-          "text": "A chipped ogre club, earth touch."
-        },
-        {
-          "id": "mix-5",
-          "label": "Bronze twin flail with wr…",
-          "image": "../../../docs/clips/a24-blunt/mix-5.png",
-          "text": "A bronze twin flail, frost touch."
-        }
-      ]
-    },
-    {
-      "id": "builds",
-      "kind": "board",
-      "rarity": "uncommon",
-      "title": "On every build",
-      "text": "The same weapon in each build’s own fist.",
-      "why": "Skinny to brutish, one-handed and two-handed.",
-      "pick": [
-        "builds-club"
-      ],
-      "items": [
-        {
-          "id": "builds-club",
-          "label": "Club with studs",
-          "image": "../../../docs/clips/a24-blunt/builds-club.png",
-          "text": "The same club on each build: average, skinny, fat, brutish, feminine, old, young."
-        },
-        {
-          "id": "builds-maul",
-          "label": "Great hammer",
-          "image": "../../../docs/clips/a24-blunt/builds-maul.png",
-          "text": "A two-hander on each build."
-        }
-      ]
+     "id": "stick-4",
+     "label": "5 Shillelagh",
+     "image": "../../../docs/clips/a24-blunt/stick-4.png",
+     "text": "a heavy root knob studded with knots"
     }
-  ]
+   ]
+  },
+  {
+   "id": "cudgel",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Cudgels: the short heavy…",
+   "text": "Log stub, tapered cudgel, a carved bulb, a lead cap.",
+   "why": "4 steps, each a new shape seen from above. Pictures: alone, then held at game size.",
+   "pick": [
+    "cudgel-2"
+   ],
+   "items": [
+    {
+     "id": "cudgel-0",
+     "label": "1 Log stub",
+     "image": "../../../docs/clips/a24-blunt/cudgel-0.png",
+     "text": "a short sawn log, flat end"
+    },
+    {
+     "id": "cudgel-1",
+     "label": "2 Cudgel",
+     "image": "../../../docs/clips/a24-blunt/cudgel-1.png",
+     "text": "tapers out to a rounded heavy end"
+    },
+    {
+     "id": "cudgel-2",
+     "label": "3 Bulb cudgel",
+     "image": "../../../docs/clips/a24-blunt/cudgel-2.png",
+     "text": "a carved neck ring, the end swells to a bulb"
+    },
+    {
+     "id": "cudgel-3",
+     "label": "4 Leaded cudgel",
+     "image": "../../../docs/clips/a24-blunt/cudgel-3.png",
+     "text": "a metal cap on the end, riveted"
+    }
+   ]
+  },
+  {
+   "id": "club",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "The club, your second base",
+   "text": "Branch, hewn, smooth (Bearskin's shape), war club, knotted great club.",
+   "why": "5 steps, each a new shape seen from above. Pictures: alone, then held at game size.",
+   "pick": [
+    "club-0",
+    "club-3"
+   ],
+   "items": [
+    {
+     "id": "club-0",
+     "label": "1 Tree branch",
+     "image": "../../../docs/clips/a24-blunt/club-0.png",
+     "text": "rough branch, cut stubs, a forked end"
+    },
+    {
+     "id": "club-1",
+     "label": "2 Hewn club",
+     "image": "../../../docs/clips/a24-blunt/club-1.png",
+     "text": "chopped to shape, flat facets, a chopped end"
+    },
+    {
+     "id": "club-2",
+     "label": "3 Club",
+     "image": "../../../docs/clips/a24-blunt/club-2.png",
+     "text": "smooth, tapered, round-ended (Bearskin's club)"
+    },
+    {
+     "id": "club-3",
+     "label": "4 War club",
+     "image": "../../../docs/clips/a24-blunt/club-3.png",
+     "text": "big bulb, a carved collar and a knob at the grip"
+    },
+    {
+     "id": "club-4",
+     "label": "5 Great knotted club",
+     "image": "../../../docs/clips/a24-blunt/club-4.png",
+     "text": "a huge head bristling with knurls"
+    }
+   ]
+  },
+  {
+   "id": "spiked",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Spiked clubs",
+   "text": "Bent nails, rows of spikes, then long spikes and a band.",
+   "why": "3 steps, each a new shape seen from above. Pictures: alone, then held at game size.",
+   "pick": [
+    "spiked-1"
+   ],
+   "items": [
+    {
+     "id": "spiked-0",
+     "label": "1 Nail club",
+     "image": "../../../docs/clips/a24-blunt/spiked-0.png",
+     "text": "a club with a few bent nails hammered through"
+    },
+    {
+     "id": "spiked-1",
+     "label": "2 Spiked club",
+     "image": "../../../docs/clips/a24-blunt/spiked-1.png",
+     "text": "rows of iron spikes down both sides and the tip"
+    },
+    {
+     "id": "spiked-2",
+     "label": "3 War spiked club",
+     "image": "../../../docs/clips/a24-blunt/spiked-2.png",
+     "text": "war club with long spikes and an iron band"
+    }
+   ]
+  },
+  {
+   "id": "bone",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Bone clubs",
+   "text": "A thighbone, then an ogre bone with lashed fangs.",
+   "why": "2 steps, each a new shape seen from above. Pictures: alone, then held at game size.",
+   "pick": [
+    "bone-0"
+   ],
+   "items": [
+    {
+     "id": "bone-0",
+     "label": "1 Thighbone",
+     "image": "../../../docs/clips/a24-blunt/bone-0.png",
+     "text": "a big leg bone, knobbed at both ends"
+    },
+    {
+     "id": "bone-1",
+     "label": "2 Ogre bone",
+     "image": "../../../docs/clips/a24-blunt/bone-1.png",
+     "text": "a huge bone with fangs lashed on"
+    }
+   ]
+  },
+  {
+   "id": "mace",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Maces",
+   "text": "Knobkerrie, ball, knobbed, flanged (Tower's), winged.",
+   "why": "5 steps, each a new shape seen from above. Pictures: alone, then held at game size.",
+   "pick": [
+    "mace-0",
+    "mace-3"
+   ],
+   "items": [
+    {
+     "id": "mace-0",
+     "label": "1 Knobkerrie",
+     "image": "../../../docs/clips/a24-blunt/mace-0.png",
+     "text": "a thin stick with a carved ball end, all one piece"
+    },
+    {
+     "id": "mace-1",
+     "label": "2 Ball mace",
+     "image": "../../../docs/clips/a24-blunt/mace-1.png",
+     "text": "a plain round metal head on a collar"
+    },
+    {
+     "id": "mace-2",
+     "label": "3 Knobbed mace",
+     "image": "../../../docs/clips/a24-blunt/mace-2.png",
+     "text": "a round head ringed with knobs"
+    },
+    {
+     "id": "mace-3",
+     "label": "4 Flanged mace",
+     "image": "../../../docs/clips/a24-blunt/mace-3.png",
+     "text": "steel flanges and a crown knob (Tower's mace)"
+    },
+    {
+     "id": "mace-4",
+     "label": "5 Winged mace",
+     "image": "../../../docs/clips/a24-blunt/mace-4.png",
+     "text": "six tall swept flanges, a crown knob, long langets"
+    }
+   ]
+  },
+  {
+   "id": "star",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Morning stars",
+   "text": "A nailed wooden ball, an iron star, a great star with a top spike.",
+   "why": "3 steps, each a new shape seen from above. Pictures: alone, then held at game size.",
+   "pick": [
+    "star-1"
+   ],
+   "items": [
+    {
+     "id": "star-0",
+     "label": "1 Spiked bat",
+     "image": "../../../docs/clips/a24-blunt/star-0.png",
+     "text": "a wooden ball end with nails driven through"
+    },
+    {
+     "id": "star-1",
+     "label": "2 Morning star",
+     "image": "../../../docs/clips/a24-blunt/star-1.png",
+     "text": "an iron ball with eight cone spikes"
+    },
+    {
+     "id": "star-2",
+     "label": "3 Great morning star",
+     "image": "../../../docs/clips/a24-blunt/star-2.png",
+     "text": "a bigger ball, ten spikes, a four-sided top spike, langets"
+    }
+   ]
+  },
+  {
+   "id": "flail",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Flails",
+   "text": "Grain flail, ball and chain, spiked (Berserker's), twin, triple.",
+   "why": "5 steps, each a new shape seen from above. Pictures: alone, then held at game size.",
+   "pick": [
+    "flail-0",
+    "flail-2"
+   ],
+   "items": [
+    {
+     "id": "flail-0",
+     "label": "1 Grain flail",
+     "image": "../../../docs/clips/a24-blunt/flail-0.png",
+     "text": "a handle and a swinging stick tied with leather"
+    },
+    {
+     "id": "flail-1",
+     "label": "2 Flail",
+     "image": "../../../docs/clips/a24-blunt/flail-1.png",
+     "text": "a chain and a smooth iron ball"
+    },
+    {
+     "id": "flail-2",
+     "label": "3 Spiked flail",
+     "image": "../../../docs/clips/a24-blunt/flail-2.png",
+     "text": "a longer chain, a spiked ball with a top spike (Berserker's)"
+    },
+    {
+     "id": "flail-3",
+     "label": "4 Twin flail",
+     "image": "../../../docs/clips/a24-blunt/flail-3.png",
+     "text": "two chains, two spiked balls"
+    },
+    {
+     "id": "flail-4",
+     "label": "5 Triple flail",
+     "image": "../../../docs/clips/a24-blunt/flail-4.png",
+     "text": "a disc and three chains of spiked balls"
+    }
+   ]
+  },
+  {
+   "id": "hammer",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Hammers",
+   "text": "Mallet, smith's hammer, war hammer (Griffon's), Warhelm's, lucerne.",
+   "why": "5 steps, each a new shape seen from above. Pictures: alone, then held at game size.",
+   "pick": [
+    "hammer-1",
+    "hammer-3"
+   ],
+   "items": [
+    {
+     "id": "hammer-0",
+     "label": "1 Mallet",
+     "image": "../../../docs/clips/a24-blunt/hammer-0.png",
+     "text": "a wooden barrel head"
+    },
+    {
+     "id": "hammer-1",
+     "label": "2 Smith's hammer",
+     "image": "../../../docs/clips/a24-blunt/hammer-1.png",
+     "text": "one flat face, one wedge peen"
+    },
+    {
+     "id": "hammer-2",
+     "label": "3 War hammer",
+     "image": "../../../docs/clips/a24-blunt/hammer-2.png",
+     "text": "a long square block with chamfered faces (Griffon's)"
+    },
+    {
+     "id": "hammer-3",
+     "label": "4 Bearded war hammer",
+     "image": "../../../docs/clips/a24-blunt/hammer-3.png",
+     "text": "a flared striking face and a beak spike (Warhelm's)"
+    },
+    {
+     "id": "hammer-4",
+     "label": "5 Lucerne hammer",
+     "image": "../../../docs/clips/a24-blunt/hammer-4.png",
+     "text": "a three-pronged face, a long beak, a top spike"
+    }
+   ]
+  },
+  {
+   "id": "pick",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "War picks",
+   "text": "Miner's pick, war pick, crow's beak.",
+   "why": "3 steps, each a new shape seen from above. Pictures: alone, then held at game size.",
+   "pick": [
+    "pick-1"
+   ],
+   "items": [
+    {
+     "id": "pick-0",
+     "label": "1 Miner's pick",
+     "image": "../../../docs/clips/a24-blunt/pick-0.png",
+     "text": "a curved double point"
+    },
+    {
+     "id": "pick-1",
+     "label": "2 War pick",
+     "image": "../../../docs/clips/a24-blunt/pick-1.png",
+     "text": "a straight beak and a small hammer face"
+    },
+    {
+     "id": "pick-2",
+     "label": "3 Crow's beak",
+     "image": "../../../docs/clips/a24-blunt/pick-2.png",
+     "text": "a long hooked beak, a toothed face, a short top spike"
+    }
+   ]
+  },
+  {
+   "id": "maul",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Mauls (two hands)",
+   "text": "Sledgehammer, banded maul, great hammer.",
+   "why": "3 steps, each a new shape seen from above. Pictures: alone, then held at game size.",
+   "pick": [
+    "maul-0"
+   ],
+   "items": [
+    {
+     "id": "maul-0",
+     "label": "1 Sledgehammer",
+     "image": "../../../docs/clips/a24-blunt/maul-0.png",
+     "text": "a plain heavy block on a long haft"
+    },
+    {
+     "id": "maul-1",
+     "label": "2 Maul",
+     "image": "../../../docs/clips/a24-blunt/maul-1.png",
+     "text": "a big barrel head with two bands"
+    },
+    {
+     "id": "maul-2",
+     "label": "3 Great hammer",
+     "image": "../../../docs/clips/a24-blunt/maul-2.png",
+     "text": "flared double faces, a top spike, langets"
+    }
+   ]
+  },
+  {
+   "id": "staff",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Staves (two hands)",
+   "text": "A rough pole, a shod quarterstaff, an iron-capped war staff.",
+   "why": "3 steps, each a new shape seen from above. Pictures: alone, then held at game size.",
+   "pick": [
+    "staff-1"
+   ],
+   "items": [
+    {
+     "id": "staff-0",
+     "label": "1 Pole",
+     "image": "../../../docs/clips/a24-blunt/staff-0.png",
+     "text": "a long rough pole"
+    },
+    {
+     "id": "staff-1",
+     "label": "2 Quarterstaff",
+     "image": "../../../docs/clips/a24-blunt/staff-1.png",
+     "text": "smooth, capped with ferrules at both ends"
+    },
+    {
+     "id": "staff-2",
+     "label": "3 War staff",
+     "image": "../../../docs/clips/a24-blunt/staff-2.png",
+     "text": "iron-shod knobbed ends"
+    }
+   ]
+  },
+  {
+   "id": "greatclub",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Great clubs (two hands)",
+   "text": "A whole young trunk, then an ogre club.",
+   "why": "2 steps, each a new shape seen from above. Pictures: alone, then held at game size.",
+   "pick": [
+    "greatclub-0"
+   ],
+   "items": [
+    {
+     "id": "greatclub-0",
+     "label": "1 Tree trunk",
+     "image": "../../../docs/clips/a24-blunt/greatclub-0.png",
+     "text": "a young trunk, root knobs at the heavy end"
+    },
+    {
+     "id": "greatclub-1",
+     "label": "2 Ogre club",
+     "image": "../../../docs/clips/a24-blunt/greatclub-1.png",
+     "text": "a trunk club with iron bands and big spikes"
+    }
+   ]
+  },
+  {
+   "id": "pin",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Rolling pins",
+   "text": "A plain pin, then a handled one.",
+   "why": "2 steps, each a new shape seen from above. Pictures: alone, then held at game size.",
+   "pick": [
+    "pin-1"
+   ],
+   "items": [
+    {
+     "id": "pin-0",
+     "label": "1 Rolling pin",
+     "image": "../../../docs/clips/a24-blunt/pin-0.png",
+     "text": "a plain thick dowel"
+    },
+    {
+     "id": "pin-1",
+     "label": "2 Handled rolling pin",
+     "image": "../../../docs/clips/a24-blunt/pin-1.png",
+     "text": "a fat barrel with a handle at each end"
+    }
+   ]
+  },
+  {
+   "id": "pan",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Frying pans",
+   "text": "Skillet, the Chef's pan, a cast pan with spouts.",
+   "why": "3 steps, each a new shape seen from above. Pictures: alone, then held at game size.",
+   "pick": [
+    "pan-1"
+   ],
+   "items": [
+    {
+     "id": "pan-0",
+     "label": "1 Skillet",
+     "image": "../../../docs/clips/a24-blunt/pan-0.png",
+     "text": "a small pan on a short handle"
+    },
+    {
+     "id": "pan-1",
+     "label": "2 Frying pan",
+     "image": "../../../docs/clips/a24-blunt/pan-1.png",
+     "text": "a big black pan (the Chef's)"
+    },
+    {
+     "id": "pan-2",
+     "label": "3 Cast pan",
+     "image": "../../../docs/clips/a24-blunt/pan-2.png",
+     "text": "pour spouts, a thick rim and a helper loop"
+    }
+   ]
+  },
+  {
+   "id": "tenderizer",
+   "kind": "report",
+   "rarity": "uncommon",
+   "title": "Meat mallet",
+   "text": "A kitchen hammer with toothed faces.",
+   "why": "1 steps, each a new shape seen from above. Pictures: alone, then held at game size.",
+   "images": [
+    "../../../docs/clips/a24-blunt/tenderizer-0.png"
+   ]
+  },
+  {
+   "id": "materials",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Material levels",
+   "text": "Stick and club take fittings; maces and hammers change head.",
+   "why": "Your base weapons: rough wood, wood, dark oak, then stone lashed on, bone teeth, a bronze, iron, steel or gold cap. A stone head is a chipped lump, a bone head a knuckle of lobes.",
+   "pick": [
+    "mat-club-stone",
+    "mat-club-iron",
+    "mat-mace-stone"
+   ],
+   "items": [
+    {
+     "id": "mat-stick-crude",
+     "label": "Rough wood stick",
+     "image": "../../../docs/clips/a24-blunt/mat-stick-crude.png",
+     "text": "Material level on the plain stick."
+    },
+    {
+     "id": "mat-stick-oak",
+     "label": "Dark oak stick",
+     "image": "../../../docs/clips/a24-blunt/mat-stick-oak.png",
+     "text": "Material level on the plain stick."
+    },
+    {
+     "id": "mat-stick-stone",
+     "label": "Stone stick",
+     "image": "../../../docs/clips/a24-blunt/mat-stick-stone.png",
+     "text": "Material level on the plain stick."
+    },
+    {
+     "id": "mat-stick-bone",
+     "label": "Bone stick",
+     "image": "../../../docs/clips/a24-blunt/mat-stick-bone.png",
+     "text": "Material level on the plain stick."
+    },
+    {
+     "id": "mat-stick-bronze",
+     "label": "Bronze stick",
+     "image": "../../../docs/clips/a24-blunt/mat-stick-bronze.png",
+     "text": "Material level on the plain stick."
+    },
+    {
+     "id": "mat-stick-iron",
+     "label": "Iron stick",
+     "image": "../../../docs/clips/a24-blunt/mat-stick-iron.png",
+     "text": "Material level on the plain stick."
+    },
+    {
+     "id": "mat-stick-gold",
+     "label": "Gold stick",
+     "image": "../../../docs/clips/a24-blunt/mat-stick-gold.png",
+     "text": "Material level on the plain stick."
+    },
+    {
+     "id": "mat-club-crude",
+     "label": "Rough wood club",
+     "image": "../../../docs/clips/a24-blunt/mat-club-crude.png",
+     "text": "Material level on the club."
+    },
+    {
+     "id": "mat-club-oak",
+     "label": "Dark oak club",
+     "image": "../../../docs/clips/a24-blunt/mat-club-oak.png",
+     "text": "Material level on the club."
+    },
+    {
+     "id": "mat-club-stone",
+     "label": "Stone club",
+     "image": "../../../docs/clips/a24-blunt/mat-club-stone.png",
+     "text": "Material level on the club."
+    },
+    {
+     "id": "mat-club-bone",
+     "label": "Bone club",
+     "image": "../../../docs/clips/a24-blunt/mat-club-bone.png",
+     "text": "Material level on the club."
+    },
+    {
+     "id": "mat-club-bronze",
+     "label": "Bronze club",
+     "image": "../../../docs/clips/a24-blunt/mat-club-bronze.png",
+     "text": "Material level on the club."
+    },
+    {
+     "id": "mat-club-iron",
+     "label": "Iron club",
+     "image": "../../../docs/clips/a24-blunt/mat-club-iron.png",
+     "text": "Material level on the club."
+    },
+    {
+     "id": "mat-club-steel",
+     "label": "Steel club",
+     "image": "../../../docs/clips/a24-blunt/mat-club-steel.png",
+     "text": "Material level on the club."
+    },
+    {
+     "id": "mat-club-gold",
+     "label": "Gold club",
+     "image": "../../../docs/clips/a24-blunt/mat-club-gold.png",
+     "text": "Material level on the club."
+    },
+    {
+     "id": "mat-mace-wood",
+     "label": "Wood ball mace",
+     "image": "../../../docs/clips/a24-blunt/mat-mace-wood.png",
+     "text": "The ball mace in other materials: stone and bone are lashed on."
+    },
+    {
+     "id": "mat-mace-stone",
+     "label": "Stone ball mace",
+     "image": "../../../docs/clips/a24-blunt/mat-mace-stone.png",
+     "text": "The ball mace in other materials: stone and bone are lashed on."
+    },
+    {
+     "id": "mat-mace-bone",
+     "label": "Bone ball mace",
+     "image": "../../../docs/clips/a24-blunt/mat-mace-bone.png",
+     "text": "The ball mace in other materials: stone and bone are lashed on."
+    },
+    {
+     "id": "mat-mace-bronze",
+     "label": "Bronze ball mace",
+     "image": "../../../docs/clips/a24-blunt/mat-mace-bronze.png",
+     "text": "The ball mace in other materials: stone and bone are lashed on."
+    },
+    {
+     "id": "mat-mace-steel",
+     "label": "Steel ball mace",
+     "image": "../../../docs/clips/a24-blunt/mat-mace-steel.png",
+     "text": "The ball mace in other materials: stone and bone are lashed on."
+    },
+    {
+     "id": "mat-mace-gold",
+     "label": "Gold ball mace",
+     "image": "../../../docs/clips/a24-blunt/mat-mace-gold.png",
+     "text": "The ball mace in other materials: stone and bone are lashed on."
+    },
+    {
+     "id": "mat-hammer-stone",
+     "label": "Stone war hammer",
+     "image": "../../../docs/clips/a24-blunt/mat-hammer-stone.png",
+     "text": "The war hammer in other materials."
+    },
+    {
+     "id": "mat-hammer-bronze",
+     "label": "Bronze war hammer",
+     "image": "../../../docs/clips/a24-blunt/mat-hammer-bronze.png",
+     "text": "The war hammer in other materials."
+    },
+    {
+     "id": "mat-hammer-black",
+     "label": "Black iron war hammer",
+     "image": "../../../docs/clips/a24-blunt/mat-hammer-black.png",
+     "text": "The war hammer in other materials."
+    },
+    {
+     "id": "mat-hammer-gold",
+     "label": "Gold war hammer",
+     "image": "../../../docs/clips/a24-blunt/mat-hammer-gold.png",
+     "text": "The war hammer in other materials."
+    },
+    {
+     "id": "mat-pan-bronze",
+     "label": "Bronze frying pan",
+     "image": "../../../docs/clips/a24-blunt/mat-pan-bronze.png",
+     "text": "A copper-bright pan and a steel one."
+    },
+    {
+     "id": "mat-pan-steel",
+     "label": "Steel frying pan",
+     "image": "../../../docs/clips/a24-blunt/mat-pan-steel.png",
+     "text": "A copper-bright pan and a steel one."
+    },
+    {
+     "id": "mat-pin-stone",
+     "label": "Stone handled rolling pin",
+     "image": "../../../docs/clips/a24-blunt/mat-pin-stone.png",
+     "text": "A marble rolling pin."
+    }
+   ]
+  },
+  {
+   "id": "wear",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Wear and damage",
+   "text": "Cracked, splintered, bent, dented, chipped.",
+   "why": "Damage is cut out of the outline (bites, dents, a split end) or bends the haft, so it reads at game size, not just a line drawn on.",
+   "pick": [
+    "cond-club-splintered",
+    "cond-stick-bent"
+   ],
+   "items": [
+    {
+     "id": "cond-club-cracked",
+     "label": "Cracked club",
+     "image": "../../../docs/clips/a24-blunt/cond-club-cracked.png",
+     "text": "A crack across the head and a bite out of its edge."
+    },
+    {
+     "id": "cond-club-splintered",
+     "label": "Splintered war club",
+     "image": "../../../docs/clips/a24-blunt/cond-club-splintered.png",
+     "text": "The end split open, slivers standing out."
+    },
+    {
+     "id": "cond-stick-bent",
+     "label": "Bent knobstick",
+     "image": "../../../docs/clips/a24-blunt/cond-stick-bent.png",
+     "text": "Bent: the head kinks off the line of the haft."
+    },
+    {
+     "id": "cond-mace-dented",
+     "label": "Dented flanged mace",
+     "image": "../../../docs/clips/a24-blunt/cond-mace-dented.png",
+     "text": "Dents bitten into the flanges, dimples on the faces."
+    },
+    {
+     "id": "cond-mace-bent",
+     "label": "Bent ball mace",
+     "image": "../../../docs/clips/a24-blunt/cond-mace-bent.png",
+     "text": "A bent haft."
+    },
+    {
+     "id": "cond-hammer-chipped",
+     "label": "Chipped war hammer",
+     "image": "../../../docs/clips/a24-blunt/cond-hammer-chipped.png",
+     "text": "Chips out of the head's edges."
+    },
+    {
+     "id": "cond-hammer-splintered",
+     "label": "Splintered bearded war ha…",
+     "image": "../../../docs/clips/a24-blunt/cond-hammer-splintered.png",
+     "text": "A metal head can't splinter, so the haft splits just below it."
+    },
+    {
+     "id": "cond-maul-cracked",
+     "label": "Cracked sledgehammer",
+     "image": "../../../docs/clips/a24-blunt/cond-maul-cracked.png",
+     "text": "A cracked sledge."
+    },
+    {
+     "id": "cond-star-dented",
+     "label": "Dented morning star",
+     "image": "../../../docs/clips/a24-blunt/cond-star-dented.png",
+     "text": "A dented morning star."
+    },
+    {
+     "id": "cond-pan-dented",
+     "label": "Dented frying pan",
+     "image": "../../../docs/clips/a24-blunt/cond-pan-dented.png",
+     "text": "A well-used pan."
+    }
+   ]
+  },
+  {
+   "id": "trim",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Trim",
+   "text": "Studs, bands, engraving, wrapped grips, a set stone.",
+   "why": "Studs and bands like Bearskin's club; a leather wrap with a loose end; any mix.",
+   "pick": [
+    "dec-club-studs",
+    "dec-warclub-all"
+   ],
+   "items": [
+    {
+     "id": "dec-club-studs",
+     "label": "Club with studs",
+     "image": "../../../docs/clips/a24-blunt/dec-club-studs.png",
+     "text": "Studs (Bearskin's club)."
+    },
+    {
+     "id": "dec-club-bands",
+     "label": "Club with bands",
+     "image": "../../../docs/clips/a24-blunt/dec-club-bands.png",
+     "text": "Iron bands round the head."
+    },
+    {
+     "id": "dec-warclub-all",
+     "label": "War club with studs and b…",
+     "image": "../../../docs/clips/a24-blunt/dec-warclub-all.png",
+     "text": "Studs, bands and a wrapped grip together."
+    },
+    {
+     "id": "dec-mace-engraving",
+     "label": "Flanged mace with engravi…",
+     "image": "../../../docs/clips/a24-blunt/dec-mace-engraving.png",
+     "text": "Engraved flanges."
+    },
+    {
+     "id": "dec-mace-wrap",
+     "label": "Ball mace with wrapped gr…",
+     "image": "../../../docs/clips/a24-blunt/dec-mace-wrap.png",
+     "text": "A leather-wrapped grip with a loose end."
+    },
+    {
+     "id": "dec-hammer-gem",
+     "label": "Steel war hammer with set…",
+     "image": "../../../docs/clips/a24-blunt/dec-hammer-gem.png",
+     "text": "A set stone and engraving."
+    },
+    {
+     "id": "dec-hammer-bands",
+     "label": "Mallet with bands",
+     "image": "../../../docs/clips/a24-blunt/dec-hammer-bands.png",
+     "text": "An iron-banded mallet."
+    },
+    {
+     "id": "dec-stick-wrap",
+     "label": "Knobstick with wrapped gr…",
+     "image": "../../../docs/clips/a24-blunt/dec-stick-wrap.png",
+     "text": "A knobstick, banded and wrapped."
+    },
+    {
+     "id": "dec-maul-studs",
+     "label": "Dark oak maul with studs…",
+     "image": "../../../docs/clips/a24-blunt/dec-maul-studs.png",
+     "text": "A wooden maul, studded and banded."
+    },
+    {
+     "id": "dec-staff-wrap",
+     "label": "Quarterstaff with wrapped…",
+     "image": "../../../docs/clips/a24-blunt/dec-staff-wrap.png",
+     "text": "A wrapped, carved quarterstaff."
+    }
+   ]
+  },
+  {
+   "id": "touch",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "School touches",
+   "text": "Fire, holy, lightning, earth, frost: effects on the head.",
+   "why": "Never a recolour (your rule). The effect sits on the head with the soft effect outline, so the game can animate it later.",
+   "pick": [
+    "touch-club-fire",
+    "touch-hammer-storm"
+   ],
+   "items": [
+    {
+     "id": "touch-club-fire",
+     "label": "Club, fire touch",
+     "image": "../../../docs/clips/a24-blunt/touch-club-fire.png",
+     "text": "Fire: flames lick off the head, embers rise."
+    },
+    {
+     "id": "touch-mace-holy",
+     "label": "Flanged mace, holy touch",
+     "image": "../../../docs/clips/a24-blunt/touch-mace-holy.png",
+     "text": "Holy: a soft glow and sparkles round the head."
+    },
+    {
+     "id": "touch-hammer-storm",
+     "label": "Bearded war hammer, light…",
+     "image": "../../../docs/clips/a24-blunt/touch-hammer-storm.png",
+     "text": "Lightning: bolts crackle off the head (Warhelm's storm)."
+    },
+    {
+     "id": "touch-maul-earth",
+     "label": "Sledgehammer, earth touch",
+     "image": "../../../docs/clips/a24-blunt/touch-maul-earth.png",
+     "text": "Earth: rock clings to the head, grit and dust fall."
+    },
+    {
+     "id": "touch-star-frost",
+     "label": "Morning star, frost touch",
+     "image": "../../../docs/clips/a24-blunt/touch-star-frost.png",
+     "text": "Frost: ice shards and rime."
+    },
+    {
+     "id": "touch-stick-fire",
+     "label": "Knobstick, fire touch",
+     "image": "../../../docs/clips/a24-blunt/touch-stick-fire.png",
+     "text": "A fire-touched knobstick: a torch in the making."
+    },
+    {
+     "id": "touch-flail-storm",
+     "label": "Spiked flail, lightning t…",
+     "image": "../../../docs/clips/a24-blunt/touch-flail-storm.png",
+     "text": "Lightning on a flail."
+    },
+    {
+     "id": "touch-bone-holy",
+     "label": "Thighbone, holy touch",
+     "image": "../../../docs/clips/a24-blunt/touch-bone-holy.png",
+     "text": "A holy relic bone."
+    },
+    {
+     "id": "touch-club-earth",
+     "label": "Stone war club, earth tou…",
+     "image": "../../../docs/clips/a24-blunt/touch-club-earth.png",
+     "text": "A stone-capped war club with an earth touch."
+    },
+    {
+     "id": "touch-pan-fire",
+     "label": "Frying pan, fire touch",
+     "image": "../../../docs/clips/a24-blunt/touch-pan-fire.png",
+     "text": "A pan with fire under it: still a pan, now a hot one."
+    }
+   ]
+  },
+  {
+   "id": "mixes",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Any mix",
+   "text": "Material, wear, trim and touch on one weapon.",
+   "why": "Five random-feeling mixes to show nothing breaks when the axes stack.",
+   "pick": [
+    "mix-1"
+   ],
+   "items": [
+    {
+     "id": "mix-1",
+     "label": "Cracked dark oak great kn…",
+     "image": "../../../docs/clips/a24-blunt/mix-1.png",
+     "text": "Any mix works: a cracked, banded great club, fire touch."
+    },
+    {
+     "id": "mix-2",
+     "label": "Gold winged mace with set…",
+     "image": "../../../docs/clips/a24-blunt/mix-2.png",
+     "text": "A gold winged mace, gem and wrap, holy touch."
+    },
+    {
+     "id": "mix-3",
+     "label": "Bent rough wood spiked cl…",
+     "image": "../../../docs/clips/a24-blunt/mix-3.png",
+     "text": "A bent, rough spiked club."
+    },
+    {
+     "id": "mix-4",
+     "label": "Chipped ogre club, earth…",
+     "image": "../../../docs/clips/a24-blunt/mix-4.png",
+     "text": "A chipped ogre club, earth touch."
+    },
+    {
+     "id": "mix-5",
+     "label": "Bronze twin flail with wr…",
+     "image": "../../../docs/clips/a24-blunt/mix-5.png",
+     "text": "A bronze twin flail, frost touch."
+    }
+   ]
+  },
+  {
+   "id": "builds",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "On every build",
+   "text": "The same weapon in each build’s own fist.",
+   "why": "Skinny to brutish, one-handed and two-handed.",
+   "pick": [
+    "builds-club"
+   ],
+   "items": [
+    {
+     "id": "builds-club",
+     "label": "Club with studs",
+     "image": "../../../docs/clips/a24-blunt/builds-club.png",
+     "text": "The same club on each build: average, skinny, fat, brutish, feminine, old, young."
+    },
+    {
+     "id": "builds-maul",
+     "label": "Great hammer",
+     "image": "../../../docs/clips/a24-blunt/builds-maul.png",
+     "text": "A two-hander on each build."
+    }
+   ]
+  }
+ ]
 }
