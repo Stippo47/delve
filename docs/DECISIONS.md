@@ -1862,3 +1862,23 @@ Rulings (lead):
 - 0.67.0, the designer: "Soft outline on all other things like particle effects. Not no outline". Effects now take the
   soft outline (thinner, a darker shade of their own colour) by default; floor patches keep the full outline; shock
   crackle, speed lines and hit stars stay without. `?fxo=none` for no outline. Film: docs/clips/fxo24/soft-close.mp4.
+
+## Round 24 (2026-12-01): showcase films
+The designer, word for word, after the "Showcase films" deck (24 films, r23-promo):
+> Films resolution really bad? Have they just not fully downloaded?
+>
+> I also want a few variants of the intro. The camera position can stay but the overlay/ui stuff can change.
+>
+> Get an agent to fix riffle so videos can hold sound cause that was a request I've made before.
+>
+> I don't care if the camera pulls back that far. I would even add more of a min buffer on the camera so there is a bit more blank space on the side of the camera. Also move a lot smoother. Should not have small jitter from fine movements.
+>
+> When horizontal. Both of the side bars should go onto the top of the screen. Split left and right.
+>
+> Also show me clips without the name bars ui.
+>
+> 90 seconds is not too short. Don't leave them out.
+
+Lead: the blur is Riffle squeezing each film under 2 MB with its sound stripped (riffle.py VIDEO_LIMIT); a Riffle lane fixes
+films keeping sound and resolution. Lane video24 (Delve): camera margin + smoothing, wide layout with both bars on top,
+intro overlay variants, films with and without the name bars, the whole set refilmed including Bone King and dragonborn.
