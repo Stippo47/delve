@@ -1,0 +1,308 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 2100" width="2000" height="2100" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="2000" height="2100" fill="#1E2433"/>
+<text x="28" y="52" fill="#E9ECF2" font-size="38" font-weight="700" text-anchor="start" >The behaviour web: a circle of six</text>
+<text x="28" y="96" fill="#AEB6C8" font-size="25" font-weight="400" text-anchor="start" >Direction: what a unit likes to do. Distance out: how set in it. It moves as the unit fights, loots and learns.</text>
+<text x="28" y="132" fill="#AEB6C8" font-size="25" font-weight="400" text-anchor="start" >The six directions are the six roles the game already gives heroes (tank, melee, ranged, skirmish, caster, support).</text>
+<path d="M1000,1000 L660.0,411.1 A680,680 0 0 1 1340.0,411.1 Z" fill="#5B82BC" opacity="0.20"/>
+<path d="M1000,1000 L1340.0,411.1 A680,680 0 0 1 1680.0,1000.0 Z" fill="#C2563D" opacity="0.20"/>
+<path d="M1000,1000 L1680.0,1000.0 A680,680 0 0 1 1340.0,1588.9 Z" fill="#6E9C45" opacity="0.20"/>
+<path d="M1000,1000 L1340.0,1588.9 A680,680 0 0 1 660.0,1588.9 Z" fill="#3E9C8E" opacity="0.20"/>
+<path d="M1000,1000 L660.0,1588.9 A680,680 0 0 1 320.0,1000.0 Z" fill="#7C5CBC" opacity="0.20"/>
+<path d="M1000,1000 L320.0,1000.0 A680,680 0 0 1 660.0,411.1 Z" fill="#C9A23A" opacity="0.20"/>
+<line x1="1000" y1="1000" x2="660" y2="411" stroke="#3A4358" stroke-width="2"/>
+<line x1="1000" y1="1000" x2="1340" y2="411" stroke="#3A4358" stroke-width="2"/>
+<line x1="1000" y1="1000" x2="1680" y2="1000" stroke="#3A4358" stroke-width="2"/>
+<line x1="1000" y1="1000" x2="1340" y2="1589" stroke="#3A4358" stroke-width="2"/>
+<line x1="1000" y1="1000" x2="660" y2="1589" stroke="#3A4358" stroke-width="2"/>
+<line x1="1000" y1="1000" x2="320" y2="1000" stroke="#3A4358" stroke-width="2"/>
+<circle cx="1000" cy="1000" r="680" fill="none" stroke="#5A6680" stroke-width="4"/>
+<circle cx="1000" cy="1000" r="245" fill="none" stroke="#56607A" stroke-width="2.5" stroke-dasharray="10 8"/>
+<circle cx="1000" cy="1000" r="449" fill="none" stroke="#56607A" stroke-width="2.5" stroke-dasharray="10 8"/>
+<text x="1000" y="276" fill="#5B82BC" font-size="46.0" font-weight="800" text-anchor="middle" >GUARD</text>
+<text x="1000" y="306" fill="#AEB6C8" font-size="19.0" font-weight="400" text-anchor="middle" >stands in front, takes the hits, keeps friends safe</text>
+<text x="1639" y="645" fill="#C2563D" font-size="46.0" font-weight="800" text-anchor="middle" >STRIKE</text>
+<text x="1639" y="675" fill="#AEB6C8" font-size="19.0" font-weight="400" text-anchor="middle" >charges in and hits hard up close</text>
+<text x="1639" y="1383" fill="#6E9C45" font-size="46.0" font-weight="800" text-anchor="middle" >HUNT</text>
+<text x="1639" y="1413" fill="#AEB6C8" font-size="19.0" font-weight="400" text-anchor="middle" >picks targets from far off</text>
+<text x="1000" y="1752" fill="#3E9C8E" font-size="46.0" font-weight="800" text-anchor="middle" >TRICK</text>
+<text x="1000" y="1782" fill="#AEB6C8" font-size="19.0" font-weight="400" text-anchor="middle" >slips round, strikes from behind, steals, dodges</text>
+<text x="361" y="1383" fill="#7C5CBC" font-size="46.0" font-weight="800" text-anchor="middle" >CAST</text>
+<text x="361" y="1413" fill="#AEB6C8" font-size="19.0" font-weight="400" text-anchor="middle" >hurts and bends the fight with spells</text>
+<text x="361" y="645" fill="#C9A23A" font-size="46.0" font-weight="800" text-anchor="middle" >MEND</text>
+<text x="361" y="675" fill="#AEB6C8" font-size="19.0" font-weight="400" text-anchor="middle" >heals, shields and lifts friends</text>
+<rect x="936" y="810" width="127" height="40" rx="16" fill="#5B82BC" stroke="#10131B" stroke-width="3"/>
+<text x="1000" y="838" fill="#10131B" font-size="24" font-weight="700" text-anchor="middle">Watchman</text>
+<rect x="1090" y="895" width="114" height="40" rx="16" fill="#C2563D" stroke="#10131B" stroke-width="3"/>
+<text x="1147" y="923" fill="#10131B" font-size="24" font-weight="700" text-anchor="middle">Brawler</text>
+<rect x="1097" y="1065" width="101" height="40" rx="16" fill="#6E9C45" stroke="#10131B" stroke-width="3"/>
+<text x="1147" y="1093" fill="#10131B" font-size="24" font-weight="700" text-anchor="middle">Hunter</text>
+<rect x="956" y="1150" width="88" height="40" rx="16" fill="#3E9C8E" stroke="#10131B" stroke-width="3"/>
+<text x="1000" y="1178" fill="#10131B" font-size="24" font-weight="700" text-anchor="middle">Thief</text>
+<rect x="776" y="1065" width="154" height="40" rx="16" fill="#7C5CBC" stroke="#10131B" stroke-width="3"/>
+<text x="853" y="1093" fill="#10131B" font-size="24" font-weight="700" text-anchor="middle">Apprentice</text>
+<rect x="802" y="895" width="101" height="40" rx="16" fill="#C9A23A" stroke="#10131B" stroke-width="3"/>
+<text x="853" y="923" fill="#10131B" font-size="24" font-weight="700" text-anchor="middle">Healer</text>
+<rect x="938" y="978" width="124" height="44" rx="16" fill="#C9B48A" stroke="#10131B" stroke-width="3"/>
+<text x="1000" y="1009" fill="#10131B" font-size="26" font-weight="700" text-anchor="middle">Peasant</text>
+<line x1="1156" y1="459" x2="1156" y2="428" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<line x1="1109" y1="601" x2="1109" y2="570" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<line x1="1000" y1="493" x2="1000" y2="462" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<line x1="796" y1="489" x2="796" y2="458" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<line x1="1000" y1="644" x2="1000" y2="613" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<line x1="1271" y1="844" x2="1271" y2="792" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<line x1="1390" y1="595" x2="1390" y2="564" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<line x1="1516" y1="611" x2="1516" y2="580" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<line x1="1300" y1="926" x2="1300" y2="895" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<line x1="1546" y1="865" x2="1546" y2="834" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<line x1="1386" y1="777" x2="1386" y2="727" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<line x1="1288" y1="626" x2="1288" y2="595" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<line x1="1403" y1="853" x2="1403" y2="822" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<line x1="1309" y1="822" x2="1309" y2="760" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<line x1="1426" y1="955" x2="1426" y2="924" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<line x1="1595" y1="748" x2="1595" y2="717" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<line x1="1546" y1="1135" x2="1546" y2="1104" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<line x1="1595" y1="1252" x2="1595" y2="1222" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<line x1="1394" y1="1045" x2="1394" y2="1015" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<line x1="1313" y1="1136" x2="1313" y2="1105" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<line x1="1500" y1="1312" x2="1500" y2="1281" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<line x1="1236" y1="1318" x2="1236" y2="1287" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<line x1="1516" y1="1389" x2="1516" y2="1333" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<line x1="1340" y1="1432" x2="1336" y2="1402" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<line x1="1410" y1="1424" x2="1414" y2="1375" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<line x1="1390" y1="1405" x2="1390" y2="1343" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<line x1="1125" y1="1410" x2="1125" y2="1379" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<line x1="844" y1="1541" x2="844" y2="1496" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<line x1="1203" y1="1391" x2="1204" y2="1360" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<line x1="874" y1="1559" x2="892" y2="1529" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<line x1="454" y1="1135" x2="454" y2="1092" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<line x1="579" y1="1389" x2="576" y2="1312" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<line x1="640" y1="1312" x2="640" y2="1260" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<line x1="691" y1="1178" x2="691" y2="1147" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<line x1="590" y1="1424" x2="658" y2="1376" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<line x1="441" y1="1323" x2="425" y2="1292" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<line x1="550" y1="1156" x2="550" y2="1125" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<line x1="500" y1="1312" x2="500" y2="1260" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<line x1="610" y1="1405" x2="610" y2="1344" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<line x1="455" y1="921" x2="455" y2="891" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<line x1="550" y1="844" x2="550" y2="813" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<line x1="691" y1="822" x2="691" y2="775" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<line x1="542" y1="630" x2="542" y2="590" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<line x1="452" y1="830" x2="452" y2="799" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<line x1="555" y1="780" x2="555" y2="746" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<line x1="610" y1="595" x2="610" y2="558" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<line x1="547" y1="960" x2="547" y2="929" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<line x1="614" y1="777" x2="614" y2="714" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<line x1="808" y1="630" x2="808" y2="599" stroke="#8792AA" stroke-width="1.5" opacity="0.8"/>
+<rect x="1103" y="414" width="105" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="1156" y="435" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Old Guard</text>
+<rect x="879" y="321" width="84" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="921" y="342" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Bulwark</text>
+<rect x="1083" y="556" width="53" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="1109" y="576" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Dame</text>
+<rect x="958" y="448" width="84" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="1000" y="468" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Griffon</text>
+<rect x="754" y="444" width="84" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="796" y="465" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Paladin</text>
+<rect x="1047" y="321" width="63" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="1079" y="342" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Tower</text>
+<rect x="963" y="599" width="74" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="1000" y="619" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Warden</text>
+<rect x="1198" y="778" width="147" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="1271" y="798" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Granny Reaper</text>
+<rect x="1343" y="550" width="95" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="1390" y="570" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Bearskin</text>
+<rect x="1463" y="566" width="105" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="1516" y="587" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Berserker</text>
+<rect x="1263" y="881" width="74" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="1300" y="901" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Digger</text>
+<rect x="1494" y="820" width="105" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="1546" y="840" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Gladiator</text>
+<rect x="1339" y="713" width="95" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="1386" y="733" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Haymaker</text>
+<rect x="1261" y="581" width="53" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="1288" y="602" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Monk</text>
+<rect x="1361" y="808" width="84" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="1403" y="829" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Samurai</text>
+<rect x="1266" y="746" width="84" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="1309" y="766" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Warhelm</text>
+<rect x="1379" y="910" width="95" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="1426" y="931" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Werewolf</text>
+<rect x="1547" y="703" width="95" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="1595" y="723" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Wildmane</text>
+<rect x="1457" y="1090" width="178" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="1546" y="1111" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Javelin Huntress</text>
+<rect x="1558" y="1208" width="74" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="1595" y="1228" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Ranger</text>
+<rect x="1331" y="1001" width="126" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="1394" y="1021" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Crossbowman</text>
+<rect x="1266" y="1091" width="95" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="1313" y="1111" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Engineer</text>
+<rect x="1453" y="1267" width="95" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="1500" y="1287" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Falconer</text>
+<rect x="1184" y="1273" width="105" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="1236" y="1294" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Grenadier</text>
+<rect x="1495" y="1134" width="105" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="1548" y="1155" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Harpooner</text>
+<rect x="1469" y="1319" width="95" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="1516" y="1340" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Marksman</text>
+<rect x="1304" y="1388" width="63" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="1336" y="1408" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Ninja</text>
+<rect x="1372" y="1361" width="84" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="1414" y="1382" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Slinger</text>
+<rect x="1348" y="1329" width="84" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="1390" y="1349" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Trapper</text>
+<rect x="1088" y="1365" width="74" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="1125" y="1386" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Bandit</text>
+<rect x="807" y="1482" width="74" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="844" y="1503" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Jester</text>
+<rect x="1167" y="1346" width="74" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="1204" y="1366" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Pirate</text>
+<rect x="861" y="1515" width="63" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="892" y="1535" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Shade</text>
+<rect x="1043" y="1424" width="95" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="1090" y="1445" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Twinfang</text>
+<rect x="380" y="1078" width="147" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="454" y="1099" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Plague Doctor</text>
+<rect x="529" y="1298" width="95" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="576" y="1318" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Air Mage</text>
+<rect x="549" y="1011" width="116" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="606" y="1032" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Earth Mage</text>
+<rect x="582" y="1246" width="116" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="640" y="1267" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Frost Mage</text>
+<rect x="657" y="1272" width="116" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="715" y="1293" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Storm Mage</text>
+<rect x="618" y="1193" width="105" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="671" y="1213" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Alchemist</text>
+<rect x="649" y="1133" width="84" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="691" y="1154" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Cultist</text>
+<rect x="595" y="1362" width="126" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="658" y="1382" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Necromancer</text>
+<rect x="368" y="1278" width="116" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="425" y="1299" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Pyromancer</text>
+<rect x="487" y="1111" width="126" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="550" y="1132" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Telekinetic</text>
+<rect x="458" y="1246" width="84" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="500" y="1266" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Warlock</text>
+<rect x="578" y="1330" width="63" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="610" y="1350" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Witch</text>
+<rect x="397" y="877" width="116" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="455" y="897" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Water Mage</text>
+<rect x="685" y="643" width="157" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="764" y="664" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Grandpa Sickle</text>
+<rect x="524" y="799" width="53" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="550" y="820" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Bard</text>
+<rect x="639" y="761" width="105" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="691" y="782" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Beekeeper</text>
+<rect x="515" y="576" width="53" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="542" y="597" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Chef</text>
+<rect x="415" y="785" width="74" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="452" y="805" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Cleric</text>
+<rect x="497" y="732" width="116" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="555" y="753" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Clockmaker</text>
+<rect x="588" y="794" width="63" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="619" y="814" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Druid</text>
+<rect x="527" y="969" width="126" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="590" y="990" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Enchantress</text>
+<rect x="536" y="544" width="147" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="610" y="564" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Quartermaster</text>
+<rect x="520" y="915" width="53" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="547" y="935" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Seer</text>
+<rect x="577" y="700" width="74" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="614" y="721" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Shaman</text>
+<rect x="760" y="585" width="95" height="28" rx="8" fill="#141824" opacity="0.82"/>
+<text x="808" y="605" fill="#E9ECF2" font-size="19" font-weight="600" text-anchor="middle" >Valkyrie</text>
+<circle cx="1156" cy="459" r="8" fill="#C8CDD8" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="921" cy="359" r="8" fill="#C8CDD8" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="1109" cy="601" r="8" fill="#C8CDD8" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="1000" cy="493" r="8" fill="#C8CDD8" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="796" cy="489" r="8" fill="#F2CF52" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="1079" cy="359" r="8" fill="#C8CDD8" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="1000" cy="644" r="8" fill="#6FD8F0" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="1271" cy="844" r="8" fill="#7FD08A" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="1390" cy="595" r="8" fill="#C79A5E" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="1516" cy="611" r="8" fill="#C8CDD8" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="1300" cy="926" r="8" fill="#F0803C" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="1546" cy="865" r="8" fill="#C8CDD8" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="1386" cy="777" r="8" fill="#C8CDD8" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="1288" cy="626" r="8" fill="#5FC9C0" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="1403" cy="853" r="8" fill="#C8CDD8" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="1309" cy="822" r="8" fill="#F0803C" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="1426" cy="955" r="8" fill="#C79A5E" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="1595" cy="748" r="8" fill="#C8CDD8" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="1546" cy="1135" r="8" fill="#C8CDD8" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="1595" cy="1252" r="8" fill="#C8CDD8" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="1394" cy="1045" r="8" fill="#C8CDD8" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="1313" cy="1136" r="8" fill="#D8B48A" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="1500" cy="1312" r="8" fill="#C79A5E" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="1236" cy="1318" r="8" fill="#B8D84A" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="1548" cy="1170" r="8" fill="#F0803C" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="1516" cy="1389" r="8" fill="#C8CDD8" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="1340" cy="1432" r="8" fill="#7A86A8" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="1410" cy="1424" r="8" fill="#C8CDD8" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="1390" cy="1405" r="8" fill="#D8B48A" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="1125" cy="1410" r="8" fill="#F0E0A0" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="844" cy="1541" r="8" fill="#E59AF0" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="1203" cy="1391" r="8" fill="#F0E0A0" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="874" cy="1559" r="8" fill="#7A86A8" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="1090" cy="1467" r="8" fill="#C8CDD8" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="454" cy="1135" r="8" fill="#B8D84A" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="579" cy="1389" r="8" fill="#F0803C" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="606" cy="1045" r="8" fill="#F0803C" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="640" cy="1312" r="8" fill="#F0803C" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="708" cy="1314" r="8" fill="#F0803C" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="671" cy="1232" r="8" fill="#B8D84A" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="691" cy="1178" r="8" fill="#D0507A" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="590" cy="1424" r="8" fill="#7FD08A" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="441" cy="1323" r="8" fill="#F0803C" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="550" cy="1156" r="8" fill="#8AB8F8" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="500" cy="1312" r="8" fill="#D0507A" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="610" cy="1405" r="8" fill="#B07AD8" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="455" cy="921" r="8" fill="#F0803C" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="764" cy="682" r="8" fill="#C8CDD8" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="550" cy="844" r="8" fill="#F29AC8" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="691" cy="822" r="8" fill="#C79A5E" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="542" cy="630" r="8" fill="#B8D84A" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="452" cy="830" r="8" fill="#F2CF52" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="555" cy="780" r="8" fill="#8AB8F8" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="619" cy="838" r="8" fill="#F0803C" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="590" cy="1000" r="8" fill="#E59AF0" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="610" cy="595" r="8" fill="#D8B48A" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="547" cy="960" r="8" fill="#8AB8F8" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="614" cy="777" r="8" fill="#5FC9C0" stroke="#10131B" stroke-width="2.5"/>
+<circle cx="808" cy="630" r="8" fill="#F2CF52" stroke="#10131B" stroke-width="2.5"/>
+<text x="28" y="1886" fill="#AEB6C8" font-size="22" font-weight="400" text-anchor="start" >Dashed rings: inside the first, plain (named by the first weapon); inside the second, set (named by main weapon or school); out to the rim, honed.</text>
+<text x="28" y="1950" fill="#AEB6C8" font-size="22" font-weight="400" text-anchor="start" >Dots: today's heroes as landmarks, placed by their game role plus what their skills lean to (my read). Colour: their school.</text>
+<circle cx="37" cy="1987" r="9" fill="#F0803C" stroke="#10131B" stroke-width="2"/>
+<text x="52" y="1994" fill="#E9ECF2" font-size="20" font-weight="400" text-anchor="start" >Elemental</text>
+<circle cx="184.0" cy="1987" r="9" fill="#F2CF52" stroke="#10131B" stroke-width="2"/>
+<text x="199" y="1994" fill="#E9ECF2" font-size="20" font-weight="400" text-anchor="start" >Radiant</text>
+<circle cx="309.0" cy="1987" r="9" fill="#7FD08A" stroke="#10131B" stroke-width="2"/>
+<text x="324" y="1994" fill="#E9ECF2" font-size="20" font-weight="400" text-anchor="start" >Death</text>
+<circle cx="412.0" cy="1987" r="9" fill="#D0507A" stroke="#10131B" stroke-width="2"/>
+<text x="427" y="1994" fill="#E9ECF2" font-size="20" font-weight="400" text-anchor="start" >Occult</text>
+<circle cx="526.0" cy="1987" r="9" fill="#B07AD8" stroke="#10131B" stroke-width="2"/>
+<text x="541" y="1994" fill="#E9ECF2" font-size="20" font-weight="400" text-anchor="start" >Hex</text>
+<circle cx="607.0" cy="1987" r="9" fill="#5FC9C0" stroke="#10131B" stroke-width="2"/>
+<text x="622" y="1994" fill="#E9ECF2" font-size="20" font-weight="400" text-anchor="start" >Spirit</text>
+<circle cx="721.0" cy="1987" r="9" fill="#E59AF0" stroke="#10131B" stroke-width="2"/>
+<text x="736" y="1994" fill="#E9ECF2" font-size="20" font-weight="400" text-anchor="start" >Illusion</text>
+<circle cx="857.0" cy="1987" r="9" fill="#F29AC8" stroke="#10131B" stroke-width="2"/>
+<text x="872" y="1994" fill="#E9ECF2" font-size="20" font-weight="400" text-anchor="start" >Song</text>
+<circle cx="949.0" cy="1987" r="9" fill="#8AB8F8" stroke="#10131B" stroke-width="2"/>
+<text x="964" y="1994" fill="#E9ECF2" font-size="20" font-weight="400" text-anchor="start" >Mind</text>
+<circle cx="1041.0" cy="1987" r="9" fill="#B8D84A" stroke="#10131B" stroke-width="2"/>
+<text x="1056" y="1994" fill="#E9ECF2" font-size="20" font-weight="400" text-anchor="start" >Alchemy</text>
+<circle cx="1166.0" cy="1987" r="9" fill="#C79A5E" stroke="#10131B" stroke-width="2"/>
+<text x="1181" y="1994" fill="#E9ECF2" font-size="20" font-weight="400" text-anchor="start" >Wild</text>
+<circle cx="1258.0" cy="1987" r="9" fill="#7A86A8" stroke="#10131B" stroke-width="2"/>
+<text x="1273" y="1994" fill="#E9ECF2" font-size="20" font-weight="400" text-anchor="start" >Shadow</text>
+<circle cx="1372.0" cy="1987" r="9" fill="#6FD8F0" stroke="#10131B" stroke-width="2"/>
+<text x="1387" y="1994" fill="#E9ECF2" font-size="20" font-weight="400" text-anchor="start" >Runes</text>
+<circle cx="1475.0" cy="1987" r="9" fill="#D8B48A" stroke="#10131B" stroke-width="2"/>
+<text x="1490" y="1994" fill="#E9ECF2" font-size="20" font-weight="400" text-anchor="start" >Artifice</text>
+<circle cx="1611.0" cy="1987" r="9" fill="#F0E0A0" stroke="#10131B" stroke-width="2"/>
+<text x="1626" y="1994" fill="#E9ECF2" font-size="20" font-weight="400" text-anchor="start" >Fortune</text>
+<circle cx="1736.0" cy="1987" r="9" fill="#C8CDD8" stroke="#10131B" stroke-width="2"/>
+<text x="1751" y="1994" fill="#E9ECF2" font-size="20" font-weight="400" text-anchor="start" >no school</text>
+<text x="28" y="2070" fill="#AEB6C8" font-size="22" font-weight="400" text-anchor="start" >No lines: nothing leads to a hero. A unit passes near a landmark and gets offered things like its kit; it never takes its name.</text>
+</svg>

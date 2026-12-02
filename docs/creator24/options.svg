@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1560" width="1800" height="1560" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="1800" height="1560" fill="#1E2433"/>
+<text x="28" y="52" fill="#E9ECF2" font-size="38" font-weight="700" text-anchor="start" >Triangle, 3D, two axes, or a circle?</text>
+<text x="28" y="96" fill="#AEB6C8" font-size="25" font-weight="400" text-anchor="start" >You: "Cleric so close to knight. Maybe the triangle categories are wrong." and "Circle?"</text>
+<text x="28" y="132" fill="#AEB6C8" font-size="25" font-weight="400" text-anchor="start" >Each sketch puts the Knight, the Cleric, the Paladin and the Rogue where that shape would.</text>
+<rect x="30" y="160" width="860" height="640" rx="18" fill="#262D40" stroke="#56607A" stroke-width="2"/>
+<text x="54" y="206" fill="#E9ECF2" font-size="30" font-weight="700" text-anchor="start" >A. The triangle (second pass)</text>
+<text x="54" y="736" fill="#AEB6C8" font-size="21" font-weight="400" text-anchor="start" >Healing has no corner, so the Cleric is squeezed in as</text>
+<text x="54" y="766" fill="#AEB6C8" font-size="21" font-weight="400" text-anchor="start" >"part knight, part mage". The categories mix two questions.</text>
+<polygon points="460,280 651,610 269,610" fill="#2C3449" stroke="#5A6680" stroke-width="3"/>
+<text x="460" y="266" fill="#C9643F" font-size="28" font-weight="800" text-anchor="middle" >KNIGHT</text>
+<text x="711" y="644" fill="#4F86C6" font-size="28" font-weight="800" text-anchor="middle" >MAGE</text>
+<text x="209" y="644" fill="#4FA36B" font-size="28" font-weight="800" text-anchor="middle" >ROGUE</text>
+<line x1="460" y1="368" x2="541" y2="410" stroke="#F06A5A" stroke-width="4" stroke-dasharray="8 6"/>
+<circle cx="460" cy="368" r="10" fill="#C8CDD8" stroke="#10131B" stroke-width="3"/>
+<text x="460" y="350" fill="#E9ECF2" font-size="21" font-weight="700" text-anchor="middle" >Knight</text>
+<circle cx="541" cy="410" r="10" fill="#F2CF52" stroke="#10131B" stroke-width="3"/>
+<text x="541" y="442" fill="#E9ECF2" font-size="21" font-weight="700" text-anchor="middle" >Cleric</text>
+<circle cx="556" cy="360" r="10" fill="#F2CF52" stroke="#10131B" stroke-width="3"/>
+<text x="556" y="342" fill="#E9ECF2" font-size="21" font-weight="700" text-anchor="middle" >Paladin</text>
+<circle cx="355" cy="561" r="10" fill="#C8CDD8" stroke="#10131B" stroke-width="3"/>
+<text x="355" y="543" fill="#E9ECF2" font-size="21" font-weight="700" text-anchor="middle" >Rogue</text>
+<text x="651" y="416" fill="#F06A5A" font-size="22" font-weight="700" text-anchor="middle" >too close</text>
+<rect x="910" y="160" width="860" height="640" rx="18" fill="#262D40" stroke="#56607A" stroke-width="2"/>
+<text x="934" y="206" fill="#E9ECF2" font-size="30" font-weight="700" text-anchor="start" >B. 3D: knight, rogue, mage as axes</text>
+<text x="934" y="736" fill="#AEB6C8" font-size="21" font-weight="400" text-anchor="start" >Same three categories, so the same problem; seen straight on</text>
+<text x="934" y="766" fill="#AEB6C8" font-size="21" font-weight="400" text-anchor="start" >it is the triangle, turned it piles near and far over each other.</text>
+<line x1="1300.0" y1="580" x2="1300.0" y2="330" stroke="#C9643F" stroke-width="5"/>
+<text x="1300" y="308" fill="#C9643F" font-size="26" font-weight="800" text-anchor="middle" >KNIGHT</text>
+<line x1="1300.0" y1="580" x2="1530.0" y2="690" stroke="#4F86C6" stroke-width="5"/>
+<text x="1558" y="711" fill="#4F86C6" font-size="26" font-weight="800" text-anchor="middle" >MAGE</text>
+<line x1="1300.0" y1="580" x2="1070.0" y2="690" stroke="#4FA36B" stroke-width="5"/>
+<text x="1042" y="711" fill="#4FA36B" font-size="26" font-weight="800" text-anchor="middle" >ROGUE</text>
+<polygon points="1300.0,497.5 1375.9,616.3 1224.1,616.3" fill="none" stroke="#56607A" stroke-width="2" stroke-dasharray="6 6"/>
+<polygon points="1300.0,415.0 1451.8,652.6 1148.2,652.6" fill="none" stroke="#56607A" stroke-width="2" stroke-dasharray="6 6"/>
+<circle cx="1340" cy="410" r="10" fill="#C8CDD8" stroke="#10131B" stroke-width="3"/>
+<text x="1340" y="392" fill="#E9ECF2" font-size="21" font-weight="700" text-anchor="middle" >Knight</text>
+<circle cx="1400" cy="480" r="10" fill="#F2CF52" stroke="#10131B" stroke-width="3"/>
+<text x="1400" y="462" fill="#E9ECF2" font-size="21" font-weight="700" text-anchor="middle" >Cleric</text>
+<circle cx="1150" cy="640" r="10" fill="#C8CDD8" stroke="#10131B" stroke-width="3"/>
+<text x="1150" y="622" fill="#E9ECF2" font-size="21" font-weight="700" text-anchor="middle" >Rogue</text>
+<rect x="30" y="830" width="860" height="640" rx="18" fill="#262D40" stroke="#56607A" stroke-width="2"/>
+<text x="54" y="876" fill="#E9ECF2" font-size="30" font-weight="700" text-anchor="start" >C. Two axes: close or far, steel or spell</text>
+<text x="54" y="1406" fill="#AEB6C8" font-size="21" font-weight="400" text-anchor="start" >Easy to measure, but the Knight and the Rogue land on the</text>
+<text x="54" y="1436" fill="#AEB6C8" font-size="21" font-weight="400" text-anchor="start" >same spot: both fight close with steel. Not enough.</text>
+<line x1="280.0" y1="1140" x2="640.0" y2="1140" stroke="#8792AA" stroke-width="3"/>
+<line x1="460.0" y1="960" x2="460.0" y2="1320" stroke="#8792AA" stroke-width="3"/>
+<text x="272" y="1148" fill="#AEB6C8" font-size="24" font-weight="700" text-anchor="end" >steel</text>
+<text x="648" y="1148" fill="#AEB6C8" font-size="24" font-weight="700" text-anchor="start" >spell</text>
+<text x="460" y="948" fill="#AEB6C8" font-size="24" font-weight="700" text-anchor="middle" >close</text>
+<text x="460" y="1350" fill="#AEB6C8" font-size="24" font-weight="700" text-anchor="middle" >far</text>
+<circle cx="340" cy="1030" r="10" fill="#F06A5A" stroke="#10131B" stroke-width="3"/>
+<text x="340" y="1012" fill="#E9ECF2" font-size="21" font-weight="700" text-anchor="middle" >Knight + Rogue</text>
+<circle cx="520" cy="1030" r="10" fill="#F2CF52" stroke="#10131B" stroke-width="3"/>
+<text x="520" y="1012" fill="#E9ECF2" font-size="21" font-weight="700" text-anchor="middle" >Paladin</text>
+<circle cx="580" cy="1090" r="10" fill="#F2CF52" stroke="#10131B" stroke-width="3"/>
+<text x="580" y="1072" fill="#E9ECF2" font-size="21" font-weight="700" text-anchor="middle" >Cleric</text>
+<circle cx="340" cy="1250" r="10" fill="#C8CDD8" stroke="#10131B" stroke-width="3"/>
+<text x="340" y="1282" fill="#E9ECF2" font-size="21" font-weight="700" text-anchor="middle" >Archer</text>
+<circle cx="590" cy="1240" r="10" fill="#C8CDD8" stroke="#10131B" stroke-width="3"/>
+<text x="590" y="1272" fill="#E9ECF2" font-size="21" font-weight="700" text-anchor="middle" >Mage</text>
+<rect x="910" y="830" width="860" height="640" rx="18" fill="#262D40" stroke="#7FD08A" stroke-width="4"/>
+<text x="934" y="876" fill="#E9ECF2" font-size="30" font-weight="700" text-anchor="start" >D. A circle of six (my pick)</text>
+<text x="934" y="1406" fill="#AEB6C8" font-size="21" font-weight="400" text-anchor="start" >Healing gets its own direction. The Knight's neighbour is the Paladin,</text>
+<text x="934" y="1436" fill="#AEB6C8" font-size="21" font-weight="400" text-anchor="start" >half guard, half healer; the Cleric sits in Mend, leaning to Cast.</text>
+<path d="M1340.0,1160 L1257.5,1017.1 A165,165 0 0 1 1422.5,1017.1 Z" fill="#5B82BC" opacity="0.20"/>
+<path d="M1340.0,1160 L1422.5,1017.1 A165,165 0 0 1 1505.0,1160.0 Z" fill="#C2563D" opacity="0.20"/>
+<path d="M1340.0,1160 L1505.0,1160.0 A165,165 0 0 1 1422.5,1302.9 Z" fill="#6E9C45" opacity="0.20"/>
+<path d="M1340.0,1160 L1422.5,1302.9 A165,165 0 0 1 1257.5,1302.9 Z" fill="#3E9C8E" opacity="0.20"/>
+<path d="M1340.0,1160 L1257.5,1302.9 A165,165 0 0 1 1175.0,1160.0 Z" fill="#7C5CBC" opacity="0.20"/>
+<path d="M1340.0,1160 L1175.0,1160.0 A165,165 0 0 1 1257.5,1017.1 Z" fill="#C9A23A" opacity="0.20"/>
+<line x1="1340.0" y1="1160" x2="1258" y2="1017" stroke="#3A4358" stroke-width="2"/>
+<line x1="1340.0" y1="1160" x2="1422" y2="1017" stroke="#3A4358" stroke-width="2"/>
+<line x1="1340.0" y1="1160" x2="1505" y2="1160" stroke="#3A4358" stroke-width="2"/>
+<line x1="1340.0" y1="1160" x2="1422" y2="1303" stroke="#3A4358" stroke-width="2"/>
+<line x1="1340.0" y1="1160" x2="1258" y2="1303" stroke="#3A4358" stroke-width="2"/>
+<line x1="1340.0" y1="1160" x2="1175" y2="1160" stroke="#3A4358" stroke-width="2"/>
+<circle cx="1340.0" cy="1160" r="165" fill="none" stroke="#5A6680" stroke-width="4"/>
+<circle cx="1340.0" cy="1160" r="59" fill="none" stroke="#56607A" stroke-width="2.5" stroke-dasharray="10 8"/>
+<circle cx="1340.0" cy="1160" r="109" fill="none" stroke="#56607A" stroke-width="2.5" stroke-dasharray="10 8"/>
+<text x="1340" y="969" fill="#5B82BC" font-size="27.599999999999998" font-weight="800" text-anchor="middle" >GUARD</text>
+<text x="1513" y="1068" fill="#C2563D" font-size="27.599999999999998" font-weight="800" text-anchor="middle" >STRIKE</text>
+<text x="1513" y="1268" fill="#6E9C45" font-size="27.599999999999998" font-weight="800" text-anchor="middle" >HUNT</text>
+<text x="1340" y="1368" fill="#3E9C8E" font-size="27.599999999999998" font-weight="800" text-anchor="middle" >TRICK</text>
+<text x="1167" y="1268" fill="#7C5CBC" font-size="27.599999999999998" font-weight="800" text-anchor="middle" >CAST</text>
+<text x="1167" y="1068" fill="#C9A23A" font-size="27.599999999999998" font-weight="800" text-anchor="middle" >MEND</text>
+<circle cx="1340" cy="1003" r="9" fill="#C8CDD8" stroke="#10131B" stroke-width="3"/>
+<text x="1356" y="1010" fill="#E9ECF2" font-size="20" font-weight="700" text-anchor="start" >Knight (Tower)</text>
+<circle cx="1290" cy="1036" r="9" fill="#F2CF52" stroke="#10131B" stroke-width="3"/>
+<text x="1274" y="1043" fill="#E9ECF2" font-size="20" font-weight="700" text-anchor="end" >Paladin</text>
+<circle cx="1207" cy="1119" r="9" fill="#F2CF52" stroke="#10131B" stroke-width="3"/>
+<text x="1191" y="1126" fill="#E9ECF2" font-size="20" font-weight="700" text-anchor="end" >Cleric</text>
+<circle cx="1362" cy="1273" r="9" fill="#C8CDD8" stroke="#10131B" stroke-width="3"/>
+<text x="1362" y="1255" fill="#E9ECF2" font-size="20" font-weight="700" text-anchor="middle" >Rogue (Twinfang)</text>
+</svg>
