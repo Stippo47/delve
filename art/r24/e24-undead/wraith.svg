@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">
+<!-- WRAITH (round 24, e24-undead): a dead lord's shade in a deep blue-black hooded cloak in the ghosts' build: the hood's round front opening on darkness with two soul-blue eye lights in it, the cloak drawn back into a long ragged train (#back, sways), wide sleeves reaching forward to bony grey hands with long fingers. Parts: #back (train), #arm-l / #arm-r (sleeves and hands), #body. Front = DOWN (+y), centre (100,100), the 220 box of every sprite. No outline in the file: the game draws one round the whole figure. Art only (round 24, lane e24-undead): not wired to any foe. -->
+<defs>
+<radialGradient id="gHand" cx="0.38" cy="0.35" r="0.75"><stop offset="0" stop-color="#F8D4B2"/><stop offset="1" stop-color="#DFA57F"/></radialGradient><linearGradient id="gUnder" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A2E2A" stop-opacity="0.5"/><stop offset="0.45" stop-color="#5A2E2A" stop-opacity="0"/></linearGradient><linearGradient id="gFace" x1="0" y1="95" x2="0" y2="153" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#B07560"/><stop offset="0.2" stop-color="#D9A27F"/><stop offset="0.45" stop-color="#F2C7A0"/><stop offset="0.85" stop-color="#F4CBA6"/><stop offset="1" stop-color="#E6B590"/></linearGradient><linearGradient id="gFaceSide" x1="100" y1="0" x2="156" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8A4E36" stop-opacity="0"/><stop offset="1" stop-color="#8A4E36" stop-opacity="0.28"/></linearGradient>
+<linearGradient id="shX" x1="70" y1="0" x2="160" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4A3220" stop-opacity="0"/><stop offset="1" stop-color="#4A3220" stop-opacity="0.34"/></linearGradient><linearGradient id="gSkull" x1="52" y1="40" x2="150" y2="70" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FCF6E4"/><stop offset="0.5" stop-color="#F0E2BE"/><stop offset="1" stop-color="#D6C096"/></linearGradient><radialGradient id="gDome" cx="84" cy="74" r="44" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.55"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><linearGradient id="gBone" x1="0" y1="0" x2="0.25" y2="1"><stop offset="0" stop-color="#F7EDD3"/><stop offset="1" stop-color="#E0CFA4"/></linearGradient><linearGradient id="gBone2" x1="0" y1="0" x2="0.25" y2="1"><stop offset="0" stop-color="#DCCDA6"/><stop offset="1" stop-color="#B6A47C"/></linearGradient><linearGradient id="gSock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B2230"/><stop offset="1" stop-color="#4A3A3C"/></linearGradient><linearGradient id="shB" x1="0.35" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4A3220" stop-opacity="0"/><stop offset="1" stop-color="#4A3220" stop-opacity="0.3"/></linearGradient><radialGradient id="gGlow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"/><stop offset="0.45" stop-color="#9FE4FF" stop-opacity="0.9"/><stop offset="1" stop-color="#3E9AD0" stop-opacity="0"/></radialGradient>
+<linearGradient id="gGhost" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C4C5E3"/></linearGradient><linearGradient id="gWraith" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#4E4C72"/><stop offset="1" stop-color="#2C2A46"/></linearGradient><linearGradient id="gSteel" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#E6EAF0"/><stop offset="1" stop-color="#9AA2AE"/></linearGradient><linearGradient id="gBlack" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#5A5666"/><stop offset="1" stop-color="#2E2A36"/></linearGradient>
+<path id="s1" d="M 62 100 C 68.3 103.5 131.7 103.5 138 100 C 144.3 96.5 131.4 70 130.4 62 C 129.4 54 128.2 16.6 126.6 13 C 125 9.4 115.7 23.3 113.3 22.5 C 110.9 21.7 102.4 4 100 4 C 97.6 4 89.1 21.7 86.7 22.5 C 84.3 23.3 75 9.4 73.4 13 C 71.8 16.6 70.6 54 69.6 62 C 68.6 70 55.7 96.5 62 100 Z"/>
+<clipPath id="c1"><use href="#s1"/></clipPath>
+<path id="s2" d="M 42 112 C 44.1 106.6 52 104 56 104 C 60 104 67.9 106.6 70 112 C 72.1 117.4 73.5 136.3 71 142 C 68.5 147.7 56.2 152 52 152 C 47.8 152 42.4 147.7 41 142 C 39.6 136.3 39.9 117.4 42 112 Z"/>
+<path id="s3" d="M -7.5 4.5 H -7.5 A 1.8 1.8 0 0 1 -5.7 6.3 V 17.7 A 1.8 1.8 0 0 1 -7.5 19.5 H -7.5 A 1.8 1.8 0 0 1 -9.3 17.7 V 6.3 A 1.8 1.8 0 0 1 -7.5 4.5 Z"/>
+<linearGradient id="g1" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#CDCAD8"/><stop offset="1" stop-color="#9B95B2"/></linearGradient>
+<path id="s4" d="M -2.5 3.5 H -2.5 A 1.8 1.8 0 0 1 -0.7 5.3 V 18.7 A 1.8 1.8 0 0 1 -2.5 20.5 H -2.5 A 1.8 1.8 0 0 1 -4.3 18.7 V 5.3 A 1.8 1.8 0 0 1 -2.5 3.5 Z"/>
+<path id="s5" d="M 2.5 3.5 H 2.5 A 1.8 1.8 0 0 1 4.3 5.3 V 18.7 A 1.8 1.8 0 0 1 2.5 20.5 H 2.5 A 1.8 1.8 0 0 1 0.7 18.7 V 5.3 A 1.8 1.8 0 0 1 2.5 3.5 Z"/>
+<path id="s6" d="M 7.5 4.5 H 7.5 A 1.8 1.8 0 0 1 9.3 6.3 V 17.7 A 1.8 1.8 0 0 1 7.5 19.5 H 7.5 A 1.8 1.8 0 0 1 5.7 17.7 V 6.3 A 1.8 1.8 0 0 1 7.5 4.5 Z"/>
+<path id="s7" d="M -3.5 -4.5 H 3.5 A 5.5 5.5 0 0 1 9 1 V 3 A 5.5 5.5 0 0 1 3.5 8.5 H -3.5 A 5.5 5.5 0 0 1 -9 3 V 1 A 5.5 5.5 0 0 1 -3.5 -4.5 Z"/>
+<clipPath id="u7"><use href="#s1"/><use href="#s2"/><use href="#s3" transform="translate(54 156) rotate(-6)"/><use href="#s4" transform="translate(54 156) rotate(-6)"/><use href="#s5" transform="translate(54 156) rotate(-6)"/><use href="#s6" transform="translate(54 156) rotate(-6)"/></clipPath>
+<path id="s8" d="M 130 112 C 132.1 106.6 140 104 144 104 C 148 104 155.9 106.6 158 112 C 160.1 117.4 160.4 136.3 159 142 C 157.6 147.7 152.2 152 148 152 C 143.8 152 131.6 147.7 129 142 C 126.5 136.3 127.9 117.4 130 112 Z"/>
+<path id="s9" d="M -7.5 4.5 H -7.5 A 1.8 1.8 0 0 1 -5.7 6.3 V 17.7 A 1.8 1.8 0 0 1 -7.5 19.5 H -7.5 A 1.8 1.8 0 0 1 -9.3 17.7 V 6.3 A 1.8 1.8 0 0 1 -7.5 4.5 Z"/>
+<path id="s10" d="M -2.5 3.5 H -2.5 A 1.8 1.8 0 0 1 -0.7 5.3 V 18.7 A 1.8 1.8 0 0 1 -2.5 20.5 H -2.5 A 1.8 1.8 0 0 1 -4.3 18.7 V 5.3 A 1.8 1.8 0 0 1 -2.5 3.5 Z"/>
+<path id="s11" d="M 2.5 3.5 H 2.5 A 1.8 1.8 0 0 1 4.3 5.3 V 18.7 A 1.8 1.8 0 0 1 2.5 20.5 H 2.5 A 1.8 1.8 0 0 1 0.7 18.7 V 5.3 A 1.8 1.8 0 0 1 2.5 3.5 Z"/>
+<path id="s12" d="M 7.5 4.5 H 7.5 A 1.8 1.8 0 0 1 9.3 6.3 V 17.7 A 1.8 1.8 0 0 1 7.5 19.5 H 7.5 A 1.8 1.8 0 0 1 5.7 17.7 V 6.3 A 1.8 1.8 0 0 1 7.5 4.5 Z"/>
+<path id="s13" d="M -3.5 -4.5 H 3.5 A 5.5 5.5 0 0 1 9 1 V 3 A 5.5 5.5 0 0 1 3.5 8.5 H -3.5 A 5.5 5.5 0 0 1 -9 3 V 1 A 5.5 5.5 0 0 1 -3.5 -4.5 Z"/>
+<clipPath id="u13"><use href="#s1"/><use href="#s2"/><use href="#s3" transform="translate(54 156) rotate(-6)"/><use href="#s4" transform="translate(54 156) rotate(-6)"/><use href="#s5" transform="translate(54 156) rotate(-6)"/><use href="#s6" transform="translate(54 156) rotate(-6)"/><use href="#s7" transform="translate(54 156) rotate(-6)"/><use href="#s8"/><use href="#s9" transform="translate(146 156) rotate(6)"/><use href="#s10" transform="translate(146 156) rotate(6)"/><use href="#s11" transform="translate(146 156) rotate(6)"/><use href="#s12" transform="translate(146 156) rotate(6)"/></clipPath>
+<path id="s14" d="M 100 160 C 111.7 160 131.5 149.8 139 142 C 146.5 134.2 150.6 118.5 150 108 C 149.4 97.5 140.2 77.4 135 72 C 129.8 66.6 120.2 74.7 115 72 C 109.8 69.3 104.5 54 100 54 C 95.5 54 90.2 69.3 85 72 C 79.8 74.7 70.2 66.6 65 72 C 59.8 77.4 50.6 97.5 50 108 C 49.4 118.5 53.5 134.2 61 142 C 68.5 149.8 88.3 160 100 160 Z"/>
+<clipPath id="c14"><use href="#s14"/></clipPath>
+<path id="s15" d="M 64 126 C 64.6 118.8 70.6 106.8 76 102 C 81.4 97.2 92.8 94 100 94 C 107.2 94 118.6 97.2 124 102 C 129.4 106.8 135.4 118.8 136 126 C 136.6 133.2 133.4 144.9 128 150 C 122.6 155.1 108.4 160 100 160 C 91.6 160 77.4 155.1 72 150 C 66.6 144.9 63.4 133.2 64 126 Z"/>
+<linearGradient id="g2" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#1D1235"/><stop offset="1" stop-color="#160D2A"/></linearGradient>
+<linearGradient id="g3" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0B0616" stop-opacity="0"/><stop offset="1" stop-color="#0B0616" stop-opacity="0.42"/></linearGradient>
+<clipPath id="c15"><use href="#s15"/></clipPath>
+</defs>
+<g id="sprite">
+<g id="back" data-pivot="100 96"><!-- ragged train -->
+<use href="#s1" fill="url(#gWraith)"/><g clip-path="url(#c1)"><path d="M 86 90 C 84 66 82 44 80 24 M 114 90 C 116 66 118 44 120 24" fill="none" stroke="#22203A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/></g>
+</g>
+<g id="arm-l" data-pivot="64 118"><!-- sleeve and hand -->
+<use href="#s2" fill="url(#gWraith)"/>
+<use href="#s3" transform="translate(54 156) rotate(-6)" fill="url(#g1)"/>
+<use href="#s4" transform="translate(54 156) rotate(-6)" fill="url(#g1)"/>
+<use href="#s5" transform="translate(54 156) rotate(-6)" fill="url(#g1)"/>
+<use href="#s6" transform="translate(54 156) rotate(-6)" fill="url(#g1)"/>
+<g clip-path="url(#u7)"><use href="#s7" transform="translate(0 3) translate(54 156) rotate(-6)" fill="#2B2230" opacity="0.3"/></g><use href="#s7" transform="translate(54 156) rotate(-6)" fill="url(#g1)"/>
+</g>
+<g id="arm-r" data-pivot="136 118"><!-- sleeve and hand -->
+<use href="#s8" fill="url(#gWraith)"/>
+<use href="#s9" transform="translate(146 156) rotate(6)" fill="url(#g1)"/>
+<use href="#s10" transform="translate(146 156) rotate(6)" fill="url(#g1)"/>
+<use href="#s11" transform="translate(146 156) rotate(6)" fill="url(#g1)"/>
+<use href="#s12" transform="translate(146 156) rotate(6)" fill="url(#g1)"/>
+<g clip-path="url(#u13)"><use href="#s13" transform="translate(0 3) translate(146 156) rotate(6)" fill="#2B2230" opacity="0.3"/></g><use href="#s13" transform="translate(146 156) rotate(6)" fill="url(#g1)"/>
+</g>
+<g id="body">
+<use href="#s14" fill="url(#gWraith)"/><g clip-path="url(#c14)"><path d="M 62 86 A 18 22 0 1 0 98 86 A 18 22 0 1 0 62 86 Z" fill="#FFFFF4" opacity="0.12"/></g>
+<use href="#s15" fill="url(#g2)"/><use href="#s15" fill="url(#g3)"/><g clip-path="url(#c15)"><circle cx="88" cy="128" r="8.7" fill="#7FD8F4" opacity="0.35"/><circle cx="88" cy="128" r="4.6" fill="#7FD8F4"/><circle cx="87.2" cy="127.2" r="2.1" fill="#DDF8FF"/><circle cx="112" cy="128" r="8.7" fill="#7FD8F4" opacity="0.35"/><circle cx="112" cy="128" r="4.6" fill="#7FD8F4"/><circle cx="111.2" cy="127.2" r="2.1" fill="#DDF8FF"/></g>
+<path d="M 62 128 C 66 100 84 90 100 90 C 116 90 134 100 138 128" fill="none" stroke="#6A6890" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,241 @@
+{
+ "title": "Undead foes (round 24)",
+ "topic": "art",
+ "stack": "r24-art",
+ "priority": 2,
+ "cards": [
+  {
+   "id": "report",
+   "kind": "report",
+   "rarity": "epic",
+   "title": "Undead: the pool",
+   "text": "20 undead foes, art only. Each shown large, and at game size in the crypt beside heroes.",
+   "why": "Skeletons reuse the Rattler's own skull and hands. Zombies use the heroes' build. Spirits use the ghosts' build. The court wears the Bone King's purple, gold and soul blue.",
+   "items": [
+    {
+     "id": "arena-skeletons",
+     "label": "skeletons",
+     "image": "../../../docs/clips/e24-undead/arena-skeletons.png"
+    },
+    {
+     "id": "arena-bone-beasts",
+     "label": "bone beasts",
+     "image": "../../../docs/clips/e24-undead/arena-bone-beasts.png"
+    },
+    {
+     "id": "arena-zombies",
+     "label": "zombies",
+     "image": "../../../docs/clips/e24-undead/arena-zombies.png"
+    },
+    {
+     "id": "arena-graves",
+     "label": "graves",
+     "image": "../../../docs/clips/e24-undead/arena-graves.png"
+    },
+    {
+     "id": "arena-court",
+     "label": "court",
+     "image": "../../../docs/clips/e24-undead/arena-court.png"
+    }
+   ]
+  },
+  {
+   "id": "skeletons",
+   "kind": "board",
+   "rarity": "rare",
+   "title": "Skeleton variants",
+   "text": "Rattler family: same skull, jaw, hands.",
+   "why": "Each keeps the Rattler's skull, jaw, shoulder balls and claws path for path, so they sit beside today's skeletons; each changes shape with its gear.",
+   "pick": [
+    "skeleton-mage"
+   ],
+   "items": [
+    {
+     "id": "skeleton-knight",
+     "label": "Knight",
+     "image": "../../../docs/clips/e24-undead/skeleton-knight.png",
+     "text": "Kettle helm, red plume, pauldrons, longsword, purple cape."
+    },
+    {
+     "id": "skeleton-shield",
+     "label": "Shieldbearer",
+     "image": "../../../docs/clips/e24-undead/skeleton-shield.png",
+     "text": "Big kite shield over the left side, notched sword."
+    },
+    {
+     "id": "skeleton-mage",
+     "label": "Mage",
+     "image": "../../../docs/clips/e24-undead/skeleton-mage.png",
+     "text": "Purple hood, soul-blue eyes, bone staff with a lit skull."
+    },
+    {
+     "id": "skeleton-crossbow",
+     "label": "Crossbowman",
+     "image": "../../../docs/clips/e24-undead/skeleton-crossbow.png",
+     "text": "Jaw kept, heavy crossbow in both claws, quiver."
+    }
+   ]
+  },
+  {
+   "id": "bonebeasts",
+   "kind": "board",
+   "rarity": "rare",
+   "title": "Bone beasts",
+   "text": "Skeletons not built like the Rattler.",
+   "why": "The giant turns the Rattler round: small skull, huge yoke and arms. The hound and rat use the wolves' capsule build in bone.",
+   "pick": [
+    "bone-hound"
+   ],
+   "items": [
+    {
+     "id": "bone-giant",
+     "label": "Bone giant",
+     "image": "../../../docs/clips/e24-undead/bone-giant.png",
+     "text": "Small skull on a great yoke and ribcage, long arms, thighbone club."
+    },
+    {
+     "id": "bone-hound",
+     "label": "Bone hound",
+     "image": "../../../docs/clips/e24-undead/bone-hound.png",
+     "text": "Wolf skeleton: long skull, rib barrel, tail vertebrae."
+    },
+    {
+     "id": "bone-rat",
+     "label": "Bone rat",
+     "image": "../../../docs/clips/e24-undead/bone-rat.png",
+     "text": "One rat of a swarm; drawn big here, small in game."
+    },
+    {
+     "id": "bone-golem",
+     "label": "Bone golem",
+     "image": "../../../docs/clips/e24-undead/bone-golem.png",
+     "text": "A hump of fused bone with skulls in it, soul light in the cracks."
+    }
+   ]
+  },
+  {
+   "id": "zombies",
+   "kind": "board",
+   "rarity": "rare",
+   "title": "Zombies and ghoul",
+   "text": "The heroes' build gone dead.",
+   "why": "Grey-green skin, no eyes like the heroes and troll, the mouth carries the face. Each has its own silhouette.",
+   "pick": [
+    "ghoul"
+   ],
+   "items": [
+    {
+     "id": "zombie",
+     "label": "Shambler",
+     "image": "../../../docs/clips/e24-undead/zombie.png",
+     "text": "Arms out in front, torn shirt, slack mouth."
+    },
+    {
+     "id": "zombie-bloated",
+     "label": "Bloated",
+     "image": "../../../docs/clips/e24-undead/zombie-bloated.png",
+     "text": "Huge round body, burst shirt, boils, small head."
+    },
+    {
+     "id": "zombie-crawler",
+     "label": "Crawler",
+     "image": "../../../docs/clips/e24-undead/zombie-crawler.png",
+     "text": "No legs, drags itself on bent arms."
+    },
+    {
+     "id": "ghoul",
+     "label": "Ghoul",
+     "image": "../../../docs/clips/e24-undead/ghoul.png",
+     "text": "Grey-violet, swept ears, toothy grin, long claws."
+    }
+   ]
+  },
+  {
+   "id": "graves",
+   "kind": "board",
+   "rarity": "rare",
+   "title": "Grave folk",
+   "text": "Corpses with a trade, and the mummy redo.",
+   "why": "Mummy redone from your 'No': a buried king, striped headcloth and gold collar, no face button, one amber light.",
+   "pick": [
+    "mummy"
+   ],
+   "items": [
+    {
+     "id": "mummy",
+     "label": "Mummy (redo)",
+     "image": "../../../docs/clips/e24-undead/mummy.png",
+     "text": "Striped royal headcloth, gold collar, bound face, one amber eye."
+    },
+    {
+     "id": "gravedigger",
+     "label": "Gravedigger",
+     "image": "../../../docs/clips/e24-undead/gravedigger.png",
+     "text": "Wide torn hat, lantern held out, spade over the shoulder."
+    },
+    {
+     "id": "plague-bearer",
+     "label": "Plague-bearer",
+     "image": "../../../docs/clips/e24-undead/plague-bearer.png",
+     "text": "Deep sack hood, censer pouring green fumes."
+    }
+   ]
+  },
+  {
+   "id": "spirits",
+   "kind": "board",
+   "rarity": "rare",
+   "title": "Spirits",
+   "text": "In the ghosts' build, with eyes.",
+   "why": "Wraith and banshee keep the ghost's teardrop and eyes so they sit with Ghost and the Icicle Wraith.",
+   "pick": [
+    "wraith"
+   ],
+   "items": [
+    {
+     "id": "wraith",
+     "label": "Wraith",
+     "image": "../../../docs/clips/e24-undead/wraith.png",
+     "text": "Blue-black hooded cloak, two soul lights, bony hands, ragged train."
+    },
+    {
+     "id": "banshee",
+     "label": "Banshee",
+     "image": "../../../docs/clips/e24-undead/banshee.png",
+     "text": "Ghost with long hair, grieving eyes, wailing mouth."
+    }
+   ]
+  },
+  {
+   "id": "court",
+   "kind": "board",
+   "rarity": "rare",
+   "title": "The King's court",
+   "text": "Bone King colours: purple, gold, soul blue.",
+   "why": "Undead that belong around the Bone King: same skull, his purple and gold, his soul-blue light.",
+   "pick": [
+    "death-knight"
+   ],
+   "items": [
+    {
+     "id": "lich",
+     "label": "Lich",
+     "image": "../../../docs/clips/e24-undead/lich.png",
+     "text": "High purple collar, gold circlet with soul gem, phylactery."
+    },
+    {
+     "id": "death-knight",
+     "label": "Death knight",
+     "image": "../../../docs/clips/e24-undead/death-knight.png",
+     "text": "Horned black helm, soul-lit eyes, black greatsword."
+    },
+    {
+     "id": "possessed-armour",
+     "label": "Possessed armour",
+     "image": "../../../docs/clips/e24-undead/possessed-armour.png",
+     "text": "Empty steel plate, T-slit glowing blue, halberd."
+    }
+   ]
+  }
+ ]
+}
