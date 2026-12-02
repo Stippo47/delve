@@ -1897,5 +1897,5 @@ code generators in new js/gear-<pool>.js files, top-down in the heroes' style, n
 The designer, then: "Sure make a bunch of enemy art. Really try to not produce low quality stuff. Take time on it cause
 last time I let you go off on art on opus it was quite poor. Don't make any functionality." / "Yes on the room art and
 obstacles art." Lead: art lanes on Fable (repeated Opus art failures), study-three-critique process, ~15-25 pieces
-each, art only (~/Dev/delve-wt/COMMON-art24.md): e24-beasts, e24-folk (bandits redone first), e24-undead, e24-arcane,
+each, art only (~/Dev/delve-wt/COMMON-art24.md): e24-beasts, e24-folk (bandits NOT redone: already redone in round 19, the designer corrected the lead), e24-undead, e24-arcane,
 r24-floors, r24-props-dungeon, r24-props-wild.
