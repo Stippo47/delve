@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">
+  <!-- Coffin: A plain wooden coffin, the old six-sided shape, its lid nailed down and banded with iron, a cross burnt into it. (round 24, lane r24-props-dungeon) -->
+  <defs>
+    <clipPath id="c1"><path d="M10 87 Q10 82 14.4 79.6 L53.6 58.4 Q58 56 62.9 56.7 L187.1 75.3 Q192 76 192 81 L192 119 Q192 124 187.1 124.7 L62.9 143.3 Q58 144 53.6 141.6 L14.4 120.4 Q10 118 10 113 Z"/></clipPath>
+    <linearGradient id="g2" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#9A6A44"/><stop offset="1" stop-color="#6A4226"/></linearGradient>
+    <linearGradient id="g3" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#8C8790"/><stop offset="1" stop-color="#4A454E"/></linearGradient>
+    <clipPath id="c4"><path d="M19.4 87.8 Q19.4 83.8 22.9 81.9 L59.1 62.3 Q62.6 60.4 66.6 61 L179.2 77.8 Q183.2 78.4 183.2 82.4 L183.2 117.6 Q183.2 121.6 179.2 122.2 L66.6 139 Q62.6 139.6 59.1 137.7 L22.9 118.1 Q19.4 116.2 19.4 112.2 Z"/></clipPath>
+  </defs>
+  <g id="sprite" stroke-linejoin="round">
+    <path d="M10 87 Q10 82 14.4 79.6 L53.6 58.4 Q58 56 62.9 56.7 L187.1 75.3 Q192 76 192 81 L192 119 Q192 124 187.1 124.7 L62.9 143.3 Q58 144 53.6 141.6 L14.4 120.4 Q10 118 10 113 Z" fill="#4E3020"/>
+    <g clip-path="url(#c1)"><polygon points="10,82 58,56 62.6,60.4 19.4,83.8" fill="#9A6A44"/><polygon points="58,56 192,76 183.2,78.4 62.6,60.4" fill="#9A6A44"/><polygon points="192,76 192,124 183.2,121.6 183.2,78.4" fill="#40261A"/><polygon points="192,124 58,144 62.6,139.6 183.2,121.6" fill="#40261A"/><polygon points="58,144 10,118 19.4,116.2 62.6,139.6" fill="#4E3020"/><polygon points="10,118 10,82 19.4,83.8 19.4,116.2" fill="#9A6A44"/></g>
+    <path d="M19.4 88.3 Q19.4 83.8 23.4 81.7 L58.6 62.5 Q62.6 60.4 67.1 61.1 L178.7 77.7 Q183.2 78.4 183.2 82.9 L183.2 117.1 Q183.2 121.6 178.7 122.3 L67.1 138.9 Q62.6 139.6 58.6 137.5 L23.4 118.3 Q19.4 116.2 19.4 111.7 Z" fill="url(#g2)"/>
+    <g clip-path="url(#c4)"><path d="M10 86 H196 M10 100 H196 M10 114 H196" fill="none" stroke="#52321E" stroke-width="2" stroke-linecap="butt" opacity="0.6"/><rect x="92" y="40" width="9" height="120" fill="url(#g3)"/><rect x="158" y="40" width="9" height="120" fill="url(#g3)"/></g>
+    <circle cx="96.5" cy="74" r="2.2" fill="#B8B2B8"/>
+    <circle cx="96.5" cy="126" r="2.2" fill="#B8B2B8"/>
+    <circle cx="162.5" cy="74" r="2.2" fill="#B8B2B8"/>
+    <circle cx="162.5" cy="126" r="2.2" fill="#B8B2B8"/>
+    <path d="M112 93 H140 V107 H112 Z M120 84 H128 V116 H120 Z" fill="#3A2214" opacity="0"/>
+    <rect x="30" y="96" width="38" height="8" rx="1.5" fill="#2E1A10" opacity="0.7"/>
+    <rect x="42" y="84" width="8" height="32" rx="1.5" fill="#2E1A10" opacity="0.7"/>
+    <path d="M30 92 L58 66 L120 72" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.3"/>
+  </g>
+</svg>

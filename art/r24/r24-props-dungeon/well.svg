@@ -32,14 +32,14 @@
     <circle cx="101" cy="103" r="27" fill="url(#g5)"/>
     <ellipse cx="92" cy="96" rx="9" ry="3" transform="rotate(-30 92 96)" fill="#CDEFFF" opacity="0.55"/>
     <g clip-path="url(#c6)"><circle cx="108" cy="110" r="46" fill="none" stroke="#17141C" stroke-width="22" opacity="0.55"/><circle cx="92" cy="90" r="50" fill="none" stroke="#17141C" stroke-width="16" opacity="0.5"/></g>
-    <g clip-path="url(#c7)"><circle cx="108" cy="121" r="15.5" fill="#2B2230" opacity="0.4" transform="translate(5 7)"/></g>
+    <g clip-path="url(#c7)"><g transform="translate(5 7)"><circle cx="108" cy="121" r="15.5" fill="#2B2230" opacity="0.4"/></g></g>
     <circle cx="108" cy="121" r="15.5" fill="url(#g8)"/>
     <circle cx="108" cy="121" r="13.6" fill="none" stroke="url(#g9)" stroke-width="3.4"/>
     <circle cx="108" cy="121" r="10.5" fill="#3C2618"/>
     <circle cx="108.6" cy="122" r="8.6" fill="url(#g10)"/>
     <ellipse cx="105" cy="119" rx="3.4" ry="1.4" transform="rotate(-30 105 119)" fill="#FFFFFF" opacity="0.7"/>
     <path d="M93.5 121 Q108 110 122.5 121" fill="none" stroke="#4A454E" stroke-width="2.6" stroke-linecap="round" opacity="1"/>
-    <g clip-path="url(#c11)"><rect x="30" y="92" width="140" height="15" rx="5" fill="#2B2230" opacity="0.34" transform="translate(5 9)"/></g>
+    <g clip-path="url(#c11)"><g transform="translate(5 9)"><rect x="30" y="92" width="140" height="15" rx="5" fill="#2B2230" opacity="0.34"/></g></g>
     <path d="M108 107 V114" fill="none" stroke="#C9A66B" stroke-width="3.2" stroke-linecap="butt" opacity="1"/>
     <rect x="30" y="92" width="140" height="15" rx="5" fill="url(#g12)"/>
     <g clip-path="url(#c13)"><path d="M34 96 H166" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.3"/></g>

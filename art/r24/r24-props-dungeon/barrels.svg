@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">
+  <!-- Barrels: Three barrels stood together, one of them open with water in it; their hoops and lids, each shading the one beside it. (round 24, lane r24-props-dungeon) -->
+  <defs>
+    <radialGradient id="g1" cx="0.36" cy="0.34" r="0.85"><stop offset="0" stop-color="#B98049"/><stop offset="1" stop-color="#6A4122"/></radialGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#8C8790"/><stop offset="1" stop-color="#4A454E"/></linearGradient>
+    <linearGradient id="g3" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#E2AA6C"/><stop offset="1" stop-color="#A86E3C"/></linearGradient>
+    <clipPath id="c4"><circle cx="62" cy="66" r="33.6"/></clipPath>
+    <clipPath id="c5"><circle cx="62" cy="66" r="42"/></clipPath>
+    <radialGradient id="g6" cx="0.4" cy="0.4" r="0.75"><stop offset="0" stop-color="#7FC6E2"/><stop offset="1" stop-color="#2F6E8E"/></radialGradient>
+    <clipPath id="c7"><circle cx="140" cy="78" r="32.8"/></clipPath>
+    <clipPath id="c8"><g><circle cx="62" cy="66" r="42"/><circle cx="140" cy="78" r="42"/></g></clipPath>
+    <clipPath id="c9"><circle cx="96" cy="140" r="33.6"/></clipPath>
+  </defs>
+  <g id="sprite" stroke-linejoin="round">
+    <circle cx="62" cy="66" r="42" fill="url(#g1)"/>
+    <circle cx="62" cy="66" r="37.8" fill="none" stroke="url(#g2)" stroke-width="5"/>
+    <circle cx="62" cy="66" r="33.6" fill="url(#g3)"/>
+    <path d="M31.5 51.9 H92.5 M28.4 66 H95.6 M31.5 80.1 H92.5" fill="none" stroke="#8E5A30" stroke-width="2.1" stroke-linecap="butt" opacity="0.7"/>
+    <g clip-path="url(#c4)"><circle cx="59.5" cy="62.6" r="35.3" fill="none" stroke="#2B2230" stroke-width="5" opacity="0.22"/></g>
+    <circle cx="79.6" cy="73.6" r="4.6" fill="#3C2618"/>
+    <path d="M32.6 61.8 A30.2 30.2 0 0 1 55.7 36.6" fill="none" stroke="#FFFFFF" stroke-width="3.36" stroke-linecap="round" opacity="0.4"/>
+    <g clip-path="url(#c5)"><g transform="translate(5 6.7)"><circle cx="140" cy="78" r="42" fill="#2B2230" opacity="0.36"/></g></g>
+    <circle cx="140" cy="78" r="42" fill="url(#g1)"/>
+    <circle cx="140" cy="78" r="37.8" fill="none" stroke="url(#g2)" stroke-width="5"/>
+    <circle cx="140" cy="78" r="32.8" fill="#3E2616"/>
+    <circle cx="141.7" cy="80.5" r="27.7" fill="url(#g6)"/>
+    <ellipse cx="129.5" cy="67.5" rx="9.2" ry="2.9" transform="rotate(-35 129.5 67.5)" fill="#FFFFFF" opacity="0.6"/>
+    <g clip-path="url(#c7)"><circle cx="137.9" cy="75.1" r="33.6" fill="none" stroke="#1E1410" stroke-width="6.7" opacity="0.5"/></g>
+    <g clip-path="url(#c8)"><g transform="translate(5 6.7)"><circle cx="96" cy="140" r="42" fill="#2B2230" opacity="0.36"/></g></g>
+    <circle cx="96" cy="140" r="42" fill="url(#g1)"/>
+    <circle cx="96" cy="140" r="37.8" fill="none" stroke="url(#g2)" stroke-width="5"/>
+    <circle cx="96" cy="140" r="33.6" fill="url(#g3)"/>
+    <path d="M65.5 125.9 H126.5 M62.4 140 H129.6 M65.5 154.1 H126.5" fill="none" stroke="#8E5A30" stroke-width="2.1" stroke-linecap="butt" opacity="0.7"/>
+    <g clip-path="url(#c9)"><circle cx="93.5" cy="136.6" r="35.3" fill="none" stroke="#2B2230" stroke-width="5" opacity="0.22"/></g>
+    <circle cx="113.6" cy="147.6" r="4.6" fill="#3C2618"/>
+    <path d="M66.6 135.8 A30.2 30.2 0 0 1 89.7 110.6" fill="none" stroke="#FFFFFF" stroke-width="3.36" stroke-linecap="round" opacity="0.4"/>
+  </g>
+</svg>

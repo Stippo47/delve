@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">
+  <!-- Table: A long plank table laid for a meal, seen from above: a plate of bread, a tankard, a knife, a candle burning in a dish. (round 24, lane r24-props-dungeon) -->
+  <defs>
+    <clipPath id="c1"><path d="M6 66 Q6 62 10 62 L190 62 Q194 62 194 66 L194 134 Q194 138 190 138 L10 138 Q6 138 6 134 Z"/></clipPath>
+    <linearGradient id="g2" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#D79C5E"/><stop offset="1" stop-color="#A0663A"/></linearGradient>
+    <clipPath id="c3"><path d="M10.7 67.9 Q10.7 63.9 14.7 63.9 L185.3 63.9 Q189.3 63.9 189.3 67.9 L189.3 132.1 Q189.3 136.1 185.3 136.1 L14.7 136.1 Q10.7 136.1 10.7 132.1 Z"/></clipPath>
+    <linearGradient id="g4" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#F2EEE6"/><stop offset="1" stop-color="#B9B1A4"/></linearGradient>
+    <linearGradient id="g5" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#F0B86A"/><stop offset="1" stop-color="#B0702E"/></linearGradient>
+    <clipPath id="c6"><path d="M10.7 67.9 Q10.7 63.9 14.7 63.9 L185.3 63.9 Q189.3 63.9 189.3 67.9 L189.3 132.1 Q189.3 136.1 185.3 136.1 L14.7 136.1 Q10.7 136.1 10.7 132.1 Z"/></clipPath>
+    <linearGradient id="g7" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#C9C4CC"/><stop offset="1" stop-color="#6E6874"/></linearGradient>
+    <clipPath id="c8"><path d="M10.7 67.9 Q10.7 63.9 14.7 63.9 L185.3 63.9 Q189.3 63.9 189.3 67.9 L189.3 132.1 Q189.3 136.1 185.3 136.1 L14.7 136.1 Q10.7 136.1 10.7 132.1 Z"/></clipPath>
+    <linearGradient id="g9" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#EEF1F5"/><stop offset="1" stop-color="#9AA2AC"/></linearGradient>
+    <radialGradient id="g10" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFC86A" stop-opacity="0.45"/><stop offset="1" stop-color="#FFC86A" stop-opacity="0"/></radialGradient>
+    <clipPath id="c11"><path d="M10.7 67.9 Q10.7 63.9 14.7 63.9 L185.3 63.9 Q189.3 63.9 189.3 67.9 L189.3 132.1 Q189.3 136.1 185.3 136.1 L14.7 136.1 Q10.7 136.1 10.7 132.1 Z"/></clipPath>
+    <linearGradient id="g12" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#FAD06A"/><stop offset="1" stop-color="#D9952A"/></linearGradient>
+    <linearGradient id="g13" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#FFF6E0"/><stop offset="1" stop-color="#E2D2B0"/></linearGradient>
+  </defs>
+  <g id="sprite" stroke-linejoin="round">
+    <path d="M6 66 Q6 62 10 62 L190 62 Q194 62 194 66 L194 134 Q194 138 190 138 L10 138 Q6 138 6 134 Z" fill="#7E4F2B"/>
+    <g clip-path="url(#c1)"><polygon points="6,62 194,62 189.3,63.9 10.7,63.9" fill="#D29A5E"/><polygon points="194,62 194,138 189.3,136.1 189.3,63.9" fill="#6A4122"/><polygon points="194,138 6,138 10.7,136.1 189.3,136.1" fill="#6A4122"/><polygon points="6,138 6,62 10.7,63.9 10.7,136.1" fill="#D29A5E"/></g>
+    <path d="M10.7 67.7 Q10.7 63.9 14.5 63.9 L185.5 63.9 Q189.3 63.9 189.3 67.7 L189.3 132.3 Q189.3 136.1 185.5 136.1 L14.5 136.1 Q10.7 136.1 10.7 132.3 Z" fill="url(#g2)"/>
+    <path d="M10 84 H190 M10 101 H190 M10 118 H190" fill="none" stroke="#8E5A30" stroke-width="2.2" stroke-linecap="butt" opacity="0.6"/>
+    <path d="M60 67 V84 M132 84 V101 M84 101 V118 M156 118 V134" fill="none" stroke="#8E5A30" stroke-width="2" stroke-linecap="butt" opacity="0.5"/>
+    <path d="M14 70 H80" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.35"/>
+    <g clip-path="url(#c3)"><g transform="translate(3 4)"><circle cx="48" cy="100" r="20" fill="#2B2230" opacity="0.3"/></g></g>
+    <circle cx="48" cy="100" r="20" fill="url(#g4)"/>
+    <circle cx="48" cy="100" r="14" fill="#D8D1C4"/>
+    <g transform="translate(1.5 2.5)"><ellipse cx="46" cy="99" rx="11" ry="7.5" transform="rotate(-20 46 99)" fill="#2B2230" opacity="0.3"/></g>
+    <ellipse cx="46" cy="99" rx="11" ry="7.5" transform="rotate(-20 46 99)" fill="url(#g5)"/>
+    <path d="M41 96 L44 101 M46 94 L49 100" fill="none" stroke="#8A5424" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>
+    <g clip-path="url(#c6)"><g transform="translate(3 4)"><path d="M106 88 h8 a5 5 0 0 1 0 10 h-8 Z" fill="#2B2230" opacity="0.3"/></g><g transform="translate(3 5)"><circle cx="96" cy="92" r="12" fill="#2B2230" opacity="0.32"/></g></g>
+    <path d="M106 88 h8 a5 5 0 0 1 0 10 h-8 Z" fill="#A9A4AE"/>
+    <circle cx="96" cy="92" r="12" fill="url(#g7)"/>
+    <circle cx="96" cy="92" r="9" fill="#7A3E1E"/>
+    <ellipse cx="93" cy="89" rx="3.5" ry="1.5" transform="rotate(-30 93 89)" fill="#FFFFFF" opacity="0.5"/>
+    <g clip-path="url(#c8)"><g transform="translate(2 3)"><path d="M82 122 L114 116 L116 119 L84 126 Z" fill="#2B2230" opacity="0.3"/></g></g>
+    <path d="M96 120.5 L118 116 L120 118.5 L97 124 Z" fill="url(#g9)"/>
+    <path d="M80 123 L96 120 L97 124 L81 127 Z" fill="#4A2E1A"/>
+    <circle cx="150" cy="98" r="30" fill="url(#g10)"/>
+    <g clip-path="url(#c11)"><g transform="translate(3 4)"><circle cx="150" cy="98" r="13" fill="#2B2230" opacity="0.3"/></g></g>
+    <circle cx="150" cy="98" r="13" fill="url(#g12)"/>
+    <circle cx="150" cy="98" r="7" fill="url(#g13)"/>
+    <path d="M150 100 m-4.2 0 c0 -5.9 4.2 -9.2 4.2 -11.8 c0 2.5 4.2 5.9 4.2 11.8 a4.2 4.2 0 0 1 -8.4 0 Z" fill="#FF8A3D"/>
+    <path d="M150 99.5 m-2.4 0 c0 -3.4 2.4 -5.3 2.4 -6.7 c0 1.4 2.4 3.4 2.4 6.7 a2.4 2.4 0 0 1 -4.8 0 Z" fill="#FFE08A"/>
+  </g>
+</svg>

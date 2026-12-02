@@ -75,5 +75,82 @@
    1,
    1
   ]
+ },
+ {
+  "name": "crates-stacked",
+  "title": "Stacked crates",
+  "fam": "crates and barrels",
+  "what": "A big crate with a smaller one set on top of it, turned a little: the top crate’s shadow falls across the lower one.",
+  "sc": 1.5,
+  "cells": [
+   1,
+   1
+  ]
+ },
+ {
+  "name": "barrels",
+  "title": "Barrels",
+  "fam": "crates and barrels",
+  "what": "Three barrels stood together, one of them open with water in it; their hoops and lids, each shading the one beside it.",
+  "sc": 1.5,
+  "cells": [
+   1,
+   1
+  ]
+ },
+ {
+  "name": "table",
+  "title": "Table",
+  "fam": "furniture",
+  "what": "A long plank table laid for a meal, seen from above: a plate of bread, a tankard, a knife, a candle burning in a dish.",
+  "sc": 2.1,
+  "cells": [
+   2,
+   1
+  ]
+ },
+ {
+  "name": "bookcase-fallen",
+  "title": "Fallen bookcase",
+  "fam": "furniture",
+  "what": "A tall bookcase toppled onto its back, shelves facing up: its dark frame and four bays of books, some slid loose.",
+  "sc": 2.1,
+  "cells": [
+   2,
+   1
+  ]
+ },
+ {
+  "name": "weapon-rack",
+  "title": "Weapon rack",
+  "fam": "furniture",
+  "what": "A wooden rack two cells long with arms laid across it: two swords, a spear, an axe and a mace, their blades toward the front.",
+  "sc": 2.1,
+  "cells": [
+   2,
+   1
+  ]
+ },
+ {
+  "name": "coffin",
+  "title": "Coffin",
+  "fam": "graves",
+  "what": "A plain wooden coffin, the old six-sided shape, its lid nailed down and banded with iron, a cross burnt into it.",
+  "sc": 2,
+  "cells": [
+   2,
+   1
+  ]
+ },
+ {
+  "name": "mine-cart",
+  "title": "Mine cart",
+  "fam": "mine",
+  "what": "An iron-banded ore cart heaped with rock and a few gold-flecked lumps, standing on a short run of rail and sleepers.",
+  "sc": 1.5,
+  "cells": [
+   1,
+   1
+  ]
  }
 ]

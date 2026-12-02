@@ -51,7 +51,7 @@ export const at = (x, y, rot, ...m) => `<g transform="translate(${f(x)} ${f(y)})
 export const scaleAt = (x, y, s, ...m) => `<g transform="translate(${f(x)} ${f(y)}) scale(${s})">${m.flat(9).filter(Boolean).join('')}</g>`;
 
 // the soft shadow a part throws on what lies under it (clip it to the under part where it must not reach the floor)
-export const drop = (shape, dx = 4, dy = 6, op = 0.28) => shape({ fill: INK, opacity: op, transform: `translate(${f(dx)} ${f(dy)})` });
+export const drop = (shape, dx = 4, dy = 6, op = 0.28) => `<g transform="translate(${f(dx)} ${f(dy)})">${shape({ fill: INK, opacity: op })}</g>`;
 // white sheen stroke
 export const sheen = (d, w = 4, op = 0.35) => `<path d="${d}" fill="none" stroke="#FFFFFF" stroke-width="${w}" stroke-linecap="round" opacity="${op}"/>`;
 export const line = (d, c, w = 3, op = 0.5, cap = 'round') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="${cap}" opacity="${op}"/>`;
