@@ -64,15 +64,17 @@ function crest(g, x, y, R, rot = 0, a = 1) {
   g.restore();
 }
 function vsLayout(run, sd, cw, ch, H) {
-  const list = H.kindsOf(run, sd).slice(0, 4), n = Math.max(1, list.length), wide = H.isWide(), gap = wide ? 64 : 58;
+  const list = H.kindsOf(run, sd).slice(0, 4), n = Math.max(1, list.length), wide = H.isWide(), gap = wide ? 78 : 76;
   const w = wide ? (cw - 20 - gap) / 2 : cw - 20;
   const r = Math.min(n === 1 ? 46 : n === 2 ? 40 : 33, (w - 28 - (n - 1) * 14) / (2 * n), wide ? 34 : 99);
+  const step = n === 1 ? 0 : Math.min((w - 28) / n, 2 * r + 56); // (the faces spread out, so each name has room under its own)
   const h = 2 * r + 64;
   let x, y;
-  if (wide) { y = Math.max(16, ch / 2 - h / 2 + 8); x = sd === 'a' ? 10 : cw - 10 - w; }
+  if (wide) { y = Math.max(TOPGAP, ch / 2 - h / 2 + 8); x = sd === 'a' ? 10 : cw - 10 - w; }
   else { x = 10; y = sd === 'b' ? ch / 2 - gap / 2 - h : ch / 2 + gap / 2; }
-  return { list, n, r, rect: { x, y, w, h } };
+  return { list, n, r, step, rect: { x, y, w, h } };
 }
+const TOPGAP = 16;
 function versus(g, run, cw, ch, H, phase) {
   const s = run.show, t = s.vt, wide = H.isWide();
   if (t > H.BOARD_FOLD + 0.6) return 1;
@@ -83,44 +85,51 @@ function versus(g, run, cw, ch, H, phase) {
   if (veil > 0) { g.save(); g.globalAlpha = veil; g.fillStyle = '#0C0E1C'; g.fillRect(0, 0, cw, ch); g.restore(); }
   const hit = 0.5; // when they meet
   const shake = t > hit ? Math.sin((t - hit) * 60) * 3 * Math.exp(-(t - hit) * 9) : 0;
+  const barA = s.labels ? barIn(t, H) : 0;
   for (const sd of ['b', 'a']) {
-    const L = vsLayout(run, sd, cw, ch, H), first = sd === 'b';
+    const L = vsLayout(run, sd, cw, ch, H), first = sd === 'b', B = H.barRect(sd, cw, ch);
     const a = back((t - (first ? 0.06 : 0.12)) / 0.4, 1.1);
     // in from its own edge (Red from the top, Blue from the bottom; wide: Blue from the left, Red from the right)
     const off = (1 - a) * (wide ? cw * 0.6 : ch * 0.6), dir = sd === 'b' ? -1 : 1;
     let R = { ...L.rect };
-    if (wide) R.x += (sd === 'a' ? -off : off); else R.y += dir * off;
-    if (wide) R.x += (sd === 'a' ? -shake : shake); else R.y += dir * shake;
-    if (s.labels) R = lerpR(R, H.barRect(sd, cw, ch), hand);
+    if (wide) R.x += (sd === 'a' ? -off : off) + (sd === 'a' ? -shake : shake); else R.y += dir * (off + shake);
+    const R0 = { ...R };
+    if (s.labels) R = lerpR(R, B, hand);
     else { const o = hand * (wide ? cw * 0.6 : ch * 0.6); if (wide) R.x += sd === 'a' ? -o : o; else R.y += dir * o; }
-    g.save(); g.globalAlpha = s.labels ? 1 - barIn(t, H) : 1; // (gone as the bar comes in over it)
+    g.save(); g.globalAlpha = 1 - barA; // (gone as the bar comes in over it)
     H.panel(g, R.x, R.y, R.w, R.h, sd); H.topLine(g, R.x, R.y, R.w, sd, 1, wide && sd === 'b');
-    g.save(); H.rr(g, R.x, R.y, R.w, R.h, 16); g.clip();
-    g.globalAlpha *= Math.max(0, 1 - (s.labels ? hand * 2.5 : 0));
-    const { list, n, r } = L, step = r * 2 + 14, cx = R.x + R.w / 2, fy = R.y + 18 + r;
+    const { list, n, r, step } = L, cx = R0.x + R0.w / 2, fy = R0.y + 18 + r;
+    // with the bars, each face travels to its place in its bar as the panel shrinks to it; the names and counts fade
+    const S = s.labels ? H.labelSlots(B, n) : null, words = s.labels ? 1 - k01(hand * 2) : 1;
+    if (!s.labels) { g.save(); H.rr(g, R.x, R.y, R.w, R.h, 16); g.clip(); }
     list.forEach((q, i) => {
-      const x = cx + (i - (n - 1) / 2) * step, pa = back((t - (first ? 0.3 : 0.36) - i * 0.07) / 0.3);
-      g.save(); g.translate(x, fy); g.scale(0.6 + 0.4 * pa, 0.6 + 0.4 * pa); g.translate(-x, -fy); g.globalAlpha *= k01(pa * 1.5);
-      H.tile(g, q.k, x, fy, r, q.rank || 0);
-      if (q.n > 1) { // a gold count on a small navy pill at the face's lower right
-        const str = `×${q.n}`; g.font = `900 ${Math.round(r * 0.42)}px ${H.GFONT}`; const tw = g.measureText(str).width + 12, ph = r * 0.5, px = x + r * 0.62, py = fy + r * 0.7;
+      const x0 = s.labels ? cx + (i - (n - 1) / 2) * step : R.x + R.w / 2 + (i - (n - 1) / 2) * step, y0 = s.labels ? fy : R.y + 18 + r;
+      const x = S ? lerp(x0, S.xs[i], hand) : x0, y = S ? lerp(y0, S.cy, hand) : y0, rr = S ? lerp(r, S.fr, hand) : r;
+      const pa = back((t - (first ? 0.3 : 0.36) - i * 0.07) / 0.3);
+      g.save(); g.translate(x, y); g.scale(0.6 + 0.4 * pa, 0.6 + 0.4 * pa); g.translate(-x, -y); g.globalAlpha *= k01(pa * 1.5);
+      H.tile(g, q.k, x, y, rr, q.rank || 0);
+      g.globalAlpha *= words;
+      if (q.n > 1 && words > 0) { // a gold count on a small navy pill at the face's lower right
+        const str = `\u00d7${q.n}`; g.font = `900 ${Math.round(r * 0.42)}px ${H.GFONT}`; const tw = g.measureText(str).width + 12, ph = r * 0.5, px = x + r * 0.62, py = y + r * 0.7;
         g.fillStyle = '#171B2E'; H.rr(g, px - tw / 2, py - ph / 2, tw, ph, ph / 2); g.fill(); g.lineWidth = 1.5; g.strokeStyle = '#3B4478'; g.stroke();
         H.gtext(g, str, px, py + 1, Math.round(r * 0.42), '#FFD77A', 'center', 900);
       }
-      let fs = n > 2 ? 15 : 18; const nm = H.nameOf(q); g.font = `850 ${fs}px ${H.GFONT}`;
-      const room = n === 1 ? R.w - 24 : step - 12;
-      while (fs > 11 && g.measureText(nm).width > room) { fs--; g.font = `850 ${fs}px ${H.GFONT}`; }
-      if (g.measureText(nm).width <= room || n === 1) H.gtext(g, nm, x, fy + r + 22, fs, '#F2E8D2', 'center');
+      if (words > 0) {
+        let fs = n > 2 ? 15 : 18; const nm = H.nameOf(q), room = n === 1 ? R0.w - 24 : step - 8; g.font = `850 ${fs}px ${H.GFONT}`;
+        while (fs > 11 && g.measureText(nm).width > room) { fs--; g.font = `850 ${fs}px ${H.GFONT}`; }
+        H.gtext(g, nm, x, y + r + 22, fs, '#F2E8D2', 'center');
+      }
       g.restore();
     });
-    g.restore(); g.restore();
+    if (!s.labels) g.restore();
+    g.restore();
   }
   // the crest in the seam: pops in as they meet, a ring of light off it; gone as they leave
-  const cx = cw / 2, cy = wide ? vsLayout(run, 'a', cw, ch, H).rect.y + vsLayout(run, 'a', cw, ch, H).rect.h / 2 : ch / 2;
-  const pop = back((t - hit + 0.04) / 0.3, 2.2), R = (wide ? 30 : 34) * pop * (1 - hand);
+  const LA = vsLayout(run, 'a', cw, ch, H), cx = cw / 2, cy = wide ? LA.rect.y + LA.rect.h / 2 : ch / 2;
+  const pop = back((t - hit + 0.04) / 0.3, 1.6), R = (wide ? 30 : 32) * pop * (1 - hand);
   crest(g, cx, cy, R, (1 - k01((t - hit) / 0.3)) * 0.8, 1);
   if (t > hit && t < hit + 0.45) { const f = (t - hit) / 0.45; g.save(); g.globalAlpha = (1 - f) * 0.8; g.strokeStyle = '#FFF1C2'; g.lineWidth = 6 * (1 - f) + 1; g.beginPath(); g.arc(cx, cy, 34 + 90 * H.ease(f), 0, TAU); g.stroke(); g.restore(); }
-  return s.labels ? barIn(t, H) : 0;
+  return barA;
 }
 
 // ---------------------------------------------------------------- callout

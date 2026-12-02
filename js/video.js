@@ -160,21 +160,23 @@ function videoCameraOld(run, dt) {
 // ---------------------------------------------------------------- round 24 (lane video24): the camera, smoother
 // The designer: "I would even add more of a min buffer on the camera so there is a bit more blank space on the side of
 // the camera. Also move a lot smoother. Should not have small jitter from fine movements."
-// Same aim as before (where the sides meet, everyone kept in), in four steps:
+// Same aim as before (where the sides meet, everyone kept in), in five steps:
 //  1. the aim, smoothed (a fighter's step or a swing barely moves it);
 //  2. a dead zone: the goal moves only by as much as the aim leaves a box round it (a tenth of the view), and the zoom
 //     only when the fit is off by more than a few percent (out sooner than in, so no one leaves the frame);
-//  3. a critically damped spring from where the camera is to the goal (it speeds up and slows down smoothly, never
+//  3. a lead when the whole fight drifts one way, so the camera doesn't trail behind it;
+//  4. a critically damped spring from where the camera is to the goal (it speeds up and slows down smoothly, never
 //     overshoots, never jumps when the goal does);
-//  4. the framing fits the free part of the frame (between the bars, or under them in a wide frame) less a margin, and
+//  5. the framing fits the free part of the frame (between the bars, or under them in a wide frame) less a margin, and
 //     leaves more room round the fight than before.
 // The opening's moves, the last blow and the close replay take the same path as before (eased the same, no dead zone).
-const MARGIN = 20;            // screen px kept blank round the framed fight
-const PAD_X = 80, PAD_Y = 70;  // room units round the fight's extent (were 60 / 50): with the margin, about a fifth more room round a close fight
+const MARGIN = 16;            // screen px kept blank round the framed fight
+const PAD_X = 70, PAD_Y = 60;  // room units round the fight's extent (were 60 / 50): with the margin, about a sixth more room round a close fight
 const AIM_T = 0.35;           // the aim's smoothing (s)
 const DEAD = 0.1;             // the dead zone, as a share of the half view
-const ZOUT = 0.05, ZIN = 0.13; // the zoom's dead zone (log): out when the fit wants 5% wider, in only at 13% closer
-const SPRING_T = 0.85, SPRING_TZ = 1.1; // the spring's times (s): about how long a move takes
+const ZOUT = 0.04, ZIN = 0.06; // the zoom's dead zone (log): out when the fit wants 4% wider, in at 6% closer
+const SPRING_T = 0.85, SPRING_TZ = 0.95; // the spring's times (s): about how long a move takes
+const LEAD_T = 0.7;           // how long the lead's speed is smoothed over (s)
 const LAG_T = 0.539;          // render.js's old 0.06-a-frame ease at 30 fps, kept for the shots
 export const TOPBAR = 84;     // (wide frames) the strip the two bars take along the top
 export const isWide = () => !!view.cw && !view.rot;
@@ -204,7 +206,7 @@ function videoCamera24(run, dt) {
     for (const u of us) {
       let d = 9e9; for (const e of them) { const q = Math.hypot(e.x - u.x, e.y - u.y); if (q < d) d = q; }
       const keep = us.length <= 6 || !!u.def.boss || !!u.nameTag;
-      pts.push({ x: u.x, y: u.y, r: (u.vr || u.r) * (u.vr > 40 ? 1.5 : 1.1) /* (a big body's drawing reaches well past its size) */, wt: (keep ? 2 : 1) * Math.exp(-Math.min(d, 2000) / 320) / us.length, keep });
+      pts.push({ x: u.x, y: u.y, r: (u.vr || u.r) * (u.vr > 40 ? 1.5 : 1) /* (a big body's drawing reaches well past its size) */, wt: (keep ? 2 : 1) * Math.exp(-Math.min(d, 2000) / 320) / us.length, keep });
     }
   }
   let tx = w.W / 2, ty = w.H / 2, ex = 300, ey = 200;
@@ -222,7 +224,9 @@ function videoCamera24(run, dt) {
   else { const scale = Math.min((across - 2 * MARGIN) / (2 * ey), (along - 2 * MARGIN) / (2 * ex)); zoom = Math.max(0.42 * ZOOM_K, Math.min(VIDEO.replay ? 1.5 : 1.3, (scale / base) * (VIDEO.replay ? 1.3 : 1)) * ZOOM_K); }
   // (after the last blow the winners are framed above the winner's card: freeRect)
   // the room's centre as the camera sees it, clamped to the walls for a zoom
-  const clampXY = (x, y, z) => { const sc = base * z; return [clampC(x, along / (2 * sc), w.W, (view.rot ? 0 : 50) / sc), clampC(y, across / (2 * sc), w.H, (view.rot ? 60 : 0) / sc)]; };
+  // (it may look past a wall by up to a third of the half view, so a fight in a corner sits nearer the middle; it used to
+  // stop at the wall)
+  const clampXY = (x, y, z) => { const sc = base * z, ha = along / (2 * sc), hc = across / (2 * sc); return [clampC(x, ha, w.W, ha * 0.33 + (view.rot ? 0 : 50) / sc), clampC(y, hc, w.H, hc * 0.33 + (view.rot ? 60 : 0) / sc)]; };
   const legacy = !!shot || (s.introCam === 'board' && s.vt < BOARD_FOLD + 1.2) || (s.vt < s.introT + 0.05 && s.introCam !== 'card');
   let C = s.c24;
   if (!C) { const [cx, cy] = clampXY(tx, ty, zoom); C = s.c24 = { ax: tx, ay: ty, az: Math.log(zoom), gx: tx, gy: ty, gz: Math.log(zoom), x: cx, y: cy, lz: Math.log(zoom), vx: 0, vy: 0, vz: 0, mx: tx, my: ty, mz: zoom, legacy: true }; }
@@ -235,9 +239,10 @@ function videoCamera24(run, dt) {
     C.mx += (tx - C.mx) * k; C.my += (ty - C.my) * k; C.mz += (zoom - C.mz) * kz;
     const [cx, cy] = clampXY(C.mx, C.my, C.mz), kl = 1 - Math.exp(-dt / LAG_T);
     C.x += (cx - C.x) * kl; C.y += (cy - C.y) * kl; C.lz = Math.log(C.mz);
-    C.ax = C.gx = tx; C.ay = C.gy = ty; C.az = C.gz = Math.log(zoom);
+    C.ax = C.gx = tx; C.ay = C.gy = ty; C.az = C.gz = Math.log(zoom); C.vax = C.vay = 0; C.pax = C.pay = null;
   } else {
     // 1. the aim, smoothed
+    C.pax = C.ax; C.pay = C.ay;
     const ka = 1 - Math.exp(-dt / AIM_T);
     C.ax += (tx - C.ax) * ka; C.ay += (ty - C.ay) * ka; C.az += (Math.log(zoom) - C.az) * ka;
     // 2. the dead zone (in room units: a tenth of the half view at the goal's zoom)
@@ -245,14 +250,20 @@ function videoCamera24(run, dt) {
     const drag = (g, a, h) => (a > g + h ? a - h : a < g - h ? a + h : g);
     C.gx = drag(C.gx, C.ax, hx); C.gy = drag(C.gy, C.ay, hy);
     const dz = C.az - C.gz; if (dz < -ZOUT) C.gz = C.az + ZOUT * 0.4; else if (dz > ZIN) C.gz = C.az - ZIN * 0.4;
-    // 3. the spring, to the goal clamped to the walls
-    const [gx, gy] = clampXY(C.gx, C.gy, Math.exp(C.gz));
+    // 3. a lead: when the fight drifts one way (a mob chasing across the room), the aim's speed, smoothed over most of a
+    // second, carried ahead by about as long as the steps above lag; a twitch averages out of it
+    const kv = 1 - Math.exp(-dt / LEAD_T), ivx = (C.ax - (C.pax ?? C.ax)) / Math.max(dt, 1e-3), ivy = (C.ay - (C.pay ?? C.ay)) / Math.max(dt, 1e-3);
+    C.vax = (C.vax || 0) + (ivx - (C.vax || 0)) * kv; C.vay = (C.vay || 0) + (ivy - (C.vay || 0)) * kv;
+    const ahead = (SPRING_T + AIM_T) * 0.85, lim = (k, h) => Math.max(-h, Math.min(h, k));
+    const lx = lim(C.vax * ahead, 0.4 * along / (2 * sc)), ly = lim(C.vay * ahead, 0.4 * across / (2 * sc));
+    // 4. the spring, to the goal (and its lead) clamped to the walls
+    const [gx, gy] = clampXY(C.gx + lx, C.gy + ly, Math.exp(C.gz));
     if (C.legacy) { C.vx = (C.x - (C.px ?? C.x)) / Math.max(dt, 1e-3); C.vy = (C.y - (C.py ?? C.y)) / Math.max(dt, 1e-3); C.vz = (C.lz - (C.pz ?? C.lz)) / Math.max(dt, 1e-3); }
     [C.x, C.vx] = sdamp(C.x, gx, C.vx, SPRING_T, dt); [C.y, C.vy] = sdamp(C.y, gy, C.vy, SPRING_T, dt); [C.lz, C.vz] = sdamp(C.lz, C.gz, C.vz, SPRING_TZ, dt);
   }
   C.legacy = legacy; C.px = px; C.py = py; C.pz = pz;
   C.dbg = { tx, ty, ex, ey, zoom, along, across, base, legacy }; // (for the film tools: what it aimed at)
-  // 4. where the room's centre goes on screen: the free part's middle
+  // 5. where the room's centre goes on screen: the free part's middle
   const z = Math.exp(C.lz), sc = base * z, cw = view.cw || 360, ch = view.ch || 640, fx = (F.x0 + F.x1) / 2, fy = (F.y0 + F.y1) / 2;
   view.zoom = z; view.camSlack = 0;
   w.camAt = view.rot ? { x: C.x + (fy - ch / 2) / sc, y: C.y - (fx - cw / 2) / sc } : { x: C.x - (fx - cw / 2) / sc, y: C.y - (fy - ch / 2) / sc };
