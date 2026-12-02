@@ -187,7 +187,7 @@ export const ABILITY_SCENE = {
   // Ninja
   shurikenFan: S('ring'), substitution: S('incoming', { foes: [F('heavy', [235, 175], { on: 'hero' }), F('melee', [235, 95], { on: 'hero' })] }), caltrops: S('ring'),
   // Pirate
-  pointBlank: S('pair'), grog: S('selfHurt', { friends: [{ at: [90, 290], hp: 0.4 }], foes: [F('heavy', [235, 175], { on: 'hero' }), F('fast', [250, 100], { on: 'hero' }), F('melee', [190, 300], { on: 0 })] }), broadside: S('pack'),
+  pointBlank: S('pair'), grog: S('selfHurt', { friends: [{ at: [90, 290], hp: 0.4 }], foes: [F('heavy', [235, 175], { on: 'hero' }), F('fast', [250, 100], { on: 'hero' }), F('melee', [190, 300], { on: 0 })] }), broadside: S('pack', { friends: [{ at: [235, 175], hp: 0.75 }], foes: [F('melee', [295, 175], { on: 0 }), F('fast', [285, 118], { on: 0 }), F('fast', [285, 232], { on: 0 }), F('melee', [340, 150], { on: 0 }), F('shooter', [425, 95])] }), // (round 24, lane abil24: a friend holds the pack where it is, so the balls, a second or two in the air, land on it; on its own it ran under them)
   // Slinger
   stunStone: S('spread'), ramCharge: S('line'), gravel: S('pack'),
   // Trapper
