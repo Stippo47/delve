@@ -108,11 +108,11 @@ asking fresh whether each reads well.
 - "make the dummies actually attack with attacks": `fix/substitution-before.mp4` (the 0.19 film: straw targets, the log
   pops up at about 1.3 s with no one swinging) against `fix/substitution-after.mp4` (1.0 to 1.4 s: the hobgoblin winds up
   and swings, the log takes it, she comes out of the smoke). `fix/fireball-before.mp4` (the orc at the back walks the
-  whole 4.8 s) against `fix/fireball-after.mp4` (0.6 s: an arrow from the skeleton archer flies at her).
+  whole 4.8 s) against `fix/fireball-after.mp4` (about 1.2 s: an arrow from the skeleton archer flies at her).
 - "Not just omnipotent damage from nowhere": `fix/rallycry-before.mp4` (frame one: both friends already stunned) against
   `fix/rallycry-after.mp4` (0.4 to 0.9 s: the orcs swing, the stun and staggers go on; 1.1 s: the cry).
 - "Projectiles are projectiles": every foe shot in the previews is a projectile in `w.projectiles` that flies from the
-  shooter and can miss or be stopped (Pavise III, `crossbowman-pavise-III.mp4`, 1 to 3 s); the check found no foe blow
+  shooter and can miss or be stopped (Pavise III, `crossbowman-pavise-III.mp4`, arrows at about 2 and 3 s); the check found no foe blow
   counted as a shot without one in the air.
 
 ## Open calls I made
