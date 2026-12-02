@@ -85,7 +85,10 @@ Checks: `node --check` on every `js/*.js`; `tools/a24-blunt/edgecheck.mjs` build
    with sparkles and a soft glow.
 4. **Embers and motes stay round the head**, not drifting up the screen: from above, rising doesn't move up the
    screen, and drifting embers landed on the face like freckles.
-5. **Two-handers are held across the body** (pointing down and left, both fists over the chin) so big heads stay
+5. **Long one-handers turn further across the body.** The hold is 44 degrees as Tower's and Bearskin's; a weapon whose
+   head would leave the 220 box (long sticks, the branch, the knotted club, flails) turns just enough to stay inside,
+   up to 54 degrees. The twig and the tree branch default to rough wood.
+6. **Two-handers are held across the body** (pointing down and left, both fists over the chin) so big heads stay
    inside the 220 box; the rear of the haft is cut short in the hand, as one-handers' butts are, so no pommel sits on
    the cheek. The alone view shows the full length.
 

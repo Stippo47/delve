@@ -286,7 +286,7 @@ const metalOr = (c, m) => (isMetal(c.m) ? c.m : m);
 export const FAMILIES = {
   // ---- the peasant's stick, the designer's first base weapon
   stick: { name: 'Stick', base: 'wood', wood: true, grades: [
-    { name: 'Twig', note: 'thin, crooked, a side shoot with a leaf', draw(w, c) {
+    { name: 'Twig', base: 'crude', note: 'thin, crooked, a side shoot with a leaf', draw(w, c) {
       const curve = (t) => Math.sin(t * 5.2) * 2.2;
       c.bj ??= 40; const b = bendPt(c);
       w.shape(rodD(c, -30, 80, (t) => lerp(3, 2.1, t), { curve, jit: 0.5 }) + ' ' + stubD(c, [[0.5, 44], [8, 54], [14, 60]], 1.8, 1, 0.8) + ' ' + stubD(c, [[-0.5, 20], [-6, 26]], 1.6, 1.1, 0.6), { m: wd(c), decor: marks(w, wd(c), { y0: -30, y1: 80, hw: 3, x: 0, ax: 'y' }), head: true });
@@ -347,7 +347,7 @@ export const FAMILIES = {
 
   // ---- the club, the designer's second base weapon (Bearskin's club is grade 2)
   club: { name: 'Club', base: 'wood', wood: true, grades: [
-    { name: 'Tree branch', note: 'rough branch, cut stubs, a forked end', draw(w, c) {
+    { name: 'Tree branch', base: 'crude', note: 'rough branch, cut stubs, a forked end', draw(w, c) {
       c.bj ??= 30; const curve = (t) => Math.sin(t * 3.4) * 3;
       w.shape(rodD(c, -28, 86, (t) => lerp(4.6, 8.6, t), { curve, jit: 1.2, n: 18 }) + ' ' + stubD(c, [[3, 50], [13, 46]], 3.8, 3.2, 0.3) + ' ' + stubD(c, [[-3, 70], [-13, 74]], 3.6, 3, 0.3) + ' ' + stubD(c, [[2, 82], [-4, 94], [-6, 100]], 4.6, 3, 0.8) + ' ' + stubD(c, [[3, 82], [9, 93], [11, 98]], 4.2, 2.8, 0.8), { m: wd(c), decor: marks(w, wd(c), { y0: -28, y1: 96, hw: 7, x: 0, ax: 'y' }, 9), head: true });
       tipFit(w, c, 88, 7, 10); box(c, 40, 98, 9);
@@ -860,7 +860,7 @@ export function bluntNormal(spec = {}) {
   const F = FAMILIES[s.family];
   s.grade = Math.max(0, Math.min(F.grades.length - 1, Math.round(+s.grade || 0)));
   s.mSet = !!(spec.material && MATERIALS[spec.material]);
-  if (!MATERIALS[s.material]) s.material = F.base;
+  if (!MATERIALS[s.material]) s.material = F.grades[s.grade].base || F.base;
   if (!MATERIALS[s.haft]) s.haft = 'oak';
   if (!CONDITIONS[s.condition]) s.condition = 'sound';
   if (!TOUCHES[s.touch]) s.touch = 'none';
@@ -932,7 +932,9 @@ export function bluntHeld(folkSvgText, spec) {
   const bodyOpen = svg.slice(iBody).match(/^<g [^>]*>(<!--[^>]*-->)?/)[0];
   const sh = (svg.slice(iBody).match(/<use href="#(s\d+)"/) || [])[1], head = (svg.match(/<use href="#(s\d+)"[^>]*fill="url\(#g(?:Face|Bald)\)"/) || [])[1];
   let place, ang;
-  if (two) { ang = 68; place = [92, 156]; } else { ang = 44; place = [hr[0] + 1, hr[1] + 1]; }
+  if (two) { ang = 68; place = [92, 156]; } else { // turned further across the body only as far as a long weapon needs to stay in the box
+    place = [hr[0] + 1, hr[1] + 1]; const dry = bluntParts(spec, 44, 'bd', true), reach = dry.box.y1 + 6, room = 206 - place[1];
+    ang = reach * Math.cos(44 * D2R) > room ? Math.min(60, Math.acos(room / reach) / D2R) : 44; }
   const P = bluntParts(spec, ang, 'bh', true), Tw = `translate(${f(place[0])} ${f(place[1])}) rotate(${ang})`;
   const F = fists(P, 'bh');
   const wpn = `<g transform="${Tw}"><!-- ${bluntName(spec)} -->${P.body}${F.out}</g>`;
