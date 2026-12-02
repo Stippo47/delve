@@ -136,3 +136,33 @@ def sword(S, T, blade=62, w=24, grip=30, notched=True, col=IRON, guard=RUST, rus
     if rusty:
         dec += rust([(-4, b0 + blade * 0.3, 6, 4.5, RUST), (5, b0 + blade * 0.72, 4, 6, RUST_D), (-5, b0 + blade * 0.62, 3, 3.5, "#D07A3E")])
     S.shape(poly(pts), col, T=T, shadow=3, decor=dec)
+
+
+# ------------------------------------------------------------------ shared flesh pieces (the heroes' bust build)
+ZSKIN, ZSKIN_D = "#9DB08A", "#6E8462"        # zombie: grey-green
+RAG, RAG_D = "#6E6A86", "#4A4660"            # zombie: a dull blue-grey shirt
+LINEN, LINEN_D, LINEN_L = "#D8CDAE", "#A99C7A", "#EFE6CC"
+FLESH_DEFS = (
+    '<radialGradient id="gZHand" cx="0.38" cy="0.35" r="0.75"><stop offset="0" stop-color="#B6C8A0"/><stop offset="1" stop-color="#7E9470"/></radialGradient>'
+    '<linearGradient id="gZFace" x1="0" y1="50" x2="0.2" y2="150" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#B8C9A4"/><stop offset="1" stop-color="#8CA27C"/></linearGradient>'
+    '<linearGradient id="gZSide" x1="100" y1="0" x2="152" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2E3A2A" stop-opacity="0"/><stop offset="1" stop-color="#2E3A2A" stop-opacity="0.32"/></linearGradient>'
+    '<linearGradient id="gLinen" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#EFE6CC"/><stop offset="1" stop-color="#C4B690"/></linearGradient>'
+    '<linearGradient id="gLinSide" x1="100" y1="0" x2="152" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4A3E2A" stop-opacity="0"/><stop offset="1" stop-color="#4A3E2A" stop-opacity="0.34"/></linearGradient>'
+)
+
+
+def arm_reach(S, s, x0=100, sh=(44, 108), hand=(56, 168), w0=24, w1=17, col=RAG, handfill="url(#gZHand)", fingers=4,
+              torn=True, k=1.0):
+    """A reaching arm: a tapered sleeve from the shoulder forward, a hand at its end with fingers pointing on (+y)."""
+    sx, sy = (sh[0] if s < 0 else 200 - sh[0]), sh[1]
+    hx, hy = (hand[0] if s < 0 else 200 - hand[0]), hand[1]
+    mx, my = (sx + hx) / 2 + s * -2, (sy + hy) / 2
+    S.shape(taper([(sx, sy), (mx, my), (hx, hy - 14)], w0, w1, 0.8), col, shadow=0,
+            decor=(strokes(f"M {f(hx - 8)} {f(hy - 22)} L {f(hx - 3)} {f(hy - 15)} L {f(hx + 2)} {f(hy - 22)} L {f(hx + 7)} {f(hy - 16)}",
+                           shade(col, 0.6), 2.4, 0.7) if torn else ""))
+    T = frame(hx, hy, 0) + (f" scale({k})" if k != 1 else "")
+    for i in range(fingers):
+        S.shape(rr(-7.5 + i * 5, 11, 4.4, 10 + (1.5 if i in (1, 2) else 0), 2.2), fill=handfill, T=T, shadow=0, side=False)
+    S.shape(rr(0, 0, 21, 17, 7), fill=handfill, T=T, shadow=3, side=False)
+
+
