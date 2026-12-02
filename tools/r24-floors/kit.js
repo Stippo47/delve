@@ -179,7 +179,7 @@ export function roomOf(w, seed) {
     }
     return out;
   };
-  return { w, W: w.W, H: w.H, cells, edges, blocks, water, holes, free, rnd, routes, scatter, along, wallDist, routeDist, din, outs: doorsOut, inCell };
+  return { w, W: w.W, H: w.H, cells, edges, blocks, water, holes, free, rnd, routes, scatter, along, wallDist, routeDist, din, outs: doorsOut, inCell, area: cells.reduce((a, k) => a + k.w * k.h, 0) };
 }
 
 // ---------------------------------------------------------------- floor pieces
