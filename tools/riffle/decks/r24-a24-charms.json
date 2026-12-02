@@ -1,0 +1,968 @@
+{
+  "title": "Charms and trinkets",
+  "topic": "art",
+  "stack": "r24-assets",
+  "order": 1,
+  "cards": [
+    {
+      "id": "about",
+      "kind": "report",
+      "rarity": "uncommon",
+      "title": "Charms and trinkets",
+      "text": "64 worn pieces for the charm slot, each in 5 grades, 12 materials, 8 gems, 4 wear states and 14 school touches.",
+      "why": "The charm slot of the unit creator. Every piece is drawn by code from a few choices, so any mix works on any build. Each picture shows the piece alone, worn large, then worn at game size.",
+      "details": "From above the head hides the chest, so charms go where they show: under the chin, ears, nose, wrists, fingers, the hip (beside the hand), and straps over the shoulders.\n\nGrades change the outline (a rim, scallops and a drop, a rayed star), never only the colour. Gems have their own cut shape each. School touches are effects: glow, motes, drips, flames.\n\nA big beard would hide a pendant, so on bearded folk the pendant sits over the beard."
+    },
+    {
+      "id": "pendants",
+      "kind": "board",
+      "rarity": "uncommon",
+      "title": "Pendants",
+      "text": "Things hung under the chin. Tick the ones that read; comment on any.",
+      "why": "These sit where a figure shows most from above, so they are the main charm look.",
+      "pick": [
+        "items-pendant",
+        "items-eye",
+        "items-shard"
+      ],
+      "items": [
+        {
+          "id": "items-pendant",
+          "label": "Pendant",
+          "image": "../../../docs/clips/a24-charms/items-pendant.png"
+        },
+        {
+          "id": "items-medallion",
+          "label": "Medallion",
+          "image": "../../../docs/clips/a24-charms/items-medallion.png"
+        },
+        {
+          "id": "items-locket",
+          "label": "Locket",
+          "image": "../../../docs/clips/a24-charms/items-locket.png"
+        },
+        {
+          "id": "items-shard",
+          "label": "Crystal shard",
+          "image": "../../../docs/clips/a24-charms/items-shard.png"
+        },
+        {
+          "id": "items-vial",
+          "label": "Vial pendant",
+          "image": "../../../docs/clips/a24-charms/items-vial.png"
+        },
+        {
+          "id": "items-eye",
+          "label": "Eldritch eye",
+          "image": "../../../docs/clips/a24-charms/items-eye.png"
+        }
+      ]
+    },
+    {
+      "id": "holy",
+      "kind": "board",
+      "rarity": "uncommon",
+      "title": "Holy symbols",
+      "text": "Five signs for priests and paladins.",
+      "why": "Radiant and other faiths need a sign that reads at a glance. The sun disc is lifted from the Cleric.",
+      "pick": [
+        "items-sun",
+        "items-crescent"
+      ],
+      "items": [
+        {
+          "id": "items-sun",
+          "label": "Sun disc",
+          "image": "../../../docs/clips/a24-charms/items-sun.png"
+        },
+        {
+          "id": "items-wheel",
+          "label": "Star wheel",
+          "image": "../../../docs/clips/a24-charms/items-wheel.png"
+        },
+        {
+          "id": "items-crescent",
+          "label": "Crescent moon",
+          "image": "../../../docs/clips/a24-charms/items-crescent.png"
+        },
+        {
+          "id": "items-holystar",
+          "label": "Six-point star",
+          "image": "../../../docs/clips/a24-charms/items-holystar.png"
+        },
+        {
+          "id": "items-hand",
+          "label": "Open hand",
+          "image": "../../../docs/clips/a24-charms/items-hand.png"
+        }
+      ]
+    },
+    {
+      "id": "lucky",
+      "kind": "board",
+      "rarity": "uncommon",
+      "title": "Lucky charms",
+      "text": "Rabbit's foot, horseshoe, clover, dice, a key.",
+      "why": "Small luck pieces for thieves, gamblers and villagers.",
+      "pick": [
+        "items-horseshoe",
+        "items-key"
+      ],
+      "items": [
+        {
+          "id": "items-rabbitfoot",
+          "label": "Rabbit's foot",
+          "image": "../../../docs/clips/a24-charms/items-rabbitfoot.png"
+        },
+        {
+          "id": "items-horseshoe",
+          "label": "Horseshoe",
+          "image": "../../../docs/clips/a24-charms/items-horseshoe.png"
+        },
+        {
+          "id": "items-clover",
+          "label": "Four-leaf clover",
+          "image": "../../../docs/clips/a24-charms/items-clover.png"
+        },
+        {
+          "id": "items-dice",
+          "label": "Lucky dice",
+          "image": "../../../docs/clips/a24-charms/items-dice.png"
+        },
+        {
+          "id": "items-key",
+          "label": "Key",
+          "image": "../../../docs/clips/a24-charms/items-key.png"
+        }
+      ]
+    },
+    {
+      "id": "strings",
+      "kind": "board",
+      "rarity": "uncommon",
+      "title": "Strings round the neck",
+      "text": "Teeth, claws, shells, coins and beads on a cord.",
+      "why": "Strings show as a row of bumps under the chin: a different outline from a single pendant. The prayer beads are the Monk's.",
+      "pick": [
+        "items-teeth",
+        "items-prayer",
+        "items-coins"
+      ],
+      "items": [
+        {
+          "id": "items-teeth",
+          "label": "Tooth necklace",
+          "image": "../../../docs/clips/a24-charms/items-teeth.png"
+        },
+        {
+          "id": "items-claws",
+          "label": "Claw necklace",
+          "image": "../../../docs/clips/a24-charms/items-claws.png"
+        },
+        {
+          "id": "items-shells",
+          "label": "Shell string",
+          "image": "../../../docs/clips/a24-charms/items-shells.png"
+        },
+        {
+          "id": "items-coins",
+          "label": "Coin string",
+          "image": "../../../docs/clips/a24-charms/items-coins.png"
+        },
+        {
+          "id": "items-beads",
+          "label": "Bead string",
+          "image": "../../../docs/clips/a24-charms/items-beads.png"
+        },
+        {
+          "id": "items-prayer",
+          "label": "Prayer beads",
+          "image": "../../../docs/clips/a24-charms/items-prayer.png"
+        },
+        {
+          "id": "items-rosary",
+          "label": "Rosary",
+          "image": "../../../docs/clips/a24-charms/items-rosary.png"
+        }
+      ]
+    },
+    {
+      "id": "spirit",
+      "kind": "board",
+      "rarity": "uncommon",
+      "title": "Spirit and dark charms",
+      "text": "Feathers, masks, skulls, a fetish bundle, a charm sash.",
+      "why": "Looks for the Spirit and Dark schools that are objects, not glows.",
+      "pick": [
+        "items-feathers",
+        "items-skull"
+      ],
+      "items": [
+        {
+          "id": "items-feathers",
+          "label": "Feather fetish",
+          "image": "../../../docs/clips/a24-charms/items-feathers.png"
+        },
+        {
+          "id": "items-mask",
+          "label": "Spirit mask",
+          "image": "../../../docs/clips/a24-charms/items-mask.png"
+        },
+        {
+          "id": "items-skull",
+          "label": "Skull charm",
+          "image": "../../../docs/clips/a24-charms/items-skull.png"
+        },
+        {
+          "id": "items-fetish",
+          "label": "Fetish bundle",
+          "image": "../../../docs/clips/a24-charms/items-fetish.png"
+        },
+        {
+          "id": "items-sash",
+          "label": "Charm sash",
+          "image": "../../../docs/clips/a24-charms/items-sash.png"
+        }
+      ]
+    },
+    {
+      "id": "honours",
+      "kind": "board",
+      "rarity": "uncommon",
+      "title": "Honours",
+      "text": "Medal, torc, jewelled collar, chain of office.",
+      "why": "Rank you can see. The collar and chain lie over the shoulders, so they show all round the head.",
+      "pick": [
+        "items-collar",
+        "items-office"
+      ],
+      "items": [
+        {
+          "id": "items-medal",
+          "label": "Medal",
+          "image": "../../../docs/clips/a24-charms/items-medal.png"
+        },
+        {
+          "id": "items-torc",
+          "label": "Torc",
+          "image": "../../../docs/clips/a24-charms/items-torc.png"
+        },
+        {
+          "id": "items-collar",
+          "label": "Jewelled collar",
+          "image": "../../../docs/clips/a24-charms/items-collar.png"
+        },
+        {
+          "id": "items-office",
+          "label": "Chain of office",
+          "image": "../../../docs/clips/a24-charms/items-office.png"
+        }
+      ]
+    },
+    {
+      "id": "ears",
+      "kind": "board",
+      "rarity": "uncommon",
+      "title": "Ears and nose",
+      "text": "Earrings and nose rings, made bigger than the old ones so they show.",
+      "why": "The old studs and hoops vanished at game size. These are a third bigger and hang over the shoulder.",
+      "pick": [
+        "items-hoops",
+        "items-featherear"
+      ],
+      "items": [
+        {
+          "id": "items-hoops",
+          "label": "Hoop earrings",
+          "image": "../../../docs/clips/a24-charms/items-hoops.png"
+        },
+        {
+          "id": "items-studs",
+          "label": "Ear studs",
+          "image": "../../../docs/clips/a24-charms/items-studs.png"
+        },
+        {
+          "id": "items-gemdrops",
+          "label": "Gem drops",
+          "image": "../../../docs/clips/a24-charms/items-gemdrops.png"
+        },
+        {
+          "id": "items-featherear",
+          "label": "Feather earring",
+          "image": "../../../docs/clips/a24-charms/items-featherear.png"
+        },
+        {
+          "id": "items-fangear",
+          "label": "Fang earring",
+          "image": "../../../docs/clips/a24-charms/items-fangear.png"
+        },
+        {
+          "id": "items-cuff",
+          "label": "Ear cuff",
+          "image": "../../../docs/clips/a24-charms/items-cuff.png"
+        },
+        {
+          "id": "items-plug",
+          "label": "Ear plug",
+          "image": "../../../docs/clips/a24-charms/items-plug.png"
+        },
+        {
+          "id": "items-nosering",
+          "label": "Nose ring",
+          "image": "../../../docs/clips/a24-charms/items-nosering.png"
+        },
+        {
+          "id": "items-bullring",
+          "label": "Septum ring",
+          "image": "../../../docs/clips/a24-charms/items-bullring.png"
+        }
+      ]
+    },
+    {
+      "id": "hands",
+      "kind": "board",
+      "rarity": "uncommon",
+      "title": "Wrists and fingers",
+      "text": "Bangles, cuffs, wraps, spikes and rings.",
+      "why": "Hands swing in a fight, so these move with them. Pieces that stick out past the hand (spikes, charms, claws) read best.",
+      "pick": [
+        "items-spikeband",
+        "items-gemring",
+        "items-charmwrist"
+      ],
+      "items": [
+        {
+          "id": "items-bangles",
+          "label": "Bangles",
+          "image": "../../../docs/clips/a24-charms/items-bangles.png"
+        },
+        {
+          "id": "items-armcuff",
+          "label": "Wide cuff",
+          "image": "../../../docs/clips/a24-charms/items-armcuff.png"
+        },
+        {
+          "id": "items-beadwrist",
+          "label": "Bead bracelet",
+          "image": "../../../docs/clips/a24-charms/items-beadwrist.png"
+        },
+        {
+          "id": "items-charmwrist",
+          "label": "Charm bracelet",
+          "image": "../../../docs/clips/a24-charms/items-charmwrist.png"
+        },
+        {
+          "id": "items-wrap",
+          "label": "Leather wrap",
+          "image": "../../../docs/clips/a24-charms/items-wrap.png"
+        },
+        {
+          "id": "items-spikeband",
+          "label": "Spiked band",
+          "image": "../../../docs/clips/a24-charms/items-spikeband.png"
+        },
+        {
+          "id": "items-band",
+          "label": "Plain band",
+          "image": "../../../docs/clips/a24-charms/items-band.png"
+        },
+        {
+          "id": "items-signet",
+          "label": "Signet ring",
+          "image": "../../../docs/clips/a24-charms/items-signet.png"
+        },
+        {
+          "id": "items-gemring",
+          "label": "Gem ring",
+          "image": "../../../docs/clips/a24-charms/items-gemring.png"
+        },
+        {
+          "id": "items-knuckles",
+          "label": "Knuckle rings",
+          "image": "../../../docs/clips/a24-charms/items-knuckles.png"
+        },
+        {
+          "id": "items-clawring",
+          "label": "Claw ring",
+          "image": "../../../docs/clips/a24-charms/items-clawring.png"
+        }
+      ]
+    },
+    {
+      "id": "hip",
+      "kind": "board",
+      "rarity": "uncommon",
+      "title": "At the hip",
+      "text": "Pouches, bottles, a lantern, keys, a horn, a book, a bandolier.",
+      "why": "Hung from the belt just outside the hand, so it pokes past the body's edge and gets the outline.",
+      "pick": [
+        "items-lantern",
+        "items-flask",
+        "items-pouch"
+      ],
+      "items": [
+        {
+          "id": "items-pouch",
+          "label": "Coin pouch",
+          "image": "../../../docs/clips/a24-charms/items-pouch.png"
+        },
+        {
+          "id": "items-satchel",
+          "label": "Belt satchel",
+          "image": "../../../docs/clips/a24-charms/items-satchel.png"
+        },
+        {
+          "id": "items-flask",
+          "label": "Potion flask",
+          "image": "../../../docs/clips/a24-charms/items-flask.png"
+        },
+        {
+          "id": "items-hipflask",
+          "label": "Hip flask",
+          "image": "../../../docs/clips/a24-charms/items-hipflask.png"
+        },
+        {
+          "id": "items-gourd",
+          "label": "Gourd",
+          "image": "../../../docs/clips/a24-charms/items-gourd.png"
+        },
+        {
+          "id": "items-lantern",
+          "label": "Belt lantern",
+          "image": "../../../docs/clips/a24-charms/items-lantern.png"
+        },
+        {
+          "id": "items-keyring",
+          "label": "Key ring",
+          "image": "../../../docs/clips/a24-charms/items-keyring.png"
+        },
+        {
+          "id": "items-scrollcase",
+          "label": "Scroll case",
+          "image": "../../../docs/clips/a24-charms/items-scrollcase.png"
+        },
+        {
+          "id": "items-horn",
+          "label": "Horn",
+          "image": "../../../docs/clips/a24-charms/items-horn.png"
+        },
+        {
+          "id": "items-bell",
+          "label": "Bell",
+          "image": "../../../docs/clips/a24-charms/items-bell.png"
+        },
+        {
+          "id": "items-book",
+          "label": "Girdle book",
+          "image": "../../../docs/clips/a24-charms/items-book.png"
+        },
+        {
+          "id": "items-bandolier",
+          "label": "Vial bandolier",
+          "image": "../../../docs/clips/a24-charms/items-bandolier.png"
+        }
+      ]
+    },
+    {
+      "id": "grades",
+      "kind": "board",
+      "rarity": "uncommon",
+      "title": "Grades",
+      "text": "Crude, plain, fine, ornate, legendary: eight pieces up the ladder.",
+      "why": "Each step changes the outline seen from above (a rim, scallops and a drop, a rayed star, more teeth), never only the colour.",
+      "pick": [
+        "grades-pendant-4",
+        "grades-sun-3",
+        "grades-teeth-4"
+      ],
+      "items": [
+        {
+          "id": "grades-pendant-0",
+          "label": "Pendant: crude",
+          "image": "../../../docs/clips/a24-charms/grades-pendant-0.png"
+        },
+        {
+          "id": "grades-pendant-1",
+          "label": "Pendant: plain",
+          "image": "../../../docs/clips/a24-charms/grades-pendant-1.png"
+        },
+        {
+          "id": "grades-pendant-2",
+          "label": "Pendant: fine",
+          "image": "../../../docs/clips/a24-charms/grades-pendant-2.png"
+        },
+        {
+          "id": "grades-pendant-3",
+          "label": "Pendant: ornate",
+          "image": "../../../docs/clips/a24-charms/grades-pendant-3.png"
+        },
+        {
+          "id": "grades-pendant-4",
+          "label": "Pendant: legendary",
+          "image": "../../../docs/clips/a24-charms/grades-pendant-4.png"
+        },
+        {
+          "id": "grades-sun-0",
+          "label": "Sun disc: crude",
+          "image": "../../../docs/clips/a24-charms/grades-sun-0.png"
+        },
+        {
+          "id": "grades-sun-1",
+          "label": "Sun disc: plain",
+          "image": "../../../docs/clips/a24-charms/grades-sun-1.png"
+        },
+        {
+          "id": "grades-sun-2",
+          "label": "Sun disc: fine",
+          "image": "../../../docs/clips/a24-charms/grades-sun-2.png"
+        },
+        {
+          "id": "grades-sun-3",
+          "label": "Sun disc: ornate",
+          "image": "../../../docs/clips/a24-charms/grades-sun-3.png"
+        },
+        {
+          "id": "grades-sun-4",
+          "label": "Sun disc: legendary",
+          "image": "../../../docs/clips/a24-charms/grades-sun-4.png"
+        },
+        {
+          "id": "grades-teeth-0",
+          "label": "Tooth necklace: crude",
+          "image": "../../../docs/clips/a24-charms/grades-teeth-0.png"
+        },
+        {
+          "id": "grades-teeth-1",
+          "label": "Tooth necklace: plain",
+          "image": "../../../docs/clips/a24-charms/grades-teeth-1.png"
+        },
+        {
+          "id": "grades-teeth-2",
+          "label": "Tooth necklace: fine",
+          "image": "../../../docs/clips/a24-charms/grades-teeth-2.png"
+        },
+        {
+          "id": "grades-teeth-3",
+          "label": "Tooth necklace: ornate",
+          "image": "../../../docs/clips/a24-charms/grades-teeth-3.png"
+        },
+        {
+          "id": "grades-teeth-4",
+          "label": "Tooth necklace: legendary",
+          "image": "../../../docs/clips/a24-charms/grades-teeth-4.png"
+        },
+        {
+          "id": "grades-key-0",
+          "label": "Key: crude",
+          "image": "../../../docs/clips/a24-charms/grades-key-0.png"
+        },
+        {
+          "id": "grades-key-1",
+          "label": "Key: plain",
+          "image": "../../../docs/clips/a24-charms/grades-key-1.png"
+        },
+        {
+          "id": "grades-key-2",
+          "label": "Key: fine",
+          "image": "../../../docs/clips/a24-charms/grades-key-2.png"
+        },
+        {
+          "id": "grades-key-3",
+          "label": "Key: ornate",
+          "image": "../../../docs/clips/a24-charms/grades-key-3.png"
+        },
+        {
+          "id": "grades-key-4",
+          "label": "Key: legendary",
+          "image": "../../../docs/clips/a24-charms/grades-key-4.png"
+        },
+        {
+          "id": "grades-hoops-0",
+          "label": "Hoop earrings: crude",
+          "image": "../../../docs/clips/a24-charms/grades-hoops-0.png"
+        },
+        {
+          "id": "grades-hoops-1",
+          "label": "Hoop earrings: plain",
+          "image": "../../../docs/clips/a24-charms/grades-hoops-1.png"
+        },
+        {
+          "id": "grades-hoops-2",
+          "label": "Hoop earrings: fine",
+          "image": "../../../docs/clips/a24-charms/grades-hoops-2.png"
+        },
+        {
+          "id": "grades-hoops-3",
+          "label": "Hoop earrings: ornate",
+          "image": "../../../docs/clips/a24-charms/grades-hoops-3.png"
+        },
+        {
+          "id": "grades-hoops-4",
+          "label": "Hoop earrings: legendary",
+          "image": "../../../docs/clips/a24-charms/grades-hoops-4.png"
+        },
+        {
+          "id": "grades-armcuff-0",
+          "label": "Wide cuff: crude",
+          "image": "../../../docs/clips/a24-charms/grades-armcuff-0.png"
+        },
+        {
+          "id": "grades-armcuff-1",
+          "label": "Wide cuff: plain",
+          "image": "../../../docs/clips/a24-charms/grades-armcuff-1.png"
+        },
+        {
+          "id": "grades-armcuff-2",
+          "label": "Wide cuff: fine",
+          "image": "../../../docs/clips/a24-charms/grades-armcuff-2.png"
+        },
+        {
+          "id": "grades-armcuff-3",
+          "label": "Wide cuff: ornate",
+          "image": "../../../docs/clips/a24-charms/grades-armcuff-3.png"
+        },
+        {
+          "id": "grades-armcuff-4",
+          "label": "Wide cuff: legendary",
+          "image": "../../../docs/clips/a24-charms/grades-armcuff-4.png"
+        },
+        {
+          "id": "grades-pouch-0",
+          "label": "Coin pouch: crude",
+          "image": "../../../docs/clips/a24-charms/grades-pouch-0.png"
+        },
+        {
+          "id": "grades-pouch-1",
+          "label": "Coin pouch: plain",
+          "image": "../../../docs/clips/a24-charms/grades-pouch-1.png"
+        },
+        {
+          "id": "grades-pouch-2",
+          "label": "Coin pouch: fine",
+          "image": "../../../docs/clips/a24-charms/grades-pouch-2.png"
+        },
+        {
+          "id": "grades-pouch-3",
+          "label": "Coin pouch: ornate",
+          "image": "../../../docs/clips/a24-charms/grades-pouch-3.png"
+        },
+        {
+          "id": "grades-pouch-4",
+          "label": "Coin pouch: legendary",
+          "image": "../../../docs/clips/a24-charms/grades-pouch-4.png"
+        },
+        {
+          "id": "grades-lantern-0",
+          "label": "Belt lantern: crude",
+          "image": "../../../docs/clips/a24-charms/grades-lantern-0.png"
+        },
+        {
+          "id": "grades-lantern-1",
+          "label": "Belt lantern: plain",
+          "image": "../../../docs/clips/a24-charms/grades-lantern-1.png"
+        },
+        {
+          "id": "grades-lantern-2",
+          "label": "Belt lantern: fine",
+          "image": "../../../docs/clips/a24-charms/grades-lantern-2.png"
+        },
+        {
+          "id": "grades-lantern-3",
+          "label": "Belt lantern: ornate",
+          "image": "../../../docs/clips/a24-charms/grades-lantern-3.png"
+        },
+        {
+          "id": "grades-lantern-4",
+          "label": "Belt lantern: legendary",
+          "image": "../../../docs/clips/a24-charms/grades-lantern-4.png"
+        }
+      ]
+    },
+    {
+      "id": "mats",
+      "kind": "board",
+      "rarity": "uncommon",
+      "title": "Materials and gems",
+      "text": "One medallion in 8 materials; one pendant in 8 gems.",
+      "why": "Each gem colour has its own cut (round ruby, oval sapphire, square emerald...), so the shape tells it too.",
+      "pick": [
+        "mats-bone",
+        "gems-amethyst"
+      ],
+      "items": [
+        {
+          "id": "mats-wood",
+          "label": "Medallion: wood",
+          "image": "../../../docs/clips/a24-charms/mats-wood.png"
+        },
+        {
+          "id": "mats-bone",
+          "label": "Medallion: bone",
+          "image": "../../../docs/clips/a24-charms/mats-bone.png"
+        },
+        {
+          "id": "mats-bronze",
+          "label": "Medallion: bronze",
+          "image": "../../../docs/clips/a24-charms/mats-bronze.png"
+        },
+        {
+          "id": "mats-iron",
+          "label": "Medallion: iron",
+          "image": "../../../docs/clips/a24-charms/mats-iron.png"
+        },
+        {
+          "id": "mats-silver",
+          "label": "Medallion: silver",
+          "image": "../../../docs/clips/a24-charms/mats-silver.png"
+        },
+        {
+          "id": "mats-gold",
+          "label": "Medallion: gold",
+          "image": "../../../docs/clips/a24-charms/mats-gold.png"
+        },
+        {
+          "id": "mats-crystal",
+          "label": "Medallion: crystal",
+          "image": "../../../docs/clips/a24-charms/mats-crystal.png"
+        },
+        {
+          "id": "mats-obsidian",
+          "label": "Medallion: obsidian",
+          "image": "../../../docs/clips/a24-charms/mats-obsidian.png"
+        },
+        {
+          "id": "gems-ruby",
+          "label": "Pendant: ruby",
+          "image": "../../../docs/clips/a24-charms/gems-ruby.png"
+        },
+        {
+          "id": "gems-sapphire",
+          "label": "Pendant: sapphire",
+          "image": "../../../docs/clips/a24-charms/gems-sapphire.png"
+        },
+        {
+          "id": "gems-emerald",
+          "label": "Pendant: emerald",
+          "image": "../../../docs/clips/a24-charms/gems-emerald.png"
+        },
+        {
+          "id": "gems-amethyst",
+          "label": "Pendant: amethyst",
+          "image": "../../../docs/clips/a24-charms/gems-amethyst.png"
+        },
+        {
+          "id": "gems-aqua",
+          "label": "Pendant: aquamarine",
+          "image": "../../../docs/clips/a24-charms/gems-aqua.png"
+        },
+        {
+          "id": "gems-amber",
+          "label": "Pendant: amber",
+          "image": "../../../docs/clips/a24-charms/gems-amber.png"
+        },
+        {
+          "id": "gems-pearl",
+          "label": "Pendant: pearl",
+          "image": "../../../docs/clips/a24-charms/gems-pearl.png"
+        },
+        {
+          "id": "gems-jet",
+          "label": "Pendant: jet",
+          "image": "../../../docs/clips/a24-charms/gems-jet.png"
+        }
+      ]
+    },
+    {
+      "id": "wear",
+      "kind": "board",
+      "rarity": "uncommon",
+      "title": "Wear",
+      "text": "New, worn, chipped, broken.",
+      "why": "Wear changes the shape too: bites out of the edge, a wedge missing.",
+      "pick": [
+        "conds-medallion-broken"
+      ],
+      "items": [
+        {
+          "id": "conds-medallion-new",
+          "label": "Medallion: new",
+          "image": "../../../docs/clips/a24-charms/conds-medallion-new.png"
+        },
+        {
+          "id": "conds-skull-new",
+          "label": "Skull charm: new",
+          "image": "../../../docs/clips/a24-charms/conds-skull-new.png"
+        },
+        {
+          "id": "conds-medallion-worn",
+          "label": "Medallion: worn",
+          "image": "../../../docs/clips/a24-charms/conds-medallion-worn.png"
+        },
+        {
+          "id": "conds-skull-worn",
+          "label": "Skull charm: worn",
+          "image": "../../../docs/clips/a24-charms/conds-skull-worn.png"
+        },
+        {
+          "id": "conds-medallion-chipped",
+          "label": "Medallion: chipped",
+          "image": "../../../docs/clips/a24-charms/conds-medallion-chipped.png"
+        },
+        {
+          "id": "conds-skull-chipped",
+          "label": "Skull charm: chipped",
+          "image": "../../../docs/clips/a24-charms/conds-skull-chipped.png"
+        },
+        {
+          "id": "conds-medallion-broken",
+          "label": "Medallion: broken",
+          "image": "../../../docs/clips/a24-charms/conds-medallion-broken.png"
+        },
+        {
+          "id": "conds-skull-broken",
+          "label": "Skull charm: broken",
+          "image": "../../../docs/clips/a24-charms/conds-skull-broken.png"
+        }
+      ]
+    },
+    {
+      "id": "touch",
+      "kind": "board",
+      "rarity": "uncommon",
+      "title": "School touches",
+      "text": "A pendant with each school on it.",
+      "why": "Effects, never a recolour: a soft glow behind, and the school's own marks (drips, flames, sparks).",
+      "pick": [
+        "touches-fire",
+        "touches-water",
+        "touches-dark"
+      ],
+      "items": [
+        {
+          "id": "touches-radiant",
+          "label": "Radiant touch",
+          "image": "../../../docs/clips/a24-charms/touches-radiant.png"
+        },
+        {
+          "id": "touches-dark",
+          "label": "Dark touch",
+          "image": "../../../docs/clips/a24-charms/touches-dark.png"
+        },
+        {
+          "id": "touches-occult",
+          "label": "Occult touch",
+          "image": "../../../docs/clips/a24-charms/touches-occult.png"
+        },
+        {
+          "id": "touches-spirit",
+          "label": "Spirit touch",
+          "image": "../../../docs/clips/a24-charms/touches-spirit.png"
+        },
+        {
+          "id": "touches-fire",
+          "label": "Fire touch",
+          "image": "../../../docs/clips/a24-charms/touches-fire.png"
+        },
+        {
+          "id": "touches-water",
+          "label": "Water touch",
+          "image": "../../../docs/clips/a24-charms/touches-water.png"
+        },
+        {
+          "id": "touches-frost",
+          "label": "Frost touch",
+          "image": "../../../docs/clips/a24-charms/touches-frost.png"
+        },
+        {
+          "id": "touches-shock",
+          "label": "Shock touch",
+          "image": "../../../docs/clips/a24-charms/touches-shock.png"
+        },
+        {
+          "id": "touches-earth",
+          "label": "Earth touch",
+          "image": "../../../docs/clips/a24-charms/touches-earth.png"
+        },
+        {
+          "id": "touches-air",
+          "label": "Air touch",
+          "image": "../../../docs/clips/a24-charms/touches-air.png"
+        },
+        {
+          "id": "touches-illusion",
+          "label": "Illusion touch",
+          "image": "../../../docs/clips/a24-charms/touches-illusion.png"
+        },
+        {
+          "id": "touches-mind",
+          "label": "Mind touch",
+          "image": "../../../docs/clips/a24-charms/touches-mind.png"
+        },
+        {
+          "id": "touches-alchemy",
+          "label": "Alchemy touch",
+          "image": "../../../docs/clips/a24-charms/touches-alchemy.png"
+        },
+        {
+          "id": "touches-song",
+          "label": "Song touch",
+          "image": "../../../docs/clips/a24-charms/touches-song.png"
+        }
+      ]
+    },
+    {
+      "id": "kits",
+      "kind": "board",
+      "rarity": "uncommon",
+      "title": "Worn together",
+      "text": "Eight plain folk with a few charms each.",
+      "why": "How a mix looks on different builds, skins and hair.",
+      "pick": [
+        "kits-cleric",
+        "kits-mayor"
+      ],
+      "items": [
+        {
+          "id": "kits-cleric",
+          "label": "A village priest",
+          "image": "../../../docs/clips/a24-charms/kits-cleric.png"
+        },
+        {
+          "id": "kits-witch",
+          "label": "A hedge witch",
+          "image": "../../../docs/clips/a24-charms/kits-witch.png"
+        },
+        {
+          "id": "kits-shaman",
+          "label": "A spirit talker",
+          "image": "../../../docs/clips/a24-charms/kits-shaman.png"
+        },
+        {
+          "id": "kits-noble",
+          "label": "A minor noble",
+          "image": "../../../docs/clips/a24-charms/kits-noble.png"
+        },
+        {
+          "id": "kits-sailor",
+          "label": "A sailor ashore",
+          "image": "../../../docs/clips/a24-charms/kits-sailor.png"
+        },
+        {
+          "id": "kits-brute",
+          "label": "A pit fighter",
+          "image": "../../../docs/clips/a24-charms/kits-brute.png"
+        },
+        {
+          "id": "kits-gambler",
+          "label": "A lucky gambler",
+          "image": "../../../docs/clips/a24-charms/kits-gambler.png"
+        },
+        {
+          "id": "kits-mayor",
+          "label": "A town mayor",
+          "image": "../../../docs/clips/a24-charms/kits-mayor.png"
+        }
+      ]
+    }
+  ]
+}
