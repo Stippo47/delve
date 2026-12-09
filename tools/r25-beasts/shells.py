@@ -75,11 +75,13 @@ def scarab(name="scarab", shell="#2E9C82", shell2="#2C6C9A", leg="#2A3A3E"):
     S.group("body")
     S.add_def(f'<linearGradient id="scBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{shell2}" stop-opacity="0.75"/>'
               f'<stop offset="0.6" stop-color="{shell2}" stop-opacity="0"/></linearGradient>')
-    shellp = blob(sym([(100, 34), (78, 36), (61, 50), (55, 76), (57, 102), (67, 120), (100, 123)]), 0.95)
-    grooves = "".join(strokes(f"M {100 + sd * dx} 50 Q {100 + sd * (dx + 6)} 80 {100 + sd * dx} 112", shade(shell, 0.7), 2.2, 0.4) for sd in (-1, 1) for dx in (13, 26))
+    # (p25-foes polish: the wing cases were a squarish box, flat across the back; now one rounded egg, broadest just
+    # behind the middle, its back end a full curve, like today's rounder scarab)
+    shellp = blob(sym([(100, 29), (85, 30.5), (70.5, 37.5), (59.5, 50), (53.5, 66), (52.5, 83), (55.5, 100), (63.5, 114), (80, 123), (100, 125)]), 0.95)
+    grooves = "".join(strokes(f"M {100 + sd * dx} {44 + dx * 0.3} Q {100 + sd * (dx + 7)} 80 {100 + sd * dx} {114 - dx * 0.25}", shade(shell, 0.7), 2.2, 0.4) for sd in (-1, 1) for dx in (13, 26))
     S.shape(shellp, shell, shadow=0,
-            decor=f'<rect x="40" y="28" width="120" height="96" fill="url(#scBlue)"/>' + grooves + strokes("M 100 40 L 100 122", shade(shell, 0.55), 3, 0.75))
-    S.shape(blob(sym([(100, 108), (78, 110), (64, 120), (64, 134), (78, 144), (100, 147)]), 0.9), shell, shadow=4, sop=0.3)
+            decor=f'<rect x="40" y="28" width="120" height="96" fill="url(#scBlue)"/>' + grooves + strokes("M 100 34 L 100 122", shade(shell, 0.55), 3, 0.75))
+    S.shape(blob(sym([(100, 109), (80, 110), (66, 117), (61, 128), (66, 139), (80, 145.5), (100, 147.5)]), 0.9), shell, shadow=4, sop=0.3)
     head = blob(sym([(100, 141), (87, 142), (80, 149), (81, 159), (88, 166), (100, 168)]), 0.95)
     S.shape(head, "#2A5C64", shadow=3, sop=0.3)
     for k in ("s10", "s11"):   # today's mandibles
@@ -100,7 +102,7 @@ def centipede(name="centipede", n=6, gap=18.0):
                "pair of thin legs that sweep out and back; the head is a rounded shield with two curved fangs and two long "
                "antennae; the tail end carries two long trailing legs. Parts, drawn back to front: #tail, #seg-%d..#seg-1 "
                "(the repeatable middle piece; pivot at its front joint), #head. " % n + LAYOUT)
-    y_head = 160
+    y_head = 152
     ys = [y_head - 22 - i * gap for i in range(n)]          # each middle segment's centre
     def legs(cy, w):
         out = ""
@@ -110,25 +112,30 @@ def centipede(name="centipede", n=6, gap=18.0):
         return out
     def plate(cy, w, h):
         return ell(100, cy, w, h)
-    ty = ys[-1] - gap
-    S.group("tail", (100, ty + 8), "the tail end: a small plate and two long trailing legs, straight back")
+    # (p25-foes polish: both ends carried a pair of long feelers the same colour, so it read either way round.) Now the
+    # head end is unmistakable: a broad head shield in a brighter rust, wider than any segment, two big dark fangs, and
+    # long amber antennae that sweep out wide and curve forward; the tail end tapers to a small plate whose two trailing
+    # legs are short, thin, the body's dark colour and held close together straight back.
+    ty = ys[-1] - gap * 0.85
+    S.group("tail", (100, ty + 8), "the tail end: a small tapered plate and two short trailing legs held close, straight back")
     for sd in (-1, 1):
-        S.shape(taper(side(sd)([(94, ty), (88, ty - 16), (86, ty - 34)]), 2.6, 1.5), c["leg"], shadow=0)
-    S.shape(plate(ty, 13, 9), c["plate"], shadow=2, sop=0.2, decor=f'<path d="M 80 {ty - 2} Q 100 {ty - 10} 120 {ty - 2} L 120 {ty - 20} L 80 {ty - 20} Z" fill="{c["edge"]}" opacity="0.6"/>')
+        S.shape(taper(side(sd)([(96, ty - 2), (94.5, ty - 12), (94, ty - 21)]), 2.0, 1.2), c["edge"], shadow=0)
+    tail = blob(sym([(100, ty - 9), (93, ty - 7), (88.5, ty), (90, ty + 7), (100, ty + 10)]), 0.9)
+    S.shape(tail, c["plate"], shadow=2, sop=0.2, decor=f'<path d="M 80 {ty - 1} Q 100 {ty - 8} 120 {ty - 1} L 120 {ty - 20} L 80 {ty - 20} Z" fill="{c["edge"]}" opacity="0.6"/>')
     for i in range(n - 1, -1, -1):
         cy = ys[i]
-        w = 19 - i * 0.6
+        w = 18
         S.group(f"seg-{i + 1}", (100, cy + gap / 2), "middle segment (all the same piece): its plate and one pair of legs")
         S.shape(legs(cy, w), c["leg"], shadow=0)
         S.shape(plate(cy, w, 11.5), c["plate"], shadow=2, sop=0.22,
                 decor=f'<path d="M {100 - w - 2} {cy - 3} Q 100 {cy - 12} {100 + w + 2} {cy - 3} L {100 + w + 2} {cy - 16} L {100 - w - 2} {cy - 16} Z" fill="{c["edge"]}" opacity="0.6"/>')
     S.group("head", (100, y_head - 8), "the head: shield, fangs, antennae")
-    for sd in (-1, 1):   # antennae: out in a V from under the head
-        S.shape(taper(side(sd)([(92, y_head + 8), (82, y_head + 26), (70, y_head + 42)]), 1.9, 1.2), c["leg"], shadow=0)
-    S.shape(blob(sym([(100, y_head - 13), (84, y_head - 11), (76, y_head - 3), (77, y_head + 7), (85, y_head + 14), (100, y_head + 16)]), 0.95),
+    for sd in (-1, 1):   # antennae: long and thin, forward from the head's front corners, opening in a narrow V
+        S.shape(taper(side(sd)([(89, y_head + 9), (81, y_head + 21), (75, y_head + 35), (71.5, y_head + 48), (70.5, y_head + 54)]), 2.2, 1.0), c["leg"], shadow=0)
+    S.shape(blob(sym([(100, y_head - 14), (83, y_head - 12), (74.5, y_head - 3), (75.5, y_head + 8), (84, y_head + 15.5), (100, y_head + 17.5)]), 0.95),
             c["head"], shadow=3, sop=0.25)
-    for sd in (-1, 1):   # the fangs: two dark hooks over the front of the head, curving in
-        S.shape(taper(side(sd)([(86, y_head + 6), (85, y_head + 17), (91, y_head + 25), (96, y_head + 26)]), 4.2, 1.6), c["fang"], shadow=2, sop=0.25)
+    for sd in (-1, 1):   # the fangs: two big dark hooks out over the front of the head, curving in
+        S.shape(taper(side(sd)([(85, y_head + 6), (83, y_head + 18), (88, y_head + 27), (96, y_head + 29)]), 4.6, 1.6), c["fang"], shadow=2, sop=0.25)
     return save(name, S)
 
 

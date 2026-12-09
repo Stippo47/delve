@@ -1,0 +1,13 @@
+[
+ {
+  "out": "docs/clips/p25-foes/work/v3-centipede.png",
+  "fn": "big",
+  "spec": {
+   "url": "art/r25/r25-beasts/centipede.svg",
+   "sizeU": 120,
+   "title": "Giant centipede",
+   "sub": "new: head, one repeatable middle piece, tail end",
+   "px": 900
+  }
+ }
+]
