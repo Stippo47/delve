@@ -10,6 +10,7 @@ import { drawTouch } from './fx-touch.js';
 import { SCHOOLS } from './gear-casters.js';
 import { FAMILIES as RANGED } from './gear-ranged.js';
 import { SKINS, HAIR_COLOURS, HAIR_MORE } from './folk.js';
+import { HOLDS, ATKS, HOLD, ATK, setHold, setAtk } from './hold.js'; // (round 26, lane hold26: the Hold and Attack pickers)
 
 const FOLK_U = 22 * 220 / 54;            // a villager's size: room units per 220 box (vr 22, headR 54)
 const GAME_PX = 414 / 494 * 0.8;          // CSS px per room unit on an iPhone 11 at the game's default zoom (render.js)
@@ -19,6 +20,7 @@ const $ = (s) => document.querySelector(s);
 const view = $('#view'), ctx = view.getContext('2d');
 const FILM = /[?&]film\b/.test(location.search); // (tools/dress25/shots.mjs: frames stepped by the tool, a steady clock for films)
 let filmT = 0;
+const BIGK = +((location.search.match(/[?&]big=([\d.]+)/) || [])[1] || 0.86); // (round 26, lane hold26: ?big=0.66, the big figure smaller in its box, so a spear's thrust stays in it in films)
 
 // ---------------------------------------------------------------- state
 const TABS = [['person', 'Person'], ['head', 'Head'], ['back', 'Back'], ['body', 'Body'], ['main', 'Main'], ['off', 'Off'], ['charms', 'Charms'], ['magic', 'Magic']];
@@ -57,6 +59,7 @@ function styleOf(o) {
   if (m.kind === 'caster') anim = 'cast';
   if (m.kind === 'ranged') { const k = RANGED[m.family].kind; if (k === 'bow' || k === 'slingshot') { anim = 'draw'; st.bow = true; } else if (k === 'xbow' || k === 'pipe') anim = 'shoot'; else anim = 'throw'; }
   if (off.kind === 'shield') st.off = 'shield';
+  if (O.isTwo(m) && m.kind !== 'ranged') st.twoHand = true; // (round 26, lane hold26: both fists on one weapon: held further out straight ahead, ?hold=c|d)
   if ((m.kind === 'dagger' && m.pair) || (armed(m) && armed(off) && off.kind !== 'caster')) st.dual = true;
   return { anim, style: st };
 }
@@ -145,8 +148,9 @@ function frame(now) {
   const on = shown ? fxTargets(shown.anchors) : [];
   if (shown && shown.big) {
     ctx.save(); ctx.beginPath(); ctx.rect(bx * dpr, by * dpr, bigBox * dpr, bigBox * dpr); ctx.clip();
-    drawFigure(shown.big, bx + bigBox / 2, by + bigBox / 2, faceA, bigBox * 0.86, pose, T, on, 3);
+    drawFigure(shown.big, bx + bigBox / 2, by + bigBox / 2, faceA, bigBox * BIGK, pose, T, on, 3);
     ctx.restore();
+    if (HOLD.on || ATK.on || FILM) { ctx.fillStyle = UI.dark ? '#EDE6D8' : '#2B2230'; ctx.font = `700 ${11 * dpr}px system-ui, sans-serif`; ctx.fillText(`Hold: ${HOLD.name}`, (bx + 8) * dpr, (by + bigBox - 22) * dpr); ctx.fillText(`Attack: ${ATK.name}`, (bx + 8) * dpr, (by + bigBox - 8) * dpr); } // (round 26, lane hold26)
   }
   // game size: the four facings on the light and the dark floor (iPhone 11 size, 1:1)
   label('game size', gridX + 2, 11);
@@ -272,6 +276,20 @@ $('#share').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(url); toast('Link copied'); } catch (e) { toast(url); }
 });
 for (const b of document.querySelectorAll('#bar [data-pose]')) b.addEventListener('click', () => { UI.pose = b.dataset.pose; unit.anim = null; attackT = 1; for (const x of document.querySelectorAll('#bar [data-pose]')) x.classList.toggle('on', x === b); });
+// (round 26, lane hold26: Hold and Attack, js/hold.js's switches, the same ?hold= / ?atk= the game reads; kept in the address)
+function renderHoldBar() {
+  const row = (lab, list, cur, f) => `<span class="lab2">${lab}</span>` + Object.entries(list).map(([k, v]) => `<button data-${f}="${k}" class="${cur === k ? 'on' : ''}" title="${esc(v.note)}">${esc(v.name)}</button>`).join('');
+  $('#bar2').innerHTML = `<div>${row('Hold', HOLDS, HOLD.key, 'hold')}</div><div>${row('Attack', ATKS, ATK.key, 'atk')}</div>`;
+}
+function holdUrl() {
+  const q = new URLSearchParams(location.search); if (HOLD.on) q.set('hold', HOLD.key); else q.delete('hold'); if (ATK.on) q.set('atk', ATK.key); else q.delete('atk');
+  const s = q.toString().replace(/=(&|$)/g, '$1'); history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + location.hash);
+}
+$('#bar2').addEventListener('click', (ev) => {
+  const b = ev.target.closest('button'); if (!b) return;
+  if (b.dataset.hold) setHold(b.dataset.hold); if (b.dataset.atk) { setAtk(b.dataset.atk); if (UI.pose !== 'attack') document.querySelector('#bar [data-pose="attack"]').click(); }
+  holdUrl(); renderHoldBar(); toast((b.dataset.hold ? HOLD : ATK).note);
+});
 $('#turn').addEventListener('click', () => { UI.turning = !UI.turning; $('#turn').classList.toggle('on', UI.turning); });
 $('#face').addEventListener('click', () => { UI.turning = false; $('#turn').classList.remove('on'); faceI = (faceI + 1) % 4; });
 $('#floor').addEventListener('click', () => { UI.dark = !UI.dark; $('#floor').classList.toggle('on', UI.dark); });
@@ -283,6 +301,7 @@ window.addEventListener('hashchange', () => { try { const o = O.parseOutfitCode(
 // ---------------------------------------------------------------- start
 layout();
 apply(outfit);
+renderHoldBar(); // (round 26, lane hold26)
 renderTabs(); renderPanel();
 if (!FILM) requestAnimationFrame(frame);
 // for the checking tools (tools/dress25/shots.mjs): set an outfit, roll, read the state
@@ -294,4 +313,6 @@ window.dresser = {
   face: (i) => { UI.turning = false; $('#turn').classList.remove('on'); faceI = i; faceA = FACES[i]; },
   cached: () => cache.size, timing: () => ({ buildMs, readyMs }),
   step: (dt) => { filmT += dt * 1000; frame(filmT); }, // (film mode: one frame, dt seconds on)
+  hold: (k) => { setHold(k); renderHoldBar(); return HOLD.key; }, atk: (k) => { setAtk(k); renderHoldBar(); return ATK.key; }, // (round 26, lane hold26)
+  restart: () => { unit.anim = null; attackT = 0.9; }, // (round 26, lane hold26: the next frame starts a blow, for films)
 };
