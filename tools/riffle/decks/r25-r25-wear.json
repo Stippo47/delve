@@ -1,0 +1,640 @@
+{
+ "title": "Round 25: worn gear redo",
+ "topic": "art",
+ "stack": "r25-art",
+ "cards": [
+  {
+   "id": "report",
+   "kind": "report",
+   "rarity": "epic",
+   "title": "Worn gear, done again",
+   "text": "Hats, back, body and hair redone: fewer pieces, built to the heroes' sizes, matte, drawn by the game.",
+   "why": "You stopped before these decks, so I took every note from the others as a note on these. Round 24 had 44 hats, 73 back pieces, 27 body kinds; most were fussy, too small on the head, or shiny. Now 24 hat steps, 14 back, 8 body, 23 hair and face pieces.",
+   "details": "Helms are as big as the Warhelm's; horns grow from under the rim. No light strips, no glints, no baked effects, no school touches. Bands and trims are painted on the piece. Sleeves and cuffs are gone: the heroes have none. Old folk looks draw exactly as before.",
+   "images": [
+    "../../../docs/clips/r25-wear/compare/hats.png",
+    "../../../docs/clips/r25-wear/compare/back.png",
+    "../../../docs/clips/r25-wear/compare/body.png"
+   ],
+   "parts": [
+    {
+     "id": "cmp-hats",
+     "title": "Headwear before/after",
+     "text": "Round 24 left of each pair, round 25 right.",
+     "images": [
+      "../../../docs/clips/r25-wear/compare/hats.png"
+     ]
+    },
+    {
+     "id": "cmp-back",
+     "title": "Back before/after",
+     "text": "Round 24 left of each pair, round 25 right.",
+     "images": [
+      "../../../docs/clips/r25-wear/compare/back.png"
+     ]
+    },
+    {
+     "id": "cmp-body",
+     "title": "Body before/after",
+     "text": "Round 24 left of each pair, round 25 right.",
+     "images": [
+      "../../../docs/clips/r25-wear/compare/body.png"
+     ]
+    },
+    {
+     "id": "rooms",
+     "title": "In a room",
+     "text": "New pieces at game size with heroes.",
+     "images": [
+      "../../../docs/clips/r25-wear/rooms/hats.png",
+      "../../../docs/clips/r25-wear/rooms/back.png",
+      "../../../docs/clips/r25-wear/rooms/body.png",
+      "../../../docs/clips/r25-wear/rooms/hair.png"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hats-soft",
+   "kind": "board",
+   "rarity": "rare",
+   "title": "Hats and hoods",
+   "text": "Straw, felt, pointed and wizard hats, hoods, bandana, leather cap.",
+   "why": "Brims on the Haymaker's frame, the hood on the Archer's (snug, open under the chin). Each picture: the base person and one other, game size, and beside heroes.",
+   "pick": [
+    "strawhat-1",
+    "felthat-1",
+    "wizard-1",
+    "hood-2",
+    "bandana-0"
+   ],
+   "items": [
+    {
+     "id": "strawhat-0",
+     "label": "Frayed straw hat",
+     "image": "../../../docs/clips/r25-wear/hats/strawhat-0.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/hats/strawhat-0.png",
+     "text": "Straw hat, step 1 of 2."
+    },
+    {
+     "id": "strawhat-1",
+     "label": "Straw hat",
+     "image": "../../../docs/clips/r25-wear/hats/strawhat-1.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/hats/strawhat-1.png",
+     "text": "Straw hat, step 2 of 2."
+    },
+    {
+     "id": "felthat-0",
+     "label": "Floppy hat",
+     "image": "../../../docs/clips/r25-wear/hats/felthat-0.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/hats/felthat-0.png",
+     "text": "Felt hat, step 1 of 2."
+    },
+    {
+     "id": "felthat-1",
+     "label": "Felt hat",
+     "image": "../../../docs/clips/r25-wear/hats/felthat-1.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/hats/felthat-1.png",
+     "text": "Felt hat, step 2 of 2."
+    },
+    {
+     "id": "wizard-0",
+     "label": "Pointed hat",
+     "image": "../../../docs/clips/r25-wear/hats/wizard-0.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/hats/wizard-0.png",
+     "text": "Pointed hat, step 1 of 2."
+    },
+    {
+     "id": "wizard-1",
+     "label": "Wizard hat",
+     "image": "../../../docs/clips/r25-wear/hats/wizard-1.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/hats/wizard-1.png",
+     "text": "Pointed hat, step 2 of 2."
+    },
+    {
+     "id": "hood-0",
+     "label": "Sack hood",
+     "image": "../../../docs/clips/r25-wear/hats/hood-0.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/hats/hood-0.png",
+     "text": "Hood, step 1 of 3."
+    },
+    {
+     "id": "hood-1",
+     "label": "Hood",
+     "image": "../../../docs/clips/r25-wear/hats/hood-1.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/hats/hood-1.png",
+     "text": "Hood, step 2 of 3."
+    },
+    {
+     "id": "hood-2",
+     "label": "Trimmed hood",
+     "image": "../../../docs/clips/r25-wear/hats/hood-2.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/hats/hood-2.png",
+     "text": "Hood, step 3 of 3."
+    },
+    {
+     "id": "bandana-0",
+     "label": "Bandana",
+     "image": "../../../docs/clips/r25-wear/hats/bandana-0.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/hats/bandana-0.png",
+     "text": "Bandana, step 1 of 1."
+    },
+    {
+     "id": "leathercap-0",
+     "label": "Skull cap",
+     "image": "../../../docs/clips/r25-wear/hats/leathercap-0.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/hats/leathercap-0.png",
+     "text": "Leather cap, step 1 of 2."
+    },
+    {
+     "id": "leathercap-1",
+     "label": "Ear-flap cap",
+     "image": "../../../docs/clips/r25-wear/hats/leathercap-1.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/hats/leathercap-1.png",
+     "text": "Leather cap, step 2 of 2."
+    }
+   ]
+  },
+  {
+   "id": "hats-hard",
+   "kind": "board",
+   "rarity": "rare",
+   "title": "Helms and crowns",
+   "text": "Kettle hat, nasal helm, horned helm, great helm, crown.",
+   "why": "Helms at the Warhelm's size: wider than the head, rim at the brow, split light and dark down the middle, no light strip. The crown is a ring the hair shows through, its points one shape with the band.",
+   "pick": [
+    "kettle-0",
+    "nasal-1",
+    "horned-1",
+    "greathelm-1",
+    "crown-1"
+   ],
+   "items": [
+    {
+     "id": "kettle-0",
+     "label": "Kettle hat",
+     "image": "../../../docs/clips/r25-wear/hats/kettle-0.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/hats/kettle-0.png",
+     "text": "Kettle hat, step 1 of 2."
+    },
+    {
+     "id": "kettle-1",
+     "label": "Wide kettle hat",
+     "image": "../../../docs/clips/r25-wear/hats/kettle-1.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/hats/kettle-1.png",
+     "text": "Kettle hat, step 2 of 2."
+    },
+    {
+     "id": "nasal-0",
+     "label": "Iron cap",
+     "image": "../../../docs/clips/r25-wear/hats/nasal-0.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/hats/nasal-0.png",
+     "text": "Nasal helm, step 1 of 3."
+    },
+    {
+     "id": "nasal-1",
+     "label": "Nasal helm",
+     "image": "../../../docs/clips/r25-wear/hats/nasal-1.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/hats/nasal-1.png",
+     "text": "Nasal helm, step 2 of 3."
+    },
+    {
+     "id": "nasal-2",
+     "label": "Banded nasal helm",
+     "image": "../../../docs/clips/r25-wear/hats/nasal-2.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/hats/nasal-2.png",
+     "text": "Nasal helm, step 3 of 3."
+    },
+    {
+     "id": "horned-0",
+     "label": "Nub-horned helm",
+     "image": "../../../docs/clips/r25-wear/hats/horned-0.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/hats/horned-0.png",
+     "text": "Horned helm, step 1 of 2."
+    },
+    {
+     "id": "horned-1",
+     "label": "Horned helm",
+     "image": "../../../docs/clips/r25-wear/hats/horned-1.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/hats/horned-1.png",
+     "text": "Horned helm, step 2 of 2."
+    },
+    {
+     "id": "greathelm-0",
+     "label": "Bucket helm",
+     "image": "../../../docs/clips/r25-wear/hats/greathelm-0.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/hats/greathelm-0.png",
+     "text": "Great helm, step 1 of 2."
+    },
+    {
+     "id": "greathelm-1",
+     "label": "Great helm",
+     "image": "../../../docs/clips/r25-wear/hats/greathelm-1.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/hats/greathelm-1.png",
+     "text": "Great helm, step 2 of 2."
+    },
+    {
+     "id": "crown-0",
+     "label": "Iron crown",
+     "image": "../../../docs/clips/r25-wear/hats/crown-0.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/hats/crown-0.png",
+     "text": "Crown, step 1 of 3."
+    },
+    {
+     "id": "crown-1",
+     "label": "Crown",
+     "image": "../../../docs/clips/r25-wear/hats/crown-1.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/hats/crown-1.png",
+     "text": "Crown, step 2 of 3."
+    },
+    {
+     "id": "crown-2",
+     "label": "Jewelled crown",
+     "image": "../../../docs/clips/r25-wear/hats/crown-2.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/hats/crown-2.png",
+     "text": "Crown, step 3 of 3."
+    }
+   ]
+  },
+  {
+   "id": "back",
+   "kind": "board",
+   "rarity": "rare",
+   "title": "Back slot",
+   "text": "Capes, hooded cloak, capelet, fur mantle, quiver, sword, shield, pack.",
+   "why": "Capes are the Old Guard's fan of panels with the head's shadow on them. Mantles sit on the shoulders. The quiver is the Archer's. No emblems, no burnt or torn edges.",
+   "pick": [
+    "cape-1",
+    "hooded-cloak-0",
+    "quiver-1",
+    "sword-back-0",
+    "shield-back-0"
+   ],
+   "items": [
+    {
+     "id": "cape-0",
+     "label": "Short cape",
+     "image": "../../../docs/clips/r25-wear/back/cape-0.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/back/cape-0.png",
+     "text": "Cape, step 1 of 3."
+    },
+    {
+     "id": "cape-1",
+     "label": "Cape",
+     "image": "../../../docs/clips/r25-wear/back/cape-1.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/back/cape-1.png",
+     "text": "Cape, step 2 of 3."
+    },
+    {
+     "id": "cape-2",
+     "label": "Trimmed cape",
+     "image": "../../../docs/clips/r25-wear/back/cape-2.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/back/cape-2.png",
+     "text": "Cape, step 3 of 3."
+    },
+    {
+     "id": "hooded-cloak-0",
+     "label": "Hooded cloak",
+     "image": "../../../docs/clips/r25-wear/back/hooded-cloak-0.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/back/hooded-cloak-0.png",
+     "text": "Hooded cloak, step 1 of 1."
+    },
+    {
+     "id": "capelet-0",
+     "label": "Capelet",
+     "image": "../../../docs/clips/r25-wear/back/capelet-0.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/back/capelet-0.png",
+     "text": "Capelet, step 1 of 2."
+    },
+    {
+     "id": "capelet-1",
+     "label": "Scalloped capelet",
+     "image": "../../../docs/clips/r25-wear/back/capelet-1.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/back/capelet-1.png",
+     "text": "Capelet, step 2 of 2."
+    },
+    {
+     "id": "fur-mantle-0",
+     "label": "Fur mantle",
+     "image": "../../../docs/clips/r25-wear/back/fur-mantle-0.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/back/fur-mantle-0.png",
+     "text": "Fur mantle, step 1 of 1."
+    },
+    {
+     "id": "quiver-0",
+     "label": "Quiver",
+     "image": "../../../docs/clips/r25-wear/back/quiver-0.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/back/quiver-0.png",
+     "text": "Quiver, step 1 of 2."
+    },
+    {
+     "id": "quiver-1",
+     "label": "Fine quiver",
+     "image": "../../../docs/clips/r25-wear/back/quiver-1.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/back/quiver-1.png",
+     "text": "Quiver, step 2 of 2."
+    },
+    {
+     "id": "sword-back-0",
+     "label": "Sword on the back",
+     "image": "../../../docs/clips/r25-wear/back/sword-back-0.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/back/sword-back-0.png",
+     "text": "Sword on the back, step 1 of 2."
+    },
+    {
+     "id": "sword-back-1",
+     "label": "Greatsword on the back",
+     "image": "../../../docs/clips/r25-wear/back/sword-back-1.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/back/sword-back-1.png",
+     "text": "Sword on the back, step 2 of 2."
+    },
+    {
+     "id": "shield-back-0",
+     "label": "Round shield on the back",
+     "image": "../../../docs/clips/r25-wear/back/shield-back-0.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/back/shield-back-0.png",
+     "text": "Shield on the back, step 1 of 1."
+    },
+    {
+     "id": "pack-0",
+     "label": "Rucksack",
+     "image": "../../../docs/clips/r25-wear/back/pack-0.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/back/pack-0.png",
+     "text": "Pack, step 1 of 2."
+    },
+    {
+     "id": "pack-1",
+     "label": "Pack and bedroll",
+     "image": "../../../docs/clips/r25-wear/back/pack-1.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/back/pack-1.png",
+     "text": "Pack, step 2 of 2."
+    }
+   ]
+  },
+  {
+   "id": "body",
+   "kind": "board",
+   "rarity": "rare",
+   "title": "Body slot",
+   "text": "Robe, padded coat, leather jerkin, mail, three steps of plate.",
+   "why": "From above a garment is the shoulders beside the head, so each step changes them: puffed, scalloped mail, the Paladin's round plates. No textures to squint at.",
+   "pick": [
+    "robe-1",
+    "padded-0",
+    "plate-1",
+    "plate-2"
+   ],
+   "items": [
+    {
+     "id": "robe-0",
+     "label": "Robe",
+     "image": "../../../docs/clips/r25-wear/body/robe-0.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/body/robe-0.png",
+     "text": "Robe, step 1 of 2."
+    },
+    {
+     "id": "robe-1",
+     "label": "Trimmed robe",
+     "image": "../../../docs/clips/r25-wear/body/robe-1.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/body/robe-1.png",
+     "text": "Robe, step 2 of 2."
+    },
+    {
+     "id": "padded-0",
+     "label": "Padded coat",
+     "image": "../../../docs/clips/r25-wear/body/padded-0.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/body/padded-0.png",
+     "text": "Padded coat, step 1 of 1."
+    },
+    {
+     "id": "leather-0",
+     "label": "Leather jerkin",
+     "image": "../../../docs/clips/r25-wear/body/leather-0.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/body/leather-0.png",
+     "text": "Leather, step 1 of 1."
+    },
+    {
+     "id": "mail-0",
+     "label": "Mail shirt",
+     "image": "../../../docs/clips/r25-wear/body/mail-0.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/body/mail-0.png",
+     "text": "Mail, step 1 of 1."
+    },
+    {
+     "id": "plate-0",
+     "label": "Crude plate",
+     "image": "../../../docs/clips/r25-wear/body/plate-0.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/body/plate-0.png",
+     "text": "Plate, step 1 of 3."
+    },
+    {
+     "id": "plate-1",
+     "label": "Knight plate",
+     "image": "../../../docs/clips/r25-wear/body/plate-1.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/body/plate-1.png",
+     "text": "Plate, step 2 of 3."
+    },
+    {
+     "id": "plate-2",
+     "label": "Fine plate",
+     "image": "../../../docs/clips/r25-wear/body/plate-2.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/body/plate-2.png",
+     "text": "Plate, step 3 of 3."
+    }
+   ]
+  },
+  {
+   "id": "hair",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Hair styles",
+   "text": "Round 24's new hair, the ones that read. Ten were cut.",
+   "why": "Cut: undercut, shaved sides, quiff, comb-over, half up, top bun, dreadlocks, cornrows, crown braid, two puffs (beads, lines on hair, or blobs inside the hair).",
+   "pick": [
+    "hair-wild",
+    "hair-vikingbraid",
+    "hair-twinbuns",
+    "hair-wrapped"
+   ],
+   "items": [
+    {
+     "id": "hair-spiky",
+     "label": "Spiky",
+     "image": "../../../docs/clips/r25-wear/hair/hair-spiky.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/hair/hair-spiky.png",
+     "text": "Hair style."
+    },
+    {
+     "id": "hair-wild",
+     "label": "Wild mane",
+     "image": "../../../docs/clips/r25-wear/hair/hair-wild.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/hair/hair-wild.png",
+     "text": "Hair style."
+    },
+    {
+     "id": "hair-receding",
+     "label": "Receding",
+     "image": "../../../docs/clips/r25-wear/hair/hair-receding.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/hair/hair-receding.png",
+     "text": "Hair style."
+    },
+    {
+     "id": "hair-tonsure",
+     "label": "Tonsure",
+     "image": "../../../docs/clips/r25-wear/hair/hair-tonsure.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/hair/hair-tonsure.png",
+     "text": "Hair style."
+    },
+    {
+     "id": "hair-mullet",
+     "label": "Mullet",
+     "image": "../../../docs/clips/r25-wear/hair/hair-mullet.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/hair/hair-mullet.png",
+     "text": "Hair style."
+    },
+    {
+     "id": "hair-fringe",
+     "label": "Long with fringe",
+     "image": "../../../docs/clips/r25-wear/hair/hair-fringe.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/hair/hair-fringe.png",
+     "text": "Hair style."
+    },
+    {
+     "id": "hair-curlylong",
+     "label": "Long curls",
+     "image": "../../../docs/clips/r25-wear/hair/hair-curlylong.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/hair/hair-curlylong.png",
+     "text": "Hair style."
+    },
+    {
+     "id": "hair-twinbuns",
+     "label": "Two buns",
+     "image": "../../../docs/clips/r25-wear/hair/hair-twinbuns.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/hair/hair-twinbuns.png",
+     "text": "Hair style."
+    },
+    {
+     "id": "hair-sidebraid",
+     "label": "Side braid",
+     "image": "../../../docs/clips/r25-wear/hair/hair-sidebraid.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/hair/hair-sidebraid.png",
+     "text": "Hair style."
+    },
+    {
+     "id": "hair-vikingbraid",
+     "label": "Shaved with braid",
+     "image": "../../../docs/clips/r25-wear/hair/hair-vikingbraid.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/hair/hair-vikingbraid.png",
+     "text": "Hair style."
+    },
+    {
+     "id": "hair-wrapped",
+     "label": "Bound tail",
+     "image": "../../../docs/clips/r25-wear/hair/hair-wrapped.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/hair/hair-wrapped.png",
+     "text": "Hair style."
+    }
+   ]
+  },
+  {
+   "id": "face",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Beards and moustaches",
+   "text": "Round 24's new beards and moustaches that read at game size.",
+   "why": "Cut: heavy stubble, soul patch, cloud, beaded, big sideburns, and the puffy, pencil, waxed and drooping moustaches (beads or too thin to see).",
+   "pick": [
+    "beard-wizard",
+    "beard-jagged",
+    "beard-bushy",
+    "tache-handlebar"
+   ],
+   "items": [
+    {
+     "id": "beard-chinstrap",
+     "label": "Chin strap",
+     "image": "../../../docs/clips/r25-wear/hair/beard-chinstrap.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/hair/beard-chinstrap.png",
+     "text": "Beard."
+    },
+    {
+     "id": "beard-goatlong",
+     "label": "Goat beard",
+     "image": "../../../docs/clips/r25-wear/hair/beard-goatlong.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/hair/beard-goatlong.png",
+     "text": "Beard."
+    },
+    {
+     "id": "beard-pointed",
+     "label": "Pointed beard",
+     "image": "../../../docs/clips/r25-wear/hair/beard-pointed.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/hair/beard-pointed.png",
+     "text": "Beard."
+    },
+    {
+     "id": "beard-spade",
+     "label": "Spade beard",
+     "image": "../../../docs/clips/r25-wear/hair/beard-spade.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/hair/beard-spade.png",
+     "text": "Beard."
+    },
+    {
+     "id": "beard-bushy",
+     "label": "Bushy beard",
+     "image": "../../../docs/clips/r25-wear/hair/beard-bushy.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/hair/beard-bushy.png",
+     "text": "Beard."
+    },
+    {
+     "id": "beard-jagged",
+     "label": "Jagged beard",
+     "image": "../../../docs/clips/r25-wear/hair/beard-jagged.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/hair/beard-jagged.png",
+     "text": "Beard."
+    },
+    {
+     "id": "beard-twinbraid",
+     "label": "Two beard braids",
+     "image": "../../../docs/clips/r25-wear/hair/beard-twinbraid.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/hair/beard-twinbraid.png",
+     "text": "Beard."
+    },
+    {
+     "id": "beard-wizard",
+     "label": "Wizard beard",
+     "image": "../../../docs/clips/r25-wear/hair/beard-wizard.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/hair/beard-wizard.png",
+     "text": "Beard."
+    },
+    {
+     "id": "tache-plain",
+     "label": "Plain moustache",
+     "image": "../../../docs/clips/r25-wear/hair/tache-plain.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/hair/tache-plain.png",
+     "text": "Moustache, over any beard or none."
+    },
+    {
+     "id": "tache-handlebar",
+     "label": "Handlebar moustache",
+     "image": "../../../docs/clips/r25-wear/hair/tache-handlebar.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/hair/tache-handlebar.png",
+     "text": "Moustache, over any beard or none."
+    },
+    {
+     "id": "tache-walrus",
+     "label": "Walrus moustache",
+     "image": "../../../docs/clips/r25-wear/hair/tache-walrus.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/hair/tache-walrus.png",
+     "text": "Moustache, over any beard or none."
+    },
+    {
+     "id": "tache-horseshoe",
+     "label": "Horseshoe moustache",
+     "image": "../../../docs/clips/r25-wear/hair/tache-horseshoe.png",
+     "thumb": "../../../docs/clips/r25-wear/thumbs/hair/tache-horseshoe.png",
+     "text": "Moustache, over any beard or none."
+    }
+   ]
+  }
+ ]
+}

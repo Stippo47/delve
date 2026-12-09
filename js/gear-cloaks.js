@@ -33,7 +33,8 @@ const FITS = {
 export function fitFor(body = 'average') {
   const b = FITS[body] || FITS.average, k = b.hw / 74;
   // back pieces: drawn for the average build, scaled across by the shoulders' width and moved to their top
-  const X = (x) => 100 + (x - 100) * k, Y = (y) => b.top + (y - 76) * Math.min(1.15, Math.max(0.85, k));
+  // (never stretched taller, and moved only half way to the shoulders' top, so nothing leaves the sprite's raster box)
+  const X = (x) => 100 + (x - 100) * k, Y = (y) => 76 + (b.top - 76) * 0.5 + (y - 76) * Math.min(1, Math.max(0.85, k));
   // over pieces: the average shoulder band mapped onto this one
   const OY = (y) => (y <= 108 ? b.cy + (y - 108) * ((b.cy - b.top) / 32) : b.cy + (y - 108) * ((b.bot - b.cy) / 32));
   return { body, ...b, k, X, Y, OY, M: (pts) => pts.map(([x, y]) => [X(x), Y(y)]), MO: (pts) => pts.map(([x, y]) => [X(x), OY(y)]) };

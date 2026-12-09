@@ -304,7 +304,7 @@ const FACE = {
 // rulings as above.
 // (round 25, lane r25-wear: fewer, better. Cut because they were fussy or too small to read at game size, or broke a
 // ruling: undercut, shaved sides, quiff, comb-over (strands read as lines on hair), half up and top bun (a dark disc
-// inside the hair, not a knot), long dreadlocks (the old locks do it), cornrows, crown braid (rows of beads), heavy
+// inside the hair, not a knot), two puffs (a fringe of beads), long dreadlocks (the old locks do it), cornrows, crown braid (rows of beads), heavy
 // stubble, soul patch, cloud beard, beaded beard, big sideburns (chains of beads), and the puffy, pencil, waxed and
 // long drooping moustaches. Old specs are untouched: tools/r25-wear/folkcheck.mjs.)
 export const HAIR_MORE = { // never rolled by randomFolk; HAIR_COLOURS (the game's colour picker) is left alone
@@ -331,7 +331,6 @@ Object.assign(HAIRS, {
   spiky: { name: 'Spiky', r24: true }, wild: { name: 'Wild mane', r24: true },
   receding: { name: 'Receding', r24: true }, tonsure: { name: 'Tonsure', r24: true },
   mullet: { name: 'Mullet', r24: true }, fringe: { name: 'Long with fringe', r24: true }, curlylong: { name: 'Long curls', r24: true },
-  puffs: { name: 'Two puffs', r24: true },
   twinbuns: { name: 'Two buns', r24: true }, sidebraid: { name: 'Side braid', r24: true }, vikingbraid: { name: 'Shaved with braid', r24: true },
   wrapped: { name: 'Bound tail', r24: true },
 });
@@ -377,11 +376,6 @@ Object.assign(STYLE, {
     const rim = Array.from({ length: 11 }, (_, i) => { const a = (170 + i * 20) * Math.PI / 180; return [100 + 52 * Math.cos(a), 86 + 50 * Math.sin(a), 15]; });
     HB(S, P, circles(rim.concat(side, [[100, 86, 54]])), { col: shade(P.col, 0.9), name: 'hairBack' });
   }, cap(S, P) { STYLE.curly.cap(S, P); } },
-  puffs: { top: 90, cap(S, P) { // tight curls pulled up into two round puffs on top
-    H(S, P, slickCap + ' ' + circles(fringe(90, 6, 7, 64, 136, 6)));
-    for (const s of [-1, 1]) { const cx = 100 + s * 30, cy = 54, lobes = Array.from({ length: 9 }, (_, i) => { const a = i * 40 * Math.PI / 180; return [cx + 15 * Math.cos(a), cy + 15 * Math.sin(a), 9.5]; });
-      S.shape(circles(lobes.concat([[cx, cy, 17]])), { color: P.col, hair: true, shadow: 4.5 }); }
-  } },
   twinbuns: { top: 88, cap(S, P) { H(S, P, partCap); for (const s of [-1, 1]) S.shape(circ(100 + s * 35, 52, 16), { color: shade(P.col, 0.88), hair: true, shadow: 5.5 }); } },
   sidebraid: { top: 88, back(S, P) { // one thick braid from under the hair, over the right shoulder
     const sp = along([[149, 108], [156, 126], [156, 146], [149, 166], [141, 180]], 7);
