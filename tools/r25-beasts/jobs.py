@@ -19,6 +19,10 @@ PIECES = {   # name: (game size, title, what changed)
     "centipede": (120, "Giant centipede", "new: head, one repeatable middle piece, tail end"),
     "croc": (106, "Croc", "today's croc; only the axe heads cleaned (no rust, no streak)"),
     "scarab": (80, "Scarab", "round 24's body, today's legs and head"),
+    "panther": (125, "Panther (not reviewed)", "tail straight back in 5 parts; no muzzle line; plain nose"),
+    "giant-bat": (110, "Giant bat (not reviewed)", "no line down the head"),
+    "vulture": (125, "Vulture (not reviewed)", "no shine spot on the head"),
+    "monitor": (120, "Monitor (not reviewed)", "tail straight back in 5 parts; no head line"),
 }
 HEROES = [{"kind": "knight", "x": 150, "y": 400, "face": -90, "team": "hero"}, {"kind": "rogue", "x": 320, "y": 410, "face": -90, "team": "hero"},
           {"kind": "archer", "x": 490, "y": 400, "face": -90, "team": "hero"}]
@@ -27,6 +31,7 @@ ARENAS = {   # key: (theme, liked foes beside them, pieces)
     "hunters": ("wildwood", ["wolf", "direWolf"], ["stag", "thornback", "tusker"]),
     "vermin": ("sewers", ["wolf"], ["giant-rat", "plague-rat", "toad", "toad-open", "croc"]),
     "shells": ("dunes", ["wolf"], ["scorpion", "centipede", "scarab"]),
+    "others": ("wildwood", ["wolf"], ["panther", "giant-bat", "vulture", "monitor"]),
 }
 jobs = []
 for n, (sz, title, what) in PIECES.items():

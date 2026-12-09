@@ -142,5 +142,61 @@
 }
 ]
 }
+},
+{
+"out": "docs/clips/r25-beasts/panther-parts.mp4",
+"fn": "film",
+"secs": 4.0,
+"fps": 30,
+"spec": {
+"url": "art/r25/r25-beasts/panther.svg",
+"sizeU": 125,
+"px": 640,
+"w": 720,
+"h": 760,
+"oy": 20,
+"title": "Panther: five tail parts trailing",
+"sub": "game renderer; the separate parts moved by a test pose sequence (preview only)",
+"anims": [
+{
+"fn": "tail",
+"ids": [
+"back-tail-1",
+"back-tail-2",
+"back-tail-3",
+"back-tail-4",
+"back-tail-5"
+]
+}
+]
+}
+},
+{
+"out": "docs/clips/r25-beasts/monitor-parts.mp4",
+"fn": "film",
+"secs": 4.0,
+"fps": 30,
+"spec": {
+"url": "art/r25/r25-beasts/monitor.svg",
+"sizeU": 120,
+"px": 640,
+"w": 720,
+"h": 760,
+"oy": 20,
+"title": "Monitor: five tail parts trailing",
+"sub": "game renderer; the separate parts moved by a test pose sequence (preview only)",
+"anims": [
+{
+"fn": "tail",
+"ids": [
+"back-tail-1",
+"back-tail-2",
+"back-tail-3",
+"back-tail-4",
+"back-tail-5"
+]
+}
+]
+}
 }
 ]

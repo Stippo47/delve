@@ -165,6 +165,50 @@
 }
 },
 {
+"out": "docs/clips/r25-beasts/panther.png",
+"fn": "big",
+"spec": {
+"url": "art/r25/r25-beasts/panther.svg",
+"sizeU": 125,
+"title": "Panther (not reviewed)",
+"sub": "tail straight back in 5 parts; no muzzle line; plain nose",
+"px": 900
+}
+},
+{
+"out": "docs/clips/r25-beasts/giant-bat.png",
+"fn": "big",
+"spec": {
+"url": "art/r25/r25-beasts/giant-bat.svg",
+"sizeU": 110,
+"title": "Giant bat (not reviewed)",
+"sub": "no line down the head",
+"px": 900
+}
+},
+{
+"out": "docs/clips/r25-beasts/vulture.png",
+"fn": "big",
+"spec": {
+"url": "art/r25/r25-beasts/vulture.svg",
+"sizeU": 125,
+"title": "Vulture (not reviewed)",
+"sub": "no shine spot on the head",
+"px": 900
+}
+},
+{
+"out": "docs/clips/r25-beasts/monitor.png",
+"fn": "big",
+"spec": {
+"url": "art/r25/r25-beasts/monitor.svg",
+"sizeU": 120,
+"title": "Monitor (not reviewed)",
+"sub": "tail straight back in 5 parts; no head line",
+"px": 900
+}
+},
+{
 "out": "docs/clips/r25-beasts/arena-bears.png",
 "fn": "arena",
 "clip": {
@@ -452,6 +496,78 @@
 "sizeU": 80,
 "x": 570.0,
 "y": 250,
+"face": 90
+}
+]
+}
+},
+{
+"out": "docs/clips/r25-beasts/arena-others.png",
+"fn": "arena",
+"clip": {
+"x": 0,
+"y": 200,
+"width": 414,
+"height": 510
+},
+"spec": {
+"theme": "wildwood",
+"W": 640,
+"H": 494,
+"units": [
+{
+"kind": "knight",
+"x": 150,
+"y": 400,
+"face": -90,
+"team": "hero"
+},
+{
+"kind": "rogue",
+"x": 320,
+"y": 410,
+"face": -90,
+"team": "hero"
+},
+{
+"kind": "archer",
+"x": 490,
+"y": 400,
+"face": -90,
+"team": "hero"
+},
+{
+"kind": "wolf",
+"x": 70.0,
+"y": 190,
+"face": 90
+},
+{
+"url": "art/r25/r25-beasts/panther.svg",
+"sizeU": 125,
+"x": 195.0,
+"y": 250,
+"face": 90
+},
+{
+"url": "art/r25/r25-beasts/giant-bat.svg",
+"sizeU": 110,
+"x": 320.0,
+"y": 190,
+"face": 90
+},
+{
+"url": "art/r25/r25-beasts/vulture.svg",
+"sizeU": 125,
+"x": 445.0,
+"y": 250,
+"face": 90
+},
+{
+"url": "art/r25/r25-beasts/monitor.svg",
+"sizeU": 120,
+"x": 570.0,
+"y": 190,
 "face": 90
 }
 ]
