@@ -268,9 +268,19 @@ def goblin_pothelm():
         S.shape(to_d(ear), G, shadow=0)
     face(S, sk)
     S.shape(to_d(g_cap([(100, 104), (100, 120), (100, 134)], 13, 6)), "#A6C24C", shadow=3)
-    pot = unary_union([g_ell(100, 76, 54, 38), g_cap([(66, 62), (48, 48), (34, 40)], 10, 8)])
-    S.shape(fused(pot, r=2.5), "#5E6068", shadow=5)
-    S.shape("M 46 86 C 60 104 140 104 154 86 L 156 92 C 142 112 58 112 44 92 Z", "#4A4C52", shadow=2)
+    # (p25-foes polish: a wide oval dome with a dark band at its front edge read as a bowler hat.) Now plainly a
+    # saucepan turned upside down: round, not oval; its rolled rim a darker ring all the way round; its flat base a
+    # paler disc in the middle (what you see of an upturned pan from above); the long handle out to the back-left with
+    # its hanging hole, joined to the pot by a riveted strap. Matte cast iron, no light.
+    IRON, IRON_D, IRON_L = "#5E6068", "#45474E", "#6C6E76"
+    pot = unary_union([g_circ(100, 80, 46), g_cap([(70, 58), (50, 42), (34, 30)], 11, 10)])
+    hole = g_circ(36, 32, 3.2)
+    potg = pot.buffer(2.5, 16).buffer(-2.5, 16).difference(hole)
+    rim = g_circ(100, 80, 46).difference(g_circ(100, 80, 39))
+    S.shape(to_d(potg), IRON, shadow=5, rule="evenodd",
+            decor=f'<path d="{to_d(rim)}" fill="{IRON_D}" fill-rule="evenodd"/>'
+                  f'<path d="{to_d(g_circ(100, 80, 27))}" fill="{IRON_L}"/>'
+                  f'<path d="{to_d(g_circ(68, 56, 2.4))} {to_d(g_circ(60, 50, 2.4))}" fill="{IRON_D}"/>')
     S.group("arm-l", PL, "(both fists are on the spear)")
     return save("goblin-pothelm", S)
 
@@ -332,7 +342,16 @@ def kobold():
     S = Sprite("KOBOLD (round 25, r25-folk): small; a rust-red reptile head with a long blunt snout and two pale horns "
                "growing back from the skull, a darker stripe of scales down the crown, a leather strap on the shoulders, a "
                "miner's pick in the right claw, the left claw free. " + LAY)
+    # (p25-foes polish: it was the plainest of the beast-folk: a red snout on a strap with two little horns.) Now it
+    # carries the kobold's own things, each a big shape: swept-back horns curling out from the back of the skull (not
+    # standing up like a bull's), a thin tail straight back (its own part, for the game to swing), and a bulging loot
+    # sack slung on its back, tied at the neck; the miner's pick kept. The stripe down the crown is gone (no line down
+    # the middle of a head); a few darker scales painted on.
     SC, SC_D, HORN = "#C8623A", "#8E3E22", "#E8DCC0"
+    SACK, SACK_D = "#B89A6A", "#8A7048"
+    S.group("back", (100, 72), "the tail: straight back, for the game to swing")
+    S.shape(to_d(g_cap([(100, 70), (100, 40), (100, 14), (100, 2)], 14, 5)), SC, shadow=0,
+            decor=f'<path d="M 80 20 H 120 V -10 H 80 Z" fill="{SC_D}" opacity="0.55"/>')
     S.group("arm-r", PR, "the pick")
     T = frame(150, 134, -12)
     S.shape(rr(0, 20, 8, 60, 4), "#8A5A34", T=T, shadow=0)
@@ -341,13 +360,18 @@ def kobold():
     S.shape(rr(0, 0, 22, 24, 8), SC, T=T, shadow=3, side=False)
     S.group("body")
     S.shape(SHOULDERS, "#6E5A44", shadow=0, decor='<path d="M 40 84 L 50 80 L 160 134 L 150 140 Z" fill="#4A3828"/>')
-    for s_ in (-1, 1):
-        S.shape(to_d(g_cap([(100 + s_ * 24, 66), (100 + s_ * 30, 50), (100 + s_ * 32, 40)], 11, 5)), HORN, shadow=0)
+    # the loot sack on its back: one bulging form behind the left shoulder, its neck tied off with a cord and the
+    # gathered cloth of its mouth tufted out past the tie
+    sack = unary_union([g_ell(60, 64, 26, 23, -30), g_cap([(44, 48), (37, 41)], 11, 10),
+                        g_circ(30, 37, 6), g_circ(36, 31, 6), g_circ(27, 45, 5.5)])   # the gathered mouth, a tuft past the tie
+    S.shape(to_d(sack.buffer(1.5, 16).buffer(-1.5, 16)), SACK, shadow=3,
+            decor=f'<path d="{to_d(g_cap([(46, 50), (38, 42)], 4.5).buffer(0).intersection(g_cap([(41, 45), (41, 45)], 14)))}" fill="{SACK_D}"/>')
+    for s_ in (-1, 1):   # horns: from the top of the skull, swept back and a little out, tapering
+        S.shape(to_d(g_cap([(100 + s_ * 19, 70), (100 + s_ * 26, 58), (100 + s_ * 30, 46), (100 + s_ * 30, 36), (100 + s_ * 27, 28)], 12, 4.5)), HORN, shadow=2)
     head = unary_union([g_ell(100, 84, 38, 34), g_smooth([(72, 96), (128, 96), (118, 130), (110, 160), (104, 174), (96, 174), (90, 160), (82, 130)], 8)])
     S.shape(fused(head, r=6), SC, shadow=5,
-            decor=f'<path d="M 93 50 C 97 46 103 46 107 50 L 105 100 C 103 104 97 104 95 100 Z" fill="{SC_D}" opacity="0.6"/>'
-            + f'<path d="{ell(95, 166, 2.4, 3.2)} {ell(105, 166, 2.4, 3.2)}" fill="#3A1A10"/>'
-            + "".join(f'<path d="{ell(x, y, 4.5, 3.5)}" fill="{SC_D}" opacity="0.45"/>' for x, y in ((80, 76), (120, 76), (84, 100), (116, 100))))
+            decor=f'<path d="{ell(95, 166, 2.4, 3.2)} {ell(105, 166, 2.4, 3.2)}" fill="#3A1A10"/>'
+            + "".join(f'<path d="{ell(x, y, 4.5, 3.5)}" fill="{SC_D}" opacity="0.45"/>' for x, y in ((80, 74), (120, 74), (86, 98), (114, 98), (100, 120))))
     S.group("arm-l", PL, "the free claw")
     S.shape(rr(52, 146, 22, 24, 8), SC, shadow=3, side=False)
     return save("kobold", S)
