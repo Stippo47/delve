@@ -229,9 +229,7 @@ function hold(svg, st, slot, fs) {
     case 'blunt': return BL.bluntHeld(svg, s);
     case 'polearm': return PO.heldSvg(svg, s);
     case 'ranged': return rangedOn(svg, s, fs);
-    case 'caster': { const out = CA.dressFolk(fs, s, svg), id = slot === 'off' ? 'arm-l' : 'arm-r';
-      // the item's own part follows its fist's pose (the arm swings it), as the ranged lane's ammo does
-      return out.replace(`<g id="${id}-weapon" `, `<g id="${id}-weapon" data-follow="${id}" `); }
+    case 'caster': return CA.dressFolk(fs, s, svg); // (round 26, lane fix26: the item's part, #arm-r-weapon / #arm-l-weapon, follows its fist's pose in js/parts.js now, game and Dresser alike; the Dresser no longer marks it data-follow)
     case 'shield': return SH.holdShield(svg, s, fs.body);
   }
   return svg;

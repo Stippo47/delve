@@ -8,7 +8,7 @@ import * as F from './f19.js';
 const { shade, mix, rgba, TAU, LD, stone, lying, bev, smooth, blobPts, rrect, taper, wander, hash, glow, litFill, mulberry } = K;
 const { base, patches, edgeBand, ashlar, bond, plates, crack, pebbles, leaves, puddle, bone, skull } = F;
 import { OUTLINES, inkFor } from '../../js/util.js';
-import { OUTLINE } from '../../js/render.js';
+import { OUTLINE, FLOOR_PAD, SEAVOID } from '../../js/render.js'; // (round 26, lane fix26: FLOOR_PAD, SEAVOID, the game's ?floorpad / ?seavoid)
 import { envVoid } from '../../js/env.js';
 
 export const PLACES = {};
@@ -1131,9 +1131,9 @@ export function paintPlace(g, w, id, pad = 48) {
   // (round 25) every wall as tall as the doors: door-shut.svg's opening peaks 43 room units past the floor's edge and its
   // frame's crown 56; the floor cache reaches 48 past it (render.js floor: pad 48), so face + top = 48
   // (p25-rooms) the door frame's crown rises 8 past that. Within this art there is no room for it: the cache ends at 48.
-  // PREVIEW.pad is the floor cache's pad (render.js floor(): `const pad = 48;`); shoot.mjs --pad 56 patches that one
+  // pad is the floor cache's pad (render.js floor(): FLOOR_PAD, 48, or 56 with ?floorpad=56; round 26, lane fix26); shoot.mjs --pad 56 sets that
   // line in the page and sets this, and every wall's top grows by the difference, so the crown sits flush in the wall.
-  const WL = { ...P.wall, D: P.wall.D25 ?? 40, T: (P.wall.T25 ?? 8) + (PREVIEW.pad - 48) };
+  const WL = { ...P.wall, D: P.wall.D25 ?? 40, T: (P.wall.T25 ?? 8) + (pad - 48) }; // (round 26, lane fix26: the pad render.js really caches with)
   K.paintWalls(g, R, WL, seed);
   g.restore();
 }
@@ -1143,14 +1143,14 @@ export function paintPlace(g, w, id, pad = 48) {
 // picture is filled with w.voidCol when a room has one (drawScene: `ctx.fillStyle = w.voidCol || voidColor(w);`, the one
 // line a wiring would add), and paintPlace sets w.voidCol from the place's voidCol (the ship deck: its sea). Off, the
 // places fade into the screen's own dark instead, as today's renderer leaves it.
-export const PREVIEW = { id: null, wiredVoid: false, pad: 48 };
+export const PREVIEW = { id: null, wiredVoid: SEAVOID, pad: FLOOR_PAD }; // (round 26, lane fix26: the game's switches, ?seavoid=1 and ?floorpad=56, set these)
 export function install() {
   if (Object.getOwnPropertyDescriptor(Object.prototype, 'paintGround')) return;
   Object.defineProperty(Object.prototype, 'paintGround', {
     configurable: true,
     get() {
       if (!PREVIEW.id || !this || !this.theme || !this.pillars || typeof this.W !== 'number') return undefined;
-      const id = PREVIEW.id; return (g, w) => paintPlace(g, w, id);
+      const id = PREVIEW.id; return (g, w, pad = PREVIEW.pad) => paintPlace(g, w, id, pad); // (round 26, lane fix26: render.js passes its pad)
     },
     set(v) { Object.defineProperty(this, 'paintGround', { value: v, writable: true, configurable: true, enumerable: true }); },
   });

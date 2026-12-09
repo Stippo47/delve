@@ -98,6 +98,14 @@ function upright(ctx, x, y, fn) { ctx.save(); ctx.translate(x, y); if (view.rot)
 function upVec() { return view.rot ? [1, 0] : [0, -1]; }
 
 let floorCache = null;
+// (round 26, lane fix26: ?floorpad=56 caches the floor 56 past the room, not 48, so the door frames' crowns (56 past the
+// floor's edge) sit inside the floor picture and a wall drawn 56 deep meets them flush; docs/r25-rooms.md, docs/fix26.md.
+// Today's rooms just show 8 more of their rock. Exported so a room painter (w.paintGround, gets it as its third argument)
+// can size its walls to it.)
+export const FLOOR_PAD = (() => { try { const n = +new URLSearchParams(location.search).get('floorpad'); return n >= 48 && n <= 96 ? Math.round(n) : 48; } catch { return 48; } })();
+// (round 26, lane fix26: ?seavoid=1 lets a place give the screen past its floor picture its own colour (w.voidCol, the
+// ship deck: its sea), drawScene and drawPixel; off, a place's voidCol is not used. No room of today's game sets one.)
+export const SEAVOID = (() => { try { return new URLSearchParams(location.search).get('seavoid') === '1'; } catch { return false; } })();
 // The room's floor, rock and dressing, drawn once into a canvas (scenery.js paints it in the dungeon type's look).
 function floor(w) {
   const key = w.W + 'x' + w.H + ':' + view.base.toFixed(3) + ':' + view.dpr + ':' + view.rot + ':env' + envId() + ':ol' + OUTLINES + OLKEY + OUTLINE; // (lane toggles19: the walls' ink is in it; round 19, lane looks19: its colour and width too)
@@ -107,7 +115,7 @@ function floor(w) {
   const sc = view.scale * view.dpr, pk = view.pixel ? key + ':px' + sc.toFixed(5) : key;
   if (floorCache && floorCache.key === pk && floorCache.w === w) return floorCache.c;
   if (view.pixel && floorCache && floorCache.w === w && floorCache.pxl && performance.now() - floorCache.made < 250) { floorCache.exact = false; return floorCache.c; }
-  const pad = 48; // the walls round the room and a little rock past them
+  const pad = FLOOR_PAD; // the walls round the room and a little rock past them (round 26, lane fix26: was 48; ?floorpad=56)
   const c = document.createElement('canvas');
   let s = view.pixel ? sc : view.base * view.dpr;
   const area = (w.W + pad * 2) * (w.H + pad * 2);
@@ -117,7 +125,7 @@ function floor(w) {
   const g = c.getContext('2d');
   g.scale(s, s); g.translate(pad, pad);
   paintFloor(g, w, pad);
-  if (w.paintGround) w.paintGround(g, w); // lane C (convoy.js): the road, painted into the cache
+  if (w.paintGround) w.paintGround(g, w, pad); // (round 26, lane fix26: pad) lane C (convoy.js): the road, painted into the cache
   floorCache = { key: pk, c, w, pad, s, exact: !!view.pixel && s === sc, pxl: !!view.pixel, made: performance.now() };
   return c;
 }
@@ -235,7 +243,7 @@ function drawPixel(ctx, w) {
   if (!PXL.c) PXL.c = document.createElement('canvas');
   if (PXL.c.width !== lw || PXL.c.height !== lh || !PXL.g) { PXL.c.width = lw; PXL.c.height = lh; PXL.g = PXL.c.getContext('2d'); }
   const g = PXL.g;
-  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = voidColor(w); g.fillRect(0, 0, lw, lh);
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = (SEAVOID && w.voidCol) || voidColor(w); g.fillRect(0, 0, lw, lh); // (round 26, lane fix26: a place's own void colour)
   g.imageSmoothingEnabled = !NEAREST;
   view.dpr = dev / P; view.pixel = true;
   const one = 1 / (view.scale * view.dpr); // one pixel in room units
@@ -258,7 +266,7 @@ function drawScene(ctx, w) {
   const d = view.dpr, m = view.m;
   w_battle = !!w.battle; setHpSides(w.battle ? w.battle.side : null); w_world = w; noteWorldForClarity(w); // (round 21, lane clarity21)
   ctx.setTransform(d, 0, 0, d, 0, 0);
-  ctx.fillStyle = voidColor(w); ctx.fillRect(0, 0, view.cw, view.ch);
+  ctx.fillStyle = (SEAVOID && w.voidCol) || voidColor(w); ctx.fillRect(0, 0, view.cw, view.ch); // (round 26, lane fix26: a place's own void colour, ?seavoid=1)
   // screen shake, kept small (round 6: punchy hits without heavy shake)
   const sk = Math.min(w.shake, 8) * 0.45;
   const sh = sk > 0 ? (Math.random() - 0.5) * sk : 0, sv = sk > 0 ? (Math.random() - 0.5) * sk : 0;
