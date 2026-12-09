@@ -144,21 +144,21 @@
   "mind"
  ],
  "schoolNotes": {
-  "fire": "My pick: keep. Licks climb and sway; embers drift up.",
-  "frost": "My pick: keep. Flakes fall slowly, spikes grow and snap.",
-  "water": "My pick: keep. Drops swell and fall; a stream circles.",
-  "earth": "My pick: keep. Heavy pebbles orbit and tumble.",
-  "air": "My pick: keep. Fast whirling streaks, a feather tumbling.",
-  "storm": "My pick: keep. Flickering arcs, no outline.",
-  "plant": "My pick: keep. Leaves sprout, unfurl, fall away.",
-  "radiant": "My pick: keep. Glints open and close, light rises.",
-  "dark": "My pick: keep. Pale soul wisps wind up in a helix, tails waving.",
-  "alchemy": "My pick: keep. Bubbles swell and pop into droplets.",
-  "hex": "Could be better: the runes are thick and soft at game size.",
-  "occult": "Could be better: the dark flames read as red blots small.",
-  "eldritch": "Could be better: feelers clump on a short blade.",
-  "blood": "My pick: keep. Drops spiral in like a siphon.",
-  "mind": "My pick: keep. Broken rings pulse out, motes weave.",
-  "nature": "Could be better: close to plants; the swirl helps."
+  "fire": "Polished (loops, no fades): Licks climb and sway; embers drift up.",
+  "frost": "Polished (loops, no fades): Flakes fall slowly, spikes grow and snap.",
+  "water": "Polished: drops swell and fall; droplets hop out in arcs (the circling stream read as a ring).",
+  "earth": "Polished: bigger, warmer pebbles orbit and tumble; grit drops off.",
+  "air": "Polished: gusts stream past one way, snaking and hooking; a feather rides them (no ring).",
+  "storm": "Polished: longer flickering arcs, so they read at game size. No outline.",
+  "plant": "Polished: leaves sprout, unfurl, fall away; a little bigger, shrink not fade.",
+  "radiant": "Polished (loops, no fades): Glints open and close, light rises.",
+  "dark": "Polished: soul wisps wind up in a helix; born and gone by size, not see-through.",
+  "alchemy": "Polished (loops, no fades): Bubbles swell and pop into droplets.",
+  "hex": "Polished: bold curse marks written on, throb twice, crack in two and sink.",
+  "occult": "Polished: horned flames snap and lash in jerks; cinders rain down.",
+  "eldritch": "Polished: feelers grope out each side and curl back; a slit-eyed eye looks round.",
+  "blood": "Polished (loops, no fades): Drops spiral in like a siphon.",
+  "mind": "Polished: two thoughts chase in a figure eight, sparks wink (no rings).",
+  "nature": "Polished: a vine grows, opens a flower, the wind takes the petals."
  }
 }

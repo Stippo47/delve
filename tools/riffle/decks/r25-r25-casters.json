@@ -17,7 +17,7 @@
      "text": "Lumpy lobes grown over the stick end, the stick seen through it. Sparks are an effect now.",
      "images": [
       "../../../docs/clips/r25-casters/wandmat-twig.png",
-      "../../../docs/clips/r25-casters/fx/idle-amber.png"
+      "../../../docs/clips/p25-fx/fx/idle-amber.png"
      ]
     },
     {
@@ -43,10 +43,10 @@
     {
      "id": "fx",
      "title": "Animated touches",
-     "text": "Each school moves its own way. Films on a staff and on a sword.",
+     "text": "Each school moves its own way; polished, seamless loops. On a staff and a sword.",
      "videos": [
-      "../../../docs/clips/r25-casters/fx/school-fire.mp4",
-      "../../../docs/clips/r25-casters/fx/school-storm.mp4"
+      "../../../docs/clips/p25-fx/fx/school-hex.mp4",
+      "../../../docs/clips/p25-fx/fx/school-occult.mp4"
      ]
     }
    ]
@@ -1197,9 +1197,9 @@
    "id": "schools",
    "kind": "board",
    "rarity": "rare",
-   "title": "School touches, animated",
-   "text": "Each school on a staff and a sword: close up, whole, game size.",
-   "why": "Replaces every baked school touch. A new module draws each over the sprite every frame, with its own motion: flames climb, frost falls, water drips, pebbles orbit, wind whirls, lightning flickers, blood is drawn in. Soft outline.",
+   "title": "School touches, polished",
+   "text": "Polished: each school on a staff and a sword, close up and game size. Seamless 6 s loops.",
+   "why": "Hexes, Demonic, Eldritch and Nature remade with their own motion: marks written on then cracking, horned flames snapping, feelers and a darting eye, a vine that blooms. Rings gone from Mind, Water, Air. Nothing fades see-through now.",
    "pick": [
     "school-fire",
     "school-frost",
@@ -1218,109 +1218,109 @@
     {
      "id": "school-fire",
      "label": "Fire",
-     "video": "../../../docs/clips/r25-casters/fx/school-fire.mp4",
-     "text": "My pick: keep. Licks climb and sway; embers drift up."
+     "video": "../../../docs/clips/p25-fx/fx/school-fire.mp4",
+     "text": "Polished (loops, no fades): Licks climb and sway; embers drift up."
     },
     {
      "id": "school-frost",
      "label": "Frost",
-     "video": "../../../docs/clips/r25-casters/fx/school-frost.mp4",
-     "text": "My pick: keep. Flakes fall slowly, spikes grow and snap."
+     "video": "../../../docs/clips/p25-fx/fx/school-frost.mp4",
+     "text": "Polished (loops, no fades): Flakes fall slowly, spikes grow and snap."
     },
     {
      "id": "school-water",
      "label": "Water",
-     "video": "../../../docs/clips/r25-casters/fx/school-water.mp4",
-     "text": "My pick: keep. Drops swell and fall; a stream circles."
+     "video": "../../../docs/clips/p25-fx/fx/school-water.mp4",
+     "text": "Polished: drops swell and fall; droplets hop out in arcs (the circling stream read as a ring)."
     },
     {
      "id": "school-earth",
      "label": "Earth",
-     "video": "../../../docs/clips/r25-casters/fx/school-earth.mp4",
-     "text": "My pick: keep. Heavy pebbles orbit and tumble."
+     "video": "../../../docs/clips/p25-fx/fx/school-earth.mp4",
+     "text": "Polished: bigger, warmer pebbles orbit and tumble; grit drops off."
     },
     {
      "id": "school-air",
      "label": "Air",
-     "video": "../../../docs/clips/r25-casters/fx/school-air.mp4",
-     "text": "My pick: keep. Fast whirling streaks, a feather tumbling."
+     "video": "../../../docs/clips/p25-fx/fx/school-air.mp4",
+     "text": "Polished: gusts stream past one way, snaking and hooking; a feather rides them (no ring)."
     },
     {
      "id": "school-storm",
      "label": "Lightning",
-     "video": "../../../docs/clips/r25-casters/fx/school-storm.mp4",
-     "text": "My pick: keep. Flickering arcs, no outline."
+     "video": "../../../docs/clips/p25-fx/fx/school-storm.mp4",
+     "text": "Polished: longer flickering arcs, so they read at game size. No outline."
     },
     {
      "id": "school-plant",
      "label": "Plants",
-     "video": "../../../docs/clips/r25-casters/fx/school-plant.mp4",
-     "text": "My pick: keep. Leaves sprout, unfurl, fall away."
+     "video": "../../../docs/clips/p25-fx/fx/school-plant.mp4",
+     "text": "Polished: leaves sprout, unfurl, fall away; a little bigger, shrink not fade."
     },
     {
      "id": "school-radiant",
      "label": "Radiant",
-     "video": "../../../docs/clips/r25-casters/fx/school-radiant.mp4",
-     "text": "My pick: keep. Glints open and close, light rises."
+     "video": "../../../docs/clips/p25-fx/fx/school-radiant.mp4",
+     "text": "Polished (loops, no fades): Glints open and close, light rises."
     },
     {
      "id": "school-dark",
      "label": "Necromancy",
-     "video": "../../../docs/clips/r25-casters/fx/school-dark.mp4",
-     "text": "My pick: keep. Pale soul wisps wind up in a helix, tails waving."
+     "video": "../../../docs/clips/p25-fx/fx/school-dark.mp4",
+     "text": "Polished: soul wisps wind up in a helix; born and gone by size, not see-through."
     },
     {
      "id": "school-alchemy",
      "label": "Alchemy",
-     "video": "../../../docs/clips/r25-casters/fx/school-alchemy.mp4",
-     "text": "My pick: keep. Bubbles swell and pop into droplets."
+     "video": "../../../docs/clips/p25-fx/fx/school-alchemy.mp4",
+     "text": "Polished (loops, no fades): Bubbles swell and pop into droplets."
     },
     {
      "id": "school-hex",
      "label": "Hexes",
-     "video": "../../../docs/clips/r25-casters/fx/school-hex.mp4",
-     "text": "Could be better: the runes are thick and soft at game size."
+     "video": "../../../docs/clips/p25-fx/fx/school-hex.mp4",
+     "text": "Polished: bold curse marks written on, throb twice, crack in two and sink."
     },
     {
      "id": "school-occult",
      "label": "Demonic",
-     "video": "../../../docs/clips/r25-casters/fx/school-occult.mp4",
-     "text": "Could be better: the dark flames read as red blots small."
+     "video": "../../../docs/clips/p25-fx/fx/school-occult.mp4",
+     "text": "Polished: horned flames snap and lash in jerks; cinders rain down."
     },
     {
      "id": "school-eldritch",
      "label": "Eldritch",
-     "video": "../../../docs/clips/r25-casters/fx/school-eldritch.mp4",
-     "text": "Could be better: feelers clump on a short blade."
+     "video": "../../../docs/clips/p25-fx/fx/school-eldritch.mp4",
+     "text": "Polished: feelers grope out each side and curl back; a slit-eyed eye looks round."
     },
     {
      "id": "school-blood",
      "label": "Blood",
-     "video": "../../../docs/clips/r25-casters/fx/school-blood.mp4",
-     "text": "My pick: keep. Drops spiral in like a siphon."
+     "video": "../../../docs/clips/p25-fx/fx/school-blood.mp4",
+     "text": "Polished (loops, no fades): Drops spiral in like a siphon."
     },
     {
      "id": "school-mind",
      "label": "Mind",
-     "video": "../../../docs/clips/r25-casters/fx/school-mind.mp4",
-     "text": "My pick: keep. Broken rings pulse out, motes weave."
+     "video": "../../../docs/clips/p25-fx/fx/school-mind.mp4",
+     "text": "Polished: two thoughts chase in a figure eight, sparks wink (no rings)."
     },
     {
      "id": "school-nature",
      "label": "Nature",
-     "video": "../../../docs/clips/r25-casters/fx/school-nature.mp4",
-     "text": "Could be better: close to plants; the swirl helps."
+     "video": "../../../docs/clips/p25-fx/fx/school-nature.mp4",
+     "text": "Polished: a vine grows, opens a flower, the wind takes the petals."
     },
     {
      "id": "idle",
      "label": "Sparks, smoke, candle",
-     "video": "../../../docs/clips/r25-casters/fx/idle-amber.mp4",
-     "text": "The amber wand's weak sparks, a censer's smoke, the lantern's candle, the fire bowl's blaze."
+     "video": "../../../docs/clips/p25-fx/fx/idle-amber.mp4",
+     "text": "The amber wand's weak sparks, a censer's smoke (solid puffs now), the lantern's candle, the fire bowl."
     },
     {
      "id": "axe",
      "label": "On an axe",
-     "video": "../../../docs/clips/r25-casters/fx/on-axe-wand.mp4",
+     "video": "../../../docs/clips/p25-fx/fx/on-axe-wand.mp4",
      "text": "The same system on an axe (anchor worked out from its picture) and the amber wand."
     }
    ]

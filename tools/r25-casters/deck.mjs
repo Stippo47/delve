@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import { SETS } from './sets.mjs';
 import { SCHOOLS, FAMILIES } from '../../js/gear-casters.js';
-const C = '../../../docs/clips/r25-casters/', img = (set, id) => C + `${set}-${id}.png`;
+const C = '../../../docs/clips/r25-casters/', FX = '../../../docs/clips/p25-fx/fx/', img = (set, id) => C + `${set}-${id}.png`; // (round 25 polish, lane p25-fx: FX, the effect films, are p25-fx's)
 const items = (set, list) => list.map((x) => ({ id: `${set}-${x.id}`, label: x.name.length > 30 ? x.name.slice(0, 30) : x.name, image: img(set, x.id), text: x.text.slice(0, 110) }));
 const board = (id, title, text, why, set, list, pick) => ({ id, kind: 'board', rarity: 'common', title, text, why, pick: pick.map((p) => `${set}-${p}`), items: items(set, list) });
 const PICK = JSON.parse(fs.readFileSync(new URL('./picks.json', import.meta.url), 'utf8'));
@@ -10,10 +10,10 @@ const cards = [];
 cards.push({ id: 'report', kind: 'report', rarity: 'rare', title: 'Casting gear, redone', text: 'Every round 24 note fixed; effects are now animated, over the sprite, not painted in.',
   why: 'Drawn by the game renderer. No line highlights or glints; settings are one moulded piece over the focus; crystals are one faceted form; the amber is lumpy and grown over the stick. School touches, sparks, smoke and flames are now fx-touch effects.',
   parts: [
-    { id: 'amber', title: 'Amber wand', text: 'Lumpy lobes grown over the stick end, the stick seen through it. Sparks are an effect now.', images: [img('wandmat', 'twig'), C + 'fx/idle-amber.png'] },
+    { id: 'amber', title: 'Amber wand', text: 'Lumpy lobes grown over the stick end, the stick seen through it. Sparks are an effect now.', images: [img('wandmat', 'twig'), FX + 'idle-amber.png'] },
     { id: 'settings', title: 'Grades', text: 'One moulded cup; prongs grow out of it; the orb sits in it like a gibbous.', images: [img('wandgrade', 'g3'), img('orbgrade', 'g3'), img('staffgrade', 'g2')] },
     { id: 'held', title: 'Held items', text: 'Off-hand things bigger, held by an edge or a handle, running forward from the fist.', images: [img('form', 'symbol-sun'), img('form', 'fetish-doll'), img('form', 'tome-book')] },
-    { id: 'fx', title: 'Animated touches', text: 'Each school moves its own way. Films on a staff and on a sword.', videos: [C + 'fx/school-fire.mp4', C + 'fx/school-storm.mp4'] },
+    { id: 'fx', title: 'Animated touches', text: 'Each school moves its own way; polished, seamless loops. On a staff and a sword.', videos: [FX + 'school-hex.mp4', FX + 'school-occult.mp4'] },
   ] });
 cards.push(board('wandmat', 'Amber wand: materials', 'The base weapon up its material ladder. Handles kept; the amber redone.', 'Your note: handles decent, the merge with the amber not, the amber too simple and not lumpy. Now the lump is several lobes grown over the stick end, the stick showing through it. Tick what reads.', 'wandmat', SETS.wandmat, PICK.wandmat));
 cards.push(board('wandgrade', 'Amber wand: grades', 'Crude to legendary. One moulded setting; straighter sticks as the grade rises.', 'Crude was off centre: centred now. Fine had separate metal arms: the cup and prongs are one piece. Legendary is scrollwork off the cup, no floating halo or shards.', 'wandgrade', SETS.wandgrade, PICK.wandgrade));
@@ -30,11 +30,11 @@ for (const fam of fams) {
 }
 cards.push(board('mix', 'Mixes', 'Any piece with any piece, as a creator would put them together.', 'Schools here only colour the focus; their effect is the animated touch (see the films card).', 'mix', SETS.mix, PICK.mix));
 const S = Object.keys(SCHOOLS).filter((k) => k !== 'none');
-cards.push({ id: 'schools', kind: 'board', rarity: 'rare', title: 'School touches, animated', text: 'Each school on a staff and a sword: close up, whole, game size.', why: 'Replaces every baked school touch. A new module draws each over the sprite every frame, with its own motion: flames climb, frost falls, water drips, pebbles orbit, wind whirls, lightning flickers, blood is drawn in. Soft outline.',
+cards.push({ id: 'schools', kind: 'board', rarity: 'rare', title: 'School touches, polished', text: 'Polished: each school on a staff and a sword, close up and game size. Seamless 6 s loops.', why: 'Hexes, Demonic, Eldritch and Nature remade with their own motion: marks written on then cracking, horned flames snapping, feelers and a darting eye, a vine that blooms. Rings gone from Mind, Water, Air. Nothing fades see-through now.',
   pick: PICK.schools.map((k) => 'school-' + k),
-  items: S.map((k) => ({ id: 'school-' + k, label: SCHOOLS[k].name, video: C + `fx/school-${k}.mp4`, text: (PICK.schoolNotes[k] || '').slice(0, 110) })).concat([
-    { id: 'idle', label: 'Sparks, smoke, candle', video: C + 'fx/idle-amber.mp4', text: "The amber wand's weak sparks, a censer's smoke, the lantern's candle, the fire bowl's blaze." },
-    { id: 'axe', label: 'On an axe', video: C + 'fx/on-axe-wand.mp4', text: 'The same system on an axe (anchor worked out from its picture) and the amber wand.' },
+  items: S.map((k) => ({ id: 'school-' + k, label: SCHOOLS[k].name, video: FX + `school-${k}.mp4`, text: (PICK.schoolNotes[k] || '').slice(0, 110) })).concat([
+    { id: 'idle', label: 'Sparks, smoke, candle', video: FX + 'idle-amber.mp4', text: "The amber wand's weak sparks, a censer's smoke (solid puffs now), the lantern's candle, the fire bowl." },
+    { id: 'axe', label: 'On an axe', video: FX + 'on-axe-wand.mp4', text: 'The same system on an axe (anchor worked out from its picture) and the amber wand.' },
   ]) });
 const deck = { title: 'Casting gear (round 25)', topic: 'art', stack: 'r25-art', cards };
 fs.writeFileSync(new URL('../riffle/decks/r25-r25-casters.json', import.meta.url), JSON.stringify(deck, null, 1));
