@@ -1,0 +1,69 @@
+[
+ {
+  "name": "outfit-1-knight",
+  "tab": "main",
+  "face": 0,
+  "steps": 50,
+  "code": "p=average.tan.crop.black.scruff.sack.oat.gold.&h=hat.greathelm.1.steel...gold&k=back.cape.2.crimson.yellow.gold&g=garment.plate.2..yellow.steel&m=sword.long.fine.steel.new.fuller.vine.gold.leather.ruby&o=shield.heater.2...blue.cross.white..pristine&fx=radiant",
+  "what": "Great helm, Cape, Plate, Longsword, Heater"
+ },
+ {
+  "name": "outfit-2-wizard",
+  "tab": "magic",
+  "face": 0,
+  "steps": 64,
+  "code": "p=old.fair.long.white.long.sack.oat.gold.&h=hat.wizard.1.felt.blue.yellow.gold&g=garment.robe.1.blue.yellow.steel&m=caster.staff.crystal.3.ash.whole.&o=caster.tome.grimoire.2.iron.whole.&fx=frost",
+  "what": "Pointed hat, Robe, Staff, Tome"
+ },
+ {
+  "name": "outfit-3-ranger",
+  "tab": "main",
+  "face": 0,
+  "steps": 40,
+  "code": "p=feminine.olive.backbraid.ginger.none.sack.oat.gold.&h=hat.hood.2.wool.green..gold&k=back.quiver.1...gold&g=garment.leather.0...steel&m=ranged.longbow.fine.yew.sound..broadhead.&c1=charm.feathers.2.wood.ruby.new.&fx=nature",
+  "what": "Hood, Quiver, Leather, Longbow, Feather fetish"
+ },
+ {
+  "name": "outfit-4-brute",
+  "tab": "main",
+  "face": 0,
+  "steps": 46,
+  "pose": "attack",
+  "code": "p=brute.brown.mohawk.black.full.sack.oat.gold.&k=back.fur-mantle.0...gold&m=axe.great.3.black.oak.sound.wrap&c1=charm.teeth.3.bone.ruby.new.&c2=charm.spikeband.2.leather.ruby.new.&fx=fire",
+  "what": "Fur mantle, Great axe, Tooth necklace, Spiked band"
+ },
+ {
+  "name": "outfit-5-rogue",
+  "tab": "main",
+  "face": 0,
+  "steps": 40,
+  "code": "p=skinny.pale.messy.black.stubble.sack.oat.gold.&h=hat.bandana.0.cloth.black..gold&g=garment.leather.0.black..steel&m=dagger.fang.master.dark.new..vine.black.red.ruby.1&c1=charm.hoops.2.gold.ruby.new.&fx=occult",
+  "what": "Bandana, Leather, Fang, Hoop earrings"
+ },
+ {
+  "name": "outfit-6-farmer",
+  "tab": "person",
+  "face": 0,
+  "steps": 30,
+  "dark": true,
+  "code": "p=fat.fair.balding.sandy.chops.roped.flax.gold.&h=hat.strawhat.1.straw...gold&m=polearm.pitchfork.2.iron.oak.sound..red&c1=charm.pouch.1.leather.ruby.new.l",
+  "what": "Straw hat, Pitchfork, Coin pouch"
+ },
+ {
+  "name": "outfit-7-cleric",
+  "tab": "off",
+  "face": 0,
+  "steps": 52,
+  "code": "p=young.deep.curly.black.none.sack.oat.gold.&h=hat.leathercap.1.leather...gold&g=garment.padded.0.white..steel&m=blunt.mace.3.steel.oak.sound.&o=caster.symbol.sun.3.gold.whole.&c1=charm.rosary.2.wood.ruby.new.&fx=radiant.both",
+  "what": "Leather cap, Padded coat, Mace, Holy symbol, Rosary"
+ },
+ {
+  "name": "outfit-8-duelist",
+  "tab": "head",
+  "face": 0,
+  "steps": 40,
+  "dark": true,
+  "code": "p=average.dark.locs.black.goatee.sack.oat.gold.&h=hat.felthat.1.felt.crimson.black.gold&k=back.capelet.1.black.crimson.gold&g=garment.mail.0...steel&m=sword.rapier.master.silver.new..vine.gold.dark.ruby&o=dagger.parry.fine.steel.new..vine.gold.leather.ruby.0&c1=charm.medallion.3.bronze.ruby.new.&c2=charm.studs.2.gold.ruby.new.&fx=storm",
+  "what": "Felt hat, Capelet, Mail, Rapier, Parrying dagger, Medallion, Ear studs"
+ }
+]

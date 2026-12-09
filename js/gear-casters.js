@@ -1124,7 +1124,7 @@ export const casterSvg = (spec, o = {}) => casterSvgFit(spec, o).svg;
 // A plain person (js/folk.js) holding the item: the item in a weapon part (arm-r-weapon / arm-l-weapon, before #body, so the
 // shaft runs under the shoulder and only the fist shows over it, as today's casters), the fist redrawn closed on the handle
 // in its arm part, and anything that sits on the hand (an orb in the palm, an open book) after the fist in the same part.
-export function dressFolk(folkSpec, spec) {
+export function dressFolk(folkSpec, spec, fig = null) { // (round 25, lane dress25: fig, a figure already wearing other gear, for the Dresser page)
   const H = holdOf(folkSpec, spec), { fs, s, fam, Hd, side, gx, gy, pivot, a, k, gy0 } = H;
   const K = new Kit('cx' + side, a);
   drawItem(K, s);
@@ -1133,7 +1133,7 @@ export function dressFolk(folkSpec, spec) {
   K.shape(rr(0, gy0, (long ? hh : hw) / k, (long ? hw + 1 : hh) / k, 8 / k), { fill: 'url(#gHand)', side: false, shadow: 3 / k });
   const gT = `translate(${f(gx)} ${f(gy)}) rotate(${f(a)})`;
   const BT = Hd.scale ? `translate(100 104) scale(${Hd.scale}) translate(-100 -104)` : '';
-  let svg = folkSvg(fs);
+  let svg = fig || folkSvg(fs);
   const armId = side === 'r' ? 'arm-r' : 'arm-l';
   const wrap = (inner) => { const t = `${gT}${k !== 1 ? ` scale(${k})` : ''}${gy0 ? ` translate(0 ${-gy0})` : ''}`; return BT ? `<g transform="${BT}"><g transform="${t}">${inner}</g></g>` : `<g transform="${t}">${inner}</g>`; };
   const st = svg.indexOf(`<g id="${armId}"`), nx = svg.indexOf('\n<g id="', st + 1), en = nx >= 0 ? nx : svg.lastIndexOf('\n</g>\n</svg>');
