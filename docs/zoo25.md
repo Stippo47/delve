@@ -55,6 +55,9 @@ the game draws it, at game size on the phone. Live: https://stippo47.github.io/d
   it) and `piece-<id>-all.png` (the whole page of it). Films: `<id>.mp4` (the large view, 4 s at 30 fps, made frame by
   frame on a manual clock: `zoo.html?clock=manual`, `ZOO.step(dt)`), `grid-beasts.mp4`, `grid-magical.mp4` (tiles moving
   at game size).
+- `node tools/zoo25/shots.mjs perf`: the page's own drawing time a frame (headless Edge, software drawing, a desktop):
+  grid 1.7 to 3.2 ms with 12 to 18 tiles moving at once (magical, all effects, is the dearest), props grid 0.3 ms, an
+  open piece 2 to 4 ms (six views). Only tiles on screen draw; still ones draw once; the grid stops while a piece is open.
 
 ## What still looks off / limits
 - The tails' swing comes from the page's own made-up wander; in a fight the unit's real turning would drive it. With
