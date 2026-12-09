@@ -1,0 +1,1780 @@
+{
+ "title": "Round 25: shields and charms",
+ "topic": "art",
+ "stack": "r25-art",
+ "cards": [
+  {
+   "id": "report",
+   "kind": "report",
+   "title": "Shields and charms, again",
+   "text": "Every shield, guard and charm done again: shaded like the Paladin, Dame and Bulwark, drawn by the game.",
+   "why": "One dark step over the right half, no rim glints, no crescents of light, no shadow past an edge. Emblems are flat paint. No arrows stuck in, no baked magic. Necklaces sit close under the chin. Each picture: the piece large, then worn, then at game size.",
+   "images": [
+    "../../../docs/clips/r25-guard/arena/shields.png",
+    "../../../docs/clips/r25-guard/arena/charms.png"
+   ]
+  },
+  {
+   "id": "found",
+   "kind": "board",
+   "title": "Found shields",
+   "text": "Pot lid, planks, barrel lid, cellar door. Your three picks kept, notes applied.",
+   "why": "Planks: a brace at the top and the bottom now. Barrel lid: the brown bits past the edge are gone. Cellar door: the iron lies flat, no shadow off the edge. Pot lid: one moulded handle.",
+   "items": [
+    {
+     "id": "potlid-0",
+     "label": "Pot lid",
+     "image": "../../../docs/clips/r25-guard/shields/potlid-0.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-potlid-0.png"
+    },
+    {
+     "id": "plank-0",
+     "label": "Plank shield",
+     "image": "../../../docs/clips/r25-guard/shields/plank-0.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-plank-0.png"
+    },
+    {
+     "id": "barrel-0",
+     "label": "Barrel lid",
+     "image": "../../../docs/clips/r25-guard/shields/barrel-0.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-barrel-0.png"
+    },
+    {
+     "id": "door-0",
+     "label": "Cellar door",
+     "image": "../../../docs/clips/r25-guard/shields/door-0.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-door-0.png"
+    }
+   ],
+   "pick": [
+    "plank-0",
+    "barrel-0",
+    "door-0"
+   ]
+  },
+  {
+   "id": "round",
+   "kind": "board",
+   "title": "Round shields",
+   "text": "Bucklers and round shields, four grades each.",
+   "why": "The middle is a plain disc now, like the Bulwark's boss. No crescent inside the rim, no glint on it. The crude round has a rawhide edge in place of the lashing that read as stitches.",
+   "items": [
+    {
+     "id": "buckler-0",
+     "label": "Buckler, crude",
+     "image": "../../../docs/clips/r25-guard/shields/buckler-0.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-buckler-0.png"
+    },
+    {
+     "id": "buckler-1",
+     "label": "Buckler, plain",
+     "image": "../../../docs/clips/r25-guard/shields/buckler-1.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-buckler-1.png"
+    },
+    {
+     "id": "buckler-2",
+     "label": "Buckler, fine",
+     "image": "../../../docs/clips/r25-guard/shields/buckler-2.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-buckler-2.png"
+    },
+    {
+     "id": "buckler-3",
+     "label": "Buckler, grand",
+     "image": "../../../docs/clips/r25-guard/shields/buckler-3.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-buckler-3.png"
+    },
+    {
+     "id": "round-0",
+     "label": "Round, crude",
+     "image": "../../../docs/clips/r25-guard/shields/round-0.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-round-0.png"
+    },
+    {
+     "id": "round-1",
+     "label": "Round, plain",
+     "image": "../../../docs/clips/r25-guard/shields/round-1.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-round-1.png"
+    },
+    {
+     "id": "round-2",
+     "label": "Round, fine",
+     "image": "../../../docs/clips/r25-guard/shields/round-2.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-round-2.png"
+    },
+    {
+     "id": "round-3",
+     "label": "Round, grand",
+     "image": "../../../docs/clips/r25-guard/shields/round-3.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-round-3.png"
+    }
+   ],
+   "pick": [
+    "buckler-1",
+    "buckler-3",
+    "round-1",
+    "round-2",
+    "round-3"
+   ]
+  },
+  {
+   "id": "targe",
+   "kind": "board",
+   "title": "Targes and great rounds",
+   "text": "Targes redone as Highland targes; the great round with a thinner rim.",
+   "why": "A targe now: dark leather, brass nails in rings, a big brass boss, a spike on the grand one. Great round: rim cut from 8 to 5, the plain one gets a painted band, the fine one a bold eight-part field.",
+   "items": [
+    {
+     "id": "targe-0",
+     "label": "Targe, crude",
+     "image": "../../../docs/clips/r25-guard/shields/targe-0.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-targe-0.png"
+    },
+    {
+     "id": "targe-1",
+     "label": "Targe, plain",
+     "image": "../../../docs/clips/r25-guard/shields/targe-1.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-targe-1.png"
+    },
+    {
+     "id": "targe-2",
+     "label": "Targe, fine",
+     "image": "../../../docs/clips/r25-guard/shields/targe-2.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-targe-2.png"
+    },
+    {
+     "id": "targe-3",
+     "label": "Targe, grand",
+     "image": "../../../docs/clips/r25-guard/shields/targe-3.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-targe-3.png"
+    },
+    {
+     "id": "aspis-0",
+     "label": "Great round, plain",
+     "image": "../../../docs/clips/r25-guard/shields/aspis-0.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-aspis-0.png"
+    },
+    {
+     "id": "aspis-1",
+     "label": "Great round, fine",
+     "image": "../../../docs/clips/r25-guard/shields/aspis-1.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-aspis-1.png"
+    },
+    {
+     "id": "aspis-2",
+     "label": "Great round, grand",
+     "image": "../../../docs/clips/r25-guard/shields/aspis-2.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-aspis-2.png"
+    }
+   ],
+   "pick": [
+    "targe-2",
+    "targe-3",
+    "aspis-1",
+    "aspis-2"
+   ]
+  },
+  {
+   "id": "pointed",
+   "kind": "board",
+   "title": "Heater and kite",
+   "text": "Your seven picks kept, with every note applied.",
+   "why": "No rim highlight. The grand heater's gold corners are now part of its rim, and its crown is one smaller shape. The kite's boss sits higher, at its widest. Bolts round a rim are mirrored, evenly spaced.",
+   "items": [
+    {
+     "id": "heater-0",
+     "label": "Heater, crude",
+     "image": "../../../docs/clips/r25-guard/shields/heater-0.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-heater-0.png"
+    },
+    {
+     "id": "heater-1",
+     "label": "Heater, plain",
+     "image": "../../../docs/clips/r25-guard/shields/heater-1.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-heater-1.png"
+    },
+    {
+     "id": "heater-2",
+     "label": "Heater, fine",
+     "image": "../../../docs/clips/r25-guard/shields/heater-2.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-heater-2.png"
+    },
+    {
+     "id": "heater-3",
+     "label": "Heater, grand",
+     "image": "../../../docs/clips/r25-guard/shields/heater-3.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-heater-3.png"
+    },
+    {
+     "id": "kite-0",
+     "label": "Kite, crude",
+     "image": "../../../docs/clips/r25-guard/shields/kite-0.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-kite-0.png"
+    },
+    {
+     "id": "kite-1",
+     "label": "Kite, plain",
+     "image": "../../../docs/clips/r25-guard/shields/kite-1.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-kite-1.png"
+    },
+    {
+     "id": "kite-2",
+     "label": "Kite, fine",
+     "image": "../../../docs/clips/r25-guard/shields/kite-2.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-kite-2.png"
+    },
+    {
+     "id": "kite-3",
+     "label": "Kite, grand",
+     "image": "../../../docs/clips/r25-guard/shields/kite-3.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-kite-3.png"
+    }
+   ],
+   "pick": [
+    "heater-0",
+    "heater-1",
+    "heater-2",
+    "heater-3",
+    "kite-0",
+    "kite-1",
+    "kite-2"
+   ]
+  },
+  {
+   "id": "tall",
+   "kind": "board",
+   "title": "Tall shields",
+   "text": "Tower, pavise, legion and long oval: thinner rims, parts lined up.",
+   "why": "Rims cut to 4.5. Bands, spines and bosses end at the rim, bolts are mirrored, and the grand tower's field follows its battlement. Legion wings sit above the boss, not under its bar.",
+   "items": [
+    {
+     "id": "tower-0",
+     "label": "Tower, crude",
+     "image": "../../../docs/clips/r25-guard/shields/tower-0.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-tower-0.png"
+    },
+    {
+     "id": "tower-1",
+     "label": "Tower, plain",
+     "image": "../../../docs/clips/r25-guard/shields/tower-1.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-tower-1.png"
+    },
+    {
+     "id": "tower-2",
+     "label": "Tower, fine",
+     "image": "../../../docs/clips/r25-guard/shields/tower-2.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-tower-2.png"
+    },
+    {
+     "id": "tower-3",
+     "label": "Tower, grand",
+     "image": "../../../docs/clips/r25-guard/shields/tower-3.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-tower-3.png"
+    },
+    {
+     "id": "pavise-0",
+     "label": "Pavise, crude",
+     "image": "../../../docs/clips/r25-guard/shields/pavise-0.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-pavise-0.png"
+    },
+    {
+     "id": "pavise-1",
+     "label": "Pavise, plain",
+     "image": "../../../docs/clips/r25-guard/shields/pavise-1.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-pavise-1.png"
+    },
+    {
+     "id": "pavise-2",
+     "label": "Pavise, fine",
+     "image": "../../../docs/clips/r25-guard/shields/pavise-2.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-pavise-2.png"
+    },
+    {
+     "id": "pavise-3",
+     "label": "Pavise, grand",
+     "image": "../../../docs/clips/r25-guard/shields/pavise-3.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-pavise-3.png"
+    },
+    {
+     "id": "scutum-0",
+     "label": "Legion, plain",
+     "image": "../../../docs/clips/r25-guard/shields/scutum-0.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-scutum-0.png"
+    },
+    {
+     "id": "scutum-1",
+     "label": "Legion, fine",
+     "image": "../../../docs/clips/r25-guard/shields/scutum-1.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-scutum-1.png"
+    },
+    {
+     "id": "scutum-2",
+     "label": "Legion, grand",
+     "image": "../../../docs/clips/r25-guard/shields/scutum-2.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-scutum-2.png"
+    },
+    {
+     "id": "oval-0",
+     "label": "Long oval, plain",
+     "image": "../../../docs/clips/r25-guard/shields/oval-0.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-oval-0.png"
+    },
+    {
+     "id": "oval-1",
+     "label": "Long oval, fine",
+     "image": "../../../docs/clips/r25-guard/shields/oval-1.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-oval-1.png"
+    },
+    {
+     "id": "oval-2",
+     "label": "Long oval, grand",
+     "image": "../../../docs/clips/r25-guard/shields/oval-2.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-oval-2.png"
+    }
+   ],
+   "pick": [
+    "tower-1",
+    "tower-2",
+    "tower-3",
+    "pavise-2",
+    "scutum-1",
+    "oval-1"
+   ]
+  },
+  {
+   "id": "odd",
+   "kind": "board",
+   "title": "Odd shapes",
+   "text": "Crescent, hide, spiked, lantern and shell shields.",
+   "why": "The spiked shield has small spikes between the big ones and no grey marks on its face. The crescent emblem is a clean shape now.",
+   "items": [
+    {
+     "id": "pelta-0",
+     "label": "Crescent, plain",
+     "image": "../../../docs/clips/r25-guard/shields/pelta-0.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-pelta-0.png"
+    },
+    {
+     "id": "pelta-1",
+     "label": "Crescent, fine",
+     "image": "../../../docs/clips/r25-guard/shields/pelta-1.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-pelta-1.png"
+    },
+    {
+     "id": "pelta-2",
+     "label": "Crescent, grand",
+     "image": "../../../docs/clips/r25-guard/shields/pelta-2.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-pelta-2.png"
+    },
+    {
+     "id": "hide-0",
+     "label": "Hide, crude",
+     "image": "../../../docs/clips/r25-guard/shields/hide-0.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-hide-0.png"
+    },
+    {
+     "id": "hide-1",
+     "label": "Hide, plain",
+     "image": "../../../docs/clips/r25-guard/shields/hide-1.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-hide-1.png"
+    },
+    {
+     "id": "hide-2",
+     "label": "Hide, fine",
+     "image": "../../../docs/clips/r25-guard/shields/hide-2.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-hide-2.png"
+    },
+    {
+     "id": "spiked-0",
+     "label": "Spiked, plain",
+     "image": "../../../docs/clips/r25-guard/shields/spiked-0.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-spiked-0.png"
+    },
+    {
+     "id": "spiked-1",
+     "label": "Spiked, fine",
+     "image": "../../../docs/clips/r25-guard/shields/spiked-1.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-spiked-1.png"
+    },
+    {
+     "id": "lantern-0",
+     "label": "Lantern, plain",
+     "image": "../../../docs/clips/r25-guard/shields/lantern-0.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-lantern-0.png"
+    },
+    {
+     "id": "lantern-1",
+     "label": "Lantern, fine",
+     "image": "../../../docs/clips/r25-guard/shields/lantern-1.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-lantern-1.png"
+    },
+    {
+     "id": "carapace-0",
+     "label": "Shell shield",
+     "image": "../../../docs/clips/r25-guard/shields/carapace-0.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-carapace-0.png"
+    }
+   ],
+   "pick": [
+    "pelta-1",
+    "hide-1",
+    "spiked-1",
+    "lantern-0"
+   ]
+  },
+  {
+   "id": "guard",
+   "kind": "board",
+   "title": "Hand guards",
+   "text": "The guard's arm now goes under the body. Wraps show skin.",
+   "why": "Wraps: three dark bands with skin between, not a bandaged hand. Bracer: a plain cuff, under the shoulder. Gauntlets: no light lines on the plates. They stay small at game size; only the parrying hook reads well.",
+   "items": [
+    {
+     "id": "guard-0",
+     "label": "Wraps",
+     "image": "../../../docs/clips/r25-guard/shields/guard-0.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-guard-0.png"
+    },
+    {
+     "id": "guard-1",
+     "label": "Bracer",
+     "image": "../../../docs/clips/r25-guard/shields/guard-1.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-guard-1.png"
+    },
+    {
+     "id": "guard-2",
+     "label": "Gauntlet",
+     "image": "../../../docs/clips/r25-guard/shields/guard-2.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-guard-2.png"
+    },
+    {
+     "id": "guard-3",
+     "label": "Parrying gauntlet",
+     "image": "../../../docs/clips/r25-guard/shields/guard-3.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-guard-3.png"
+    }
+   ],
+   "pick": [
+    "guard-2",
+    "guard-3"
+   ]
+  },
+  {
+   "id": "material",
+   "kind": "board",
+   "title": "What it is made of",
+   "text": "The plain round shield in twelve materials. Metal is plain: no shine.",
+   "why": "No hammer dents, no shine patches, no white lines on bone, no glare on crystal: each material is its colour plus its own flat marks (boards, weave, patches, ribs, plates).",
+   "items": [
+    {
+     "id": "mat-wood",
+     "label": "Wood",
+     "image": "../../../docs/clips/r25-guard/shields/mat-wood.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-mat-wood.png"
+    },
+    {
+     "id": "mat-oak",
+     "label": "Dark oak",
+     "image": "../../../docs/clips/r25-guard/shields/mat-oak.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-mat-oak.png"
+    },
+    {
+     "id": "mat-wicker",
+     "label": "Wicker",
+     "image": "../../../docs/clips/r25-guard/shields/mat-wicker.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-mat-wicker.png"
+    },
+    {
+     "id": "mat-hide",
+     "label": "Hide",
+     "image": "../../../docs/clips/r25-guard/shields/mat-hide.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-mat-hide.png"
+    },
+    {
+     "id": "mat-leather",
+     "label": "Leather",
+     "image": "../../../docs/clips/r25-guard/shields/mat-leather.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-mat-leather.png"
+    },
+    {
+     "id": "mat-bronze",
+     "label": "Bronze",
+     "image": "../../../docs/clips/r25-guard/shields/mat-bronze.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-mat-bronze.png"
+    },
+    {
+     "id": "mat-copper",
+     "label": "Copper",
+     "image": "../../../docs/clips/r25-guard/shields/mat-copper.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-mat-copper.png"
+    },
+    {
+     "id": "mat-iron",
+     "label": "Iron",
+     "image": "../../../docs/clips/r25-guard/shields/mat-iron.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-mat-iron.png"
+    },
+    {
+     "id": "mat-steel",
+     "label": "Steel",
+     "image": "../../../docs/clips/r25-guard/shields/mat-steel.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-mat-steel.png"
+    },
+    {
+     "id": "mat-gold",
+     "label": "Gold",
+     "image": "../../../docs/clips/r25-guard/shields/mat-gold.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-mat-gold.png"
+    },
+    {
+     "id": "mat-bone",
+     "label": "Bone",
+     "image": "../../../docs/clips/r25-guard/shields/mat-bone.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-mat-bone.png"
+    },
+    {
+     "id": "mat-crystal",
+     "label": "Crystal",
+     "image": "../../../docs/clips/r25-guard/shields/mat-crystal.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-mat-crystal.png"
+    }
+   ],
+   "pick": [
+    "mat-wood",
+    "mat-oak",
+    "mat-leather",
+    "mat-bronze",
+    "mat-iron",
+    "mat-steel",
+    "mat-gold"
+   ]
+  },
+  {
+   "id": "wear",
+   "kind": "board",
+   "title": "Wear and damage",
+   "text": "No arrows. One plain crack. Marks are in the paint, under the boss and bands.",
+   "why": "Cracked: one dark crack, no lighter line, no branch. Dents are soft dark scoops with no light edge. Chips, cracks and dents lie in the surface, so a boss or band sits over them.",
+   "items": [
+    {
+     "id": "cond-heater-pristine",
+     "label": "As new",
+     "image": "../../../docs/clips/r25-guard/shields/cond-heater-pristine.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-cond-heater-pristine.png"
+    },
+    {
+     "id": "cond-heater-worn",
+     "label": "Chipped paint",
+     "image": "../../../docs/clips/r25-guard/shields/cond-heater-worn.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-cond-heater-worn.png"
+    },
+    {
+     "id": "cond-heater-dented",
+     "label": "Dented",
+     "image": "../../../docs/clips/r25-guard/shields/cond-heater-dented.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-cond-heater-dented.png"
+    },
+    {
+     "id": "cond-heater-cracked",
+     "label": "Cracked",
+     "image": "../../../docs/clips/r25-guard/shields/cond-heater-cracked.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-cond-heater-cracked.png"
+    },
+    {
+     "id": "cond-heater-splintered",
+     "label": "Splintered",
+     "image": "../../../docs/clips/r25-guard/shields/cond-heater-splintered.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-cond-heater-splintered.png"
+    },
+    {
+     "id": "cond-heater-patched",
+     "label": "Patched",
+     "image": "../../../docs/clips/r25-guard/shields/cond-heater-patched.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-cond-heater-patched.png"
+    },
+    {
+     "id": "cond-heater-broken",
+     "label": "Half broken",
+     "image": "../../../docs/clips/r25-guard/shields/cond-heater-broken.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-cond-heater-broken.png"
+    },
+    {
+     "id": "cond-round-worn",
+     "label": "Round: chipped",
+     "image": "../../../docs/clips/r25-guard/shields/cond-round-worn.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-cond-round-worn.png"
+    },
+    {
+     "id": "cond-round-dented",
+     "label": "Round: dented",
+     "image": "../../../docs/clips/r25-guard/shields/cond-round-dented.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-cond-round-dented.png"
+    },
+    {
+     "id": "cond-round-cracked",
+     "label": "Round: cracked",
+     "image": "../../../docs/clips/r25-guard/shields/cond-round-cracked.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-cond-round-cracked.png"
+    },
+    {
+     "id": "cond-round-splintered",
+     "label": "Round: splintered",
+     "image": "../../../docs/clips/r25-guard/shields/cond-round-splintered.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-cond-round-splintered.png"
+    },
+    {
+     "id": "cond-round-patched",
+     "label": "Round: patched",
+     "image": "../../../docs/clips/r25-guard/shields/cond-round-patched.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-cond-round-patched.png"
+    },
+    {
+     "id": "cond-round-broken",
+     "label": "Round: half broken",
+     "image": "../../../docs/clips/r25-guard/shields/cond-round-broken.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-cond-round-broken.png"
+    }
+   ],
+   "pick": [
+    "cond-heater-pristine",
+    "cond-heater-cracked",
+    "cond-heater-broken",
+    "cond-round-splintered"
+   ]
+  },
+  {
+   "id": "emblem",
+   "kind": "board",
+   "title": "Emblems",
+   "text": "Flat paint now: no shadow under them. A sideways moon added.",
+   "why": "Each emblem is painted flat on the field and split by the same dark step as the rest of the shield, so it reads as paint. New: the sideways moon, and an eight-part field. Tree, flame and crown redrawn.",
+   "items": [
+    {
+     "id": "emb-cross",
+     "label": "Cross",
+     "image": "../../../docs/clips/r25-guard/shields/emb-cross.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-emb-cross.png"
+    },
+    {
+     "id": "emb-saltire",
+     "label": "Saltire",
+     "image": "../../../docs/clips/r25-guard/shields/emb-saltire.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-emb-saltire.png"
+    },
+    {
+     "id": "emb-chevron",
+     "label": "Chevron",
+     "image": "../../../docs/clips/r25-guard/shields/emb-chevron.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-emb-chevron.png"
+    },
+    {
+     "id": "emb-pale",
+     "label": "Pale",
+     "image": "../../../docs/clips/r25-guard/shields/emb-pale.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-emb-pale.png"
+    },
+    {
+     "id": "emb-fess",
+     "label": "Fess",
+     "image": "../../../docs/clips/r25-guard/shields/emb-fess.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-emb-fess.png"
+    },
+    {
+     "id": "emb-bend",
+     "label": "Bend",
+     "image": "../../../docs/clips/r25-guard/shields/emb-bend.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-emb-bend.png"
+    },
+    {
+     "id": "emb-quarter",
+     "label": "Quarters",
+     "image": "../../../docs/clips/r25-guard/shields/emb-quarter.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-emb-quarter.png"
+    },
+    {
+     "id": "emb-chief",
+     "label": "Chief",
+     "image": "../../../docs/clips/r25-guard/shields/emb-chief.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-emb-chief.png"
+    },
+    {
+     "id": "emb-gyron",
+     "label": "Eight parts",
+     "image": "../../../docs/clips/r25-guard/shields/emb-gyron.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-emb-gyron.png"
+    },
+    {
+     "id": "emb-roundel",
+     "label": "Roundel",
+     "image": "../../../docs/clips/r25-guard/shields/emb-roundel.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-emb-roundel.png"
+    },
+    {
+     "id": "emb-sun",
+     "label": "Sun",
+     "image": "../../../docs/clips/r25-guard/shields/emb-sun.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-emb-sun.png"
+    },
+    {
+     "id": "emb-crescent",
+     "label": "Crescent",
+     "image": "../../../docs/clips/r25-guard/shields/emb-crescent.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-emb-crescent.png"
+    },
+    {
+     "id": "emb-moon",
+     "label": "Moon",
+     "image": "../../../docs/clips/r25-guard/shields/emb-moon.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-emb-moon.png"
+    },
+    {
+     "id": "emb-star",
+     "label": "Star",
+     "image": "../../../docs/clips/r25-guard/shields/emb-star.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-emb-star.png"
+    },
+    {
+     "id": "emb-lozenge",
+     "label": "Lozenge",
+     "image": "../../../docs/clips/r25-guard/shields/emb-lozenge.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-emb-lozenge.png"
+    },
+    {
+     "id": "emb-skull",
+     "label": "Skull",
+     "image": "../../../docs/clips/r25-guard/shields/emb-skull.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-emb-skull.png"
+    },
+    {
+     "id": "emb-tree",
+     "label": "Tree",
+     "image": "../../../docs/clips/r25-guard/shields/emb-tree.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-emb-tree.png"
+    },
+    {
+     "id": "emb-flame",
+     "label": "Flame",
+     "image": "../../../docs/clips/r25-guard/shields/emb-flame.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-emb-flame.png"
+    },
+    {
+     "id": "emb-wave",
+     "label": "Wave",
+     "image": "../../../docs/clips/r25-guard/shields/emb-wave.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-emb-wave.png"
+    },
+    {
+     "id": "emb-eye",
+     "label": "Eye",
+     "image": "../../../docs/clips/r25-guard/shields/emb-eye.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-emb-eye.png"
+    },
+    {
+     "id": "emb-bolt",
+     "label": "Bolt",
+     "image": "../../../docs/clips/r25-guard/shields/emb-bolt.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-emb-bolt.png"
+    },
+    {
+     "id": "emb-tower",
+     "label": "Tower",
+     "image": "../../../docs/clips/r25-guard/shields/emb-tower.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-emb-tower.png"
+    },
+    {
+     "id": "emb-crown",
+     "label": "Crown",
+     "image": "../../../docs/clips/r25-guard/shields/emb-crown.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-emb-crown.png"
+    },
+    {
+     "id": "emb-wings",
+     "label": "Wings",
+     "image": "../../../docs/clips/r25-guard/shields/emb-wings.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-emb-wings.png"
+    },
+    {
+     "id": "emb-flower",
+     "label": "Flower",
+     "image": "../../../docs/clips/r25-guard/shields/emb-flower.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-emb-flower.png"
+    },
+    {
+     "id": "emb-hand",
+     "label": "Hand",
+     "image": "../../../docs/clips/r25-guard/shields/emb-hand.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-emb-hand.png"
+    },
+    {
+     "id": "emb-boar",
+     "label": "Boar",
+     "image": "../../../docs/clips/r25-guard/shields/emb-boar.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-emb-boar.png"
+    }
+   ],
+   "pick": [
+    "emb-cross",
+    "emb-chevron",
+    "emb-quarter",
+    "emb-sun",
+    "emb-crescent",
+    "emb-moon",
+    "emb-star",
+    "emb-lozenge",
+    "emb-tree",
+    "emb-tower",
+    "emb-wings"
+   ]
+  },
+  {
+   "id": "anchors",
+   "kind": "report",
+   "title": "Where magic goes",
+   "text": "No magic is drawn into a shield or charm now. Each gives a spot where an animated effect attaches.",
+   "why": "Shields: a line across the face and its middle point. Charms: a point and a reach. The casters lane draws the moving effect there. The dashed line and pink dot in these pictures are markers only.",
+   "images": [
+    "../../../docs/clips/r25-guard/anchors/shields.png",
+    "../../../docs/clips/r25-guard/anchors/charms.png"
+   ]
+  },
+  {
+   "id": "pendants",
+   "kind": "board",
+   "title": "Pendants",
+   "text": "Hung close under the chin now, not out in front.",
+   "why": "They used to hang far below the chin. Now the cord hides under the head and the piece sits just past the chin, like the plain person's own pendant. Crystal: one clean shard, no shine. No glints on metal.",
+   "items": [
+    {
+     "id": "items-pendant",
+     "label": "Pendant",
+     "image": "../../../docs/clips/r25-guard/charms/items-pendant.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-pendant.png"
+    },
+    {
+     "id": "items-medallion",
+     "label": "Medallion",
+     "image": "../../../docs/clips/r25-guard/charms/items-medallion.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-medallion.png"
+    },
+    {
+     "id": "items-locket",
+     "label": "Locket",
+     "image": "../../../docs/clips/r25-guard/charms/items-locket.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-locket.png"
+    },
+    {
+     "id": "items-shard",
+     "label": "Crystal shard",
+     "image": "../../../docs/clips/r25-guard/charms/items-shard.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-shard.png"
+    },
+    {
+     "id": "items-vial",
+     "label": "Vial",
+     "image": "../../../docs/clips/r25-guard/charms/items-vial.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-vial.png"
+    },
+    {
+     "id": "items-eye",
+     "label": "Eldritch eye",
+     "image": "../../../docs/clips/r25-guard/charms/items-eye.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-eye.png"
+    }
+   ],
+   "pick": [
+    "items-pendant",
+    "items-medallion",
+    "items-shard"
+   ]
+  },
+  {
+   "id": "holy",
+   "kind": "board",
+   "title": "Holy symbols",
+   "text": "Bigger and bolder, close under the chin.",
+   "why": "They were hard to see. Fewer fine lines now, and the frames grow by grade. At game size they still read as a small gold shape under the chin.",
+   "items": [
+    {
+     "id": "items-sun",
+     "label": "Sun disc",
+     "image": "../../../docs/clips/r25-guard/charms/items-sun.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-sun.png"
+    },
+    {
+     "id": "items-wheel",
+     "label": "Star wheel",
+     "image": "../../../docs/clips/r25-guard/charms/items-wheel.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-wheel.png"
+    },
+    {
+     "id": "items-crescent",
+     "label": "Crescent moon",
+     "image": "../../../docs/clips/r25-guard/charms/items-crescent.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-crescent.png"
+    },
+    {
+     "id": "items-holystar",
+     "label": "Six-point star",
+     "image": "../../../docs/clips/r25-guard/charms/items-holystar.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-holystar.png"
+    },
+    {
+     "id": "items-hand",
+     "label": "Open hand",
+     "image": "../../../docs/clips/r25-guard/charms/items-hand.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-hand.png"
+    }
+   ],
+   "pick": [
+    "items-sun",
+    "items-holystar"
+   ]
+  },
+  {
+   "id": "lucky",
+   "kind": "board",
+   "title": "Lucky charms",
+   "text": "Your picks kept. The key has a new bow.",
+   "why": "Key: one bold round bow with a collar at every grade, hung a little lower so the bow shows below the chin. Rabbit's foot and dice as they were, with no glints.",
+   "items": [
+    {
+     "id": "items-rabbitfoot",
+     "label": "Rabbit's foot",
+     "image": "../../../docs/clips/r25-guard/charms/items-rabbitfoot.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-rabbitfoot.png"
+    },
+    {
+     "id": "items-horseshoe",
+     "label": "Horseshoe",
+     "image": "../../../docs/clips/r25-guard/charms/items-horseshoe.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-horseshoe.png"
+    },
+    {
+     "id": "items-clover",
+     "label": "Clover",
+     "image": "../../../docs/clips/r25-guard/charms/items-clover.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-clover.png"
+    },
+    {
+     "id": "items-dice",
+     "label": "Lucky dice",
+     "image": "../../../docs/clips/r25-guard/charms/items-dice.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-dice.png"
+    },
+    {
+     "id": "items-key",
+     "label": "Key",
+     "image": "../../../docs/clips/r25-guard/charms/items-key.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-key.png"
+    },
+    {
+     "id": "grades-key-0",
+     "label": "Key: crude",
+     "image": "../../../docs/clips/r25-guard/charms/grades-key-0.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-key-0.png"
+    },
+    {
+     "id": "grades-key-1",
+     "label": "Key: plain",
+     "image": "../../../docs/clips/r25-guard/charms/grades-key-1.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-key-1.png"
+    },
+    {
+     "id": "grades-key-2",
+     "label": "Key: fine",
+     "image": "../../../docs/clips/r25-guard/charms/grades-key-2.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-key-2.png"
+    },
+    {
+     "id": "grades-key-3",
+     "label": "Key: ornate",
+     "image": "../../../docs/clips/r25-guard/charms/grades-key-3.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-key-3.png"
+    },
+    {
+     "id": "grades-key-4",
+     "label": "Key: legendary",
+     "image": "../../../docs/clips/r25-guard/charms/grades-key-4.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-key-4.png"
+    }
+   ],
+   "pick": [
+    "items-rabbitfoot",
+    "items-dice",
+    "items-key"
+   ]
+  },
+  {
+   "id": "strings",
+   "kind": "board",
+   "title": "Strings round the neck",
+   "text": "Close to the body now. Claw string cut, coins plain, rosary redone.",
+   "why": "Teeth hang just under the chin. Coins are plain discs, fewer and bigger. The rosary has bigger beads and a plain cross. The legendary tooth string is a plain gold line, no small beads.",
+   "items": [
+    {
+     "id": "items-teeth",
+     "label": "Tooth necklace",
+     "image": "../../../docs/clips/r25-guard/charms/items-teeth.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-teeth.png"
+    },
+    {
+     "id": "items-shells",
+     "label": "Shell string",
+     "image": "../../../docs/clips/r25-guard/charms/items-shells.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-shells.png"
+    },
+    {
+     "id": "items-coins",
+     "label": "Coin string",
+     "image": "../../../docs/clips/r25-guard/charms/items-coins.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-coins.png"
+    },
+    {
+     "id": "items-beads",
+     "label": "Bead string",
+     "image": "../../../docs/clips/r25-guard/charms/items-beads.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-beads.png"
+    },
+    {
+     "id": "items-prayer",
+     "label": "Prayer beads",
+     "image": "../../../docs/clips/r25-guard/charms/items-prayer.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-prayer.png"
+    },
+    {
+     "id": "items-rosary",
+     "label": "Rosary",
+     "image": "../../../docs/clips/r25-guard/charms/items-rosary.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-rosary.png"
+    },
+    {
+     "id": "grades-teeth-0",
+     "label": "Teeth: crude",
+     "image": "../../../docs/clips/r25-guard/charms/grades-teeth-0.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-teeth-0.png"
+    },
+    {
+     "id": "grades-teeth-1",
+     "label": "Teeth: plain",
+     "image": "../../../docs/clips/r25-guard/charms/grades-teeth-1.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-teeth-1.png"
+    },
+    {
+     "id": "grades-teeth-2",
+     "label": "Teeth: fine",
+     "image": "../../../docs/clips/r25-guard/charms/grades-teeth-2.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-teeth-2.png"
+    },
+    {
+     "id": "grades-teeth-3",
+     "label": "Teeth: ornate",
+     "image": "../../../docs/clips/r25-guard/charms/grades-teeth-3.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-teeth-3.png"
+    },
+    {
+     "id": "grades-teeth-4",
+     "label": "Teeth: legendary",
+     "image": "../../../docs/clips/r25-guard/charms/grades-teeth-4.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-teeth-4.png"
+    }
+   ],
+   "pick": [
+    "items-teeth",
+    "items-beads",
+    "items-prayer",
+    "grades-teeth-3",
+    "grades-teeth-4"
+   ]
+  },
+  {
+   "id": "spirit",
+   "kind": "board",
+   "title": "Spirit and dark charms",
+   "text": "No top bead on the feathers. No red eyes.",
+   "why": "Feather fetish: the bead is gone; a flat binding ties the quills and casts no shadow on them. Skull: plain sockets at every grade.",
+   "items": [
+    {
+     "id": "items-feathers",
+     "label": "Feather fetish",
+     "image": "../../../docs/clips/r25-guard/charms/items-feathers.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-feathers.png"
+    },
+    {
+     "id": "items-mask",
+     "label": "Spirit mask",
+     "image": "../../../docs/clips/r25-guard/charms/items-mask.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-mask.png"
+    },
+    {
+     "id": "items-skull",
+     "label": "Skull charm",
+     "image": "../../../docs/clips/r25-guard/charms/items-skull.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-skull.png"
+    }
+   ],
+   "pick": [
+    "items-feathers",
+    "items-skull"
+   ]
+  },
+  {
+   "id": "honours",
+   "kind": "board",
+   "title": "Honours (redo)",
+   "text": "Medal, torc, collar and chain of office, all redrawn.",
+   "why": "Medal: a short ribbon to a disc, a star, then a star on a plate. Torc: heavier, no twist marks. Collar: a broad band round the neck, showing round the head. Chain of office: a heavy line with plates and a badge.",
+   "items": [
+    {
+     "id": "items-medal",
+     "label": "Medal",
+     "image": "../../../docs/clips/r25-guard/charms/items-medal.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-medal.png"
+    },
+    {
+     "id": "items-torc",
+     "label": "Torc",
+     "image": "../../../docs/clips/r25-guard/charms/items-torc.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-torc.png"
+    },
+    {
+     "id": "items-collar",
+     "label": "Jewelled collar",
+     "image": "../../../docs/clips/r25-guard/charms/items-collar.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-collar.png"
+    },
+    {
+     "id": "items-office",
+     "label": "Chain of office",
+     "image": "../../../docs/clips/r25-guard/charms/items-office.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-office.png"
+    },
+    {
+     "id": "grades-medal-0",
+     "label": "Medal: crude",
+     "image": "../../../docs/clips/r25-guard/charms/grades-medal-0.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-medal-0.png"
+    },
+    {
+     "id": "grades-medal-1",
+     "label": "Medal: plain",
+     "image": "../../../docs/clips/r25-guard/charms/grades-medal-1.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-medal-1.png"
+    },
+    {
+     "id": "grades-medal-2",
+     "label": "Medal: fine",
+     "image": "../../../docs/clips/r25-guard/charms/grades-medal-2.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-medal-2.png"
+    },
+    {
+     "id": "grades-medal-3",
+     "label": "Medal: ornate",
+     "image": "../../../docs/clips/r25-guard/charms/grades-medal-3.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-medal-3.png"
+    },
+    {
+     "id": "grades-medal-4",
+     "label": "Medal: legendary",
+     "image": "../../../docs/clips/r25-guard/charms/grades-medal-4.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-medal-4.png"
+    },
+    {
+     "id": "grades-collar-0",
+     "label": "Collar: crude",
+     "image": "../../../docs/clips/r25-guard/charms/grades-collar-0.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-collar-0.png"
+    },
+    {
+     "id": "grades-collar-1",
+     "label": "Collar: plain",
+     "image": "../../../docs/clips/r25-guard/charms/grades-collar-1.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-collar-1.png"
+    },
+    {
+     "id": "grades-collar-2",
+     "label": "Collar: fine",
+     "image": "../../../docs/clips/r25-guard/charms/grades-collar-2.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-collar-2.png"
+    },
+    {
+     "id": "grades-collar-3",
+     "label": "Collar: ornate",
+     "image": "../../../docs/clips/r25-guard/charms/grades-collar-3.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-collar-3.png"
+    },
+    {
+     "id": "grades-collar-4",
+     "label": "Collar: legendary",
+     "image": "../../../docs/clips/r25-guard/charms/grades-collar-4.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-collar-4.png"
+    }
+   ],
+   "pick": [
+    "items-torc",
+    "items-office",
+    "grades-collar-3"
+   ]
+  },
+  {
+   "id": "ears",
+   "kind": "board",
+   "title": "Ears and nose (redo)",
+   "text": "At the ear lobe, at the plain person's size. Ear cuff cut.",
+   "why": "Round 24's were too big and hung into the hands. Now each hangs from the lobe onto the shoulder, sized like the approved earrings. The ear cuff was too small to read and is cut.",
+   "items": [
+    {
+     "id": "items-hoops",
+     "label": "Hoops",
+     "image": "../../../docs/clips/r25-guard/charms/items-hoops.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-hoops.png"
+    },
+    {
+     "id": "items-studs",
+     "label": "Studs",
+     "image": "../../../docs/clips/r25-guard/charms/items-studs.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-studs.png"
+    },
+    {
+     "id": "items-gemdrops",
+     "label": "Gem drops",
+     "image": "../../../docs/clips/r25-guard/charms/items-gemdrops.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-gemdrops.png"
+    },
+    {
+     "id": "items-featherear",
+     "label": "Feather",
+     "image": "../../../docs/clips/r25-guard/charms/items-featherear.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-featherear.png"
+    },
+    {
+     "id": "items-fangear",
+     "label": "Fang",
+     "image": "../../../docs/clips/r25-guard/charms/items-fangear.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-fangear.png"
+    },
+    {
+     "id": "items-plug",
+     "label": "Ear plug",
+     "image": "../../../docs/clips/r25-guard/charms/items-plug.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-plug.png"
+    },
+    {
+     "id": "items-nosering",
+     "label": "Nose ring",
+     "image": "../../../docs/clips/r25-guard/charms/items-nosering.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-nosering.png"
+    },
+    {
+     "id": "items-bullring",
+     "label": "Septum ring",
+     "image": "../../../docs/clips/r25-guard/charms/items-bullring.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-bullring.png"
+    },
+    {
+     "id": "grades-hoops-0",
+     "label": "Hoops: crude",
+     "image": "../../../docs/clips/r25-guard/charms/grades-hoops-0.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-hoops-0.png"
+    },
+    {
+     "id": "grades-hoops-1",
+     "label": "Hoops: plain",
+     "image": "../../../docs/clips/r25-guard/charms/grades-hoops-1.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-hoops-1.png"
+    },
+    {
+     "id": "grades-hoops-2",
+     "label": "Hoops: fine",
+     "image": "../../../docs/clips/r25-guard/charms/grades-hoops-2.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-hoops-2.png"
+    },
+    {
+     "id": "grades-hoops-3",
+     "label": "Hoops: ornate",
+     "image": "../../../docs/clips/r25-guard/charms/grades-hoops-3.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-hoops-3.png"
+    },
+    {
+     "id": "grades-hoops-4",
+     "label": "Hoops: legendary",
+     "image": "../../../docs/clips/r25-guard/charms/grades-hoops-4.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-hoops-4.png"
+    }
+   ],
+   "pick": [
+    "items-hoops",
+    "items-studs",
+    "items-featherear",
+    "items-nosering"
+   ]
+  },
+  {
+   "id": "hands",
+   "kind": "board",
+   "title": "Wrists and fingers",
+   "text": "Bangles without stacked shadows; cuff at the wrist; bigger beads.",
+   "why": "Bangles are one piece, so one never shades the next. The wide cuff sits at the wrist, not over the hand. Bead bracelet beads are bigger and overlap a little.",
+   "items": [
+    {
+     "id": "items-bangles",
+     "label": "Bangles",
+     "image": "../../../docs/clips/r25-guard/charms/items-bangles.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-bangles.png"
+    },
+    {
+     "id": "items-armcuff",
+     "label": "Wide cuff",
+     "image": "../../../docs/clips/r25-guard/charms/items-armcuff.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-armcuff.png"
+    },
+    {
+     "id": "items-beadwrist",
+     "label": "Bead bracelet",
+     "image": "../../../docs/clips/r25-guard/charms/items-beadwrist.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-beadwrist.png"
+    },
+    {
+     "id": "items-charmwrist",
+     "label": "Charm bracelet",
+     "image": "../../../docs/clips/r25-guard/charms/items-charmwrist.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-charmwrist.png"
+    },
+    {
+     "id": "items-wrap",
+     "label": "Leather wrap",
+     "image": "../../../docs/clips/r25-guard/charms/items-wrap.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-wrap.png"
+    },
+    {
+     "id": "items-spikeband",
+     "label": "Spiked band",
+     "image": "../../../docs/clips/r25-guard/charms/items-spikeband.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-spikeband.png"
+    },
+    {
+     "id": "items-band",
+     "label": "Plain band",
+     "image": "../../../docs/clips/r25-guard/charms/items-band.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-band.png"
+    },
+    {
+     "id": "items-signet",
+     "label": "Signet",
+     "image": "../../../docs/clips/r25-guard/charms/items-signet.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-signet.png"
+    },
+    {
+     "id": "items-gemring",
+     "label": "Gem ring",
+     "image": "../../../docs/clips/r25-guard/charms/items-gemring.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-gemring.png"
+    },
+    {
+     "id": "items-knuckles",
+     "label": "Knuckle rings",
+     "image": "../../../docs/clips/r25-guard/charms/items-knuckles.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-knuckles.png"
+    },
+    {
+     "id": "items-clawring",
+     "label": "Claw ring",
+     "image": "../../../docs/clips/r25-guard/charms/items-clawring.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-clawring.png"
+    },
+    {
+     "id": "grades-armcuff-0",
+     "label": "Cuff: crude",
+     "image": "../../../docs/clips/r25-guard/charms/grades-armcuff-0.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-armcuff-0.png"
+    },
+    {
+     "id": "grades-armcuff-1",
+     "label": "Cuff: plain",
+     "image": "../../../docs/clips/r25-guard/charms/grades-armcuff-1.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-armcuff-1.png"
+    },
+    {
+     "id": "grades-armcuff-2",
+     "label": "Cuff: fine",
+     "image": "../../../docs/clips/r25-guard/charms/grades-armcuff-2.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-armcuff-2.png"
+    },
+    {
+     "id": "grades-armcuff-3",
+     "label": "Cuff: ornate",
+     "image": "../../../docs/clips/r25-guard/charms/grades-armcuff-3.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-armcuff-3.png"
+    },
+    {
+     "id": "grades-armcuff-4",
+     "label": "Cuff: legendary",
+     "image": "../../../docs/clips/r25-guard/charms/grades-armcuff-4.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-armcuff-4.png"
+    }
+   ],
+   "pick": [
+    "items-bangles",
+    "items-armcuff",
+    "items-beadwrist",
+    "items-spikeband"
+   ]
+  },
+  {
+   "id": "hip",
+   "kind": "board",
+   "title": "At the hip (redo)",
+   "text": "Hung at the body's side, tucked under the shoulder, behind the hand.",
+   "why": "Round 24 hung them in the air beside the hand. Now the top tucks under the shoulder and the rest shows past the body's edge. Fewer, bigger shapes. Book, bell, scroll case and belt skull cut.",
+   "items": [
+    {
+     "id": "items-pouch",
+     "label": "Coin pouch",
+     "image": "../../../docs/clips/r25-guard/charms/items-pouch.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-pouch.png"
+    },
+    {
+     "id": "items-satchel",
+     "label": "Satchel",
+     "image": "../../../docs/clips/r25-guard/charms/items-satchel.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-satchel.png"
+    },
+    {
+     "id": "items-flask",
+     "label": "Potion flask",
+     "image": "../../../docs/clips/r25-guard/charms/items-flask.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-flask.png"
+    },
+    {
+     "id": "items-hipflask",
+     "label": "Hip flask",
+     "image": "../../../docs/clips/r25-guard/charms/items-hipflask.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-hipflask.png"
+    },
+    {
+     "id": "items-gourd",
+     "label": "Gourd",
+     "image": "../../../docs/clips/r25-guard/charms/items-gourd.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-gourd.png"
+    },
+    {
+     "id": "items-lantern",
+     "label": "Belt lantern",
+     "image": "../../../docs/clips/r25-guard/charms/items-lantern.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-lantern.png"
+    },
+    {
+     "id": "items-keyring",
+     "label": "Key ring",
+     "image": "../../../docs/clips/r25-guard/charms/items-keyring.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-keyring.png"
+    },
+    {
+     "id": "items-horn",
+     "label": "Horn",
+     "image": "../../../docs/clips/r25-guard/charms/items-horn.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-horn.png"
+    },
+    {
+     "id": "items-fetish",
+     "label": "Fetish bundle",
+     "image": "../../../docs/clips/r25-guard/charms/items-fetish.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-fetish.png"
+    },
+    {
+     "id": "grades-pouch-0",
+     "label": "Pouch: crude",
+     "image": "../../../docs/clips/r25-guard/charms/grades-pouch-0.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-pouch-0.png"
+    },
+    {
+     "id": "grades-pouch-1",
+     "label": "Pouch: plain",
+     "image": "../../../docs/clips/r25-guard/charms/grades-pouch-1.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-pouch-1.png"
+    },
+    {
+     "id": "grades-pouch-2",
+     "label": "Pouch: fine",
+     "image": "../../../docs/clips/r25-guard/charms/grades-pouch-2.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-pouch-2.png"
+    },
+    {
+     "id": "grades-pouch-3",
+     "label": "Pouch: ornate",
+     "image": "../../../docs/clips/r25-guard/charms/grades-pouch-3.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-pouch-3.png"
+    },
+    {
+     "id": "grades-pouch-4",
+     "label": "Pouch: legendary",
+     "image": "../../../docs/clips/r25-guard/charms/grades-pouch-4.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-pouch-4.png"
+    }
+   ],
+   "pick": [
+    "items-pouch",
+    "items-flask",
+    "items-gourd",
+    "items-keyring"
+   ]
+  },
+  {
+   "id": "grades",
+   "kind": "board",
+   "title": "Grades",
+   "text": "The ladders: pendant and sun disc.",
+   "why": "Each grade changes the outline: a frame, then a scalloped frame with a drop, then a rayed star.",
+   "items": [
+    {
+     "id": "grades-pendant-0",
+     "label": "Pendant: crude",
+     "image": "../../../docs/clips/r25-guard/charms/grades-pendant-0.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-pendant-0.png"
+    },
+    {
+     "id": "grades-pendant-1",
+     "label": "Pendant: plain",
+     "image": "../../../docs/clips/r25-guard/charms/grades-pendant-1.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-pendant-1.png"
+    },
+    {
+     "id": "grades-pendant-2",
+     "label": "Pendant: fine",
+     "image": "../../../docs/clips/r25-guard/charms/grades-pendant-2.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-pendant-2.png"
+    },
+    {
+     "id": "grades-pendant-3",
+     "label": "Pendant: ornate",
+     "image": "../../../docs/clips/r25-guard/charms/grades-pendant-3.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-pendant-3.png"
+    },
+    {
+     "id": "grades-pendant-4",
+     "label": "Pendant: legendary",
+     "image": "../../../docs/clips/r25-guard/charms/grades-pendant-4.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-pendant-4.png"
+    },
+    {
+     "id": "grades-sun-0",
+     "label": "Sun: crude",
+     "image": "../../../docs/clips/r25-guard/charms/grades-sun-0.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-sun-0.png"
+    },
+    {
+     "id": "grades-sun-1",
+     "label": "Sun: plain",
+     "image": "../../../docs/clips/r25-guard/charms/grades-sun-1.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-sun-1.png"
+    },
+    {
+     "id": "grades-sun-2",
+     "label": "Sun: fine",
+     "image": "../../../docs/clips/r25-guard/charms/grades-sun-2.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-sun-2.png"
+    },
+    {
+     "id": "grades-sun-3",
+     "label": "Sun: ornate",
+     "image": "../../../docs/clips/r25-guard/charms/grades-sun-3.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-sun-3.png"
+    },
+    {
+     "id": "grades-sun-4",
+     "label": "Sun: legendary",
+     "image": "../../../docs/clips/r25-guard/charms/grades-sun-4.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-sun-4.png"
+    }
+   ],
+   "pick": [
+    "grades-pendant-1",
+    "grades-pendant-2",
+    "grades-sun-1",
+    "grades-sun-2"
+   ]
+  },
+  {
+   "id": "mats",
+   "kind": "board",
+   "title": "Materials, gems, wear",
+   "text": "Medallions in eight materials, pendants in eight gems, four wear states.",
+   "why": "No glints or shine on any of them; a big stone keeps only the soft spot the plain person's pendant has.",
+   "items": [
+    {
+     "id": "mats-wood",
+     "label": "Wood",
+     "image": "../../../docs/clips/r25-guard/charms/mats-wood.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-mats-wood.png"
+    },
+    {
+     "id": "mats-bone",
+     "label": "Bone",
+     "image": "../../../docs/clips/r25-guard/charms/mats-bone.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-mats-bone.png"
+    },
+    {
+     "id": "mats-bronze",
+     "label": "Bronze",
+     "image": "../../../docs/clips/r25-guard/charms/mats-bronze.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-mats-bronze.png"
+    },
+    {
+     "id": "mats-iron",
+     "label": "Iron",
+     "image": "../../../docs/clips/r25-guard/charms/mats-iron.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-mats-iron.png"
+    },
+    {
+     "id": "mats-silver",
+     "label": "Silver",
+     "image": "../../../docs/clips/r25-guard/charms/mats-silver.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-mats-silver.png"
+    },
+    {
+     "id": "mats-gold",
+     "label": "Gold",
+     "image": "../../../docs/clips/r25-guard/charms/mats-gold.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-mats-gold.png"
+    },
+    {
+     "id": "mats-crystal",
+     "label": "Crystal",
+     "image": "../../../docs/clips/r25-guard/charms/mats-crystal.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-mats-crystal.png"
+    },
+    {
+     "id": "mats-obsidian",
+     "label": "Obsidian",
+     "image": "../../../docs/clips/r25-guard/charms/mats-obsidian.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-mats-obsidian.png"
+    },
+    {
+     "id": "gems-ruby",
+     "label": "Ruby",
+     "image": "../../../docs/clips/r25-guard/charms/gems-ruby.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-gems-ruby.png"
+    },
+    {
+     "id": "gems-sapphire",
+     "label": "Sapphire",
+     "image": "../../../docs/clips/r25-guard/charms/gems-sapphire.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-gems-sapphire.png"
+    },
+    {
+     "id": "gems-emerald",
+     "label": "Emerald",
+     "image": "../../../docs/clips/r25-guard/charms/gems-emerald.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-gems-emerald.png"
+    },
+    {
+     "id": "gems-amethyst",
+     "label": "Amethyst",
+     "image": "../../../docs/clips/r25-guard/charms/gems-amethyst.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-gems-amethyst.png"
+    },
+    {
+     "id": "gems-aqua",
+     "label": "Aquamarine",
+     "image": "../../../docs/clips/r25-guard/charms/gems-aqua.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-gems-aqua.png"
+    },
+    {
+     "id": "gems-amber",
+     "label": "Amber",
+     "image": "../../../docs/clips/r25-guard/charms/gems-amber.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-gems-amber.png"
+    },
+    {
+     "id": "gems-pearl",
+     "label": "Pearl",
+     "image": "../../../docs/clips/r25-guard/charms/gems-pearl.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-gems-pearl.png"
+    },
+    {
+     "id": "gems-jet",
+     "label": "Jet",
+     "image": "../../../docs/clips/r25-guard/charms/gems-jet.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-gems-jet.png"
+    },
+    {
+     "id": "conds-medallion-new",
+     "label": "New",
+     "image": "../../../docs/clips/r25-guard/charms/conds-medallion-new.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-conds-medallion-new.png"
+    },
+    {
+     "id": "conds-medallion-worn",
+     "label": "Worn",
+     "image": "../../../docs/clips/r25-guard/charms/conds-medallion-worn.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-conds-medallion-worn.png"
+    },
+    {
+     "id": "conds-medallion-chipped",
+     "label": "Chipped",
+     "image": "../../../docs/clips/r25-guard/charms/conds-medallion-chipped.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-conds-medallion-chipped.png"
+    },
+    {
+     "id": "conds-medallion-broken",
+     "label": "Broken",
+     "image": "../../../docs/clips/r25-guard/charms/conds-medallion-broken.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-conds-medallion-broken.png"
+    }
+   ],
+   "pick": [
+    "mats-bronze",
+    "mats-gold",
+    "gems-ruby",
+    "gems-sapphire"
+   ]
+  },
+  {
+   "id": "kits",
+   "kind": "board",
+   "title": "Charms together",
+   "text": "Three charms on one person: priest, shaman, noble, sailor, fighter, mayor.",
+   "why": "Several pieces worn at once, on different builds, to check they sit together without clashing.",
+   "items": [
+    {
+     "id": "kits-cleric",
+     "label": "Village priest",
+     "image": "../../../docs/clips/r25-guard/charms/kits-cleric.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-kits-cleric.png"
+    },
+    {
+     "id": "kits-shaman",
+     "label": "Spirit talker",
+     "image": "../../../docs/clips/r25-guard/charms/kits-shaman.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-kits-shaman.png"
+    },
+    {
+     "id": "kits-noble",
+     "label": "Minor noble",
+     "image": "../../../docs/clips/r25-guard/charms/kits-noble.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-kits-noble.png"
+    },
+    {
+     "id": "kits-sailor",
+     "label": "Sailor ashore",
+     "image": "../../../docs/clips/r25-guard/charms/kits-sailor.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-kits-sailor.png"
+    },
+    {
+     "id": "kits-brute",
+     "label": "Pit fighter",
+     "image": "../../../docs/clips/r25-guard/charms/kits-brute.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-kits-brute.png"
+    },
+    {
+     "id": "kits-mayor",
+     "label": "Town mayor",
+     "image": "../../../docs/clips/r25-guard/charms/kits-mayor.png",
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-kits-mayor.png"
+    }
+   ],
+   "pick": [
+    "kits-cleric",
+    "kits-mayor"
+   ]
+  }
+ ]
+}

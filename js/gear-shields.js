@@ -17,6 +17,14 @@
 // soft fill and a darker right side on every shape; a contact shadow cast onto the body; no outline in the file
 // (js/parts.js adds it in game). Colours: `paint` and `paint2` are the player's two colours (the field and the
 // emblem); material and trim are what the shield is made of.
+//
+// Round 25 (lane r25-guard), a redo after the designer's review of round 24 ("go back through everything and do it
+// right"): the shading is the approved bearers' exactly (one hard dark step over the whole right half, rim included;
+// no crescent of light inside the rim, no glint on the rim's top left, no dome highlights); every contact shadow stays
+// on the shield (no shadow bits past its edge); emblems are flat paint; bolts round a rim are mirrored; the grand
+// heater's corner caps are part of its rim; no arrows stuck in; one plain crack; the baked school touches are gone (an
+// animated effect attaches at fxAnchor(spec, build), drawn by the casters lane); guards are redrawn and their arm goes
+// under the body.
 
 // ---------------------------------------------------------------- colour (as js/folk.js)
 const hx = (c) => { c = c.replace('#', ''); return [0, 2, 4].map((i) => parseInt(c.slice(i, i + 2), 16) / 255); };
@@ -40,7 +48,8 @@ const mixc = (a, b, t) => { const p = hx(a), q = hx(b); return to(p[0] + (q[0] -
 const INK = '#2B2230';
 
 // ---------------------------------------------------------------- geometry: shapes as point lists (centre 0,0)
-const f = (v) => String(Math.round(v * 10) / 10);
+let PREC = 10; // (round 25: emblems are built where the field's half-width is 1, so they are written to a thousandth)
+const f = (v) => String(Math.round(v * PREC) / PREC);
 const pathOf = (pts) => 'M ' + pts.map(([x, y]) => `${f(x)} ${f(y)}`).join(' L ') + ' Z';
 const openPath = (pts) => 'M ' + pts.map(([x, y]) => `${f(x)} ${f(y)}`).join(' L ');
 const circ = (cx, cy, r) => `M ${f(cx - r)} ${f(cy)} A ${f(r)} ${f(r)} 0 1 1 ${f(cx + r)} ${f(cy)} A ${f(r)} ${f(r)} 0 1 1 ${f(cx - r)} ${f(cy)} Z`;
@@ -177,19 +186,18 @@ export const MATERIALS = {
   oak:    { name: 'Dark oak', c: '#7E5634', marks: 'planks' },
   wicker: { name: 'Wicker', c: '#C9A266', marks: 'weave' },
   hide:   { name: 'Hide', c: '#E3CDA6', marks: 'hide' },
-  leather:{ name: 'Leather', c: '#93603A', marks: 'leather' },
-  bronze: { name: 'Bronze', c: '#C98A3E', marks: 'shine', metal: true },
-  copper: { name: 'Copper', c: '#C66F45', marks: 'shine', metal: true },
-  iron:   { name: 'Iron', c: '#858E9C', marks: 'hammered', metal: true },
-  steel:  { name: 'Steel', c: '#C3CAD5', marks: 'shine', metal: true },
-  gold:   { name: 'Gold', c: '#F2B53A', marks: 'shine', metal: true },
+  leather:{ name: 'Leather', c: '#7A4E30', marks: 'leather' },
+  bronze: { name: 'Bronze', c: '#C98A3E', marks: 'plain', metal: true },
+  copper: { name: 'Copper', c: '#C66F45', marks: 'plain', metal: true },
+  iron:   { name: 'Iron', c: '#858E9C', marks: 'plain', metal: true },
+  steel:  { name: 'Steel', c: '#C3CAD5', marks: 'plain', metal: true },
+  gold:   { name: 'Gold', c: '#F2B53A', marks: 'plain', metal: true },
   bone:   { name: 'Bone', c: '#E8DEC4', marks: 'bone' },
   shell:  { name: 'Turtle shell', c: '#7F8B4A', marks: 'scutes' },
   crystal:{ name: 'Crystal', c: '#9FD8E8', marks: 'facets' },
 };
 // the rim, boss and studs
 export const TRIMS = { none: null, wood: '#8A5A33', leather: '#6E4528', rope: '#B4975F', bronze: '#C98A3E', copper: '#C66F45', iron: '#7D8796', steel: '#C3CAD5', gold: '#F2B53A', bone: '#E8DEC4' };
-const GLINT = { bronze: '#FFE2B0', copper: '#FFD2B5', iron: '#E3E8EF', steel: '#FFFFFF', gold: '#FFF1B8', bone: '#FFFFFF', wood: '#E9C49A', leather: '#D9A77A', rope: '#F1E2BE', crystal: '#FFFFFF' };
 // the player's colours, a few to try with
 export const PAINTS = { blue: '#3D6CC0', red: '#C64B42', green: '#3F8F4C', teal: '#2E9E95', purple: '#7B53C2', black: '#3A3540', white: '#EDE8DC', yellow: '#E7B53C', orange: '#D9782E' };
 
@@ -205,29 +213,29 @@ export const FAMILIES = {
   buckler:{ name: 'Buckler', group: 'round', size: [40, 40], grades: G4, shape: (w, h, g) => (g >= 3 ? scallop(ellPts(w / 2, h / 2, 120), 8, 2.6) : ellPts(w / 2, h / 2)), rim: [0, 3, 3.5, 4],
     looks: [{ material: 'wood', decor: ['boss'], rough: 1 }, { material: 'iron', trim: 'iron', decor: ['boss'] }, { material: 'steel', trim: 'steel', decor: ['bigboss', 'studs'] }, { material: 'steel', trim: 'gold', decor: ['spikeboss', 'studs'] }] },
   round:  { name: 'Round shield', group: 'round', size: [68, 68], grades: G4, shape: (w, h, g) => (g >= 3 ? scallop(ellPts(w / 2, h / 2, 160), 12, 3) : ellPts(w / 2, h / 2)), rim: [0, 4, 4.5, 5],
-    looks: [{ material: 'wood', decor: ['lashing'], rough: 1.6 }, { material: 'wood', trim: 'iron', paint: true, decor: ['boss'] }, { material: 'wood', trim: 'iron', paint: true, emblem: 'cross', decor: ['boss', 'studs'] }, { material: 'wood', trim: 'steel', paint: true, emblem: 'sun', decor: ['bigboss', 'studs'] }] },
-  targe:  { name: 'Targe', group: 'round', size: [62, 62], grades: G4, shape: (w, h) => ellPts(w / 2, h / 2), rim: [0, 3.5, 3.5, 4],
-    looks: [{ material: 'leather', decor: ['boss'], rough: 1.2 }, { material: 'leather', trim: 'leather', decor: ['boss', 'studrings'] }, { material: 'leather', trim: 'bronze', decor: ['boss', 'studrings', 'knotwork'] }, { material: 'leather', trim: 'steel', decor: ['bossspike', 'studrings', 'knotwork'] }] },
-  aspis:  { name: 'Great round', group: 'round', size: [78, 78], grades: ['plain', 'fine', 'grand'], shape: (w, h) => ellPts(w / 2, h / 2), rim: [8, 9, 9],
-    looks: [{ material: 'wood', trim: 'wood', paint: true }, { material: 'bronze', trim: 'bronze', paint: true, emblem: 'eye' }, { material: 'bronze', trim: 'bronze', paint: true, emblem: 'star', decor: ['rimstuds', 'rimbands'] }] },
+    looks: [{ material: 'wood', decor: ['rawhide', 'boss'], rough: 1.6 }, { material: 'wood', trim: 'iron', paint: true, decor: ['boss'] }, { material: 'wood', trim: 'iron', paint: true, emblem: 'cross', decor: ['boss', 'studs'] }, { material: 'wood', trim: 'steel', paint: true, emblem: 'sun', decor: ['bigboss', 'studs'] }] },
+  targe:  { name: 'Targe', group: 'round', size: [62, 62], grades: G4, shape: (w, h) => ellPts(w / 2, h / 2), rim: [0, 3, 3, 3.5], // a Highland targe: dark leather, brass nails in rings, a brass boss
+    looks: [{ material: 'leather', decor: ['nailring'], rough: 0.8 }, { material: 'leather', trim: 'leather', decor: ['nailring', 'bigboss'] }, { material: 'leather', trim: 'bronze', decor: ['targe', 'bigboss'] }, { material: 'leather', trim: 'bronze', decor: ['targe', 'bossspike'] }] },
+  aspis:  { name: 'Great round', group: 'round', size: [78, 78], grades: ['plain', 'fine', 'grand'], shape: (w, h) => ellPts(w / 2, h / 2), rim: [5, 5.5, 5.5],
+    looks: [{ material: 'wood', trim: 'wood', paint: true, decor: ['paintband'] }, { material: 'bronze', trim: 'bronze', paint: true, emblem: 'gyron', decor: ['boss'] }, { material: 'bronze', trim: 'bronze', paint: true, emblem: 'star', decor: ['rimstuds'] }] },
   heater: { name: 'Heater', group: 'pointed', size: [72, 84], grades: G4, shape: heaterPts, rim: [0, 5, 5, 6], at: -0.08,
-    looks: [{ material: 'wood', decor: ['bands'], rough: 1.2 }, { material: 'wood', trim: 'iron', paint: true }, { material: 'wood', trim: 'steel', paint: true, emblem: 'chevron', decor: ['ridge'] }, { material: 'steel', trim: 'gold', paint: true, emblem: 'crown', decor: ['ridge', 'corners'] }] },
-  kite:   { name: 'Kite', group: 'pointed', size: [56, 98], grades: G4, shape: kitePts, rim: [0, 4.5, 4.5, 5], at: -0.18,
-    looks: [{ material: 'wood', decor: ['bands'], rough: 1.2 }, { material: 'wood', trim: 'iron', paint: true, decor: ['boss'] }, { material: 'wood', trim: 'steel', paint: true, emblem: 'lozenge', decor: ['boss', 'studs'] }, { material: 'steel', trim: 'gold', paint: true, emblem: 'cross', decor: ['ridge', 'studs'] }] },
-  tower:  { name: 'Tower shield', group: 'tall', size: [64, 86], grades: G4, shape: (w, h, g) => rectPts(w, h, g ? 8 : 3, g, 'tower'), rim: [0, 6, 6, 6], curved: true,
+    looks: [{ material: 'wood', decor: ['bands'], rough: 1.2 }, { material: 'wood', trim: 'iron', paint: true }, { material: 'wood', trim: 'steel', paint: true, emblem: 'chevron', decor: ['rimstuds'] }, { material: 'steel', trim: 'gold', paint: true, emblem: 'crown', decor: ['corners'] }] },
+  kite:   { name: 'Kite', group: 'pointed', size: [56, 98], grades: G4, shape: kitePts, rim: [0, 4.5, 4.5, 5], at: 0.36, // (the emblem below the boss, which sits high: round 25)
+    looks: [{ material: 'wood', decor: ['bands'], rough: 1.2 }, { material: 'wood', trim: 'iron', paint: true, decor: ['boss'] }, { material: 'wood', trim: 'steel', paint: true, emblem: 'lozenge', decor: ['boss', 'studs'] }, { material: 'steel', trim: 'gold', paint: true, emblem: 'cross', decor: ['studs'] }] },
+  tower:  { name: 'Tower shield', group: 'tall', size: [64, 86], grades: G4, shape: (w, h, g) => rectPts(w, h, g ? 8 : 3, g, 'tower'), rim: [0, 4.5, 4.5, 5], curved: true,
     looks: [{ material: 'oak', decor: ['bands'], rough: 1.1 }, { material: 'wood', trim: 'iron', paint: true, decor: ['boss'] }, { material: 'wood', trim: 'steel', paint: true, emblem: 'pale', decor: ['boss', 'rimstuds'] }, { material: 'steel', trim: 'gold', paint: true, emblem: 'tower', decor: ['rimstuds'] }] },
   pavise: { name: 'Pavise', group: 'tall', size: [68, 94], grades: G4, shape: (w, h, g) => rectPts(w, h, 8, g, 'pavise'), rim: [0, 4, 4, 5],
-    looks: [{ material: 'wood', decor: ['channel', 'bands'], rough: 1 }, { material: 'wood', trim: 'wood', paint: true, decor: ['channel'] }, { material: 'wood', trim: 'iron', paint: true, emblem: 'cross', decor: ['channel', 'rimstuds'] }, { material: 'wood', trim: 'steel', paint: true, emblem: 'sun', decor: ['channel', 'rimstuds', 'foot'] }] },
-  scutum: { name: 'Legion shield', group: 'tall', size: [60, 90], grades: ['plain', 'fine', 'grand'], shape: (w, h) => rectPts(w, h, 20, 1, 'scutum'), rim: [4, 4, 4.5], curved: true,
-    looks: [{ material: 'wood', trim: 'leather', paint: true, decor: ['hboss'] }, { material: 'wood', trim: 'bronze', paint: true, emblem: 'bolt', decor: ['hboss', 'spine'] }, { material: 'wood', trim: 'bronze', paint: true, emblem: 'wings', decor: ['hboss', 'spine', 'rimstuds'] }] },
+    looks: [{ material: 'wood', decor: ['bands'], rough: 1 }, { material: 'wood', trim: 'wood', paint: true, decor: ['channel'] }, { material: 'wood', trim: 'iron', paint: true, emblem: 'cross', decor: ['channel', 'rimstuds'] }, { material: 'wood', trim: 'steel', paint: true, emblem: 'sun', decor: ['channel', 'rimstuds', 'foot'] }] },
+  scutum: { name: 'Legion shield', group: 'tall', size: [60, 90], grades: ['plain', 'fine', 'grand'], shape: (w, h) => rectPts(w, h, 20, 1, 'scutum'), rim: [4, 4, 4.5], curved: true, at: -0.62, // (the wings above the boss)
+    looks: [{ material: 'wood', trim: 'leather', paint: true, decor: ['hboss'] }, { material: 'wood', trim: 'bronze', paint: true, emblem: 'wings', decor: ['hboss'] }, { material: 'wood', trim: 'bronze', paint: true, emblem: 'wings', decor: ['hboss', 'rimstuds', 'paintband'] }] },
   oval:   { name: 'Long oval', group: 'tall', size: [52, 90], grades: ['plain', 'fine', 'grand'], shape: (w, h) => ellPts(w / 2, h / 2), rim: [3.5, 4, 4.5],
-    looks: [{ material: 'wood', trim: 'leather', paint: true, decor: ['spine'] }, { material: 'wood', trim: 'bronze', paint: true, emblem: 'wave', decor: ['spine', 'longboss'] }, { material: 'wood', trim: 'bronze', paint: true, emblem: 'flower', decor: ['spine', 'longboss', 'rimstuds'] }] },
+    looks: [{ material: 'wood', trim: 'leather', paint: true, decor: ['spine'] }, { material: 'wood', trim: 'bronze', paint: true, decor: ['spine', 'longboss', 'paintband'] }, { material: 'wood', trim: 'bronze', paint: true, decor: ['spine', 'longboss', 'paintband', 'rimstuds'] }] },
   pelta:  { name: 'Crescent shield', group: 'light', size: [66, 62], grades: ['plain', 'fine', 'grand'], shape: peltaPts, rim: [3.5, 4, 4.5], at: 0.12,
     looks: [{ material: 'wicker', trim: 'leather' }, { material: 'leather', trim: 'bronze', paint: true, emblem: 'roundel', decor: ['horns'] }, { material: 'bronze', trim: 'gold', paint: true, emblem: 'crescent', decor: ['horns', 'rimstuds'] }] },
   hide:   { name: 'Hide shield', group: 'light', size: [50, 94], grades: ['crude', 'plain', 'fine'], shape: (w, h, g) => (g ? lensPts(w, h) : ellPts(30, 30)), rim: [0, 0, 0],
     looks: [{ material: 'hide', decor: ['frame', 'lacing'], rough: 1.2 }, { material: 'hide', decor: ['stick', 'ladder'] }, { material: 'hide', decor: ['stick', 'ladder2', 'tufts'] }] },
   spiked: { name: 'Spiked shield', group: 'light', size: [62, 62], grades: ['plain', 'fine'], shape: (w, h) => ellPts(w / 2, h / 2), rim: [4, 4.5],
-    looks: [{ material: 'oak', trim: 'iron', decor: ['rimspikes', 'boss'] }, { material: 'iron', trim: 'steel', decor: ['rimspikes', 'bossspike', 'studs'] }] },
+    looks: [{ material: 'oak', trim: 'iron', decor: ['rimspikes', 'boss'] }, { material: 'oak', trim: 'steel', decor: ['rimspikes', 'bossspike', 'studs'] }] },
   lantern:{ name: 'Lantern shield', group: 'light', size: [40, 40], grades: ['plain', 'fine'], shape: (w, h) => ellPts(w / 2, h / 2), rim: [3, 3.5],
     looks: [{ material: 'steel', trim: 'steel', decor: ['blade', 'gauntlet'] }, { material: 'steel', trim: 'gold', decor: ['blade', 'sideblades', 'gauntlet', 'lamp'] }] },
   carapace:{ name: 'Shell shield', group: 'light', size: [58, 74], grades: ['found'], shape: (w, h) => carapacePts(w, h), rim: [3.5], looks: [{ material: 'shell', trim: 'none', decor: [] }] },
@@ -258,55 +266,69 @@ const E = {
   chief:   () => rr(0, -1.75, 4, 2.2, 0),
   roundel: () => circ(0, 0, 0.5),
   sun:     () => pathOf(star(0, 0, 0.78, 0.46, 10)) ,
-  crescent:() => `M -0.58 -0.32 A 0.66 0.66 0 1 0 0.58 -0.32 A 0.5 0.5 0 1 1 -0.58 -0.32 Z`,
+  crescent:() => pathOf(crescentPts(0.66, 0.52, 0.3, 90)), // horns up (heraldry's crescent)
+  moon:    () => pathOf(crescentPts(0.66, 0.52, 0.3, 0)),  // on its side, horns toward the shield's right (an increscent)
   star:    () => pathOf(star(0, 0.04, 0.72, 0.3, 5)),
   lozenge: () => pathOf([[0, -0.62], [0.36, 0], [0, 0.62], [-0.36, 0]]),
   skull:   () => 'M -0.42 -0.05 C -0.48 -0.55 -0.2 -0.72 0 -0.72 C 0.2 -0.72 0.48 -0.55 0.42 -0.05 C 0.4 0.14 0.3 0.2 0.26 0.24 L 0.24 0.44 L -0.24 0.44 L -0.26 0.24 C -0.3 0.2 -0.4 0.14 -0.42 -0.05 Z ' + `M -0.08 -0.16 A 0.15 0.15 0 1 0 -0.38 -0.16 A 0.15 0.15 0 1 0 -0.08 -0.16 Z M 0.38 -0.16 A 0.15 0.15 0 1 0 0.08 -0.16 A 0.15 0.15 0 1 0 0.38 -0.16 Z`,
-  tree:    () => circ(0, -0.32, 0.36) + ' ' + circ(-0.3, -0.06, 0.3) + ' ' + circ(0.3, -0.06, 0.3) + ' ' + rr(0, 0.34, 0.2, 0.7, 0.04),
-  flame:   () => 'M 0 -0.75 C 0.18 -0.42 0.55 -0.2 0.5 0.18 C 0.46 0.5 0.22 0.68 0 0.68 C -0.24 0.68 -0.48 0.5 -0.5 0.2 C -0.52 -0.08 -0.3 -0.22 -0.24 -0.48 C -0.12 -0.32 -0.06 -0.24 -0.02 -0.18 C 0.06 -0.36 0.04 -0.56 0 -0.75 Z',
+  tree:    () => pathOf(Array.from({ length: 84 }, (_, i) => { const a = i / 84 * Math.PI * 2, r = 0.5 + 0.06 * Math.cos(7 * a); return [Math.cos(a) * r * 1.08, -0.2 + Math.sin(a) * r]; }).reverse()) + ' ' + pathOf([[-0.09, 0.2], [0.09, 0.2], [0.11, 0.52], [0.34, 0.7], [-0.34, 0.7], [-0.11, 0.52]]),
+  flame:   () => [[0, -0.78, 0.36, 1.48], [-0.32, -0.34, 0.24, 1.04], [0.32, -0.34, 0.24, 1.04]].map(([x, y, wd, L]) => `M ${f(x)} ${f(y)} C ${f(x + wd * 0.5)} ${f(y + L * 0.3)} ${f(x + wd * 1.3)} ${f(y + L * 0.62)} ${f(x + wd * 0.8)} ${f(y + L * 0.86)} C ${f(x + wd * 0.5)} ${f(y + L)} ${f(x - wd * 0.5)} ${f(y + L)} ${f(x - wd * 0.8)} ${f(y + L * 0.86)} C ${f(x - wd * 1.3)} ${f(y + L * 0.62)} ${f(x - wd * 0.5)} ${f(y + L * 0.3)} ${f(x)} ${f(y)} Z`).join(' '),
   wave:    () => ribbon(Array.from({ length: 17 }, (_, i) => [-1.3 + i * 2.6 / 16, -0.22 + 0.16 * Math.sin(i / 16 * Math.PI * 4)]), () => 0.13) + ' ' + ribbon(Array.from({ length: 17 }, (_, i) => [-1.3 + i * 2.6 / 16, 0.26 + 0.16 * Math.sin(i / 16 * Math.PI * 4)]), () => 0.13),
   eye:     () => 'M -0.7 0 C -0.4 -0.42 0.4 -0.42 0.7 0 C 0.4 0.42 -0.4 0.42 -0.7 0 Z ' + `M 0.2 0 A 0.2 0.2 0 1 0 -0.2 0 A 0.2 0.2 0 1 0 0.2 0 Z`,
   bolt:    () => pathOf([[0.12, -0.78], [-0.36, 0.06], [-0.04, 0.06], [-0.16, 0.78], [0.36, -0.12], [0.04, -0.12], [0.22, -0.78]]),
   tower:   () => pathOf([[-0.42, 0.55], [-0.42, -0.36], [-0.5, -0.36], [-0.5, -0.66], [-0.3, -0.66], [-0.3, -0.5], [-0.1, -0.5], [-0.1, -0.66], [0.1, -0.66], [0.1, -0.5], [0.3, -0.5], [0.3, -0.66], [0.5, -0.66], [0.5, -0.36], [0.42, -0.36], [0.42, 0.55]]) + ` M 0.12 0.55 L 0.12 0.22 A 0.12 0.12 0 0 0 -0.12 0.22 L -0.12 0.55 Z`,
-  crown:   () => pathOf([[-0.62, 0.38], [-0.7, -0.42], [-0.36, -0.08], [0, -0.6], [0.36, -0.08], [0.7, -0.42], [0.62, 0.38]]) + ' ' + rr(0, 0.5, 1.3, 0.26, 0.05),
+  crown:   () => pathOf([[-0.62, 0.46], [-0.62, 0.14], [-0.72, -0.4], [-0.34, -0.06], [0, -0.56], [0.34, -0.06], [0.72, -0.4], [0.62, 0.14], [0.62, 0.46]]) + ' ' + [[-0.72, -0.44], [0, -0.6], [0.72, -0.44]].map(([x, y]) => circ(x, y, 0.12)).join(' '), // one shape: a band with three points
+  gyron:   () => [0, 90, 180, 270].map((a) => pathOf(rot([[0, 0], [3, 0], [3 * Math.cos(Math.PI / 4), 3 * Math.sin(Math.PI / 4)]], a))).join(' '), // eight wedges, every other one painted
   wings:   () => [-1, 1].map((s) => pathOf([[0.08 * s, -0.1], [0.75 * s, -0.55], [0.95 * s, -0.25], [0.8 * s, -0.22], [0.92 * s, 0.02], [0.72 * s, 0.02], [0.8 * s, 0.24], [0.08 * s, 0.12]])).join(' ') + ' ' + rr(0, 0.05, 0.12, 0.9, 0.06),
   flower:  () => circles4(),
   hand:    () => 'M -0.34 0.6 L -0.34 -0.1 L -0.5 -0.32 C -0.56 -0.42 -0.44 -0.5 -0.36 -0.42 L -0.26 -0.3 L -0.26 -0.62 C -0.26 -0.72 -0.12 -0.72 -0.12 -0.62 L -0.12 -0.34 L -0.08 -0.72 C -0.08 -0.82 0.06 -0.82 0.06 -0.72 L 0.06 -0.34 L 0.12 -0.66 C 0.12 -0.76 0.26 -0.76 0.26 -0.66 L 0.24 -0.3 L 0.3 -0.52 C 0.32 -0.62 0.44 -0.6 0.42 -0.5 L 0.34 0 L 0.34 0.6 Z',
   boar:    () => 'M -0.62 0.05 C -0.62 -0.3 -0.3 -0.45 0.1 -0.42 C 0.42 -0.4 0.62 -0.22 0.66 0.02 L 0.78 0.12 L 0.62 0.2 C 0.5 0.32 0.3 0.36 0.1 0.36 L 0.12 0.58 L -0.04 0.58 L -0.08 0.36 L -0.3 0.34 L -0.34 0.58 L -0.5 0.58 L -0.5 0.28 C -0.6 0.22 -0.62 0.14 -0.62 0.05 Z',
 };
+// a crescent: a disc of radius R with a disc of radius r bitten out, its middle d off toward angle a (degrees, 90 = up)
+function crescentPts(R, r, d, a) {
+  const u = Math.atan2(-Math.sin(a * Math.PI / 180), Math.cos(a * Math.PI / 180)), c = [Math.cos(u) * d, Math.sin(u) * d];
+  const phi = Math.acos((R * R + d * d - r * r) / (2 * R * d)), psi = Math.acos((R * R - d * d - r * r) / (2 * d * r)), n = 48;
+  const out = Array.from({ length: n + 1 }, (_, i) => { const t = u + phi + (2 * Math.PI - 2 * phi) * i / n; return [Math.cos(t) * R, Math.sin(t) * R]; });
+  const ins = Array.from({ length: n + 1 }, (_, i) => { const t = u + (2 * Math.PI - psi) - (2 * Math.PI - 2 * psi) * i / n; return [c[0] + Math.cos(t) * r, c[1] + Math.sin(t) * r]; });
+  return cw([...out, ...ins.slice(1, -1)]);
+}
 function circles4() { return [[0, -0.36], [0.36, 0], [0, 0.36], [-0.36, 0]].map(([x, y]) => circ(x, y, 0.3)).join(' ') + ' ' + circ(0, 0, 0.26); }
 function rectP(cx, cy, w, h) { return [[cx - w / 2, cy - h / 2], [cx + w / 2, cy - h / 2], [cx + w / 2, cy + h / 2], [cx - w / 2, cy + h / 2]]; }
-export const EMBLEMS = Object.fromEntries(Object.keys(E).map((k) => [k, { name: k[0].toUpperCase() + k.slice(1) }]));
+export const EMBLEMS = Object.fromEntries(Object.keys(E).filter((k) => k !== 'flameOld').map((k) => [k, { name: k[0].toUpperCase() + k.slice(1) }]));
 const EVENODD = new Set(['skull', 'eye', 'tower', 'quarter']);
 
-export const DECOR = { boss: 'a round boss', bigboss: 'a big boss', spikeboss: 'a boss with a spike forward', bossspike: 'a boss with a long spike', studs: 'studs round the rim', rimstuds: 'big rivets on the rim', studrings: 'rings of brass studs', knotwork: 'tooled knotwork', bands: 'iron bands across', ridge: 'a raised middle ridge', corners: 'metal corner caps', channel: 'a raised channel', foot: 'a spiked foot', hboss: 'a long cross boss', spine: 'a long spine', longboss: 'a long boss', rimbands: 'rim bands', horns: 'horn caps', rimspikes: 'spikes round the rim', blade: 'a forward blade', sideblades: 'side blades', gauntlet: 'a built-in gauntlet', lamp: 'a small lamp', knob: 'a lid knob', crossbar: 'a cross board', nails: 'nails', cleats: 'cleats', zbrace: 'a Z brace', hinges: 'hinges', ring: 'a ring pull', lashing: 'lashing', frame: 'a stick frame', lacing: 'lacing', stick: 'a stick', ladder: 'a laced ladder', ladder2: 'a double ladder', tufts: 'fur tufts' };
-export const CONDITIONS = { pristine: 'As new', worn: 'Chipped paint', dented: 'Dented', cracked: 'Cracked', splintered: 'Splintered', arrows: 'Arrows in it', patched: 'Patched', broken: 'Half broken' };
+export const DECOR = { nailring: 'a ring of brass nails', targe: 'rings and spokes of brass nails', paintband: 'a painted band inside the rim', rawhide: 'a rawhide edge', boss: 'a round boss', bigboss: 'a big boss', spikeboss: 'a boss with a spike forward', bossspike: 'a boss with a long spike', studs: 'studs round the rim', rimstuds: 'big rivets on the rim', studrings: 'rings of brass studs', knotwork: 'tooled knotwork', bands: 'iron bands across', ridge: 'a raised middle ridge', corners: 'metal corner caps', channel: 'a raised channel', foot: 'a spiked foot', hboss: 'a long cross boss', spine: 'a long spine', longboss: 'a long boss', rimbands: 'rim bands', horns: 'horn caps', rimspikes: 'spikes round the rim', blade: 'a forward blade', sideblades: 'side blades', gauntlet: 'a built-in gauntlet', lamp: 'a small lamp', knob: 'a lid knob', crossbar: 'a cross board', nails: 'nails', cleats: 'cleats', zbrace: 'a Z brace', hinges: 'hinges', ring: 'a ring pull', lashing: 'lashing', frame: 'a stick frame', lacing: 'lacing', stick: 'a stick', ladder: 'a laced ladder', ladder2: 'a double ladder', tufts: 'fur tufts' };
+export const CONDITIONS = { pristine: 'As new', worn: 'Chipped paint', dented: 'Dented', cracked: 'Cracked', splintered: 'Splintered', patched: 'Patched', broken: 'Half broken' }; // (round 25: no arrows stuck in, the designer: "Should not have in general")
+// a school's touch is an animated effect drawn by the casters lane at fxAnchor(spec, build); nothing is baked into the art
 export const SCHOOLS = { none: 'None', radiant: 'Holy glow', frost: 'Frost rime', fire: 'Fire scorch', storm: 'Storm sparks', water: 'Water drips', dark: 'Soul fire', occult: 'Demon sigil', spirit: 'Spirit feathers', earth: 'Stone crust' };
 
 // ---------------------------------------------------------------- the drawing builder (lib.py's Sprite, ids prefixed)
+// Round 25 (lane r25-guard): every contact shadow is clipped to what lies under it (D.under: the shield's own face), so
+// nothing casts a shadow out past the shield's edge (the designer's "small weird bits of shading"); no dome gradients,
+// no glints (the approved bosses are plain discs).
 class Draw {
-  constructor(p) { this.p = p; this.defs = []; this.out = []; this.n = 0; this.cache = new Map(); }
+  constructor(p) { this.p = p; this.defs = []; this.out = []; this.n = 0; this.cache = new Map(); this.under = null; }
   id(k = 'i') { return `${this.p}${k}${++this.n}`; }
   grad(c, kind) {
     const key = c + kind; if (this.cache.has(key)) return this.cache.get(key);
     const i = this.id('g');
     if (kind === 'fill') this.defs.push(`<linearGradient id="${i}" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="${light(c, 1.1)}"/><stop offset="1" stop-color="${shade(c, 0.86)}"/></linearGradient>`);
     else if (kind === 'side') { const dk = shade(c, 0.45, 1.1); this.defs.push(`<linearGradient id="${i}" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${dk}" stop-opacity="0"/><stop offset="1" stop-color="${dk}" stop-opacity="0.42"/></linearGradient>`); }
-    else if (kind === 'curve') { const dk = shade(c, 0.45, 1.1); this.defs.push(`<linearGradient id="${i}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${dk}" stop-opacity="0.18"/><stop offset="0.22" stop-color="${dk}" stop-opacity="0"/><stop offset="0.6" stop-color="${dk}" stop-opacity="0"/><stop offset="1" stop-color="${dk}" stop-opacity="0.42"/></linearGradient>`); }
-    else if (kind === 'dome') this.defs.push(`<radialGradient id="${i}" cx="0.36" cy="0.32" r="0.8"><stop offset="0" stop-color="${light(c, 1.22)}"/><stop offset="0.55" stop-color="${c}"/><stop offset="1" stop-color="${shade(c, 0.62)}"/></radialGradient>`);
     this.cache.set(key, i); return i;
   }
-  // a shape: soft fill, darker right side, a contact shadow under it, decor clipped inside it
+  // a shape: soft fill, darker right side, a contact shadow under it (clipped to o.on, default the shield's face), decor
+  // clipped inside it; o.clip: the whole shape clipped (a part that lies on the face and must not pass its edge)
   shape(d, o = {}) {
-    const { color = null, fill = null, shadow = 0, sop = 0.28, side = true, curve = false, decor = '', T = '', rule = null, op = 1 } = o;
+    const { color = null, fill = null, shadow = 0, sop = 0.28, side = true, decor = '', T = '', rule = null, clip = null } = o;
+    const on = o.on === undefined ? this.under : o.on;
     const sid = this.id('s'), tr = T ? ` transform="${T}"` : '', fr = rule ? ` fill-rule="${rule}" clip-rule="${rule}"` : '';
     this.defs.push(`<path id="${sid}" d="${d}"${fr}/>`);
-    let s = op < 1 ? `<g opacity="${op}">` : '';
-    if (shadow) s += `<use href="#${sid}" transform="translate(0 ${shadow})${T ? ' ' + T : ''}" fill="${INK}" opacity="${sop}"/>`;
-    s += `<use href="#${sid}"${tr} fill="${fill || `url(#${this.grad(color, o.dome ? 'dome' : 'fill')})`}"/>`;
-    if (side && color && !o.dome) s += `<use href="#${sid}"${tr} fill="url(#${this.grad(color, curve ? 'curve' : 'side')})"/>`;
+    let s = clip ? `<g clip-path="url(#${clip})">` : '';
+    if (shadow) { const sh = `<use href="#${sid}" transform="translate(0 ${shadow})${T ? ' ' + T : ''}" fill="${INK}" opacity="${sop}"/>`; s += on ? `<g clip-path="url(#${on})">${sh}</g>` : sh; }
+    s += `<use href="#${sid}"${tr} fill="${fill || `url(#${this.grad(color, 'fill')})`}"/>`;
+    if (side && color) s += `<use href="#${sid}"${tr} fill="url(#${this.grad(color, 'side')})"/>`;
     if (decor) { const c = this.id('c'); this.defs.push(`<clipPath id="${c}"><use href="#${sid}"${tr}/></clipPath>`); s += `<g clip-path="url(#${c})">${T ? `<g transform="${T}">${decor}</g>` : decor}</g>`; }
-    if (op < 1) s += '</g>';
+    if (clip) s += '</g>';
     this.out.push(s);
     return sid;
   }
@@ -340,230 +362,211 @@ export function normalShield(specIn = {}) {
 }
 export const shieldName = (specIn) => { const s = normalShield(specIn), F = FAMILIES[s.family]; return `${F.grades.length > 1 ? F.grades[s.grade] + ' ' : ''}${F.name.toLowerCase()}`; };
 
+// ---------------------------------------------------------------- symmetric spots round an outline
+// n spots down the right half of a closed clockwise outline (from its top middle round to its bottom middle), evenly
+// spaced, and their mirror images on the left: bolts round a rim are always symmetric (the designer on the fine kite:
+// "Bolts on perimeter should be symmetrical"). ends: also one on the top middle and one on the bottom middle.
+function symSpots(pts, n, ends = false) {
+  const P = resample(pts, 360);
+  let top = 0, bot = 0;
+  P.forEach((p, i) => { if (p[1] < 0 && Math.abs(p[0]) < Math.abs(P[top][0]) + (p[1] < P[top][1] ? 0.6 : -0.6)) top = i; if (p[1] > 0 && Math.abs(p[0]) < Math.abs(P[bot][0]) + (p[1] > P[bot][1] ? 0.6 : -0.6)) bot = i; });
+  // walk from the top middle (going right: the outline is clockwise on screen) to the bottom middle
+  const chain = []; for (let i = top; ; i = (i + 1) % P.length) { chain.push(P[i]); if (i === bot || chain.length > P.length) break; }
+  const seg = chain.map((p, i) => (i ? Math.hypot(p[0] - chain[i - 1][0], p[1] - chain[i - 1][1]) : 0)), L = seg.reduce((a, b) => a + b, 0);
+  const at = (d) => { let acc = 0; for (let i = 1; i < chain.length; i++) { if (acc + seg[i] >= d) { const t = (d - acc) / seg[i]; return [lerp(chain[i - 1][0], chain[i][0], t), lerp(chain[i - 1][1], chain[i][1], t)]; } acc += seg[i]; } return chain[chain.length - 1]; };
+  // with a top spot, the gaps stay even all the way round: n down each side, none on the bottom point
+  const right = Array.from({ length: n }, (_, i) => at(ends ? L * (i + 1) / (n + 0.5) : L * (i + 0.5) / n)).map(([x, y]) => [Math.abs(x), y]);
+  const out = [...right, ...right.map(([x, y]) => [-x, y])];
+  if (ends) out.push([0, chain[0][1]]);
+  return out;
+}
+// the outline pulled in by k along its normals (for measuring the field, and the line rim studs sit on)
+const inset = (pts, k, n = 200) => { const P = resample(pts, n), nm = normals(P); return P.map((p, i) => [p[0] - nm[i][0] * k, p[1] - nm[i][1] * k]); };
+
 // ---------------------------------------------------------------- drawing a shield in its own frame
-// returns { defs, body, sil (the outline path, for a shadow), size: [w, h] }
+// returns { defs, body, sil (the outline path, for a shadow), size: [w, h], boss: [x, y] (the middle of its face) }
+// The look is the approved shield bearers' (art/heroes paladin, bulwark, tower): the shield's body in the rim's metal,
+// the field painted flat inside it, then ONE hard dark step over the whole right half (rim, field and painted emblem
+// alike), and raised parts (boss, studs, bands) on top, each a soft top-left fill with a darker right side. No line
+// highlights, no glints, no crescent of light inside the rim (all three were in round 24 and the designer named them).
 export function shieldParts(specIn, prefix = 'sh') {
   const s = normalShield(specIn), F = FAMILIES[s.family];
   if (F.guard) return guardParts(s, prefix);
   const D = new Draw(prefix), g = s.grade, [w, h] = F.size, M = MATERIALS[s.material], mc = M.c;
-  const trimC = TRIMS[s.trim] || null, has = (k) => s.decor.includes(k);
+  const trimC = TRIMS[s.trim] || null;
   let outer = F.shape(w, h, g);
   if (s.rough) outer = wobble(resample(outer, 140), s.rough, s.seed);
   const rimW = trimC ? (F.rim[g] ?? 0) || 4 : 0;
-  // the field: the same outline built smaller (or pulled in along its normals when the edge is rough or lobed)
-  let inner;
-  if (!rimW) inner = outer;
-  else if (s.rough || (g >= 3 && (s.family === 'round' || s.family === 'buckler')) || s.family === 'carapace' || s.family === 'pelta' || s.family === 'potlid') { const P = resample(outer, 160), nm = normals(P); inner = P.map((p, i) => [p[0] - nm[i][0] * rimW, p[1] - nm[i][1] * rimW]); }
-  else inner = F.shape(w - 2 * rimW, h - 2 * rimW, g);
-  const sil = pathOf(outer), fieldD = pathOf(inner);
+  const inner = rimW ? inset(outer, rimW) : outer;
+  const sil = pathOf(outer);
   const [bx0, by0, bx1, by1] = bbox(inner), W = (bx1 - bx0) / 2, H = (by1 - by0) / 2, cy = (by0 + by1) / 2;
   const fieldC = s.paint || (M.metal && trimC ? shade(mc, 0.94) : mc);
   const r = rng(s.seed * 31 + 5);
-  const bites = [], behind = [], front = [], after = [];
+  const bites = [], after = [];
+  D.under = D.clipOf(sil);
 
-  // ---- the school touch, the part behind the shield
-  schoolBack(D, s, outer, behind);
-  D.out.push(...behind);
-
-  // ---- the body (the rim's metal when there is a rim, else the material)
-  const bodyC = rimW ? trimC : mc;
-  D.shape(sil, { color: bodyC, curve: F.curved, decor: rimW ? (['bronze', 'copper', 'iron', 'steel', 'gold'].includes(s.trim) ? metalMarks(bodyC, s.trim, bbox(outer)) : '') : materialMarks(s, M, mc, inner, bbox(outer), r) });
-  // ---- the field: paint or the material, its right half a hard step darker (the shield bearers' look)
-  if (rimW) {
-    const hard = `<rect x="${f(((bx0 + bx1) / 2))}" y="${f(by0 - 20)}" width="${f(W + 30)}" height="${f(2 * H + 40)}" fill="${shade(fieldC, 0.45, 1.1)}" opacity="0.4"/>`;
-    const lit = `<path d="${pathOf(mv(inner, 0, 0))}" fill="none" stroke="${light(fieldC, 1.35)}" stroke-width="3" opacity="0.35" transform="translate(1.2 1.6)"/>`;
-    D.shape(fieldD, { color: fieldC, side: false, decor: (s.paint ? '' : materialMarks(s, M, fieldC, inner, [bx0, by0, bx1, by1], r)) + (s.paint ? paintWear(s, M, mc, inner, r) : '') + (s.decor.includes('channel') ? '' : emblem(s, F, W, H, cy)) + hard + lit, curve: F.curved });
-  } else {
-    // no rim: the hard right-half step on the whole face
-    const hard = `<rect x="0" y="${f(by0 - 20)}" width="${f(W + 30)}" height="${f(2 * H + 40)}" fill="${shade(mc, 0.45, 1.1)}" opacity="0.22"/>`;
-    D.raw(`<g clip-path="url(#${D.clipOf(sil)})">${(s.paint ? `<path d="${sil}" fill="${s.paint}" opacity="0.9"/>` + paintWear(s, M, mc, inner, r) : '') + emblem(s, F, W, H, cy) + hard}</g>`);
+  // ---- the painted face: everything flat on the surface, under the one hard step
+  let face = `<path d="${sil}" fill="url(#${D.grad(fieldC, 'fill')})"/>`;
+  if (!s.paint) face += materialMarks(s, M, fieldC, inner, bbox(outer), r);
+  if (s.decor.includes('channel')) { // the pavise's raised channel: a lighter strip down the middle, dark seams at its edges
+    const x = W * 0.24; face += `<rect x="${f(-x)}" y="-80" width="${f(2 * x)}" height="160" fill="${light(fieldC, 1.12)}"/>` + [-x, x].map((xx) => `<rect x="${f(xx - 0.7)}" y="-80" width="1.4" height="160" fill="${shade(fieldC, 0.5)}" opacity="0.55"/>`).join('');
   }
+  if (s.decor.includes('paintband') && s.paint2) face += stroke(pathOf(inset(outer, rimW + 5.5)), s.paint2, 4);
+  face += emblem(s, F, W, H, cy, s.decor.includes('channel') ? W * 0.42 : 0);
+  face += surfaceMarks(s, outer, W, H, cy); // dents, a crack, scratches: on the painted surface, under the raised parts
+  if (s.paint) face += paintWear(s, mc, inner, r);
+  if (rimW) face += `<path d="${sil}" fill="none" stroke="url(#${D.grad(trimC, 'fill')})" stroke-width="${f(rimW * 2)}"/>`;
+  if (s.decor.includes('corners') && rimW) face += cornerCaps(outer, w, h, `url(#${D.grad(trimC, 'fill')})`); // part of the rim, one piece with it
+  if (s.decor.includes('rawhide')) face += stroke(sil, '#E3CFA4', 7) + stroke(pathOf(inset(outer, 3.6)), shade('#E3CFA4', 0.6), 1.2, 0.5);
+  face += `<rect x="0" y="${f(by0 - 30)}" width="${f(W + 40)}" height="${f(2 * H + 60)}" fill="${shade(fieldC, 0.45, 1.1)}" opacity="0.33"/>`;
+  D.raw(`<g clip-path="url(#${D.under})">${face}</g>`);
 
-  // ---- what is on the face
-  decorate(D, s, F, { outer, inner, W, H, cy, rimW, trimC, mc, w, h, r });
+  // ---- what stands on the face: bosses, studs, bands
+  const boss = decorate(D, s, F, { outer, inner, W, H, cy, rimW, trimC, mc, w, h, r });
   // ---- condition: marks, and pieces gone (a mask)
-  condition(D, s, F, { outer, inner, W, H, cy, mc, fieldC, bites, after, r });
-  // ---- the school touch, in front
-  schoolFront(D, s, F, { outer, inner, W, H, cy, front, r });
-  D.out.push(...front);
+  condition(D, s, F, { outer, inner, W, H, cy, mc, bites, after, r });
 
   let body = D.out.join('\n');
+  const res = { defs: '', body, sil, size: [w, h], spec: s, boss, faceLine: [rim(inner, 180, boss), rim(inner, 0, boss)] };
   if (bites.length) {
     const m = D.id('m'), [x0, y0, x1, y1] = bbox(outer);
     D.defs.push(`<mask id="${m}" maskUnits="userSpaceOnUse" x="${f(x0 - 60)}" y="${f(y0 - 60)}" width="${f(x1 - x0 + 120)}" height="${f(y1 - y0 + 120)}"><rect x="${f(x0 - 60)}" y="${f(y0 - 60)}" width="${f(x1 - x0 + 120)}" height="${f(y1 - y0 + 120)}" fill="#fff"/>${bites.map((d) => `<path d="${d}" fill="#000"/>`).join('')}</mask>`);
-    body = `<g mask="url(#${m})">${body}</g>` + after.join('');
-    // (the silhouette for the shadow loses the bites too)
-    return { defs: D.defs.join('\n'), body, sil, mask: m, size: [w, h], spec: s };
+    res.body = `<g mask="url(#${m})">${body}</g>` + after.join(''); res.mask = m;
   }
-  return { defs: D.defs.join('\n'), body, sil, size: [w, h], spec: s };
+  res.defs = D.defs.join('\n');
+  return res;
+}
+// the grand heater's corner caps: triangles of the rim's metal filling the two top corners (drawn into the rim)
+function cornerCaps(outer, w, h, fill) {
+  return [-1, 1].map((sx) => { const c = rim(outer, sx < 0 ? 212 : 328), [x, y] = c; return `<path d="${pathOf([[x - sx * 2, y - 2], [x - sx * 0.3 * w, y + 0.035 * h], [x - sx * 0.02 * w, y + 0.24 * h]])}" fill="${fill}"/>`; }).join('');
 }
 
-// the material's own marks, inside a shape (bb: its box)
+// the material's own marks, flat on the face (bb: its box). No light lines (the designer: "I don't know if I like the line
+// highlight you've been putting on stuff"); metal is plain, its fill and the hard step are its whole shading.
 function materialMarks(s, M, c, pts, bb, r) {
-  const [x0, y0, x1, y1] = bb, dk = shade(c, 0.58), lt = light(c, 1.25);
+  const [x0, y0, x1, y1] = bb, dk = shade(c, 0.58);
   let o = '';
-  if (M.marks === 'planks') { // boards running front to back (or across: a barrel lid's), seams dark with a lit edge, a little grain
+  if (M.marks === 'planks') { // boards running front to back (or across: s.planks 'h'), dark seams, a little long grain
     const across = s.planks === 'h', n = Math.max(3, Math.round((across ? y1 - y0 : x1 - x0) / 15)), step = (across ? y1 - y0 : x1 - x0) / n;
     for (let i = 1; i < n; i++) {
       const v = (across ? y0 : x0) + i * step + (r() - 0.5) * 2.4;
-      o += across ? `<rect x="${f(x0 - 2)}" y="${f(v - 0.9)}" width="${f(x1 - x0 + 4)}" height="1.8" fill="${dk}" opacity="0.75"/>` : `<rect x="${f(v - 0.9)}" y="${f(y0 - 2)}" width="1.8" height="${f(y1 - y0 + 4)}" fill="${dk}" opacity="0.75"/><rect x="${f(v + 0.9)}" y="${f(y0 - 2)}" width="1.1" height="${f(y1 - y0 + 4)}" fill="${lt}" opacity="0.35"/>`;
+      o += across ? `<rect x="${f(x0 - 2)}" y="${f(v - 0.9)}" width="${f(x1 - x0 + 4)}" height="1.8" fill="${dk}" opacity="0.75"/>` : `<rect x="${f(v - 0.9)}" y="${f(y0 - 2)}" width="1.8" height="${f(y1 - y0 + 4)}" fill="${dk}" opacity="0.75"/>`;
     }
-    for (let i = 0; i < n * 2; i++) { const gx = x0 + step * (i % n + 0.3 + r() * 0.4), gy = y0 + (y1 - y0) * (0.15 + r() * 0.7); o += across ? dash(x0 + (x1 - x0) * r(), y0 + step * (i % n + 0.5), 0, 6 + r() * 8, dk, 1.3, 0.35) : dash(gx, gy, 90, 6 + r() * 9, dk, 1.3, 0.35); }
+    for (let i = 0; i < n * 2; i++) { const gx = x0 + step * (i % n + 0.3 + r() * 0.4), gy = y0 + (y1 - y0) * (0.15 + r() * 0.7); o += across ? dash(x0 + (x1 - x0) * r(), y0 + step * (i % n + 0.5), 0, 6 + r() * 8, dk, 1.3, 0.3) : dash(gx, gy, 90, 6 + r() * 9, dk, 1.3, 0.3); }
   } else if (M.marks === 'weave') { // basket weave: rows of short rounded stitches, every other row offset
     const sp = 7;
-    for (let y = y0 + 3, row = 0; y < y1; y += 5.5, row++) for (let x = x0 + (row % 2 ? 0 : sp / 2); x < x1; x += sp) o += `<rect x="${f(x - 2.6)}" y="${f(y - 1.6)}" width="5.2" height="3.2" rx="1.6" fill="${row % 2 ? dk : lt}" opacity="${row % 2 ? 0.45 : 0.4}"/>`;
-  } else if (M.marks === 'hide') { // cowhide: a few big soft patches, and the hair's grain
+    for (let y = y0 + 3, row = 0; y < y1; y += 5.5, row++) if (row % 2) for (let x = x0 + sp / 2; x < x1; x += sp) o += `<rect x="${f(x - 2.6)}" y="${f(y - 1.6)}" width="5.2" height="3.2" rx="1.6" fill="${dk}" opacity="0.4"/>`;
+  } else if (M.marks === 'hide') { // cowhide: a few big soft patches
     for (let i = 0; i < 4; i++) { const cx = lerp(x0, x1, 0.15 + r() * 0.7), cy = lerp(y0, y1, 0.1 + r() * 0.8), rx = 6 + r() * 8; o += `<path d="${blob(ellPts(rx, rx * (0.8 + r() * 0.5), 9).map(([x, y], k) => [cx + x * (0.75 + 0.5 * ((k * 7 + i) % 3) / 2), cy + y]))}" fill="#6B4A33" opacity="0.88"/>`; }
-  } else if (M.marks === 'leather') { // tooled leather: a darker band inside the edge and a few creases
-    const P = resample(pts, 90), nm = normals(P);
-    o += stroke(pathOf(P.map((p, i) => [p[0] - nm[i][0] * 5, p[1] - nm[i][1] * 5])), dk, 1.6, 0.45, ' stroke-dasharray="3 3"');
-    for (let i = 0; i < 4; i++) o += dash(lerp(x0, x1, 0.2 + r() * 0.6), lerp(y0, y1, 0.2 + r() * 0.6), r() * 180, 7, dk, 1.2, 0.3);
-  } else if (M.marks === 'shine' || M.marks === 'hammered') o += metalMarks(c, s.material, bb, M.marks === 'hammered' ? r : null);
-  else if (M.marks === 'bone') { // ribs of bone across the face, gaps between them dark
+  } else if (M.marks === 'bone') { // ribs of bone across the face, the gaps between them dark
     const n = 6, step = (y1 - y0) / n;
-    for (let i = 1; i < n; i++) { const y = y0 + i * step; o += `<path d="M ${f(x0 - 2)} ${f(y + 2)} Q 0 ${f(y - 6)} ${f(x1 + 2)} ${f(y + 2)}" fill="none" stroke="${shade(c, 0.5)}" stroke-width="2.4" opacity="0.7"/><path d="M ${f(x0 - 2)} ${f(y + 4)} Q 0 ${f(y - 4)} ${f(x1 + 2)} ${f(y + 4)}" fill="none" stroke="#FFFFFF" stroke-width="1.2" opacity="0.5"/>`; }
-  } else if (M.marks === 'scutes') { // a turtle's plates: a row of five down the middle, four each side
+    for (let i = 1; i < n; i++) { const y = y0 + i * step; o += `<path d="M ${f(x0 - 2)} ${f(y + 2)} Q 0 ${f(y - 6)} ${f(x1 + 2)} ${f(y + 2)}" fill="none" stroke="${shade(c, 0.6)}" stroke-width="2.2" opacity="0.6"/>`; }
+  } else if (M.marks === 'scutes') { // a turtle's plates: a row down the middle, four each side
     const cxs = [[0, -0.5], [0, -0.18], [0, 0.14], [0, 0.44], [-0.55, -0.32], [0.55, -0.32], [-0.58, 0.02], [0.58, 0.02], [-0.5, 0.34], [0.5, 0.34]];
     const W2 = (x1 - x0) / 2, H2 = (y1 - y0) / 2;
-    for (const [u, v] of cxs) { const pts2 = Array.from({ length: 6 }, (_, k) => { const a = (k * 60 + 30) * Math.PI / 180; return [u * W2 + Math.cos(a) * W2 * 0.27, v * H2 + Math.sin(a) * H2 * 0.18]; }); o += `<path d="${pathOf(pts2)}" fill="${light(c, 1.18)}" opacity="0.55"/><path d="${pathOf(pts2)}" fill="none" stroke="${shade(c, 0.5)}" stroke-width="1.6" opacity="0.7"/>`; }
-  } else if (M.marks === 'facets') {
-    const W2 = (x1 - x0) / 2; o += `<path d="${pathOf([[-W2 * 0.2, y0], [W2 * 0.3, 0], [-W2 * 0.1, y1], [-W2, y1], [-W2, y0]])}" fill="#FFFFFF" opacity="0.28"/><path d="${pathOf([[W2 * 0.3, 0], [W2, y0], [W2, y1], [-W2 * 0.1, y1]])}" fill="${shade(c, 0.6)}" opacity="0.25"/>`;
+    for (const [u, v] of cxs) { const pts2 = Array.from({ length: 6 }, (_, k) => { const a = (k * 60 + 30) * Math.PI / 180; return [u * W2 + Math.cos(a) * W2 * 0.27, v * H2 + Math.sin(a) * H2 * 0.18]; }); o += `<path d="${pathOf(pts2)}" fill="${light(c, 1.15)}" opacity="0.5"/><path d="${pathOf(pts2)}" fill="none" stroke="${shade(c, 0.55)}" stroke-width="1.6" opacity="0.6"/>`; }
+  } else if (M.marks === 'facets') { // two big flat facets meeting down the middle; no shine
+    o += `<path d="${pathOf([[0, y0 - 2], [(x1 - x0) * 0.12, 0], [0, y1 + 2], [x0 - 2, y1 + 2], [x0 - 2, y0 - 2]])}" fill="${light(c, 1.1)}" opacity="0.6"/>`;
   }
   return o;
 }
-function metalMarks(c, mat, bb, r) { // a metal's shine: a soft light patch upper left (hammered iron: little dents too)
-  const [x0, y0, x1, y1] = bb, gl = GLINT[mat] || '#FFFFFF';
-  let o = `<ellipse cx="${f(lerp(x0, x1, 0.3))}" cy="${f(lerp(y0, y1, 0.24))}" rx="${f((x1 - x0) * 0.2)}" ry="${f((y1 - y0) * 0.12)}" fill="${gl}" opacity="0.42" transform="rotate(-30 ${f(lerp(x0, x1, 0.3))} ${f(lerp(y0, y1, 0.24))})"/>`;
-  if (r) for (let i = 0; i < 9; i++) { const x = lerp(x0, x1, 0.15 + r() * 0.7), y = lerp(y0, y1, 0.15 + r() * 0.7); o += `<circle cx="${f(x)}" cy="${f(y)}" r="2.2" fill="${shade(c, 0.7)}" opacity="0.35"/><circle cx="${f(x - 0.6)}" cy="${f(y - 0.6)}" r="1.1" fill="${gl}" opacity="0.35"/>`; }
+// chipped paint shows the bare material in patches (flat, like paint)
+function paintWear(s, mc, pts, r) {
+  if (!(s.condition === 'worn' || s.condition === 'broken' || s.condition === 'splintered')) return '';
+  const [x0, y0, x1, y1] = bbox(pts); let o = '';
+  for (let i = 0; i < 6; i++) { const cx = lerp(x0, x1, 0.1 + r() * 0.8), cy = lerp(y0, y1, 0.1 + r() * 0.8), R = 3 + r() * 5; o += `<path d="${pathOf(Array.from({ length: 7 }, (_, k) => { const a = k / 7 * Math.PI * 2; const rr2 = R * (0.6 + r() * 0.6); return [cx + Math.cos(a) * rr2 * 1.3, cy + Math.sin(a) * rr2]; }))}" fill="${mc}"/>`; }
   return o;
 }
-// paint on wood shows the boards under it; chipped paint shows the material in patches
-function paintWear(s, M, mc, pts, r) {
-  let o = '';
-  const bb = bbox(pts);
-  if (M.marks === 'planks') o += materialMarks(s, M, s.paint, pts, bb, rng(s.seed)).replace(/opacity="0\.75"/g, 'opacity="0.42"');
-  if (s.condition === 'worn' || s.condition === 'broken' || s.condition === 'splintered') {
-    const [x0, y0, x1, y1] = bb;
-    for (let i = 0; i < 6; i++) { const cx = lerp(x0, x1, 0.1 + r() * 0.8), cy = lerp(y0, y1, 0.1 + r() * 0.8), R = 3 + r() * 5; o += `<path d="${pathOf(Array.from({ length: 7 }, (_, k) => { const a = k / 7 * Math.PI * 2; const rr2 = R * (0.6 + r() * 0.6); return [cx + Math.cos(a) * rr2 * 1.3, cy + Math.sin(a) * rr2]; }))}" fill="${mc}"/>`; }
-  }
-  return o;
-}
-function emblem(s, F, W, H, cy, split = false) {
+// the emblem: paint, flat on the face, no shadow under it (the designer: "the shading makes them seem like they're
+// floating/tall extrusions. Less like paint"); the hard step over the right half splits it like the rest of the face
+function emblem(s, F, W, H, cy, narrow = 0) {
   if (!s.emblem) return '';
-  const k = Math.min(W, H * 0.9) * (s.emblem === 'quarter' || s.emblem === 'chief' ? 1 : 0.95), at = cy + (F.at || 0) * H * 0.6;
-  const d = E[s.emblem](), ev = EVENODD.has(s.emblem) ? ' fill-rule="evenodd"' : '';
-  const T = `translate(0 ${f(at)}) scale(${f(k * 100) / 100})`;
-  return `<g transform="${T}"><path d="${d}"${ev} fill="${INK}" opacity="0.22" transform="translate(0 ${f(1.6 / k)})"/><path d="${d}"${ev} fill="${s.paint2}"/></g>` + (split ? `<g clip-path="url(#${s._half})"><g transform="${T}"><path d="${d}"${ev} fill="${shade(s.paint2, 0.45, 1.1)}" opacity="0.4"/></g></g>` : '');
+  const full = s.emblem === 'quarter' || s.emblem === 'chief' || s.emblem === 'gyron';
+  const k = narrow || Math.min(W, H * 0.9) * (full ? 1 : s.emblem === 'crown' ? 0.72 : 0.95), at = cy + (F.at || 0) * H * 0.6;
+  PREC = 1000; const d = E[s.emblem](); PREC = 10; const ev = EVENODD.has(s.emblem) ? ' fill-rule="evenodd"' : '';
+  return `<g transform="translate(0 ${f(at)}) scale(${f(k * 100) / 100})"><path d="${d}"${ev} fill="${s.paint2}"/></g>`;
 }
 
-// ---------------------------------------------------------------- what is on the face: bosses, studs, bands, ridges
+// ---------------------------------------------------------------- what stands on the face: bosses, studs, bands
+// Every part lying on the face is clipped to it and casts its shadow only on it. Returns the face's middle (the boss).
 function decorate(D, s, F, P) {
   const { outer, inner, W, H, cy, rimW, trimC, mc, w, h } = P, has = (k) => s.decor.includes(k);
-  const tc = trimC || TRIMS.iron, gl = GLINT[s.trim] || '#FFFFFF';
-  const fc = s.paint || mc;
-  const stud = (x, y, rad = 2.2, c = tc) => D.shape(circ(x, y, rad), { color: c, dome: true, shadow: 1.2, sop: 0.35 });
-  const P2 = (k, n) => { const Q = resample(outer, n), nm = normals(Q); return Q.map((p, i) => [p[0] - nm[i][0] * k, p[1] - nm[i][1] * k]); };
-  if (has('lashing')) { // a crude round: rawhide lashing round the edge
-    P2(4.6, 20).forEach(([x, y]) => { const a = Math.atan2(y, x) * 180 / Math.PI + 30; D.raw(dash(x + 0.6, y + 1, a, 5.5, INK, 2.6, 0.25) + dash(x, y, a, 5.5, '#E5D3B0', 2.4, 0.95)); });
+  const tc = trimC || TRIMS.iron;
+  const on = (d, o = {}) => D.shape(d, { shadow: 1.2, sop: 0.25, ...o, clip: D.under });
+  const stud = (x, y, rad = 2, c = tc) => on(circ(x, y, rad), { color: c, shadow: 0.9, sop: 0.3 });
+  let bossAt = [0, cy];
+  if (s.family === 'kite') bossAt = [0, -0.5 * h + w / 2 + 4]; // the bump at the kite's widest, high up (the designer: "Bump could maybe be a bit higher up")
+  if (has('bands')) { // two iron straps across, nailed, lying on the face
+    for (const t of [-0.42, 0.3]) { const y = cy + t * H, x0 = rim(outer, 180, [0, y])[0], x1 = rim(outer, 0, [0, y])[0];
+      on(rr((x0 + x1) / 2, y, x1 - x0 + 2, 6.5, 1.5), { color: TRIMS.iron, decor: [x0 + 5, (x0 + x1) / 2, x1 - 5].map((x) => `<circle cx="${f(x)}" cy="${f(y)}" r="1.4" fill="${shade(TRIMS.iron, 0.55)}"/>`).join('') }); }
   }
-  if (has('bands')) { // two iron straps across, nailed
-    for (const t of [-0.42, 0.3]) { const y = cy + t * H, x0 = rim(outer, 180, [0, y])[0], x1 = rim(outer, 0, [0, y])[0]; D.shape(rr((x0 + x1) / 2, y, x1 - x0 + 2, 6.5, 1.5), { color: TRIMS.iron, shadow: 1.6, decor: [x0 + 5, (x0 + x1) / 2, x1 - 5].map((x) => `<circle cx="${f(x)}" cy="${f(y)}" r="1.5" fill="${light(TRIMS.iron, 1.4)}"/>`).join('') }); }
+  if (has('crossbar')) for (const y of [-14, h * 0.3]) { // the plank shield's two cross boards (the designer: "Brace only on top")
+    on(rr(0, y, w, 9, 2), { color: shade(mc, 0.92), shadow: 1.6, decor: materialMarks({ ...s, planks: 'h' }, MATERIALS.wood, shade(mc, 0.92), [], [-w / 2 - 3, y - 4.5, w / 2 + 3, y + 4.5], rng(3 + y)) });
   }
-  if (has('crossbar')) { const y = 0; D.shape(rr(0, y - 14, w + 6, 9, 2), { color: shade(mc, 0.92), shadow: 2, decor: materialMarks({ ...s, planks: 'h' }, MATERIALS.wood, shade(mc, 0.92), [], [-w / 2 - 3, y - 18.5, w / 2 + 3, y - 9.5], rng(3)) }); }
-  if (has('nails')) for (const x of [-w / 3, 0, w / 3]) for (const y of [-14, h * 0.3]) D.raw(`<circle cx="${f(x)}" cy="${f(y)}" r="1.6" fill="#59606C"/><circle cx="${f(x - 0.4)}" cy="${f(y - 0.4)}" r="0.7" fill="#D8DDE5"/>`);
-  if (has('cleats')) for (const x of [-W * 0.42, W * 0.42]) D.shape(rr(x, 0, 8, h * 0.86, 3), { color: shade(mc, 0.9), shadow: 2, decor: `<rect x="${f(x - 1)}" y="-50" width="1.2" height="100" fill="${shade(mc, 0.6)}" opacity="0.5"/>` });
-  if (has('zbrace')) { const t = 7, x0 = -w / 2 + 3, x1 = w / 2 - 3; for (const y of [-h * 0.32, h * 0.32]) D.shape(rr(0, y, x1 - x0, t, 1.5), { color: shade(mc, 0.88), shadow: 1.8 }); D.shape(ribbon([[x1 - 4, -h * 0.32], [x0 + 4, h * 0.32]], () => t / 2), { color: shade(mc, 0.88), shadow: 1.8 }); }
-  if (has('hinges')) for (const y of [-h * 0.32, h * 0.32]) D.shape(pathOf([[-w / 2 - 1, y - 3.4], [w * 0.1, y - 2.4], [w * 0.18, y], [w * 0.1, y + 2.4], [-w / 2 - 1, y + 3.4]]), { color: TRIMS.iron, shadow: 1.6, decor: `<circle cx="${f(-w * 0.3)}" cy="${f(y)}" r="1.3" fill="#D8DDE5"/><circle cx="${f(-w * 0.05)}" cy="${f(y)}" r="1.3" fill="#D8DDE5"/>` });
-  if (has('ring')) { D.raw(`<circle cx="${f(w * 0.3)}" cy="2" r="5" fill="none" stroke="${INK}" stroke-width="3" opacity="0.3" transform="translate(0 1.5)"/><circle cx="${f(w * 0.3)}" cy="2" r="5" fill="none" stroke="${TRIMS.iron}" stroke-width="2.6"/>`); stud(w * 0.3, -3, 2, TRIMS.iron); }
-  if (has('frame')) { // a crude hide shield: the stick frame shows round the edge and through the middle, lashed
-    D.shape(rr(0, 0, 4.5, h * 0.72, 2), { color: '#8A5A33', shadow: 1.5 });
-    D.shape(rr(0, -2, 60, 4.5, 2), { color: '#8A5A33', shadow: 1.5 });
+  if (has('nails')) D.raw(`<g clip-path="url(#${D.under})">${[-w / 3, 0, w / 3].flatMap((x) => [-14, h * 0.3].map((y) => `<circle cx="${f(x)}" cy="${f(y)}" r="1.7" fill="#4A505B"/>`)).join('')}</g>`);
+  if (has('cleats')) for (const x of [-W * 0.42, W * 0.42]) on(rr(x, 0, 8, h * 0.86, 3), { color: shade(mc, 0.9), shadow: 1.6, decor: `<rect x="${f(x - 1)}" y="-50" width="1.2" height="100" fill="${shade(mc, 0.6)}" opacity="0.5"/>` });
+  if (has('zbrace')) { const t = 7, x0 = -w / 2 + 3, x1 = w / 2 - 3; for (const y of [-h * 0.32, h * 0.32]) on(rr(0, y, x1 - x0, t, 1.5), { color: shade(mc, 0.88), shadow: 1.4 }); on(ribbon([[x1 - 4, -h * 0.32], [x0 + 4, h * 0.32]], () => t / 2), { color: shade(mc, 0.88), shadow: 1.4 }); }
+  if (has('hinges')) for (const y of [-h * 0.32, h * 0.32]) on(pathOf([[-w / 2, y - 3.4], [w * 0.1, y - 2.4], [w * 0.18, y], [w * 0.1, y + 2.4], [-w / 2, y + 3.4]]), { color: TRIMS.iron, shadow: 0.8, sop: 0.3, decor: [-w * 0.3, -w * 0.05].map((x) => `<circle cx="${f(x)}" cy="${f(y)}" r="1.3" fill="${shade(TRIMS.iron, 0.55)}"/>`).join('') });
+  if (has('ring')) { D.raw(`<g clip-path="url(#${D.under})"><circle cx="${f(w * 0.3)}" cy="3" r="5" fill="none" stroke="${INK}" stroke-width="2.6" opacity="0.25"/></g><circle cx="${f(w * 0.3)}" cy="2" r="5" fill="none" stroke="${TRIMS.iron}" stroke-width="2.6"/>`); stud(w * 0.3, -3, 2, TRIMS.iron); }
+  if (has('frame')) { D.shape(rr(0, 0, 4.5, h * 0.72, 2), { color: '#8A5A33', shadow: 1.2 }); D.shape(rr(0, -2, 60, 4.5, 2), { color: '#8A5A33', shadow: 1.2 }); }
+  if (has('lacing')) D.raw(`<g clip-path="url(#${D.under})">${inset(outer, 3, 16).map(([x, y]) => `<circle cx="${f(x)}" cy="${f(y)}" r="1.6" fill="#5B3B22"/>`).join('')}</g>`);
+  if (has('stick')) D.shape(rr(0, 0, 5, h + 16, 2.5), { color: '#8A5A33', shadow: 1.2 });
+  if (has('ladder') || has('ladder2')) { const n = 7, two = has('ladder2'), cols = two ? [-9, 9] : [0];
+    for (const xc of cols) for (let i = 0; i < n; i++) { const y = -h * 0.36 + i * (h * 0.72) / (n - 1); on(rr(xc, y, two ? 9 : 16, 4.2, 1.5), { color: i % 2 ? '#5B3B22' : '#F4E6C8', shadow: 0.9 }); } }
+  if (has('tufts')) for (const y of [-h / 2 - 6, h / 2 + 4]) D.shape(blob([[0, y - 6], [5, y - 2], [4, y + 5], [0, y + 7], [-4, y + 5], [-5, y - 2]]), { color: '#3A2D26', shadow: 1.2 });
+  if (has('spine')) { const top = rim(inner, 270)[1], bot = rim(inner, 90)[1]; on(rr(0, (top + bot) / 2, 6, bot - top + 2, 2), { color: tc, shadow: 1.2 }); }
+  if (has('ridge')) { const top = rim(inner, 270)[1] - 1, bot = rim(inner, 90)[1] + 1; on(pathOf([[-3.2, top], [3.2, top], [2.2, bot - 6], [0, bot], [-2.2, bot - 6]]), { color: tc, shadow: 1.2 }); }
+  if (has('rimbands')) for (const a of [45, 135, 225, 315]) { const p = rim(outer, a), q = rim(inner, a), u = [q[0] - p[0], q[1] - p[1]], L = Math.hypot(...u) || 1, e = [u[0] / L * 3, u[1] / L * 3]; on(ribbon([[p[0] - e[0], p[1] - e[1]], [q[0] + e[0], q[1] + e[1]]], () => 3.4), { color: shade(tc, 0.85) }); }
+  if (has('horns')) { const tips = outer.filter((p) => p[1] < -H * 0.25).sort((a, b) => a[1] - b[1]);
+    for (const p of [tips.filter((q) => q[0] < 0)[0], tips.filter((q) => q[0] > 0)[0]]) if (p) D.shape(circ(p[0] * 0.92, p[1] + 3, 5.5), { color: tc, shadow: 1.2 }); }
+  if (has('rimstuds') || has('studs')) { // bolts round the rim, mirrored (symmetric) and on the rim's middle line
+    const big = has('rimstuds'), n = big ? Math.round((F.size[0] + F.size[1]) / 22) + 2 : Math.round((F.size[0] + F.size[1]) / 17);
+    symSpots(inset(outer, rimW ? rimW / 2 : 4.5), n, s.family !== 'pelta').forEach(([x, y]) => stud(x, y, big ? 2.4 : 1.8));
   }
-  if (has('lacing')) P2(3, 16).forEach(([x, y]) => D.raw(`<circle cx="${f(x)}" cy="${f(y)}" r="1.6" fill="#5B3B22"/>`));
-  if (has('stick')) { D.shape(rr(0, 0, 5, h + 16, 2.5), { color: '#8A5A33', shadow: 1.6, decor: `<rect x="-0.6" y="-80" width="1.2" height="160" fill="#E2B88A" opacity="0.5"/>` }); }
-  if (has('ladder') || has('ladder2')) { // strips of darker hide laced through two rows of slits down the middle
-    const n = 7, cols = has('ladder2') ? [-9, 9] : [-6];
-    for (const xc of cols) for (let i = 0; i < n; i++) { const y = -h * 0.36 + i * (h * 0.72) / (n - 1); D.shape(rr(xc + (has('ladder2') ? 0 : 6), y, has('ladder2') ? 9 : 16, 4.2, 1.5), { color: i % 2 ? '#5B3B22' : '#F4E6C8', shadow: 1.2 }); }
+  if (has('nailring') || has('targe')) { // the targe: a ring of brass nails inside the edge (and the fine one: rings and spokes of them)
+    const R = (k, n) => ellPts(W * k, H * k, n).forEach(([x, y]) => stud(x, y, 1.6, TRIMS.bronze));
+    R(0.86, 24); if (has('targe')) { R(0.6, 14); for (let a = 22.5; a < 360; a += 45) stud(Math.cos(a * Math.PI / 180) * W * 0.73, Math.sin(a * Math.PI / 180) * H * 0.73, 2, TRIMS.bronze); }
   }
-  if (has('tufts')) for (const y of [-h / 2 - 6, h / 2 + 4]) D.shape(blob([[0, y - 6], [5, y - 2], [4, y + 5], [0, y + 7], [-4, y + 5], [-5, y - 2]]), { color: '#3A2D26', shadow: 1.5 });
-  if (has('channel')) { // the pavise's raised middle: a broad ridge down the length
-    const top = rim(outer, 270)[1] + 2, bot = rim(outer, 90)[1] - 2;
-    D.shape(rr(0, (top + bot) / 2, W * 0.42, bot - top, 4), { color: fc, curve: true, shadow: 0, decor: `<rect x="0" y="-60" width="40" height="120" fill="${shade(fc, 0.45)}" opacity="0.3"/><rect x="${f(-W * 0.21)}" y="-60" width="2.4" height="120" fill="${light(fc, 1.4)}" opacity="0.5"/>` });
-    s._half = D.clipOf("M 0 -200 H 200 V 200 H 0 Z");
-    if (s.emblem) D.raw(`<g clip-path="url(#${D.clipOf(pathOf(inner))})">${emblem(s, F, W, H, cy, true)}<rect x="${f(-W * 0.21)}" y="-80" width="2" height="160" fill="#FFFFFF" opacity="0.3"/><rect x="${f(W * 0.19)}" y="-80" width="2" height="160" fill="${INK}" opacity="0.22"/></g>`);
+  if (has('hboss')) { on(rr(0, cy, (W - 0.5) * 2, 8, 3), { color: tc }); on(circ(0, cy, 9.5), { color: tc, shadow: 1.6 }); }
+  if (has('longboss')) on(ell(0, cy, 7, 15), { color: tc, shadow: 1.6 });
+  if (has('knob')) { // a pot lid's handle: a bar on two feet, one moulded piece (the designer: "Lid handle off")
+    on(rr(0, 0, 21, 6, 3) + ' ' + circ(-8, 0, 3.8) + ' ' + circ(8, 0, 3.8), { color: shade(TRIMS.iron, 0.8), shadow: 1.8, sop: 0.3 });
   }
-  if (has('spine')) { const top = rim(inner, 270)[1] + 1, bot = rim(inner, 90)[1] - 1; D.shape(rr(0, (top + bot) / 2, 6, bot - top, 3), { color: tc, shadow: 1.6, curve: true }); }
-  if (has('ridge')) { // a raised middle ridge from the top to the point
-    const top = rim(inner, 270)[1] - 1, bot = rim(inner, 90)[1] + 1;
-    D.shape(pathOf([[-3.2, top], [3.2, top], [2.2, bot - 6], [0, bot], [-2.2, bot - 6]]), { color: tc, shadow: 1.5, decor: `<rect x="-3.2" y="${f(top)}" width="2" height="${f(bot - top)}" fill="${gl}" opacity="0.5"/>` });
-  }
-  if (has('corners')) for (const a of [212, 328]) { const p = rim(outer, a); const sx = p[0] < 0 ? -1 : 1; D.shape(pathOf([[p[0] - sx * 1, p[1] - 1], [p[0] - sx * 15, p[1] + 1], [p[0] - sx * 4, p[1] + 12]]), { color: tc, shadow: 1.5 }); }
-  if (has('rimbands')) for (const a of [0, 90, 180, 270]) { const p = rim(outer, a + 45), q = rim(inner, a + 45); D.shape(ribbon([p, q], () => 3.4), { color: shade(tc, 0.85), shadow: 1.2 }); }
-  if (has('horns')) { // caps on the crescent's two horns, and a knob in the middle of the bite
-    const P = outer, [x0, , x1] = bbox(P); const tips = P.filter((p) => p[1] < -H * 0.25).sort((a, b) => a[1] - b[1]);
-    const L = tips.filter((p) => p[0] < 0)[0], R = tips.filter((p) => p[0] > 0)[0];
-    for (const p of [L, R]) if (p) D.shape(circ(p[0] * 0.92, p[1] + 3, 5.5), { color: tc, dome: true, shadow: 1.5 });
-  }
-  if (has('rimstuds') || has('studs')) {
-    const big = has('rimstuds'), n = big ? Math.round(F.size[0] * F.size[1] / 360) + 6 : Math.round((F.size[0] + F.size[1]) / 8.5);
-    P2(rimW ? rimW / 2 : 4, n).forEach(([x, y]) => stud(x, y, big ? 2.6 : 1.9));
-  }
-  if (has('studrings')) { // a targe's rings of brass studs, and the plain leather between
-    for (const k of [0.82, 0.55]) ellPts(W * k, H * k, Math.round(22 * k)).forEach(([x, y]) => stud(x, y, 1.8, TRIMS.bronze));
-  }
-  if (has('knotwork')) for (const a of [45, 135, 225, 315]) { const r2 = W * 0.68, x = Math.cos(a * Math.PI / 180) * r2, y = Math.sin(a * Math.PI / 180) * r2; D.raw(`<g transform="translate(${f(x)} ${f(y)})">${stroke(circ(0, 0, 4.2), shade(mc, 0.55), 1.8, 0.7)}${stroke('M -4 -4 L 4 4 M -4 4 L 4 -4', shade(mc, 0.55), 1.6, 0.6)}</g>`); }
-  if (has('hboss')) { // the legion shield's boss: a long bar across with a round middle
-    D.shape(rr(0, cy, W * 1.3, 9, 4), { color: tc, shadow: 1.8 });
-    D.shape(circ(0, cy, 9.5), { color: tc, dome: true, shadow: 2 });
-  }
-  if (has('longboss')) { D.shape(ell(0, cy, 7, 15), { color: tc, dome: true, shadow: 2 }); }
-  if (has('knob')) { // a pot lid's handle: a loop on top (the bearer's hand is under the lid)
-    D.shape(circ(0, 0, 7.5), { color: shade(TRIMS.iron, 0.9), dome: true, shadow: 2 });
-    D.raw(`<path d="M -8 0 C -8 -9 8 -9 8 0" fill="none" stroke="${INK}" stroke-width="4" opacity="0.3" transform="translate(0 2)"/><path d="M -8 0 C -8 -9 8 -9 8 0" fill="none" stroke="#3A3540" stroke-width="3.4"/><path d="M -7 -1 C -7 -7 0 -8 0 -8" fill="none" stroke="#8A8F99" stroke-width="1.2"/>`);
-    D.raw(stroke(pathOf(ellPts(W * 0.72, H * 0.72, 64)), light(mc, 1.3), 1.4, 0.5));
-  }
-  // bosses
-  const bossR = has('bigboss') ? W * 0.42 : s.family === 'buckler' || s.family === 'lantern' ? W * 0.42 : W * 0.3;
-  const boss = (c) => { D.shape(circ(0, 0, bossR + 2.5), { color: shade(c, 0.86), shadow: 2.4, sop: 0.32 }); D.shape(circ(0, 0, bossR), { color: c, dome: true, shadow: 0 }); };
-  const bc = ['bronze', 'copper', 'iron', 'steel', 'gold'].includes(s.trim) ? trimC : s.rough ? '#8A5A33' : s.family === 'scutum' || s.family === 'oval' ? TRIMS.bronze : TRIMS.iron;
-  if (has('gauntlet')) { // the lantern shield's gauntlet: its cuff comes out behind the buckler
-    D.out.unshift(`<g>${shapeStr(D, rr(0, -H - 6, 22, 18, 6), shade(tc, 0.85), 2)}</g>`);
-  }
+  // the boss: a plain disc in the trim's metal, like the Bulwark's and the Tower's (no dome, no glint, no ring)
+  const bossR = has('bigboss') || s.family === 'buckler' || s.family === 'lantern' ? W * 0.42 : W * 0.3;
+  const bc = ['bronze', 'copper', 'iron', 'steel', 'gold'].includes(s.trim) ? trimC : s.rough ? '#8A5A33' : s.family === 'scutum' || s.family === 'oval' ? TRIMS.bronze : s.family === 'targe' ? TRIMS.bronze : TRIMS.iron;
+  if (has('gauntlet')) D.out.unshift(`<g>${shapeStr(D, rr(0, -H - 6, 22, 18, 6), shade(tc, 0.85))}</g>`);
   if (has('blade') || has('foot') || has('spikeboss') || has('bossspike')) { // a spike or blade forward, over the front edge
     const L = has('blade') ? h * 1.25 : has('foot') ? 12 : has('bossspike') ? H * 1.05 : H * 0.85, bw = has('blade') ? 6.5 : has('foot') ? 9 : 5;
-    const y0 = has('foot') ? rim(outer, 90)[1] - 4 : 0;
-    if (has('sideblades')) for (const sx of [-1, 1]) D.shape(pathOf([[sx * W * 0.6, H * 0.1], [sx * (W + 13), H * 0.55], [sx * W * 0.86, H * 0.42], [sx * W * 0.5, H * 0.4]]), { color: TRIMS.steel, shadow: 2, decor: `<rect x="${sx < 0 ? -60 : 0}" y="-60" width="60" height="120" fill="${shade(TRIMS.steel, 0.5)}" opacity="${sx < 0 ? 0 : 0.25}"/>` });
-    D.shape(pathOf([[-bw / 2, y0], [bw / 2, y0], [bw * 0.3, y0 + L * 0.82], [0, y0 + L], [-bw * 0.3, y0 + L * 0.82]]), { color: TRIMS.steel, shadow: 2.4, decor: `<rect x="0" y="${f(y0)}" width="10" height="${f(L)}" fill="${shade(TRIMS.steel, 0.5)}" opacity="0.28"/><rect x="${f(-bw / 2 + 0.8)}" y="${f(y0)}" width="1.4" height="${f(L * 0.8)}" fill="#FFFFFF" opacity="0.6"/>` });
+    const y0 = has('foot') ? rim(outer, 90)[1] - 4 : bossAt[1];
+    if (has('sideblades')) for (const sx of [-1, 1]) D.shape(pathOf([[sx * W * 0.6, H * 0.1], [sx * (W + 13), H * 0.55], [sx * W * 0.86, H * 0.42], [sx * W * 0.5, H * 0.4]]), { color: TRIMS.steel, shadow: 1.4 });
+    D.shape(pathOf([[-bw / 2, y0], [bw / 2, y0], [bw * 0.3, y0 + L * 0.82], [0, y0 + L], [-bw * 0.3, y0 + L * 0.82]]), { color: TRIMS.steel, shadow: 1.6 });
   }
-  if (has('boss') || has('bigboss') || has('spikeboss') || has('bossspike') || (has('blade') && !has('boss'))) boss(bc);
-  if (has('rimspikes')) { // spikes round the rim, pointing out
-    const n = 8, Q = resample(outer, 8 * 10), nm = normals(Q);
-    for (let i = 0; i < n; i++) { const p = Q[i * 10 + 5], d = nm[i * 10 + 5], t = [-d[1], d[0]]; D.shape(pathOf([[p[0] - t[0] * 4.2 - d[0] * 3, p[1] - t[1] * 4.2 - d[1] * 3], [p[0] + d[0] * 11, p[1] + d[1] * 11], [p[0] + t[0] * 4.2 - d[0] * 3, p[1] + t[1] * 4.2 - d[1] * 3]]), { color: TRIMS.steel, shadow: 1.6 }); }
-    D.out.unshift(D.out.splice(D.out.length - n, n).join('\n')); // under the shield: only their points show past the rim
+  if (has('boss') || has('bigboss') || has('spikeboss') || has('bossspike') || (has('blade') && !has('boss')) || has('targe') || has('nailring')) {
+    on(circ(bossAt[0], bossAt[1], bossR), { color: bc, shadow: 1.6, sop: 0.25 });
+    if (has('spikeboss') || has('bossspike')) on(circ(bossAt[0], bossAt[1], bossR * 0.45), { color: shade(bc, 0.92), shadow: 0.8 }); // the spike's root
   }
-  if (has('lamp')) { // a small lamp hung off the left side of the rim
-    D.shape(rr(-W - 7, -2, 10, 13, 3), { color: '#3A3540', shadow: 2, decor: `<rect x="${f(-W - 10)}" y="-6" width="6" height="7" rx="2" fill="#FFD45A"/><rect x="${f(-W - 9.5)}" y="-5.5" width="2" height="3" fill="#FFF8D8"/>` });
+  if (has('rimspikes')) { // spikes round the rim, pointing out, small ones between the big ones; under the shield
+    const n = 8, Q = resample(outer, n * 2 * 10), nm = normals(Q), i0 = D.out.length;
+    for (let i = 0; i < n * 2; i++) { const p = Q[i * 10 + 5], d = nm[i * 10 + 5], t = [-d[1], d[0]], big = i % 2 === 0, b = big ? 4.2 : 2.8, L = big ? 11 : 6;
+      D.shape(pathOf([[p[0] - t[0] * b - d[0] * 3, p[1] - t[1] * b - d[1] * 3], [p[0] + d[0] * L, p[1] + d[1] * L], [p[0] + t[0] * b - d[0] * 3, p[1] + t[1] * b - d[1] * 3]]), { color: TRIMS.steel, on: null }); }
+    D.out.unshift(D.out.splice(i0, D.out.length - i0).join('\n')); // under the shield: only their points show past the rim
   }
+  if (has('lamp')) D.shape(rr(-W - 7, -2, 10, 13, 3), { color: '#3A3540', shadow: 1.2, decor: `<rect x="${f(-W - 10)}" y="-6" width="6" height="7" rx="2" fill="#FFD45A"/>` });
+  return bossAt;
 }
-function shapeStr(D, d, c, sh) { const sid = D.id('s'); D.defs.push(`<path id="${sid}" d="${d}"/>`); return `<use href="#${sid}" transform="translate(0 ${sh})" fill="${INK}" opacity="0.28"/><use href="#${sid}" fill="url(#${D.grad(c, 'fill')})"/><use href="#${sid}" fill="url(#${D.grad(c, 'side')})"/>`; }
+function shapeStr(D, d, c) { const sid = D.id('s'); D.defs.push(`<path id="${sid}" d="${d}"/>`); return `<use href="#${sid}" fill="url(#${D.grad(c, 'fill')})"/><use href="#${sid}" fill="url(#${D.grad(c, 'side')})"/>`; }
 
-// ---------------------------------------------------------------- condition
+// ---------------------------------------------------------------- condition (round 25: no arrows; one plain crack)
 function condition(D, s, F, P) {
-  const { outer, inner, W, H, cy, mc, fieldC, bites, after, r } = P, c = s.condition;
+  const { outer, W, H, cy, mc, bites, after } = P, c = s.condition;
   const wooden = ['planks', 'weave'].includes(MATERIALS[s.material].marks), metal = MATERIALS[s.material].metal;
-  const edgeAt = (a) => rim(outer, a);
-  if (c === 'dented') { // round dents (a dark scoop, lit on its lower right) and two dents knocked into the rim
-    for (const [u, v, R] of [[-0.42, -0.3, 6.5], [0.3, 0.12, 5], [-0.12, 0.5, 4.2]]) {
-      const x = u * W, y = cy + v * H;
-      D.raw(`<path d="M ${f(x - R)} ${f(y)} A ${f(R)} ${f(R)} 0 0 1 ${f(x + R)} ${f(y)} A ${f(R)} ${f(R * 0.7)} 0 0 0 ${f(x - R)} ${f(y)} Z" fill="${INK}" opacity="0.32"/><path d="M ${f(x - R * 0.8)} ${f(y + R * 0.3)} A ${f(R)} ${f(R * 0.8)} 0 0 0 ${f(x + R * 0.8)} ${f(y + R * 0.3)}" fill="none" stroke="#FFFFFF" stroke-width="1.4" opacity="0.5"/>`);
-    }
+  const edgeAt = (a) => rim(outer, a), inFace = (x) => D.raw(`<g clip-path="url(#${D.under})">${x}</g>`);
+  if (c === 'dented') { // two dents knocked into the rim (the dents in the face are surfaceMarks')
     for (const a of [200, 35]) { const p = edgeAt(a); bites.push(circ(p[0], p[1], 4)); }
   }
-  if (c === 'cracked') { // a crack from the rim to past the middle, forking
-    const p = edgeAt(232), pts = [p], n = 7; let [x, y] = p;
-    for (let i = 1; i <= n; i++) { x = lerp(p[0], W * 0.28, i / n) + (i % 2 ? 3.4 : -3.4); y = lerp(p[1], cy + H * 0.3, i / n); pts.push([x, y]); }
-    const fork = [pts[4], [pts[4][0] + W * 0.38, pts[4][1] - H * 0.12], [pts[4][0] + W * 0.6, pts[4][1] - H * 0.05]];
-    D.raw(stroke(openPath(pts), INK, 2.8, 0.8) + stroke(openPath(fork), INK, 2, 0.7) + stroke(openPath(mv(pts, 1.4, 1.2)), '#FFFFFF', 1, 0.35));
+  if (c === 'cracked') { // a notch where the crack starts (the crack itself: surfaceMarks)
+    const p = edgeAt(232), pts = crackPts(outer, W, H, cy);
     bites.push(pathOf([[p[0] - 5, p[1] - 3], [p[0] + 4, p[1] - 4], [pts[1][0], pts[1][1]]]));
   }
   if (c === 'splintered' || c === 'broken') { // jagged bites out of the edge; on wood, splinters left standing in them
@@ -574,161 +577,118 @@ function condition(D, s, F, P) {
       for (let i = 1; i < 6; i++) { const k = R - (2 * R * i) / 6, dep = (i % 2 ? 0.95 : 0.45) * R; jag.push([p[0] + t[0] * k - u[0] * dep, p[1] + t[1] * k - u[1] * dep]); }
       jag.push([p[0] - t[0] * R + u[0] * 4, p[1] - t[1] * R + u[1] * 4]);
       bites.push(pathOf(jag));
-      if (wooden) for (let i = 0; i < 2; i++) { const q = jag[1 + i * 2], L2 = 6 + i * 3; after.push(`<path d="${pathOf([[q[0] - t[0] * 1.8 - u[0] * 2, q[1] - t[1] * 1.8 - u[1] * 2], [q[0] + u[0] * L2 + t[0] * 1.5, q[1] + u[1] * L2 + t[1] * 1.5], [q[0] + t[0] * 1.8 - u[0] * 2, q[1] + t[1] * 1.8 - u[1] * 2]])}" fill="${light(mc, 1.12)}"/>`); }
+      if (wooden) for (let i = 0; i < 2; i++) { const q = jag[1 + i * 2], L2 = 6 + i * 3; after.push(`<path d="${pathOf([[q[0] - t[0] * 1.8 - u[0] * 2, q[1] - t[1] * 1.8 - u[1] * 2], [q[0] + u[0] * L2 + t[0] * 1.5, q[1] + u[1] * L2 + t[1] * 1.5], [q[0] + t[0] * 1.8 - u[0] * 2, q[1] + t[1] * 1.8 - u[1] * 2]])}" fill="${light(mc, 1.08)}"/>`); }
     }
     if (c === 'broken') { // the lower right third gone, a jagged break across
       const A = edgeAt(352), B = edgeAt(112), pts = [A];
       for (let i = 1; i < 9; i++) { const t = i / 9; pts.push([lerp(A[0], B[0], t) + (i % 2 ? -1 : 1) * 4.5 - 6 * Math.sin(t * Math.PI), lerp(A[1], B[1], t) + (i % 2 ? 1 : -1) * 3 - 6 * Math.sin(t * Math.PI)]); }
       pts.push(B);
-      const gone = [...pts, [B[0], B[1] + 80], [A[0] + 80, B[1] + 80], [A[0] + 80, A[1]]];
-      bites.push(pathOf(gone));
-      if (wooden) for (const i of [2, 5, 7]) { const q = pts[i], L2 = [0, 0, 8, 0, 0, 5, 0, 7][i]; after.push(`<path d="${pathOf([[q[0] - 2.2, q[1] - 1], [q[0] + L2 * 0.7, q[1] + L2 * 0.75], [q[0] + 1.6, q[1] - 2.2]])}" fill="${light(mc, 1.12)}"/>`); }
+      bites.push(pathOf([...pts, [B[0], B[1] + 80], [A[0] + 80, B[1] + 80], [A[0] + 80, A[1]]]));
+      if (wooden) for (const i of [2, 5, 7]) { const q = pts[i], L2 = [0, 0, 8, 0, 0, 5, 0, 7][i]; after.push(`<path d="${pathOf([[q[0] - 2.2, q[1] - 1], [q[0] + L2 * 0.7, q[1] + L2 * 0.75], [q[0] + 1.6, q[1] - 2.2]])}" fill="${light(mc, 1.08)}"/>`); }
     }
   }
-  if (c === 'arrows') { // three arrows stuck in the face, their shafts standing out forward
-    for (const [u, v, a] of [[-0.45, -0.25, 12], [0.3, -0.05, -8], [-0.05, 0.42, 4]]) {
-      const x = u * W, y = cy + v * H, L = 26, rad = (90 + a) * Math.PI / 180, ex = x + Math.cos(rad) * L, ey = y + Math.sin(rad) * L;
-      D.raw(`<circle cx="${f(x)}" cy="${f(y)}" r="2.6" fill="${INK}" opacity="0.45"/>`);
-      D.raw(stroke(`M ${f(x + 1)} ${f(y + 2)} L ${f(ex + 1)} ${f(ey + 2)}`, INK, 2.6, 0.25) + stroke(`M ${f(x)} ${f(y)} L ${f(ex)} ${f(ey)}`, '#9A6A3C', 2.4) + stroke(`M ${f(x - 0.5)} ${f(y)} L ${f(ex - 0.5)} ${f(ey)}`, '#D9A877', 0.8, 0.8));
-      const fx = Math.cos(rad), fy = Math.sin(rad), tx = -fy, ty = fx;
-      for (const sd of [-1, 1]) D.shape(pathOf([[ex - fx * 9, ey - fy * 9], [ex + tx * sd * 4.2 - fx * 2, ey + ty * sd * 4.2 - fy * 2], [ex + tx * sd * 4.2 + fx * 1.5, ey + ty * sd * 4.2 + fy * 1.5], [ex, ey]]), { color: sd < 0 ? '#F2EDE2' : '#C64B42', shadow: 1.2, side: false });
-    }
-  }
-  if (c === 'patched') { // a board (or a leather patch) nailed over a hole, at a slant
+  if (c === 'patched') { // a board (or a leather patch) nailed over a hole, at a slant, lying on the face
     const x = -W * 0.3, y = cy + H * 0.42, pc = metal ? '#93603A' : shade(mc, 0.82);
-    D.shape(rr(0, 0, W * 0.62, H * 0.42, 2), { color: pc, shadow: 2.2, T: `translate(${f(x)} ${f(y)}) rotate(-14)`, decor: (metal ? stroke(rr(0, 0, W * 0.62 - 4, H * 0.42 - 4, 2), shade(pc, 0.55), 1.2, 0.7, ' stroke-dasharray="2.5 2.5"') : `<rect x="-40" y="-0.8" width="80" height="1.6" fill="${shade(pc, 0.6)}" opacity="0.7"/>`) + [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => `<circle cx="${f(a * (W * 0.31 - 3))}" cy="${f(b * (H * 0.21 - 3))}" r="1.4" fill="#59606C"/>`).join('') });
-  }
-  if (c === 'worn') { // scratches across the face (the chipped paint is drawn with the paint)
-    for (const [u, v, a, L] of [[-0.3, -0.2, 28, 22], [0.2, 0.25, -35, 18], [0.35, -0.35, 15, 12]]) { const x = u * W, y = cy + v * H; D.raw(dash(x, y, a, L, INK, 1.4, 0.35) + dash(x + 2, y + 2.5, a, L * 0.85, INK, 1.1, 0.3) + dash(x + 0.5, y + 0.8, a, L, '#FFFFFF', 0.8, 0.4)); }
+    D.shape(rr(0, 0, W * 0.62, H * 0.42, 2), { color: pc, shadow: 1.4, clip: D.under, T: `translate(${f(x)} ${f(y)}) rotate(-14)`, decor: (metal ? '' : `<rect x="-40" y="-0.8" width="80" height="1.6" fill="${shade(pc, 0.6)}" opacity="0.7"/>`) + [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => `<circle cx="${f(a * (W * 0.31 - 3))}" cy="${f(b * (H * 0.21 - 3))}" r="1.4" fill="#59606C"/>`).join('') });
   }
 }
-
-// ---------------------------------------------------------------- the school touch: effects on the shield, never a recolour
-const FX = { radiant: ['#FFE9A0', '#FFF8DA'], frost: ['#BFE9FF', '#F4FCFF'], fire: ['#FF8A2B', '#FFD45A'], storm: ['#FFE66B', '#FFFDF0'], water: ['#5FB8EA', '#D8F2FF'], dark: ['#2FBF71', '#B6FFC9'], occult: ['#C2306B', '#FF9BD0'], spirit: ['#3FC9B8', '#CFFFF6'], earth: ['#8C8378', '#C9C1B4'] };
-function flameD(x, y, a, L, wd) { // a flame tongue standing out from (x, y) toward angle a
-  const r = a * Math.PI / 180, ux = Math.cos(r), uy = Math.sin(r), tx = -uy, ty = ux;
-  const P = (u, t) => [x + ux * u + tx * t, y + uy * u + ty * t];
-  return `M ${P(0, -wd).map(f).join(' ')} C ${P(L * 0.4, -wd * 1.1).map(f).join(' ')} ${P(L * 0.6, -wd * 0.2).map(f).join(' ')} ${P(L, wd * 0.25).map(f).join(' ')} C ${P(L * 0.55, wd * 0.2).map(f).join(' ')} ${P(L * 0.3, wd * 1.1).map(f).join(' ')} ${P(0, wd).map(f).join(' ')} Z`;
-}
-// the outline starting at its rightmost point level with the middle, so Q[j] sits near angle j * 5 (90 = the front edge)
-function fromRight(pts) { let bi = 0, bd = 1e9; pts.forEach((p, i) => { const a = Math.abs(Math.atan2(p[1], p[0])); if (p[0] > 0 && a < bd) { bd = a; bi = i; } }); return pts.slice(bi).concat(pts.slice(0, bi)); }
-function schoolBack(D, s, outer, out) {
-  const k = s.school; if (k === 'none') return;
-  const [c1, c2] = FX[k], Q = resample(fromRight(outer), 72), nm = normals(Q);
-  const push = (d, c, op = 1) => out.push(`<path d="${d}" fill="${c}" opacity="${op}"/>`);
-  if (k === 'radiant') { // a ring of short rays standing round the shield, behind it
-    for (let i = 0; i < 12; i++) { const p = Q[i * 6], n = nm[i * 6], t = [-n[1], n[0]], L = i % 2 ? 9 : 14; push(pathOf([[p[0] - t[0] * 4.5 - n[0] * 4, p[1] - t[1] * 4.5 - n[1] * 4], [p[0] + n[0] * L, p[1] + n[1] * L], [p[0] + t[0] * 4.5 - n[0] * 4, p[1] + t[1] * 4.5 - n[1] * 4]]), i % 2 ? c2 : c1); }
-  }
-  if (k === 'fire' || k === 'dark' || k === 'occult') { // tongues of flame licking up off the back edge
-    const n = k === 'fire' ? 5 : 3, from = k === 'fire' ? 48 : 56;
-    for (let i = 0; i < n; i++) { const j = (from + i * (k === 'fire' ? 5 : 8)) % 72, p = Q[j], a = Math.atan2(nm[j][1], nm[j][0]) * 180 / Math.PI - 18, L = 14 + (i % 2 ? 0 : 7); const wd = k === 'fire' ? 5.5 : 7.5, LL = k === 'fire' ? L : L * 0.8; push(flameD(p[0] - nm[j][0] * 4, p[1] - nm[j][1] * 4, a, LL, wd), c1); push(flameD(p[0] - nm[j][0] * 3, p[1] - nm[j][1] * 3, a, LL * 0.62, wd * 0.55), c2); }
-  }
-}
-function schoolFront(D, s, F, P) {
-  const k = s.school; if (k === 'none') return;
-  const { outer, inner, W, H, cy, front, r } = P, [c1, c2] = FX[k], Q = resample(fromRight(outer), 72), nm = normals(Q);
-  const fieldClip = D.clipOf(pathOf(outer));
-  const inside = (x) => front.push(`<g clip-path="url(#${fieldClip})">${x}</g>`);
-  const solid = (d, c, sh = 1.5) => { const sid = D.id('s'); D.defs.push(`<path id="${sid}" d="${d}"/>`); front.push(`<use href="#${sid}" transform="translate(0 ${sh})" fill="${INK}" opacity="0.25"/><use href="#${sid}" fill="url(#${D.grad(c, 'fill')})"/>`); };
-  if (k === 'radiant') { // light along the inside of the rim and a few sparkles on the face
-    inside(stroke(pathOf(inner), c2, 5, 0.55) + stroke(pathOf(inner), '#FFFFFF', 1.6, 0.8));
-    for (const [u, v, R] of [[-0.5, -0.45, 6], [0.48, 0.3, 4.5], [-0.15, 0.6, 3.5]]) solid(pathOf(star(u * W, cy + v * H, R, R * 0.28, 4, -90)), '#FFF8DA', 0.8);
-  }
-  if (k === 'frost') { // rime: a white film round the edge inside, and clusters of ice crystals standing out of the rim
-    inside(stroke(pathOf(outer), '#F4FCFF', 9, 0.55) + stroke(pathOf(outer), '#FFFFFF', 3, 0.7));
-    for (const [j, n] of [[44, 3], [6, 2], [22, 2]]) for (let i = 0; i < n; i++) { const q = (j + i * 2) % 72, p = Q[q], d = rot([nm[q]], (i - 1) * 24)[0], t = [-d[1], d[0]], L = 9 + (i === 1 ? 6 : 0) + r() * 3; solid(pathOf([[p[0] - t[0] * 3.4 - d[0] * 4, p[1] - t[1] * 3.4 - d[1] * 4], [p[0] + d[0] * L * 0.75 - t[0] * 2.2, p[1] + d[1] * L * 0.75 - t[1] * 2.2], [p[0] + d[0] * L, p[1] + d[1] * L], [p[0] + t[0] * 3.4 - d[0] * 4, p[1] + t[1] * 3.4 - d[1] * 4]]), i % 2 ? '#DDF5FF' : '#A9DDF7', 1.2); }
-    for (const [u, v] of [[-0.35, 0.05], [0.4, -0.35]]) inside(`<g transform="translate(${f(u * W)} ${f(cy + v * H)})">${stroke('M -5 0 L 5 0 M -2.5 -4.3 L 2.5 4.3 M -2.5 4.3 L 2.5 -4.3', '#FFFFFF', 1.6, 0.85)}</g>`);
-  }
-  if (k === 'fire') { // scorched: charred edges inside, glowing embers on the face
-    inside(stroke(pathOf(outer), '#2B1A14', 12, 0.38) + stroke(pathOf(outer), '#FF8A2B', 2.2, 0.55));
-    for (const [u, v, R] of [[-0.3, -0.5, 2.6], [0.45, -0.1, 2], [0.05, 0.45, 2.4], [-0.55, 0.2, 1.8]]) front.push(`<circle cx="${f(u * W)}" cy="${f(cy + v * H)}" r="${R + 1.6}" fill="#FF8A2B" opacity="0.55"/><circle cx="${f(u * W)}" cy="${f(cy + v * H)}" r="${R}" fill="#FFE27A"/>`);
-  }
-  if (k === 'storm') { // sparks jumping along the rim
-    for (const j of [8, 30, 54]) { const pts = []; for (let i = 0; i < 6; i++) { const q = (j + i) % 72; pts.push([Q[q][0] + nm[q][0] * (i % 2 ? 7 : 2), Q[q][1] + nm[q][1] * (i % 2 ? 7 : 2)]); } front.push(stroke(openPath(pts), c1, 3.6, 1) + stroke(openPath(pts), c2, 1.4, 1)); }
-    for (const [u, v] of [[0.3, -0.4], [-0.4, 0.4]]) solid(pathOf(star(u * W, cy + v * H, 5, 1.6, 4, -90)), c1, 0.8);
-  }
-  if (k === 'water') { // wet: a sheen across the face, drops beading at the front edge and one falling
-    inside(`<path d="M ${f(-W * 1.2)} ${f(cy - H * 0.1)} C ${f(-W * 0.4)} ${f(cy - H * 0.35)} ${f(W * 0.2)} ${f(cy + H * 0.05)} ${f(W * 1.2)} ${f(cy - H * 0.2)} L ${f(W * 1.2)} ${f(cy - H * 0.05)} C ${f(W * 0.2)} ${f(cy + H * 0.2)} ${f(-W * 0.4)} ${f(cy - H * 0.18)} ${f(-W * 1.2)} ${f(cy + H * 0.05)} Z" fill="#D8F2FF" opacity="0.35"/>`);
-    for (const [j, L] of [[14, 9], [18, 13], [24, 8], [33, 10]]) { const p = Q[j]; solid(`M ${f(p[0] - 3.4)} ${f(p[1] - 1)} C ${f(p[0] - 3.4)} ${f(p[1] + 3)} ${f(p[0] - 1)} ${f(p[1] + L - 3)} ${f(p[0])} ${f(p[1] + L)} C ${f(p[0] + 1)} ${f(p[1] + L - 3)} ${f(p[0] + 3.4)} ${f(p[1] + 3)} ${f(p[0] + 3.4)} ${f(p[1] - 1)} Z`, '#5FB8EA', 1); front.push(`<circle cx="${f(p[0] - 1)}" cy="${f(p[1] + L * 0.45)}" r="0.9" fill="#FFFFFF"/>`); }
-    const p = Q[19]; solid(`M ${f(p[0] + 2)} ${f(p[1] + 19)} C ${f(p[0] - 1)} ${f(p[1] + 23)} ${f(p[0] - 1)} ${f(p[1] + 27)} ${f(p[0] + 2)} ${f(p[1] + 27)} C ${f(p[0] + 5)} ${f(p[1] + 27)} ${f(p[0] + 5)} ${f(p[1] + 23)} ${f(p[0] + 2)} ${f(p[1] + 19)} Z`, '#5FB8EA', 1);
-  }
-  if (k === 'dark') { // soul fire: green cracks glowing through the face, and wisps
-    const pts = [[-W * 0.5, cy - H * 0.4], [-W * 0.2, cy - H * 0.15], [-W * 0.3, cy + H * 0.1], [W * 0.05, cy + H * 0.35]];
-    inside(stroke(openPath(pts), c1, 5, 0.5) + stroke(openPath(pts), c2, 1.8, 1) + stroke(openPath([pts[1], [W * 0.3, cy - H * 0.25], [W * 0.45, cy - H * 0.1]]), c2, 1.5, 0.9));
-    for (const [u, v, R] of [[0.4, 0.4, 2.4], [-0.5, 0.3, 1.8]]) front.push(`<circle cx="${f(u * W)}" cy="${f(cy + v * H)}" r="${R + 1.5}" fill="${c1}" opacity="0.6"/><circle cx="${f(u * W)}" cy="${f(cy + v * H)}" r="${R}" fill="${c2}"/>`);
-  }
-  if (k === 'occult') { // a glowing sigil on the face: a ring and a triangle
-    const R = Math.min(W, H) * 0.62, tri = star(0, cy, R * 0.92, R * 0.92, 3, -90).filter((_, i) => i % 2 === 0);
-    const sig = circ(0, cy, R) + ' ' + pathOf(tri);
-    inside(stroke(sig, c1, 4.6, 0.55) + stroke(sig, c2, 1.6, 1));
-  }
-  if (k === 'spirit') { // feathers hung on cords from the front edge
-    for (const [j, a] of [[15, 8], [21, -6]]) { const p = Q[j], x = p[0], y = p[1]; front.push(stroke(`M ${f(x)} ${f(y - 3)} L ${f(x + a * 0.3)} ${f(y + 6)}`, '#5B3B22', 1.4)); solid(circ(x + a * 0.3, y + 6, 2.2), '#3FC9B8', 1); solid(`M ${f(x + a * 0.3)} ${f(y + 8)} C ${f(x + a * 0.3 + 5)} ${f(y + 12)} ${f(x + a * 0.6 + 4)} ${f(y + 22)} ${f(x + a * 0.8)} ${f(y + 27)} C ${f(x + a * 0.6 - 4)} ${f(y + 22)} ${f(x + a * 0.3 - 5)} ${f(y + 12)} ${f(x + a * 0.3)} ${f(y + 8)} Z`, j === 15 ? '#F2EDE2' : '#6B4A33', 1.2); }
-    inside(stroke(pathOf(inner), c1, 3, 0.35));
-  }
-  if (k === 'earth') { // stone grown over the rim: a few rock plates on the edge, and a crack
-    for (const [j, R] of [[46, 8], [52, 6], [4, 7], [28, 6.5]]) { const p = Q[j], n = nm[j]; solid(blob(Array.from({ length: 6 }, (_, i) => { const a = i / 6 * Math.PI * 2 + j; return [p[0] + n[0] * 2 + Math.cos(a) * R * (0.8 + ((i * 5 + j) % 4) * 0.12), p[1] + n[1] * 2 + Math.sin(a) * R * 0.8]; }), 0.6), j % 2 ? '#9C9387' : '#7F776C', 1.8); }
-    inside(stroke(openPath([[-W * 0.6, cy - H * 0.55], [-W * 0.4, cy - H * 0.3], [-W * 0.45, cy - H * 0.1]]), '#4A433C', 2, 0.6));
-  }
+// marks in the surface, drawn into the painted face (so the boss and bands lie over them, and the hard step shades them):
+// dents (a soft dark scoop, no light line), one crack in from the rim (the designer: no lighter crack, no offshoot),
+// scratches
+function crackPts(outer, W, H, cy) { const p = rim(outer, 232), pts = [p]; for (let i = 1; i <= 7; i++) pts.push([lerp(p[0], W * 0.28, i / 7) + (i % 2 ? 3 : -3), lerp(p[1], cy + H * 0.3, i / 7)]); return pts; }
+function surfaceMarks(s, outer, W, H, cy) {
+  const c = s.condition;
+  if (c === 'dented') return [[-0.42, -0.3, 6.5], [0.3, 0.12, 5], [-0.12, 0.5, 4.2]].map(([u, v, R]) => { const x = u * W, y = cy + v * H; return `<path d="M ${f(x - R)} ${f(y)} A ${f(R)} ${f(R)} 0 0 1 ${f(x + R)} ${f(y)} A ${f(R)} ${f(R * 0.7)} 0 0 0 ${f(x - R)} ${f(y)} Z" fill="${INK}" opacity="0.28"/>`; }).join('');
+  if (c === 'cracked') return stroke(openPath(crackPts(outer, W, H, cy)), INK, 2.6, 0.75);
+  if (c === 'worn') return [[-0.3, -0.2, 28, 22], [0.2, 0.25, -35, 18], [0.35, -0.35, 15, 12]].map(([u, v, a, L]) => dash(u * W, cy + v * H, a, L, INK, 1.3, 0.35)).join('');
+  return '';
 }
 
 // ---------------------------------------------------------------- hand guards (no shield: the fist is the piece)
-// local frame: the fist at 0,0 (24 x 21, as the folk hand), the forearm behind it (-y)
-const GUARD_MATS = { linen: '#E7DCC6', leather: '#93603A', bronze: '#C98A3E', iron: '#858E9C', steel: '#C3CAD5', gold: '#F2B53A', bone: '#E8DEC4' };
+// local frame: the fist at 0,0 (24 x 21, as the folk hand), the forearm behind it (-y). Round 25: the guard's arm is
+// drawn under the body (the designer: "Arm render below body"), the wraps show the skin between the bands (round 24's
+// read as a mummy's hand), no light lines on the gauntlet's plates.
+const GUARD_MATS = { linen: '#8A4B32', leather: '#93603A', bronze: '#C98A3E', iron: '#858E9C', steel: '#C3CAD5', gold: '#F2B53A', bone: '#E8DEC4' };
 function guardParts(s, prefix) {
-  const D = new Draw(prefix), g = s.grade, mc = GUARD_MATS[s.material] || GUARD_MATS.steel, tc = TRIMS[s.trim] || mc, has = (k) => s.decor.includes(k);
+  const D = new Draw(prefix), g = s.grade, mc = GUARD_MATS[s.material] || GUARD_MATS.steel, tc = TRIMS[s.trim] || mc;
   const skin = s.skin || '#F0C9A4';
-  const fist = (c, dec = '') => D.shape(rr(0, 0, 24, 21, 8), { color: c, shadow: 3, decor: dec });
   let sil;
-  if (g === 0) { // wraps: cloth bound round the fist and the wrist
-    fist(mc, [-7, -1.5, 4, 9.5].map((y) => `<rect x="-14" y="${y + 1.6}" width="28" height="1.3" fill="${shade(mc, 0.55)}" opacity="0.75" transform="rotate(-12 0 ${y})"/>`).join('') + `<rect x="-3" y="-12" width="6" height="26" fill="${shade(mc, 0.8)}" transform="rotate(30)"/>`);
-    sil = rr(0, -6, 26, 40, 8);
-  } else if (g === 1) { // a leather bracer laced over the forearm, a strap over the knuckles
-    D.shape(rr(0, -20, 26, 24, 6), { color: mc, shadow: 2, decor: `${[-27, -21, -15].map((y) => stroke(`M -4 ${y - 2} L 4 ${y + 2} M 4 ${y - 2} L -4 ${y + 2}`, '#E9D3A8', 1.3, 0.9)).join('')}<rect x="-13" y="-10" width="26" height="2.5" fill="${shade(mc, 0.6)}" opacity="0.6"/><rect x="-13" y="-31" width="26" height="2.5" fill="${shade(mc, 0.6)}" opacity="0.6"/>` });
-    fist(skin, `<rect x="-14" y="1" width="28" height="6" fill="${mc}"/><rect x="-14" y="6" width="28" height="1" fill="${shade(mc, 0.6)}"/>`);
-    if (has('spikes') || has('studs')) [-6, 0, 6].forEach((x) => D.shape(circ(x, 4, 1.9), { color: TRIMS.steel, dome: true, shadow: 1 }));
-    sil = rr(0, -10, 28, 44, 8);
-  } else { // a plate gauntlet: a flared cuff and a plated fist (the parrying one: a bigger cuff with a catching hook forward)
-    const big = g >= 3, cw2 = big ? 21 : 16, yb = big ? -22 : -19, cuff = `M -11 -6 L 11 -6 L ${cw2} ${yb + 2} Q ${cw2} ${yb - 1} ${cw2 - 3} ${yb - 1} L ${-cw2 + 3} ${yb - 1} Q ${-cw2} ${yb - 1} ${-cw2} ${yb + 2} Z`;
-    D.shape(cuff, { color: mc, shadow: 2.4, decor: `<rect x="-30" y="${yb - 1}" width="60" height="3.2" fill="${tc}"/>` + metalMarks(mc, s.material, [-cw2, yb, cw2, -6]) });
-    if (big) D.shape(pathOf([[12, -12], [20, -4], [26, 14], [23, 22], [20, 14], [14, 0], [9, -6]]), { color: tc, shadow: 2 }); // the hook for catching a blade
-    D.shape(rr(0, 0, 26, 23, 7), { color: mc, shadow: 3, decor: [-3, 3, 8].map((y) => `<rect x="-14" y="${y}" width="28" height="1.4" fill="${shade(mc, 0.55)}" opacity="0.6"/><rect x="-14" y="${y + 1.4}" width="28" height="0.9" fill="#FFFFFF" opacity="0.45"/>`).join('') + `<rect x="-13" y="-11" width="26" height="4" fill="${tc}"/>` + metalMarks(mc, s.material, [-13, -11, 13, 11]) });
-    if (has('spikes') || big) [-7, 0, 7].forEach((x) => D.shape(pathOf([[x - 2.6, 7], [x, 16], [x + 2.6, 7]]), { color: tc, shadow: 1.2 }));
+  D.under = null;
+  if (g === 0) { // wraps: a band over the knuckles, a band round the wrist, one crossing the back of the hand; skin between
+    const fistId = D.shape(rr(0, 0, 24, 21, 8), { fill: skin, shadow: 0, side: false });
+    D.under = D.clipOf(rr(0, 0, 24, 21, 8));
+    const band = (d) => D.shape(d, { color: mc, shadow: 1, sop: 0.3, clip: D.under });
+    band(pathOf([[-14, 3.5], [14, 3.5], [14, 9], [-14, 9]]));
+    band(pathOf([[-14, -11], [14, -11], [14, -5.5], [-14, -5.5]]));
+    band(pathOf([[-8, -6], [-2.5, -6], [8.5, 4], [3, 4]]));
+    void fistId; sil = rr(0, 0, 24, 21, 8);
+  } else if (g === 1) { // a leather bracer over the forearm (under the body, so mostly its front end shows), a knuckle strap
+    D.shape(pathOf([[-12, -4], [12, -4], [14.5, -30], [-14.5, -30]]), { color: mc, shadow: 0, decor: [-22, -14].map((y) => stroke(`M -3 ${y - 2.5} L 3 ${y + 2.5} M 3 ${y - 2.5} L -3 ${y + 2.5}`, '#E9D3A8', 1.4, 0.9)).join('') });
+    D.shape(rr(0, 0, 24, 21, 8), { fill: skin, shadow: 3, side: false });
+    D.under = D.clipOf(rr(0, 0, 24, 21, 8));
+    D.shape(pathOf([[-14, 2], [14, 2], [14, 8], [-14, 8]]), { color: mc, shadow: 1, sop: 0.3, clip: D.under });
+    sil = rr(0, -6, 28, 38, 8);
+  } else { // a plate gauntlet: a flared cuff and a plated fist (the parrying one: a bigger cuff with a catching hook)
+    const big = g >= 3, cw2 = big ? 21 : 16, yb = big ? -22 : -19;
+    const cuff = `M -11 -6 L 11 -6 L ${cw2} ${yb + 2} Q ${cw2} ${yb - 1} ${cw2 - 3} ${yb - 1} L ${-cw2 + 3} ${yb - 1} Q ${-cw2} ${yb - 1} ${-cw2} ${yb + 2} Z`;
+    D.shape(cuff, { color: mc, shadow: 0, decor: `<rect x="-30" y="${yb - 1}" width="60" height="3.2" fill="${tc}"/>` });
+    if (big) D.shape(pathOf([[12, -12], [20, -4], [26, 14], [23, 22], [20, 14], [14, 0], [9, -6]]), { color: tc, shadow: 0 });
+    D.shape(rr(0, 0, 26, 23, 7), { color: mc, shadow: 3, decor: [-3, 3, 8].map((y) => `<rect x="-14" y="${y}" width="28" height="1.3" fill="${shade(mc, 0.55)}" opacity="0.55"/>`).join('') + `<rect x="-13" y="-11" width="26" height="4" fill="${tc}"/>` });
+    if (big) [-7, 0, 7].forEach((x) => D.shape(pathOf([[x - 2.6, 7], [x, 16], [x + 2.6, 7]]), { color: tc, shadow: 0 }));
     sil = big ? rr(0, -4, 46, 40, 10) : rr(0, -6, 34, 32, 8);
   }
-  return { defs: D.defs.join('\n'), body: D.out.join('\n'), sil, guard: true, size: FAMILIES.guard.size, spec: s };
+  return { defs: D.defs.join('\n'), body: D.out.join('\n'), sil, guard: true, size: FAMILIES.guard.size, spec: s, boss: [0, 0], faceLine: [[-12, 0], [12, 0]] };
 }
 
 // ---------------------------------------------------------------- a shield alone (a 220-box SVG, the shield fills it)
+const aloneScale = (P) => 168 / Math.max(P.size[0] * (P.spec.decor.includes('blade') ? 1.6 : 1), P.size[1] * (P.spec.decor.includes('blade') ? 1.9 : 1));
 export function shieldSvg(specIn, o = {}) {
   const P = shieldParts(specIn, o.prefix || 'sh');
-  const [w, h] = P.size, sc = o.scale || Math.min(2.2, 150 / Math.max(w, h)) * (P.spec.school !== 'none' || P.spec.condition === 'arrows' ? 0.84 : 1);
+  const sc = o.scale || aloneScale(P);
   const T = `translate(100 ${P.guard ? 110 : 100}) scale(${f(sc * 100) / 100})`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">\n<!-- SHIELD (round 24, lane a24-shields; made by js/gear-shields.js, do not edit by hand): ${shieldName(specIn)}. No outline in the file. Front = +y. -->\n<defs>\n${P.defs}\n</defs>\n<g id="sprite">\n<g id="arm-l" data-pivot="100 60" transform="${T}">\n${P.body}\n</g>\n</g>\n</svg>\n`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">\n<!-- SHIELD (round 24, lane a24-shields; redone round 25, lane r25-guard; made by js/gear-shields.js, do not edit by hand): ${shieldName(specIn)}. No outline in the file. Front = +y. -->\n<defs>\n${P.defs}\n</defs>\n<g id="sprite">\n<g id="arm-l" data-pivot="100 60" transform="${T}">\n${P.body}\n</g>\n</g>\n</svg>\n`;
 }
+// how much bigger the shield is drawn alone than on the figure (for a board's outline to match the game's)
+export const shieldAloneScale = (specIn) => aloneScale(shieldParts(specIn, 'x'));
 
 // ---------------------------------------------------------------- on a figure
 // where the left fist is on each folk build (js/folk.js bodyOf: hl, and the figure's scale for that build)
 const HANDS = { average: [49, 148, 6], skinny: [51, 141, 8], fat: [26, 148, 14], brute: [27, 161, 10], feminine: [41, 138, 14], old: [58, 140, 16], young: [56, 144, 8] };
-// put the shield on the left forearm of a figure written like js/folk.js's (parts #body, #arm-l, #arm-r): the shield
-// covers the hand; its contact shadow falls on the body. build: the folk build (for where the hand is).
-export function holdShield(figSvg, specIn, build = 'average', o = {}) {
-  const P = shieldParts(specIn, o.prefix || 'sh'), [hx2, hy, ha] = HANDS[build] || HANDS.average;
-  const isG = !!P.guard;
-  const big = build === 'brute' || build === 'fat' ? 1.12 : 1;
+// the shield's (or guard's) frame on the figure: translate, turn, scale
+function placeOf(P, build) {
+  const [hx2, hy, ha] = HANDS[build] || HANDS.average, big = build === 'brute' || build === 'fat' ? 1.12 : 1;
+  if (P.guard) return { x: hx2, y: hy, a: ha, k: big * 1.15 * (build === 'brute' ? 1.25 : build === 'fat' ? 1.08 : 1) };
   // (kept inside the 220 box: a long shield on a low hand is lifted till its foot is at 206)
-  const cyS = Math.min(hy + 6, 206 - P.size[1] / 2 * big - (P.spec.decor.includes('blade') ? 50 : 0));
-  const T = isG ? `translate(${f(hx2)} ${f(hy)}) rotate(${ha}) scale(${f(big * 1.15 * (build === 'brute' ? 1.25 : build === 'fat' ? 1.08 : 1) * 100) / 100})` : `translate(${f(hx2 - 2)} ${f(cyS)}) scale(${big})`;
+  return { x: hx2 - 2, y: Math.min(hy + 6, 206 - P.size[1] / 2 * big - (P.spec.decor.includes('blade') ? 50 : 0)), a: 0, k: big };
+}
+const placeT = (p) => `translate(${f(p.x)} ${f(p.y)})${p.a ? ` rotate(${p.a})` : ''} scale(${f(p.k * 100) / 100})`;
+const placePt = (p, [x, y]) => { const r = p.a * Math.PI / 180, sx = x * p.k, sy = y * p.k; return [Math.round((p.x + sx * Math.cos(r) - sy * Math.sin(r)) * 10) / 10, Math.round((p.y + sx * Math.sin(r) + sy * Math.cos(r)) * 10) / 10]; };
+// put the shield on the left forearm of a figure written like js/folk.js's (parts #body, #arm-l, #arm-r): the shield
+// covers the hand; its contact shadow falls on the body. A guard is drawn on the fist, and its arm goes under the body.
+export function holdShield(figSvg, specIn, build = 'average', o = {}) {
+  const P = shieldParts(specIn, o.prefix || 'sh'), p = placeOf(P, build), T = placeT(p);
   // the shield's shadow on the body: its silhouette shifted down, clipped to the body's shapes
   const bodyStart = figSvg.indexOf('<g id="body"'), armL = figSvg.indexOf('<g id="arm-l"');
   const ids = [...new Set([...figSvg.slice(bodyStart, armL).matchAll(/<use href="#(s\d+)"(?![^>]*transform)/g)].map((m) => m[1]))];
   const clip = `${o.prefix || 'sh'}bodyclip`;
-  let defs = P.defs + `\n<clipPath id="${clip}">${ids.map((i) => `<use href="#${i}"/>`).join('')}</clipPath>`;
-  const shadow = `<g clip-path="url(#${clip})"><path d="${P.sil}" transform="translate(0 4) ${T}" fill="${INK}" opacity="0.3"${P.mask ? ` mask="url(#${P.mask})"` : ''}/></g>`;
-  const piece = `<g transform="${T}"><!-- ${shieldName(specIn)} (round 24, lane a24-shields) -->\n${P.body}\n</g>`;
-  // into #arm-l, after the fist: the shield hides the hand (a guard is drawn on the hand)
+  const defs = P.defs + `\n<clipPath id="${clip}">${ids.map((i) => `<use href="#${i}"/>`).join('')}</clipPath>`;
+  const shadow = P.guard ? '' : `<g clip-path="url(#${clip})"><path d="${P.sil}" transform="translate(0 4) ${T}" fill="${INK}" opacity="0.3"${P.mask ? ` mask="url(#${P.mask})"` : ''}/></g>`;
+  const piece = `<g transform="${T}"><!-- ${shieldName(specIn)} (gear-shields.js) -->\n${P.body}\n</g>`;
   const armR = figSvg.indexOf('<g id="arm-r"'), close = figSvg.lastIndexOf('</g>', armR);
   let out = figSvg.slice(0, close) + shadow + '\n' + piece + '\n' + figSvg.slice(close);
-  if (isG) out = out.replace(/(<g id="arm-l"[^>]*>)/, '$1'); // (a guard sits over the bare fist, which it covers or wraps)
+  if (P.guard) { // the guard's whole arm (the fist and the guard) moves before #body: the forearm runs under the shoulders
+    const a0 = out.indexOf('<g id="arm-l"'), a1 = out.lastIndexOf('</g>', out.indexOf('<g id="arm-r"')) + 4, b0 = out.indexOf('<g id="body"');
+    if (a0 > b0 && b0 >= 0) out = out.slice(0, b0) + out.slice(a0, a1) + '\n' + out.slice(b0, a0) + out.slice(a1);
+  }
   return out.replace('</defs>', defs + '\n</defs>');
+}
+// Where a school's animated effect attaches (round 25, lane r25-guard; the designer on round 24's baked magic touches:
+// REDO, "Any sparkle like that should be a particle effect on top of sprite"; the casters lane draws the effect). In the
+// 220-box figure frame of holdShield(folkSvg(...), spec, build): `line` runs across the shield's face through its middle
+// (from its left edge to its right edge, inside the rim), `point` is its boss (the middle of the face; a guard's: the
+// fist). build: a folk build, or null for shieldSvg's frame (the shield alone).
+export function fxAnchor(specIn, build = 'average') {
+  const P = shieldParts(specIn, 'fx');
+  const p = build === null ? { x: 100, y: P.guard ? 110 : 100, a: 0, k: aloneScale(P) } : placeOf(P, build);
+  return { line: P.faceLine.map((q) => placePt(p, q)), point: placePt(p, P.boss) };
 }
