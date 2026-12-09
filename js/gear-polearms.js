@@ -128,7 +128,7 @@ function javelin(s) {
   if (g === 3) out.push(L(tube([[0, hv - 16], [0, hv + 2]], 2, 0.6, 3), c, { wide: true, shadow: 1.2, name: 'neck' })); // the long iron neck
   if (K.knapped || K.bone) { out.push(headPaint(s, K.bone ? pts : knapped(pts, s.seed), { smooth: K.bone, flakes: '' })); out.push(wrapLayer(hv - 3, 3, 3, CORD, { turn: 2.4, shadow: 1.2, name: 'lash' })); }
   else { out.push(L(rrect(0, hv - 7, 9, 14, 3), g >= 3 ? MATS.gold.c : CORD, { wide: g >= 3, shadow: 1.4, name: 'binding', decor: g >= 3 ? '' : [3, 7, 11].map((d) => `<path d="M -5 ${f(hv - 14 + d + 1)} L 5 ${f(hv - 14 + d - 1)}" stroke="${shade(CORD, 0.6)}" stroke-width="1.2" opacity="0.6"/>`).join('') })); out.push(headPaint(s, pts, { corners: new Set([pts.findIndex((p) => p[1] > hv + len - 0.1)]) })); }
-  if (g === 4) for (const sd of [-1, 1]) out.push(L(rrect(sd * 2.6, hv - 22, 2.2, 14, 1), c, { wide: true, shadow: 1 }));
+  if (g === 4) for (const sd of [-1, 1]) out.push(L(rrect(sd * 2.8, hv - 22, 2.6, 14, 1), shade(c, 0.8), { shadow: 1 }));
   return { head: out, hv, tip: hv + len, thin: true, anchor: { line: [[0, hv + 2], [0, hv + len]], point: [0, hv + len * 0.5] } };
 }
 function harpoon(s) {
@@ -223,8 +223,10 @@ function scythe(s) {
   const g = s.grade, m = s.material, c = MATS[m].c, out = [];
   // the Granny's: the blade leaves the snath's end and sweeps across the front (-u), curving back toward the body
   const hv = 79, reach = [70, 132, 146, 140, 150][g], wd = [9, 11, 12, 13, 14][g];
-  const back = qcurve([0, hv + 4], [-reach * 0.5, hv + 30], [-reach, hv - 6], 12);
-  const edge = qcurve([-reach, hv - 6], [-reach * 0.52, hv + 30 - wd * 2.2], [-2, hv - wd + 4], 12);
+  // (the Granny's blade, in her snath's frame: it bows forward and its point comes back level, 14 in front of the snath's end)
+  const tipV = hv + 14 * reach / 142;
+  const back = qcurve([0, hv + 4], [-reach * 0.5, hv + 38], [-reach, tipV], 12);
+  const edge = qcurve([-reach, tipV], [-reach * 0.52, hv + 38 - wd * 2.2], [-2, hv - wd + 4], 12);
   const pts = cw(back.concat(edge));
   out.push(L(pts, c, { wide: true, shadow: 2.6, name: 'head', smooth: true, corners: new Set([back.length - 1]), decor: g === 3 ? `<path d="M 0 ${f(hv + 2)} Q ${f(-reach * 0.5)} ${f(hv + 27)} ${f(-reach + 6)} ${f(hv - 2)}" fill="none" stroke="${shade(c, 0.55)}" stroke-width="3" opacity="0.45"/>` : '' }));
   if (g === 4) out.push(L(cw([[3, hv - 2], [14, hv + 6], [4, hv + 8]]), c, { wide: true, shadow: 1.2, smooth: false }));

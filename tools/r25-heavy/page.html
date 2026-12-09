@@ -118,5 +118,22 @@ window.item = async (spec) => {
   g.fillStyle = '#6b6070'; g.font = '600 14px Segoe UI, system-ui, sans-serif'; g.fillText('below: game size on a 3x phone, four facings. Everything drawn and outlined by the game renderer.', 30, H - 14);
   return c.toDataURL('image/png');
 };
+// where effects attach: each item held, large, with its fxAnchor line (and its point) drawn over it
+window.anchors = async (spec) => {
+  const items = spec.items, S = spec.px || 420, cols = spec.cols || 4, rows = Math.ceil(items.length / cols), bk = S / 248;
+  const W = cols * (S + 20) + 20, head = 50, H = head + rows * (S + 34);
+  const c = cv(W, H), g = c.getContext('2d'); g.fillStyle = BG; g.fillRect(0, 0, W, H);
+  g.fillStyle = INK; g.font = '700 22px Segoe UI, system-ui, sans-serif'; g.fillText(spec.title || '', 20, 32);
+  for (let i = 0; i < items.length; i++) {
+    const it = res({ ...items[i], hold: items[i].hold || {} }), x = 20 + (i % cols) * (S + 20), y = head + Math.floor(i / cols) * (S + 34);
+    const set = await ready(it.url, 220 * bk, it.sizeU); put(g, set, x + S / 2, y + S / 2, bk);
+    const A = GEN[items[i].gen].fxAnchor(items[i].spec, items[i].hold || {}), P = ([px, py]) => [x + S / 2 + (px - 100) * bk, y + S / 2 + (py - 100) * bk];
+    const [a, b] = A.line.map(P), p = P(A.point);
+    g.strokeStyle = '#E0338A'; g.lineWidth = 4; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
+    g.fillStyle = '#E0338A'; g.beginPath(); g.arc(p[0], p[1], 7, 0, Math.PI * 2); g.fill();
+    g.fillStyle = INK; g.font = '700 15px Segoe UI, system-ui, sans-serif'; g.fillText(items[i].label || '', x + 6, y + S + 20);
+  }
+  return c.toDataURL('image/png');
+};
 window.pageReady = true;
 </script></body></html>
