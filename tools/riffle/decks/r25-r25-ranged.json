@@ -1,0 +1,720 @@
+{
+ "title": "Ranged weapons and ammo, redone",
+ "topic": "art",
+ "stack": "r25-art",
+ "order": 6,
+ "cards": [
+  {
+   "id": "about",
+   "kind": "report",
+   "rarity": "uncommon",
+   "title": "Ranged, done again",
+   "text": "Every ranged piece redone and drawn by the game's own renderer. Ammo is its own part with its own outline.",
+   "why": "Each picture: the piece alone (zoomed, its outline zoomed with it), on the plain person, then at game size next to the approved hero it copies. No baked effects: an anchor says where an animated effect goes.",
+   "images": [
+    "../../../docs/clips/r25-ranged/arena.png"
+   ]
+  },
+  {
+   "id": "anchors",
+   "kind": "report",
+   "rarity": "common",
+   "title": "Where effects attach",
+   "text": "No flames or sparkles baked in. Each weapon says where an effect sits: a line and a point.",
+   "why": "The line runs along the bow limbs or crossbow prod, the point is the arrow's or bolt's head. The animated effects come from the casters lane.",
+   "images": [
+    "../../../docs/clips/r25-ranged/anchors.png"
+   ]
+  },
+  {
+   "id": "draw",
+   "kind": "report",
+   "rarity": "common",
+   "title": "The arrow rides the hand",
+   "text": "Drawing: the arrow moves back with the drawing hand, its outline over the bow.",
+   "why": "A short film of the game pulling the hand back, as it does for the Archer.",
+   "videos": [
+    "../../../docs/clips/r25-ranged/film-draw-master-longflight.mp4"
+   ]
+  },
+  {
+   "id": "bows",
+   "kind": "board",
+   "rarity": "rare",
+   "title": "Bows, redone",
+   "text": "The Archer's curve, thinner staves; every grip, cap and band laid along the limb.",
+   "why": "Your notes: plain \"too flat, a bit thick\", good \"doesn't align\", masterwork \"misalignments\". Now the curve is the Archer's, lit like his, and each band is cut from the limb's own line, so it hugs it. Your picks kept: crude bow, masterwork.",
+   "pick": [
+    "crude",
+    "self-master",
+    "self-plain"
+   ],
+   "items": [
+    {
+     "id": "crude",
+     "label": "Crude bow",
+     "image": "../../../docs/clips/r25-ranged/bows-crude.png",
+     "text": "picked: a bent green stick, twig stubs, twine at the tips and grip"
+    },
+    {
+     "id": "self-plain",
+     "label": "Self bow",
+     "image": "../../../docs/clips/r25-ranged/bows-self-plain.png",
+     "text": "the Archer's curve, a thinner stave; lit from the left like his"
+    },
+    {
+     "id": "self-good",
+     "label": "Self bow (good)",
+     "image": "../../../docs/clips/r25-ranged/bows-self-good.png",
+     "text": "a leather grip wrapped along the stave"
+    },
+    {
+     "id": "self-fine",
+     "label": "Self bow (fine)",
+     "image": "../../../docs/clips/r25-ranged/bows-self-fine.png",
+     "text": "horn caps fitted over both tips"
+    },
+    {
+     "id": "self-master",
+     "label": "Self bow (masterwork)",
+     "image": "../../../docs/clips/r25-ranged/bows-self-master.png",
+     "text": "picked: gilt caps ending in scrolls, gold bands either side of the grip"
+    },
+    {
+     "id": "short",
+     "label": "Short bow",
+     "image": "../../../docs/clips/r25-ranged/bows-short.png",
+     "text": "narrow and deep, a thick C"
+    },
+    {
+     "id": "long",
+     "label": "Longbow (good)",
+     "image": "../../../docs/clips/r25-ranged/bows-long.png",
+     "text": "wider than the shoulders, shallow; yew, a pale back painted on"
+    },
+    {
+     "id": "recurve",
+     "label": "Recurve bow (fine)",
+     "image": "../../../docs/clips/r25-ranged/bows-recurve.png",
+     "text": "the tips flick forward"
+    },
+    {
+     "id": "horn",
+     "label": "Horn bow (masterwork)",
+     "image": "../../../docs/clips/r25-ranged/bows-horn.png",
+     "text": "dark horn, a pale back, stiff ears at the tips"
+    }
+   ]
+  },
+  {
+   "id": "crossbows",
+   "kind": "board",
+   "rarity": "rare",
+   "title": "Crossbows, redone",
+   "text": "The Crossbowman's build: string straight behind the prod, a big bolt with its own outline.",
+   "why": "Your notes: \"string bending inwards\", \"tiny bolt\", \"render above hand?\", \"confusing\". The string is straight now, the bolt is bigger, the hand crossbow sits over its fist. Arbalest and repeater cut: I could not make them read.",
+   "pick": [
+    "light",
+    "heavy"
+   ],
+   "items": [
+    {
+     "id": "hand",
+     "label": "Hand crossbow",
+     "image": "../../../docs/clips/r25-ranged/crossbows-hand.png",
+     "text": "one hand, drawn over the fist that holds its grip"
+    },
+    {
+     "id": "hand-fine",
+     "label": "Hand crossbow (fine)",
+     "image": "../../../docs/clips/r25-ranged/crossbows-hand-fine.png",
+     "text": "caps on the prod"
+    },
+    {
+     "id": "light",
+     "label": "Light crossbow",
+     "image": "../../../docs/clips/r25-ranged/crossbows-light.png",
+     "text": "the Crossbowman's, in wood: the string straight behind the prod"
+    },
+    {
+     "id": "light-crude",
+     "label": "Light crossbow (crude)",
+     "image": "../../../docs/clips/r25-ranged/crossbows-light-crude.png",
+     "text": "a stick prod lashed on with twine"
+    },
+    {
+     "id": "light-good",
+     "label": "Light crossbow (good)",
+     "image": "../../../docs/clips/r25-ranged/crossbows-light-good.png",
+     "text": "a stirrup in front"
+    },
+    {
+     "id": "heavy",
+     "label": "Heavy crossbow (fine)",
+     "image": "../../../docs/clips/r25-ranged/crossbows-heavy.png",
+     "text": "a steel prod, thicker stock, stirrup, caps"
+    },
+    {
+     "id": "heavy-master",
+     "label": "Heavy crossbow (masterwork)",
+     "image": "../../../docs/clips/r25-ranged/crossbows-heavy-master.png",
+     "text": "gilt caps, stirrup and bands"
+    }
+   ]
+  },
+  {
+   "id": "slings",
+   "kind": "board",
+   "rarity": "rare",
+   "title": "Rocks and slings",
+   "text": "Your base weapons first: rock and slingshot. Stones bigger, each with its own outline.",
+   "why": "The slingshot fork is wide and out in front now, so its Y shows past the fists. The sling is the Slinger's with a bigger stone. Staff sling cut.",
+   "pick": [
+    "rock",
+    "slingshot",
+    "sling"
+   ],
+   "items": [
+    {
+     "id": "rock-crude",
+     "label": "Rock (crude)",
+     "image": "../../../docs/clips/r25-ranged/slings-rock-crude.png",
+     "text": "a broken lump"
+    },
+    {
+     "id": "rock",
+     "label": "Rock",
+     "image": "../../../docs/clips/r25-ranged/slings-rock.png",
+     "text": "a smooth river stone"
+    },
+    {
+     "id": "rock-good",
+     "label": "Rock (good)",
+     "image": "../../../docs/clips/r25-ranged/slings-rock-good.png",
+     "text": "a knapped flint point"
+    },
+    {
+     "id": "slingshot-crude",
+     "label": "Slingshot (crude)",
+     "image": "../../../docs/clips/r25-ranged/slings-slingshot-crude.png",
+     "text": "a barked forked stick"
+    },
+    {
+     "id": "slingshot",
+     "label": "Slingshot",
+     "image": "../../../docs/clips/r25-ranged/slings-slingshot.png",
+     "text": "the fork tipped forward so its Y shows"
+    },
+    {
+     "id": "slingshot-good",
+     "label": "Slingshot (good)",
+     "image": "../../../docs/clips/r25-ranged/slings-slingshot-good.png",
+     "text": "a wrapped handle"
+    },
+    {
+     "id": "slingshot-fine",
+     "label": "Slingshot (fine)",
+     "image": "../../../docs/clips/r25-ranged/slings-slingshot-fine.png",
+     "text": "wider fork, capped prongs"
+    },
+    {
+     "id": "sling-crude",
+     "label": "Sling (crude)",
+     "image": "../../../docs/clips/r25-ranged/slings-sling-crude.png",
+     "text": "a strip of rag"
+    },
+    {
+     "id": "sling",
+     "label": "Sling",
+     "image": "../../../docs/clips/r25-ranged/slings-sling.png",
+     "text": "the Slinger's: two cords and a leather pouch"
+    },
+    {
+     "id": "sling-fine",
+     "label": "Sling (fine)",
+     "image": "../../../docs/clips/r25-ranged/slings-sling-fine.png",
+     "text": "braided cords, a diamond pouch, a lead bullet"
+    }
+   ]
+  },
+  {
+   "id": "thrown",
+   "kind": "board",
+   "rarity": "rare",
+   "title": "Thrown and blown",
+   "text": "The star is the Ninja's, one in the fist at his size. Bolas, boomerang, chakram, blowpipe.",
+   "why": "Your notes: stars \"why outline pixelated, a bit small\", \"don't like how they are held, spread out\". Now one star in front of the fist, as the Ninja holds his, at his size. Your picks kept: stars, bolas.",
+   "pick": [
+    "stars",
+    "stars-good",
+    "bolas",
+    "bolas-good"
+   ],
+   "items": [
+    {
+     "id": "stars",
+     "label": "Throwing star",
+     "image": "../../../docs/clips/r25-ranged/thrown-stars.png",
+     "text": "picked: the Ninja's star, at his size, one in the fist"
+    },
+    {
+     "id": "stars-good",
+     "label": "Throwing star (good)",
+     "image": "../../../docs/clips/r25-ranged/thrown-stars-good.png",
+     "text": "picked: six points"
+    },
+    {
+     "id": "stars-fine",
+     "label": "Throwing star (fine)",
+     "image": "../../../docs/clips/r25-ranged/thrown-stars-fine.png",
+     "text": "a round star of eight blades"
+    },
+    {
+     "id": "stars-crude",
+     "label": "Throwing star (crude)",
+     "image": "../../../docs/clips/r25-ranged/thrown-stars-crude.png",
+     "text": "two bent nails crossed and bound"
+    },
+    {
+     "id": "bolas",
+     "label": "Bolas",
+     "image": "../../../docs/clips/r25-ranged/thrown-bolas.png",
+     "text": "picked: three stitched leather balls"
+    },
+    {
+     "id": "bolas-good",
+     "label": "Bolas (good)",
+     "image": "../../../docs/clips/r25-ranged/thrown-bolas-good.png",
+     "text": "picked: three iron balls"
+    },
+    {
+     "id": "bolas-crude",
+     "label": "Bolas (crude)",
+     "image": "../../../docs/clips/r25-ranged/thrown-bolas-crude.png",
+     "text": "two rag-wrapped stones"
+    },
+    {
+     "id": "bolas-fine",
+     "label": "Bolas (fine)",
+     "image": "../../../docs/clips/r25-ranged/thrown-bolas-fine.png",
+     "text": "spiked balls on chains"
+    },
+    {
+     "id": "boomerang",
+     "label": "Boomerang",
+     "image": "../../../docs/clips/r25-ranged/thrown-boomerang.png",
+     "text": "a smooth bend"
+    },
+    {
+     "id": "boomerang-fine",
+     "label": "Boomerang (fine)",
+     "image": "../../../docs/clips/r25-ranged/thrown-boomerang-fine.png",
+     "text": "longer arms, cut marks, capped ends"
+    },
+    {
+     "id": "chakram",
+     "label": "Chakram",
+     "image": "../../../docs/clips/r25-ranged/thrown-chakram.png",
+     "text": "a flat steel ring"
+    },
+    {
+     "id": "chakram-fine",
+     "label": "Chakram (fine)",
+     "image": "../../../docs/clips/r25-ranged/thrown-chakram-fine.png",
+     "text": "a cross and a gold hub"
+    },
+    {
+     "id": "blowpipe",
+     "label": "Blowpipe",
+     "image": "../../../docs/clips/r25-ranged/thrown-blowpipe.png",
+     "text": "bamboo, held from the mouth"
+    },
+    {
+     "id": "blowpipe-fine",
+     "label": "Blowpipe (fine)",
+     "image": "../../../docs/clips/r25-ranged/thrown-blowpipe-fine.png",
+     "text": "a mouthpiece and iron bands"
+    }
+   ]
+  },
+  {
+   "id": "arrows",
+   "kind": "board",
+   "rarity": "rare",
+   "title": "Arrows, from the game's",
+   "text": "Built on the arrow the game already flies: chevron fletch, slim shaft, triangle head.",
+   "why": "Your notes: \"small\", \"small fletch\", \"didn't use the base of the arrows in the game\", \"should be separate with own outline\". The arrow is now its own part with its own outline over the bow, and rides with the drawing hand. Seven picks kept.",
+   "pick": [
+    "field",
+    "bodkin",
+    "barbed",
+    "swallow",
+    "blunt",
+    "whistle",
+    "fletch-long"
+   ],
+   "items": [
+    {
+     "id": "field",
+     "label": "Field point",
+     "image": "../../../docs/clips/r25-ranged/arrows-field.png",
+     "text": "picked: the game's own arrow: its chevron fletch, shaft and head"
+    },
+    {
+     "id": "bodkin",
+     "label": "Bodkin",
+     "image": "../../../docs/clips/r25-ranged/arrows-bodkin.png",
+     "text": "picked: a long narrow spike"
+    },
+    {
+     "id": "barbed",
+     "label": "Barbed arrow",
+     "image": "../../../docs/clips/r25-ranged/arrows-barbed.png",
+     "text": "picked: two barbs hooked back"
+    },
+    {
+     "id": "swallow",
+     "label": "Swallowtail",
+     "image": "../../../docs/clips/r25-ranged/arrows-swallow.png",
+     "text": "picked: a forked head"
+    },
+    {
+     "id": "blunt",
+     "label": "Bird blunt",
+     "image": "../../../docs/clips/r25-ranged/arrows-blunt.png",
+     "text": "picked: a round wooden knob"
+    },
+    {
+     "id": "whistle",
+     "label": "Whistler",
+     "image": "../../../docs/clips/r25-ranged/arrows-whistle.png",
+     "text": "picked: a bone bulb with holes"
+    },
+    {
+     "id": "broadhead",
+     "label": "Broadhead",
+     "image": "../../../docs/clips/r25-ranged/arrows-broadhead.png",
+     "text": "a wide flat blade"
+    },
+    {
+     "id": "crude",
+     "label": "Flint arrow",
+     "image": "../../../docs/clips/r25-ranged/arrows-crude.png",
+     "text": "a knapped flint lashed on, a torn feather"
+    },
+    {
+     "id": "pitch",
+     "label": "Pitch arrow",
+     "image": "../../../docs/clips/r25-ranged/arrows-pitch.png",
+     "text": "a rag wad: where a fire effect would sit"
+    },
+    {
+     "id": "fletch-long",
+     "label": "Long flight",
+     "image": "../../../docs/clips/r25-ranged/arrows-fletch-long.png",
+     "text": "picked: a long fletch"
+    },
+    {
+     "id": "fletch-barred",
+     "label": "Barred hawk",
+     "image": "../../../docs/clips/r25-ranged/arrows-fletch-barred.png",
+     "text": "a barred fletch"
+    },
+    {
+     "id": "fletch-round",
+     "label": "Round cut",
+     "image": "../../../docs/clips/r25-ranged/arrows-fletch-round.png",
+     "text": "a round fletch"
+    }
+   ]
+  },
+  {
+   "id": "bolts",
+   "kind": "board",
+   "rarity": "rare",
+   "title": "Bolts",
+   "text": "No tail, shorter than an arrow, a big head.",
+   "why": "Your note on the quarrel: \"Should be bolts, no tail. Slightly shorter.\" All four bolts now have no fletch.",
+   "pick": [
+    "quarrel",
+    "broad"
+   ],
+   "items": [
+    {
+     "id": "quarrel",
+     "label": "Quarrel",
+     "image": "../../../docs/clips/r25-ranged/bolts-quarrel.png",
+     "text": "no tail, a square head"
+    },
+    {
+     "id": "broad",
+     "label": "Broad bolt",
+     "image": "../../../docs/clips/r25-ranged/bolts-broad.png",
+     "text": "a wide head"
+    },
+    {
+     "id": "barbed",
+     "label": "Barbed bolt",
+     "image": "../../../docs/clips/r25-ranged/bolts-barbed.png",
+     "text": "barbs back"
+    },
+    {
+     "id": "blunt",
+     "label": "Blunt bolt",
+     "image": "../../../docs/clips/r25-ranged/bolts-blunt.png",
+     "text": "a fat iron knob"
+    }
+   ]
+  },
+  {
+   "id": "shot",
+   "kind": "board",
+   "rarity": "rare",
+   "title": "Stones and shot",
+   "text": "Bigger, each with its own outline in the pouch.",
+   "why": "Your note: \"too small, and don't have their own outline\". Both fixed; spiked shot and cobble cut.",
+   "pick": [
+    "pebble",
+    "lead"
+   ],
+   "items": [
+    {
+     "id": "pebble",
+     "label": "River pebble",
+     "image": "../../../docs/clips/r25-ranged/shot-pebble.png",
+     "text": "bigger, its own outline"
+    },
+    {
+     "id": "flint",
+     "label": "Flint chip",
+     "image": "../../../docs/clips/r25-ranged/shot-flint.png",
+     "text": "sharp faces"
+    },
+    {
+     "id": "lead",
+     "label": "Lead bullet",
+     "image": "../../../docs/clips/r25-ranged/shot-lead.png",
+     "text": "almond-shaped"
+    },
+    {
+     "id": "clay",
+     "label": "Clay ball",
+     "image": "../../../docs/clips/r25-ranged/shot-clay.png",
+     "text": "a thumb dent"
+    },
+    {
+     "id": "firepot",
+     "label": "Fire pot",
+     "image": "../../../docs/clips/r25-ranged/shot-firepot.png",
+     "text": "a wick: where a fire effect would sit"
+    }
+   ]
+  },
+  {
+   "id": "materials",
+   "kind": "board",
+   "rarity": "rare",
+   "title": "Materials",
+   "text": "The plain self bow in seven materials. Mostly colour, by nature.",
+   "why": "Yew and horn get a pale back painted along the limb; bamboo gets nodes. No shine on steel.",
+   "pick": [
+    "yew",
+    "horn"
+   ],
+   "items": [
+    {
+     "id": "ash",
+     "label": "Ash self bow",
+     "image": "../../../docs/clips/r25-ranged/materials-ash.png",
+     "text": "material: ash"
+    },
+    {
+     "id": "yew",
+     "label": "Yew self bow",
+     "image": "../../../docs/clips/r25-ranged/materials-yew.png",
+     "text": "material: yew"
+    },
+    {
+     "id": "blackwood",
+     "label": "Blackwood self bow",
+     "image": "../../../docs/clips/r25-ranged/materials-blackwood.png",
+     "text": "material: blackwood"
+    },
+    {
+     "id": "bamboo",
+     "label": "Bamboo self bow",
+     "image": "../../../docs/clips/r25-ranged/materials-bamboo.png",
+     "text": "material: bamboo"
+    },
+    {
+     "id": "bone",
+     "label": "Bone self bow",
+     "image": "../../../docs/clips/r25-ranged/materials-bone.png",
+     "text": "material: bone"
+    },
+    {
+     "id": "horn",
+     "label": "Horn self bow",
+     "image": "../../../docs/clips/r25-ranged/materials-horn.png",
+     "text": "material: horn"
+    },
+    {
+     "id": "steel",
+     "label": "Steel self bow",
+     "image": "../../../docs/clips/r25-ranged/materials-steel.png",
+     "text": "material: steel"
+    }
+   ]
+  },
+  {
+   "id": "condition",
+   "kind": "board",
+   "rarity": "rare",
+   "title": "Condition",
+   "text": "Cracked, frayed, splinted, snapped, on a bow and a crossbow.",
+   "why": "The crack is painted along the limb and follows it. Warped cut: it read as a bad drawing.",
+   "pick": [
+    "cracked",
+    "snapped"
+   ],
+   "items": [
+    {
+     "id": "cracked",
+     "label": "Cracked self bow",
+     "image": "../../../docs/clips/r25-ranged/condition-cracked.png",
+     "text": "condition: cracked"
+    },
+    {
+     "id": "x-cracked",
+     "label": "Cracked light crossbow",
+     "image": "../../../docs/clips/r25-ranged/condition-x-cracked.png",
+     "text": "condition: cracked"
+    },
+    {
+     "id": "frayed",
+     "label": "Frayed string self bow",
+     "image": "../../../docs/clips/r25-ranged/condition-frayed.png",
+     "text": "condition: frayed string"
+    },
+    {
+     "id": "x-frayed",
+     "label": "Frayed string light crossbow",
+     "image": "../../../docs/clips/r25-ranged/condition-x-frayed.png",
+     "text": "condition: frayed string"
+    },
+    {
+     "id": "splinted",
+     "label": "Splinted self bow",
+     "image": "../../../docs/clips/r25-ranged/condition-splinted.png",
+     "text": "condition: splinted"
+    },
+    {
+     "id": "x-splinted",
+     "label": "Splinted light crossbow",
+     "image": "../../../docs/clips/r25-ranged/condition-x-splinted.png",
+     "text": "condition: splinted"
+    },
+    {
+     "id": "snapped",
+     "label": "Snapped self bow",
+     "image": "../../../docs/clips/r25-ranged/condition-snapped.png",
+     "text": "condition: snapped"
+    },
+    {
+     "id": "x-snapped",
+     "label": "Snapped light crossbow",
+     "image": "../../../docs/clips/r25-ranged/condition-x-snapped.png",
+     "text": "condition: snapped"
+    }
+   ]
+  },
+  {
+   "id": "deco",
+   "kind": "board",
+   "rarity": "rare",
+   "title": "Decoration",
+   "text": "Beads, feathers, wraps, carvings, fur, gilt.",
+   "why": "Your note on feathers: \"weird placement and rotation\". They now hang from cords a little in from the tips, trailing forward along the cord, away from the body. Beads kept (your pick).",
+   "pick": [
+    "beads",
+    "feathers"
+   ],
+   "items": [
+    {
+     "id": "beads",
+     "label": "Beads",
+     "image": "../../../docs/clips/r25-ranged/deco-beads.png",
+     "text": "picked: decoration on the plain self bow"
+    },
+    {
+     "id": "feathers",
+     "label": "Feathers",
+     "image": "../../../docs/clips/r25-ranged/deco-feathers.png",
+     "text": "decoration on the plain self bow"
+    },
+    {
+     "id": "wrap",
+     "label": "Cloth wraps",
+     "image": "../../../docs/clips/r25-ranged/deco-wrap.png",
+     "text": "decoration on the plain self bow"
+    },
+    {
+     "id": "carved",
+     "label": "Carvings",
+     "image": "../../../docs/clips/r25-ranged/deco-carved.png",
+     "text": "decoration on the plain self bow"
+    },
+    {
+     "id": "fur",
+     "label": "Fur grip",
+     "image": "../../../docs/clips/r25-ranged/deco-fur.png",
+     "text": "decoration on the plain self bow"
+    },
+    {
+     "id": "gilt",
+     "label": "Gilt caps",
+     "image": "../../../docs/clips/r25-ranged/deco-gilt.png",
+     "text": "decoration on the plain self bow"
+    }
+   ]
+  },
+  {
+   "id": "mixes",
+   "kind": "board",
+   "rarity": "rare",
+   "title": "Mixes",
+   "text": "Parts put together.",
+   "why": "Only now that the parts are redone, as you said: \"if all the pieces were good this could have potentially been cool\".",
+   "pick": [
+    "m1",
+    "m4"
+   ],
+   "items": [
+    {
+     "id": "m1",
+     "label": "A hunter's yew longbow",
+     "image": "../../../docs/clips/r25-ranged/mixes-m1.png",
+     "text": "longbow, good, yew, feathers"
+    },
+    {
+     "id": "m2",
+     "label": "A raider's horn bow",
+     "image": "../../../docs/clips/r25-ranged/mixes-m2.png",
+     "text": "horn bow, fine, beads, fur grip"
+    },
+    {
+     "id": "m3",
+     "label": "A poacher's crude bow",
+     "image": "../../../docs/clips/r25-ranged/mixes-m3.png",
+     "text": "crude bow, splinted, frayed"
+    },
+    {
+     "id": "m4",
+     "label": "A guard's heavy crossbow",
+     "image": "../../../docs/clips/r25-ranged/mixes-m4.png",
+     "text": "heavy crossbow, good, wraps, broad bolt"
+    }
+   ]
+  }
+ ]
+}
