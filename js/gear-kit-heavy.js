@@ -71,10 +71,10 @@ export const bbox = (pts) => pts.reduce((b, [x, y]) => [Math.min(b[0], x), Math.
 export const qcurve = (p0, p1, p2, n = 9) => Array.from({ length: n }, (_, i) => { const t = i / (n - 1); return [(1 - t) * (1 - t) * p0[0] + 2 * (1 - t) * t * p1[0] + t * t * p2[0], (1 - t) * (1 - t) * p0[1] + 2 * (1 - t) * t * p1[1] + t * t * p2[1]]; });
 
 // smooth (Catmull-Rom) or sharp path text from points; corners: a set of indices kept sharp in a smooth outline
-export function pathOf(pts, smooth = true, corners = null, t = 1) {
+export function pathOf(pts, smooth = true, corners = null, t = 1, round = 1.3) {
   // no knife-sharp corners: the game's ink is grown by stamping the picture round a circle, and a hair-thin point
   // grows a saw-toothed outline at large sizes. Every corner is turned into a tight round (two points close by it).
-  const r = 1.3, cut = (i) => { const p = pts[i], a = pts[(i - 1 + pts.length) % pts.length], b = pts[(i + 1) % pts.length], da = Math.hypot(a[0] - p[0], a[1] - p[1]) || 1, db = Math.hypot(b[0] - p[0], b[1] - p[1]) || 1, ka = Math.min(r, da * 0.4), kb = Math.min(r, db * 0.4);
+  const r = round, cut = (i) => { const p = pts[i], a = pts[(i - 1 + pts.length) % pts.length], b = pts[(i + 1) % pts.length], da = Math.hypot(a[0] - p[0], a[1] - p[1]) || 1, db = Math.hypot(b[0] - p[0], b[1] - p[1]) || 1, ka = Math.min(r, da * 0.4), kb = Math.min(r, db * 0.4);
     return [[p[0] + (a[0] - p[0]) / da * ka, p[1] + (a[1] - p[1]) / da * ka], p, [p[0] + (b[0] - p[0]) / db * kb, p[1] + (b[1] - p[1]) / db * kb]]; };
   if (!smooth) { // straight sides, each corner a tight round (a quadratic about the corner itself)
     const cs = pts.map((_, i) => cut(i)); let d = `M ${f(cs[0][0][0])} ${f(cs[0][0][1])}`;
@@ -203,14 +203,14 @@ export function paintWeapon(pen, layers, W) {
   for (const L of layers) if (L.mass && L.pts) { const b = bbox(mapPts(W, L.pts)), o = boxes[L.mass]; boxes[L.mass] = o ? [Math.min(o[0], b[0]), Math.min(o[1], b[1]), Math.max(o[2], b[2]), Math.max(o[3], b[3])] : b; }
   for (const L of layers) {
     if (L.raw) { pen.raw(`<g transform="${matrixOf(W)}">${L.raw}</g>`); continue; }
-    const pts = mapPts(W, L.pts), d = pathOf(pts, L.smooth !== false, L.corners || null);
+    const pts = mapPts(W, L.pts), d = pathOf(pts, L.smooth !== false, L.corners || null, 1, (L.round || 1.3) * W.s);
     const decor = L.decor ? `<g transform="${matrixOf(W)}">${L.decor}</g>` : '';
     pen.shape(d, { color: L.color, fill: L.fill, shadow: L.shadow ?? 3, sop: L.sop, on: L.on, side: L.side, decor, name: L.name, catch: L.catch, box: L.mass ? boxes[L.mass] : null, wide: L.wide });
   }
 }
 export function paintFist(pen, W, at, k = 1, shadowOn = null) {
   const T = compose(W, at), pts = mapPts({ ...T, s: T.s * k, m: 1 }, FIST); // (the knuckles stay outward when the weapon is mirrored)
-  pen.shape(pathOf(pts, true, FIST_CORNERS), { fill: 'url(#gHand)', shadow: 3, on: shadowOn, side: false, name: 'fist' });
+  pen.shape(pathOf(pts, true, null), { fill: 'url(#gHand)', shadow: 3, on: shadowOn, side: false, name: 'fist' });
 }
 // wield: take a folk figure's SVG and put the weapon in it. build(pen, info) paints the weapon (and its fists) into the
 // pen and returns { two (both hands on it: the left fist leaves #arm-l), anchor (figure frame) }.
@@ -238,8 +238,15 @@ export function wieldInto(fig, build, pre = 'hw') {
 // alone: the weapon by itself in a 220 box, at the size it is held, turned to lie corner to corner
 export function aloneSvg(build, note = 'weapon') {
   const pen = new Pen('hw');
-  build(pen);
+  build(pen); // (the builder sizes it: aloneFrame)
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">\n<!-- ${note} (round 25, lane r25-heavy; no outline in the file: js/parts.js adds it) -->\n<defs>\n${pen.defs.join('\n')}\n</defs>\n<g id="sprite">\n<g id="body">${pen.out.join('')}</g>\n</g>\n</svg>\n`;
+}
+// the frame that lays a weapon (its points in its own frame) corner to corner in the 220 box, head up and to the left,
+// scaled to fill it (an icon: up to twice its held size)
+export function aloneFrame(pts, a = 135, fill = 190, mirror = 1) {
+  const T0 = frame(0, 0, a, 1, mirror), q = mapPts(T0, pts), b = bbox(q), k = clamp(fill / Math.max(b[2] - b[0], b[3] - b[1]), 0.5, 2);
+  const c = [(b[0] + b[2]) / 2 * k, (b[1] + b[3]) / 2 * k];
+  return frame(100 - c[0], 100 - c[1], a, k, mirror);
 }
 // the figure's scale transform (old and young builds) applied to a point
 export function figPt(info, p) { return info.sc !== 1 ? [100 + (p[0] - 100) * info.sc, 104 + (p[1] - 104) * info.sc] : p; }
@@ -267,17 +274,35 @@ export function oneHand(info, hold) {
 // a polearm in one hand: the fist at the shoulder's outer edge (the Bulwark's 190,122 on his wide pauldrons; the
 // Harpooner's 165,137), the shaft nearly upright, turned a little in toward the middle
 export function poleHand(info, a = 6) {
-  const x = 100 + info.hw + 10 * info.k, y = info.cy + 16 * info.k;
+  const x = Math.min(100 + info.hw + 10 * info.k, 194), y = info.cy + 16 * info.k; // (the brute's wide shoulders: kept inside the box)
   const p = figPt(info, [x, y]);
   return frame(p[0], p[1], a, info.sc, 1);
 }
 // two hands, the Granny's: the shaft in from behind the right shoulder, both fists at the right side, the head in
 // front. a: the shaft's turn; the right (rear) fist at the body's edge, the left a hand's length further down it.
 export function twoHand(info, a = 30) {
-  const x = 100 + info.hw - 2 * info.k, y = info.cy + 4 * info.k;
+  const x = Math.min(100 + info.hw - 2 * info.k, 180), y = info.cy + 4 * info.k;
   const p = figPt(info, [x, y]);
   return frame(p[0], p[1], a, info.sc, 1);
 }
+
+// Keep a held weapon inside the 220 box: first slide it back through the fist (the Bulwark's "held further back on the
+// shaft", a few units), then turn it a few degrees more across the body, as little as needed. pts: every point of the
+// weapon in its frame. Returns the frame to paint the weapon with; the fists stay where they were (their own v moves).
+export function fitInBox(W, pts, o = {}) {
+  const lo = -14, hi = 214, slides = o.slides || [0, -3, -6, -9, -12], turns = o.turns || [0, 3, 6, 9, 12, 15, 18];
+  let best = null;
+  for (const dt of turns) for (const sl of slides) {
+    const T = { ...W, a: W.a + dt * (o.turnSign || 1) }, at = mapPt(T, [0, sl]), F = { ...T, x: at[0], y: at[1] };
+    let over = 0; for (const p of pts) { const q = mapPt(F, p); over = Math.max(over, lo - q[0], lo - q[1], q[0] - hi, q[1] - hi); }
+    const cost = Math.max(0, over) * 100 + Math.abs(dt) * 1 + Math.abs(sl) * 0.7;
+    if (!best || cost < best.cost) best = { cost, F, T, sl, over };
+    if (over <= 0 && dt === 0 && sl === 0) return { W: F, fistShift: 0 };
+  }
+  return { W: best.F, fistShift: -best.sl };
+}
+
+export const allPts = (layers) => layers.flatMap((l) => l.pts || []);
 
 // ---------------------------------------------------------------- common pieces, in the weapon's frame
 // a haft (round wood) from v0 to v1, half-width w, a little taper; returns a layer
@@ -307,13 +332,32 @@ export function gripLayer(v0, v1, w, color = LEATHER) {
 // flat painted marks clipped to their shape: rust patches, a crack following the form
 export function rustDecor(pts, color, seed = 3, amt = 0.5) {
   const R = rnd(seed), [x0, y0, x1, y1] = bbox(pts), out = [];
-  const n = Math.round(3 + amt * 4);
-  for (let i = 0; i < n; i++) { const cx = lerp(x0, x1, R()), cy = lerp(y0, y1, R()), r = lerp(3, 7, R()) * (0.6 + amt);
+  const n = Math.round(3 + amt * 3);
+  for (let i = 0; i < n; i++) { const cx = lerp(x0, x1, R()), cy = lerp(y0, y1, R()), r = lerp(4, 8, R()) * (0.6 + amt * 0.6);
     out.push(`<path d="${pathOf(ring(cx, cy, r * (0.8 + R() * 0.4), r * (0.7 + R() * 0.4), 9, (a, j) => 0.8 + 0.35 * Math.sin(j * 2.3 + i)))}" fill="${color}" opacity="0.78"/>`); }
   return out.join('');
 }
 export function crackDecor(path, color = '#2B2230', w = 1.6) {
   return `<path d="M ${path.map(([x, y]) => `${f(x)} ${f(y)}`).join(' L ')}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>`;
+}
+// break an outline across: keep the part with v <= c (Sutherland-Hodgman against the line), the new edge along the
+// break turned into a few big jags (a snapped piece, not a saw). flip: keep v >= c instead.
+export function breakAt(pts, c, seed = 1, amp = 3.2, flip = false) {
+  const inside = (p) => flip ? p[1] >= c : p[1] <= c, out = [], n = pts.length, R = rnd(seed);
+  for (let i = 0; i < n; i++) {
+    const a = pts[i], b = pts[(i + 1) % n], ia = inside(a), ib = inside(b);
+    if (ia) out.push(a);
+    if (ia !== ib) { const t = (c - a[1]) / (b[1] - a[1]), x = [lerp(a[0], b[0], t), c]; out.push(x); if (ia) out.push({ cut: true }); }
+  }
+  // the straight cut between each leaving point and the next entering one becomes jags
+  const res = [];
+  for (let i = 0; i < out.length; i++) {
+    const p = out[i]; if (!p.cut) { res.push(p); continue; }
+    const A = out[i - 1], B = out[(i + 1) % out.length]; if (!B || B.cut) continue;
+    const k = Math.max(2, Math.round(Math.abs(B[0] - A[0]) / 7));
+    for (let j = 1; j < k; j++) res.push([lerp(A[0], B[0], j / k), c + (j % 2 ? -1 : 1) * amp * (0.6 + R() * 0.6) * (flip ? -1 : 1)]);
+  }
+  return res;
 }
 // bites out of an outline (chipped): k notches of depth dep near the given points
 export function bite(pts, spots, dep = 3, wid = 4) {

@@ -21,8 +21,8 @@
 //   cloth     the pennant's and tassel's colour (red, blue, green, gold, white, black)
 import {
   INK, lerp, clamp, rnd, shade, light, mix, cw, symm, ring, tube, rrect, bump, resample, bbox, qcurve, frame, mapPt,
-  MATS, HAFTS, CORD, LEATHER, EDGE, RUST, gradeIx, paintWeapon, paintFist, wieldInto, aloneSvg,
-  poleHand, twoHand, figureInfo, folkSvg, grain, wrapLayer, gripLayer, rustDecor, crackDecor, bite,
+  MATS, HAFTS, CORD, LEATHER, EDGE, RUST, gradeIx, paintWeapon, paintFist, wieldInto, aloneSvg, aloneFrame,
+  poleHand, twoHand, figureInfo, fitInBox, allPts, folkSvg, grain, wrapLayer, gripLayer, rustDecor, crackDecor, bite, breakAt,
 } from './gear-kit-heavy.js';
 
 const f = (v) => String(Math.round(v * 100) / 100);
@@ -246,7 +246,7 @@ export function polearmModel(spec) {
   let decor = grain(back + 6, (H.hv || 40) - 6, w * 0.7, shaftC, s.seed);
   if (s.shaft === 'green') decor += [back + 20, back + 52, 10].map((v) => `<ellipse cx="0.5" cy="${f(v)}" rx="1.2" ry="2" fill="${shade(shaftC, 0.5)}" opacity="0.7"/>`).join('');
   if (H.point) decor += `<path d="M -6 ${f(H.hv + 2)} L 6 ${f(H.hv + 2)} L 6 ${f(H.tip + 2)} L -6 ${f(H.tip + 2)} Z" fill="#3A2A22" opacity="0.55"/>`; // the charred point
-  if (s.deco.includes('paint')) decor += [0, 7, 14].map((d) => `<rect x="-6" y="${f(H.hv - 30 + d)}" width="12" height="3.6" fill="#B8473A" opacity="0.9"/>`).join('');
+  if (s.deco.includes('paint')) decor += [0, 10, 20].map((d) => `<rect x="-8" y="${f(H.hv - 40 + d)}" width="16" height="5.5" fill="#B8473A" opacity="0.92"/>`).join('');
   out.push(L(shaft, shaftC, { shadow: 0, name: 'shaft', mass: H.branch ? 'shaft' : undefined, smooth: !H.point, corners: null, decor }));
   if (H.point) out[0].smooth = false;
   if (H.branch) out[0].mass = 'shaft';
@@ -261,20 +261,23 @@ export function polearmModel(spec) {
 function finish(M) {
   const s = M.s, out = M.layers, heads = out.filter((l) => l.name === 'head'), head = heads[heads.length - 1], cloth = CLOTH[s.cloth];
   if (s.deco.includes('wrap')) out.splice(1, 0, gripLayer(-14, 14, M.w, LEATHER));
-  if (s.deco.includes('bands')) out.splice(1, 0, ...[-60, -30].map((v) => L(rrect(0, v, M.w * 2 + 2.4, 4, 1.4), MATS.iron.c, { wide: true, shadow: 1.2, name: 'band' })));
+  if (s.deco.includes('bands')) out.splice(1, 0, ...[-64, -40, 24].map((v) => L(rrect(0, v, M.w * 2 + 3, 6, 2), shade(MATS.iron.c, 0.8), { shadow: 1.6, name: 'band' })));
   const hv = M.H.hv;
-  if (s.deco.includes('tassel')) { const base = hv - 4; out.push(L(cw([[-5, base - 3], [5, base - 3], [8, base + 3], [3, base + 1], [0, base + 5], [-3, base + 1], [-8, base + 3]].map(([u, v]) => [u, v - 10])).map(([u, v]) => [u, v]), cloth, { shadow: 1.6, name: 'tassel', smooth: true })); out.push(L(rrect(0, base - 14, 8, 4, 1.6), '#E2AE3E', { wide: true, shadow: 1 })); }
+  if (s.deco.includes('tassel')) { // a tuft of horsehair tied under the head, hanging back along the shaft
+    const base = hv - 6; out.push(L(cw([[-4, base], [4, base], [9, base - 10], [7, base - 22], [2, base - 17], [0, base - 25], [-2, base - 17], [-7, base - 22], [-9, base - 10]]), cloth, { shadow: 2, name: 'tassel', decor: [-3, 3].map((u) => `<path d="M ${f(u)} ${f(base - 4)} L ${f(u * 1.6)} ${f(base - 18)}" stroke="${shade(cloth, 0.62)}" stroke-width="1.6" opacity="0.6" fill="none"/>`).join('') }));
+    out.push(L(rrect(0, base - 1, 10, 5, 2), '#E2AE3E', { wide: true, shadow: 1.2, name: 'tie' })); }
   if (s.deco.includes('pennant')) { // tied under the head, trailing back along the shaft (it would stream back as they run)
     const v0 = hv - 8; out.splice(1, 0, L(cw([[1, v0], [1, v0 - 26], [14, v0 - 30], [8, v0 - 20], [15, v0 - 10]]), cloth, { shadow: 1.6, name: 'pennant', smooth: false, decor: `<rect x="1" y="${f(v0 - 30)}" width="20" height="4" fill="${shade(cloth, 0.7)}" opacity="0.5"/>` }));
     out.push(wrapLayer(v0 - 1, 2, M.w, shade(cloth, 0.8), { turn: 2.2, shadow: 1, name: 'tie' })); }
-  if (s.condition === 'chipped' && head) { const b = bbox(head.pts); head.pts = bite(head.pts, [[b[0] + 1, lerp(b[1], b[3], 0.45), 2.4, 4], [b[2] - 1, lerp(b[1], b[3], 0.7), 2, 3.4]]); head.corners = null; }
-  if (s.condition === 'cracked' && head) { const b = bbox(head.pts), u = (b[0] + b[2]) / 2; head.decor = (head.decor || '') + crackDecor([[u + 1, b[1] + 6], [u - 1, lerp(b[1], b[3], 0.4)], [u + 1.5, lerp(b[1], b[3], 0.62)]], INK, 1.6); }
+  if (s.condition === 'chipped' && head) { const b = bbox(head.pts); head.pts = bite(head.pts, [[b[0] + 1, lerp(b[1], b[3], 0.42), 3.4, 5], [b[2] - 1, lerp(b[1], b[3], 0.68), 3, 4.5]]); head.corners = null; }
+  if (s.condition === 'cracked' && head) { const b = bbox(head.pts), u = (b[0] + b[2]) / 2; head.decor = (head.decor || '') + crackDecor([[u + 1, b[1] + 6], [u - 1.5, lerp(b[1], b[3], 0.4)], [u + 2, lerp(b[1], b[3], 0.62)]], INK, 2.2); head.pts = bite(head.pts, [[b[0] + 1, lerp(b[1], b[3], 0.5), 2.6, 3.6]]); head.corners = null; }
   if (s.condition === 'bent') { const b = bbox(out.filter((l) => l.name === 'head' || l.name === 'socket' || l.name === 'collar').flatMap((l) => l.pts)), pv = b[1], a = 16 * Math.PI / 180;
     for (const l of out) if (['head', 'socket', 'collar', 'wings', 'binding', 'neck', 'lash', 'tassel'].includes(l.name) || (l.pts && bbox(l.pts)[1] >= pv - 1 && l.name !== 'shaft')) l.pts = l.pts.map(([u, v]) => v < pv ? [u, v] : [u * Math.cos(a) - (v - pv) * Math.sin(a), pv + u * Math.sin(a) + (v - pv) * Math.cos(a)]);
     M.anchor = { line: M.anchor.line.map(([u, v]) => v < pv ? [u, v] : [u * Math.cos(a) - (v - pv) * Math.sin(a), pv + u * Math.sin(a) + (v - pv) * Math.cos(a)]), point: ((p) => p[1] < pv ? p : [p[0] * Math.cos(a) - (p[1] - pv) * Math.sin(a), pv + p[0] * Math.sin(a) + (p[1] - pv) * Math.cos(a)])(M.anchor.point) }; }
   if (s.condition === 'broken' && head) { // the point snapped off on a jagged line
     const b = bbox(head.pts), cut = lerp(b[1], b[3], 0.62);
-    for (const l of heads) { l.pts = resample(l.pts, 1.2).map(([u, v]) => v > cut ? [u, cut + Math.abs(Math.sin(u * 1.1 + s.seed)) * 3] : [u, v]); l.corners = null; l.smooth = false; }
+    for (const l of heads) { if (bbox(l.pts)[1] > cut) { l.pts = []; continue; } l.pts = breakAt(resample(l.pts, 1.6), cut, s.seed, 2.6); l.corners = null; l.smooth = true; }
+    M.layers = out.filter((l) => !l.pts || l.pts.length);
     M.anchor = { line: [M.anchor.line[0], [M.anchor.line[1][0], Math.min(M.anchor.line[1][1], cut)]], point: M.anchor.point };
   }
   return M;
@@ -282,13 +285,17 @@ function finish(M) {
 
 // ---------------------------------------------------------------- holding it, alone, the effect anchor
 function placeIn(info, M) {
-  if (M.hold === 'scythe') { const W = twoHand(info, 19.5); return { W, fists: [0, 28] }; }
-  if (M.two) { const W = twoHand(info, 20); return { W, fists: [0, 28] }; }
-  // one hand at the shoulder's outer edge; the fork turned in toward the middle (the Haymaker's "aimed more forwards
-  // and centred"); a thin javelin is held further up, the Huntress's way
-  const W = poleHand(info, M.hold === 'fork' ? 18 : 5);
-  if (M.hold === 'fork') { W.x -= 22 * info.k * info.sc; } // (the Haymaker's fork: "slid in towards the middle")
-  return { W, fists: [0] };
+  let W, fists = [0];
+  if (M.hold === 'scythe') { W = twoHand(info, 19.5); fists = [0, 28]; }
+  else if (M.two) { W = twoHand(info, 20); fists = [0, 28]; }
+  else {
+    // one hand at the shoulder's outer edge; the fork turned in toward the middle (the Haymaker's "aimed more forwards
+    // and centred", slid in towards the middle)
+    W = poleHand(info, M.hold === 'fork' ? 18 : 5);
+    if (M.hold === 'fork') W.x -= 22 * info.k * info.sc;
+  }
+  const fit = fitInBox(W, allPts(M.layers));
+  return { W: fit.W, fists: fists.map((v) => v + fit.fistShift) };
 }
 export function heldSvg(fig, spec) {
   const M = polearmModel(spec);
@@ -302,9 +309,7 @@ export function heldSvg(fig, spec) {
 export function polearmSvg(spec) {
   const M = polearmModel(spec);
   return aloneSvg((pen) => {
-    const b = M.layers.reduce((a, l) => { const q = bbox(l.pts); return [Math.min(a[0], q[0]), Math.min(a[1], q[1]), Math.max(a[2], q[2]), Math.max(a[3], q[3])]; }, [1e9, 1e9, -1e9, -1e9]);
-    const a = 135, T = frame(0, 0, a), c = mapPt(T, [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]);
-    paintWeapon(pen, M.layers, frame(100 - c[0], 100 - c[1], a));
+    paintWeapon(pen, M.layers, aloneFrame(allPts(M.layers)));
   }, describe(spec));
 }
 export function fxAnchor(spec, build = {}) {

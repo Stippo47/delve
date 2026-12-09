@@ -18,8 +18,8 @@
 //             inlay (a gold wire wave laid in the cheek)
 import {
   INK, lerp, clamp, rnd, shade, light, mix, cw, ring, tube, rrect, bump, resample, bbox, frame, mapPt,
-  MATS, HAFTS, CORD, LEATHER, EDGE, RUST, gradeIx, paintWeapon, paintFist, wieldInto, aloneSvg,
-  oneHand, twoHand, figureInfo, folkSvg, grain, wrapLayer, gripLayer, rustDecor, crackDecor, bite, edgeBand,
+  MATS, HAFTS, CORD, LEATHER, EDGE, RUST, gradeIx, paintWeapon, paintFist, wieldInto, aloneSvg, aloneFrame,
+  oneHand, twoHand, figureInfo, fitInBox, allPts, folkSvg, grain, wrapLayer, gripLayer, rustDecor, crackDecor, bite, edgeBand, breakAt,
 } from './gear-kit-heavy.js';
 
 const f = (v) => String(Math.round(v * 100) / 100);
@@ -98,32 +98,32 @@ function knap(pts, seed, amt = 1.4, step = 5) { const R = rnd(seed); return bump
 // ---------------------------------------------------------------- families (the head's middle at cv)
 // each returns { b (the blade outline), two (a second blade), extra layers, cv, len (haft front end), back }
 const HATCHET = [
-  { cv: 38, tu: 24, tv: 9, bu: 25, bv: 11, bulge: 3, sh: 8, pu: 6 },                       // crude: a small lumpy wedge
-  { cv: 40, tu: 31, tv: 17, bu: 31, bv: 17, bulge: 4, sh: 9, pu: 6.5 },                    // the Werewolf's (horns 12 and 10 past a 16-tall socket, edge 30 out)
-  { cv: 41, tu: 33, tv: 21, bu: 33, bv: 21, bulge: 5, sh: 9, pu: 7, nt: 7, nb: 7 },       // good: the horns reach further
-  { cv: 42, tu: 35, tv: 24, bu: 35, bv: 23, bulge: 6, sh: 9.5, spike: 15, nt: 6.5, nb: 6.5, curlT: 2, curlB: 2 }, // fine: sweeping horns, a back spike
-  { cv: 43, tu: 37, tv: 27, bu: 36, bv: 26, bulge: 7, sh: 10, spike: 17, top: 9, nt: 6, nb: 6, curlT: 4, curlB: 4 }, // masterwork: long curled horns, a top spike
+  { cv: 0, tu: 24, tv: 9, bu: 25, bv: 11, bulge: 3, pu: 6 },                              // crude: a small lumpy wedge
+  { cv: 0, tu: 31, tv: 17, bu: 31, bv: 17, bulge: 4, pu: 6.5 },                           // the Werewolf's (edge 30 out, 38 tall)
+  { cv: 0, tu: 34, tv: 19, bu: 34, bv: 19, bulge: 5, nt: 7, nb: 7 },                      // good: the horns reach further out
+  { cv: 0, tu: 37, tv: 20, bu: 37, bv: 21, bulge: 6, spike: 15, nt: 6.5, nb: 6.5, curlT: 2, curlB: 2 }, // fine: sweeping horns, a back spike
+  { cv: 0, tu: 40, tv: 21, bu: 40, bv: 22, bulge: 7, spike: 17, top: 9, nt: 6, nb: 6, curlT: 3, curlB: 3 }, // masterwork: long curled horns, a top spike
 ];
 const BEARDED = [
-  { cv: 38, tu: 22, tv: 9, bu: 25, bv: 20, bulge: 3, sh: 8, pu: 6 },
-  { cv: 38, tu: 27, tv: 10, bu: 31, bv: 30, bulge: 4, sh: 10, pu: 7, nt: 7, nb: 5 },        // the Axe Bandit's: a long beard down toward the hand
-  { cv: 40, tu: 29, tv: 11, bu: 33, bv: 36, bulge: 5, sh: 10, pu: 7, nt: 7, nb: 4 },
-  { cv: 40, tu: 31, tv: 13, bu: 32, bv: 38, bulge: 6, sh: 10, spike: 14, nt: 7, nb: 4, curlB: 6 },   // the beard hooks back
-  { cv: 42, tu: 33, tv: 17, bu: 34, bv: 40, bulge: 7, sh: 10.5, spike: 16, top: 9, nt: 6.5, nb: 4, curlB: 7, curlT: 3 },
+  { cv: 0, tu: 22, tv: 8, bu: 25, bv: 18, bulge: 3, pu: 6 },
+  { cv: 0, tu: 27, tv: 10, bu: 31, bv: 27, bulge: 4, nt: 7, nb: 5 },                       // the Axe Bandit's: a long beard down toward the hand
+  { cv: 0, tu: 29, tv: 10, bu: 34, bv: 30, bulge: 5, nt: 7, nb: 4 },
+  { cv: 0, tu: 31, tv: 12, bu: 35, bv: 30, bulge: 6, spike: 14, nt: 7, nb: 4, curlB: 5 },  // the beard hooks back
+  { cv: 0, tu: 33, tv: 11, bu: 37, bv: 31, bulge: 7, spike: 16, top: 9, nt: 6.5, nb: 4, curlB: 6 },
 ];
 const BATTLE = [
-  { cv: 40, tu: 26, tv: 16, bu: 26, bv: 16, bulge: 8, sh: 9, pu: 6 },
-  { cv: 42, tu: 30, tv: 24, bu: 30, bv: 24, bulge: 10, sh: 10, pu: 7, nt: 7, nb: 7 },       // the Brute's broad crescent
-  { cv: 42, tu: 31, tv: 26, bu: 31, bv: 26, bulge: 11, sh: 10, spike: 16, nt: 7, nb: 7 },   // a back spike
-  { cv: 44, tu: 30, tv: 31, bu: 30, bv: 31, bulge: 12, sh: 10.5, spike: 17, nt: 6.5, nb: 6.5, curlT: 6, curlB: 6 }, // the horns curl in
-  { cv: 46, tu: 32, tv: 33, bu: 32, bv: 33, bulge: 13, sh: 11, spike: 19, top: 10, nt: 6, nb: 6, curlT: 8, curlB: 8 },
+  { cv: 0, tu: 26, tv: 16, bu: 26, bv: 16, bulge: 8, pu: 6 },
+  { cv: 0, tu: 30, tv: 21, bu: 30, bv: 21, bulge: 10, nt: 7, nb: 7 },                      // the Brute's broad crescent
+  { cv: 0, tu: 32, tv: 22, bu: 32, bv: 22, bulge: 11, spike: 16, nt: 7, nb: 7 },            // a back spike
+  { cv: 0, tu: 34, tv: 20, bu: 34, bv: 20, bulge: 12, spike: 17, nt: 6.5, nb: 6.5, curlT: 4, curlB: 4 }, // the horns curl in
+  { cv: 0, tu: 37, tv: 20, bu: 37, bv: 20, bulge: 13, spike: 19, top: 10, nt: 6, nb: 6, curlT: 4, curlB: 4 },
 ];
 const DOUBLE = [
-  { cv: 40, tu: 20, tv: 10, bu: 20, bv: 10, bulge: 3, sh: 9 },
-  { cv: 42, tu: 25, tv: 17, bu: 25, bv: 17, bulge: 5, sh: 10, nt: 7, nb: 7 },
-  { cv: 43, tu: 27, tv: 23, bu: 27, bv: 23, bulge: 7, sh: 10, nt: 6, nb: 6 },               // butterfly: wider flare
-  { cv: 44, tu: 28, tv: 26, bu: 28, bv: 26, bulge: 8, sh: 10.5, top: 10, nt: 6, nb: 6, curlT: 3, curlB: 3 },
-  { cv: 46, tu: 30, tv: 29, bu: 30, bv: 29, bulge: 9, sh: 11, top: 12, nt: 5.5, nb: 5.5, curlT: 6, curlB: 6 },
+  { cv: 0, tu: 20, tv: 10, bu: 20, bv: 10, bulge: 3 },
+  { cv: 0, tu: 25, tv: 16, bu: 25, bv: 16, bulge: 5, nt: 7, nb: 7 },
+  { cv: 0, tu: 27, tv: 20, bu: 27, bv: 20, bulge: 7, nt: 6, nb: 6 },                       // butterfly: wider flare
+  { cv: 0, tu: 29, tv: 20, bu: 29, bv: 20, bulge: 8, top: 10, nt: 6, nb: 6, curlT: 2, curlB: 2 },
+  { cv: 0, tu: 31, tv: 20, bu: 31, bv: 20, bulge: 9, top: 12, nt: 5.5, nb: 5.5, curlT: 4, curlB: 4 },
 ];
 const GREAT = [
   { cv: 0, tu: 30, tv: 13, bu: 32, bv: 17, bulge: 5, sh: 11, pu: 7, hw: 5.5 },
@@ -163,7 +163,7 @@ export function axeModel(spec) {
   } else {
     const T = { hatchet: HATCHET, bearded: BEARDED, battle: BATTLE, double: DOUBLE, great: GREAT }[s.family][g];
     // the head stays out past the fist: its top horn never reaches back under the chin (the arm is drawn under the body)
-    cv = Math.max(T.cv, (two ? 52 : 19) + T.tv + (T.curlT || 0));
+    cv = Math.max(T.cv, (two ? 52 : 16) + T.tv + (T.curlT || 0)); // (one hand: the head between v 16 and 64, under the chin and inside the box)
     const o = { ...T, cv };
     if (cast) { o.bulge += 1.5; o.sh += 1.5; o.curlT = (o.curlT || 0) * 0.6; o.curlB = (o.curlB || 0) * 0.6; }
     if (s.family === 'double' || T.double) { o.spike = 0; o.pu = 0; }
@@ -173,7 +173,9 @@ export function axeModel(spec) {
     edgeLine = [hi, lo]; point = [lerp(hi[0], lo[0], 0.5) - o.bulge * 0.8, lerp(hi[1], lo[1], 0.5)];
   }
   // the haft: the Werewolf's (half-width 4.5, 13 behind the fist), a little past the head; longer for two hands
-  const back = two ? -40 : (g >= 3 ? -16 : -14), front = cv + 6, hw = two ? 5.5 : 4.5;
+  const hw = two ? 5.5 : 4.5, back = two ? -40 : (g >= 3 ? -16 : -14);
+  let front = cv + 2; // (the haft's round end stays inside the socket)
+  if (s.condition === 'broken') front = cv - 4;
   const bendHaft = g === 0 && !knapped;
   const haftPts = tube(bendHaft ? [[0, back], [1.5, 0], [-1, cv - 12], [0.5, front]] : [[0, back], [0, front]], hw, 1, bendHaft ? 14 : 3);
   out.push(L(haftPts, haftC, { shadow: 0, name: 'haft', decor: grain(back + 4, front - 4, hw * 0.7, haftC, s.seed) }));
@@ -208,20 +210,24 @@ export function axeModel(spec) {
 function finish(M, s) {
   const out = M.layers, heads = out.filter((l) => l.name === 'head'), head = heads[heads.length - 1], hb = bbox(head.pts), c = M.c;
   if (s.decor.includes('wrap')) out.splice(1, 0, gripLayer(-13, 13, M.hw, LEATHER));
-  if (s.decor.includes('langets')) { out.splice(out.indexOf(head) + 1, 0, ...[-1, 1].map((sd) => L(rrect(sd * (M.hw - 1.2), M.cv - 21, 2.6, 22, 1), MATS.iron.c, { wide: true, shadow: 1.2, name: 'langet' }))); }
+  if (s.decor.includes('langets')) { out.splice(out.indexOf(head) + 1, 0, ...[-1, 1].map((sd) => L(rrect(sd * (M.hw - 1.4), M.cv - 21, 3.4, 24, 1.2), shade(MATS.iron.c, 0.85), { shadow: 1.2, name: 'langet' }))); }
   if (s.decor.includes('paint')) head.decor += `<path d="M ${f(hb[0] + 8)} ${f(hb[1] - 4)} L ${f(hb[0] + 15)} ${f(hb[1] - 4)} L ${f(hb[0] + 15)} ${f(hb[3] + 4)} L ${f(hb[0] + 8)} ${f(hb[3] + 4)} Z" fill="#B8473A" opacity="0.9"/>`;
-  if (s.decor.includes('inlay')) { const u0 = hb[0] + 14, pts = []; for (let i = 0; i <= 8; i++) pts.push([u0 + (i % 2 ? 3 : -3), lerp(M.cv - 12, M.cv + 12, i / 8)]); head.decor += `<path d="M ${pts.map(([u, v]) => `${f(u)} ${f(v)}`).join(' L ')}" fill="none" stroke="#E2AE3E" stroke-width="2.2" stroke-linejoin="round" opacity="0.95"/>`; }
-  if (s.condition === 'chipped') { const [a, b] = M.anchor.line; head.pts = bite(head.pts, [[lerp(a[0], b[0], 0.3) - 2, lerp(a[1], b[1], 0.3), 3, 5], [lerp(a[0], b[0], 0.72) - 3, lerp(a[1], b[1], 0.72), 2.4, 4]]); head.corners = null; }
-  if (s.condition === 'cracked') { const [a, b] = M.anchor.line, e = [lerp(a[0], b[0], 0.55) - 4, lerp(a[1], b[1], 0.55)]; head.decor += crackDecor([e, [e[0] + 7, e[1] - 2], [e[0] + 11, e[1] + 2], [e[0] + 16, e[1] - 1]], INK, 1.8); head.pts = bite(head.pts, [[e[0] - 1, e[1], 2, 3]]); head.corners = null; }
-  if (s.condition === 'broken') { const cut = M.cv + 3; head.pts = resample(head.pts, 1.4).map(([u, v]) => (v > cut && u < -M.hw - 3) ? [u, cut + Math.abs(Math.sin(u * 0.8 + s.seed)) * 4] : [u, v]); head.corners = null; head.smooth = false; M.anchor.line = [M.anchor.line[0], [M.anchor.line[1][0], cut]]; }
-  if (s.condition === 'rusted') { const rc = RUST[s.material]; if (rc) for (const l of heads) l.decor += rustDecor(l.pts, rc, s.seed + 4, 0.6); }
+  if (s.decor.includes('inlay')) { const u = hb[0] + 15, v = M.cv; head.decor += `<path d="M ${f(u)} ${f(v - 8)} L ${f(u + 5)} ${f(v)} L ${f(u)} ${f(v + 8)} L ${f(u - 5)} ${f(v)} Z" fill="#E2AE3E"/><path d="M ${f(u)} ${f(v - 8)} L ${f(u + 5)} ${f(v)} L ${f(u)} ${f(v + 8)} Z" fill="#B37A20" opacity="0.6"/>`; }
+  if (s.condition === 'chipped') { const [a, b] = M.anchor.line; head.pts = bite(head.pts, [[lerp(a[0], b[0], 0.28) - 3, lerp(a[1], b[1], 0.28), 4.5, 6.5], [lerp(a[0], b[0], 0.7) - 4, lerp(a[1], b[1], 0.7), 3.6, 5.5]]); head.corners = null; }
+  if (s.condition === 'cracked') { const [a, b] = M.anchor.line, e = [lerp(a[0], b[0], 0.5) - 5, lerp(a[1], b[1], 0.5)]; head.decor += crackDecor([e, [e[0] + 6, e[1] - 3], [e[0] + 10, e[1] + 2], [e[0] + 16, e[1] - 1]], INK, 2.4); head.pts = bite(head.pts, [[e[0] - 1, e[1], 3.4, 4.5]]); head.corners = null; }
+  if (s.condition === 'broken') { // the lower half of the blade snapped off below the socket
+    const cut = M.cv + 3; head.pts = breakAt(resample(head.pts, 2), cut, s.seed, 3.4); head.corners = null; head.smooth = true; M.anchor.line = [M.anchor.line[0], [M.anchor.line[1][0], cut]]; }
+  if (s.condition === 'rusted') { const rc = RUST[s.material]; if (rc) for (const l of heads) l.decor += rustDecor(l.pts, rc, s.seed + 4, 1); }
   return M;
 }
 
 // ---------------------------------------------------------------- putting it in a hand, alone, and the effect anchor
 function placeIn(info, M) {
-  if (M.two) { const W = twoHand(info, 40); W.m = -1; return { W, fists: [{ x: 0, y: 0, a: 0, s: 1, m: 1 }, { x: 0, y: 30, a: 0, s: 1, m: 1 }] }; }
-  return { W: oneHand(info, 'axe'), fists: [{ x: 0, y: 0, a: 0, s: 1, m: 1 }] };
+  let W, fists;
+  if (M.two) { W = twoHand(info, 40); W.m = -1; fists = [0, 30]; }
+  else { W = oneHand(info, 'axe'); fists = [0]; }
+  const fit = fitInBox(W, allPts(M.layers));
+  return { W: fit.W, fists: fists.map((v) => ({ x: 0, y: v + fit.fistShift, a: 0, s: 1, m: 1 })) };
 }
 export function wieldAxe(fig, spec) {
   const M = axeModel(spec);
@@ -235,9 +241,7 @@ export function wieldAxe(fig, spec) {
 export function axeSvg(spec) {
   const M = axeModel(spec);
   return aloneSvg((pen) => {
-    const b = M.layers.reduce((a, l) => { const q = bbox(l.pts); return [Math.min(a[0], q[0]), Math.min(a[1], q[1]), Math.max(a[2], q[2]), Math.max(a[3], q[3])]; }, [1e9, 1e9, -1e9, -1e9]);
-    const a = 135, T = frame(0, 0, a), c = mapPt(T, [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]); // the head up and to the left, as an icon
-    paintWeapon(pen, M.layers, frame(100 - c[0], 100 - c[1], a));
+    paintWeapon(pen, M.layers, aloneFrame(allPts(M.layers)));
   }, axeName(spec));
 }
 export function fxAnchor(spec, build = {}) {

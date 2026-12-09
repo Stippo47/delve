@@ -19,8 +19,8 @@
 //   decor     any of wrap (a leather grip), bands, studs, spikes, paint
 import {
   INK, lerp, clamp, rnd, shade, light, mix, cw, symm, ring, tube, rrect, bump, resample, bbox, qcurve, frame, mapPt,
-  MATS, HAFTS, CORD, LEATHER, RUST, gradeIx, GRADE_NAMES, CONDITIONS as COND_NAMES, paintWeapon, paintFist, wieldInto, aloneSvg,
-  oneHand, twoHand, figureInfo, folkSvg, grain, wrapLayer, gripLayer, rustDecor, crackDecor, bite, compose,
+  MATS, HAFTS, CORD, LEATHER, RUST, gradeIx, GRADE_NAMES, CONDITIONS as COND_NAMES, paintWeapon, paintFist, wieldInto, aloneSvg, aloneFrame,
+  oneHand, twoHand, figureInfo, fitInBox, allPts, folkSvg, grain, wrapLayer, gripLayer, rustDecor, crackDecor, bite, compose, breakAt,
 } from './gear-kit-heavy.js';
 
 const f = (v) => String(Math.round(v * 100) / 100);
@@ -34,12 +34,12 @@ export const FAMILIES = {
   stick: { name: 'Stick', hold: 'stick', mats: ['green', 'wood', 'oak', 'bone', 'copper', 'iron'], mat: 'wood',
     grades: ['Crooked branch', 'Stick', 'Knobstick', 'Shillelagh', 'Knobkerrie'] },
   club: { name: 'Club', hold: 'club', mats: ['green', 'wood', 'oak', 'bone', 'stone', 'copper', 'iron'], mat: 'wood',
-    grades: ['Tree branch', 'Carved club', 'Root club', 'War club', 'Fluted war club'] },
-  mace: { name: 'Mace', hold: 'mace', mats: ['stone', 'bronze', 'iron', 'steel', 'black', 'gold'], mat: 'iron',
+    grades: ['Tree branch', 'Carved club', 'Root club', 'War club', 'Ringed war club'] },
+  mace: { name: 'Mace', hold: 'mace', mats: ['stone', 'bronze', 'iron', 'steel', 'black', 'gold'], mat: 'steel',
     grades: ['Lump mace', 'Ball mace', 'Knobbed mace', 'Flanged mace', 'Winged mace'] },
-  star: { name: 'Morning star', hold: 'mace', mats: ['wood', 'bronze', 'iron', 'steel', 'black'], mat: 'iron',
+  star: { name: 'Morning star', hold: 'mace', mats: ['wood', 'bronze', 'iron', 'steel', 'black'], mat: 'steel',
     grades: ['Nail bat', 'Spiked ball', 'Morning star', 'Crowned star', 'Great star'] },
-  flail: { name: 'Flail', hold: 'flail', mats: ['wood', 'bronze', 'iron', 'steel', 'black'], mat: 'iron',
+  flail: { name: 'Flail', hold: 'flail', mats: ['wood', 'bronze', 'iron', 'steel', 'black'], mat: 'steel',
     grades: ['Grain flail', 'Ball flail', 'Spiked flail', 'War flail', 'Twin flail'] },
   hammer: { name: 'War hammer', hold: 'hammer', mats: ['wood', 'stone', 'bronze', 'iron', 'steel', 'black'], mat: 'steel',
     grades: ['Mallet', "Smith's hammer", 'War hammer', 'Bearded hammer', 'Lucerne hammer'] },
@@ -75,14 +75,15 @@ const dot = (u, v, r, c, op = 0.6) => `<circle cx="${f(u)}" cy="${f(v)}" r="${f(
 const line = (pts, c, w, op = 0.5) => `<path d="M ${pts.map(([x, y]) => `${f(x)} ${f(y)}`).join(' L ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity="${op}"/>`;
 // a wooden piece along the haft: profile w(v) from v0 to v1 (the round end at v1), optional lumps
 function woodBody(v0, v1, W, o = {}) {
-  const n = Math.max(12, Math.round((v1 - v0) / 3));
+  const n = Math.max(12, Math.round((v1 - v0) / 3)), cap = o.cap ?? 1;
+  v1 -= W(v1) * cap * 0.85; v0 += W(v0) * cap * 0.85; // (the round ends reach v0 and v1, not past them)
   const spine = Array.from({ length: n }, (_, i) => { const v = lerp(v0, v1, i / (n - 1)); return [o.bend ? o.bend(v) : 0, v]; });
   let pts = tube(spine, (t) => W(lerp(v0, v1, t)), o.cap ?? 1);
   if (o.lumps) { const R = rnd(o.seed || 1), ls = Array.from({ length: o.lumps }, () => [R(), (R() - 0.35) * (o.lh || 1.6), 0.015 + R() * 0.02]); pts = bump(resample(pts, 1.6), (i, nn) => ls.reduce((a, [c, h, w]) => { let d = Math.abs(i / nn - c); d = Math.min(d, 1 - d); return a + h * Math.exp(-(d * d) / (2 * w * w)); }, 0)); }
   return pts;
 }
 // bark: short flat dashes along the length (green wood); knots: a dark ring with a darker eye (the Bearskin's)
-const barkDecor = (v0, v1, w, color, seed = 2) => { const R = rnd(seed), out = []; for (let v = v0 + 4; v < v1 - 3; v += 5 + R() * 4) { const u = (R() - 0.5) * w * 1.3; out.push(line([[u, v], [u + (R() - 0.5) * 1.5, v + 3 + R() * 3]], shade(color, 0.55), 1.3, 0.5)); } return out.join(''); };
+const barkDecor = (v0, v1, w, color, seed = 2) => { const R = rnd(seed), out = []; for (let v = v0 + 4; v < v1 - 3; v += 5 + R() * 4) { const u = (R() - 0.5) * w * 1.3; out.push(line([[u, v], [u + (R() - 0.5) * 1.5, v + 3 + R() * 3]], shade(color, 0.55), 1.3, 0.4)); v += 3; } return out.join(''); };
 const knot = (u, v, rx, ry, color) => `<ellipse cx="${f(u)}" cy="${f(v)}" rx="${f(rx)}" ry="${f(ry)}" fill="${shade(color, 0.7)}" opacity="0.8"/><ellipse cx="${f(u)}" cy="${f(v)}" rx="${f(rx * 0.45)}" ry="${f(ry * 0.45)}" fill="${shade(color, 0.45)}"/>`;
 // a domed rivet or stud: one small round shape of its metal
 const stud = (u, v, r, m) => L(ring(u, v, r, r, 14), matC(m), { wide: true, shadow: 1.6, name: 'stud' });
@@ -115,10 +116,10 @@ function stick(s) {
   out.push(L(shaft, wood, { mass: 'wood', shadow: 0, decor, name: 'head' }));
   if (knob) out.push(L(knob, wood, { mass: 'wood', shadow: 0, name: 'head', decor: g === 3 ? knot(-2, tip + 1, 2.2, 1.8, wood) : '' }));
   if (g === 4 && !bone) out.push(L(ring(0, -24, 5.8, 5.8, 20), wood, { mass: 'wood', shadow: 0 }));
-  // a metal-shod stick (copper, iron): a cap over the end and a ring below it
+  // a metal-shod stick (copper, iron): a cast metal knob on the knobbed grades; a cap and a ring on the plain ones
   if (isMetal(m)) {
-    if (knob) { const b = bbox(knob); out.push(L(rrect(end[0], b[1] + 1.5, 9.5, 4.2, 1.8), matC(m), { wide: true, shadow: 1.8 })); out.push(L(ring((b[0] + b[2]) / 2, (b[1] + b[3]) / 2 + 1, (b[2] - b[0]) / 2 * 0.62, (b[3] - b[1]) / 2 * 0.62, 20), matC(m), { wide: true, shadow: 1.6, name: 'cap' })); }
-    else { out.push(L(tube([[end[0], tip - 11], [end[0], tip]], (t) => lerp(w1 + 0.9, w1 + 0.4, t), 0.9, 4), matC(m), { wide: true, shadow: 1.8, name: 'cap' })); out.push(L(rrect(end[0], tip - 20, (w1 + 1) * 2, 3.4, 1.4), matC(m), { wide: true, shadow: 1.4 })); }
+    if (knob) { const kl = out.find((l) => l.pts === knob); if (kl) { kl.color = matC(m); kl.wide = true; kl.mass = undefined; kl.shadow = 2.4; kl.decor = ''; } const b = bbox(knob); out.push(L(rrect(end[0], b[1] + 0.5, 10.5, 4.4, 1.8), matC(m), { wide: true, shadow: 1.6, name: 'ring' })); }
+    else { out.push(L(tube([[end[0], tip - 12], [end[0], tip - w1 * 0.9]], (t) => lerp(w1 + 1.1, w1 + 0.7, t), 1, 4), matC(m), { wide: true, shadow: 1.8, name: 'cap' })); out.push(L(rrect(end[0], tip - 21, (w1 + 1.2) * 2, 3.6, 1.4), matC(m), { wide: true, shadow: 1.4 })); }
   }
   const kb = knob ? bbox(knob) : null;
   return { layers: out, grips: [0], reach: kb ? kb[3] : tip + 3, anchor: { line: [[end[0], tip - 22], [end[0], kb ? kb[3] : tip + 2]], point: kb ? [(kb[0] + kb[2]) / 2, (kb[1] + kb[3]) / 2] : [end[0], tip - 6] }, headPts: knob || shaft, woodC: wood, tip };
@@ -172,12 +173,15 @@ function club(s) {
     head = sh; hb = [-17, 0, 17, 77]; tip = 76;
   }
   // stone: the head end split round a knapped stone, lashed below it
-  if (stone) { const v = tip - 8, st = bump(ring(0, v + 4, 14, 12.5, 11), (i) => [0.8, -1.2, 1.4, -0.4, 1, -1.4, 0.6, -0.8, 1.2, -1, 0.4][i % 11]); out.push(L(st, MATS.stone.c, { shadow: 3, smooth: false, name: 'stone', decor: `<path d="M -5 ${f(v - 2)} L 3 ${f(v + 4)} L -2 ${f(v + 11)}" fill="none" stroke="${shade(MATS.stone.c, 0.6)}" stroke-width="1.4" opacity="0.5"/>` })); out.push(lash(v - 12, 11, 3)); hb = [-15, 0, 15, v + 17]; tip = v + 16; }
+  if (stone) { const v = tip - 8, st = bump(ring(0, v + 4, 14, 12.5, 11), (i) => [0.8, -1.2, 1.4, -0.4, 1, -1.4, 0.6, -0.8, 1.2, -1, 0.4][i % 11]); out.push(L(st, MATS.stone.c, { shadow: 3, smooth: false, name: 'stone', decor: `<path d="M -16 ${f(v + 6)} L -4 ${f(v + 2)} L 6 ${f(v + 9)} L 16 ${f(v + 5)} L 16 ${f(v + 20)} L -16 ${f(v + 20)} Z" fill="${shade(MATS.stone.c, 0.82)}" opacity="0.8"/>` })); out.push(lash(v - 12, 11, 3)); hb = [-15, 0, 15, v + 17]; tip = v + 16; }
   // copper and iron: a cap over the end, riveted (cast copper is rounder and thicker; forged iron thinner and true)
-  if (isMetal(m)) { const cast = MATS[m].kind === 'cast', v0 = tip - 24; const cap = woodBody(v0, tip + 1.2, (v) => prof(CLUB_PROF[g] || CLUB_PROF[1])(Math.min(v, tip)) + (cast ? 1.6 : 1.1), { cap: 1 });
-    const capPts = g === 2 && !bone ? woodBody(v0, tip + 1.4, (v) => 19 - Math.abs(v - 60) * 0.2, { cap: 1 }) : cap;
-    out.push(L(capPts, matC(m), { wide: true, shadow: 2.4, name: 'cap' }));
-    for (const sd of [-1, 1]) out.push(stud(sd * 7, v0 + 5, cast ? 2.4 : 2, m)); }
+  if (isMetal(m)) { // a cast or forged cap over the head's end: the head's own outline there, a little proud of it, a rim
+    const cast = MATS[m].kind === 'cast', v0 = hb[3] - (cast ? 20 : 17), hp = resample(head, 1.5);
+    let cap = hp.filter((p) => p[1] >= v0); cap = bump(cw(cap), () => (cast ? 1.6 : 1.2));
+    out.push(L(cap, matC(m), { wide: true, shadow: 2.4, name: 'cap' }));
+    const wv = halfWidthAt(head, v0 + 1);
+    out.push(L(rrect(0, v0 + 1, wv * 2 + (cast ? 5 : 4), cast ? 5 : 4, 2), shade(matC(m), 0.9), { wide: true, shadow: 1.6, name: 'rim' }));
+    for (const sd of [-1, 1]) out.push(stud(sd * wv * 0.45, v0 + 8, cast ? 2.6 : 2.2, m)); }
   return { layers: out, grips: [0], reach: hb[3], anchor: { line: [[0, Math.max(26, tip - 40)], [0, hb[3]]], point: [0, (Math.max(26, tip - 40) + hb[3]) / 2] }, headPts: head, woodC: wood, tip };
 }
 
@@ -185,18 +189,18 @@ function club(s) {
 const TOWER_HEAD = [[0, 25], [10.6, 28.9], [9.5, 32.3], [25.8, 45.2], [15.1, 65.3], [11.2, 66.4], [0, 72]];
 function maceHead(s) {
   const g = s.grade, m = s.material, c = matC(m), stone = m === 'stone', cast = MATS[m].kind === 'cast', out = [];
-  let head, collar = null, knob = null, decor = '', cy = 48, top;
+  let head, collar = null, knob = null, decor = '', cy = 50, top; // (sized to the Tower's mace: its head 51 wide)
   if (g === 0 || stone) {
     const R = rnd(s.seed + 7), n = stone ? 9 : 18;
-    head = bump(ring(0, cy, 15, 14, n), (i) => (R() - 0.4) * (stone ? 2.6 : 1.8));
+    head = bump(ring(0, cy, 18, 17, n), (i) => (R() - 0.4) * (stone ? 3 : 2));
     if (stone) { decor = `<path d="M -6 40 L 2 47 L -3 56 M 6 42 L 9 52" fill="none" stroke="${shade(c, 0.6)}" stroke-width="1.4" opacity="0.5"/>`; }
-    top = cy + 15;
-  } else if (g === 1) { head = ring(0, cy, 14, 14, 32); collar = rrect(0, 32, 13, 6, 2); top = cy + 14; }
-  else if (g === 2) { head = ring(0, cy, 15, 15, 72, (a) => 1 + 0.11 * Math.max(0, Math.cos(a * 6))); collar = rrect(0, 31, 13, 6, 2); knob = ring(0, cy + 16.5, 4, 4, 14); top = cy + 20; }
+    top = cy + 18;
+  } else if (g === 1) { head = ring(0, cy, 18, 18, 36); collar = rrect(0, 31, 14, 7, 2.4); top = cy + 18; }
+  else if (g === 2) { head = ring(0, cy, 18.5, 18.5, 84, (a) => 1 + 0.13 * Math.max(0, Math.cos(a * 6))); collar = rrect(0, 29, 15, 7, 2.4); knob = ring(0, cy + 21, 4.6, 4.6, 14); top = cy + 25; }
   else if (g === 3) { head = symm(TOWER_HEAD.slice(1, -1).concat([[0.01, 72]]).reverse().reverse()); head = cw([[0, 25], ...TOWER_HEAD.slice(1, -1), [0, 72], ...TOWER_HEAD.slice(1, -1).reverse().map(([u, v]) => [-u, v])]); collar = rrect(0, 23, 15, 8, 3); knob = ring(0, 73.5, 4.5, 4.5, 14); top = 78;
     decor = [-1, 1].map((sd) => `<path d="M ${f(sd * 9)} 28.4 C ${f(sd * 14)} 37.3 ${f(sd * 15.1)} 59.7 ${f(sd * 9)} 68.7 C ${f(sd * 10.1)} 59.7 ${f(sd * 10.6)} 37.3 ${f(sd * 9)} 28.4 Z" fill="${shade(c, 0.45)}" opacity="0.5"/>`).join(''); }
   else { // winged: six swept flanges (three a side) and a crown spike
-    const half = [[0, 24], [9, 27], [8, 30], [24, 37], [12, 41], [27, 50], [13, 54], [24, 64], [10, 66], [6, 72], [3.4, 80], [0, 86]];
+    const half = [[0, 24], [9, 27], [8, 30], [25, 36], [12, 41], [29, 50], [13, 55], [25, 65], [10, 67], [6, 72], [3.4, 80], [0, 86]];
     head = cw([...half, ...half.slice(1, -1).reverse().map(([u, v]) => [-u, v])]); collar = rrect(0, 23, 15, 8, 3); top = 86;
     decor = [-1, 1].map((sd) => [[37, 41], [50, 54], [64, 66]].map(([a, b]) => `<path d="M ${f(sd * 9)} ${f(a - 4)} L ${f(sd * 22)} ${f(a + 1)} L ${f(sd * 10)} ${f(b)} Z" fill="${shade(c, 0.45)}" opacity="0.4"/>`).join('')).join('');
   }
@@ -222,15 +226,16 @@ function mace(s) {
 function spikedBall(cx, cy, r, n, len, c, o = {}) {
   const out = [], sp = [];
   for (let i = 0; i < n; i++) {
-    const a = (i / n) * Math.PI * 2 + (o.turn || 0), ca = Math.cos(a), sa = Math.sin(a), w = o.w || r * 0.42;
-    const b0 = [cx + ca * r * 0.7 - sa * w, cy + sa * r * 0.7 + ca * w], b1 = [cx + ca * r * 0.7 + sa * w, cy + sa * r * 0.7 - ca * w], t = [cx + ca * (r + len), cy + sa * (r + len)];
+    const a = (i / n) * Math.PI * 2 + (o.turn || 0), ca = Math.cos(a), sa = Math.sin(a), w = o.w || r * 0.38, rb = r * 0.82;
+    const b0 = [cx + ca * rb - sa * w, cy + sa * rb + ca * w], b1 = [cx + ca * rb + sa * w, cy + sa * rb - ca * w], t = [cx + ca * (r + len), cy + sa * (r + len)];
     sp.push([b0, t, b1]);
   }
-  for (const tri of sp) out.push(L(tri, c, { wide: true, shadow: 0, smooth: false, name: 'spike', decor: `<path d="M ${f(tri[1][0])} ${f(tri[1][1])} L ${f(tri[2][0])} ${f(tri[2][1])} L ${f((tri[0][0] + tri[2][0]) / 2)} ${f((tri[0][1] + tri[2][1]) / 2)} Z" fill="${shade(c, 0.4)}" opacity="0.4"/>` }));
+  for (const tri of sp) out.push(L(tri, c, { wide: true, shadow: 0, smooth: false, round: 2, name: 'spike', decor: `<path d="M ${f(tri[1][0])} ${f(tri[1][1])} L ${f(tri[2][0])} ${f(tri[2][1])} L ${f((tri[0][0] + tri[2][0]) / 2)} ${f((tri[0][1] + tri[2][1]) / 2)} Z" fill="${shade(c, 0.4)}" opacity="0.4"/>` }));
   out.push(L(ring(cx, cy, r, r, 30), c, { wide: true, shadow: 2.6, name: 'ball', decor: o.decor || '' }));
-  if (o.top) { const k = r * 0.7, q = [[cx - k, cy], [cx, cy - k], [cx + k, cy], [cx, cy + k]], C = [cx, cy];
-    const fac = [[q[0], q[1], '#F6F8FB'], [q[1], q[2], light(c, 1.05)], [q[3], q[0], shade(c, 0.86)], [q[2], q[3], shade(c, 0.62)]];
-    for (const [a, b, col] of fac) out.push({ pts: [a, b, C], fill: mix(col, c, 0.25), shadow: 0, smooth: false, side: false, catch: false }); }
+  if (o.top) { // the Berserker's four-sided spike on the top face: four flat facets, lit top left
+    const k = r * 0.7, q = [[cx - k, cy], [cx, cy - k], [cx + k, cy], [cx, cy + k]], C = [cx, cy], steel = Math.abs(parseInt(c.slice(1, 3), 16) - 0xB5) < 12;
+    const fac = [[q[0], q[1], '#F6F8FB'], [q[1], q[2], '#C3CAD4'], [q[3], q[0], '#A4ACB9'], [q[2], q[3], '#6C7484']];
+    for (const [a, b, col] of fac) out.push({ pts: [a, b, C], fill: steel ? col : mix(col, c, 0.55), shadow: 0, smooth: false, side: false, catch: false }); }
   return out;
 }
 function star(s) {
@@ -242,7 +247,7 @@ function star(s) {
     out.push(L(woodBody(-22, 72, prof), MATS.wood.c, { shadow: 2, name: 'head', decor: grain(-18, 64, 6, MATS.wood.c, s.seed) + nails.map(([v, sd]) => dot(sd * (prof(v) - 3.4), v + 0.6, 1.4, '#4A4A56', 0.8)).join('') }));
     return { layers: out, grips: [0], reach: 74, anchor: { line: [[0, 30], [0, 72]], point: [0, 52] } };
   }
-  const n = g === 1 ? 6 : 8, r = g >= 4 ? 15.5 : 14, cy = 50, len = g >= 4 ? 9 : 7;
+  const n = g === 1 ? 6 : g === 4 ? 8 : 6, r = g >= 4 ? 17.5 : 16.5, cy = 52, len = g >= 4 ? 12.5 : g === 1 ? 8 : 11; // the Berserker's: 16.5 ball, tips at 27.5
   out.push(L(tube([[0, -36], [0, cy - 8]], 4.6, 1, 3), haftC, { shadow: 0, name: 'haft', decor: grain(-32, 30, 3, haftC, s.seed) }));
   if (g >= 2) out.push(L(rrect(0, cy - r - 2, 13, 6, 2), matC(m), { wide: true, shadow: 1.6, name: 'collar' }));
   if (g >= 4) for (const sd of [-1, 1]) out.push(L(rrect(sd * 3.2, 14, 3, 24, 1.2), matC(m), { wide: true, shadow: 1.2 }));
@@ -266,13 +271,13 @@ function flail(s) {
   if (g === 4) { // twin flail: two chains, two balls, spread
     const heads = [[-12, 48, -14], [13, 52, 14]], c = matC(m);
     for (const [u, v, a] of heads) { const cc = chain(14, v - 13, c).map((l) => ({ ...l, pts: l.pts.map(([x, y]) => { const t = (y - 14) / (v - 27); return [x + u * t, y]; }) })); out.push(...cc); }
-    for (const [u, v] of heads) out.push(...spikedBall(u, v, 12, 6, 6.5, c, { top: false, turn: Math.PI / 6 }));
+    for (const [u, v] of heads) out.push(...spikedBall(u, v, 13, 6, 8, c, { top: false, turn: Math.PI / 6 }));
     return { layers: out, grips: [0], reach: 70, anchor: { line: [[-24, 50], [26, 54]], point: [0, 50] } };
   }
   const r = g === 1 ? 14 : 16.5, cy = 34 + r - 6;
   out.push(...chain(14, cy - r + 1, matC(m)));
   if (g === 1) out.push(L(ring(0, cy, r, r, 30), matC(m), { wide: true, shadow: 2.6, name: 'ball' }));
-  else out.push(...spikedBall(0, cy, r, 6, g === 2 ? 7 : 8.5, matC(m), { top: g >= 3, turn: Math.PI / 6 }));
+  else out.push(...spikedBall(0, cy, r, 6, g === 2 ? 9 : 11, matC(m), { top: g >= 3, turn: Math.PI / 6 }));
   return { layers: out, grips: [0], reach: cy + r + 8, anchor: { line: [[-r - 8, cy], [r + 8, cy]], point: [0, cy] } };
 }
 
@@ -307,7 +312,7 @@ function hammer(s) {
   if (g >= 2) out.push(L(ring(0, -51, 6, 6, 18), matC(s.material === 'wood' ? 'iron' : s.material), { wide: true, shadow: 1.6, name: 'pommel' }));
   if (g >= 3) for (const sd of [-1, 1]) out.push(L(rrect(sd * 3.6, 22, 3, 24, 1.2), matC(s.material), { wide: true, shadow: 1.2 }));
   out.push(...H.layers);
-  return { layers: out, grips: [0], reach: H.top, anchor: { line: H.face, point: [(H.face[0][0] + H.face[1][0]) / 2, (H.face[0][1] + H.face[1][1]) / 2] }, mirror: true };
+  return { layers: out, grips: [0], reach: H.top, anchor: { line: H.face, point: [(H.face[0][0] + H.face[1][0]) / 2, (H.face[0][1] + H.face[1][1]) / 2] } };
 }
 
 // ---------------------------------------------------------------- maul (two hands)
@@ -350,16 +355,16 @@ function finish(model, s) {
   const wooden = s.family === 'stick' || s.family === 'club';
   const add = [];
   if (s.decor.includes('wrap')) add.push(['grip', gripLayer(-14, 14, wooden ? 5.6 : 4.8, LEATHER)]);
-  if (s.decor.includes('bands') && wooden) for (const t of [0.42, 0.72]) { const v = lerp(hb[1] + 18, hb[3] - 4, t), w = halfWidthAt(head.pts, v); add.push(['over', L(rrect(0, v, w * 2 + 2.4, 4.6, 1.6), MATS.iron.c, { wide: true, shadow: 1.6, name: 'band' })]); }
-  if (s.decor.includes('studs') && wooden) { const vs = [hb[3] - 26, hb[3] - 16, hb[3] - 26, hb[3] - 36, hb[3] - 36].map((v) => v); [[0, 0], [0, 1], [-1, 0.5], [1, 0.5], [0, -0.2]].forEach(([sd, k], i) => { const v = lerp(hb[1] + 26, hb[3] - 8, [0.85, 0.5, 0.67, 0.67, 0.2][i]), w = halfWidthAt(head.pts, v); add.push(['over', stud(sd * w * 0.48, v, 3.3, 'iron')]); }); }
-  if (s.decor.includes('spikes') && wooden) { for (const t of [0.35, 0.6, 0.85]) for (const sd of [-1, 1]) { const v = lerp(hb[1] + 26, hb[3] - 6, t) + (sd > 0 ? 4 : 0), w = halfWidthAt(head.pts, v); add.push(['under', L([[sd * (w - 3), v - 3.4], [sd * (w + 7.5), v + 1.5], [sd * (w - 3), v + 3.4]], MATS.iron.c, { wide: true, shadow: 0, smooth: false, name: 'spike' })]); } add.push(['under', L([[-3.4, hb[3] - 3], [0, hb[3] + 8], [3.4, hb[3] - 3]], MATS.iron.c, { wide: true, shadow: 0, smooth: false, name: 'spike' })]); }
-  if (s.decor.includes('paint') && head) { const col = '#B8473A'; head.decor = (head.decor || '') + [0.3, 0.55].map((t) => { const v = lerp(hb[1] + 20, hb[3] - 6, t); return `<rect x="-30" y="${f(v)}" width="60" height="3.6" fill="${col}" opacity="0.85"/>`; }).join('') + `<path d="M -30 ${f(lerp(hb[1] + 20, hb[3] - 6, 0.78))} l 6 4 l 6 -4 l 6 4 l 6 -4 l 6 4 l 6 -4 l 6 4 l 6 -4 l 6 4" fill="none" stroke="${col}" stroke-width="2.4" opacity="0.85"/>`; }
+  if (s.decor.includes('bands') && wooden) for (const t of [0.42, 0.72]) { const v = lerp(hb[1] + 18, hb[3] - 4, t), w = halfWidthAt(head.pts, v); add.push(['over', L(rrect(0, v, w * 2 + 3, 6.4, 2), shade(MATS.iron.c, 0.8), { shadow: 2, name: 'band' })]); }
+  if (s.decor.includes('studs') && wooden) { const vs = [hb[3] - 26, hb[3] - 16, hb[3] - 26, hb[3] - 36, hb[3] - 36].map((v) => v); [[0, 0], [0, 1], [-1, 0.5], [1, 0.5], [0, -0.2]].forEach(([sd, k], i) => { const v = lerp(hb[1] + 30, hb[3] - 10, [0.9, 0.5, 0.7, 0.7, 0.28][i]), w = halfWidthAt(head.pts, v); add.push(['over', stud(sd * w * 0.5, v, 4.4, 'iron')]); }); }
+  if (s.decor.includes('spikes') && wooden) { for (const t of [0.35, 0.6, 0.85]) for (const sd of [-1, 1]) { const v = lerp(hb[1] + 26, hb[3] - 6, t) + (sd > 0 ? 4 : 0), w = halfWidthAt(head.pts, v); add.push(['under', L([[sd * (w - 3), v - 4], [sd * (w + 8), v + 1.5], [sd * (w - 3), v + 4]], MATS.iron.c, { wide: true, shadow: 0, smooth: false, round: 2.2, name: 'spike' })]); } add.push(['under', L([[-4, hb[3] - 3], [0, hb[3] + 8], [4, hb[3] - 3]], MATS.iron.c, { wide: true, shadow: 0, smooth: false, round: 2.2, name: 'spike' })]); }
+  if (s.decor.includes('paint') && head) { const col = '#B8473A'; head.decor = (head.decor || '') + [0.32, 0.6].map((t) => { const v = lerp(hb[1] + 22, hb[3] - 6, t); return `<rect x="-40" y="${f(v)}" width="80" height="5" fill="${col}" opacity="0.9"/>`; }).join(''); }
   // condition
-  if (s.condition === 'chipped' && head) { const pts = head.pts, R = rnd(s.seed + 11); const spots = [0.62, 0.88].map((t, i) => { const v = lerp(hb[1] + 10, hb[3], t), w = halfWidthAt(pts, v) * (i ? -1 : 1); return [w, v, 2.6, 4.6]; }); head.pts = bite(pts, spots); head.smooth = true; }
-  if (s.condition === 'cracked' && head) { const R = rnd(s.seed + 5), v1 = hb[3] - 2, v0 = lerp(hb[1], hb[3], 0.45); const path = [[1.5, v1], [-0.5, lerp(v0, v1, 0.75)], [2, lerp(v0, v1, 0.5)], [0, lerp(v0, v1, 0.22)], [1, v0]]; head.decor = (head.decor || '') + crackDecor(path, INK, 1.8); head.pts = bite(head.pts, [[1.2, hb[3] + 0.5, 2.6, 3.6]]); }
+  if (s.condition === 'chipped' && head) { const pts = head.pts, R = rnd(s.seed + 11); const spots = [0.62, 0.88].map((t, i) => { const v = lerp(hb[1] + 10, hb[3], t), w = halfWidthAt(pts, v) * (i ? -1 : 1); return [w, v, 4.2, 6.5]; }); head.pts = bite(pts, spots); head.smooth = true; }
+  if (s.condition === 'cracked' && head) { const R = rnd(s.seed + 5), v1 = hb[3] - 2, v0 = lerp(hb[1], hb[3], 0.45); const path = [[1.5, v1], [-0.5, lerp(v0, v1, 0.75)], [2, lerp(v0, v1, 0.5)], [0, lerp(v0, v1, 0.22)], [1, v0]]; head.decor = (head.decor || '') + crackDecor(path, INK, 2.4); head.pts = bite(head.pts, [[1.2, hb[3] + 0.5, 3.6, 4.6]]); }
   if (s.condition === 'broken' && head) { // the end of the head knocked away: a jagged line across it
     const cut = lerp(hb[1], hb[3], wooden ? 0.78 : 0.7), R = rnd(s.seed + 3);
-    head.pts = head.pts.map(([u, v]) => v > cut ? [u, cut + Math.abs(Math.sin(u * 0.9 + s.seed)) * 4 - 2] : [u, v]); head.pts = resample(head.pts, 1.2); head.smooth = false;
+    head.pts = breakAt(resample(head.pts, 2), cut, s.seed, 3.6); head.smooth = true; head.corners = null;
     head.decor = (head.decor || '') + `<rect x="-40" y="${f(cut - 3)}" width="80" height="8" fill="${shade(head.color || '#888888', 0.75)}" opacity="0.45"/>`;
     for (let i = out.length - 1; i >= 0; i--) { const l = out[i]; if (l !== head && l.pts && l.name !== 'haft' && bbox(l.pts)[1] > cut - 1) out.splice(i, 1); }
   }
@@ -377,25 +382,22 @@ export function bluntModel(spec) { const s = bluntNormal(spec); const m = BUILD[
 // ---------------------------------------------------------------- where it goes
 function placeIn(info, s, model) {
   const F = FAMILIES[s.family];
-  if (F.two) { const W = twoHand(info, 34); return { W, fists: [{ x: 0, y: 0, a: 0, s: 1, m: 1 }, { x: 0, y: 28, a: 0, s: 1, m: 1 }] }; }
-  const W = oneHand(info, F.hold);
-  if (model.mirror) W.m = -1;
-  return { W, fists: [{ x: 0, y: 0, a: 0, s: 1, m: model.mirror ? -1 : 1 }] };
+  const W = F.two ? twoHand(info, 34) : oneHand(info, F.hold), fists = F.two ? [0, 28] : [0];
+  const fit = fitInBox(W, allPts(model.layers));
+  return { W: fit.W, fists: fists.map((v) => ({ x: 0, y: v + fit.fistShift, a: 0, s: 1, m: 1 })) };
 }
 export function bluntHeld(fig, spec) {
   const s = bluntNormal(spec), model = bluntModel(s);
   return wieldInto(fig || folkSvg({}), (pen, info) => {
     const { W, fists } = placeIn(info, s, model);
     paintWeapon(pen, model.layers, W);
-    for (const fp of fists) paintFist(pen, W, { ...fp, m: 1 }, info.k);
+    for (const fp of fists) paintFist(pen, W, fp, info.k);
     return { two: !!model.two, note: `${bluntName(s)} (round 25, lane r25-heavy)` };
   }, 'bw');
 }
 export function bluntSvg(spec) {
   const s = bluntNormal(spec), model = bluntModel(s);
-  return aloneSvg((pen) => { const b = model.layers.reduce((a, l) => { if (!l.pts || !l.pts.length) return a; const q = bbox(l.pts); return [Math.min(a[0], q[0]), Math.min(a[1], q[1]), Math.max(a[2], q[2]), Math.max(a[3], q[3])]; }, [1e9, 1e9, -1e9, -1e9]);
-    const a = 135, cv = (b[1] + b[3]) / 2, cu = (b[0] + b[2]) / 2, T = frame(0, 0, a, 1, model.mirror ? -1 : 1), c = mapPt(T, [cu, cv]);
-    paintWeapon(pen, model.layers, frame(100 - c[0], 100 - c[1], a, 1, model.mirror ? -1 : 1)); }, bluntName(s));
+  return aloneSvg((pen) => { paintWeapon(pen, model.layers, aloneFrame(allPts(model.layers))); }, bluntName(s));
 }
 // where an animated effect attaches when a figure of this build holds it: { line: [[x0,y0],[x1,y1]] along the head's
 // striking face, point: its centre }, in the figure's 220-box frame

@@ -100,5 +100,23 @@ window.arena = async (spec) => {
   for (let i = 0; i < 14; i++) { layout(canvas, w, 20, 10); drawWorld(ctx, w); await sleep(120); }
   return { scale: view.scale, dpr: view.dpr, rot: view.rot };
 };
+// one item: the weapon alone (as an icon, filling its box) and held by the plain person, both large; then the person
+// holding it at game size, four facings, on a light and a dark floor
+window.item = async (spec) => {
+  const S = spec.px || 760, held = res({ ...spec, hold: spec.hold || {} }), solo = res({ ...spec, hold: null });
+  const bk = S / 248, gk = PXU * held.sizeU / 220, gcell = Math.max(64, Math.ceil(220 * gk * 1.25));
+  const A = await ready(solo.url, 220 * bk, solo.sizeU), B = await ready(held.url, 220 * bk, held.sizeU), G = await ready(held.url, 220 * gk, held.sizeU);
+  const W = S * 2 + 90, head = 74, H = head + S + 34 + gcell * 2 + 52;
+  const c = cv(W, H), g = c.getContext('2d'); g.fillStyle = BG; g.fillRect(0, 0, W, H);
+  g.fillStyle = INK; g.font = '700 30px Segoe UI, system-ui, sans-serif'; g.fillText(spec.title || '', 30, 42);
+  g.fillStyle = '#6b6070'; g.font = '600 18px Segoe UI, system-ui, sans-serif'; g.fillText(spec.sub || '', 30, 66);
+  g.fillStyle = 'rgba(43,34,48,0.05)'; g.fillRect(30, head, S, S);
+  put(g, A, 30 + S / 2, head + S / 2, bk); put(g, B, 60 + S + S / 2, head + S / 2, bk);
+  g.fillStyle = '#6b6070'; g.font = '600 15px Segoe UI, system-ui, sans-serif'; g.fillText('alone', 40, head + S - 10); g.fillText('held (the plain person)', 70 + S, head + S - 10);
+  const facW = gcell * 4, x0 = W / 2 - facW / 2, y1 = head + S + 22;
+  for (let row = 0; row < 2; row++) { const yy = y1 + row * (gcell + 6); g.fillStyle = row ? '#3A3440' : '#D9D0BF'; g.fillRect(x0, yy, facW, gcell); [0, -90, 180, 90].forEach((deg, j) => put(g, G, x0 + gcell * j + gcell / 2, yy + gcell / 2, gk, deg)); }
+  g.fillStyle = '#6b6070'; g.font = '600 14px Segoe UI, system-ui, sans-serif'; g.fillText('below: game size on a 3x phone, four facings. Everything drawn and outlined by the game renderer.', 30, H - 14);
+  return c.toDataURL('image/png');
+};
 window.pageReady = true;
 </script></body></html>
