@@ -17,7 +17,7 @@ def it(i, label, png, text):
 
 EL_TEXT = {"fire": "Round 24's picked fire body.", "frost": "Picked body; three clean shards (was a pile).",
            "earth": "Picked body; two clean crystals a shoulder.", "air": "Picked body; streamer lines gone.",
-           "water": "Picked body; loose drops and glints gone.", "storm": "Reworked: heavier cloud, big bolts, a bolt in each fist.",
+           "water": "Picked body; loose drops and glints gone.", "storm": "Polished: calmer outline, cloud trails back, two bolts behind, a short bolt in each fist.",
            "dark": "New: the fire's build in smoke, violet inside.", "radiant": "New: pale gold, sun rays, a gold ring round the head.",
            "plant": "New: broad leaves fanned back, root fists."}
 HEAD_TEXT = {"core": "A: round 24's core.", "drop": "B: a head of the element, the wisp's shape.", "crest": "C: the core with a crest."}
@@ -37,6 +37,8 @@ cards.append({"id": "elementals", "kind": "board", "rarity": "rare", "title": "E
               "items": [it(f"{e}-elemental", f"{e.capitalize()} elemental", f"{e}-elemental.png", EL_TEXT[e]) for e in elem25.ELEMENTS]})
 for e in elem25.ELEMENTS:
     words = EARTH_HEAD if e == "earth" else HEAD_TEXT
+    if e == "storm":   # (p25-foes polish)
+        words = dict(HEAD_TEXT, drop="Polished B: a pale billow head, the core in front.")
     cards.append({"id": f"heads-{e}", "kind": "board", "rarity": "common", "title": f"{e.capitalize()} heads",
                   "text": "Three heads on the same body. Tick the ones you'd keep.", "why": "You asked for head alternatives on every "
                   "elemental. A is the one you saw. No faces, no glows.", "pick": ["core"],
@@ -72,7 +74,7 @@ cards.append({"id": "wild", "kind": "board", "rarity": "rare", "title": "Fiends 
                         it("tar-ooze", "Tar ooze", "tar-ooze.png", "No arms; what's in it is stained; matte."),
                         it("toadstool-brute", "Toadstool brute", "toadstool-brute.png", "No arms; plain rounded mitts."),
                         it("sporeling", "Sporeling", "sporeling.png", "A plain violet cap, gills, little mitts."),
-                        it("bramble-brute", "Bramble brute", "bramble-brute.png", "Woven vines, a cleaner rose, a rose-hip head."),
+                        it("bramble-brute", "Bramble brute", "bramble-brute.png", "Polished: head now a wood knot with two thorn horns (was a rose hip)."),
                         it("snapjaw", "Snapjaw", "snapjaw.png", "No arms; four big spines a lobe."),
                         it("pixie", "Pixie", "pixie.png", "A tiny person: hair, leaf cape, wings, fists.")]})
 

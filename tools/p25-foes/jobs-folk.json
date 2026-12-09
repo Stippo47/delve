@@ -1,6 +1,50 @@
 [
  {
-  "out": "docs/clips/p25-foes/work/v3-kobold.png",
+  "out": "docs/clips/r25-folk/zombie-bloated.png",
+  "fn": "big",
+  "spec": {
+   "url": "/art/r25/r25-folk/zombie-bloated.svg",
+   "sizeU": 100,
+   "title": "zombie-bloated",
+   "sub": "round 25, lane r25-folk",
+   "px": 1000
+  }
+ },
+ {
+  "out": "docs/clips/r25-folk/bone-golem.png",
+  "fn": "big",
+  "spec": {
+   "url": "/art/r25/r25-folk/bone-golem.svg",
+   "sizeU": 120,
+   "title": "bone-golem",
+   "sub": "round 25, lane r25-folk",
+   "px": 1000
+  }
+ },
+ {
+  "out": "docs/clips/r25-folk/wraith.png",
+  "fn": "big",
+  "spec": {
+   "url": "/art/r25/r25-folk/wraith.svg",
+   "sizeU": 88,
+   "title": "wraith",
+   "sub": "round 25, lane r25-folk",
+   "px": 1000
+  }
+ },
+ {
+  "out": "docs/clips/r25-folk/goblin-pothelm.png",
+  "fn": "big",
+  "spec": {
+   "url": "/art/r25/r25-folk/goblin-pothelm.svg",
+   "sizeU": 66,
+   "title": "goblin-pothelm",
+   "sub": "round 25, lane r25-folk",
+   "px": 1000
+  }
+ },
+ {
+  "out": "docs/clips/r25-folk/kobold.png",
   "fn": "big",
   "spec": {
    "url": "/art/r25/r25-folk/kobold.svg",

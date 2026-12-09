@@ -115,3 +115,9 @@ piece's own picture.
 Draft, not sent: `tools/riffle/decks/r25-r25-arcane.json` (`python tools/r25-arcane/deck.py`): a report card with the
 arena shots, a board of the nine elementals, a head board for each element, iron golem heads, iron golem hands (with
 four mixes), golems and animated things, fiends and growing things.
+
+## Polished afterwards (lane p25-foes)
+
+Redone in place by lane p25-foes (docs/p25-foes.md): bramble brute (the head is now a knot of wood with two thorn
+horns, not a rose hip), storm (a calmer, cloud-shaped outline: two bolts behind, a short bolt in each fist) and its
+head B (a pale billow head with the core in front). The sporeling was tried four ways and kept as it was: still plain.

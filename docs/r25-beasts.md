@@ -113,3 +113,9 @@ Layer names follow the game's rule (`/^(arm-|back|front|top)/` + data-pivot = a 
 - The centipede's head and tail ends both carry a pair of long feelers (true to life), so at a glance it can read
   either way round; the head's colour and fangs carry it.
 - The scarab's body is round 24's squarish shell; today's was rounder.
+
+## Polished afterwards (lane p25-foes)
+
+The weak pieces named above were redone in place by lane p25-foes (docs/p25-foes.md): war bear (red cloth caparison,
+not armadillo bands), owlbear cuffs (round scallops), stag rump (haunches, pale rump patch, short tail), scarab (one
+rounded egg shell), centipede (unmistakable head end, short close tail legs).

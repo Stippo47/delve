@@ -1,12 +1,56 @@
 [
  {
-  "out": "docs/clips/p25-foes/work/v3-centipede.png",
+  "out": "docs/clips/r25-beasts/war-bear.png",
+  "fn": "big",
+  "spec": {
+   "url": "art/r25/r25-beasts/war-bear.svg",
+   "sizeU": 150,
+   "title": "War bear",
+   "sub": "polished: a red cloth caparison laid over the back (not armadillo bands); steel brow plate",
+   "px": 900
+  }
+ },
+ {
+  "out": "docs/clips/r25-beasts/owlbear.png",
+  "fn": "big",
+  "spec": {
+   "url": "art/r25/r25-beasts/owlbear.svg",
+   "sizeU": 150,
+   "title": "Owlbear",
+   "sub": "polished: wrist cuffs are round feather scallops like the mantle (not a zigzag)",
+   "px": 900
+  }
+ },
+ {
+  "out": "docs/clips/r25-beasts/stag.png",
+  "fn": "big",
+  "spec": {
+   "url": "art/r25/r25-beasts/stag.svg",
+   "sizeU": 135,
+   "title": "Stag",
+   "sub": "polished: haunches, a pale rump patch round a short tail (no peg on a round end)",
+   "px": 900
+  }
+ },
+ {
+  "out": "docs/clips/r25-beasts/scarab.png",
+  "fn": "big",
+  "spec": {
+   "url": "art/r25/r25-beasts/scarab.svg",
+   "sizeU": 80,
+   "title": "Scarab",
+   "sub": "polished: the wing cases one rounded egg (no longer squarish)",
+   "px": 900
+  }
+ },
+ {
+  "out": "docs/clips/r25-beasts/centipede.png",
   "fn": "big",
   "spec": {
    "url": "art/r25/r25-beasts/centipede.svg",
    "sizeU": 120,
    "title": "Giant centipede",
-   "sub": "new: head, one repeatable middle piece, tail end",
+   "sub": "polished: broad rust head, big fangs, long antennae; tail end tapers, short legs held close",
    "px": 900
   }
  }
