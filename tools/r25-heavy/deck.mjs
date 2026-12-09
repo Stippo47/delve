@@ -23,6 +23,7 @@ cards.push({
   parts: [
     { id: 'before', title: 'Round 24 (before)', text: 'Round 24\'s axes, blunt weapons and polearms on the plain person, drawn by the game.', images: [clip('study/r24-axes.png'), clip('study/r24-blunt.png'), clip('study/r24-pole.png')] },
     { id: 'heroes', title: 'Beside the heroes', text: 'Each family beside the approved hero who holds that kind of thing.', images: ['cmp-blunt.png', 'cmp-axes.png', 'cmp-pole.png'].map(clip) },
+    { id: 'effects', title: 'Where effects go', text: 'No glow or flame is drawn on. Each weapon marks its edge or head (pink) for animated effects.', images: [clip('anchors.png')] },
     { id: 'arena', title: 'In a fight', text: 'Plain people holding a few of them in a room, at game size.', images: [clip('arena-1.png')] },
   ],
 });

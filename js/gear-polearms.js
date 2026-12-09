@@ -243,14 +243,14 @@ export function polearmModel(spec) {
   const back = LENS[s.family][0], out = [];
   // the shaft: ends inside the head's socket, or whittled to the point (a sharpened stick)
   let shaft;
-  if (H.point) { const v1 = H.tip, v0 = H.hv; shaft = tube([[0, back], [0, v0]], w, 1, 3).filter((p) => p[1] < v0 - 0.5).concat([[w * 0.8, v0 + 4], [w * 0.45, lerp(v0, v1, 0.6)], [0.4, v1 - 0.3], [-0.4, v1 - 0.3], [-w * 0.45, lerp(v0, v1, 0.6)], [-w * 0.8, v0 + 4]]); shaft = cw(shaft); }
+  if (H.point) { // the shaft itself, tapering evenly from H.hv to a blunt-tipped point at H.tip (one outline)
+    const v1 = H.tip, v0 = H.hv, n = 16; shaft = tube(Array.from({ length: n }, (_, i) => [0, lerp(back, v1 - 1.2, i / (n - 1))]), (t) => { const v = lerp(back, v1 - 1.2, t); return v < v0 ? w : lerp(w, 1.1, Math.pow((v - v0) / (v1 - 1.2 - v0), 0.85)); }, 1); }
   else shaft = tube([[0, back], [0, H.hv + 4]], w, 1, 3);
   let decor = grain(back + 6, (H.hv || 40) - 6, w * 0.7, shaftC, s.seed);
   if (s.shaft === 'green') decor += [back + 20, back + 52, 10].map((v) => `<ellipse cx="0.5" cy="${f(v)}" rx="1.2" ry="2" fill="${shade(shaftC, 0.5)}" opacity="0.7"/>`).join('');
-  if (H.point) decor += `<path d="M -6 ${f(H.hv + 2)} L 6 ${f(H.hv + 2)} L 6 ${f(H.tip + 2)} L -6 ${f(H.tip + 2)} Z" fill="#3A2A22" opacity="0.55"/>`; // the charred point
+  if (H.point) decor += `<path d="M -6 ${f(H.tip - 9)} L 6 ${f(H.tip - 11)} L 6 ${f(H.tip + 2)} L -6 ${f(H.tip + 2)} Z" fill="#3A2A22" opacity="0.5"/>`; // the fire-charred tip
   if (s.deco.includes('paint')) decor += [0, 10, 20].map((d) => `<rect x="-8" y="${f(H.hv - 40 + d)}" width="16" height="5.5" fill="#B8473A" opacity="0.92"/>`).join('');
-  out.push(L(shaft, shaftC, { shadow: 0, name: 'shaft', mass: H.branch ? 'shaft' : undefined, smooth: !H.point, corners: null, decor }));
-  if (H.point) out[0].smooth = false;
+  out.push(L(shaft, shaftC, { shadow: 0, name: 'shaft', mass: H.branch ? 'shaft' : undefined, corners: null, decor }));
   if (H.branch) out[0].mass = 'shaft';
   if (F.two && s.family !== 'scythe' && s.grade >= 3) out.push(L(ring(0, back - 1, w + 1.6, w + 1.6, 16), MATS[s.material].c, { wide: true, shadow: 1.2 })); // a butt cap
   if (s.family === 'scythe') for (const v of [back + 12]) out.push(L(rrect(0, v, 2 * w + 4, 6, 2.5), shade(shaftC, 0.75), { shadow: 1.2 }));

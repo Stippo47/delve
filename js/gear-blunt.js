@@ -161,9 +161,9 @@ function club(s) {
     if (g === 0) decor += knot(-3, 44, 2.4, 3.4, wood) + knot(4, 22, 1.8, 2.6, wood);
     // the grooves between the carved rings: flat darker bands, bowed as they wrap round the head
     if (g === 4) decor = grain(-18, 24, 3.5, wood, s.seed) + [41, 55, 69].map((v) => `<path d="M -22 ${f(v - 4)} Q 0 ${f(v + 1)} 22 ${f(v - 4)} L 22 ${f(v - 1)} Q 0 ${f(v + 4)} -22 ${f(v - 1)} Z" fill="${shade(wood, 0.6)}" opacity="0.55"/>`).join('');
-    if (g >= 3) decor += `<rect x="-12" y="14.6" width="24" height="7" fill="${shade(wood, 0.72)}" opacity="0.55"/>`; // the carved collar, a shade darker
+    if (g >= 3) decor += `<rect x="-12" y="14.6" width="24" height="7" fill="${shade(wood, 0.66)}" opacity="0.8"/>`; // the carved collar, a shade darker
     out.push(L(head, wood, { mass: 'wood', shadow: 0, decor, name: 'head' }));
-    if (g >= 3) out.push(L(ring(0, -22, 8.4, 7.6, 22), wood, { mass: 'wood', shadow: 0 })); // a pommel knob
+    if (g >= 3) out.push(L(ring(0, -22, 9.6, 8.6, 22), wood, { mass: 'wood', shadow: 0 })); // a pommel knob
     if (g === 4) out.push(L(ring(0, tip + 2.5, 5, 4.4, 16), wood, { mass: 'wood', shadow: 0 })); // the crown knob
   }
   let hb = bbox(head);
@@ -262,10 +262,12 @@ function flail(s) {
   const g = s.grade, m = s.material, haftC = HAFTS[s.haft], out = [];
   out.push(L(tube([[0, -34], [0, 12]], 5, 1, 3), haftC, { shadow: 0, name: 'haft', decor: grain(-30, 10, 3.4, haftC, s.seed) }));
   if (g === 0) { // the grain flail: a short swingle tied to the handle's end by a leather thong
-    out.push(L(tube([[0, 10], [0, 20]], 1.8, 1, 3), LEATHER, { shadow: 1, name: 'thong' }));
-    const sw = tube([[0, 20], [0, 62]], (t) => lerp(5.6, 6.6, t), 1, 4); out.push(L(sw, MATS.wood.c, { shadow: 2, name: 'head', decor: grain(22, 58, 4, MATS.wood.c, s.seed + 3) }));
+    // the swingle hangs from the thong at an angle, so the hinge shows: two pieces, not one long stick
+    const a = 28 * Math.PI / 180, end = [-Math.sin(a) * 40, 22 + Math.cos(a) * 40];
+    out.push(L(tube([[0, 10], [0, 16], [end[0] * 0.08, 22]], 1.8, 1, 5), LEATHER, { shadow: 1, name: 'thong' }));
+    const sw = tube([[end[0] * 0.08, 22], end], (t) => lerp(5.4, 6.6, t), 1, 4); out.push(L(sw, MATS.wood.c, { shadow: 2, name: 'head' }));
     out.push(L(rrect(0, 10, 11, 5, 2), LEATHER, { shadow: 1.2 }));
-    return { layers: out, grips: [0], reach: 66, anchor: { line: [[0, 24], [0, 62]], point: [0, 44] } };
+    return { layers: out, grips: [0], reach: 66, anchor: { line: [[end[0] * 0.1, 24], end], point: [end[0] * 0.55, (22 + end[1]) / 2] } };
   }
   out.push(L(rrect(0, 11.5, 12, 5.4, 2), matC(m), { wide: true, shadow: 1.4, name: 'cap' }));
   if (g === 4) { // twin flail: two chains, two balls, spread

@@ -34,6 +34,14 @@
      ]
     },
     {
+     "id": "effects",
+     "title": "Where effects go",
+     "text": "No glow or flame is drawn on. Each weapon marks its edge or head (pink) for animated effects.",
+     "images": [
+      "../../../docs/clips/r25-heavy/anchors.png"
+     ]
+    },
+    {
      "id": "arena",
      "title": "In a fight",
      "text": "Plain people holding a few of them in a room, at game size.",
