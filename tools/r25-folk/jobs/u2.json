@@ -1,0 +1,66 @@
+[
+ {
+  "out": "docs/clips/r25-folk/work/u2.png",
+  "fn": "side",
+  "spec": {
+   "title": "Undead batch 2",
+   "items": [
+    {
+     "url": "@rattler",
+     "label": "rattler",
+     "liked": true
+    },
+    {
+     "url": "@mummy",
+     "label": "mummy",
+     "liked": true
+    },
+    {
+     "url": "/art/r25/r25-folk/zombie.svg",
+     "sizeU": 88,
+     "label": "zombie"
+    },
+    {
+     "url": "/art/r25/r25-folk/zombie-bloated.svg",
+     "sizeU": 100,
+     "label": "zombie-bloated"
+    },
+    {
+     "url": "/art/r25/r25-folk/zombie-crawler.svg",
+     "sizeU": 88,
+     "label": "zombie-crawler"
+    },
+    {
+     "url": "/art/r25/r25-folk/ghoul.svg",
+     "sizeU": 88,
+     "label": "ghoul"
+    },
+    {
+     "url": "/art/r25/r25-folk/ghoul-forearm.svg",
+     "sizeU": 86.4,
+     "label": "ghoul-forearm"
+    },
+    {
+     "url": "/art/r25/r25-folk/mummy.svg",
+     "sizeU": 88,
+     "label": "mummy"
+    },
+    {
+     "url": "/art/r25/r25-folk/gravedigger.svg",
+     "sizeU": 88,
+     "label": "gravedigger"
+    },
+    {
+     "url": "/art/r25/r25-folk/plague-bearer.svg",
+     "sizeU": 88,
+     "label": "plague-bearer"
+    },
+    {
+     "url": "/art/r25/r25-folk/lich.svg",
+     "sizeU": 96,
+     "label": "lich"
+    }
+   ]
+  }
+ }
+]

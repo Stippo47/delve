@@ -1,0 +1,46 @@
+[
+ {
+  "out": "docs/clips/r25-folk/cult-hierophant.png",
+  "fn": "big",
+  "spec": {
+   "url": "/art/r25/r25-folk/cult-hierophant.svg",
+   "sizeU": 104,
+   "title": "cult-hierophant",
+   "sub": "round 25, lane r25-folk",
+   "px": 1000
+  }
+ },
+ {
+  "out": "docs/clips/r25-folk/deserter-knight.png",
+  "fn": "big",
+  "spec": {
+   "url": "/art/r25/r25-folk/deserter-knight.svg",
+   "sizeU": 92,
+   "title": "deserter-knight",
+   "sub": "round 25, lane r25-folk",
+   "px": 1000
+  }
+ },
+ {
+  "out": "docs/clips/r25-folk/lizardfolk.png",
+  "fn": "big",
+  "spec": {
+   "url": "/art/r25/r25-folk/lizardfolk.svg",
+   "sizeU": 92,
+   "title": "lizardfolk",
+   "sub": "round 25, lane r25-folk",
+   "px": 1000
+  }
+ },
+ {
+  "out": "docs/clips/r25-folk/death-knight.png",
+  "fn": "big",
+  "spec": {
+   "url": "/art/r25/r25-folk/death-knight.svg",
+   "sizeU": 100,
+   "title": "death-knight",
+   "sub": "round 25, lane r25-folk",
+   "px": 1000
+  }
+ }
+]

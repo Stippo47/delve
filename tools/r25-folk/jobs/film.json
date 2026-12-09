@@ -1,0 +1,40 @@
+[
+ {
+  "out": "docs/clips/r25-folk/moving-parts.mp4",
+  "fn": "film",
+  "frames": 48,
+  "spec": {
+   "title": "Parts the game can pose: tails, trains, strips and hands (each its own part)",
+   "items": [
+    {
+     "url": "/art/r25/r25-folk/lizardfolk.svg",
+     "sizeU": 92
+    },
+    {
+     "url": "/art/r25/r25-folk/bone-hound.svg",
+     "sizeU": 88
+    },
+    {
+     "url": "/art/r25/r25-folk/bone-rat.svg",
+     "sizeU": 48
+    },
+    {
+     "url": "/art/r25/r25-folk/zombie-crawler.svg",
+     "sizeU": 88
+    },
+    {
+     "url": "/art/r25/r25-folk/wraith.svg",
+     "sizeU": 88
+    },
+    {
+     "url": "/art/r25/r25-folk/banshee.svg",
+     "sizeU": 88
+    },
+    {
+     "url": "/art/r25/r25-folk/mummy.svg",
+     "sizeU": 88
+    }
+   ]
+  }
+ }
+]

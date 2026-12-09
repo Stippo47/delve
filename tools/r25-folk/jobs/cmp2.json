@@ -1,0 +1,114 @@
+[
+ {
+  "out": "docs/clips/r25-folk/work/cmp-death-knight.png",
+  "fn": "side",
+  "spec": {
+   "title": "death-knight: round 24 and round 25 beside the bar",
+   "items": [
+    {
+     "url": "@paladin",
+     "label": "paladin",
+     "liked": true
+    },
+    {
+     "url": "@rattler",
+     "label": "rattler",
+     "liked": true
+    },
+    {
+     "url": "@banditSpear",
+     "label": "banditSpear",
+     "liked": true
+    },
+    {
+     "url": "/art/r24/e24-undead/death-knight.svg",
+     "sizeU": 100,
+     "label": "death-knight (r24)"
+    },
+    {
+     "url": "/art/r25/r25-folk/death-knight.svg",
+     "sizeU": 100,
+     "label": "death-knight"
+    }
+   ]
+  }
+ },
+ {
+  "out": "docs/clips/r25-folk/work/cmp-lizardfolk.png",
+  "fn": "side",
+  "spec": {
+   "title": "lizardfolk: round 24 and round 25 beside the bar",
+   "items": [
+    {
+     "url": "@paladin",
+     "label": "paladin",
+     "liked": true
+    },
+    {
+     "url": "@banditSpear",
+     "label": "banditSpear",
+     "liked": true
+    },
+    {
+     "url": "@bandit",
+     "label": "bandit",
+     "liked": true
+    },
+    {
+     "url": "@lizardman",
+     "label": "game lizardman (the base)",
+     "liked": true
+    },
+    {
+     "url": "/art/r24/e24-folk/lizardfolk.svg",
+     "sizeU": 92,
+     "label": "lizardfolk (r24)"
+    },
+    {
+     "url": "/art/r25/r25-folk/lizardfolk.svg",
+     "sizeU": 92,
+     "label": "lizardfolk"
+    }
+   ]
+  }
+ },
+ {
+  "out": "docs/clips/r25-folk/work/cmp-goblin-pothelm.png",
+  "fn": "side",
+  "spec": {
+   "title": "goblin-pothelm: round 24 and round 25 beside the bar",
+   "items": [
+    {
+     "url": "@paladin",
+     "label": "paladin",
+     "liked": true
+    },
+    {
+     "url": "@banditSpear",
+     "label": "banditSpear",
+     "liked": true
+    },
+    {
+     "url": "@bandit",
+     "label": "bandit",
+     "liked": true
+    },
+    {
+     "url": "@goblin",
+     "label": "game goblin (the base)",
+     "liked": true
+    },
+    {
+     "url": "/art/r24/e24-folk/goblin-pothelm.svg",
+     "sizeU": 66,
+     "label": "goblin-pothelm (r24)"
+    },
+    {
+     "url": "/art/r25/r25-folk/goblin-pothelm.svg",
+     "sizeU": 66,
+     "label": "goblin-pothelm"
+    }
+   ]
+  }
+ }
+]

@@ -1,0 +1,36 @@
+[
+ {
+  "out": "docs/clips/r25-folk/work/cmpk-kobold.png",
+  "fn": "side",
+  "spec": {
+   "title": "kobold: round 24 and round 25 beside the bar",
+   "items": [
+    {
+     "url": "@paladin",
+     "label": "paladin",
+     "liked": true
+    },
+    {
+     "url": "@banditSpear",
+     "label": "banditSpear",
+     "liked": true
+    },
+    {
+     "url": "@bandit",
+     "label": "bandit",
+     "liked": true
+    },
+    {
+     "url": "/art/r24/e24-folk/kobold.svg",
+     "sizeU": 62,
+     "label": "kobold (r24)"
+    },
+    {
+     "url": "/art/r25/r25-folk/kobold.svg",
+     "sizeU": 62,
+     "label": "kobold"
+    }
+   ]
+  }
+ }
+]
