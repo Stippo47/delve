@@ -1,0 +1,147 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><base href="/"><title>r25-casters preview</title>
+<style>html,body{margin:0;height:100%;background:#2F2734;overflow:hidden}canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script type="module">
+// Round 25 art lane r25-casters: a preview-only page (no game file is changed by it). Every picture is drawn by the game's
+// own part renderer (js/parts.js getRig / paintRig, the ink outline it grows), never an SVG filter.
+//   window.board(spec)  -> PNG data URL: one caster item alone (large), held by the plain person (large), the approved
+//                          hero reference beside it (same scale), then game size in four facings on a light and a dark floor.
+//   window.side(spec)   -> PNG data URL: several figures side by side at one scale, each with its game size under it.
+//   window.film(spec)   -> PNG data URLs, one per frame: js/fx-touch.js's animated school effect on held items,
+//                          close up and at game size (tools/r25-casters/film.mjs makes the mp4).
+import { DEFS } from '/js/units.js';
+import { getRig, paintRig, loadArt } from '/js/parts.js';
+import { headR } from '/js/sprites.js';
+import { folkSvg, BASE } from '/js/folk.js';
+import * as GC from '/js/gear-casters.js';
+import * as FT from '/js/fx-touch.js';
+import { setFxInk } from '/js/util.js';
+const PXU = 414 / 494 * 0.8 * 2; // phone px per room unit (iPhone 11, the game's zoom)
+const HERO_U = 86.4;              // a hero's 220 box in room units
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const cv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+const blobs = new Map();
+const urlOf = (svg) => { let u = blobs.get(svg); if (!u) { u = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })); blobs.set(svg, u); } return u; };
+// an item: { url } a file or '@hero'; { svg } text; { caster: spec } the item alone; { held: spec, folk } the person holding it
+function res(it) {
+  if (it.url && it.url.startsWith('@')) { const k = it.url.slice(1), d = DEFS[k], b = d.variantOf ? { ...DEFS[d.variantOf], ...d } : d; return { ...it, url: b.art, sizeU: it.sizeU || b.vr * 220 / (b.headR || headR(k)) * (b.size || 1) }; }
+  if (it.caster) { const r = GC.casterSvgFit(it.caster); return { ...it, url: urlOf(r.svg), sizeU: HERO_U * r.k / r.scale }; }
+  if (it.held) return { ...it, url: urlOf(GC.dressFolk(it.folk || BASE, it.held)), sizeU: HERO_U };
+  if (it.svg) return { sizeU: HERO_U, ...it, url: urlOf(it.svg) };
+  return { sizeU: HERO_U, ...it };
+}
+async function ready(url, px, sizeU) {
+  await loadArt(url);
+  for (let i = 0; i < 200; i++) { const s = getRig(url, px, sizeU); const want = px * 248 / 220; if (s && s.ready && Math.abs(s.px - want) / want < 0.15) return s; await sleep(30); }
+  return getRig(url, px, sizeU);
+}
+function put(g, set, cx, cy, k, deg = 0) { g.save(); g.translate(cx, cy); g.rotate(deg * Math.PI / 180); g.transform(k, 0, 0, k, -100 * k, -100 * k); paintRig(g, set, {}, 'normal'); g.restore(); }
+const BG = '#EDE6D8', INK = '#2B2230', FLOOR = '#D9D0BF', DARK = '#3A3440';
+const text = (g, s, x, y, size = 17, w = 600, col = '#6b6070') => { g.fillStyle = col; g.font = `${w} ${size}px Segoe UI, system-ui, sans-serif`; g.fillText(s, x, y); };
+
+// spec: { title, sub, caster: spec, folk, ref: '@hero' | null, S }
+window.board = async (spec) => {
+  const S = spec.S || 760, hs = 520;
+  const alone = res({ caster: spec.caster }), held = res({ held: spec.caster, folk: spec.folk });
+  const refs = (spec.refs || (spec.ref ? [spec.ref] : [])).map((u) => res({ url: u }));
+  const gk = PXU * HERO_U / 220, gcell = Math.ceil(220 * gk * 1.1);
+  const W = 30 + S + 24 + hs * (1 + refs.length) + 16 * refs.length + 30, head = 76, H = head + Math.max(S, hs + 34 + (gcell * 2 + 8) + 30) + 40;
+  const c = cv(W, H), g = c.getContext('2d'); g.fillStyle = BG; g.fillRect(0, 0, W, H);
+  text(g, spec.title || '', 30, 42, 30, 700, INK); text(g, spec.sub || '', 30, 66, 17);
+  // alone: fitted, large
+  g.fillStyle = '#E2D9C8'; g.fillRect(30, head, S, S);
+  const ab = await ready(alone.url, S * 220 / 248, alone.sizeU); put(g, ab, 30 + S / 2, head + S / 2, S / 248);
+  // held, and the references, at one scale
+  const hx = 30 + S + 24;
+  const cols = [held, ...refs];
+  for (let i = 0; i < cols.length; i++) {
+    const it = cols[i], x = hx + i * (hs + 16);
+    g.fillStyle = i ? '#D6CDBB' : '#DCD3C1'; g.fillRect(x, head, hs, hs);
+    const k = hs / 248 * (it.sizeU / HERO_U);
+    const sb = await ready(it.url, 220 * k, it.sizeU); put(g, sb, x + hs / 2, head + hs / 2, k);
+    text(g, i ? 'approved: ' + (spec.refNames ? spec.refNames[i - 1] : it.url.replace(/^.*\//, '').replace('.svg', '')) : 'held by the plain person', x + 10, head + hs + 22, 15, 600, i ? '#7A6A50' : INK);
+    // game size
+    const sg = await ready(it.url, 220 * gk * it.sizeU / HERO_U, it.sizeU), gy = head + hs + 34;
+    for (let row = 0; row < 2; row++) { const yy = gy + row * (gcell + 8); g.fillStyle = row ? DARK : FLOOR; g.fillRect(x, yy, hs, gcell); [0, -90, 180, 90].forEach((deg, j) => put(g, sg, x + hs / 8 + j * hs / 4, yy + gcell / 2, gk * it.sizeU / HERO_U, deg)); }
+  }
+  text(g, 'game size below the held figures: iPhone 11 pixels, four facings. Every picture drawn by the game renderer (its outline).', 30, H - 14, 14);
+  return c.toDataURL('image/png');
+};
+// spec: { title, big, items: [{ url | caster | held | svg, label, liked }] }
+window.side = async (spec) => {
+  const items = spec.items.map(res), big = spec.big || 3, pad = 24;
+  const cells = items.map((it) => Math.ceil(PXU * big * it.sizeU * 1.1));
+  const gcells = items.map((it) => Math.ceil(PXU * it.sizeU * 1.15));
+  const cmax = Math.max(...cells), gmax = Math.max(...gcells);
+  const colW = items.map((it, i) => Math.max(cells[i], gcells[i] * 2 + 4, 120));
+  const W = pad * 2 + colW.reduce((a, b) => a + b + 16, 0), head = 50, H = head + cmax + 34 + gmax * 2 + 20;
+  const c = cv(W, H), g = c.getContext('2d'); g.fillStyle = BG; g.fillRect(0, 0, W, H);
+  text(g, spec.title || '', pad, 32, 22, 700, INK);
+  let x = pad;
+  for (let i = 0; i < items.length; i++) {
+    const it = items[i], bk = PXU * big * it.sizeU / 220, gk = PXU * it.sizeU / 220;
+    const sb = await ready(it.url, 220 * bk, it.sizeU), sg = await ready(it.url, 220 * gk, it.sizeU);
+    if (it.liked) { g.fillStyle = 'rgba(43,34,48,0.07)'; g.fillRect(x - 6, head - 4, colW[i] + 12, H - head); }
+    put(g, sb, x + colW[i] / 2, head + cmax / 2, bk);
+    g.fillStyle = INK; g.font = '700 15px Segoe UI, system-ui, sans-serif'; const tw = g.measureText(it.label || '').width; g.fillText(it.label || '', x + colW[i] / 2 - tw / 2, head + cmax + 20);
+    for (let row = 0; row < 2; row++) { const yy = head + cmax + 30 + row * gmax; g.fillStyle = row ? DARK : FLOOR; g.fillRect(x, yy, colW[i], gmax); [0, 180].forEach((deg, j) => put(g, sg, x + colW[i] / 2 + (j ? 1 : -1) * gcells[i] / 2, yy + gmax / 2, gk, deg)); }
+    x += colW[i] + 16;
+  }
+  return c.toDataURL('image/png');
+};
+
+// ---------------------------------------------------------------- films of the animated school effects (js/fx-touch.js)
+// A figure in room units: unit at (x, y), facing f (radians, 0 = +x as the game), sizeU; its 220-box point p -> room units.
+function boxToRoom(p, x, y, face, sizeU) { const k = sizeU / 220, a = face - Math.PI / 2, dx = (p[0] - 100) * k, dy = (p[1] - 100) * k; return [x + dx * Math.cos(a) - dy * Math.sin(a), y + dx * Math.sin(a) + dy * Math.cos(a)]; }
+function drawFig(g, set, x, y, face, sizeU, scale) { g.save(); g.translate(x * scale, y * scale); g.rotate(face - Math.PI / 2); const k = scale * sizeU / 220; g.transform(k, 0, 0, k, -100 * k, -100 * k); paintRig(g, set, {}, 'normal'); g.restore(); }
+// the figures a film shows: { kind: 'caster', spec } | { kind: 'sword'|'axe', spec } (another lane's generator, our fallback anchor)
+const GEAR = {};
+async function gearOf(kind) { if (!GEAR[kind]) GEAR[kind] = await import(`/js/gear-${kind === 'sword' ? 'swords' : kind === 'axe' ? 'axes' : 'casters'}.js`); return GEAR[kind]; }
+async function figure(f) {
+  if (f.kind === 'caster') { const svg = GC.dressFolk(f.folk || BASE, f.spec); return { svg, anchor: GC.heldAnchor(f.folk || BASE, f.spec) }; }
+  const M = await gearOf(f.kind);
+  const svg = M.dressFolk ? M.dressFolk(f.folk || BASE, f.spec) : null;
+  const anchor = FT.anchorFor(M, f.spec, svg, f.folk || BASE);
+  return { svg, anchor };
+}
+window.FT = FT;
+// spec: { school, figs: [fig, fig], frames, fps, seed }
+// layout: a close-up of each figure (4x game scale) over a strip at game size (1:1 phone px, x2 shown beside)
+window.filmSetup = async (spec) => {
+  const figs = [];
+  for (const f of spec.figs) { const r = await figure(f); const url = urlOf(r.svg); figs.push({ ...f, url, anchor: r.anchor }); }
+  const CU = spec.close || 4.2; // close-up: px per room unit
+  for (const f of figs) { f.big = await ready(f.url, 220 * CU * HERO_U / 220, HERO_U); f.game = await ready(f.url, 220 * PXU * HERO_U / 220, HERO_U); }
+  window._film = { spec, figs, CU };
+  return figs.map((f) => f.anchor);
+};
+window.filmFrame = (i) => {
+  const { spec, figs, CU } = window._film, fps = spec.fps || 30, T = i / fps + (spec.t0 || 0);
+  const panel = Math.round(HERO_U * CU * 1.25), gameH = 120, W = panel * figs.length + 16 * (figs.length + 1), H = 54 + panel + 12 + gameH + 12;
+  const c = cv(W, H), g = c.getContext('2d'); g.fillStyle = BG; g.fillRect(0, 0, W, H);
+  text(g, spec.title || '', 16, 34, 24, 700, INK);
+  figs.forEach((f, j) => {
+    const x0 = 16 + j * (panel + 16), y0 = 54;
+    g.fillStyle = spec.dark ? DARK : FLOOR; g.fillRect(x0, y0, panel, panel);
+    // close-up: the figure facing down the screen (face = +y), drawn at CU px per room unit
+    const ux = (x0 + panel / 2) / CU, uy = (y0 + panel / 2 - panel * 0.08) / CU, face = Math.PI / 2;
+    drawFig(g, f.big, ux, uy, face, HERO_U, CU);
+    FT.drawTouch(g, { school: spec.school, anchor: f.anchor, x: ux, y: uy, face, sizeU: HERO_U, scale: CU, T, seed: j * 7 + 3 });
+    text(g, f.label || '', x0 + 10, y0 + panel - 12, 15, 700, spec.dark ? '#E8E0EE' : INK);
+    // game size: four facings at phone pixels, on the floor and the dark floor
+    const gy = y0 + panel + 12;
+    for (let row = 0; row < 2; row++) {
+      const yy = gy + row * (gameH / 2), bx = x0;
+      g.fillStyle = row ? DARK : FLOOR; g.fillRect(bx, yy, panel, gameH / 2);
+      [Math.PI / 2, 0, -Math.PI / 2, Math.PI].forEach((fc, q) => {
+        const cx = (bx + panel * (0.125 + q * 0.25)) / PXU, cy = (yy + gameH / 4) / PXU;
+        drawFig(g, f.game, cx, cy, fc, HERO_U, PXU);
+        FT.drawTouch(g, { school: spec.school, anchor: f.anchor, x: cx, y: cy, face: fc, sizeU: HERO_U, scale: PXU, T: T + q * 0.37, seed: j * 7 + q + 11 });
+      });
+    }
+  });
+  return c.toDataURL('image/png');
+};
+window.pageReady = true;
+</script></body></html>
