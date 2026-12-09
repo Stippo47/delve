@@ -54,8 +54,8 @@ A dot on a tab means that slot holds something; "kept" means it is kept when rol
 - Speed: a figure is built once per outfit (a blob URL per SVG), its big and game-size raster sets made once and
   kept for the last ten outfits; older outfits' canvases are let go (parts.js keeps every art it loads, so without
   this a phone's canvas memory would fill after a few dozen rolls). Picking a chip redraws only the panel's tab.
-  Writing an outfit's SVG takes about 3 ms; tap to drawn (both sizes rastered) about MEDIAN ms on this PC's
-  headless Edge (see Checks), so a few hundred ms on an iPhone 11. The old figure stays up while the new one is made.
+  Writing an outfit's SVG takes about 3 ms (6 at most); tap to drawn (both sizes rastered) 141 ms median, 222
+  at most, on this PC's headless Edge (see Checks), so expect a few hundred ms on an iPhone 11. The old figure stays up while the new one is made.
 
 ## Module changes (minimal, noted in the code)
 
@@ -99,15 +99,21 @@ A dot on a tab means that slot holds something; "kept" means it is kept when rol
 ## Checks
 
 - `node --check` on every js file: clean.
-- `node tools/dress25/check.mjs 400` (no browser): every option of every field of every slot on seven people, every
-  later field after each kind pick, every person option, and 400 random rolls with kept slots: 18164 outfits,
-  0 failures, every share code reads back to the same outfit, no id used twice in any figure.
+- `node tools/dress25/check.mjs 3000` (no browser): every option of every field of every slot on seven people, every
+  later field after each kind pick, every build in every tunic under every garment grade (with back, hands, hat and
+  charms), every person option, and 3000 random rolls with kept slots: 22444 outfits, 0 failures, every SVG well
+  formed, every share code reads back to the same outfit, no id used twice in any figure.
 - `node tools/dress25/shots.mjs exercise` (headless Edge, 390x844 dpr 3): every tab, every chip of every row tapped
   (and every row each kind opens): 1161 taps, 0 console errors, 10 outfits kept in memory at the end.
-- `node tools/dress25/shots.mjs rolls 300`: ROLLS.
-- Pictures (docs/clips/dress25/, git-ignored): outfit-1..8 (eight outfits at phone size, dpr 3), using-the-dresser.mp4
-  (a film of using it).
-- `node tools/preview-check.mjs`, `node tools/battles.mjs`: BATTLES (no game code changed).
+- `node tools/dress25/shots.mjs rolls 300` (headless Edge, the attack pose playing): 300 random rolls, a different set
+  of slots kept on each, every one drawn before the next: 0 console errors, 10 outfits in memory at the end, JS heap
+  127 MB. (The first run found 12 outfits that never drew: the gear-body bug and the wrist-charm splice above.)
+- Pictures (docs/clips/dress25/, git-ignored): outfit-1..8 (eight outfits at phone size, dpr 3: `node
+  tools/dress25/shots.mjs outfits`, from tools/dress25/outfits.json), using-the-dresser.mp4 (33 s, the person, a
+  hat, plate, a cape, a sword, a shield and its emblem, two schools, the attack, then four rolls with the sword kept:
+  `node tools/dress25/shots.mjs film`).
+- `node tools/preview-check.mjs`: clean. `node tools/battles.mjs`: 538 battles, 0 problems (8 ran out of time, as on
+  main). No game code changed: js/gear-casters.js and js/gear-body.js are not loaded by the game yet.
 
 ## Deck
 
