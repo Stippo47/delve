@@ -1,0 +1,2 @@
+export default [{ out: 'docs/clips/r25-blades/study/tip.png', fn: 'big', job: { title: 'tip check', px: 760, make: `(M) => M.swords.heldSvg(M.folk.folkSvg({}), {}, { family: 'long' })`, alone: `(M) => M.swords.swordAloneSvg({ family: 'long' })`, anchor: `(M) => M.swords.fxAnchor({ family: 'long' })` } },
+{ out: 'docs/clips/r25-blades/study/katana.png', fn: 'side', job: { big: 2.4, cols: 5, items: ['crude', 'plain', 'fine', 'master', 'legend'].map((g) => ({ make: `(M) => M.swords.heldSvg(M.folk.folkSvg({}), {}, { family: 'katana', grade: '${g}' })`, label: g })) } }];
