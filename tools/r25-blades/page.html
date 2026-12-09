@@ -42,7 +42,7 @@ function put(g, set, cx, cy, k, deg = 0) { g.save(); g.translate(cx, cy); g.rota
 const BG = '#EDE6D8', INK = '#2B2230';
 const text = (g, s, x, y, size = 16, col = INK, w = 700) => { g.fillStyle = col; g.font = `${w} ${size}px Segoe UI, system-ui, sans-serif`; g.fillText(s, x, y); };
 window.big = async (job) => {
-  const it = await res(job), S = job.px || 900;
+  const it = await res(job), S = Math.min(job.px || 620, 620); // (getRig rasters at most 640 px a 248 box: bigger would be an upscale)
   const al = job.alone ? await res({ make: job.alone, sizeU: it.sizeU }) : null;
   const bk = S / 248, gk = PXU * it.sizeU / 220, gcell = Math.max(60, Math.ceil(220 * gk * 1.15));
   const big = await ready(it.url, 220 * bk, it.sizeU), game = await ready(it.url, 220 * gk, it.sizeU);

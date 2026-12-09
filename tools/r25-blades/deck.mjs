@@ -37,9 +37,9 @@ const cards = [];
 cards.push({ id: 'r25-blades-report', kind: 'report', rarity: 'rare', title: 'Swords and daggers, redone',
   text: '16 kinds of sword and 17 of dagger, rebuilt the way the approved heroes build theirs. In a room at game size.',
   why: 'Every picture is drawn by the game itself. No line shine, no glows or flames in the art: effects hook onto a line along the blade. Grip, angle and size copy the hero holding the same kind.',
-  images: [IMG('arena-swords.png'), IMG('arena-daggers.png')] });
+  images: [IMG('arena-swords-room.png'), IMG('arena-daggers-room.png')] });
 cards.push({ id: 'r25-blades-beside', kind: 'report', rarity: 'uncommon', title: 'Beside the heroes',
-  text: 'The plain person holding the new arming sword, greatsword, cutlass, dagger, fangs and long daggers, next to the heroes.',
+  text: 'The plain person with the new arming sword, greatsword, cutlass, dagger, fangs, long daggers, by the heroes.',
   why: 'These are the bases every other piece is built from, matched against the Paladin, Old Guard, Pirate, Bandit, Twinfang and Shade first.',
   images: [IMG('study/first3-a.png'), IMG('study/dfam-ref.png')] });
 for (const b of BOARDS) {

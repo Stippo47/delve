@@ -43,7 +43,7 @@ export const BOARDS = [
   { id: 'dg-pairs', title: 'Daggers in both hands', text: 'Fangs held like the Twinfang\'s, long daggers crossed like the Shade\'s, and others in pairs.',
     items: [D('pair-fang', 'Fangs', { family: 'fang', pair: true }), D('pair-fang-legend', 'Fangs, legendary', { family: 'fang', grade: 'legend', pair: true }), D('pair-long', 'Long daggers', { family: 'long', pair: true }), D('pair-long-fine', 'Long daggers, fine', { family: 'long', grade: 'fine', pair: true }),
       D('pair-karambit', 'Karambits', { family: 'karambit', pair: true }), D('pair-kunai', 'Kunai', { family: 'kunai', pair: true }), D('pair-sickle', 'Sickles', { family: 'sickle', pair: true })] },
-  { id: 'dg-material', title: 'Daggers: materials and wear', text: 'A dagger in eight materials, then worn and broken.',
+  { id: 'dg-material', title: 'Daggers: materials, wear', text: 'A dagger in eight materials, then worn and broken.',
     items: [...['iron', 'bronze', 'silver', 'gold', 'dark', 'bone', 'obsidian', 'crystal'].map((m) => D('mat-' + m, m[0].toUpperCase() + m.slice(1) + (m === 'dark' ? ' (blackened steel)' : ''), { family: 'dagger', material: m })),
       ...['chipped', 'rusted', 'cracked', 'broken'].map((c) => D('cond-' + c, { chipped: 'Chipped', rusted: 'Rusted', cracked: 'Cracked', broken: 'Broken' }[c], { family: 'dagger', condition: c }))] },
   { id: 'dg-decor', title: 'Daggers: decoration', text: 'Etched, gold inlay, a gem in the guard, a wrapped grip.',

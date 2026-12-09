@@ -1,0 +1,1123 @@
+{
+ "title": "Art: swords and daggers (redo)",
+ "topic": "art",
+ "stack": "r25-art",
+ "order": 25,
+ "cards": [
+  {
+   "id": "r25-blades-report",
+   "kind": "report",
+   "rarity": "rare",
+   "title": "Swords and daggers, redone",
+   "text": "16 kinds of sword and 17 of dagger, rebuilt the way the approved heroes build theirs. In a room at game size.",
+   "why": "Every picture is drawn by the game itself. No line shine, no glows or flames in the art: effects hook onto a line along the blade. Grip, angle and size copy the hero holding the same kind.",
+   "images": [
+    "../../../docs/clips/r25-blades/arena-swords-room.png",
+    "../../../docs/clips/r25-blades/arena-daggers-room.png"
+   ]
+  },
+  {
+   "id": "r25-blades-beside",
+   "kind": "report",
+   "rarity": "uncommon",
+   "title": "Beside the heroes",
+   "text": "The plain person with the new arming sword, greatsword, cutlass, dagger, fangs, long daggers, by the heroes.",
+   "why": "These are the bases every other piece is built from, matched against the Paladin, Old Guard, Pirate, Bandit, Twinfang and Shade first.",
+   "images": [
+    "../../../docs/clips/r25-blades/study/first3-a.png",
+    "../../../docs/clips/r25-blades/study/dfam-ref.png"
+   ]
+  },
+  {
+   "id": "r25-blades-sw-shape",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Swords: the kinds",
+   "text": "Sixteen kinds, each held the way the hero with that kind holds it.",
+   "why": "Each kind takes its grip, angle and size from the hero with that kind: Paladin, Old Guard, Samurai, Dame, Gladiator, Pirate. Kinds with no hero use the Paladin's hold, turned further in when the blade is longer.",
+   "pick": [
+    "fam-arming",
+    "fam-long",
+    "fam-great",
+    "fam-rapier",
+    "fam-katana",
+    "fam-cutlass",
+    "fam-practice"
+   ],
+   "items": [
+    {
+     "id": "fam-arming",
+     "label": "Arming sword",
+     "image": "../../../docs/clips/r25-blades/sw-shape-fam-arming.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-shape-fam-arming.png"
+    },
+    {
+     "id": "fam-long",
+     "label": "Longsword",
+     "image": "../../../docs/clips/r25-blades/sw-shape-fam-long.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-shape-fam-long.png"
+    },
+    {
+     "id": "fam-broad",
+     "label": "Broadsword",
+     "image": "../../../docs/clips/r25-blades/sw-shape-fam-broad.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-shape-fam-broad.png"
+    },
+    {
+     "id": "fam-short",
+     "label": "Short sword",
+     "image": "../../../docs/clips/r25-blades/sw-shape-fam-short.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-shape-fam-short.png"
+    },
+    {
+     "id": "fam-leaf",
+     "label": "Leaf blade",
+     "image": "../../../docs/clips/r25-blades/sw-shape-fam-leaf.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-shape-fam-leaf.png"
+    },
+    {
+     "id": "fam-falchion",
+     "label": "Falchion",
+     "image": "../../../docs/clips/r25-blades/sw-shape-fam-falchion.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-shape-fam-falchion.png"
+    },
+    {
+     "id": "fam-cutlass",
+     "label": "Cutlass",
+     "image": "../../../docs/clips/r25-blades/sw-shape-fam-cutlass.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-shape-fam-cutlass.png"
+    },
+    {
+     "id": "fam-sabre",
+     "label": "Sabre",
+     "image": "../../../docs/clips/r25-blades/sw-shape-fam-sabre.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-shape-fam-sabre.png"
+    },
+    {
+     "id": "fam-scimitar",
+     "label": "Scimitar",
+     "image": "../../../docs/clips/r25-blades/sw-shape-fam-scimitar.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-shape-fam-scimitar.png"
+    },
+    {
+     "id": "fam-katana",
+     "label": "Katana",
+     "image": "../../../docs/clips/r25-blades/sw-shape-fam-katana.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-shape-fam-katana.png"
+    },
+    {
+     "id": "fam-rapier",
+     "label": "Rapier",
+     "image": "../../../docs/clips/r25-blades/sw-shape-fam-rapier.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-shape-fam-rapier.png"
+    },
+    {
+     "id": "fam-khopesh",
+     "label": "Khopesh",
+     "image": "../../../docs/clips/r25-blades/sw-shape-fam-khopesh.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-shape-fam-khopesh.png"
+    },
+    {
+     "id": "fam-great",
+     "label": "Greatsword",
+     "image": "../../../docs/clips/r25-blades/sw-shape-fam-great.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-shape-fam-great.png"
+    },
+    {
+     "id": "fam-claymore",
+     "label": "Claymore",
+     "image": "../../../docs/clips/r25-blades/sw-shape-fam-claymore.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-shape-fam-claymore.png"
+    },
+    {
+     "id": "fam-flamberge",
+     "label": "Flamberge",
+     "image": "../../../docs/clips/r25-blades/sw-shape-fam-flamberge.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-shape-fam-flamberge.png"
+    },
+    {
+     "id": "fam-practice",
+     "label": "Wooden practice sword",
+     "image": "../../../docs/clips/r25-blades/sw-shape-fam-practice.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-shape-fam-practice.png"
+    }
+   ]
+  },
+  {
+   "id": "r25-blades-sw-grade",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Swords: grades",
+   "text": "Crude to legendary on four kinds. Each step changes the guard, pommel or blade shape.",
+   "why": "A grade changes a shape seen from above: crude is a lumpy lashed bar, fine adds ball ends and a groove, masterwork curves the guard and narrows the blade root, legendary is one moulded winged guard with a gem.",
+   "pick": [
+    "grade-arming-fine",
+    "grade-arming-master",
+    "grade-great-legend",
+    "grade-rapier-master"
+   ],
+   "items": [
+    {
+     "id": "grade-arming-crude",
+     "label": "Arming sword, crude",
+     "image": "../../../docs/clips/r25-blades/sw-grade-grade-arming-crude.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-grade-grade-arming-crude.png"
+    },
+    {
+     "id": "grade-arming-plain",
+     "label": "Arming sword, plain",
+     "image": "../../../docs/clips/r25-blades/sw-grade-grade-arming-plain.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-grade-grade-arming-plain.png"
+    },
+    {
+     "id": "grade-arming-fine",
+     "label": "Arming sword, fine",
+     "image": "../../../docs/clips/r25-blades/sw-grade-grade-arming-fine.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-grade-grade-arming-fine.png"
+    },
+    {
+     "id": "grade-arming-master",
+     "label": "Arming sword, masterwork",
+     "image": "../../../docs/clips/r25-blades/sw-grade-grade-arming-master.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-grade-grade-arming-master.png"
+    },
+    {
+     "id": "grade-arming-legend",
+     "label": "Arming sword, legendary",
+     "image": "../../../docs/clips/r25-blades/sw-grade-grade-arming-legend.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-grade-grade-arming-legend.png"
+    },
+    {
+     "id": "grade-great-crude",
+     "label": "Greatsword, crude",
+     "image": "../../../docs/clips/r25-blades/sw-grade-grade-great-crude.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-grade-grade-great-crude.png"
+    },
+    {
+     "id": "grade-great-plain",
+     "label": "Greatsword, plain",
+     "image": "../../../docs/clips/r25-blades/sw-grade-grade-great-plain.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-grade-grade-great-plain.png"
+    },
+    {
+     "id": "grade-great-fine",
+     "label": "Greatsword, fine",
+     "image": "../../../docs/clips/r25-blades/sw-grade-grade-great-fine.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-grade-grade-great-fine.png"
+    },
+    {
+     "id": "grade-great-master",
+     "label": "Greatsword, masterwork",
+     "image": "../../../docs/clips/r25-blades/sw-grade-grade-great-master.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-grade-grade-great-master.png"
+    },
+    {
+     "id": "grade-great-legend",
+     "label": "Greatsword, legendary",
+     "image": "../../../docs/clips/r25-blades/sw-grade-grade-great-legend.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-grade-grade-great-legend.png"
+    },
+    {
+     "id": "grade-rapier-crude",
+     "label": "Rapier, crude",
+     "image": "../../../docs/clips/r25-blades/sw-grade-grade-rapier-crude.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-grade-grade-rapier-crude.png"
+    },
+    {
+     "id": "grade-rapier-plain",
+     "label": "Rapier, plain",
+     "image": "../../../docs/clips/r25-blades/sw-grade-grade-rapier-plain.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-grade-grade-rapier-plain.png"
+    },
+    {
+     "id": "grade-rapier-fine",
+     "label": "Rapier, fine",
+     "image": "../../../docs/clips/r25-blades/sw-grade-grade-rapier-fine.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-grade-grade-rapier-fine.png"
+    },
+    {
+     "id": "grade-rapier-master",
+     "label": "Rapier, masterwork",
+     "image": "../../../docs/clips/r25-blades/sw-grade-grade-rapier-master.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-grade-grade-rapier-master.png"
+    },
+    {
+     "id": "grade-rapier-legend",
+     "label": "Rapier, legendary",
+     "image": "../../../docs/clips/r25-blades/sw-grade-grade-rapier-legend.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-grade-grade-rapier-legend.png"
+    },
+    {
+     "id": "grade-katana-crude",
+     "label": "Katana, crude",
+     "image": "../../../docs/clips/r25-blades/sw-grade-grade-katana-crude.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-grade-grade-katana-crude.png"
+    },
+    {
+     "id": "grade-katana-plain",
+     "label": "Katana, plain",
+     "image": "../../../docs/clips/r25-blades/sw-grade-grade-katana-plain.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-grade-grade-katana-plain.png"
+    },
+    {
+     "id": "grade-katana-fine",
+     "label": "Katana, fine",
+     "image": "../../../docs/clips/r25-blades/sw-grade-grade-katana-fine.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-grade-grade-katana-fine.png"
+    },
+    {
+     "id": "grade-katana-master",
+     "label": "Katana, masterwork",
+     "image": "../../../docs/clips/r25-blades/sw-grade-grade-katana-master.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-grade-grade-katana-master.png"
+    },
+    {
+     "id": "grade-katana-legend",
+     "label": "Katana, legendary",
+     "image": "../../../docs/clips/r25-blades/sw-grade-grade-katana-legend.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-grade-grade-katana-legend.png"
+    }
+   ]
+  },
+  {
+   "id": "r25-blades-sw-material",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Swords: materials",
+   "text": "One arming sword in nine materials. Only polished metal gets the thin middle line the heroes have.",
+   "why": "Shaded like the heroes: soft light-to-dark fill, the far facet darker. Bone, iron and wood stay matte. Obsidian is knapped along its edges.",
+   "pick": [
+    "mat-steel",
+    "mat-bronze",
+    "mat-obsidian",
+    "mat-crystal"
+   ],
+   "items": [
+    {
+     "id": "mat-steel",
+     "label": "Steel",
+     "image": "../../../docs/clips/r25-blades/sw-material-mat-steel.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-material-mat-steel.png"
+    },
+    {
+     "id": "mat-iron",
+     "label": "Iron",
+     "image": "../../../docs/clips/r25-blades/sw-material-mat-iron.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-material-mat-iron.png"
+    },
+    {
+     "id": "mat-bronze",
+     "label": "Bronze",
+     "image": "../../../docs/clips/r25-blades/sw-material-mat-bronze.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-material-mat-bronze.png"
+    },
+    {
+     "id": "mat-silver",
+     "label": "Silver",
+     "image": "../../../docs/clips/r25-blades/sw-material-mat-silver.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-material-mat-silver.png"
+    },
+    {
+     "id": "mat-gold",
+     "label": "Gold",
+     "image": "../../../docs/clips/r25-blades/sw-material-mat-gold.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-material-mat-gold.png"
+    },
+    {
+     "id": "mat-dark",
+     "label": "Dark (blackened steel)",
+     "image": "../../../docs/clips/r25-blades/sw-material-mat-dark.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-material-mat-dark.png"
+    },
+    {
+     "id": "mat-bone",
+     "label": "Bone",
+     "image": "../../../docs/clips/r25-blades/sw-material-mat-bone.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-material-mat-bone.png"
+    },
+    {
+     "id": "mat-obsidian",
+     "label": "Obsidian",
+     "image": "../../../docs/clips/r25-blades/sw-material-mat-obsidian.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-material-mat-obsidian.png"
+    },
+    {
+     "id": "mat-crystal",
+     "label": "Crystal",
+     "image": "../../../docs/clips/r25-blades/sw-material-mat-crystal.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-material-mat-crystal.png"
+    }
+   ]
+  },
+  {
+   "id": "r25-blades-sw-condition",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Swords: wear and damage",
+   "text": "A longsword chipped, notched, rusted, cracked, broken and down to its hilt.",
+   "why": "Damage is shape first: bites, notches and the snapped end change the outline. Rust eats in from the edges. The crack is one dark line, bending where it crosses the ridge.",
+   "pick": [
+    "cond-chipped",
+    "cond-rusted",
+    "cond-broken"
+   ],
+   "items": [
+    {
+     "id": "cond-chipped",
+     "label": "Chipped",
+     "image": "../../../docs/clips/r25-blades/sw-condition-cond-chipped.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-condition-cond-chipped.png"
+    },
+    {
+     "id": "cond-notched",
+     "label": "Battle-notched",
+     "image": "../../../docs/clips/r25-blades/sw-condition-cond-notched.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-condition-cond-notched.png"
+    },
+    {
+     "id": "cond-rusted",
+     "label": "Rusted",
+     "image": "../../../docs/clips/r25-blades/sw-condition-cond-rusted.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-condition-cond-rusted.png"
+    },
+    {
+     "id": "cond-cracked",
+     "label": "Cracked",
+     "image": "../../../docs/clips/r25-blades/sw-condition-cond-cracked.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-condition-cond-cracked.png"
+    },
+    {
+     "id": "cond-broken",
+     "label": "Broken",
+     "image": "../../../docs/clips/r25-blades/sw-condition-cond-broken.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-condition-cond-broken.png"
+    },
+    {
+     "id": "cond-hilt",
+     "label": "Hilt only",
+     "image": "../../../docs/clips/r25-blades/sw-condition-cond-hilt.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-condition-cond-hilt.png"
+    }
+   ]
+  },
+  {
+   "id": "r25-blades-sw-engraved",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Swords: etched and inlaid",
+   "text": "Seven patterns, etched dark into a longsword, then the same in gold inlay. Painted flat on the blade.",
+   "why": "Painted flat onto the blade before the facet shading, so it darkens on the dark side like paint, not a raised sticker. Fewer, bolder marks so it reads at game size.",
+   "pick": [
+    "etch-runes",
+    "etch-stars",
+    "inlay-flames",
+    "inlay-vine"
+   ],
+   "items": [
+    {
+     "id": "etch-vine",
+     "label": "Etched: Vine",
+     "image": "../../../docs/clips/r25-blades/sw-engraved-etch-vine.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-engraved-etch-vine.png"
+    },
+    {
+     "id": "etch-waves",
+     "label": "Etched: Waves",
+     "image": "../../../docs/clips/r25-blades/sw-engraved-etch-waves.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-engraved-etch-waves.png"
+    },
+    {
+     "id": "etch-chevron",
+     "label": "Etched: Chevrons",
+     "image": "../../../docs/clips/r25-blades/sw-engraved-etch-chevron.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-engraved-etch-chevron.png"
+    },
+    {
+     "id": "etch-stars",
+     "label": "Etched: Moon and stars",
+     "image": "../../../docs/clips/r25-blades/sw-engraved-etch-stars.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-engraved-etch-stars.png"
+    },
+    {
+     "id": "etch-flames",
+     "label": "Etched: Flames",
+     "image": "../../../docs/clips/r25-blades/sw-engraved-etch-flames.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-engraved-etch-flames.png"
+    },
+    {
+     "id": "etch-knot",
+     "label": "Etched: Knotwork",
+     "image": "../../../docs/clips/r25-blades/sw-engraved-etch-knot.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-engraved-etch-knot.png"
+    },
+    {
+     "id": "etch-runes",
+     "label": "Etched: Runes",
+     "image": "../../../docs/clips/r25-blades/sw-engraved-etch-runes.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-engraved-etch-runes.png"
+    },
+    {
+     "id": "inlay-vine",
+     "label": "Gold inlay: Vine",
+     "image": "../../../docs/clips/r25-blades/sw-engraved-inlay-vine.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-engraved-inlay-vine.png"
+    },
+    {
+     "id": "inlay-waves",
+     "label": "Gold inlay: Waves",
+     "image": "../../../docs/clips/r25-blades/sw-engraved-inlay-waves.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-engraved-inlay-waves.png"
+    },
+    {
+     "id": "inlay-chevron",
+     "label": "Gold inlay: Chevrons",
+     "image": "../../../docs/clips/r25-blades/sw-engraved-inlay-chevron.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-engraved-inlay-chevron.png"
+    },
+    {
+     "id": "inlay-stars",
+     "label": "Gold inlay: Moon and stars",
+     "image": "../../../docs/clips/r25-blades/sw-engraved-inlay-stars.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-engraved-inlay-stars.png"
+    },
+    {
+     "id": "inlay-flames",
+     "label": "Gold inlay: Flames",
+     "image": "../../../docs/clips/r25-blades/sw-engraved-inlay-flames.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-engraved-inlay-flames.png"
+    },
+    {
+     "id": "inlay-knot",
+     "label": "Gold inlay: Knotwork",
+     "image": "../../../docs/clips/r25-blades/sw-engraved-inlay-knot.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-engraved-inlay-knot.png"
+    },
+    {
+     "id": "inlay-runes",
+     "label": "Gold inlay: Runes",
+     "image": "../../../docs/clips/r25-blades/sw-engraved-inlay-runes.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-engraved-inlay-runes.png"
+    }
+   ]
+  },
+  {
+   "id": "r25-blades-sw-named",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Swords: named mixes",
+   "text": "Picks mixed together, as the unit creator would.",
+   "why": "The fire sword has flames inlaid in gold; the burning is the casters lane's moving effect on the anchor line, not part of the picture.",
+   "pick": [
+    "mix-fire",
+    "mix-knight",
+    "mix-broken-great",
+    "mix-hamon"
+   ],
+   "items": [
+    {
+     "id": "mix-fire",
+     "label": "Fire sword",
+     "image": "../../../docs/clips/r25-blades/sw-named-mix-fire.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-named-mix-fire.png",
+     "text": "The fire itself is the casters lane's moving effect, running along the marked line."
+    },
+    {
+     "id": "mix-knight",
+     "label": "Knight's sword",
+     "image": "../../../docs/clips/r25-blades/sw-named-mix-knight.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-named-mix-knight.png"
+    },
+    {
+     "id": "mix-rusty",
+     "label": "Rusty crude blade",
+     "image": "../../../docs/clips/r25-blades/sw-named-mix-rusty.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-named-mix-rusty.png"
+    },
+    {
+     "id": "mix-broken-great",
+     "label": "Broken greatsword",
+     "image": "../../../docs/clips/r25-blades/sw-named-mix-broken-great.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-named-mix-broken-great.png"
+    },
+    {
+     "id": "mix-moon",
+     "label": "Moon blade",
+     "image": "../../../docs/clips/r25-blades/sw-named-mix-moon.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-named-mix-moon.png"
+    },
+    {
+     "id": "mix-obsidian",
+     "label": "Obsidian edge",
+     "image": "../../../docs/clips/r25-blades/sw-named-mix-obsidian.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-named-mix-obsidian.png"
+    },
+    {
+     "id": "mix-crystal",
+     "label": "Crystal rapier",
+     "image": "../../../docs/clips/r25-blades/sw-named-mix-crystal.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-named-mix-crystal.png"
+    },
+    {
+     "id": "mix-temple",
+     "label": "Temple khopesh",
+     "image": "../../../docs/clips/r25-blades/sw-named-mix-temple.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-named-mix-temple.png"
+    },
+    {
+     "id": "mix-hamon",
+     "label": "Old katana",
+     "image": "../../../docs/clips/r25-blades/sw-named-mix-hamon.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-named-mix-hamon.png"
+    },
+    {
+     "id": "mix-rune",
+     "label": "Rune claymore",
+     "image": "../../../docs/clips/r25-blades/sw-named-mix-rune.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-named-mix-rune.png"
+    },
+    {
+     "id": "mix-pirate",
+     "label": "Captain's cutlass",
+     "image": "../../../docs/clips/r25-blades/sw-named-mix-pirate.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-named-mix-pirate.png"
+    },
+    {
+     "id": "mix-practice",
+     "label": "Battered practice sword",
+     "image": "../../../docs/clips/r25-blades/sw-named-mix-practice.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-named-mix-practice.png"
+    }
+   ]
+  },
+  {
+   "id": "r25-blades-sw-bodies",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Swords on every build",
+   "text": "The same sword on the seven builds; the hold moves with the shoulders.",
+   "why": "The hold moves with each build's shoulders. A belly or long beard puts a one-hand blade over the body so it stays seen.",
+   "pick": [
+    "body-brute",
+    "body-feminine"
+   ],
+   "items": [
+    {
+     "id": "body-skinny",
+     "label": "Skinny",
+     "image": "../../../docs/clips/r25-blades/sw-bodies-body-skinny.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-bodies-body-skinny.png"
+    },
+    {
+     "id": "body-fat",
+     "label": "Fat",
+     "image": "../../../docs/clips/r25-blades/sw-bodies-body-fat.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-bodies-body-fat.png"
+    },
+    {
+     "id": "body-brute",
+     "label": "Brutish",
+     "image": "../../../docs/clips/r25-blades/sw-bodies-body-brute.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-bodies-body-brute.png"
+    },
+    {
+     "id": "body-feminine",
+     "label": "Feminine",
+     "image": "../../../docs/clips/r25-blades/sw-bodies-body-feminine.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-bodies-body-feminine.png"
+    },
+    {
+     "id": "body-old",
+     "label": "Old",
+     "image": "../../../docs/clips/r25-blades/sw-bodies-body-old.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-bodies-body-old.png"
+    },
+    {
+     "id": "body-young",
+     "label": "Young",
+     "image": "../../../docs/clips/r25-blades/sw-bodies-body-young.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-bodies-body-young.png"
+    }
+   ]
+  },
+  {
+   "id": "r25-blades-dg-shape",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Daggers: the kinds",
+   "text": "Seventeen kinds. The dagger is held like the Bandit's knife.",
+   "why": "Held like the Bandit's knife. The fang and long dagger are the Twinfang's and Shade's blades.",
+   "pick": [
+    "fam-dagger",
+    "fam-fang",
+    "fam-kris",
+    "fam-cleaver",
+    "fam-karambit",
+    "fam-tanto"
+   ],
+   "items": [
+    {
+     "id": "fam-dagger",
+     "label": "Dagger",
+     "image": "../../../docs/clips/r25-blades/dg-shape-fam-dagger.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-shape-fam-dagger.png"
+    },
+    {
+     "id": "fam-fang",
+     "label": "Fang",
+     "image": "../../../docs/clips/r25-blades/dg-shape-fam-fang.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-shape-fam-fang.png"
+    },
+    {
+     "id": "fam-long",
+     "label": "Long dagger",
+     "image": "../../../docs/clips/r25-blades/dg-shape-fam-long.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-shape-fam-long.png"
+    },
+    {
+     "id": "fam-stiletto",
+     "label": "Stiletto",
+     "image": "../../../docs/clips/r25-blades/dg-shape-fam-stiletto.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-shape-fam-stiletto.png"
+    },
+    {
+     "id": "fam-parry",
+     "label": "Parrying dagger",
+     "image": "../../../docs/clips/r25-blades/dg-shape-fam-parry.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-shape-fam-parry.png"
+    },
+    {
+     "id": "fam-dirk",
+     "label": "Dirk",
+     "image": "../../../docs/clips/r25-blades/dg-shape-fam-dirk.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-shape-fam-dirk.png"
+    },
+    {
+     "id": "fam-kris",
+     "label": "Kris",
+     "image": "../../../docs/clips/r25-blades/dg-shape-fam-kris.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-shape-fam-kris.png"
+    },
+    {
+     "id": "fam-hunting",
+     "label": "Hunting knife",
+     "image": "../../../docs/clips/r25-blades/dg-shape-fam-hunting.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-shape-fam-hunting.png"
+    },
+    {
+     "id": "fam-kitchen",
+     "label": "Kitchen knife",
+     "image": "../../../docs/clips/r25-blades/dg-shape-fam-kitchen.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-shape-fam-kitchen.png"
+    },
+    {
+     "id": "fam-cleaver",
+     "label": "Cleaver",
+     "image": "../../../docs/clips/r25-blades/dg-shape-fam-cleaver.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-shape-fam-cleaver.png"
+    },
+    {
+     "id": "fam-seax",
+     "label": "Seax",
+     "image": "../../../docs/clips/r25-blades/dg-shape-fam-seax.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-shape-fam-seax.png"
+    },
+    {
+     "id": "fam-tanto",
+     "label": "Tanto",
+     "image": "../../../docs/clips/r25-blades/dg-shape-fam-tanto.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-shape-fam-tanto.png"
+    },
+    {
+     "id": "fam-kunai",
+     "label": "Kunai",
+     "image": "../../../docs/clips/r25-blades/dg-shape-fam-kunai.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-shape-fam-kunai.png"
+    },
+    {
+     "id": "fam-karambit",
+     "label": "Karambit",
+     "image": "../../../docs/clips/r25-blades/dg-shape-fam-karambit.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-shape-fam-karambit.png"
+    },
+    {
+     "id": "fam-sickle",
+     "label": "Sickle",
+     "image": "../../../docs/clips/r25-blades/dg-shape-fam-sickle.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-shape-fam-sickle.png"
+    },
+    {
+     "id": "fam-bone",
+     "label": "Bone knife",
+     "image": "../../../docs/clips/r25-blades/dg-shape-fam-bone.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-shape-fam-bone.png"
+    },
+    {
+     "id": "fam-flint",
+     "label": "Flint knife",
+     "image": "../../../docs/clips/r25-blades/dg-shape-fam-flint.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-shape-fam-flint.png"
+    }
+   ]
+  },
+  {
+   "id": "r25-blades-dg-grade",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Daggers: grades",
+   "text": "Crude to legendary on three kinds.",
+   "why": "Same steps as the swords: the guard grows, curls and finally wings out; crude blades are lumpy iron.",
+   "pick": [
+    "grade-dagger-fine",
+    "grade-dagger-legend",
+    "grade-hunting-master"
+   ],
+   "items": [
+    {
+     "id": "grade-dagger-crude",
+     "label": "Dagger, crude",
+     "image": "../../../docs/clips/r25-blades/dg-grade-grade-dagger-crude.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-grade-grade-dagger-crude.png"
+    },
+    {
+     "id": "grade-dagger-plain",
+     "label": "Dagger, plain",
+     "image": "../../../docs/clips/r25-blades/dg-grade-grade-dagger-plain.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-grade-grade-dagger-plain.png"
+    },
+    {
+     "id": "grade-dagger-fine",
+     "label": "Dagger, fine",
+     "image": "../../../docs/clips/r25-blades/dg-grade-grade-dagger-fine.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-grade-grade-dagger-fine.png"
+    },
+    {
+     "id": "grade-dagger-master",
+     "label": "Dagger, masterwork",
+     "image": "../../../docs/clips/r25-blades/dg-grade-grade-dagger-master.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-grade-grade-dagger-master.png"
+    },
+    {
+     "id": "grade-dagger-legend",
+     "label": "Dagger, legendary",
+     "image": "../../../docs/clips/r25-blades/dg-grade-grade-dagger-legend.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-grade-grade-dagger-legend.png"
+    },
+    {
+     "id": "grade-stiletto-crude",
+     "label": "Stiletto, crude",
+     "image": "../../../docs/clips/r25-blades/dg-grade-grade-stiletto-crude.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-grade-grade-stiletto-crude.png"
+    },
+    {
+     "id": "grade-stiletto-plain",
+     "label": "Stiletto, plain",
+     "image": "../../../docs/clips/r25-blades/dg-grade-grade-stiletto-plain.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-grade-grade-stiletto-plain.png"
+    },
+    {
+     "id": "grade-stiletto-fine",
+     "label": "Stiletto, fine",
+     "image": "../../../docs/clips/r25-blades/dg-grade-grade-stiletto-fine.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-grade-grade-stiletto-fine.png"
+    },
+    {
+     "id": "grade-stiletto-master",
+     "label": "Stiletto, masterwork",
+     "image": "../../../docs/clips/r25-blades/dg-grade-grade-stiletto-master.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-grade-grade-stiletto-master.png"
+    },
+    {
+     "id": "grade-stiletto-legend",
+     "label": "Stiletto, legendary",
+     "image": "../../../docs/clips/r25-blades/dg-grade-grade-stiletto-legend.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-grade-grade-stiletto-legend.png"
+    },
+    {
+     "id": "grade-hunting-crude",
+     "label": "Hunting knife, crude",
+     "image": "../../../docs/clips/r25-blades/dg-grade-grade-hunting-crude.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-grade-grade-hunting-crude.png"
+    },
+    {
+     "id": "grade-hunting-plain",
+     "label": "Hunting knife, plain",
+     "image": "../../../docs/clips/r25-blades/dg-grade-grade-hunting-plain.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-grade-grade-hunting-plain.png"
+    },
+    {
+     "id": "grade-hunting-fine",
+     "label": "Hunting knife, fine",
+     "image": "../../../docs/clips/r25-blades/dg-grade-grade-hunting-fine.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-grade-grade-hunting-fine.png"
+    },
+    {
+     "id": "grade-hunting-master",
+     "label": "Hunting knife, masterwork",
+     "image": "../../../docs/clips/r25-blades/dg-grade-grade-hunting-master.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-grade-grade-hunting-master.png"
+    },
+    {
+     "id": "grade-hunting-legend",
+     "label": "Hunting knife, legendary",
+     "image": "../../../docs/clips/r25-blades/dg-grade-grade-hunting-legend.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-grade-grade-hunting-legend.png"
+    }
+   ]
+  },
+  {
+   "id": "r25-blades-dg-pairs",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Daggers in both hands",
+   "text": "Fangs held like the Twinfang's, long daggers crossed like the Shade's, and others in pairs.",
+   "why": "Pairs follow the Twinfang (a fang down each side) and the Shade (crossed in front). The left hand is the exact mirror of the right.",
+   "pick": [
+    "pair-fang",
+    "pair-long"
+   ],
+   "items": [
+    {
+     "id": "pair-fang",
+     "label": "Fangs",
+     "image": "../../../docs/clips/r25-blades/dg-pairs-pair-fang.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-pairs-pair-fang.png"
+    },
+    {
+     "id": "pair-fang-legend",
+     "label": "Fangs, legendary",
+     "image": "../../../docs/clips/r25-blades/dg-pairs-pair-fang-legend.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-pairs-pair-fang-legend.png"
+    },
+    {
+     "id": "pair-long",
+     "label": "Long daggers",
+     "image": "../../../docs/clips/r25-blades/dg-pairs-pair-long.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-pairs-pair-long.png"
+    },
+    {
+     "id": "pair-long-fine",
+     "label": "Long daggers, fine",
+     "image": "../../../docs/clips/r25-blades/dg-pairs-pair-long-fine.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-pairs-pair-long-fine.png"
+    },
+    {
+     "id": "pair-karambit",
+     "label": "Karambits",
+     "image": "../../../docs/clips/r25-blades/dg-pairs-pair-karambit.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-pairs-pair-karambit.png"
+    },
+    {
+     "id": "pair-kunai",
+     "label": "Kunai",
+     "image": "../../../docs/clips/r25-blades/dg-pairs-pair-kunai.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-pairs-pair-kunai.png"
+    },
+    {
+     "id": "pair-sickle",
+     "label": "Sickles",
+     "image": "../../../docs/clips/r25-blades/dg-pairs-pair-sickle.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-pairs-pair-sickle.png"
+    }
+   ]
+  },
+  {
+   "id": "r25-blades-dg-material",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Daggers: materials, wear",
+   "text": "A dagger in eight materials, then worn and broken.",
+   "why": "The same materials and wear as the swords, on the Bandit's dagger.",
+   "pick": [
+    "mat-bone",
+    "mat-obsidian",
+    "cond-broken"
+   ],
+   "items": [
+    {
+     "id": "mat-iron",
+     "label": "Iron",
+     "image": "../../../docs/clips/r25-blades/dg-material-mat-iron.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-material-mat-iron.png"
+    },
+    {
+     "id": "mat-bronze",
+     "label": "Bronze",
+     "image": "../../../docs/clips/r25-blades/dg-material-mat-bronze.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-material-mat-bronze.png"
+    },
+    {
+     "id": "mat-silver",
+     "label": "Silver",
+     "image": "../../../docs/clips/r25-blades/dg-material-mat-silver.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-material-mat-silver.png"
+    },
+    {
+     "id": "mat-gold",
+     "label": "Gold",
+     "image": "../../../docs/clips/r25-blades/dg-material-mat-gold.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-material-mat-gold.png"
+    },
+    {
+     "id": "mat-dark",
+     "label": "Dark (blackened steel)",
+     "image": "../../../docs/clips/r25-blades/dg-material-mat-dark.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-material-mat-dark.png"
+    },
+    {
+     "id": "mat-bone",
+     "label": "Bone",
+     "image": "../../../docs/clips/r25-blades/dg-material-mat-bone.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-material-mat-bone.png"
+    },
+    {
+     "id": "mat-obsidian",
+     "label": "Obsidian",
+     "image": "../../../docs/clips/r25-blades/dg-material-mat-obsidian.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-material-mat-obsidian.png"
+    },
+    {
+     "id": "mat-crystal",
+     "label": "Crystal",
+     "image": "../../../docs/clips/r25-blades/dg-material-mat-crystal.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-material-mat-crystal.png"
+    },
+    {
+     "id": "cond-chipped",
+     "label": "Chipped",
+     "image": "../../../docs/clips/r25-blades/dg-material-cond-chipped.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-material-cond-chipped.png"
+    },
+    {
+     "id": "cond-rusted",
+     "label": "Rusted",
+     "image": "../../../docs/clips/r25-blades/dg-material-cond-rusted.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-material-cond-rusted.png"
+    },
+    {
+     "id": "cond-cracked",
+     "label": "Cracked",
+     "image": "../../../docs/clips/r25-blades/dg-material-cond-cracked.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-material-cond-cracked.png"
+    },
+    {
+     "id": "cond-broken",
+     "label": "Broken",
+     "image": "../../../docs/clips/r25-blades/dg-material-cond-broken.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-material-cond-broken.png"
+    }
+   ]
+  },
+  {
+   "id": "r25-blades-dg-decor",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Daggers: decoration",
+   "text": "Etched, gold inlay, a gem in the guard, a wrapped grip.",
+   "why": "Gem, etching and inlay as on the swords; a wrapped grip is a pale band pattern on the grip.",
+   "pick": [
+    "dec-gem",
+    "dec-kris"
+   ],
+   "items": [
+    {
+     "id": "dec-etch",
+     "label": "Etched vine",
+     "image": "../../../docs/clips/r25-blades/dg-decor-dec-etch.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-decor-dec-etch.png"
+    },
+    {
+     "id": "dec-inlay",
+     "label": "Gold inlay knotwork",
+     "image": "../../../docs/clips/r25-blades/dg-decor-dec-inlay.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-decor-dec-inlay.png"
+    },
+    {
+     "id": "dec-gem",
+     "label": "Gem in the guard",
+     "image": "../../../docs/clips/r25-blades/dg-decor-dec-gem.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-decor-dec-gem.png"
+    },
+    {
+     "id": "dec-wrap",
+     "label": "Wrapped grip",
+     "image": "../../../docs/clips/r25-blades/dg-decor-dec-wrap.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-decor-dec-wrap.png"
+    },
+    {
+     "id": "dec-kris",
+     "label": "Gold kris",
+     "image": "../../../docs/clips/r25-blades/dg-decor-dec-kris.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-decor-dec-kris.png"
+    },
+    {
+     "id": "dec-ritual",
+     "label": "Ritual dagger",
+     "image": "../../../docs/clips/r25-blades/dg-decor-dec-ritual.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/dg-decor-dec-ritual.png"
+    }
+   ]
+  },
+  {
+   "id": "r25-blades-fx",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Where effects attach",
+   "text": "Pink: the line (guard to tip) and the point (a gem, or the tip) each blade gives the moving effects.",
+   "why": "A fire sword is this line with the casters lane's fire running along it. Pairs give one line per hand. Tick any that sit wrong.",
+   "pick": [
+    "fx-long",
+    "fx-fangs"
+   ],
+   "items": [
+    {
+     "id": "fx-long",
+     "label": "Longsword",
+     "image": "../../../docs/clips/r25-blades/fx-anchor-fx-long.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/fx-anchor-fx-long.png"
+    },
+    {
+     "id": "fx-great",
+     "label": "Greatsword",
+     "image": "../../../docs/clips/r25-blades/fx-anchor-fx-great.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/fx-anchor-fx-great.png"
+    },
+    {
+     "id": "fx-katana",
+     "label": "Katana",
+     "image": "../../../docs/clips/r25-blades/fx-anchor-fx-katana.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/fx-anchor-fx-katana.png"
+    },
+    {
+     "id": "fx-cutlass",
+     "label": "Cutlass",
+     "image": "../../../docs/clips/r25-blades/fx-anchor-fx-cutlass.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/fx-anchor-fx-cutlass.png"
+    },
+    {
+     "id": "fx-rapier",
+     "label": "Rapier",
+     "image": "../../../docs/clips/r25-blades/fx-anchor-fx-rapier.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/fx-anchor-fx-rapier.png"
+    },
+    {
+     "id": "fx-dagger",
+     "label": "Dagger",
+     "image": "../../../docs/clips/r25-blades/fx-anchor-fx-dagger.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/fx-anchor-fx-dagger.png"
+    },
+    {
+     "id": "fx-fangs",
+     "label": "Fangs (a pair)",
+     "image": "../../../docs/clips/r25-blades/fx-anchor-fx-fangs.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/fx-anchor-fx-fangs.png"
+    },
+    {
+     "id": "fx-long-pair",
+     "label": "Long daggers (a pair)",
+     "image": "../../../docs/clips/r25-blades/fx-anchor-fx-long-pair.png",
+     "thumb": "../../../docs/clips/r25-blades/thumbs/fx-anchor-fx-long-pair.png"
+    }
+   ]
+  }
+ ]
+}

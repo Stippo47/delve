@@ -429,7 +429,7 @@ function bladeSpec(S, F, rnd) {
   return B;
 }
 function bladePaint(K, S, F, G, rnd) {
-  const g = GRADES[S.grade].g, M = MATERIALS[S.material], ta = 0.06, tb = Math.min(G.cut - 0.04, 0.78);
+  const g = GRADES[S.grade].g, M = MATERIALS[S.material], ta = (g === 3 && !F.wave && F.prof[0][1] > 7) ? 0.15 : 0.06, tb = Math.min(G.cut - 0.04, 0.8); // (paint starts past a masterwork's narrow root)
   let paint = '', over = '', top = '';
   const dk = shade(M.bot, 0.55, 1.05);
   // wood grain: two long darker lines (flat, low)
