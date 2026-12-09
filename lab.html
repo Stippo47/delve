@@ -9,6 +9,7 @@
   html, body { margin: 0; height: 100%; background: #2F2734; overflow: hidden; font: 700 12px system-ui, sans-serif; color: #EDE6D8; }
   canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
   #info { position: fixed; left: 6px; top: 4px; pointer-events: none; opacity: 0.8; }
+  #zoo { position: fixed; right: 8px; top: 4px; z-index: 2; color: #EDE6D8; opacity: 0.8; } /* (round 25, lane zoo25: a link to the Zoo) */
 </style>
 </head>
 <body>
@@ -16,6 +17,7 @@
      lab.html?m=grid | fx | fight | perf  (&anim=swing|thrust|draw|cast|throw|ability to force one) -->
 <canvas id="c"></canvas>
 <div id="info"></div>
+<a id="zoo" href="zoo.html">zoo</a> <!-- (round 25, lane zoo25: every round 25 foe and prop, zoo.html) -->
 <script type="module" src="js/lab.js"></script>
 </body>
 </html>
