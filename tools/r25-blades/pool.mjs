@@ -29,7 +29,7 @@ export const BOARDS = [
       S('mix-obsidian', 'Obsidian edge', { family: 'broad', grade: 'fine', material: 'obsidian', hilt: 'bone', gem: 'amethyst', decor: ['gem'] }),
       S('mix-crystal', 'Crystal rapier', { family: 'rapier', grade: 'master', material: 'crystal', hilt: 'silver' }),
       S('mix-temple', 'Temple khopesh', { family: 'khopesh', grade: 'master', decor: ['inlay'], engrave: 'waves' }),
-      S('mix-hamon', 'Old katana', { family: 'katana', grade: 'master', condition: 'notched' }),
+      S('mix-hamon', 'Chipped master katana', { family: 'katana', grade: 'master', condition: 'chipped' }),
       S('mix-rune', 'Rune claymore', { family: 'claymore', grade: 'legend', material: 'dark', decor: ['engraved'], engrave: 'runes', gem: 'emerald' }),
       S('mix-pirate', 'Captain\'s cutlass', { family: 'cutlass', grade: 'legend', decor: ['gem'], gem: 'emerald' }),
       S('mix-practice', 'Battered practice sword', { family: 'practice', grade: 'crude', condition: 'chipped' }),

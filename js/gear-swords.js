@@ -155,7 +155,8 @@ export function bladeGeom(B) {
     let tx = q[0] - r0[0], ty = q[1] - r0[1]; const d = Math.hypot(tx, ty) || 1; tx /= d; ty /= d;
     let wl = lerpKeys(kl, t), wr = lerpKeys(kr, t);
     if (B.tip === 'round') { const u0 = 0.86; if (t > u0) { const k = Math.sqrt(Math.max(0, 1 - ((t - u0) / (1 - u0)) ** 2)); wl *= k; wr *= k; } }
-    for (const [tn, side, depth, width] of m.notches || []) { const dd = Math.abs(t - tn) * len; if (dd < width / 2) { const k = depth * Math.sqrt(1 - (2 * dd / width) ** 2); if (side < 0) wl = Math.max(wl * 0.25, wl - k); else wr = Math.max(wr * 0.25, wr - k); } }
+    // (a notch takes never more than half the edge's width: a thin blade notched deeper turns to a chain)
+    for (const [tn, side, depth, width] of m.notches || []) { const dd = Math.abs(t - tn) * len; if (dd < width / 2) { const k = Math.min(depth, 0.5 * (side < 0 ? wl : wr)) * Math.sqrt(1 - (2 * dd / width) ** 2); if (side < 0) wl -= k; else wr -= k; } }
     if (m.wobble) { wl += m.wobble(t, -1); wr += m.wobble(t, 1); }
     if (m.knap && t < 0.97) { const per = m.knap, u = (s % per) / per, dip = 1.3 * (1 - Math.sin(Math.PI * u)); wl = Math.max(1, wl - dip * Math.min(1, wl / 4)); const u2 = ((s + per / 2) % per) / per; wr = Math.max(1, wr - 1.3 * (1 - Math.sin(Math.PI * u2)) * Math.min(1, wr / 4)); }
     if (m.saw) { const [a, b, per, dep, side] = m.saw; if (t > a && t < b) { const u = (s % per) / per, k = dep * u; if (side > 0) wr += k - dep * 0.5; else wl += k - dep * 0.5; } }
