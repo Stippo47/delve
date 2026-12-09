@@ -60,13 +60,13 @@
    "rarity": "rare",
    "title": "Bears",
    "text": "Pick the bears that are right now.",
-   "why": "Bear: bigger, wider head with the muzzle moulded in, claws out of the toes. Cave bear: soft mane, no spikes. War bear: barding cut to the body. Owlbear: mantle, owl head, talons, cuffs, tail fan.",
+   "why": "Bear: bigger, wider head with the muzzle moulded in, three white claws out of the toes. Cave bear: soft mane, no spikes. War bear: barding cut to the body. Owlbear: mantle, owl head, talons, cuffs, tail fan.",
    "items": [
     {
      "id": "bear",
      "label": "Bear",
      "image": "../../../docs/clips/r25-beasts/bear.png",
-     "text": "Wider head, moulded muzzle, claws on the toes."
+     "text": "Wider head, moulded muzzle, three white claws."
     },
     {
      "id": "cave-bear",
@@ -100,13 +100,13 @@
    "rarity": "rare",
    "title": "Hunters and grazers",
    "text": "Pick the ones that are right now.",
-   "why": "Stag: antlers grow from the skull, ears out to the sides, a short tail. Thornback: thorns over the whole back, today's tusks under the snout disc. Tusker: a broad bristle saddle, today's tusks grown big.",
+   "why": "Stag: antlers grow from round bases on the skull, inside the head; ears out to the sides; a short tail. Thornback: thorns over the whole back, today's tusks under the snout disc. Tusker: a broad bristle saddle, today's tusks grown big.",
    "items": [
     {
      "id": "stag",
      "label": "Stag",
      "image": "../../../docs/clips/r25-beasts/stag.png",
-     "text": "Antlers on the head, new ears and tail."
+     "text": "Antlers grow from the skull; ears; short tail."
     },
     {
      "id": "thornback",
@@ -133,7 +133,7 @@
    "rarity": "rare",
    "title": "Rats and toad",
    "text": "Pick the ones that are right now. The films show the moving parts.",
-   "why": "Rats: the tail is four parts laid straight back, for the springy tail the game draws now; pink nose leather on the tip. Toad: webbed hands and feet, flat markings, no eye shine; an open-mouth version whose tongue is its own part.",
+   "why": "Rats: the tail is four parts laid straight back, for the springy tail the game draws now; pink nose leather on the tip. Toad: webbed hands and feet, a pale throat round the front, eye domes with lids (no shine), a few big flat warts; an open-mouth version whose tongue is its own part.",
    "items": [
     {
      "id": "giant-rat",
@@ -151,7 +151,7 @@
      "id": "toad",
      "label": "Giant toad",
      "image": "../../../docs/clips/r25-beasts/toad.png",
-     "text": "Webbed, flat markings."
+     "text": "Webbed, pale throat, eye domes, big warts."
     },
     {
      "id": "toad-open",

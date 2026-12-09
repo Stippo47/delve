@@ -24,7 +24,7 @@ def webfoot(n, w, L, dent=2.2):
     return blob(pts, 0.9)
 
 
-TOAD = dict(skin="#866A3E", lip="#E2D0A0", dark="#5E4630", gland="#9A7C50", eye="#A89058", mouth="#6E3440", tongue="#D27884")
+TOAD = dict(skin="#8E7242", lip="#E6D4A4", dark="#4E3A26", gland="#9A7C50", eye="#C4AA6A", mouth="#6E3440", tongue="#D27884")
 TBODY = sym([(100, 44), (78, 46), (60, 58), (50, 80), (48, 104), (50, 126), (55, 144), (68, 160), (84, 167), (100, 169)])
 
 
@@ -33,9 +33,9 @@ def toad(name="toad", open_=False):
     skin = c["skin"]
     S = Sprite(("GIANT TOAD, MOUTH OPEN (round 25)" if open_ else "GIANT TOAD (round 25 redo)") + ": a squat toad from above, "
                "one fused round body and head: fat thighs at the hips, webbed hind feet tucked forward along the sides, "
-               "webbed hands at the front corners (no arms; the toes are only indents in the web), two eye bumps at the "
-               "front corners (no eyes drawn, no shine), the markings painted flat on the skin (no stacked layers), a "
-               "wide pale lip. " + ("The mouth hangs open: the lower jaw out in front, the dark mouth inside it, and the "
+               "webbed hands at the front corners (no arms; the toes are only indents in the web), two eye domes on top of the "
+               "head with a darker lid line (no shine), a darker saddle and a few big warts painted flat, a pale "
+               "throat wrapping the front. " + ("The mouth hangs open: the lower jaw out in front, the dark mouth inside it, and the "
                "tongue (#front-tongue) its own part lying in it, long enough to slide straight out (pose dy, forward, up "
                "to about 95 units) while its back end stays under the head. " if open_ else "") +
                "Parts: #leg-l / #leg-r (hind legs), #arm-l / #arm-r (hands), " + ("#jaw (the lower jaw), #front-tongue "
@@ -57,18 +57,21 @@ def toad(name="toad", open_=False):
         tl = blob([(100, 56), (106, 64), (107, 150), (112, 168), (110, 178), (100, 182), (90, 178), (88, 168), (93, 150), (94, 64)], 0.8)
         S.shape(tl, c["tongue"], shadow=0)
     S.group("body")
-    mott = "".join(f'<path d="{ell(0, 0, rx, ry)}" transform="translate({x} {y}) rotate({a})" fill="{c["dark"]}" opacity="0.24"/>'
-                   for x, y, rx, ry, a in ((84, 68, 10, 8, 20), (120, 66, 9, 7, -15), (68, 102, 6, 8, 10), (132, 102, 6, 8, -10), (100, 100, 7, 6, 0)))
-    warts = "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{light(skin, 1.22)}" opacity="0.7"/>'
-                    for x, y, r in ((86, 50 + 40, 3.2), (116, 86, 2.8), (70, 72, 3), (132, 76, 3.2), (100, 126, 2.6), (82, 118, 2.4), (120, 120, 2.6), (60, 120, 2.4), (140, 124, 2.4)))
-    glands = "".join(f'<path d="{ell(0, 0, 6.5, 14)}" transform="translate({100 + sd * 25} 104) rotate({sd * 12})" fill="{c["gland"]}" opacity="0.8"/>' for sd in (-1, 1))
-    lipy = 152 if not open_ else 146
-    lip = f'<path d="M 40 {lipy - 6} C 70 {lipy + 14} 130 {lipy + 14} 160 {lipy - 6} L 160 190 L 40 190 Z" fill="{c["lip"]}"/>'
-    mline = "" if open_ else strokes("M 64 160 C 82 168 118 168 136 160", c["dark"], 2.4, 0.4)
+    # value: a darker saddle over the back, a pale throat that wraps round the whole front edge (paint, flat)
+    saddle = f'<path d="{ell(100, 84, 38, 44)}" fill="{c["dark"]}" opacity="0.32"/>'
+    warts = "".join(f'<path d="{circ(x, y, r)}" fill="{light(skin, 1.3)}" opacity="0.75"/>'
+                    for x, y, r in ((82, 66, 5), (119, 70, 5.5), (66, 98, 4.5), (134, 96, 4.5), (100, 100, 5)))
+    glands = "".join(f'<path d="{ell(0, 0, 7, 15)}" transform="translate({100 + sd * 26} 100) rotate({sd * 12})" fill="{light(skin, 1.12)}" opacity="0.8"/>' for sd in (-1, 1))
+    thr = 8 if not open_ else 2
+    throat = (f'<path d="M 36 {124 + thr} C 56 {146 + thr} 144 {146 + thr} 164 {124 + thr} L 170 200 L 30 200 Z" fill="{c["lip"]}"/>'
+              f'<path d="M 36 {124 + thr} C 56 {146 + thr} 144 {146 + thr} 164 {124 + thr}" fill="none" stroke="{shade(c["lip"], 0.8)}" stroke-width="3" opacity="0.5"/>')
+    mline = ""
     bd = TBODY if not open_ else sym([(100, 44), (78, 46), (60, 58), (50, 80), (48, 104), (50, 126), (55, 142), (68, 154), (84, 159), (100, 160)])
-    S.shape(blob(bd, 0.95), skin, shadow=0, decor=mott + glands + warts + lip + mline)
-    for s in (-1, 1):   # eye bumps: form, not paint; no eye, no shine
-        S.shape(circ(100 + s * 36, 126, 13.5), c["eye"], shadow=3, sop=0.28)
+    S.shape(blob(bd, 0.95), skin, shadow=0, decor=saddle + glands + warts + throat + mline)
+    for s in (-1, 1):   # eye bumps: raised domes on top of the head, a darker lid line across the front; no shine
+        ex = 100 + s * 34
+        S.shape(circ(ex, 122, 13.5), c["eye"], shadow=3, sop=0.3,
+                decor=strokes(f"M {ex - 12} 123 Q {ex} 133 {ex + 12} 123", c["dark"], 3, 0.75))
     return save(name, S)
 
 

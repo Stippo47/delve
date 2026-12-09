@@ -29,7 +29,7 @@ def bear(name="bear"):
     fur = c["fur"]
     desc = {"bear": "BEAR (round 25 redo): a brown bear from above, the wolves' family made heavy: one big body, a scalloped "
                     "ruff over the shoulders, a big wide head with the muzzle moulded out of the skull (pale, no stripe), a "
-                    "big dark nose, small round ears, two heavy forepaws whose four claws come out of the four toes.",
+                    "big dark nose, small round ears, two heavy forepaws whose three white claws come out of the three toes.",
             "cave-bear": "CAVE BEAR (round 25 redo): the old grey bear of the caves, bigger in the shoulder: a heavy shaggy "
                          "mane of soft rounded clumps (not spikes) over the shoulders, a longer skull, a grey coat, three "
                          "old claw scars painted on the brow.",
@@ -41,7 +41,7 @@ def bear(name="bear"):
     S.shape(ell(100, 30, 11, 10), shade(fur, 0.9), shadow=0)
     for s, g in ((-1, "arm-l"), (1, "arm-r")):
         S.group(g, (100 + s * 40, 132), "forepaw, under the body")
-        toe_paw(S, fur, 100 + s * 46, 166, -s * 6, 1.4, claw=c["claw"], cl=3.5, cw=2.4)
+        toe_paw(S, fur, 100 + s * 46, 166, -s * 6, 1.4, toes=3, claw="#F4F1EA", cl=7, cw=3.3)
     S.group("body")
     S.shape(body(PROF, 22, 160), fur, shadow=0, decor=f'<path d="{ell(100, 76, 26, 40)}" fill="{shade(fur, 0.84)}" opacity="0.45"/>')
     if cave:   # a shaggy mane of soft rounded clumps: the ruff made heavier, no spikes

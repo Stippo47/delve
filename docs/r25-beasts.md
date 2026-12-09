@@ -67,6 +67,17 @@ and the round 25 lessons (`COMMON-r25-art.md`). Nothing is wired into the game; 
 | Scarab | "I like body more on new. Legs and head more on old. ... merge into 1" | Round 24's body (grooved wing cases, blue cast, shield) with today's six legs and today's mandibles, paths copied as they are; today's head grown into one broader head plate in today's teal. Sheen ovals removed. | scarab.png |
 | Eye glows (brief) | | No piece has an eye glow or a shine dot on an eye. The toad's eye bumps are plain. | |
 
+## 2b. Lead review fixes (before the designer)
+
+- **Stag**: the antlers still rooted behind the head. Now the head is bigger (skull half width 23) and each antler
+  starts from a round base inside the skull's outline on the crown, the beam going out to the side and then back;
+  the ears sit out to the sides below them. The pale rump oval (it read as a hole) is gone.
+- **Toad** (and toad-open): it read as a flat olive box. Now a darker saddle over the back, a pale throat that wraps
+  round the whole front edge, five big warts painted flat (the small dots and dark blotches are gone), and eye domes
+  on top of the head with a darker lid line (no shine). The webbed hands and feet are kept.
+- **Bear** (and cave bear, war bear, which share it): three bigger white claws per paw, one out of each toe, the
+  wolves' claw colour.
+
 ## 3. The ones the designer didn't reach
 
 Same lessons, nothing else changed (`extra.py` edits their round 24 source line by line):
@@ -99,7 +110,6 @@ Layer names follow the game's rule (`/^(arm-|back|front|top)/` + data-pivot = a 
 - The war bear's lames are plain and wide; at game size it reads "armoured bear", at full size a bit like an
   armadillo's bands.
 - The owlbear's cuffs are a zigzag band; rounder feather tips might be better.
-- The stag's rump patch is a plain oval.
 - The centipede's head and tail ends both carry a pair of long feelers (true to life), so at a glance it can read
   either way round; the head's colour and fangs carry it.
 - The scarab's body is round 24's squarish shell; today's was rounder.

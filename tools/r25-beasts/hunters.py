@@ -71,11 +71,12 @@ def boar(name="thornback", fur="#6E5546", ridge="#4E3A30", snout="#B88C80", thor
 
 
 def antler(side, k=1.0):
-    """One antler as one shape (tapers joined, one fill): its burr on the skull, a beam sweeping out and back, tines."""
+    """One antler as one shape (tapers joined, one fill): its base inside the skull's outline, the beam going out to
+    the side and then back, four tines."""
     P = side_fn(side)
-    beam = [(91, 140), (79, 130), (66, 118), (55, 102), (49, 84)]
-    d = taper(P(beam), 5.2 * k, 3)
-    for root, tip in (((80, 131), (62, 134)), ((66, 118), (46, 122)), ((57, 106), (36, 100)), ((51, 92), (32, 80))):
+    beam = [(89, 142), (76, 138), (62, 130), (50, 116), (44, 98)]
+    d = taper(P(beam), 5.4 * k, 3) + " " + circ(*P([beam[0]])[0], 5.6 * k)   # a round base, part of the antler
+    for root, tip in (((74, 138), (66, 154)), ((60, 129), (42, 132)), ((51, 118), (30, 110)), ((46, 104), (28, 92))):
         d += " " + taper(P([root, ((root[0] + tip[0]) / 2 + 1, (root[1] + tip[1]) / 2), tip]), 3.6 * k, 1.9)
     return d
 
@@ -85,7 +86,7 @@ def side_fn(s):
 
 
 def stag(name="stag", fur="#9A6A44", pale="#E6D6BE", bone="#E8DCC2", dark="#6E4A30"):
-    S = Sprite("STAG (round 25 redo): a red deer stag from above: a slim body with a pale rump patch painted on and a "
+    S = Sprite("STAG (round 25 redo): a red deer stag from above: a slim body and a "
                "short tail straight back, a soft neck mane, a long head (no line down it) with the antlers growing out "
                "of the top of the skull (each from a burr on the head, one shape with its tines), big leaf ears out to "
                "the sides below them, a pale muzzle and a dark nose. Parts: #back (tail; pivot at its root), #body. " + LAYOUT)
@@ -93,18 +94,17 @@ def stag(name="stag", fur="#9A6A44", pale="#E6D6BE", bone="#E8DCC2", dark="#6E4A
     S.shape(blob(sym([(100, 38), (93, 34), (92, 24), (96, 16), (100, 15)]), 0.8), shade(fur, 0.9), shadow=0)
     S.group("body")
     bd = blob(sym([(100, 26), (84, 28), (71, 40), (66, 60), (71, 82), (69, 102), (71, 118), (84, 128), (100, 130)]), 0.95)
-    rump = f'<path d="{ell(100, 33, 17, 12)}" fill="{pale}" opacity="0.8"/>'
-    S.shape(bd, fur, shadow=0, decor=f'<path d="{ell(100, 82, 16, 36)}" fill="{shade(fur, 0.8)}" opacity="0.45"/>' + rump)
+    S.shape(bd, fur, shadow=0, decor=f'<path d="{ell(100, 82, 16, 36)}" fill="{shade(fur, 0.8)}" opacity="0.45"/>')
     S.shape(cloud(100, 124, 22, 10, 0.55, 9), shade(fur, 0.84), shadow=3, sop=0.18, T="translate(100 124) scale(1.15 0.85) translate(-100 -124)")
     for sd in (-1, 1):   # the ears: out to the sides, a little back, tucked under the skull
         S.shape(blob([(0, -2), (6, 4), (8, 14), (4, 24), (0, 27), (-4, 24), (-8, 14), (-6, 4)], 0.85), fur,
-                T=f"translate({100 + sd * 15} 156) rotate({sd * -96})", shadow=2, sop=0.2,
+                T=f"translate({100 + sd * 18} 156) rotate({sd * -94})", shadow=2, sop=0.2,
                 decor=f'<path d="{ell(0, 14, 3.4, 8)}" fill="{pale}" opacity="0.6"/>')
-    hd = blob([(100, 128), (114, 133), (119, 148), (113, 168), (100, 183), (87, 168), (81, 148), (86, 133)], 0.9)
+    hd = blob([(100, 124), (115, 128), (123, 142), (119, 160), (110, 174), (100, 184), (90, 174), (81, 160), (77, 142), (85, 128)], 0.9)
     S.shape(hd, fur, shadow=3, sop=0.15, decor=f'<path d="M 82 164 C 92 171 108 171 118 164 L 118 190 L 82 190 Z" fill="{pale}"/>')
     for sd in (-1, 1):   # antlers on the skull: the burr sits on the head, the beam grows out of it
         S.shape(antler(sd), bone, shadow=3, sop=0.25)
-    nose(S, 100, 177, 6.5, 4.5)
+    nose(S, 100, 178, 6.5, 4.5)
     return save(name, S)
 
 

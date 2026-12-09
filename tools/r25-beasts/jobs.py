@@ -4,16 +4,16 @@ the liked wolves. Everything is drawn by the game's own renderer (page.html: js/
 import json, pathlib
 A = "art/r25/r25-beasts/"
 PIECES = {   # name: (game size, title, what changed)
-    "bear": (145, "Bear", "bigger, wider head; muzzle moulded into it; claws come out of the toes"),
+    "bear": (145, "Bear", "bigger, wider head; muzzle moulded into it; three white claws out of the toes"),
     "cave-bear": (160, "Cave bear", "soft clumped mane, no spikes; the bear's new head and claws"),
     "war-bear": (150, "War bear", "barding shaped to the body; brow plate shaped to the skull"),
     "owlbear": (150, "Owlbear", "one feather mantle, owl head, talons, cuffs, tail fan"),
-    "stag": (135, "Stag", "antlers grow from the skull; ears out to the sides; short tail"),
+    "stag": (135, "Stag", "antlers grow from the skull, inside its outline; ears out to the sides; short tail"),
     "thornback": (130, "Thornback", "thorns spread over the back; today's tusks, under the snout disc"),
     "tusker": (135, "Old Tusker", "broad bristle saddle; today's tusks grown big; no head stripe"),
     "giant-rat": (85, "Giant rat", "tail straight back in 4 parts; pink nose leather on the tip"),
     "plague-rat": (85, "Plague rat", "same tail and nose as the giant rat"),
-    "toad": (105, "Giant toad", "webbed hands and feet; markings painted flat; no eye shine"),
+    "toad": (105, "Giant toad", "webbed; pale throat round the front; eye domes with lids; big flat warts"),
     "toad-open": (105, "Giant toad, mouth open", "open mouth; the tongue is its own part"),
     "scorpion": (110, "Scorpion", "tail in 6 parts for the strike; pincers with no arms"),
     "centipede": (120, "Giant centipede", "new: head, one repeatable middle piece, tail end"),
