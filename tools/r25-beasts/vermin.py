@@ -5,7 +5,7 @@ individual fingers. More like a webbing between them. More of just an indent in 
 Details on body feels off especially when they are layered. I want an open mouth version. And a separate Tongue model
 that will protrude out when animating." Rats: "Tail bad. The tail should also be straight back. Procedural animation
 handles it like how done now. Idk but nose feels a bit off"."""
-import sys
+import sys, math
 from kit import *
 
 
@@ -73,7 +73,62 @@ def toad(name="toad", open_=False):
     return save(name, S)
 
 
-BUILD = {"toad": toad, "toad-open": lambda: toad("toad-open", open_=True)}
+def ragged(cx, cy, rx, ry, n=14, depth=0.12, seed=1, t=0.7, rot=0):
+    """A soft ragged oval (a shaggy coat): n clumps round an ellipse, no thin spikes."""
+    pts = []
+    for i in range(2 * n):
+        a = math.radians(rot + 360 * i / (2 * n) - 90)
+        j = ((i * 7919 + seed * 104729) % 97) / 97 - 0.5
+        k = 1 + (0.06 * j if i % 2 == 0 else -depth + 0.04 * j)
+        pts.append((cx + rx * k * math.cos(a), cy + ry * k * math.sin(a)))
+    return blob(pts, t)
+
+
+def rat(name="giant-rat", fur="#7B6E66", belly="#A2968C", skin="#D9A0A0", mange=False):
+    desc = {"giant-rat": "GIANT RAT (round 25 redo): a dog-sized rat from above, one pear of a body with the weight at the "
+                         "rump, a pointed head (no line down it) with a pale muzzle and a pink nose at its tip, round "
+                         "pink-lined ears, two small pink forepaws, and a long bare tail laid straight back in four parts "
+                         "so the game can trail it on springs like today's rat's tail.",
+            "plague-rat": "PLAGUE RAT (round 25 redo): the giant rat gone sick: thinner, a ragged coat, one bald sore, a "
+                          "cluster of green boils, one ear chewed; the same pointed head and pink nose, the same tail in "
+                          "four parts laid straight back."}[name]
+    S = Sprite(desc + " Parts: #back-tail-4..1 (tail segments, 1 at the root, each pivoting at its root joint), "
+               "#arm-l / #arm-r (forepaws, under the body), #body. " + LAYOUT)
+    J = [(100, 48), (100, 33), (100, 18), (100, 4), (100, -8)]
+    seg_chain(S, "back-tail", J, [7.5, 6.2, 5, 3.8, 2.6], skin, note="tail segment")
+    for sd, g in ((-1, "arm-l"), (1, "arm-r")):
+        S.group(g, (100 + sd * 22, 140), "forepaw")
+        S.shape(blob([(-7, -6), (7, -6), (8, 6), (4, 11), (0, 9), (-4, 11), (-8, 6)], 0.8), skin,
+                T=frame(100 + sd * 26, 162, -sd * 8), shadow=0, side=False)
+    S.group("body")
+    hw = 40 if not mange else 34
+    bd = blob(sym([(100, 40), (100 - hw * 0.6, 44), (100 - hw, 64), (100 - hw * 1.02, 88), (100 - hw * 0.9, 112),
+                   (100 - hw * 0.68, 132), (100 - hw * 0.5, 146), (100, 152)]), 0.95)
+    deco = f'<path d="{ell(100, 80, hw * 0.5, 34)}" fill="{shade(fur, 0.84)}" opacity="0.45"/>'
+    if mange:
+        deco += f'<path d="{ell(84, 74, 9, 12)}" fill="#B88C84"/>'
+    S.shape(bd if not mange else ragged(100, 96, 35, 56, 11, 0.13, 3, 0.75), fur, shadow=0, decor=deco)
+    if mange:
+        S.shape(circles([(116, 84, 6.5), (124, 92, 5), (112, 94, 4.5)]), "#9DAA62", shadow=2, sop=0.25)
+        S.shape(ragged(100, 128, 33, 20, 9, 0.16, 5, 0.7), light(fur, 1.05), shadow=3, sop=0.18)
+    else:
+        S.shape(cloud(100, 128, 30, 12, 0.5, 8), light(fur, 1.06), shadow=3, sop=0.18, T="translate(100 128) scale(1.1 0.7) translate(-100 -128)")
+    for sd in (-1, 1):
+        chew = mange and sd == -1
+        S.shape(circ(100 + sd * 20, 126, 10.5 if not chew else 9), fur, shadow=2, sop=0.18,
+                decor=f'<path d="{circ(100 + sd * 20.5, 127, 6.5 if not chew else 5)}" fill="{skin}" opacity="0.85"/>'
+                      + (f'<path d="{circ(100 + sd * 28, 120, 4)}" fill="{fur}"/>' if chew else ""))
+    hd = blob([(100, 120), (116, 126), (119, 141), (112, 158), (104, 170), (100, 173), (96, 170), (88, 158), (81, 141), (84, 126)], 0.9)
+    S.shape(hd, fur, shadow=3, sop=0.18,
+            decor=f'<path d="M 82 150 C 92 157 108 157 118 150 L 118 182 L 82 182 Z" fill="{belly}"/>')
+    # the nose: pink leather on the tip of the snout, a little proud of it, a soft notch for the nostrils
+    S.shape(blob([(100, 176.5), (106, 172.5), (106.5, 168), (102, 165.5), (100, 167), (98, 165.5), (93.5, 168), (94, 172.5)], 0.85),
+            skin, shadow=2, sop=0.2, side=False)
+    return save(name, S)
+
+
+BUILD = {"toad": toad, "toad-open": lambda: toad("toad-open", open_=True), "giant-rat": rat,
+         "plague-rat": lambda: rat("plague-rat", fur="#6E6E5C", belly="#8E8C76", mange=True)}
 if __name__ == "__main__":
     for n in sys.argv[1:] or list(BUILD):
         print(BUILD[n]().relative_to(ROOT).as_posix())
