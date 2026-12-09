@@ -259,11 +259,15 @@ export const FAMILIES = {
   leaf: { name: 'Leaf blade', len: 58, prof: [[0, 9], [0.28, 11], [0.52, 14.8], [0.66, 14.4], [0.86, 8.5], [1, 0]], hold: 'dame', hands: 1, guard: 'crescent', span: 26, grip: [-30, 10], pr: 7.5, from: 'the Dame' },
   falchion: { name: 'Falchion', len: 56, prof: [[0, 9, 9], [0.6, 15.5, 9], [0.84, 13, 8], [1, 0, 0]], bend: 2, hold: 'pirate', hands: 1, guard: 'cross', span: 20, grip: [-24, 9], pr: 7, from: 'the Pirate\'s hold' },
   cutlass: { name: 'Cutlass', len: 60, prof: [[0, 9.5], [0.55, 11], [0.82, 9], [1, 0]], bend: 11, hold: 'pirate', hands: 1, guard: 'bow', span: 16, grip: [-24, 9], pr: 0, from: 'the Pirate' },
-  sabre: { name: 'Sabre', len: 70, prof: [[0, 7], [0.82, 6.6], [1, 0]], bend: 13, hold: 'pirate', hands: 1, guard: 'bow', span: 14, grip: [-26, 9], pr: 0, from: 'the Pirate\'s, longer and thinner' },
+  sabre: { name: 'Sabre', len: 72, prof: [[0, 6.4, 6.4], [0.6, 7.2, 6.4], [0.84, 7.8, 6], [0.94, 5, 3.2], [1, 0, 0]], bend: 22, bowW: 3.4, // (round 25, lane p25-gear: wider toward the point and a stronger curve, a bolder knuckle bow: the rapier, sabre and katana read apart at game size)
+            hold: 'pirate', hands: 1, guard: 'bow', span: 14, grip: [-26, 9], pr: 0, from: 'the Pirate\'s, longer and thinner' },
   scimitar: { name: 'Scimitar', len: 62, prof: [[0, 6.5, 6.5], [0.5, 10.5, 7.5], [0.82, 12.5, 7], [1, 0, 0]], bend: 17, hold: 'pirate', hands: 1, guard: 'cross', down: 6, span: 15, grip: [-24, 9], pr: 6.5 },
-  katana: { name: 'Katana', len: 66, prof: [[0, 4.6], [0.9, 4.3], [1, 0, 1.2]], bend: -5, hold: 'samurai', hands: 1, guard: 'disc', span: 12, grip: [-24, 16], gy: 22, b0: 26, pr: 0, gripStyle: 'cord', hamon: 2, hilt: 'black', gripCol: 'white', from: 'the Samurai' },
-  rapier: { name: 'Rapier', len: 80, prof: [[0, 4.4], [0.9, 3.4], [1, 0]], hold: 'paladin', hands: 1, guard: 'swept', span: 20, grip: [-28, 10], pr: 6.5 },
-  khopesh: { name: 'Khopesh', len: 64, prof: [[0, 5], [0.36, 5.4], [0.48, 9.5], [0.86, 8], [1, 0]], hook: [0.38, 17, 2.5], hold: 'paladin', hands: 1, guard: 'bar', span: 11, grip: [-28, 9], pr: 6.5, material: 'bronze' },
+  katana: { name: 'Katana', len: 66, prof: [[0, 5.2], [0.9, 4.9], [1, 0, 1.4]], bend: -7, // (p25-gear: a touch broader and more curved than the rapier's needle)
+            hold: 'samurai', hands: 1, guard: 'disc', span: 12, grip: [-24, 16], gy: 22, b0: 26, pr: 0, gripStyle: 'cord', hamon: 2, hilt: 'black', gripCol: 'white', from: 'the Samurai' },
+  rapier: { name: 'Rapier', len: 86, prof: [[0, 3.9], [0.9, 2.9], [1, 0]], hold: 'paladin', hands: 1, guard: 'swept', span: 23, grip: [-28, 10], pr: 7.5 }, // (p25-gear: a longer, thinner needle under a wider gold cross)
+  // (round 25, lane p25-gear: round 24's khopesh was an even-width hook that read as a cane; now a narrow neck opens
+  // into a broad sickle crescent, the belly on the outside of the curve, tapering to a sharp point)
+  khopesh: { name: 'Khopesh', len: 72, prof: [[0, 4.2, 4.2], [0.2, 4.4, 4.4], [0.3, 8, 4.6], [0.48, 15, 4.8], [0.66, 15.5, 4.4], [0.82, 11, 3.2], [0.93, 5, 1.6], [1, 0, 0]], hook: [0.22, 23, 2.05], tipSoft: 2.2, hold: 'paladin', hands: 1, guard: 'bar', span: 11, grip: [-28, 9], pr: 6.5, material: 'bronze' },
   great: { name: 'Greatsword', len: 66, prof: [[0, 14], [0.66, 13], [1, 0]], hold: 'oldguard', hands: 2, guard: 'cross', span: 33, grip: [-47, 10], pr: 7.5, from: 'the Old Guard' },
   claymore: { name: 'Claymore', len: 70, prof: [[0, 11], [0.78, 9.6], [1, 0]], hold: 'oldguard', hands: 2, guard: 'vee', span: 28, grip: [-47, 10], pr: 7.5 },
   flamberge: { name: 'Flamberge', len: 74, prof: [[0, 6.5], [0.12, 6.5], [0.13, 10.5], [0.84, 9], [1, 0]], wave: [0.14, 0.86, 2.3, 21], lugs: 0.12, hold: 'oldguard', hands: 2, guard: 'cross', span: 32, grip: [-47, 10], pr: 7.5 },
@@ -279,7 +283,7 @@ export const HOLDS = {
   dame: { x: 50, y: 145, a: -34, layer: 'under', native: 'l', who: 'Dame' },
   gladiator: { x: 152, y: 136, a: 12, layer: 'under', who: 'Gladiator' },
   pirate: { x: 50, y: 142, a: -14, layer: 'under', native: 'l', who: 'Pirate' },
-  samurai: { x: 156, y: 118, a: 6, layer: 'under', who: 'Samurai' }, // (10 lower than his: the plain person has no shoulder plates, and the tsuba, where the grades show, must clear the shoulder)
+  samurai: { x: 157, y: 124, a: 6, layer: 'under', who: 'Samurai' }, // (10 lower than his: the plain person has no shoulder plates, and the tsuba, where the grades show, must clear the shoulder)
   oldguard: { x: 94, y: 161, a: 50, layer: 'over', two: true, who: 'Old Guard' },
   // daggers (js/gear-daggers.js)
   bandit: { x: 166, y: 134, a: 18, layer: 'under', who: 'Bandit' },
@@ -338,8 +342,11 @@ function guardPath(S, F, g, gy, bw) {
     if (g === 1) return { d: bar(span, th, 3.5, dn), span };                                                      // the Paladin's bar
     if (g === 2) return { d: bar(span, 3.6, 3.5, dn) + ' ' + circ(-span, gy + dn, 5) + ' ' + circ(span, gy + dn, 5), span };     // ball ends
     if (g === 3) { // quillons that curve toward the blade, a langet down onto it: one form
-      const fw = 6 + dn, sp = span * 0.94, q = (sd) => ribbon(qcurve([0, gy - 1.5], [sd * sp * 0.62, gy - 3.5], [sd * sp, gy + fw]), (u) => 4.8 - 1.2 * u);
-      return { d: q(-1) + ' ' + q(1) + ' ' + circ(-sp, gy + fw + 0.5, 4.6) + ' ' + circ(sp, gy + fw + 0.5, 4.6) + ' ' + blob([[-8.5, gy - 5], [8.5, gy - 5], [9.5, gy + 3], [0, gy + 15], [-9.5, gy + 3]], 0.75), span: sp };
+      // (round 25, lane p25-gear: the quillons curled toward the point and showed as a C under the fist; now they run
+      // straight out and flare into broad flat ends, the langet down onto the blade, one form)
+      const sp = span * 1.02, half = (sd) => [[sd * 7, gy - 4.2], [sd * sp * 0.55, gy - 2.7], [sd * (sp - 1), gy - 6.2], [sd * (sp + 1.6), gy - 5.6], [sd * (sp + 2), gy + 1 + dn], [sd * (sp + 0.6), gy + 6.4 + dn], [sd * (sp - 2), gy + 6 + dn], [sd * sp * 0.55, gy + 2.9 + dn * 0.5], [sd * 8.5, gy + 4.5]];
+      const R = half(1), Lh = half(-1).reverse();
+      return { d: blob([...R.slice(0, -1), [9, gy + 5], [0, gy + 15], [-9, gy + 5], ...Lh.slice(1), [0, gy - 4.8]], 0.55), span: sp + 2 };
     }
     // legendary: wings that broaden outward and curl toward the point, a round housing for the gem and a crest down
     // onto the blade, all one moulded piece (the designer: gold pieces are part of the rim, never separate)
@@ -364,13 +371,13 @@ function guardPath(S, F, g, gy, bw) {
     return { d, span, gem: g >= 4 ? [0, gy + 1, 3.6] : null };
   }
   if (st === 'disc') { // a tsuba seen from above: a flat oval across the grip (the Samurai's 12 x 5.5)
-    const rx = [10, 12, 13, 14, 15.5][g], ry = [4.6, 5.5, 5.8, 6.2, 6.8][g];
+    const rx = [12, 14, 15, 16, 17.5][g], ry = [5.4, 6.4, 6.7, 7.1, 7.7][g]; // (p25-gear: each step 2 wider, so the dark tsuba shows past the shoulder)
     if (g <= 2) return { d: g === 0 ? rr(0, gy, rx * 2, ry * 1.8, 2) : ell(0, gy, rx, ry), span: rx, band: g >= 1 };
     const p = []; const lobes = g === 3 ? 4 : 8; for (let i = 0; i < 48; i++) { const a = i / 48 * 2 * Math.PI, r = 1 + (g === 3 ? 0.09 : 0.06) * Math.cos(lobes * a); p.push([Math.cos(a) * rx * r, gy + Math.sin(a) * ry * r]); }
     return { d: blob(p, 1), span: rx, band: true };
   }
   if (st === 'swept') { // a rapier from above: thin quillons, rings, a cup; bars that sweep back round the fist are drawn apart (sweep)
-    let d = ribbon([[-span, gy + (g >= 2 ? 3 : 0)], [0, gy - 1], [span, gy - (g >= 2 ? 3 : 0)]], () => 2.4);
+    let d = ribbon([[-span, gy + (g >= 2 ? 3 : 0)], [0, gy - 1], [span, gy - (g >= 2 ? 3 : 0)]], () => 3); // (p25-gear: 2.4 to 3, the gold cross reads at game size)
     if (g >= 2) d += ' ' + circ(-span, gy + 3, 3.3) + ' ' + circ(span, gy - 3, 3.3);
     if (g >= 1) d += ' ' + ell(8.5, gy + 5, 7, 6) ;
     if (g >= 2) d += ' ' + ell(-8.5, gy + 5, 7, 6);
@@ -390,7 +397,7 @@ function guardPath(S, F, g, gy, bw) {
 function bowPath(F, g, gy, gripEnd) {
   const bars = [];
   const bow = (x0, y0, bulge, x1, w) => ribbon(qcurve([x0, y0], [bulge, (y0 + gripEnd) / 2], [x1, gripEnd + 3]), () => w);
-  if (F.guard === 'bow') { bars.push(bow(F.span * 0.92, gy, 19, 5, 2.4)); if (g >= 4) bars.push(bow(F.span * 0.55, gy + 1, 15, 3.5, 2)); }
+  if (F.guard === 'bow') { bars.push(bow(F.span * 0.92, gy, 19, 5, F.bowW || 2.4)); if (g >= 4) bars.push(bow(F.span * 0.55, gy + 1, 15, 3.5, 2)); }
   if (F.guard === 'swept' && g >= 3) { bars.push(bow(F.span * 0.4, gy, 17, 4, 2.1)); if (g >= 4) bars.push(bow(F.span * 0.8, gy + 2, 22, 5, 2)); }
   return bars.join(' ');
 }
