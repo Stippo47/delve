@@ -1,0 +1,1329 @@
+{
+ "title": "Casting gear (round 25)",
+ "topic": "art",
+ "stack": "r25-art",
+ "cards": [
+  {
+   "id": "report",
+   "kind": "report",
+   "rarity": "rare",
+   "title": "Casting gear, redone",
+   "text": "Every round 24 note fixed; effects are now animated, over the sprite, not painted in.",
+   "why": "Drawn by the game renderer. No line highlights or glints; settings are one moulded piece over the focus; crystals are one faceted form; the amber is lumpy and grown over the stick. School touches, sparks, smoke and flames are now fx-touch effects.",
+   "parts": [
+    {
+     "id": "amber",
+     "title": "Amber wand",
+     "text": "Lumpy lobes grown over the stick end, the stick seen through it. Sparks are an effect now.",
+     "images": [
+      "../../../docs/clips/r25-casters/wandmat-twig.png",
+      "../../../docs/clips/r25-casters/fx/idle-amber.png"
+     ]
+    },
+    {
+     "id": "settings",
+     "title": "Grades",
+     "text": "One moulded cup; prongs grow out of it; the orb sits in it like a gibbous.",
+     "images": [
+      "../../../docs/clips/r25-casters/wandgrade-g3.png",
+      "../../../docs/clips/r25-casters/orbgrade-g3.png",
+      "../../../docs/clips/r25-casters/staffgrade-g2.png"
+     ]
+    },
+    {
+     "id": "held",
+     "title": "Held items",
+     "text": "Off-hand things bigger, held by an edge or a handle, running forward from the fist.",
+     "images": [
+      "../../../docs/clips/r25-casters/form-symbol-sun.png",
+      "../../../docs/clips/r25-casters/form-fetish-doll.png",
+      "../../../docs/clips/r25-casters/form-tome-book.png"
+     ]
+    },
+    {
+     "id": "fx",
+     "title": "Animated touches",
+     "text": "Each school moves its own way. Films on a staff and on a sword.",
+     "videos": [
+      "../../../docs/clips/r25-casters/fx/school-fire.mp4",
+      "../../../docs/clips/r25-casters/fx/school-storm.mp4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wandmat",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Amber wand: materials",
+   "text": "The base weapon up its material ladder. Handles kept; the amber redone.",
+   "why": "Your note: handles decent, the merge with the amber not, the amber too simple and not lumpy. Now the lump is several lobes grown over the stick end, the stick showing through it. Tick what reads.",
+   "pick": [
+    "wandmat-twig",
+    "wandmat-wood",
+    "wandmat-bone",
+    "wandmat-copper",
+    "wandmat-iron",
+    "wandmat-silver",
+    "wandmat-gold",
+    "wandmat-crystal"
+   ],
+   "items": [
+    {
+     "id": "wandmat-twig",
+     "label": "Amber wand, twig",
+     "image": "../../../docs/clips/r25-casters/wandmat-twig.png",
+     "text": "plain amber wand (twig)"
+    },
+    {
+     "id": "wandmat-wood",
+     "label": "Amber wand, wood",
+     "image": "../../../docs/clips/r25-casters/wandmat-wood.png",
+     "text": "plain amber wand (wood)"
+    },
+    {
+     "id": "wandmat-bone",
+     "label": "Amber wand, bone",
+     "image": "../../../docs/clips/r25-casters/wandmat-bone.png",
+     "text": "plain amber wand (bone)"
+    },
+    {
+     "id": "wandmat-stone",
+     "label": "Amber wand, stone",
+     "image": "../../../docs/clips/r25-casters/wandmat-stone.png",
+     "text": "plain amber wand (stone)"
+    },
+    {
+     "id": "wandmat-copper",
+     "label": "Amber wand, copper",
+     "image": "../../../docs/clips/r25-casters/wandmat-copper.png",
+     "text": "plain amber wand (copper)"
+    },
+    {
+     "id": "wandmat-iron",
+     "label": "Amber wand, iron",
+     "image": "../../../docs/clips/r25-casters/wandmat-iron.png",
+     "text": "plain amber wand (iron)"
+    },
+    {
+     "id": "wandmat-silver",
+     "label": "Amber wand, silver",
+     "image": "../../../docs/clips/r25-casters/wandmat-silver.png",
+     "text": "plain amber wand (silver)"
+    },
+    {
+     "id": "wandmat-gold",
+     "label": "Amber wand, gold",
+     "image": "../../../docs/clips/r25-casters/wandmat-gold.png",
+     "text": "plain amber wand (gold)"
+    },
+    {
+     "id": "wandmat-crystal",
+     "label": "Amber wand, crystal",
+     "image": "../../../docs/clips/r25-casters/wandmat-crystal.png",
+     "text": "plain amber wand (crystal)"
+    }
+   ]
+  },
+  {
+   "id": "wandgrade",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Amber wand: grades",
+   "text": "Crude to legendary. One moulded setting; straighter sticks as the grade rises.",
+   "why": "Crude was off centre: centred now. Fine had separate metal arms: the cup and prongs are one piece. Legendary is scrollwork off the cup, no floating halo or shards.",
+   "pick": [
+    "wandgrade-g0",
+    "wandgrade-g1",
+    "wandgrade-g2",
+    "wandgrade-g3",
+    "wandgrade-g4"
+   ],
+   "items": [
+    {
+     "id": "wandgrade-g0",
+     "label": "Crude amber wand",
+     "image": "../../../docs/clips/r25-casters/wandgrade-g0.png",
+     "text": "bent, the head lashed on with twine, smaller and rough"
+    },
+    {
+     "id": "wandgrade-g1",
+     "label": "Plain amber wand",
+     "image": "../../../docs/clips/r25-casters/wandgrade-g1.png",
+     "text": "straight, the head set straight on the end"
+    },
+    {
+     "id": "wandgrade-g2",
+     "label": "Good amber wand",
+     "image": "../../../docs/clips/r25-casters/wandgrade-g2.png",
+     "text": "a metal cup the head sits in, a butt cap"
+    },
+    {
+     "id": "wandgrade-g3",
+     "label": "Fine amber wand",
+     "image": "../../../docs/clips/r25-casters/wandgrade-g3.png",
+     "text": "the cup grows two prongs that clasp the head, a band on the shaft"
+    },
+    {
+     "id": "wandgrade-g4",
+     "label": "Legendary amber wand",
+     "image": "../../../docs/clips/r25-casters/wandgrade-g4.png",
+     "text": "the setting sweeps out in two wings, the head bigger, a pointed butt"
+    }
+   ]
+  },
+  {
+   "id": "wandcond",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Amber wand: condition",
+   "text": "Redone: cracked, splintered, mended, shattered.",
+   "why": "Cracks are painted flat; mended is one strip of cloth; shattered has half the lump gone with nothing floating.",
+   "pick": [
+    "wandcond-cracked",
+    "wandcond-mended",
+    "wandcond-shattered"
+   ],
+   "items": [
+    {
+     "id": "wandcond-cracked",
+     "label": "Cracked amber wand",
+     "image": "../../../docs/clips/r25-casters/wandcond-cracked.png",
+     "text": "a crack painted across the head, a piece bitten out of it"
+    },
+    {
+     "id": "wandcond-splintered",
+     "label": "Splintered amber wand",
+     "image": "../../../docs/clips/r25-casters/wandcond-splintered.png",
+     "text": "the back end snapped off short and jagged"
+    },
+    {
+     "id": "wandcond-mended",
+     "label": "Mended amber wand",
+     "image": "../../../docs/clips/r25-casters/wandcond-mended.png",
+     "text": "a break bound up with one wide strip of cloth"
+    },
+    {
+     "id": "wandcond-shattered",
+     "label": "Shattered amber wand",
+     "image": "../../../docs/clips/r25-casters/wandcond-shattered.png",
+     "text": "half the head broken away, a jagged face left"
+    }
+   ]
+  },
+  {
+   "id": "staffgrade",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Crystal staff: grades",
+   "text": "One clean faceted crystal; the setting goes over its base.",
+   "why": "Crude was off centre: the bend now comes back to the axis under the head. Good: the collar sits over the crystal. Fine: prongs out of the same cup.",
+   "pick": [
+    "staffgrade-g0",
+    "staffgrade-g1",
+    "staffgrade-g2",
+    "staffgrade-g3",
+    "staffgrade-g4"
+   ],
+   "items": [
+    {
+     "id": "staffgrade-g0",
+     "label": "Crude crystal staff",
+     "image": "../../../docs/clips/r25-casters/staffgrade-g0.png",
+     "text": "bent, the head lashed on with twine, smaller and rough"
+    },
+    {
+     "id": "staffgrade-g1",
+     "label": "Plain crystal staff",
+     "image": "../../../docs/clips/r25-casters/staffgrade-g1.png",
+     "text": "straight, the head set straight on the end"
+    },
+    {
+     "id": "staffgrade-g2",
+     "label": "Good crystal staff",
+     "image": "../../../docs/clips/r25-casters/staffgrade-g2.png",
+     "text": "a metal cup the head sits in, a butt cap"
+    },
+    {
+     "id": "staffgrade-g3",
+     "label": "Fine crystal staff",
+     "image": "../../../docs/clips/r25-casters/staffgrade-g3.png",
+     "text": "the cup grows two prongs that clasp the head, a band on the shaft"
+    },
+    {
+     "id": "staffgrade-g4",
+     "label": "Legendary crystal staff",
+     "image": "../../../docs/clips/r25-casters/staffgrade-g4.png",
+     "text": "the setting sweeps out in two wings, the head bigger, a pointed butt"
+    }
+   ]
+  },
+  {
+   "id": "crookgrade",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Crook: grades",
+   "text": "Redone. Each grade changes the hook itself, not a colour.",
+   "why": "Crude: a bent branch tied back. Plain: a carved hook. Good: a ferrule and a capped tip. Fine: the hook rolls into a scroll, its edge sheathed. Legendary: the whole curve sheathed, a crest off it.",
+   "pick": [
+    "crookgrade-g0",
+    "crookgrade-g1",
+    "crookgrade-g2",
+    "crookgrade-g3",
+    "crookgrade-g4"
+   ],
+   "items": [
+    {
+     "id": "crookgrade-g0",
+     "label": "Crude crook",
+     "image": "../../../docs/clips/r25-casters/crookgrade-g0.png",
+     "text": "a bent branch, its tip tied back with twine"
+    },
+    {
+     "id": "crookgrade-g1",
+     "label": "Plain crook",
+     "image": "../../../docs/clips/r25-casters/crookgrade-g1.png",
+     "text": "a carved hook"
+    },
+    {
+     "id": "crookgrade-g2",
+     "label": "Good crook",
+     "image": "../../../docs/clips/r25-casters/crookgrade-g2.png",
+     "text": "a metal ferrule, the tip capped"
+    },
+    {
+     "id": "crookgrade-g3",
+     "label": "Fine crook",
+     "image": "../../../docs/clips/r25-casters/crookgrade-g3.png",
+     "text": "the hook rolls into a scroll, its outer edge sheathed"
+    },
+    {
+     "id": "crookgrade-g4",
+     "label": "Legendary crook",
+     "image": "../../../docs/clips/r25-casters/crookgrade-g4.png",
+     "text": "the whole curve sheathed, a leaf crest off it"
+    }
+   ]
+  },
+  {
+   "id": "orbgrade",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Orb sceptre: grades",
+   "text": "The orb now sits in its cup; the middle arm is gone.",
+   "why": "Your note: indent the top like a gibbous so it sits in the collar, the middle arm shorter so it does not block the eye, the arms merged. All three done.",
+   "pick": [
+    "orbgrade-g1",
+    "orbgrade-g2",
+    "orbgrade-g3",
+    "orbgrade-g4"
+   ],
+   "items": [
+    {
+     "id": "orbgrade-g0",
+     "label": "Crude orb sceptre",
+     "image": "../../../docs/clips/r25-casters/orbgrade-g0.png",
+     "text": "bent, the head lashed on with twine, smaller and rough"
+    },
+    {
+     "id": "orbgrade-g1",
+     "label": "Plain orb sceptre",
+     "image": "../../../docs/clips/r25-casters/orbgrade-g1.png",
+     "text": "straight, the head set straight on the end"
+    },
+    {
+     "id": "orbgrade-g2",
+     "label": "Good orb sceptre",
+     "image": "../../../docs/clips/r25-casters/orbgrade-g2.png",
+     "text": "a metal cup the head sits in, a butt cap"
+    },
+    {
+     "id": "orbgrade-g3",
+     "label": "Fine orb sceptre",
+     "image": "../../../docs/clips/r25-casters/orbgrade-g3.png",
+     "text": "the cup grows two prongs that clasp the head, a band on the shaft"
+    },
+    {
+     "id": "orbgrade-g4",
+     "label": "Legendary orb sceptre",
+     "image": "../../../docs/clips/r25-casters/orbgrade-g4.png",
+     "text": "the setting sweeps out in two wings, the head bigger, a pointed butt"
+    }
+   ]
+  },
+  {
+   "id": "cond",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Condition",
+   "text": "Worn and cracked kept; mended made simple.",
+   "why": "Mended was too detailed: one strip of cloth now. Splintered shows at the staff end past the shoulder.",
+   "pick": [
+    "cond-whole",
+    "cond-worn",
+    "cond-cracked",
+    "cond-mended",
+    "cond-shattered"
+   ],
+   "items": [
+    {
+     "id": "cond-whole",
+     "label": "Whole crystal staff",
+     "image": "../../../docs/clips/r25-casters/cond-whole.png",
+     "text": "as made"
+    },
+    {
+     "id": "cond-worn",
+     "label": "Worn crystal staff",
+     "image": "../../../docs/clips/r25-casters/cond-worn.png",
+     "text": "nicks in the shaft, a chip off the head, a scrap of wrap come loose"
+    },
+    {
+     "id": "cond-cracked",
+     "label": "Cracked crystal staff",
+     "image": "../../../docs/clips/r25-casters/cond-cracked.png",
+     "text": "a crack painted across the head, a piece bitten out of it"
+    },
+    {
+     "id": "cond-splintered",
+     "label": "Splintered crystal staff",
+     "image": "../../../docs/clips/r25-casters/cond-splintered.png",
+     "text": "the back end snapped off short and jagged"
+    },
+    {
+     "id": "cond-mended",
+     "label": "Mended crystal staff",
+     "image": "../../../docs/clips/r25-casters/cond-mended.png",
+     "text": "a break bound up with one wide strip of cloth"
+    },
+    {
+     "id": "cond-shattered",
+     "label": "Shattered crystal staff",
+     "image": "../../../docs/clips/r25-casters/cond-shattered.png",
+     "text": "half the head broken away, a jagged face left"
+    }
+   ]
+  },
+  {
+   "id": "decor",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Decoration",
+   "text": "Redone, on a crystal staff. On a staff it sits on the top end, where it shows.",
+   "why": "Round 24 put it where the fist and body hid it. Now it is on the end that sticks out past the shoulder, bigger, and runes and gilt are flat paint.",
+   "pick": [
+    "decor-wrap",
+    "decor-bands",
+    "decor-studs",
+    "decor-gilt",
+    "decor-ribbons",
+    "decor-beads",
+    "decor-bells"
+   ],
+   "items": [
+    {
+     "id": "decor-wrap",
+     "label": "Crystal staff, cloth wrap",
+     "image": "../../../docs/clips/r25-casters/decor-wrap.png",
+     "text": "plain crystal-topped staff (wood) dressed with cloth wrap"
+    },
+    {
+     "id": "decor-bands",
+     "label": "Crystal staff, metal bands",
+     "image": "../../../docs/clips/r25-casters/decor-bands.png",
+     "text": "plain crystal-topped staff (wood) dressed with metal bands"
+    },
+    {
+     "id": "decor-runes",
+     "label": "Crystal staff, carved runes",
+     "image": "../../../docs/clips/r25-casters/decor-runes.png",
+     "text": "plain crystal-topped staff (wood) dressed with carved runes"
+    },
+    {
+     "id": "decor-studs",
+     "label": "Crystal staff, gem studs",
+     "image": "../../../docs/clips/r25-casters/decor-studs.png",
+     "text": "plain crystal-topped staff (wood) dressed with gem studs"
+    },
+    {
+     "id": "decor-gilt",
+     "label": "Crystal staff, gilt paint",
+     "image": "../../../docs/clips/r25-casters/decor-gilt.png",
+     "text": "plain crystal-topped staff (wood) dressed with gilt paint"
+    },
+    {
+     "id": "decor-ribbons",
+     "label": "Crystal staff, ribbons",
+     "image": "../../../docs/clips/r25-casters/decor-ribbons.png",
+     "text": "plain crystal-topped staff (wood) dressed with ribbons"
+    },
+    {
+     "id": "decor-feathers",
+     "label": "Crystal staff, feathers",
+     "image": "../../../docs/clips/r25-casters/decor-feathers.png",
+     "text": "plain crystal-topped staff (wood) dressed with feathers"
+    },
+    {
+     "id": "decor-beads",
+     "label": "Crystal staff, bead string",
+     "image": "../../../docs/clips/r25-casters/decor-beads.png",
+     "text": "plain crystal-topped staff (wood) dressed with bead string"
+    },
+    {
+     "id": "decor-charms",
+     "label": "Crystal staff, bone charm",
+     "image": "../../../docs/clips/r25-casters/decor-charms.png",
+     "text": "plain crystal-topped staff (wood) dressed with bone charm"
+    },
+    {
+     "id": "decor-bells",
+     "label": "Crystal staff, bells",
+     "image": "../../../docs/clips/r25-casters/decor-bells.png",
+     "text": "plain crystal-topped staff (wood) dressed with bells"
+    }
+   ]
+  },
+  {
+   "id": "fam-wand",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Wands",
+   "text": "Every wand form at the good grade, redone.",
+   "why": "Each picture: the item alone, held by the plain person, an approved hero beside it at the same scale, then game size. No baked effects; what an item does is an animated effect over it.",
+   "pick": [
+    "form-wand-amber",
+    "form-wand-star",
+    "form-wand-forked",
+    "form-wand-thorn"
+   ],
+   "items": [
+    {
+     "id": "form-wand-amber",
+     "label": "Amber wand",
+     "image": "../../../docs/clips/r25-casters/form-wand-amber.png",
+     "text": "the designer's base weapon: a stick with a lump of amber grown over its end"
+    },
+    {
+     "id": "form-wand-bone",
+     "label": "Finger-bone wand",
+     "image": "../../../docs/clips/r25-casters/form-wand-bone.png",
+     "text": "a long bone, a knuckle and a hooked claw at the tip"
+    },
+    {
+     "id": "form-wand-thorn",
+     "label": "Briar wand",
+     "image": "../../../docs/clips/r25-casters/form-wand-thorn.png",
+     "text": "a thorny briar stem ending in a rosebud"
+    },
+    {
+     "id": "form-wand-star",
+     "label": "Star wand",
+     "image": "../../../docs/clips/r25-casters/form-wand-star.png",
+     "text": "a slim wand with a five-pointed star on its end"
+    },
+    {
+     "id": "form-wand-forked",
+     "label": "Forked wand",
+     "image": "../../../docs/clips/r25-casters/form-wand-forked.png",
+     "text": "a Y of twig, a spark held between its prongs"
+    },
+    {
+     "id": "form-wand-coil",
+     "label": "Coil wand",
+     "image": "../../../docs/clips/r25-casters/form-wand-coil.png",
+     "text": "a metal wand wound with wire, a glass bulb on the end"
+    },
+    {
+     "id": "form-wand-crystal",
+     "label": "Crystal shard wand",
+     "image": "../../../docs/clips/r25-casters/form-wand-crystal.png",
+     "text": "one long shard of crystal, its end bound for the grip"
+    },
+    {
+     "id": "form-wand-quill",
+     "label": "Quill wand",
+     "image": "../../../docs/clips/r25-casters/form-wand-quill.png",
+     "text": "a great feather, its quill the handle"
+    }
+   ]
+  },
+  {
+   "id": "fam-rod",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Rods",
+   "text": "Every rod form at the good grade, redone.",
+   "why": "Each picture: the item alone, held by the plain person, an approved hero beside it at the same scale, then game size. No baked effects; what an item does is an animated effect over it.",
+   "pick": [
+    "form-rod-lightning",
+    "form-rod-cluster",
+    "form-rod-cage"
+   ],
+   "items": [
+    {
+     "id": "form-rod-knob",
+     "label": "Iron rod",
+     "image": "../../../docs/clips/r25-casters/form-rod-knob.png",
+     "text": "a heavy rod ending in a round metal knob"
+    },
+    {
+     "id": "form-rod-lightning",
+     "label": "Lightning rod",
+     "image": "../../../docs/clips/r25-casters/form-rod-lightning.png",
+     "text": "the Storm Mage's: a two-pronged fork holding a ball"
+    },
+    {
+     "id": "form-rod-cage",
+     "label": "Cage rod",
+     "image": "../../../docs/clips/r25-casters/form-rod-cage.png",
+     "text": "a little cage of bars on the end, a stone caught inside"
+    },
+    {
+     "id": "form-rod-cluster",
+     "label": "Cluster rod",
+     "image": "../../../docs/clips/r25-casters/form-rod-cluster.png",
+     "text": "three crystals grown out of one root, set in the end"
+    },
+    {
+     "id": "form-rod-serpent",
+     "label": "Serpent rod",
+     "image": "../../../docs/clips/r25-casters/form-rod-serpent.png",
+     "text": "a snake winding up the rod, its head reared at the end"
+    }
+   ]
+  },
+  {
+   "id": "fam-sceptre",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Sceptres",
+   "text": "Every sceptre form at the good grade, redone.",
+   "why": "Each picture: the item alone, held by the plain person, an approved hero beside it at the same scale, then game size. No baked effects; what an item does is an animated effect over it.",
+   "pick": [
+    "form-sceptre-orb",
+    "form-sceptre-crown",
+    "form-sceptre-sun",
+    "form-sceptre-horned"
+   ],
+   "items": [
+    {
+     "id": "form-sceptre-orb",
+     "label": "Orb sceptre",
+     "image": "../../../docs/clips/r25-casters/form-sceptre-orb.png",
+     "text": "the Warlock's: a short gold sceptre, a big orb with a slit eye"
+    },
+    {
+     "id": "form-sceptre-crown",
+     "label": "Crown sceptre",
+     "image": "../../../docs/clips/r25-casters/form-sceptre-crown.png",
+     "text": "a ring of points like a little crown round a gem"
+    },
+    {
+     "id": "form-sceptre-sun",
+     "label": "Sun sceptre",
+     "image": "../../../docs/clips/r25-casters/form-sceptre-sun.png",
+     "text": "a sun disc with long rays on a short handle"
+    },
+    {
+     "id": "form-sceptre-flanged",
+     "label": "Flanged sceptre",
+     "image": "../../../docs/clips/r25-casters/form-sceptre-flanged.png",
+     "text": "a mace-like head of upright fins round a gem"
+    },
+    {
+     "id": "form-sceptre-eye",
+     "label": "Eye sceptre",
+     "image": "../../../docs/clips/r25-casters/form-sceptre-eye.png",
+     "text": "a fleshy socket on the end, an open eye in it, feelers round it"
+    },
+    {
+     "id": "form-sceptre-horned",
+     "label": "Horned sceptre",
+     "image": "../../../docs/clips/r25-casters/form-sceptre-horned.png",
+     "text": "two ridged horns curling up round a gem"
+    }
+   ]
+  },
+  {
+   "id": "fam-staff",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Staffs",
+   "text": "Every staff form at the good grade, redone.",
+   "why": "Each picture: the item alone, held by the plain person, an approved hero beside it at the same scale, then game size. No baked effects; what an item does is an animated effect over it.",
+   "pick": [
+    "form-staff-crystal",
+    "form-staff-skull",
+    "form-staff-bowl",
+    "form-staff-flake",
+    "form-staff-drift",
+    "form-staff-fork",
+    "form-staff-curl",
+    "form-staff-spine",
+    "form-staff-cradle",
+    "form-staff-totem",
+    "form-staff-crook"
+   ],
+   "items": [
+    {
+     "id": "form-staff-branch",
+     "label": "Gnarled branch",
+     "image": "../../../docs/clips/r25-casters/form-staff-branch.png",
+     "text": "a crooked branch, a knobbly end, a twig with leaves"
+    },
+    {
+     "id": "form-staff-crook",
+     "label": "Shepherd's crook",
+     "image": "../../../docs/clips/r25-casters/form-staff-crook.png",
+     "text": "the end curled round into a hook"
+    },
+    {
+     "id": "form-staff-quarter",
+     "label": "Quarterstaff",
+     "image": "../../../docs/clips/r25-casters/form-staff-quarter.png",
+     "text": "a plain straight pole, capped at both ends"
+    },
+    {
+     "id": "form-staff-crystal",
+     "label": "Crystal-topped staff",
+     "image": "../../../docs/clips/r25-casters/form-staff-crystal.png",
+     "text": "a big pointed crystal set in the end"
+    },
+    {
+     "id": "form-staff-skull",
+     "label": "Skull-topped staff",
+     "image": "../../../docs/clips/r25-casters/form-staff-skull.png",
+     "text": "a skull fixed on the end, seen from above"
+    },
+    {
+     "id": "form-staff-cage",
+     "label": "Caged orb staff",
+     "image": "../../../docs/clips/r25-casters/form-staff-cage.png",
+     "text": "an orb held in a cage of curved bars"
+    },
+    {
+     "id": "form-staff-ringed",
+     "label": "Ringed monk staff",
+     "image": "../../../docs/clips/r25-casters/form-staff-ringed.png",
+     "text": "a looped head with loose rings on it, they jingle"
+    },
+    {
+     "id": "form-staff-bowl",
+     "label": "Fire-bowl staff",
+     "image": "../../../docs/clips/r25-casters/form-staff-bowl.png",
+     "text": "the Pyromancer's: a dark staff with a bowl of coals on the end, always burning"
+    },
+    {
+     "id": "form-staff-flake",
+     "label": "Snowflake staff",
+     "image": "../../../docs/clips/r25-casters/form-staff-flake.png",
+     "text": "the Frost Mage's: a six-armed flake on the end"
+    },
+    {
+     "id": "form-staff-drift",
+     "label": "Driftwood staff",
+     "image": "../../../docs/clips/r25-casters/form-staff-drift.png",
+     "text": "the Water Mage's: a crook of driftwood cupping a ball of water"
+    },
+    {
+     "id": "form-staff-fork",
+     "label": "Storm fork staff",
+     "image": "../../../docs/clips/r25-casters/form-staff-fork.png",
+     "text": "two long prongs with a ball between their tips"
+    },
+    {
+     "id": "form-staff-curl",
+     "label": "Curled staff",
+     "image": "../../../docs/clips/r25-casters/form-staff-curl.png",
+     "text": "the Druid's: the end curled round in a spiral, a sprig of leaves"
+    },
+    {
+     "id": "form-staff-spine",
+     "label": "Spine staff",
+     "image": "../../../docs/clips/r25-casters/form-staff-spine.png",
+     "text": "the Necromancer's: stacked vertebrae, a horned skull on the end"
+    },
+    {
+     "id": "form-staff-cradle",
+     "label": "Light cradle staff",
+     "image": "../../../docs/clips/r25-casters/form-staff-cradle.png",
+     "text": "the Cleric's: a slim staff, a light orb held in a cupped cradle"
+    },
+    {
+     "id": "form-staff-totem",
+     "label": "Totem staff",
+     "image": "../../../docs/clips/r25-casters/form-staff-totem.png",
+     "text": "a carved face with spread painted wings at the end"
+    },
+    {
+     "id": "form-staff-spirit",
+     "label": "Feathered spirit stick",
+     "image": "../../../docs/clips/r25-casters/form-staff-spirit.png",
+     "text": "the Shaman's: a stick hung with feathers below a painted band"
+    },
+    {
+     "id": "form-staff-antler",
+     "label": "Antler staff",
+     "image": "../../../docs/clips/r25-casters/form-staff-antler.png",
+     "text": "a pair of branching antlers bound on the end"
+    },
+    {
+     "id": "form-staff-hourglass",
+     "label": "Hourglass staff",
+     "image": "../../../docs/clips/r25-casters/form-staff-hourglass.png",
+     "text": "an hourglass in a frame on the end"
+    },
+    {
+     "id": "form-staff-thorns",
+     "label": "Thorned staff",
+     "image": "../../../docs/clips/r25-casters/form-staff-thorns.png",
+     "text": "a knot of barbed thorns clutching a red stone"
+    },
+    {
+     "id": "form-staff-alembic",
+     "label": "Alembic staff",
+     "image": "../../../docs/clips/r25-casters/form-staff-alembic.png",
+     "text": "a glass bulb of brew on the end, a bent spout off it"
+    },
+    {
+     "id": "form-staff-tentacle",
+     "label": "Tentacle staff",
+     "image": "../../../docs/clips/r25-casters/form-staff-tentacle.png",
+     "text": "the end twists into a curling feeler round an eye"
+    }
+   ]
+  },
+  {
+   "id": "fam-orb",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Orbs",
+   "text": "Every orb form at the good grade, redone.",
+   "why": "Each picture: the item alone, held by the plain person, an approved hero beside it at the same scale, then game size. No baked effects; what an item does is an animated effect over it.",
+   "pick": [
+    "form-orb-glass",
+    "form-orb-claw",
+    "form-orb-ringed"
+   ],
+   "items": [
+    {
+     "id": "form-orb-glass",
+     "label": "Glass orb",
+     "image": "../../../docs/clips/r25-casters/form-orb-glass.png",
+     "text": "a plain glass ball resting in the open hand"
+    },
+    {
+     "id": "form-orb-claw",
+     "label": "Orb in a claw",
+     "image": "../../../docs/clips/r25-casters/form-orb-claw.png",
+     "text": "the ball held in a metal claw on a short stem"
+    },
+    {
+     "id": "form-orb-ringed",
+     "label": "Ringed orb",
+     "image": "../../../docs/clips/r25-casters/form-orb-ringed.png",
+     "text": "a ball with a ring round it like a little planet"
+    },
+    {
+     "id": "form-orb-caged",
+     "label": "Caged orb",
+     "image": "../../../docs/clips/r25-casters/form-orb-caged.png",
+     "text": "a ball shut in a cage of bands"
+    },
+    {
+     "id": "form-orb-shards",
+     "label": "Shard orb",
+     "image": "../../../docs/clips/r25-casters/form-orb-shards.png",
+     "text": "a ball with crystal shards grown up round its back"
+    },
+    {
+     "id": "form-orb-smoke",
+     "label": "Smoke orb",
+     "image": "../../../docs/clips/r25-casters/form-orb-smoke.png",
+     "text": "a dark ball with smoke curling inside, leaking out"
+    }
+   ]
+  },
+  {
+   "id": "fam-tome",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Tomes",
+   "text": "Every tome form at the good grade, redone.",
+   "why": "Each picture: the item alone, held by the plain person, an approved hero beside it at the same scale, then game size. No baked effects; what an item does is an animated effect over it.",
+   "pick": [
+    "form-tome-book",
+    "form-tome-grimoire",
+    "form-tome-open",
+    "form-tome-scroll"
+   ],
+   "items": [
+    {
+     "id": "form-tome-book",
+     "label": "Plain book",
+     "image": "../../../docs/clips/r25-casters/form-tome-book.png",
+     "text": "a closed book, a plain cloth cover"
+    },
+    {
+     "id": "form-tome-strapped",
+     "label": "Strapped tome",
+     "image": "../../../docs/clips/r25-casters/form-tome-strapped.png",
+     "text": "a thick tome with a strap and buckle round it"
+    },
+    {
+     "id": "form-tome-grimoire",
+     "label": "Grimoire",
+     "image": "../../../docs/clips/r25-casters/form-tome-grimoire.png",
+     "text": "metal corners, a lock, a sigil on the cover"
+    },
+    {
+     "id": "form-tome-open",
+     "label": "Open book",
+     "image": "../../../docs/clips/r25-casters/form-tome-open.png",
+     "text": "held open on the palm, the pages showing"
+    },
+    {
+     "id": "form-tome-chained",
+     "label": "Chained grimoire",
+     "image": "../../../docs/clips/r25-casters/form-tome-chained.png",
+     "text": "a heavy book on a chain"
+    },
+    {
+     "id": "form-tome-herbal",
+     "label": "Herbal",
+     "image": "../../../docs/clips/r25-casters/form-tome-herbal.png",
+     "text": "a fat book stuffed with pressed leaves"
+    },
+    {
+     "id": "form-tome-scroll",
+     "label": "Scroll",
+     "image": "../../../docs/clips/r25-casters/form-tome-scroll.png",
+     "text": "a scroll unrolled between its two rolls"
+    },
+    {
+     "id": "form-tome-eyebook",
+     "label": "Bound eye book",
+     "image": "../../../docs/clips/r25-casters/form-tome-eyebook.png",
+     "text": "a book in grey hide with an eye set in the cover"
+    }
+   ]
+  },
+  {
+   "id": "fam-fetish",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Fetishs",
+   "text": "Every fetish form at the good grade, redone.",
+   "why": "Each picture: the item alone, held by the plain person, an approved hero beside it at the same scale, then game size. No baked effects; what an item does is an animated effect over it.",
+   "pick": [
+    "form-fetish-doll",
+    "form-fetish-idol",
+    "form-fetish-rattle"
+   ],
+   "items": [
+    {
+     "id": "form-fetish-bundle",
+     "label": "Feather bundle",
+     "image": "../../../docs/clips/r25-casters/form-fetish-bundle.png",
+     "text": "feathers and a bone tied to a short stick"
+    },
+    {
+     "id": "form-fetish-doll",
+     "label": "Hex poppet",
+     "image": "../../../docs/clips/r25-casters/form-fetish-doll.png",
+     "text": "a stitched sackcloth doll, two pins in it"
+    },
+    {
+     "id": "form-fetish-rattle",
+     "label": "Gourd rattle",
+     "image": "../../../docs/clips/r25-casters/form-fetish-rattle.png",
+     "text": "a dried gourd on a handle, painted, seeds inside"
+    },
+    {
+     "id": "form-fetish-mask",
+     "label": "Mask on a stick",
+     "image": "../../../docs/clips/r25-casters/form-fetish-mask.png",
+     "text": "a small carved face held up on a stick"
+    },
+    {
+     "id": "form-fetish-idol",
+     "label": "Little idol",
+     "image": "../../../docs/clips/r25-casters/form-fetish-idol.png",
+     "text": "a squat carved figure held in the fist"
+    }
+   ]
+  },
+  {
+   "id": "fam-censer",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Censers",
+   "text": "Every censer form at the good grade, redone.",
+   "why": "Each picture: the item alone, held by the plain person, an approved hero beside it at the same scale, then game size. No baked effects; what an item does is an animated effect over it.",
+   "pick": [
+    "form-censer-thurible",
+    "form-censer-lantern",
+    "form-censer-skull"
+   ],
+   "items": [
+    {
+     "id": "form-censer-thurible",
+     "label": "Thurible",
+     "image": "../../../docs/clips/r25-casters/form-censer-thurible.png",
+     "text": "a round pierced pot on a chain, incense smoke rising"
+    },
+    {
+     "id": "form-censer-lantern",
+     "label": "Lantern censer",
+     "image": "../../../docs/clips/r25-casters/form-censer-lantern.png",
+     "text": "a square lantern on a chain, a candle burning inside"
+    },
+    {
+     "id": "form-censer-skull",
+     "label": "Skull censer",
+     "image": "../../../docs/clips/r25-casters/form-censer-skull.png",
+     "text": "a skull hung on a chain, smoke out of its eyes"
+    }
+   ]
+  },
+  {
+   "id": "fam-symbol",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Holy symbols",
+   "text": "Every holy symbol form at the good grade, redone.",
+   "why": "Each picture: the item alone, held by the plain person, an approved hero beside it at the same scale, then game size. No baked effects; what an item does is an animated effect over it.",
+   "pick": [
+    "form-symbol-sun",
+    "form-symbol-star",
+    "form-symbol-wheel"
+   ],
+   "items": [
+    {
+     "id": "form-symbol-sun",
+     "label": "Sun disc",
+     "image": "../../../docs/clips/r25-casters/form-symbol-sun.png",
+     "text": "a sun disc with rays on a short handle"
+    },
+    {
+     "id": "form-symbol-moon",
+     "label": "Crescent",
+     "image": "../../../docs/clips/r25-casters/form-symbol-moon.png",
+     "text": "a crescent moon held up"
+    },
+    {
+     "id": "form-symbol-star",
+     "label": "Star of eight",
+     "image": "../../../docs/clips/r25-casters/form-symbol-star.png",
+     "text": "an eight-pointed star"
+    },
+    {
+     "id": "form-symbol-wheel",
+     "label": "Wheel",
+     "image": "../../../docs/clips/r25-casters/form-symbol-wheel.png",
+     "text": "a spoked wheel in a ring"
+    },
+    {
+     "id": "form-symbol-hand",
+     "label": "Open hand",
+     "image": "../../../docs/clips/r25-casters/form-symbol-hand.png",
+     "text": "an open hand with an eye in the palm"
+    }
+   ]
+  },
+  {
+   "id": "fam-flask",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Flasks",
+   "text": "Every flask form at the good grade, redone.",
+   "why": "Each picture: the item alone, held by the plain person, an approved hero beside it at the same scale, then game size. No baked effects; what an item does is an animated effect over it.",
+   "pick": [
+    "form-flask-cone",
+    "form-flask-round",
+    "form-flask-vial",
+    "form-flask-bottle"
+   ],
+   "items": [
+    {
+     "id": "form-flask-round",
+     "label": "Round flask",
+     "image": "../../../docs/clips/r25-casters/form-flask-round.png",
+     "text": "a round-bellied flask held by the neck"
+    },
+    {
+     "id": "form-flask-vial",
+     "label": "Long vial",
+     "image": "../../../docs/clips/r25-casters/form-flask-vial.png",
+     "text": "the Alchemist's: a long thin glass tube"
+    },
+    {
+     "id": "form-flask-cone",
+     "label": "Cone flask",
+     "image": "../../../docs/clips/r25-casters/form-flask-cone.png",
+     "text": "a flat-bottomed cone flask, wide at the base"
+    },
+    {
+     "id": "form-flask-bottle",
+     "label": "Corked bottle",
+     "image": "../../../docs/clips/r25-casters/form-flask-bottle.png",
+     "text": "a squat potion bottle with a big cork and a label"
+    },
+    {
+     "id": "form-flask-skullflask",
+     "label": "Skull bottle",
+     "image": "../../../docs/clips/r25-casters/form-flask-skullflask.png",
+     "text": "a bottle blown in the shape of a skull"
+    }
+   ]
+  },
+  {
+   "id": "mix",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Mixes",
+   "text": "Any piece with any piece, as a creator would put them together.",
+   "why": "Schools here only colour the focus; their effect is the animated touch (see the films card).",
+   "pick": [
+    "mix-ember",
+    "mix-grave",
+    "mix-sunrod",
+    "mix-pact",
+    "mix-thorn",
+    "mix-seer",
+    "mix-frostrod",
+    "mix-chime"
+   ],
+   "items": [
+    {
+     "id": "mix-ember",
+     "label": "Ember staff",
+     "image": "../../../docs/clips/r25-casters/mix-ember.png",
+     "text": "fine fire-bowl staff (iron) of fire dressed with ribbons"
+    },
+    {
+     "id": "mix-hedge",
+     "label": "Hedge-witch stick",
+     "image": "../../../docs/clips/r25-casters/mix-hedge.png",
+     "text": "crude gnarled branch (twig) of hexes dressed with bone charm"
+    },
+    {
+     "id": "mix-tide",
+     "label": "Tide crook",
+     "image": "../../../docs/clips/r25-casters/mix-tide.png",
+     "text": "good shepherd's crook (pale ash) of water dressed with bead string"
+    },
+    {
+     "id": "mix-grave",
+     "label": "Gravecaller",
+     "image": "../../../docs/clips/r25-casters/mix-grave.png",
+     "text": "fine skull-topped staff (blackthorn) of necromancy dressed with feathers"
+    },
+    {
+     "id": "mix-sunrod",
+     "label": "Sunrise sceptre",
+     "image": "../../../docs/clips/r25-casters/mix-sunrod.png",
+     "text": "legendary sun sceptre (gold) of radiant"
+    },
+    {
+     "id": "mix-pact",
+     "label": "Pact sceptre",
+     "image": "../../../docs/clips/r25-casters/mix-pact.png",
+     "text": "cracked fine horned sceptre (obsidian) of demonic"
+    },
+    {
+     "id": "mix-storm",
+     "label": "Old storm fork",
+     "image": "../../../docs/clips/r25-casters/mix-storm.png",
+     "text": "mended plain storm fork staff (copper) of lightning"
+    },
+    {
+     "id": "mix-thorn",
+     "label": "Bloodbriar wand",
+     "image": "../../../docs/clips/r25-casters/mix-thorn.png",
+     "text": "good briar wand (blackthorn) of blood"
+    },
+    {
+     "id": "mix-seer",
+     "label": "Seer orb",
+     "image": "../../../docs/clips/r25-casters/mix-seer.png",
+     "text": "fine ringed orb (silver) of mind"
+    },
+    {
+     "id": "mix-grove",
+     "label": "Grove staff",
+     "image": "../../../docs/clips/r25-casters/mix-grove.png",
+     "text": "fine antler staff (wood) of nature dressed with bead string"
+    },
+    {
+     "id": "mix-deep",
+     "label": "Deep grimoire",
+     "image": "../../../docs/clips/r25-casters/mix-deep.png",
+     "text": "fine chained grimoire (iron) of eldritch"
+    },
+    {
+     "id": "mix-brew",
+     "label": "Brewer alembic",
+     "image": "../../../docs/clips/r25-casters/mix-brew.png",
+     "text": "good alembic staff (copper) of alchemy dressed with cloth wrap"
+    },
+    {
+     "id": "mix-frostrod",
+     "label": "Hoarfrost rod",
+     "image": "../../../docs/clips/r25-casters/mix-frostrod.png",
+     "text": "fine cluster rod (silver) of frost"
+    },
+    {
+     "id": "mix-chime",
+     "label": "Chiming monk staff",
+     "image": "../../../docs/clips/r25-casters/mix-chime.png",
+     "text": "legendary ringed monk staff (bronze) of air dressed with bells"
+    },
+    {
+     "id": "mix-broken",
+     "label": "Broken apprentice wand",
+     "image": "../../../docs/clips/r25-casters/mix-broken.png",
+     "text": "splintered plain star wand (wood) of radiant"
+    },
+    {
+     "id": "mix-quake",
+     "label": "Quake idol",
+     "image": "../../../docs/clips/r25-casters/mix-quake.png",
+     "text": "fine little idol (stone) of earth"
+    }
+   ]
+  },
+  {
+   "id": "schools",
+   "kind": "board",
+   "rarity": "rare",
+   "title": "School touches, animated",
+   "text": "Each school on a staff and a sword: close up, whole, game size.",
+   "why": "Replaces every baked school touch. A new module draws each over the sprite every frame, with its own motion: flames climb, frost falls, water drips, pebbles orbit, wind whirls, lightning flickers, blood is drawn in. Soft outline.",
+   "pick": [
+    "school-fire",
+    "school-frost",
+    "school-water",
+    "school-earth",
+    "school-air",
+    "school-storm",
+    "school-plant",
+    "school-radiant",
+    "school-dark",
+    "school-alchemy",
+    "school-blood",
+    "school-mind"
+   ],
+   "items": [
+    {
+     "id": "school-fire",
+     "label": "Fire",
+     "video": "../../../docs/clips/r25-casters/fx/school-fire.mp4",
+     "text": "My pick: keep. Licks climb and sway; embers drift up."
+    },
+    {
+     "id": "school-frost",
+     "label": "Frost",
+     "video": "../../../docs/clips/r25-casters/fx/school-frost.mp4",
+     "text": "My pick: keep. Flakes fall slowly, spikes grow and snap."
+    },
+    {
+     "id": "school-water",
+     "label": "Water",
+     "video": "../../../docs/clips/r25-casters/fx/school-water.mp4",
+     "text": "My pick: keep. Drops swell and fall; a stream circles."
+    },
+    {
+     "id": "school-earth",
+     "label": "Earth",
+     "video": "../../../docs/clips/r25-casters/fx/school-earth.mp4",
+     "text": "My pick: keep. Heavy pebbles orbit and tumble."
+    },
+    {
+     "id": "school-air",
+     "label": "Air",
+     "video": "../../../docs/clips/r25-casters/fx/school-air.mp4",
+     "text": "My pick: keep. Fast whirling streaks, a feather tumbling."
+    },
+    {
+     "id": "school-storm",
+     "label": "Lightning",
+     "video": "../../../docs/clips/r25-casters/fx/school-storm.mp4",
+     "text": "My pick: keep. Flickering arcs, no outline."
+    },
+    {
+     "id": "school-plant",
+     "label": "Plants",
+     "video": "../../../docs/clips/r25-casters/fx/school-plant.mp4",
+     "text": "My pick: keep. Leaves sprout, unfurl, fall away."
+    },
+    {
+     "id": "school-radiant",
+     "label": "Radiant",
+     "video": "../../../docs/clips/r25-casters/fx/school-radiant.mp4",
+     "text": "My pick: keep. Glints open and close, light rises."
+    },
+    {
+     "id": "school-dark",
+     "label": "Necromancy",
+     "video": "../../../docs/clips/r25-casters/fx/school-dark.mp4",
+     "text": "My pick: keep. Pale soul wisps wind up in a helix, tails waving."
+    },
+    {
+     "id": "school-alchemy",
+     "label": "Alchemy",
+     "video": "../../../docs/clips/r25-casters/fx/school-alchemy.mp4",
+     "text": "My pick: keep. Bubbles swell and pop into droplets."
+    },
+    {
+     "id": "school-hex",
+     "label": "Hexes",
+     "video": "../../../docs/clips/r25-casters/fx/school-hex.mp4",
+     "text": "Could be better: the runes are thick and soft at game size."
+    },
+    {
+     "id": "school-occult",
+     "label": "Demonic",
+     "video": "../../../docs/clips/r25-casters/fx/school-occult.mp4",
+     "text": "Could be better: the dark flames read as red blots small."
+    },
+    {
+     "id": "school-eldritch",
+     "label": "Eldritch",
+     "video": "../../../docs/clips/r25-casters/fx/school-eldritch.mp4",
+     "text": "Could be better: feelers clump on a short blade."
+    },
+    {
+     "id": "school-blood",
+     "label": "Blood",
+     "video": "../../../docs/clips/r25-casters/fx/school-blood.mp4",
+     "text": "My pick: keep. Drops spiral in like a siphon."
+    },
+    {
+     "id": "school-mind",
+     "label": "Mind",
+     "video": "../../../docs/clips/r25-casters/fx/school-mind.mp4",
+     "text": "My pick: keep. Broken rings pulse out, motes weave."
+    },
+    {
+     "id": "school-nature",
+     "label": "Nature",
+     "video": "../../../docs/clips/r25-casters/fx/school-nature.mp4",
+     "text": "Could be better: close to plants; the swirl helps."
+    },
+    {
+     "id": "idle",
+     "label": "Sparks, smoke, candle",
+     "video": "../../../docs/clips/r25-casters/fx/idle-amber.mp4",
+     "text": "The amber wand's weak sparks, a censer's smoke, the lantern's candle, the fire bowl's blaze."
+    },
+    {
+     "id": "axe",
+     "label": "On an axe",
+     "video": "../../../docs/clips/r25-casters/fx/on-axe-wand.mp4",
+     "text": "The same system on an axe (anchor worked out from its picture) and the amber wand."
+    }
+   ]
+  }
+ ]
+}

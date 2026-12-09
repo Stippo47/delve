@@ -214,11 +214,11 @@ export const TOUCHES = {
   dark: { name: 'Necromancy', draw(ctx, G) {
     for (let i = 0; i < 4; i++) {
       const [ph] = life(G, i, 2.1, 13), turn = ph * TAU * 1.1 + i / 4 * TAU, lift = ph * 20 * G.k, side = Math.cos(turn) * G.r * 0.95;
-      const x = G.P[0] + G.up[0] * lift - G.up[1] * side, y = G.P[1] + G.up[1] * lift + G.up[0] * side, s = G.k * 2.6 * (1 - ph * 0.55);
-      ctx.globalAlpha = clamp01(ph / 0.12) * (1 - ph * ph);
+      const x = G.P[0] + G.up[0] * lift - G.up[1] * side, y = G.P[1] + G.up[1] * lift + G.up[0] * side, s = G.k * 3 * (1 - ph * 0.5);
+      ctx.globalAlpha = 0.85 * clamp01(ph / 0.12) * (1 - ph * ph);
       ctx.save(); ctx.translate(x, y); ctx.rotate(upRot(G) + Math.sin(turn) * 0.5);
-      inked(ctx, () => { ctx.beginPath(); ctx.arc(0, 0, s, 0, Math.PI); ctx.bezierCurveTo(-s * 1.1, -s * 1.2, s * 0.3 + Math.sin(G.T * 6 + i) * s, -s * 1.8, Math.sin(G.T * 6 + i) * s * 0.6, -s * 3.2); ctx.bezierCurveTo(s * 0.6, -s * 1.8, s * 1.1, -s * 1, s, 0); ctx.closePath(); }, '#8EE04A');
-      ctx.fillStyle = '#D8FFA0'; ctx.beginPath(); ctx.arc(0, s * 0.15, s * 0.5, 0, Math.PI); ctx.quadraticCurveTo(s * 0.3, -s * 0.9, 0, -s * 1.5); ctx.quadraticCurveTo(-s * 0.3, -s * 0.9, -s * 0.5, s * 0.15); ctx.fill();
+      inked(ctx, () => { ctx.beginPath(); ctx.arc(0, 0, s, 0, Math.PI); ctx.bezierCurveTo(-s * 1.1, -s * 1.4, s * 0.6 + Math.sin(G.T * 6 + i) * s * 1.4, -s * 2.4, Math.sin(G.T * 6 + i + 1) * s * 1.1, -s * 4.2); ctx.bezierCurveTo(s * 0.4 + Math.sin(G.T * 6 + i) * s * 0.6, -s * 2.2, s * 1.1, -s * 1.1, s, 0); ctx.closePath(); }, '#A8EC64');
+      ctx.fillStyle = '#E2FFB8'; ctx.beginPath(); ctx.arc(0, s * 0.15, s * 0.5, 0, Math.PI); ctx.quadraticCurveTo(s * 0.3, -s * 0.9, 0, -s * 1.5); ctx.quadraticCurveTo(-s * 0.3, -s * 0.9, -s * 0.5, s * 0.15); ctx.fill();
       ctx.restore();
     }
     ctx.globalAlpha = 1;

@@ -519,7 +519,7 @@ FORMS.sceptre = {
   sun: { name: 'Sun sceptre', material: 'gold', note: 'a sun disc with long rays on a short handle', head(K, X) {
     const { s, y, w, g } = X, r = 9 * g, cy = y + r * 1.55 + 2, m = ownMetal(s, '#EBB13C');
     const wr = headWear(K, s, 0, cy, r);
-    const rays = Array.from({ length: 12 }, (_, i) => { const a = i * 30 * R, L2 = r * (i % 2 ? 1.45 : 1.8); return poly([[Math.cos(a - 0.2) * r * 0.9, cy + Math.sin(a - 0.2) * r * 0.9], [Math.cos(a) * L2, cy + Math.sin(a) * L2], [Math.cos(a + 0.2) * r * 0.9, cy + Math.sin(a + 0.2) * r * 0.9]]); }).join(' ');
+    const rays = Array.from({ length: 8 }, (_, i) => { const a = (i * 45 + 22.5) * R, L2 = r * (i % 2 ? 1.5 : 1.8); return blob([[Math.cos(a - 0.3) * r * 0.9, cy + Math.sin(a - 0.3) * r * 0.9], [Math.cos(a) * L2, cy + Math.sin(a) * L2], [Math.cos(a + 0.3) * r * 0.9, cy + Math.sin(a + 0.3) * r * 0.9]], 0.4); }).join(' ');
     K.shape(rr(0, y, w + 3, 6, 2) + ' ' + rays + ' ' + circ(0, cy, r), { color: m, shadow: 2, mask: wr.mask, decor: paint(circ(0, cy, r * 0.62), focusCol(s, light(m, 1.18))) });
     headCracks(K, s, 0, cy, r);
     return [0, cy, r];
@@ -940,7 +940,7 @@ function symbolHead(K, X, kind) {
   const wr = headWear(K, s, 0, cy, r), o = { color: m, shadow: 2.3, mask: wr.mask };
   const neck = rr(0, y - 1, w + 3, 6, 2);
   if (s.grade <= 1) rough(K, s, y, w);
-  if (kind === 'sun') K.shape(neck + ' ' + softStar(0, cy, 12, r * 1.32, r * 0.82), { ...o, decor: paint(circ(0, cy, r * 0.6), light(m, 1.12)) + (s.school !== 'none' ? paint(circ(0, cy, r * 0.3), sc(s).c) : '') });
+  if (kind === 'sun') K.shape(neck + ' ' + blob(starPts(0, cy, 8, r * 1.42, r * 0.9), 0.55), { ...o, decor: paint(circ(0, cy, r * 0.6), light(m, 1.12)) + (s.school !== 'none' ? paint(circ(0, cy, r * 0.3), sc(s).c) : '') });
   if (kind === 'moon') { const d = r * 0.45, rb = r * 0.82, xi = (d * d + r * r - rb * rb) / (2 * d), yi = Math.sqrt(r * r - xi * xi); K.shape(neck + ' ' + `M ${f(xi)} ${f(cy - yi)} A ${f(r)} ${f(r)} 0 1 0 ${f(xi)} ${f(cy + yi)} A ${f(rb)} ${f(rb)} 0 1 1 ${f(xi)} ${f(cy - yi)} Z`, { ...o, decor: paint(circ(-r * 0.62, cy, r * 0.16), focusCol(s, light(m, 1.25))) }); } // a crescent opening to the side
   if (kind === 'star') K.shape(neck + ' ' + softStar(0, cy, 8, r * 1.3, r * 0.55), { ...o, decor: paint(circ(0, cy, r * 0.3), focusCol(s, light(m, 1.2))) });
   if (kind === 'wheel') K.shape(neck + ' ' + `${circ(0, cy, r)} ${hole(circ(0, cy, r * 0.74))} ` + [0, 60, 120].map((a) => band([[Math.cos(a * R) * r * 0.8, cy + Math.sin(a * R) * r * 0.8], [-Math.cos(a * R) * r * 0.8, cy - Math.sin(a * R) * r * 0.8]], 1.5)).join(' ') + ' ' + circ(0, cy, r * 0.28), { ...o, decor: s.school !== 'none' ? paint(circ(0, cy, r * 0.18), sc(s).c) : '' });

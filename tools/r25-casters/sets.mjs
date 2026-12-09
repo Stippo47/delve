@@ -4,7 +4,7 @@ import { POOL, MATERIALS, MATERIAL_LADDER, GRADES, CONDITIONS, DECORS, normalCas
 const it = (id, name, spec, text) => { const s = normalCaster(spec); return { id, name, spec: s, text: text || describeCaster(s) }; };
 export const REF = { wand: '@warlock', rod: '@storm', sceptre: '@warlock', staff: '@frost', orb: '@seer', tome: '@seer', fetish: '@shaman', censer: '@cleric', symbol: '@cleric', flask: '@alchemist' };
 export const SETS = {
-  form: POOL.map((p) => it(p.id, p.name, { ...p.spec, grade: 2 }, p.note)),
+  form: POOL.map((p) => it(p.id, p.name, { ...p.spec, grade: p.id === 'wand-amber' ? 1 : 2 }, p.note)), // the amber wand at its plain grade: the designer's base
   wandmat: MATERIAL_LADDER.map((m) => it(m, 'Amber wand, ' + MATERIALS[m].name.toLowerCase(), { family: 'wand', form: 'amber', material: m, grade: 1 })),
   wandgrade: GRADES.map((g) => it('g' + g.id, `${g.name} amber wand`, { family: 'wand', form: 'amber', grade: g.id }, g.note)),
   wandcond: ['cracked', 'splintered', 'mended', 'shattered'].map((c) => it(c, CONDITIONS[c].name + ' amber wand', { family: 'wand', form: 'amber', grade: 1, condition: c }, CONDITIONS[c].note)),
