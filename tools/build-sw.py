@@ -12,7 +12,7 @@ files = ["./", "index.html", "manifest.webmanifest"]
 files += sorted(str(p.relative_to(ROOT)).replace("\\", "/") for p in (ROOT / "icons").glob("*.png"))
 files += sorted(str(p.relative_to(ROOT)).replace("\\", "/") for p in (ROOT / "js").glob("*.js") if p.name != "lab.js")
 files += sorted(str(p.relative_to(ROOT)).replace("\\", "/") for p in (ROOT / "css").glob("*.css"))
-files += sorted(str(p.relative_to(ROOT)).replace("\\", "/") for p in (ROOT / "art").rglob("*.svg"))
+files += sorted(str(p.relative_to(ROOT)).replace("\\", "/") for p in (ROOT / "art").rglob("*.svg") if not p.relative_to(ROOT / "art").parts[0] in ("r24", "r25"))  # (round 25, lead: art/r24 and art/r25 are gear and art libraries the game does not load yet; ~4 MB the phone needn't cache)
 files += sorted(str(p.relative_to(ROOT)).replace("\\", "/") for p in (ROOT / "sfx").glob("*.m4a"))  # (round 21, lane sound21: the recorded sounds, about 1.3 MB)
 
 lines, line = [], "const FILES = ["

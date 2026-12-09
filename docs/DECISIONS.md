@@ -1940,3 +1940,4 @@ Polish pass merged (p25-fx, p25-foes, p25-rooms, p25-gear), decks resent with a 
 designer: sporeling (four tries, unchanged: a face or a different mushroom?), the crown's new velvet cap, the war bear's
 cloth caparison instead of steel, and two one-line game changes left unmade: render.js floor pad 48 -> 56 (door crowns
 flush with walls) and a per-place void colour (sea all round the ship deck).
+- 0.71.1 (lead): the offline cache leaves out art/r24 and art/r25 (libraries not loaded by the game; ~4 MB less to download).
