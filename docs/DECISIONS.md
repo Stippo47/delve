@@ -1909,3 +1909,9 @@ bars freeze (spider count, gladiator bar), long names shorten to "Bandit +2"; al
 0.69.0, the designer: "the previews in delve end to soon after showing off ability. Should have like a 1-2 second delay
 more than what it has now." Every preview (abilities, traits, attacks, foe moves) now plays 1.5 s past its own end
 before it starts again (js/preview-sim.js PREVIEW_HOLD); the checkers count the hold.
+
+## Round 25 (2026-12-08): automated video posting
+The designer: "Look into automated video posting. Handled by you". Research and plan in docs/VIDEO-POSTING.md; questions
+in Riffle deck r25-posting. Lead's pick: YouTube Shorts first (no review since 2 Nov 2026, 100 uploads/day), Instagram
+Reels second, TikTok drafts until its audit; nightly film + Riffle approval swipe before anything goes public. Nothing
+built until the designer answers and makes the accounts.

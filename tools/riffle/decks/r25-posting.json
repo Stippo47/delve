@@ -1,0 +1,97 @@
+{
+ "title": "Posting films automatically",
+ "topic": "builds",
+ "stack": "r25-posting",
+ "order": 1,
+ "cards": [
+  {
+   "id": "plan",
+   "kind": "design",
+   "rarity": "rare",
+   "title": "Auto-posting plan",
+   "text": "Each night I film a fight and queue it here. You approve it, and it posts at a set time.",
+   "why": "Making and posting films becomes a daily habit that costs you one swipe. Nothing goes public without your yes. Each week a short report shows which fights held people.",
+   "pick": "Build it, starting with YouTube Shorts.",
+   "details": "Every night on the PC:\n- pick a fight not posted lately\n- search for a close, dramatic seed\n- film it tall with sound\n- check it\n- write a title like \"73 rats vs one Paladin\"\n\nIt lands in a Riffle \"to post\" deck. A go swipe approves it, and it uploads at a set time. Every post is logged with its link, and views come back weekly."
+  },
+  {
+   "id": "where",
+   "kind": "options",
+   "rarity": "rare",
+   "title": "Where to post",
+   "text": "YouTube is ready now. Instagram needs a Creator account. TikTok posts only privately until its review passes.",
+   "why": "YouTube dropped its review for new apps in November, so posts go public straight away. TikTok's review has no stated wait, so it can only post privately until then. Meanwhile films can land in your TikTok drafts for a one-tap post. My pick: YouTube first, Instagram once it runs smoothly, TikTok drafts later.",
+   "options": [
+    {
+     "id": "yt",
+     "label": "YouTube Shorts"
+    },
+    {
+     "id": "ig",
+     "label": "Instagram Reels"
+    },
+    {
+     "id": "tt",
+     "label": "TikTok (drafts until review)"
+    }
+   ],
+   "multi": true,
+   "pick": "yt"
+  },
+  {
+   "id": "often",
+   "kind": "options",
+   "rarity": "uncommon",
+   "title": "How often",
+   "text": "How many films a week?",
+   "why": "Shorts reward a steady rhythm. Daily means a swipe a day; you can approve a week's batch at once. My pick: one a day, approved weekly.",
+   "options": [
+    {
+     "id": "daily",
+     "label": "One a day"
+    },
+    {
+     "id": "few",
+     "label": "Three a week"
+    },
+    {
+     "id": "weekly",
+     "label": "One a week"
+    }
+   ],
+   "pick": "daily"
+  },
+  {
+   "id": "look",
+   "kind": "options",
+   "rarity": "uncommon",
+   "title": "Which look to post",
+   "text": "Post with the name bars, without them, or mix?",
+   "why": "Bars say who is fighting at a glance. Without them the fight fills the screen and looks less like a game menu. My pick: mix for two weeks, keep what holds viewers.",
+   "options": [
+    {
+     "id": "bars",
+     "label": "With name bars"
+    },
+    {
+     "id": "clean",
+     "label": "Without bars"
+    },
+    {
+     "id": "mix",
+     "label": "Mix and compare views"
+    }
+   ],
+   "pick": "mix"
+  },
+  {
+   "id": "you",
+   "kind": "question",
+   "rarity": "epic",
+   "title": "What I need from you",
+   "text": "The accounts, a public name, and one sign-in per platform. I can't make accounts or type passwords for you.",
+   "why": "The posting script needs your permission once per account. Its keys stay on the PC, outside every repo, like Riffle's push key. Setting up the Google and Meta developer apps takes about 15 minutes each. I can talk you through it on screen.",
+   "pick": "Start with a YouTube channel, under the game's name or another you choose. Tell me when it exists and we set up the sign-in together."
+  }
+ ]
+}
