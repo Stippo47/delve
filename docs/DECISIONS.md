@@ -1941,3 +1941,9 @@ designer: sporeling (four tries, unchanged: a face or a different mushroom?), th
 cloth caparison instead of steel, and two one-line game changes left unmade: render.js floor pad 48 -> 56 (door crowns
 flush with walls) and a per-place void colour (sea all round the ship deck).
 - 0.71.1 (lead): the offline cache leaves out art/r24 and art/r25 (libraries not loaded by the game; ~4 MB less to download).
+Lead, "Lots of credits left. Find something to do": two bench pages from round 25's art, nothing in fights changed.
+zoo.html (lane zoo25): every r25 foe and prop at game size by family, moving parts animated (tail springs, toad tongue,
+scorpion strike, centipede crawl, wings), iron golem head/hand builder, elemental heads, fx-touch idle effects.
+dresser.html (lane dress25): dress the plain person in any mix of the r25 gear, school effects animated, idle/attack
+poses, random with kept slots, share codes; gear-body.js wearBody tunic bug fixed, gear-casters dressFolk stacks.
+Known for wiring later: casting items' arm-r-weapon part isn't posed by poseFor. Links from lab.html. 0.71.3.
