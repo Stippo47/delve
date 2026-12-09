@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">
+<!-- TOADSTOOL BRUTE (round 25, r25-arcane; the designer: 'No arms. Hands are weird'): mushroom folk seen from above: one great red cap with cream spots that is head and body together, its pale gills a lip at the front edge; two plain rounded mitts of pale mushroom flesh tucked under the cap's front edge, the way the heroes' and the troll's fists sit (no stalk arms, no fingers). No face. #arm-l/#arm-r, #body. Parts in draw order inside #sprite; the game draws the outline. Facing = DOWN (+y), centre (100,100). -->
+<defs>
+<radialGradient id="gHand" cx="0.38" cy="0.35" r="0.75"><stop offset="0" stop-color="#F8D4B2"/><stop offset="1" stop-color="#DFA57F"/></radialGradient><linearGradient id="gUnder" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A2E2A" stop-opacity="0.5"/><stop offset="0.45" stop-color="#5A2E2A" stop-opacity="0"/></linearGradient><linearGradient id="gFace" x1="0" y1="95" x2="0" y2="153" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#B07560"/><stop offset="0.2" stop-color="#D9A27F"/><stop offset="0.45" stop-color="#F2C7A0"/><stop offset="0.85" stop-color="#F4CBA6"/><stop offset="1" stop-color="#E6B590"/></linearGradient><linearGradient id="gFaceSide" x1="100" y1="0" x2="156" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8A4E36" stop-opacity="0"/><stop offset="1" stop-color="#8A4E36" stop-opacity="0.28"/></linearGradient>
+<path id="s1" d="M -4 -13 H 4 A 10 10 0 0 1 14 -3 V 3 A 10 10 0 0 1 4 13 H -4 A 10 10 0 0 1 -14 3 V -3 A 10 10 0 0 1 -4 -13 Z"/>
+<linearGradient id="g1" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#F4EEE3"/><stop offset="1" stop-color="#D9C397"/></linearGradient>
+<linearGradient id="g2" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8F7032" stop-opacity="0"/><stop offset="1" stop-color="#8F7032" stop-opacity="0.42"/></linearGradient>
+<path id="s2" d="M -4 -13 H 4 A 10 10 0 0 1 14 -3 V 3 A 10 10 0 0 1 4 13 H -4 A 10 10 0 0 1 -14 3 V -3 A 10 10 0 0 1 -4 -13 Z"/>
+<clipPath id="u2"><use href="#s1" transform="translate(46 150) rotate(-14)"/></clipPath>
+<path id="s3" d="M 50 132 A 50 26 0 1 0 150 132 A 50 26 0 1 0 50 132 Z"/>
+<linearGradient id="g3" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#EDE3CD"/><stop offset="1" stop-color="#D5BB85"/></linearGradient>
+<linearGradient id="g4" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#896B2C" stop-opacity="0"/><stop offset="1" stop-color="#896B2C" stop-opacity="0.42"/></linearGradient>
+<clipPath id="c3"><use href="#s3"/></clipPath>
+<path id="s4" d="M 100 34 C 111.4 34 126.2 35.6 136 40 C 145.8 44.4 156.6 53.5 162 62 C 167.4 70.5 170.6 84.2 170 94 C 169.4 103.8 164.3 116.4 158 124 C 151.7 131.6 139.2 138.5 130 142 C 120.8 145.5 109.5 146 100 146 C 90.5 146 79.2 145.5 70 142 C 60.8 138.5 48.3 131.6 42 124 C 35.7 116.4 30.6 103.8 30 94 C 29.4 84.2 32.6 70.5 38 62 C 43.4 53.5 54.2 44.4 64 40 C 73.8 35.6 88.6 34 100 34 Z"/>
+<clipPath id="u4"><use href="#s1" transform="translate(46 150) rotate(-14)"/><use href="#s2" transform="translate(154 150) rotate(14)"/><use href="#s3"/></clipPath>
+<linearGradient id="g5" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#C35244"/><stop offset="1" stop-color="#9E3C2F"/></linearGradient>
+<linearGradient id="g6" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#541E17" stop-opacity="0"/><stop offset="1" stop-color="#541E17" stop-opacity="0.42"/></linearGradient>
+<clipPath id="c4"><use href="#s4"/></clipPath>
+</defs>
+<g id="sprite">
+<g id="arm-l" data-pivot="50 128"><!-- a mitt of mushroom flesh -->
+<use href="#s1" transform="translate(46 150) rotate(-14)" fill="url(#g1)"/><use href="#s1" transform="translate(46 150) rotate(-14)" fill="url(#g2)"/>
+</g>
+<g id="arm-r" data-pivot="150 128"><!-- a mitt of mushroom flesh -->
+<g clip-path="url(#u2)"><use href="#s2" transform="translate(0 3) translate(154 150) rotate(14)" fill="#2B2230" opacity="0.3"/></g><use href="#s2" transform="translate(154 150) rotate(14)" fill="url(#g1)"/><use href="#s2" transform="translate(154 150) rotate(14)" fill="url(#g2)"/>
+</g>
+<g id="body">
+<use href="#s3" fill="url(#g3)"/><use href="#s3" fill="url(#g4)"/><g clip-path="url(#c3)"><path d="M 72.4 141 L 57.1 148.7 M 76.9 142.7 L 64 151.9 M 82 144.1 L 72 154.5 M 87.7 145.2 L 80.8 156.4 M 93.7 145.8 L 90.3 157.6 M 100 146 L 100 158 M 106.3 145.8 L 109.7 157.6 M 112.3 145.2 L 119.2 156.4 M 118 144.1 L 128 154.5 M 123.1 142.7 L 136 151.9 M 127.6 141 L 142.9 148.7" fill="none" stroke="#B8A27A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/></g>
+<g clip-path="url(#u4)"><use href="#s4" transform="translate(0 4) " fill="#2B2230" opacity="0.3"/></g><use href="#s4" fill="url(#g5)"/><use href="#s4" fill="url(#g6)"/><g clip-path="url(#c4)"><path d="M 65 62 A 11 9 0 1 0 87 62 A 11 9 0 1 0 65 62 Z" fill="#F4E8D0"/><path d="M 109 56 A 9 7.4 0 1 0 127 56 A 9 7.4 0 1 0 109 56 Z" fill="#F4E8D0"/><path d="M 134 88 A 10 8.2 0 1 0 154 88 A 10 8.2 0 1 0 134 88 Z" fill="#F4E8D0"/><path d="M 85 96 A 13 10.7 0 1 0 111 96 A 13 10.7 0 1 0 85 96 Z" fill="#F4E8D0"/><path d="M 52 108 A 8 6.6 0 1 0 68 108 A 8 6.6 0 1 0 52 108 Z" fill="#F4E8D0"/><path d="M 120 122 A 8 6.6 0 1 0 136 122 A 8 6.6 0 1 0 120 122 Z" fill="#F4E8D0"/></g>
+</g>
+</g>
+</svg>
