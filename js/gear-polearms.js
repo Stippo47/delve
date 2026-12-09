@@ -184,11 +184,13 @@ function pitchfork(s) {
   out.push(L(bar, c, { wide: true, shadow: 0, name: 'head', mass: 'fork' }));
   return { head: out, hv, tip: hv + 3 + len, anchor: { line: [[-spread, hv + len - 2], [spread, hv + len - 2]], point: [0, hv + len * 0.6] } };
 }
-// two-handed blades: in the weapon frame the blade is on the -u side (in front of the body when held)
+// two-handed blades: in the weapon frame the blade is on the +u side, the outer side when held (round 25, lane p25-gear:
+// on the -u side, turned in, the halberd's axe and the glaive's edge sat under the chin; turned out they clear the face
+// and the head reads against the floor)
 function halberd(s) {
   const g = s.grade, m = s.material, c = MATS[m].c, K = forged(s), out = [], hv = 70, k = 1.2;
   let axe, spike = null, fluke = null;
-  const S = (pts) => pts.map(([u, v]) => [u * k, hv + (v - hv) * k]);
+  const S = (pts) => pts.map(([u, v]) => [-u * k, hv + (v - hv) * k]); // (p25-gear: mirrored, the axe outward)
   if (g === 0) axe = cw(S([[-3, hv - 18], [-20, hv - 10], [-24, hv + 22], [-10, hv + 26], [-3, hv + 18]])); // the voulge: a cleaver tied on at two rings
   else {
     const H = [[-4, hv - 6], [-20, hv - 12], [-25, hv - 4], [-26, hv + 6], [-23, hv + 14], [-19, hv + 19], [-4, hv + 10]];
@@ -204,7 +206,7 @@ function halberd(s) {
   out.push(L(rrect(0, hv + 2, 9.6, g === 0 ? 34 : 26, 2.5), shade(c, 0.92), { wide: true, shadow: 1.6, name: 'socket' }));
   if (g === 0) for (const v of [hv - 14, hv + 20]) out.push(wrapLayer(v, 2, 4.2, CORD, { turn: 2.6, shadow: 1.2, name: 'lash' }));
   const ab = bbox(axe);
-  return { head: out, hv: hv - 14, tip: spike ? hv + [0, 22, 24, 27, 30][g] : ab[3], anchor: { line: [[ab[0], ab[1] + 4], [ab[0], ab[3] - 4]], point: [ab[0] + 4, (ab[1] + ab[3]) / 2] } };
+  return { head: out, hv: hv - 14, tip: spike ? hv + [0, 22, 24, 27, 30][g] : ab[3], anchor: { line: [[ab[2], ab[1] + 4], [ab[2], ab[3] - 4]], point: [ab[2] - 4, (ab[1] + ab[3]) / 2] } };
 }
 function glaive(s) {
   const g = s.grade, m = s.material, c = MATS[m].c, out = [], hv = 54;
@@ -214,10 +216,11 @@ function glaive(s) {
   if (g >= 2) pts.splice(1, 0, [4, hv + len * 0.3], [11, hv + len * 0.26], [4, hv + len * 0.4]);
   if (g === 4) pts.splice(1, 0, [7, hv + 6], [4, hv + 9]);
   const corner = new Set([pts.findIndex((p) => p[1] === hv + len), ...(g >= 2 ? [pts.findIndex((p) => p[0] === 11)] : [])]);
-  out.push(L(pts, c, { wide: true, shadow: 2.4, name: 'head', corners: corner, decor: `<rect x="0.6" y="${hv - 10}" width="30" height="${len + 20}" fill="${shade(c, 0.55)}" opacity="0.3"/>` }));
+  const outPts = pts.map(([u, v]) => [-u, v]); // (p25-gear: mirrored, the edge outward)
+  out.push(L(outPts, c, { wide: true, shadow: 2.4, name: 'head', corners: corner, decor: `<rect x="0.6" y="${hv - 10}" width="30" height="${len + 20}" fill="${shade(c, 0.55)}" opacity="0.3"/>` }));
   if (g === 0) out.push(wrapLayer(hv + 2, 4, 4.2, CORD, { turn: 2.6, shadow: 1.2, name: 'lash' }));
   else out.push(L(rrect(0, hv - 2, 10, 10, 3), g >= 3 ? MATS.gold.c : shade(c, 0.9), { wide: true, shadow: 1.4, name: 'collar' }));
-  return { head: out, hv: hv - 6, tip: hv + len, anchor: { line: [[-w, hv + len * 0.2], [-1, hv + len]], point: [-w * 0.7, hv + len * 0.55] } };
+  return { head: out, hv: hv - 6, tip: hv + len, anchor: { line: [[w, hv + len * 0.2], [1, hv + len]], point: [w * 0.7, hv + len * 0.55] } };
 }
 function scythe(s) {
   const g = s.grade, m = s.material, c = MATS[m].c, out = [];
