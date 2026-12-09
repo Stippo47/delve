@@ -1,7 +1,7 @@
 """Build every r25-arcane piece: python tools/r25-arcane/src/build.py [name ...] -> art/r25/r25-arcane/<name>.svg"""
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import arcane, elements, made, wild, iron, wild25  # noqa: F401  (each module registers its pieces)
+import arcane, elements, made, wild, iron, wild25, elem25  # noqa: F401  (each module registers its pieces)
 from kit import PIECES, save, ROOT
 
 # in-arena shots: name -> (room theme, pieces)
@@ -13,8 +13,13 @@ ARENAS = {
 }
 
 if __name__ == "__main__":
-    for n in sys.argv[1:] or list(PIECES):
+    if "elementals" in sys.argv[1:] or not sys.argv[1:]:   # round 25: every element with every head
+        for q in elem25.variants():
+            print(q.relative_to(ROOT).as_posix())
+    for n in ([a for a in sys.argv[1:] if a != "elementals"] if sys.argv[1:] else list(PIECES)):
         print(save(n, PIECES[n][0]()).relative_to(ROOT).as_posix())
+        if n == "elementals":
+            continue
         if n == "iron-golem":   # round 25: the generator's heads, hands and mixes
             for q in iron.variants():
                 print(q.relative_to(ROOT).as_posix())

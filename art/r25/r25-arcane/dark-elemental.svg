@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">
+<!-- DARK ELEMENTAL (round 25, r25-arcane, new; head core): the elementals' build in shadow, seen from above: a body of dusk-violet smoke curling back in soft round lobes (the fire's silhouette, every tongue a curl), its mark three pale crescent moons painted on the shoulders, two fists of shadow. Head: A: an eclipse: a black disc rimmed in pale violet. #back, #arm-l/#arm-r, #body. Parts in draw order inside #sprite; the game draws the outline. Facing = DOWN (+y), centre (100,100). -->
+<defs>
+<radialGradient id="gHand" cx="0.38" cy="0.35" r="0.75"><stop offset="0" stop-color="#F8D4B2"/><stop offset="1" stop-color="#DFA57F"/></radialGradient><linearGradient id="gUnder" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A2E2A" stop-opacity="0.5"/><stop offset="0.45" stop-color="#5A2E2A" stop-opacity="0"/></linearGradient><linearGradient id="gFace" x1="0" y1="95" x2="0" y2="153" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#B07560"/><stop offset="0.2" stop-color="#D9A27F"/><stop offset="0.45" stop-color="#F2C7A0"/><stop offset="0.85" stop-color="#F4CBA6"/><stop offset="1" stop-color="#E6B590"/></linearGradient><linearGradient id="gFaceSide" x1="100" y1="0" x2="156" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8A4E36" stop-opacity="0"/><stop offset="1" stop-color="#8A4E36" stop-opacity="0.28"/></linearGradient>
+<path id="s1" d="M 40 128 C 34.3 121 31.3 111.3 30 104 C 28.7 96.7 33.3 88.7 32 82 C 30.7 75.3 20.1 64.5 22 62 C 23.9 59.5 40.2 68.8 44 66 C 47.8 63.1 42.5 45.9 46 44 C 49.5 42.1 61.9 56.2 66 54 C 70.1 51.8 68.5 31.3 72 30 C 75.5 28.7 83.6 47.6 88 46 C 92.4 44.4 96.2 20 100 20 C 103.8 20 107.6 44.4 112 46 C 116.4 47.6 124.5 28.7 128 30 C 131.5 31.3 129.9 51.8 134 54 C 138.1 56.2 150.5 42.1 154 44 C 157.5 45.9 152.2 63.1 156 66 C 159.8 68.8 176.1 59.5 178 62 C 179.9 64.5 169.3 75.3 168 82 C 166.7 88.7 171.3 96.7 170 104 C 168.7 111.3 165.7 121 160 128 C 154.3 135 143.5 143.9 134 148 C 124.5 152.1 110.8 154 100 154 C 89.2 154 75.5 152.1 66 148 C 56.5 143.9 45.7 135 40 128 Z"/>
+<linearGradient id="g1" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#51446E"/><stop offset="1" stop-color="#3F3557"/></linearGradient>
+<linearGradient id="g2" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#211B2E" stop-opacity="0"/><stop offset="1" stop-color="#211B2E" stop-opacity="0.42"/></linearGradient>
+<path id="s2" d="M 36.4 106.8 C 32.6 109.2 31.4 125 31.1 130.9 C 30.7 136.8 31 148.7 34.1 151.1 C 37.1 153.5 51.4 151.3 53.9 148.9 C 56.5 146.5 52.2 137.9 52.9 133.1 C 53.7 128.3 61.8 116.7 59.6 113.2 C 57.4 109.7 40.2 104.5 36.4 106.8 Z"/>
+<path id="s3" d="M 27 152 C 28.1 147.8 32.5 140.1 36 138 C 39.5 135.9 46.2 136.2 50 138 C 53.8 139.8 59.6 145.8 61 150 C 62.4 154.2 61.5 162.6 59 166 C 56.5 169.4 48.5 173 44 173 C 39.5 173 31.6 169.2 29 166 C 26.4 162.8 25.9 156.2 27 152 Z"/>
+<clipPath id="u3"><use href="#s1"/><use href="#s2"/></clipPath>
+<path id="s4" d="M 140.4 113.2 C 138.2 116.7 146.3 128.3 147.1 133.1 C 147.8 137.9 143.5 146.5 146.1 148.9 C 148.6 151.3 162.9 153.5 165.9 151.1 C 169 148.7 169.3 136.8 168.9 130.9 C 168.6 125 167.4 109.2 163.6 106.8 C 159.8 104.5 142.6 109.7 140.4 113.2 Z"/>
+<path id="s5" d="M 139 152 C 140.1 147.8 144.6 140.1 148 138 C 151.4 135.9 158.2 136.2 162 138 C 165.8 139.8 171.7 145.8 173 150 C 174.3 154.2 173.6 162.6 171 166 C 168.4 169.4 160.5 173 156 173 C 151.5 173 143.6 169.2 141 166 C 138.4 162.8 137.9 156.2 139 152 Z"/>
+<clipPath id="u5"><use href="#s1"/><use href="#s2"/><use href="#s3"/><use href="#s4"/></clipPath>
+<path id="s6" d="M 38 110 C 37 101.5 39.2 89.3 44 82 C 48.8 74.7 59.1 67.8 68 64 C 76.9 60.2 89.9 58 100 58 C 110.1 58 123.1 60.2 132 64 C 140.9 67.8 151.2 74.7 156 82 C 160.8 89.3 162.9 101.5 162 110 C 161.1 118.5 156 129.7 150 136 C 144 142.3 131.9 147.2 124 150 C 116.1 152.8 107.6 154 100 154 C 92.4 154 83.9 152.8 76 150 C 68.1 147.2 56 142.3 50 136 C 44 129.7 39 118.5 38 110 Z"/>
+<clipPath id="u6"><use href="#s1"/><use href="#s2"/><use href="#s3"/><use href="#s4"/><use href="#s5"/></clipPath>
+<linearGradient id="g3" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#302846"/><stop offset="1" stop-color="#261E38"/></linearGradient>
+<linearGradient id="g4" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#14101D" stop-opacity="0"/><stop offset="1" stop-color="#14101D" stop-opacity="0.42"/></linearGradient>
+<clipPath id="c6"><use href="#s6"/></clipPath>
+<path id="s7" d="M 76 122 A 24 24 0 1 0 124 122 A 24 24 0 1 0 76 122 Z"/>
+<clipPath id="u7"><use href="#s1"/><use href="#s2"/><use href="#s3"/><use href="#s4"/><use href="#s5"/><use href="#s6"/></clipPath>
+<radialGradient id="gDarkCore" cx="0.42" cy="0.4" r="0.7"><stop offset="0" stop-color="#3A2E52"/><stop offset="0.75" stop-color="#1E1830"/><stop offset="1" stop-color="#14101F"/></radialGradient>
+<path id="s8" d="M 79 120.5 A 19.5 19.5 0 1 0 118 120.5 A 19.5 19.5 0 1 0 79 120.5 Z"/>
+</defs>
+<g id="sprite" data-fx="core 100 122">
+<g id="back" data-pivot="100 96"><!-- trailing shadow -->
+<use href="#s1" fill="url(#g1)"/><use href="#s1" fill="url(#g2)"/>
+</g>
+<g id="arm-l" data-pivot="48 112"><!-- a fist of shadow -->
+<use href="#s2" fill="url(#g1)"/><use href="#s2" fill="url(#g2)"/>
+<g clip-path="url(#u3)"><use href="#s3" transform="translate(0 3) " fill="#2B2230" opacity="0.3"/></g><use href="#s3" fill="url(#g1)"/><use href="#s3" fill="url(#g2)"/>
+</g>
+<g id="arm-r" data-pivot="152 112"><!-- a fist of shadow -->
+<use href="#s4" fill="url(#g1)"/><use href="#s4" fill="url(#g2)"/>
+<g clip-path="url(#u5)"><use href="#s5" transform="translate(0 3) " fill="#2B2230" opacity="0.3"/></g><use href="#s5" fill="url(#g1)"/><use href="#s5" fill="url(#g2)"/>
+</g>
+<g id="body">
+<g clip-path="url(#u6)"><use href="#s6" transform="translate(0 4) " fill="#2B2230" opacity="0.3"/></g><use href="#s6" fill="url(#g3)"/><use href="#s6" fill="url(#g4)"/><g clip-path="url(#c6)"><path d="M 53 92 A 10 10 0 1 0 71 92 A 12 12 0 1 1 53 92 Z" fill="#8E7AC8" opacity="0.8" transform="rotate(-50 62 92)"/><path d="M 91 76 A 10 10 0 1 0 109 76 A 12 12 0 1 1 91 76 Z" fill="#8E7AC8" opacity="0.8" transform="rotate(0 100 76)"/><path d="M 129 92 A 10 10 0 1 0 147 92 A 12 12 0 1 1 129 92 Z" fill="#8E7AC8" opacity="0.8" transform="rotate(50 138 92)"/></g>
+<g clip-path="url(#u7)"><use href="#s7" transform="translate(0 5) " fill="#2B2230" opacity="0.3"/></g><use href="#s7" fill="#D8CCFA"/>
+<use href="#s8" fill="url(#gDarkCore)"/>
+</g>
+</g>
+</svg>
