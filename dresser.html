@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2F2734">
+<title>Delve dresser</title>
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="css/dresser.css">
+</head>
+<body>
+<!-- The Dresser (round 25, lane dress25; not part of the game, like lab.html): the plain person in any mix of the round 25
+     gear, drawn by the game's own renderer (js/parts.js), with the animated school effects (js/fx-touch.js).
+     dresser.html#<code> opens an outfit (the Share button writes the code). -->
+<header id="top">
+  <a href="lab.html" class="back" aria-label="Back to the lab">Lab</a>
+  <h1>Dresser</h1>
+  <button id="roll" class="big">Random</button>
+  <button id="share">Share</button>
+</header>
+<section id="stage">
+  <canvas id="view"></canvas>
+  <div id="busy" hidden>Dressing...</div>
+</section>
+<div id="bar">
+  <button data-pose="idle" class="on">Idle</button>
+  <button data-pose="attack">Attack</button>
+  <button id="turn" class="on">Turning</button>
+  <button id="face" aria-label="Turn a quarter">Turn</button>
+  <button id="floor">Dark floor</button>
+</div>
+<p id="what"></p>
+<nav id="tabs"></nav>
+<main id="panel"></main>
+<div id="toast" hidden></div>
+<script type="module" src="js/dresser.js"></script>
+</body>
+</html>

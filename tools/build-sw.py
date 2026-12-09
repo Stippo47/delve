@@ -10,8 +10,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sw = ROOT / "sw.js"
 files = ["./", "index.html", "manifest.webmanifest"]
 files += sorted(str(p.relative_to(ROOT)).replace("\\", "/") for p in (ROOT / "icons").glob("*.png"))
-files += sorted(str(p.relative_to(ROOT)).replace("\\", "/") for p in (ROOT / "js").glob("*.js") if p.name != "lab.js")
-files += sorted(str(p.relative_to(ROOT)).replace("\\", "/") for p in (ROOT / "css").glob("*.css"))
+files += sorted(str(p.relative_to(ROOT)).replace("\\", "/") for p in (ROOT / "js").glob("*.js") if p.name != "lab.js" and not p.name.startswith("dresser"))  # (round 25, lane dress25: the Dresser page is a bench, like the lab)
+files += sorted(str(p.relative_to(ROOT)).replace("\\", "/") for p in (ROOT / "css").glob("*.css") if not p.name.startswith("dresser"))
 files += sorted(str(p.relative_to(ROOT)).replace("\\", "/") for p in (ROOT / "art").rglob("*.svg"))
 files += sorted(str(p.relative_to(ROOT)).replace("\\", "/") for p in (ROOT / "sfx").glob("*.m4a"))  # (round 21, lane sound21: the recorded sounds, about 1.3 MB)
 
