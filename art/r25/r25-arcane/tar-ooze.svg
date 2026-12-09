@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">
+<!-- TAR OOZE (round 25, r25-arcane): a wide, low puddle of black tar seen from above, its edge in a few soft round lobes, with the things it has swallowed half-sunk in it: an old helm, a rib cage, a coin. Round 25 (the designer: 'Good in theory but some things take from it like arms. And things in it aren't tinted. And weird blobs of shading'): no arms (the body alone, like the game's slime; the game squashes it whole), everything in it stained the tar's colour, matte: the house shading only, no shine, no bubble glints. #body only. Parts in draw order inside #sprite; the game draws the outline. Facing = DOWN (+y), centre (100,100). -->
+<defs>
+<radialGradient id="gHand" cx="0.38" cy="0.35" r="0.75"><stop offset="0" stop-color="#F8D4B2"/><stop offset="1" stop-color="#DFA57F"/></radialGradient><linearGradient id="gUnder" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A2E2A" stop-opacity="0.5"/><stop offset="0.45" stop-color="#5A2E2A" stop-opacity="0"/></linearGradient><linearGradient id="gFace" x1="0" y1="95" x2="0" y2="153" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#B07560"/><stop offset="0.2" stop-color="#D9A27F"/><stop offset="0.45" stop-color="#F2C7A0"/><stop offset="0.85" stop-color="#F4CBA6"/><stop offset="1" stop-color="#E6B590"/></linearGradient><linearGradient id="gFaceSide" x1="100" y1="0" x2="156" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8A4E36" stop-opacity="0"/><stop offset="1" stop-color="#8A4E36" stop-opacity="0.28"/></linearGradient>
+<path id="s1" d="M 26 108 C 26 100.7 21.8 91 24 84 C 26.2 77 34 68.8 40 64 C 46 59.2 55 55.3 62 54 C 69 52.7 78 57.3 84 56 C 90 54.7 94.6 46.6 100 46 C 105.4 45.4 111.7 51 118 52 C 124.3 53 133 50.1 140 52 C 147 53.9 156.3 58.6 162 64 C 167.7 69.4 174.1 78.7 176 86 C 177.9 93.3 173.7 103.3 174 110 C 174.3 116.7 180.2 122.6 178 128 C 175.8 133.4 167.3 140.5 160 144 C 152.7 147.5 141.5 148.1 132 150 C 122.5 151.9 110.1 155.7 100 156 C 89.9 156.3 77.2 153.6 68 152 C 58.8 150.4 49 149.5 42 146 C 35 142.5 26.5 136 24 130 C 21.5 124 26 115.3 26 108 Z"/>
+<linearGradient id="g1" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#51495C"/><stop offset="1" stop-color="#403849"/></linearGradient>
+<linearGradient id="g2" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#211D26" stop-opacity="0"/><stop offset="1" stop-color="#211D26" stop-opacity="0.42"/></linearGradient>
+<path id="s2" d="M 44 124 C 42 108 52 96 66 95 C 80 94 90 104 89 118 C 80 115 72 121 64 119 C 56 118 50 124 44 124 Z"/>
+<clipPath id="u2"><use href="#s1"/></clipPath>
+<linearGradient id="g3" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#626370"/><stop offset="1" stop-color="#4C4D58"/></linearGradient>
+<linearGradient id="g4" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#28282E" stop-opacity="0"/><stop offset="1" stop-color="#28282E" stop-opacity="0.42"/></linearGradient>
+<clipPath id="c2"><use href="#s2"/></clipPath>
+<path id="s3" d="M -16 -4 H 16 A 4 4 0 0 1 20 0 V 0 A 4 4 0 0 1 16 4 H -16 A 4 4 0 0 1 -20 0 V 0 A 4 4 0 0 1 -16 -4 Z"/>
+<clipPath id="u3"><use href="#s1"/><use href="#s2"/></clipPath>
+<linearGradient id="g5" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#67594E"/><stop offset="1" stop-color="#51463D"/></linearGradient>
+<linearGradient id="g6" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2B241F" stop-opacity="0"/><stop offset="1" stop-color="#2B241F" stop-opacity="0.42"/></linearGradient>
+<path id="s4" d="M -0.5 3 H 0.5 A 4 4 0 0 1 4.5 7 V 25 A 4 4 0 0 1 0.5 29 H -0.5 A 4 4 0 0 1 -4.5 25 V 7 A 4 4 0 0 1 -0.5 3 Z"/>
+<clipPath id="u4"><use href="#s1"/><use href="#s2"/><use href="#s3" transform="translate(128 92) rotate(150)"/></clipPath>
+<linearGradient id="g7" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#57433C"/><stop offset="1" stop-color="#44342F"/></linearGradient>
+<linearGradient id="g8" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#241B18" stop-opacity="0"/><stop offset="1" stop-color="#241B18" stop-opacity="0.42"/></linearGradient>
+<path id="s5" d="M -6.5 31 A 6.5 6.5 0 1 0 6.5 31 A 6.5 6.5 0 1 0 -6.5 31 Z"/>
+<clipPath id="u5"><use href="#s1"/><use href="#s2"/><use href="#s3" transform="translate(128 92) rotate(150)"/><use href="#s4" transform="translate(128 92) rotate(150)"/></clipPath>
+<linearGradient id="g9" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#80808C"/><stop offset="1" stop-color="#64646E"/></linearGradient>
+<linearGradient id="g10" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#34343A" stop-opacity="0"/><stop offset="1" stop-color="#34343A" stop-opacity="0.42"/></linearGradient>
+<path id="s6" d="M 142 106 A 8 6 0 0 1 158 106 Q 150 109 142 106 Z"/>
+<clipPath id="u6"><use href="#s1"/><use href="#s2"/><use href="#s3" transform="translate(128 92) rotate(150)"/><use href="#s4" transform="translate(128 92) rotate(150)"/><use href="#s5" transform="translate(128 92) rotate(150)"/></clipPath>
+<linearGradient id="g11" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#A9823D"/><stop offset="1" stop-color="#87662D"/></linearGradient>
+<linearGradient id="g12" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#483617" stop-opacity="0"/><stop offset="1" stop-color="#483617" stop-opacity="0.42"/></linearGradient>
+</defs>
+<g id="sprite">
+<g id="body">
+<use href="#s1" fill="url(#g1)"/><use href="#s1" fill="url(#g2)"/>
+<g clip-path="url(#u2)"><use href="#s2" transform="translate(0 3) " fill="#2B2230" opacity="0.35"/></g><use href="#s2" fill="url(#g3)"/><use href="#s2" fill="url(#g4)"/><g clip-path="url(#c2)"><path d="M 56.5 105.5 H 75.5 A 2.5 2.5 0 0 1 78 108 V 108 A 2.5 2.5 0 0 1 75.5 110.5 H 56.5 A 2.5 2.5 0 0 1 54 108 V 108 A 2.5 2.5 0 0 1 56.5 105.5 Z" fill="#2A2430" transform="rotate(-6 66 108)"/></g>
+<g clip-path="url(#u3)"><use href="#s3" transform="translate(0 3) translate(128 92) rotate(150)" fill="#2B2230" opacity="0.35"/></g><use href="#s3" transform="translate(128 92) rotate(150)" fill="url(#g5)"/><use href="#s3" transform="translate(128 92) rotate(150)" fill="url(#g6)"/>
+<g clip-path="url(#u4)"><use href="#s4" transform="translate(0 2) translate(128 92) rotate(150)" fill="#2B2230" opacity="0.35"/></g><use href="#s4" transform="translate(128 92) rotate(150)" fill="url(#g7)"/><use href="#s4" transform="translate(128 92) rotate(150)" fill="url(#g8)"/>
+<g clip-path="url(#u5)"><use href="#s5" transform="translate(0 2) translate(128 92) rotate(150)" fill="#2B2230" opacity="0.35"/></g><use href="#s5" transform="translate(128 92) rotate(150)" fill="url(#g9)"/><use href="#s5" transform="translate(128 92) rotate(150)" fill="url(#g10)"/>
+<g clip-path="url(#u6)"><use href="#s6" transform="translate(0 2) " fill="#2B2230" opacity="0.35"/></g><use href="#s6" fill="url(#g11)"/><use href="#s6" fill="url(#g12)"/>
+</g>
+</g>
+</svg>
