@@ -1,0 +1,208 @@
+{
+ "boulder-moss": {
+  "theme": "wildwood",
+  "sc": 1.2,
+  "r": 24,
+  "sh": null,
+  "what": "a round boulder under a cushion of moss that grows over its top and spills down the left",
+  "flat": false,
+  "cells": 1
+ },
+ "stump": {
+  "theme": "wildwood",
+  "sc": 1.2,
+  "r": 20,
+  "sh": null,
+  "what": "a cut tree stump from above: ringed face split by one crack, bark wall, five roots of different lengths gripping the floor",
+  "flat": false,
+  "cells": 1
+ },
+ "mushroom-big": {
+  "theme": "wildwood",
+  "sc": 1.2,
+  "r": 22,
+  "sh": null,
+  "what": "a great red toadstool from above with two young ones beside it",
+  "flat": false,
+  "cells": 1
+ },
+ "log": {
+  "theme": "wildwood",
+  "sc": 2.4,
+  "r": 22,
+  "sh": [
+   [
+    -62,
+    -4,
+    17
+   ],
+   [
+    -31,
+    -2,
+    18
+   ],
+   [
+    0,
+    0,
+    18
+   ],
+   [
+    31,
+    1,
+    18
+   ],
+   [
+    62,
+    3,
+    16
+   ]
+  ],
+  "what": "a fallen trunk two cells long: sawn end with rings on the left, splintered break on the right, a branch stub, moss on its back",
+  "flat": false,
+  "cells": 2
+ },
+ "tree": {
+  "theme": "wildwood",
+  "sc": 1.2,
+  "r": 27,
+  "sh": null,
+  "what": "a tree seen from above: its crown, many small leaf clusters round the middle with dark gaps between them where a branch shows, kept to one cell",
+  "flat": false,
+  "cells": 1
+ },
+ "bramble": {
+  "theme": "wildwood",
+  "sc": 1.2,
+  "r": 20,
+  "sh": null,
+  "what": "a thorn bush: a dark tangled mound bristling with pale thorns all round, canes looping over it, a few red berries",
+  "flat": false,
+  "cells": 1
+ },
+ "boulder-cracked": {
+  "theme": "warren",
+  "sc": 1.2,
+  "r": 24,
+  "sh": null,
+  "what": "a big boulder with one crack that follows its form: across the lit top face, then turning down the shaded side",
+  "flat": false,
+  "cells": 1
+ },
+ "crystals": {
+  "theme": "frost",
+  "sc": 1.45,
+  "r": 20,
+  "sh": null,
+  "what": "three clean ice-blue crystals growing out of a rock seat, one big and two smaller, standing apart; each a six-sided prism with a lit face, a middle face and a shaded face",
+  "flat": false,
+  "cells": 1
+ },
+ "boulder-geode": {
+  "theme": "warren",
+  "sc": 1.2,
+  "r": 24,
+  "sh": null,
+  "what": "a grey boulder burst open along its shaded side: a seam of big violet crystals glowing in the split",
+  "flat": false,
+  "cells": 1
+ },
+ "boulder-snow": {
+  "theme": "frost",
+  "sc": 1.2,
+  "r": 24,
+  "sh": null,
+  "what": "a boulder under a thick cap of snow, the drift soft-edged and overhanging, icicles off its shaded lip",
+  "flat": false,
+  "cells": 1
+ },
+ "ice-chunks": {
+  "theme": "frost",
+  "sc": 1.2,
+  "r": 20,
+  "sh": null,
+  "what": "ragged ice blocks heaped like boulders (the designer: \"ice chunks, ragged, not spikes\"): flat lit tops, a crack, frozen bubbles",
+  "flat": false,
+  "cells": 1
+ },
+ "lava-vent": {
+  "theme": "ember",
+  "sc": 1.2,
+  "r": 24,
+  "sh": null,
+  "what": "a low vent of cooled black lava: ropey folds of rock round a crater where molten lava sits under a floating crust, one hot crack running out",
+  "flat": false,
+  "cells": 1
+ },
+ "basalt": {
+  "theme": "ember",
+  "sc": 1.2,
+  "r": 22,
+  "sh": null,
+  "what": "basalt columns packed like a honeycomb, seen end-on: six-sided tops at different heights, each top lit and the taller ones throwing their shadow on the lower",
+  "flat": false,
+  "cells": 1
+ },
+ "cactus": {
+  "theme": "dunes",
+  "sc": 1.2,
+  "r": 30,
+  "sh": null,
+  "what": "one big barrel cactus filling its cell, seen from above: deep ribs, rows of pale spines, a pink flower on its crown with a soft rim; a small pup at its foot",
+  "flat": false,
+  "cells": 1
+ },
+ "beast-skull": {
+  "theme": "dunes",
+  "sc": 1.2,
+  "r": 24,
+  "sh": null,
+  "what": "the skull of a huge horned beast half sunk in the sand, seen from above: a broad cranium, deep eye sockets at its sides, a long tapering snout, ridged horns curling back",
+  "flat": false,
+  "cells": 1
+ },
+ "ribcage": {
+  "theme": "dunes",
+  "sc": 2.4,
+  "r": 24,
+  "sh": null,
+  "what": "the ribs of a fallen giant, two cells long: a knuckled spine, five pairs of broad ribs arching out and down into the sand, each rib's own shadow on the sand under its arch",
+  "flat": true,
+  "cells": 2
+ },
+ "ant-mound": {
+  "theme": "dunes",
+  "sc": 1.2,
+  "r": 24,
+  "sh": null,
+  "what": "a termite mound from above: a lumpy clay tower with chimneys, their mouths dark, small tunnel holes in the packed earth",
+  "flat": false,
+  "cells": 1
+ },
+ "reeds": {
+  "theme": "sewers",
+  "sc": 1.2,
+  "r": 16,
+  "sh": null,
+  "what": "a clump of reeds on a mud tussock: blades fanning out and bending over, brown cattail heads standing up among them",
+  "flat": false,
+  "cells": 1
+ },
+ "lily-pads": {
+  "theme": "sewers",
+  "sc": 1.2,
+  "r": 30,
+  "sh": null,
+  "what": "lily pads floating on a pool of still dark water: round leaves with their notch and veins, one white flower; flat, walked over",
+  "flat": true,
+  "cells": 1
+ },
+ "web": {
+  "theme": "frost",
+  "sc": 1.2,
+  "r": 30,
+  "sh": null,
+  "what": "a big spider web strung across the floor: strands thick enough to see, each with a soft grey-blue edge (no black ink), a silk-wrapped catch; flat, no shadow",
+  "flat": true,
+  "cells": 1
+ }
+}

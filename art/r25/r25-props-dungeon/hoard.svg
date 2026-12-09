@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">
+  <!-- Treasure heap: A heap of gold: big coins lying over a gold mound, a goblet on its side and one red gem. (round 25, lane r25-rooms) -->
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#F2C860"/><stop offset="1" stop-color="#B37E22"/></linearGradient>
+    <linearGradient id="g2" x1="0.45" y1="0" x2="1" y2="0.25"><stop offset="0" stop-color="#6E4A12" stop-opacity="0"/><stop offset="1" stop-color="#6E4A12" stop-opacity="0.3"/></linearGradient>
+    <linearGradient id="g3" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#FBE08A"/><stop offset="1" stop-color="#C9902E"/></linearGradient>
+    <linearGradient id="g4" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#FBE08A"/><stop offset="1" stop-color="#B57E22"/></linearGradient>
+    <linearGradient id="g5" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#F2707A"/><stop offset="1" stop-color="#A82838"/></linearGradient>
+  </defs>
+  <g id="sprite" stroke-linejoin="round">
+    <path d="M166.7 83.9 Q169.5 94.3 166.3 114.8 Q163.1 135.4 145.7 146.9 Q128.3 158.4 118.2 160.3 Q108 162.2 87.3 159 Q66.6 155.7 53.1 147.4 Q39.7 139.1 32 124.3 Q24.4 109.6 30.6 87.8 Q36.9 65.9 48.8 57.1 Q60.8 48.2 83.7 43.1 Q106.6 38.1 118.7 43.2 Q130.9 48.4 147.4 60.9 Q164 73.5 166.7 83.9 Z" fill="url(#g1)"/>
+    <path d="M166.7 83.9 Q169.5 94.3 166.3 114.8 Q163.1 135.4 145.7 146.9 Q128.3 158.4 118.2 160.3 Q108 162.2 87.3 159 Q66.6 155.7 53.1 147.4 Q39.7 139.1 32 124.3 Q24.4 109.6 30.6 87.8 Q36.9 65.9 48.8 57.1 Q60.8 48.2 83.7 43.1 Q106.6 38.1 118.7 43.2 Q130.9 48.4 147.4 60.9 Q164 73.5 166.7 83.9 Z" fill="url(#g2)"/>
+    <g transform="translate(1.2 2)"><circle cx="140.4" cy="71.9" r="9.8" fill="#2B2230" opacity="0.25"/></g>
+    <circle cx="140.4" cy="71.9" r="9.8" fill="url(#g3)"/>
+    <circle cx="140.4" cy="71.9" r="6.4" fill="none" stroke="#B57E22" stroke-width="1.6" opacity="0.7"/>
+    <g transform="translate(1.2 2)"><circle cx="61.1" cy="76.5" r="10.5" fill="#2B2230" opacity="0.25"/></g>
+    <circle cx="61.1" cy="76.5" r="10.5" fill="url(#g3)"/>
+    <circle cx="61.1" cy="76.5" r="6.9" fill="none" stroke="#B57E22" stroke-width="1.6" opacity="0.7"/>
+    <g transform="translate(1.2 2)"><circle cx="49.4" cy="88" r="9.6" fill="#2B2230" opacity="0.25"/></g>
+    <circle cx="49.4" cy="88" r="9.6" fill="url(#g3)"/>
+    <circle cx="49.4" cy="88" r="6.3" fill="none" stroke="#B57E22" stroke-width="1.6" opacity="0.7"/>
+    <g transform="translate(1.2 2)"><circle cx="119.4" cy="91.3" r="11.2" fill="#2B2230" opacity="0.25"/></g>
+    <circle cx="119.4" cy="91.3" r="11.2" fill="url(#g3)"/>
+    <circle cx="119.4" cy="91.3" r="7.4" fill="none" stroke="#B57E22" stroke-width="1.6" opacity="0.7"/>
+    <g transform="translate(1.2 2)"><circle cx="109.3" cy="91.7" r="11.2" fill="#2B2230" opacity="0.25"/></g>
+    <circle cx="109.3" cy="91.7" r="11.2" fill="url(#g3)"/>
+    <circle cx="109.3" cy="91.7" r="7.4" fill="none" stroke="#B57E22" stroke-width="1.6" opacity="0.7"/>
+    <g transform="translate(1.2 2)"><circle cx="65.9" cy="97.5" r="9.8" fill="#2B2230" opacity="0.25"/></g>
+    <circle cx="65.9" cy="97.5" r="9.8" fill="url(#g3)"/>
+    <circle cx="65.9" cy="97.5" r="6.5" fill="none" stroke="#B57E22" stroke-width="1.6" opacity="0.7"/>
+    <g transform="translate(1.2 2)"><circle cx="125.1" cy="102.1" r="11.9" fill="#2B2230" opacity="0.25"/></g>
+    <circle cx="125.1" cy="102.1" r="11.9" fill="url(#g3)"/>
+    <circle cx="125.1" cy="102.1" r="7.8" fill="none" stroke="#B57E22" stroke-width="1.6" opacity="0.7"/>
+    <g transform="translate(1.2 2)"><circle cx="72" cy="108.4" r="9.4" fill="#2B2230" opacity="0.25"/></g>
+    <circle cx="72" cy="108.4" r="9.4" fill="url(#g3)"/>
+    <circle cx="72" cy="108.4" r="6.2" fill="none" stroke="#B57E22" stroke-width="1.6" opacity="0.7"/>
+    <g transform="translate(1.2 2)"><circle cx="108.8" cy="113.7" r="9.1" fill="#2B2230" opacity="0.25"/></g>
+    <circle cx="108.8" cy="113.7" r="9.1" fill="url(#g3)"/>
+    <circle cx="108.8" cy="113.7" r="6" fill="none" stroke="#B57E22" stroke-width="1.6" opacity="0.7"/>
+    <g transform="translate(1.2 2)"><circle cx="44.9" cy="114.2" r="10.2" fill="#2B2230" opacity="0.25"/></g>
+    <circle cx="44.9" cy="114.2" r="10.2" fill="url(#g3)"/>
+    <circle cx="44.9" cy="114.2" r="6.7" fill="none" stroke="#B57E22" stroke-width="1.6" opacity="0.7"/>
+    <g transform="translate(1.2 2)"><circle cx="71.1" cy="115.9" r="10.1" fill="#2B2230" opacity="0.25"/></g>
+    <circle cx="71.1" cy="115.9" r="10.1" fill="url(#g3)"/>
+    <circle cx="71.1" cy="115.9" r="6.7" fill="none" stroke="#B57E22" stroke-width="1.6" opacity="0.7"/>
+    <g transform="translate(1.2 2)"><circle cx="93.2" cy="125.5" r="11.9" fill="#2B2230" opacity="0.25"/></g>
+    <circle cx="93.2" cy="125.5" r="11.9" fill="url(#g3)"/>
+    <circle cx="93.2" cy="125.5" r="7.9" fill="none" stroke="#B57E22" stroke-width="1.6" opacity="0.7"/>
+    <g transform="translate(1.2 2)"><circle cx="87.8" cy="127.5" r="11.8" fill="#2B2230" opacity="0.25"/></g>
+    <circle cx="87.8" cy="127.5" r="11.8" fill="url(#g3)"/>
+    <circle cx="87.8" cy="127.5" r="7.8" fill="none" stroke="#B57E22" stroke-width="1.6" opacity="0.7"/>
+    <g transform="translate(1.2 2)"><circle cx="71.9" cy="133.6" r="10.5" fill="#2B2230" opacity="0.25"/></g>
+    <circle cx="71.9" cy="133.6" r="10.5" fill="url(#g3)"/>
+    <circle cx="71.9" cy="133.6" r="6.9" fill="none" stroke="#B57E22" stroke-width="1.6" opacity="0.7"/>
+    <g transform="translate(1.2 2)"><circle cx="78.5" cy="141.9" r="10.4" fill="#2B2230" opacity="0.25"/></g>
+    <circle cx="78.5" cy="141.9" r="10.4" fill="url(#g3)"/>
+    <circle cx="78.5" cy="141.9" r="6.9" fill="none" stroke="#B57E22" stroke-width="1.6" opacity="0.7"/>
+    <g transform="translate(1.2 2)"><circle cx="128.5" cy="142" r="11.3" fill="#2B2230" opacity="0.25"/></g>
+    <circle cx="128.5" cy="142" r="11.3" fill="url(#g3)"/>
+    <circle cx="128.5" cy="142" r="7.4" fill="none" stroke="#B57E22" stroke-width="1.6" opacity="0.7"/>
+    <g transform="translate(128 72) rotate(30)"><g transform="translate(2 3)"><path d="M-14 -9 L10 -6 L16 0 L10 6 L-14 9 Z" fill="#2B2230" opacity="0.3"/></g><path d="M-14 -9 L10 -6 L16 0 L10 6 L-14 9 Z" fill="url(#g4)"/><ellipse cx="-14" cy="0" rx="4" ry="9" fill="#8E5A16"/><rect x="16" y="-2" width="10" height="4" rx="2" fill="#E8B84A"/><ellipse cx="28" cy="0" rx="3" ry="8" fill="#D9A23A"/></g>
+    <g transform="translate(2 3)"><polygon points="79.6,131 72.2,137.8 62.7,134.8 60.4,125 67.8,118.2 77.3,121.2" fill="#2B2230" opacity="0.3"/></g>
+    <polygon points="79.6,131 72.2,137.8 62.7,134.8 60.4,125 67.8,118.2 77.3,121.2" fill="url(#g5)"/>
+    <polygon points="70,128 60.4,125 67.8,118.2" fill="#6E1A26" opacity="0.4"/>
+  </g>
+</svg>

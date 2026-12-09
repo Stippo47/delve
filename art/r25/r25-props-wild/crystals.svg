@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">
+  <!-- CRYSTALS (round 25, lane r25-rooms): three clean ice-blue crystals growing out of a rock seat, one big and two smaller, standing apart; each a six-sided prism with a lit face, a middle face and a shaded face. Seen from straight above; drawn at sc 1.45 (1.2 = one cell), collider r 20 room units. Made by tools/r25-props-wild/gen.py. -->
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#8E8A9A"/><stop offset="1" stop-color="#4E4A5C"/></linearGradient>
+    <clipPath id="c2"><path d="M143.9 125.6 C141 135.1 129.3 143.8 119.6 149.1 C109.9 154.5 95.6 160.6 85.8 157.9 C76.1 155.1 66 142.4 61.1 132.5 C56.1 122.6 52.7 107.7 56.1 98.4 C59.4 89.1 71.6 82 81.3 76.6 C91 71.2 104.9 63.5 114.2 66.1 C123.5 68.8 132.2 82.5 137.1 92.4 C142.1 102.3 146.9 116.1 143.9 125.6 Z"/></clipPath>
+    <linearGradient id="g3" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#4FA9D8"/><stop offset="1" stop-color="#2D6E9E"/></linearGradient>
+    <linearGradient id="g4" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#B9F2FF"/><stop offset="1" stop-color="#4FA9D8"/></linearGradient>
+    <clipPath id="c5"><path d="M79.2 114.6 L70.1 49.8 L86.3 28.8 L107.7 44.5 L116.8 109.4 Z"/></clipPath>
+    <linearGradient id="g6" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#4FA9D8"/><stop offset="1" stop-color="#2D6E9E"/></linearGradient>
+    <linearGradient id="g7" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#B9F2FF"/><stop offset="1" stop-color="#4FA9D8"/></linearGradient>
+    <clipPath id="c8"><path d="M79.1 131 L44.7 109.5 L41.9 92.4 L58.5 87.5 L92.9 109 Z"/></clipPath>
+    <linearGradient id="g9" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#4FA9D8"/><stop offset="1" stop-color="#2D6E9E"/></linearGradient>
+    <linearGradient id="g10" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#B9F2FF"/><stop offset="1" stop-color="#4FA9D8"/></linearGradient>
+    <clipPath id="c11"><path d="M107.3 108.3 L139.8 79.1 L157.6 80.5 L157.2 98.4 L124.7 127.7 Z"/></clipPath>
+  </defs>
+  <g id="sprite" stroke-linejoin="round">
+    <g data-ink="own"><path d="M143.9 125.6 C141 135.1 129.3 143.8 119.6 149.1 C109.9 154.5 95.6 160.6 85.8 157.9 C76.1 155.1 66 142.4 61.1 132.5 C56.1 122.6 52.7 107.7 56.1 98.4 C59.4 89.1 71.6 82 81.3 76.6 C91 71.2 104.9 63.5 114.2 66.1 C123.5 68.8 132.2 82.5 137.1 92.4 C142.1 102.3 146.9 116.1 143.9 125.6 Z" fill="url(#g1)"/><g clip-path="url(#c2)"><g transform="translate(10 12)"><path d="M143.9 125.6 C141 135.1 129.3 143.8 119.6 149.1 C109.9 154.5 95.6 160.6 85.8 157.9 C76.1 155.1 66 142.4 61.1 132.5 C56.1 122.6 52.7 107.7 56.1 98.4 C59.4 89.1 71.6 82 81.3 76.6 C91 71.2 104.9 63.5 114.2 66.1 C123.5 68.8 132.2 82.5 137.1 92.4 C142.1 102.3 146.9 116.1 143.9 125.6 Z" fill="#3A3138" opacity="0.3"/></g></g></g>
+    <g data-ink="own"><path d="M79.2 114.6 L70.1 49.8 L86.3 28.8 L107.7 44.5 L116.8 109.4 Z" fill="url(#g3)"/><g clip-path="url(#c5)"><path d="M98 112 L88.9 47.1 L86.3 28.8 L70.1 49.8 L79.2 114.6 Z" fill="url(#g4)"/><path d="M70.1 49.8 L107.7 44.5" fill="none" stroke="#2D6E9E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.3"/></g></g>
+    <g data-ink="own"><path d="M79.1 131 L44.7 109.5 L41.9 92.4 L58.5 87.5 L92.9 109 Z" fill="url(#g6)"/><g clip-path="url(#c8)"><path d="M86 120 L51.6 98.5 L41.9 92.4 L58.5 87.5 L92.9 109 Z" fill="url(#g7)"/><path d="M44.7 109.5 L58.5 87.5" fill="none" stroke="#2D6E9E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.3"/></g></g>
+    <g data-ink="own"><path d="M107.3 108.3 L139.8 79.1 L157.6 80.5 L157.2 98.4 L124.7 127.7 Z" fill="url(#g9)"/><g clip-path="url(#c11)"><path d="M116 118 L148.5 88.8 L157.6 80.5 L139.8 79.1 L107.3 108.3 Z" fill="url(#g10)"/><path d="M139.8 79.1 L157.2 98.4" fill="none" stroke="#2D6E9E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.3"/></g></g>
+  </g>
+</svg>

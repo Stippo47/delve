@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">
+  <!-- Fallen pillar, start: The capital end of a fallen column: the square abacus block standing proud of the shaft, its moulding ring, then the shaft running on. (round 25, lane r25-rooms) -->
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ECE5D8"/><stop offset="0.42" stop-color="#D6CCBA"/><stop offset="1" stop-color="#8E8270"/></linearGradient>
+    <clipPath id="c2"><rect x="52" y="46" width="149.9" height="108" rx="2.5"/></clipPath>
+    <linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6DFD1"/><stop offset="0.42" stop-color="#CFC5B3"/><stop offset="1" stop-color="#8A7E6C"/></linearGradient>
+    <clipPath id="c4"><path d="M4 26 Q4 24 6 24 L42 24 Q44 24 44 26 L44 174 Q44 176 42 176 L6 176 Q4 176 4 174 Z"/></clipPath>
+    <linearGradient id="g5" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#E2DACB"/><stop offset="1" stop-color="#B3A794"/></linearGradient>
+  </defs>
+  <g id="sprite" stroke-linejoin="round">
+    <g transform="translate(0 9)"><rect x="52" y="46" width="149.9" height="108" rx="2.5" fill="#2B2230" opacity="0.3"/></g>
+    <rect x="52" y="46" width="149.9" height="108" rx="2.5" fill="url(#g1)"/>
+    <g clip-path="url(#c2)"><path d="M52 58 H201.9 M52 74 H201.9 M52 90 H201.9 M52 106 H201.9 M52 122 H201.9 M52 138 H201.9" fill="none" stroke="#7E7262" stroke-width="1.6" stroke-linecap="round" opacity="0.32"/></g>
+    <rect x="200.2" y="46" width="2.2" height="108" fill="#5E5244" opacity="0.55"/>
+    <g transform="translate(0 8)"><rect x="40" y="40" width="16" height="120" rx="3" fill="#2B2230" opacity="0.3"/></g>
+    <rect x="40" y="40" width="16" height="120" rx="3" fill="url(#g3)"/>
+    <path d="M4 26 Q4 24 6 24 L42 24 Q44 24 44 26 L44 174 Q44 176 42 176 L6 176 Q4 176 4 174 Z" fill="#857A69"/>
+    <g clip-path="url(#c4)"><polygon points="4,24 44,24 41.2,34.6 6.8,34.6" fill="#D2C9B9"/><polygon points="44,24 44,176 41.2,165.4 41.2,34.6" fill="#71675A"/><polygon points="44,176 4,176 6.8,165.4 41.2,165.4" fill="#71675A"/><polygon points="4,176 4,24 6.8,34.6 6.8,165.4" fill="#D2C9B9"/></g>
+    <path d="M6.8 36.4 Q6.8 34.6 8.5 34.6 L39.5 34.6 Q41.2 34.6 41.2 36.4 L41.2 163.6 Q41.2 165.4 39.5 165.4 L8.5 165.4 Q6.8 165.4 6.8 163.6 Z" fill="url(#g5)"/>
+  </g>
+</svg>

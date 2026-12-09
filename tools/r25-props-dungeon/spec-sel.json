@@ -1,0 +1,278 @@
+[
+ {
+  "out": "docs/clips/r25-rooms/props-dungeon/pillar-fallen-start.png",
+  "theme": "crypt",
+  "zoom": 3.4,
+  "cam": [
+   2.5,
+   3.5
+  ],
+  "heroes": [],
+  "foes": [],
+  "things": [
+   {
+    "name": "r25/r25-props-dungeon/pillar-fallen-start",
+    "at": [
+     2.5,
+     3.5
+    ],
+    "sc": 1,
+    "r": 30,
+    "sh": null,
+    "flat": false,
+    "rot": 0
+   }
+  ],
+  "crop": [
+   49.400000000000006,
+   231.4,
+   291.2,
+   291.2
+  ]
+ },
+ {
+  "out": "docs/clips/r25-rooms/props-dungeon/pillar-fallen-start-arena.png",
+  "theme": "crypt",
+  "crop": [
+   20,
+   150,
+   350,
+   330
+  ],
+  "heroes": [
+   [
+    4.4,
+    2.9
+   ],
+   [
+    4.5,
+    4.2
+   ],
+   [
+    0.5,
+    4.9
+   ]
+  ],
+  "foes": [
+   {
+    "kind": "skeleton",
+    "at": [
+     2.3,
+     1.5
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "r25/r25-props-dungeon/pillar-fallen-start",
+    "at": [
+     2.5,
+     3.5
+    ],
+    "sc": 1,
+    "r": 30,
+    "sh": null,
+    "flat": false,
+    "rot": 0
+   },
+   {
+    "old": "crate",
+    "at": [
+     5.1,
+     1.5
+    ]
+   },
+   {
+    "old": "barrel",
+    "at": [
+     -0.10000000000000009,
+     1.9
+    ]
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/r25-rooms/props-dungeon/pillar-fallen-mid.png",
+  "theme": "crypt",
+  "zoom": 3.4,
+  "cam": [
+   2.5,
+   3.5
+  ],
+  "heroes": [],
+  "foes": [],
+  "things": [
+   {
+    "name": "r25/r25-props-dungeon/pillar-fallen-mid",
+    "at": [
+     2.5,
+     3.5
+    ],
+    "sc": 1,
+    "r": 30,
+    "sh": null,
+    "flat": false,
+    "rot": 0
+   }
+  ],
+  "crop": [
+   49.400000000000006,
+   231.4,
+   291.2,
+   291.2
+  ]
+ },
+ {
+  "out": "docs/clips/r25-rooms/props-dungeon/pillar-fallen-mid-arena.png",
+  "theme": "crypt",
+  "crop": [
+   20,
+   150,
+   350,
+   330
+  ],
+  "heroes": [
+   [
+    4.4,
+    2.9
+   ],
+   [
+    4.5,
+    4.2
+   ],
+   [
+    0.5,
+    4.9
+   ]
+  ],
+  "foes": [
+   {
+    "kind": "skeleton",
+    "at": [
+     2.3,
+     1.5
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "r25/r25-props-dungeon/pillar-fallen-mid",
+    "at": [
+     2.5,
+     3.5
+    ],
+    "sc": 1,
+    "r": 30,
+    "sh": null,
+    "flat": false,
+    "rot": 0
+   },
+   {
+    "old": "crate",
+    "at": [
+     5.1,
+     1.5
+    ]
+   },
+   {
+    "old": "barrel",
+    "at": [
+     -0.10000000000000009,
+     1.9
+    ]
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/r25-rooms/props-dungeon/pillar-fallen-end.png",
+  "theme": "crypt",
+  "zoom": 3.4,
+  "cam": [
+   2.5,
+   3.5
+  ],
+  "heroes": [],
+  "foes": [],
+  "things": [
+   {
+    "name": "r25/r25-props-dungeon/pillar-fallen-end",
+    "at": [
+     2.5,
+     3.5
+    ],
+    "sc": 1,
+    "r": 30,
+    "sh": null,
+    "flat": false,
+    "rot": 0
+   }
+  ],
+  "crop": [
+   49.400000000000006,
+   231.4,
+   291.2,
+   291.2
+  ]
+ },
+ {
+  "out": "docs/clips/r25-rooms/props-dungeon/pillar-fallen-end-arena.png",
+  "theme": "crypt",
+  "crop": [
+   20,
+   150,
+   350,
+   330
+  ],
+  "heroes": [
+   [
+    4.4,
+    2.9
+   ],
+   [
+    4.5,
+    4.2
+   ],
+   [
+    0.5,
+    4.9
+   ]
+  ],
+  "foes": [
+   {
+    "kind": "skeleton",
+    "at": [
+     2.3,
+     1.5
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "r25/r25-props-dungeon/pillar-fallen-end",
+    "at": [
+     2.5,
+     3.5
+    ],
+    "sc": 1,
+    "r": 30,
+    "sh": null,
+    "flat": false,
+    "rot": 0
+   },
+   {
+    "old": "crate",
+    "at": [
+     5.1,
+     1.5
+    ]
+   },
+   {
+    "old": "barrel",
+    "at": [
+     -0.10000000000000009,
+     1.9
+    ]
+   }
+  ]
+ }
+]

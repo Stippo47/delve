@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">
+  <!-- Coffin: A plain wooden coffin, six-sided, lid nailed down, two iron straps across it. (round 25, lane r25-rooms) -->
+  <defs>
+    <clipPath id="c1"><path d="M14.7 102.9 Q12 100 14.7 97.1 L41.3 68.9 Q44 66 48 66.3 L180 75.7 Q184 76 185 79.9 L189 96.1 Q190 100 189 103.9 L185 120.1 Q184 124 180 124.3 L48 133.7 Q44 134 41.3 131.1 Z"/></clipPath>
+    <linearGradient id="g2" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#9A6A44"/><stop offset="1" stop-color="#6A4226"/></linearGradient>
+    <linearGradient id="g3" x1="0.45" y1="0" x2="1" y2="0.25"><stop offset="0" stop-color="#1E120A" stop-opacity="0"/><stop offset="1" stop-color="#1E120A" stop-opacity="0.25"/></linearGradient>
+    <clipPath id="c4"><path d="M22.9 102.2 Q20.8 100 22.9 97.8 L47.5 71.6 Q49.6 69.4 52.6 69.6 L172.6 78.2 Q175.6 78.4 176.3 81.3 L180.3 97.1 Q181 100 180.3 102.9 L176.3 118.7 Q175.6 121.6 172.6 121.8 L52.6 130.4 Q49.6 130.6 47.5 128.4 Z"/></clipPath>
+  </defs>
+  <g id="sprite" stroke-linejoin="round">
+    <path d="M14.7 102.9 Q12 100 14.7 97.1 L41.3 68.9 Q44 66 48 66.3 L180 75.7 Q184 76 185 79.9 L189 96.1 Q190 100 189 103.9 L185 120.1 Q184 124 180 124.3 L48 133.7 Q44 134 41.3 131.1 Z" fill="#4E3020"/>
+    <g clip-path="url(#c1)"><polygon points="12,100 44,66 49.6,69.4 20.8,100" fill="#8E6040"/><polygon points="44,66 184,76 175.6,78.4 49.6,69.4" fill="#8E6040"/><polygon points="184,76 190,100 181,100 175.6,78.4" fill="#4E3020"/><polygon points="190,100 184,124 175.6,121.6 181,100" fill="#40261A"/><polygon points="184,124 44,134 49.6,130.6 175.6,121.6" fill="#40261A"/><polygon points="44,134 12,100 20.8,100 49.6,130.6" fill="#4E3020"/></g>
+    <path d="M23.3 102.6 Q20.8 100 23.3 97.4 L47.1 72 Q49.6 69.4 53.2 69.7 L172 78.1 Q175.6 78.4 176.5 81.9 L180.1 96.5 Q181 100 180.1 103.5 L176.5 118.1 Q175.6 121.6 172 121.9 L53.2 130.3 Q49.6 130.6 47.1 128 Z" fill="url(#g2)"/>
+    <g clip-path="url(#c4)"><path d="M20 90 H190 M20 110 H190" fill="none" stroke="#52321E" stroke-width="2" stroke-linecap="round" opacity="0.45"/><rect x="70" y="60" width="9" height="80" fill="#4A4550"/><rect x="140" y="60" width="9" height="80" fill="#4A4550"/><rect x="14" y="60" width="190" height="80" fill="url(#g3)"/></g>
+    <circle cx="74.5" cy="80" r="1.8" fill="#8E8890"/>
+    <circle cx="74.5" cy="120" r="1.8" fill="#8E8890"/>
+    <circle cx="144.5" cy="80" r="1.8" fill="#8E8890"/>
+    <circle cx="144.5" cy="120" r="1.8" fill="#8E8890"/>
+  </g>
+</svg>

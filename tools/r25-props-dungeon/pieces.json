@@ -1,0 +1,448 @@
+[
+ {
+  "name": "pillar",
+  "art": "r25/r25-props-dungeon/pillar",
+  "title": "Pillar",
+  "fam": "pillars",
+  "what": "A whole fluted column on its cut-cornered plinth, seen from straight above: the shaft’s top, matte, its shadow on the plinth.",
+  "sc": 1.31,
+  "cells": [
+   1,
+   1
+  ],
+  "theme": "crypt"
+ },
+ {
+  "name": "pillar-cracked",
+  "art": "r25/r25-props-dungeon/pillar-cracked",
+  "title": "Cracked pillar",
+  "fam": "pillars",
+  "what": "The column with a bite knocked out of its rim; one crack runs from the bite straight across the top to the far rim, and the chips lie under the bite.",
+  "sc": 1.31,
+  "cells": [
+   1,
+   1
+  ],
+  "theme": "crypt"
+ },
+ {
+  "name": "pillar-broken",
+  "art": "r25/r25-props-dungeon/pillar-broken",
+  "title": "Broken pillar",
+  "fam": "pillars",
+  "what": "A column snapped off low: the stump and its rough fresh break, and the top drum fallen off the plinth beside it.",
+  "sc": 1.31,
+  "cells": [
+   1,
+   1
+  ],
+  "theme": "crypt"
+ },
+ {
+  "name": "pillar-fallen-start",
+  "art": "r25/r25-props-dungeon/pillar-fallen-start",
+  "title": "Fallen pillar, start",
+  "fam": "pillars",
+  "what": "The capital end of a fallen column: the square abacus block standing proud of the shaft, its moulding ring, then the shaft running on.",
+  "sc": 1,
+  "cells": [
+   1,
+   1
+  ],
+  "theme": "crypt"
+ },
+ {
+  "name": "pillar-fallen-mid",
+  "art": "r25/r25-props-dungeon/pillar-fallen-mid",
+  "title": "Fallen pillar, middle",
+  "fam": "pillars",
+  "what": "One drum of a fallen column, a cell long: lay as many as wanted between the start and the end.",
+  "sc": 1,
+  "cells": [
+   1,
+   1
+  ],
+  "theme": "crypt"
+ },
+ {
+  "name": "pillar-fallen-end",
+  "art": "r25/r25-props-dungeon/pillar-fallen-end",
+  "title": "Fallen pillar, end",
+  "fam": "pillars",
+  "what": "The broken end of a fallen column: the shaft snapped off in a rough break, a chip or two beside it.",
+  "sc": 1,
+  "cells": [
+   1,
+   1
+  ],
+  "theme": "crypt"
+ },
+ {
+  "name": "statue",
+  "art": "r25/r25-props-dungeon/statue",
+  "title": "Statue",
+  "fam": "statues",
+  "what": "The Paladin cast in old bronze, sword and shield, on a plinth two cells square: the hero’s own proportions, turned to metal.",
+  "sc": 2,
+  "cells": [
+   2,
+   2
+  ],
+  "theme": "crypt"
+ },
+ {
+  "name": "statue-headless",
+  "art": "r25/r25-props-dungeon/statue-headless",
+  "title": "Headless statue",
+  "fam": "statues",
+  "what": "The same bronze Paladin with the head broken off at the neck: the snapped neck on the shoulders, the helmeted head lying on the plinth.",
+  "sc": 2,
+  "cells": [
+   2,
+   2
+  ],
+  "theme": "crypt"
+ },
+ {
+  "name": "crates",
+  "art": "r25/r25-props-dungeon/crates",
+  "title": "Crates",
+  "fam": "wood",
+  "what": "Four crates filling two cells by two, one small crate stacked on the lower right one; lids of boards with two battens and a brace.",
+  "sc": 2,
+  "cells": [
+   2,
+   2
+  ],
+  "theme": "warren",
+  "sh": [
+   [
+    -40,
+    -40,
+    28
+   ],
+   [
+    40,
+    -40,
+    28
+   ],
+   [
+    -40,
+    40,
+    28
+   ],
+   [
+    40,
+    40,
+    28
+   ]
+  ]
+ },
+ {
+  "name": "barrel-water",
+  "art": "r25/r25-props-dungeon/barrel-water",
+  "title": "Open water barrel",
+  "fam": "wood",
+  "what": "One open barrel full of still water: the staves’ ends round the rim, two iron hoops, the water inside, dark at its edge.",
+  "sc": 1.15,
+  "cells": [
+   1,
+   1
+  ],
+  "theme": "warren"
+ },
+ {
+  "name": "table-long",
+  "art": "r25/r25-props-dungeon/table-long",
+  "title": "Long table",
+  "fam": "tables",
+  "what": "A long board table laid for a meal: plates with bread, mugs, a jug and an unlit candle. Two cells long.",
+  "sc": 2,
+  "cells": [
+   2,
+   1
+  ],
+  "theme": "spire",
+  "sh": [
+   [
+    -40,
+    0,
+    26
+   ],
+   [
+    40,
+    0,
+    26
+   ]
+  ]
+ },
+ {
+  "name": "table-round",
+  "art": "r25/r25-props-dungeon/table-round",
+  "title": "Round table",
+  "fam": "tables",
+  "what": "A round tavern table with two stools pulled up to it and a bowl on it.",
+  "sc": 1.2,
+  "cells": [
+   1,
+   1
+  ],
+  "theme": "warren"
+ },
+ {
+  "name": "table-small",
+  "art": "r25/r25-props-dungeon/table-small",
+  "title": "Writing table",
+  "fam": "tables",
+  "what": "A small square table: an open book, an ink pot with its quill, an unlit candle.",
+  "sc": 1.2,
+  "cells": [
+   1,
+   1
+  ],
+  "theme": "spire"
+ },
+ {
+  "name": "weapon-rack",
+  "art": "r25/r25-props-dungeon/weapon-rack",
+  "title": "Weapon rack",
+  "fam": "wood",
+  "what": "A weapon rack seen from straight above: a rail on two trestles, a sword, a spear, an axe, a mace and a halberd leaning on it.",
+  "sc": 2,
+  "cells": [
+   2,
+   1
+  ],
+  "theme": "crypt",
+  "sh": [
+   [
+    -40,
+    0,
+    24
+   ],
+   [
+    40,
+    0,
+    24
+   ]
+  ]
+ },
+ {
+  "name": "mine-cart",
+  "art": "r25/r25-props-dungeon/mine-cart",
+  "title": "Mine cart",
+  "fam": "wood",
+  "what": "A mine cart standing on its track, heaped with broken ore: dark rock and gold-bearing lumps.",
+  "sc": 1.15,
+  "cells": [
+   1,
+   1
+  ],
+  "theme": "warren"
+ },
+ {
+  "name": "mine-cart-empty",
+  "art": "r25/r25-props-dungeon/mine-cart-empty",
+  "title": "Empty mine cart",
+  "fam": "wood",
+  "what": "The same cart, empty: the inside walls sloping down to its board floor.",
+  "sc": 1.15,
+  "cells": [
+   1,
+   1
+  ],
+  "theme": "warren"
+ },
+ {
+  "name": "grave",
+  "art": "r25/r25-props-dungeon/grave",
+  "title": "Grave",
+  "fam": "graves",
+  "what": "A grave: a stone slab lying over it with a cross cut in, the headstone standing at its head and throwing its shadow on the slab.",
+  "sc": 1.15,
+  "cells": [
+   1,
+   1
+  ],
+  "theme": "crypt"
+ },
+ {
+  "name": "coffin",
+  "art": "r25/r25-props-dungeon/coffin",
+  "title": "Coffin",
+  "fam": "graves",
+  "what": "A plain wooden coffin, six-sided, lid nailed down, two iron straps across it.",
+  "sc": 2,
+  "cells": [
+   2,
+   1
+  ],
+  "theme": "crypt",
+  "sh": [
+   [
+    -36,
+    0,
+    24
+   ],
+   [
+    30,
+    0,
+    24
+   ]
+  ]
+ },
+ {
+  "name": "sarcophagus",
+  "art": "r25/r25-props-dungeon/sarcophagus",
+  "title": "Sarcophagus",
+  "fam": "graves",
+  "what": "A stone tomb two cells long: its lid carved with a border and a long sword lying on it in low relief.",
+  "sc": 2,
+  "cells": [
+   2,
+   1
+  ],
+  "theme": "crypt",
+  "sh": [
+   [
+    -40,
+    0,
+    26
+   ],
+   [
+    40,
+    0,
+    26
+   ]
+  ]
+ },
+ {
+  "name": "altar",
+  "art": "r25/r25-props-dungeon/altar",
+  "title": "Altar",
+  "fam": "shrines",
+  "what": "A stone altar block, a red cloth laid down its middle and over the front edge, a gold chalice, two candles (unlit).",
+  "sc": 1.15,
+  "cells": [
+   1,
+   1
+  ],
+  "theme": "crypt"
+ },
+ {
+  "name": "bones",
+  "art": "r25/r25-props-dungeon/bones",
+  "title": "Bone pile",
+  "fam": "graves",
+  "what": "A heap of old bones: long bones crossed every way, two skulls lying on top.",
+  "sc": 1.15,
+  "cells": [
+   1,
+   1
+  ],
+  "theme": "crypt"
+ },
+ {
+  "name": "hoard",
+  "art": "r25/r25-props-dungeon/hoard",
+  "title": "Treasure heap",
+  "fam": "treasure",
+  "what": "A heap of gold: big coins lying over a gold mound, a goblet on its side and one red gem.",
+  "sc": 1.15,
+  "cells": [
+   1,
+   1
+  ],
+  "theme": "crypt"
+ },
+ {
+  "name": "well",
+  "art": "r25/r25-props-dungeon/well",
+  "title": "Well",
+  "fam": "stone",
+  "what": "A round stone well: a ring of cut stones, the dark shaft with water far down, a roller across it on two posts, its rope and a bucket.",
+  "sc": 1.15,
+  "cells": [
+   1,
+   1
+  ],
+  "theme": "warren"
+ },
+ {
+  "name": "candelabra",
+  "art": "r25/r25-props-dungeon/candelabra",
+  "title": "Candelabrum",
+  "fam": "iron",
+  "what": "A tall iron candelabrum seen from above: its three feet on the floor, five arms curling out from the stem, a candle in each cup (unlit).",
+  "sc": 1.15,
+  "cells": [
+   1,
+   1
+  ],
+  "theme": "crypt"
+ },
+ {
+  "name": "anvil",
+  "art": "r25/r25-props-dungeon/anvil",
+  "title": "Anvil",
+  "fam": "iron",
+  "what": "A smith’s anvil on a sawn stump, seen from above: its horn to the left, the flat face, the hardy hole; a hammer lying on the face.",
+  "sc": 1.15,
+  "cells": [
+   1,
+   1
+  ],
+  "theme": "warren"
+ },
+ {
+  "name": "forge",
+  "art": "r25/r25-props-dungeon/forge",
+  "title": "Forge",
+  "fam": "iron",
+  "what": "A square stone forge, its hearth full of coals (dark, a few still red in the middle), the bellows at its side, tongs on the rim.",
+  "sc": 1.15,
+  "cells": [
+   1,
+   1
+  ],
+  "theme": "warren"
+ },
+ {
+  "name": "rubble",
+  "art": "r25/r25-props-dungeon/rubble",
+  "title": "Rubble",
+  "fam": "stone",
+  "what": "A heap of fallen cut stone: squared blocks with broken corners lying every way, some on top of others.",
+  "sc": 1.15,
+  "cells": [
+   1,
+   1
+  ],
+  "theme": "crypt"
+ },
+ {
+  "name": "wall-broken",
+  "art": "r25/r25-props-dungeon/wall-broken",
+  "title": "Broken wall",
+  "fam": "stone",
+  "what": "A run of old wall, broken down to different heights along its length: blocks missing from its top, the ends ragged, fallen blocks at its foot.",
+  "sc": 2,
+  "cells": [
+   2,
+   1
+  ],
+  "theme": "crypt",
+  "sh": [
+   [
+    -40,
+    0,
+    24
+   ],
+   [
+    40,
+    0,
+    24
+   ]
+  ]
+ }
+]

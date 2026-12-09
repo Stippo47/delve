@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">
+  <!-- Fallen pillar, middle: One drum of a fallen column, a cell long: lay as many as wanted between the start and the end. (round 25, lane r25-rooms) -->
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ECE5D8"/><stop offset="0.42" stop-color="#D6CCBA"/><stop offset="1" stop-color="#8E8270"/></linearGradient>
+    <clipPath id="c2"><rect x="-1.9" y="46" width="203.8" height="108" rx="2.5"/></clipPath>
+  </defs>
+  <g id="sprite" stroke-linejoin="round">
+    <g transform="translate(0 9)"><rect x="-1.9" y="46" width="203.8" height="108" rx="2.5" fill="#2B2230" opacity="0.3"/></g>
+    <rect x="-1.9" y="46" width="203.8" height="108" rx="2.5" fill="url(#g1)"/>
+    <g clip-path="url(#c2)"><path d="M-1.9 58 H201.9 M-1.9 74 H201.9 M-1.9 90 H201.9 M-1.9 106 H201.9 M-1.9 122 H201.9 M-1.9 138 H201.9" fill="none" stroke="#7E7262" stroke-width="1.6" stroke-linecap="round" opacity="0.32"/></g>
+    <rect x="-2.4" y="46" width="2.2" height="108" fill="#5E5244" opacity="0.55"/>
+    <rect x="200.2" y="46" width="2.2" height="108" fill="#5E5244" opacity="0.55"/>
+  </g>
+</svg>

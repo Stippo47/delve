@@ -1,0 +1,805 @@
+{
+ "title": "Art: rooms and props (r25)",
+ "topic": "art",
+ "stack": "r25-art",
+ "order": 3,
+ "cards": [
+  {
+   "id": "walls-a",
+   "kind": "report",
+   "rarity": "rare",
+   "title": "Walls as tall as the doors",
+   "text": "Every place's walls now reach as far as the doors' arches, and wall runs that join a wall mesh with it.",
+   "why": "The face is 40 deep (was 14 to 16), the top 8: the most the floor picture holds. Joined wall runs: their faces turn the corner into the wall, their top runs on into its top. Each place is shown in one test room: doors, a joined run, a free run, both corners.",
+   "images": [
+    "../../../docs/clips/r25-rooms/ossuary/room.png"
+   ],
+   "parts": [
+    {
+     "id": "mossy-ruins",
+     "title": "Mossy ruins",
+     "text": "Moss now grows as long cushions along the wall tops and a damp band at the foot; no drips.",
+     "images": [
+      "../../../docs/clips/r25-rooms/mossy-ruins/room.png",
+      "../../../docs/clips/r25-rooms/mossy-ruins/fight.png"
+     ]
+    },
+    {
+     "id": "forest-clearing",
+     "title": "Forest clearing",
+     "text": "Was a problem. Now the forest edge: trunks up the wall, ferns at their feet, the canopy over.",
+     "images": [
+      "../../../docs/clips/r25-rooms/forest-clearing/room.png",
+      "../../../docs/clips/r25-rooms/forest-clearing/fight.png"
+     ]
+    },
+    {
+     "id": "swamp",
+     "title": "Swamp",
+     "text": "Kept; walls as tall as the doors, block tops are rock now.",
+     "images": [
+      "../../../docs/clips/r25-rooms/swamp/room.png",
+      "../../../docs/clips/r25-rooms/swamp/fight.png"
+     ]
+    },
+    {
+     "id": "bandit-camp",
+     "title": "Bandit camp",
+     "text": "Kept; the palisade is as tall as the doors.",
+     "images": [
+      "../../../docs/clips/r25-rooms/bandit-camp/room.png",
+      "../../../docs/clips/r25-rooms/bandit-camp/fight.png"
+     ]
+    },
+    {
+     "id": "mine-rails",
+     "title": "Mine with rails",
+     "text": "Walls: rough rock held up by timber sets, posts up the face and a beam along the top.",
+     "images": [
+      "../../../docs/clips/r25-rooms/mine-rails/room.png",
+      "../../../docs/clips/r25-rooms/mine-rails/fight.png"
+     ]
+    },
+    {
+     "id": "ice-cave",
+     "title": "Ice cave",
+     "text": "Kept; walls as tall as the doors, block tops are ice now.",
+     "images": [
+      "../../../docs/clips/r25-rooms/ice-cave/room.png",
+      "../../../docs/clips/r25-rooms/ice-cave/fight.png"
+     ]
+    },
+    {
+     "id": "lava-cave",
+     "title": "Lava cave",
+     "text": "The glow runs in the floor plates' own seams and goes on up the wall as a crack.",
+     "images": [
+      "../../../docs/clips/r25-rooms/lava-cave/room.png",
+      "../../../docs/clips/r25-rooms/lava-cave/fight.png"
+     ]
+    },
+    {
+     "id": "crystal-cave",
+     "title": "Crystal cave",
+     "text": "One clean crystal at a time, sometimes a small one beside it; never stacked shards.",
+     "images": [
+      "../../../docs/clips/r25-rooms/crystal-cave/room.png",
+      "../../../docs/clips/r25-rooms/crystal-cave/fight.png"
+     ]
+    },
+    {
+     "id": "mushroom-grotto",
+     "title": "Mushroom grotto",
+     "text": "Kept; caps no longer peek out from under the doors.",
+     "images": [
+      "../../../docs/clips/r25-rooms/mushroom-grotto/room.png",
+      "../../../docs/clips/r25-rooms/mushroom-grotto/fight.png"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "walls-b",
+   "kind": "report",
+   "rarity": "rare",
+   "title": "Walls as tall as the doors",
+   "text": "Every place's walls now reach as far as the doors' arches, and wall runs that join a wall mesh with it.",
+   "why": "The face is 40 deep (was 14 to 16), the top 8: the most the floor picture holds. Joined wall runs: their faces turn the corner into the wall, their top runs on into its top. Each place is shown in one test room: doors, a joined run, a free run, both corners.",
+   "images": [
+    "../../../docs/clips/r25-rooms/ossuary/room.png"
+   ],
+   "parts": [
+    {
+     "id": "library",
+     "title": "Library",
+     "text": "Bookcases that join the walls mesh with them; rugs differ in size, shape and colour.",
+     "images": [
+      "../../../docs/clips/r25-rooms/library/room.png",
+      "../../../docs/clips/r25-rooms/library/fight.png"
+     ]
+    },
+    {
+     "id": "throne-hall",
+     "title": "Throne hall",
+     "text": "New walls: dark plinth, big courses, a cornice, long banners hanging down the face.",
+     "images": [
+      "../../../docs/clips/r25-rooms/throne-hall/room.png",
+      "../../../docs/clips/r25-rooms/throne-hall/fight.png"
+     ]
+    },
+    {
+     "id": "temple",
+     "title": "Temple",
+     "text": "New walls: columns standing up the face (base, round shaft, capital), not discs.",
+     "images": [
+      "../../../docs/clips/r25-rooms/temple/room.png",
+      "../../../docs/clips/r25-rooms/temple/fight.png"
+     ]
+    },
+    {
+     "id": "ossuary",
+     "title": "Bone ossuary",
+     "text": "Taller walls give the bones room: bone ends, a band of skulls, bone ends, a coping.",
+     "images": [
+      "../../../docs/clips/r25-rooms/ossuary/room.png",
+      "../../../docs/clips/r25-rooms/ossuary/fight.png"
+     ]
+    },
+    {
+     "id": "courtyard",
+     "title": "Castle courtyard",
+     "text": "Kept; a wall walk wide enough for its merlons.",
+     "images": [
+      "../../../docs/clips/r25-rooms/courtyard/room.png",
+      "../../../docs/clips/r25-rooms/courtyard/fight.png"
+     ]
+    },
+    {
+     "id": "flooded-cellar",
+     "title": "Flooded cellar",
+     "text": "Each puddle is one still shape now, kept apart; no stacked lobes.",
+     "images": [
+      "../../../docs/clips/r25-rooms/flooded-cellar/room.png",
+      "../../../docs/clips/r25-rooms/flooded-cellar/fight.png"
+     ]
+    },
+    {
+     "id": "sewer-works",
+     "title": "Sewer works",
+     "text": "Kept; walls as tall as the doors.",
+     "images": [
+      "../../../docs/clips/r25-rooms/sewer-works/room.png",
+      "../../../docs/clips/r25-rooms/sewer-works/fight.png"
+     ]
+    },
+    {
+     "id": "ship-deck",
+     "title": "Ship deck",
+     "text": "An open rail on stanchions above a low bulwark: the sea shows all along the side.",
+     "images": [
+      "../../../docs/clips/r25-rooms/ship-deck/room.png",
+      "../../../docs/clips/r25-rooms/ship-deck/fight.png"
+     ]
+    },
+    {
+     "id": "market-street",
+     "title": "Market street",
+     "text": "Was a problem. House fronts now: plaster, timber, shutters, plain awnings, tiled eaves.",
+     "images": [
+      "../../../docs/clips/r25-rooms/market-street/room.png",
+      "../../../docs/clips/r25-rooms/market-street/fight.png"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rooms",
+   "kind": "board",
+   "rarity": "rare",
+   "title": "Rooms: keep which?",
+   "text": "The 18 places redone, each in the same test room with a fight.",
+   "why": "Tick the ones that pass; comment on any that don't.",
+   "pick": [
+    "ossuary",
+    "library",
+    "ship-deck",
+    "lava-cave",
+    "throne-hall",
+    "temple"
+   ],
+   "items": [
+    {
+     "id": "mossy-ruins",
+     "label": "Mossy ruins",
+     "image": "../../../docs/clips/r25-rooms/mossy-ruins/room.png",
+     "text": "Moss now grows as long cushions along the wall tops and a damp band at the foot; no drips."
+    },
+    {
+     "id": "forest-clearing",
+     "label": "Forest clearing",
+     "image": "../../../docs/clips/r25-rooms/forest-clearing/room.png",
+     "text": "Was a problem. Now the forest edge: trunks up the wall, ferns at their feet, the canopy over."
+    },
+    {
+     "id": "swamp",
+     "label": "Swamp",
+     "image": "../../../docs/clips/r25-rooms/swamp/room.png",
+     "text": "Kept; walls as tall as the doors, block tops are rock now."
+    },
+    {
+     "id": "bandit-camp",
+     "label": "Bandit camp",
+     "image": "../../../docs/clips/r25-rooms/bandit-camp/room.png",
+     "text": "Kept; the palisade is as tall as the doors."
+    },
+    {
+     "id": "mine-rails",
+     "label": "Mine with rails",
+     "image": "../../../docs/clips/r25-rooms/mine-rails/room.png",
+     "text": "Walls: rough rock held up by timber sets, posts up the face and a beam along the top."
+    },
+    {
+     "id": "ice-cave",
+     "label": "Ice cave",
+     "image": "../../../docs/clips/r25-rooms/ice-cave/room.png",
+     "text": "Kept; walls as tall as the doors, block tops are ice now."
+    },
+    {
+     "id": "lava-cave",
+     "label": "Lava cave",
+     "image": "../../../docs/clips/r25-rooms/lava-cave/room.png",
+     "text": "The glow runs in the floor plates' own seams and goes on up the wall as a crack."
+    },
+    {
+     "id": "crystal-cave",
+     "label": "Crystal cave",
+     "image": "../../../docs/clips/r25-rooms/crystal-cave/room.png",
+     "text": "One clean crystal at a time, sometimes a small one beside it; never stacked shards."
+    },
+    {
+     "id": "mushroom-grotto",
+     "label": "Mushroom grotto",
+     "image": "../../../docs/clips/r25-rooms/mushroom-grotto/room.png",
+     "text": "Kept; caps no longer peek out from under the doors."
+    },
+    {
+     "id": "library",
+     "label": "Library",
+     "image": "../../../docs/clips/r25-rooms/library/room.png",
+     "text": "Bookcases that join the walls mesh with them; rugs differ in size, shape and colour."
+    },
+    {
+     "id": "throne-hall",
+     "label": "Throne hall",
+     "image": "../../../docs/clips/r25-rooms/throne-hall/room.png",
+     "text": "New walls: dark plinth, big courses, a cornice, long banners hanging down the face."
+    },
+    {
+     "id": "temple",
+     "label": "Temple",
+     "image": "../../../docs/clips/r25-rooms/temple/room.png",
+     "text": "New walls: columns standing up the face (base, round shaft, capital), not discs."
+    },
+    {
+     "id": "ossuary",
+     "label": "Bone ossuary",
+     "image": "../../../docs/clips/r25-rooms/ossuary/room.png",
+     "text": "Taller walls give the bones room: bone ends, a band of skulls, bone ends, a coping."
+    },
+    {
+     "id": "courtyard",
+     "label": "Castle courtyard",
+     "image": "../../../docs/clips/r25-rooms/courtyard/room.png",
+     "text": "Kept; a wall walk wide enough for its merlons."
+    },
+    {
+     "id": "flooded-cellar",
+     "label": "Flooded cellar",
+     "image": "../../../docs/clips/r25-rooms/flooded-cellar/room.png",
+     "text": "Each puddle is one still shape now, kept apart; no stacked lobes."
+    },
+    {
+     "id": "sewer-works",
+     "label": "Sewer works",
+     "image": "../../../docs/clips/r25-rooms/sewer-works/room.png",
+     "text": "Kept; walls as tall as the doors."
+    },
+    {
+     "id": "ship-deck",
+     "label": "Ship deck",
+     "image": "../../../docs/clips/r25-rooms/ship-deck/room.png",
+     "text": "An open rail on stanchions above a low bulwark: the sea shows all along the side."
+    },
+    {
+     "id": "market-street",
+     "label": "Market street",
+     "image": "../../../docs/clips/r25-rooms/market-street/room.png",
+     "text": "Was a problem. House fronts now: plaster, timber, shutters, plain awnings, tiled eaves."
+    }
+   ]
+  },
+  {
+   "id": "dungeon-pillars",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Pillars and statues",
+   "text": "Large, through the game's own renderer; each has a game-size shot beside the party.",
+   "why": "Same rules for all: no sheen or line highlight, matte paint, joins checked, things on the grid (2x2 where asked).",
+   "pick": [
+    "pillar",
+    "pillar-cracked",
+    "pillar-fallen-row",
+    "statue"
+   ],
+   "items": [
+    {
+     "id": "pillar",
+     "label": "Pillar",
+     "image": "../../../docs/clips/r25-rooms/props-dungeon/pillar.png",
+     "text": "Matte now: no sheen, no white ring, no crescent."
+    },
+    {
+     "id": "pillar-cracked",
+     "label": "Cracked pillar",
+     "image": "../../../docs/clips/r25-rooms/props-dungeon/pillar-cracked.png",
+     "text": "One crack from the bite across the top, going on down onto the plinth in line."
+    },
+    {
+     "id": "pillar-broken",
+     "label": "Broken pillar",
+     "image": "../../../docs/clips/r25-rooms/props-dungeon/pillar-broken.png",
+     "text": "Same lessons; a rougher break of a few big facets."
+    },
+    {
+     "id": "pillar-fallen-row",
+     "label": "Fallen pillar, laid out",
+     "image": "../../../docs/clips/r25-rooms/props-dungeon/pillar-fallen-row.png",
+     "text": "A start, two middles and an end, a cell each: lay as many middles as wanted."
+    },
+    {
+     "id": "pillar-fallen-start",
+     "label": "Fallen pillar: start",
+     "image": "../../../docs/clips/r25-rooms/props-dungeon/pillar-fallen-start.png",
+     "text": "The capital end: the square block, its ring, then the shaft."
+    },
+    {
+     "id": "pillar-fallen-mid",
+     "label": "Fallen pillar: middle",
+     "image": "../../../docs/clips/r25-rooms/props-dungeon/pillar-fallen-mid.png",
+     "text": "One drum, flutes in the same place on every piece, a straight joint."
+    },
+    {
+     "id": "pillar-fallen-end",
+     "label": "Fallen pillar: end",
+     "image": "../../../docs/clips/r25-rooms/props-dungeon/pillar-fallen-end.png",
+     "text": "The snapped end: a rough break, chips."
+    },
+    {
+     "id": "statue",
+     "label": "Statue (2x2)",
+     "image": "../../../docs/clips/r25-rooms/props-dungeon/statue.png",
+     "text": "The Paladin's own art cast in bronze, on a plinth two cells square."
+    },
+    {
+     "id": "statue-headless",
+     "label": "Headless statue (2x2)",
+     "image": "../../../docs/clips/r25-rooms/props-dungeon/statue-headless.png",
+     "text": "The same with the head off: the stump on the shoulders, the helmet on the plinth."
+    }
+   ]
+  },
+  {
+   "id": "dungeon-wood",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Wood",
+   "text": "Large, through the game's own renderer; each has a game-size shot beside the party.",
+   "why": "Same rules for all: no sheen or line highlight, matte paint, joins checked, things on the grid (2x2 where asked).",
+   "pick": [
+    "crates",
+    "barrel-water",
+    "table-long",
+    "mine-cart",
+    "mine-cart-empty"
+   ],
+   "items": [
+    {
+     "id": "crates",
+     "label": "Crates (2x2)",
+     "image": "../../../docs/clips/r25-rooms/props-dungeon/crates.png",
+     "text": "Four crates over two cells by two, a small one stacked on one. Battens and one brace."
+    },
+    {
+     "id": "barrel-water",
+     "label": "Open water barrel",
+     "image": "../../../docs/clips/r25-rooms/props-dungeon/barrel-water.png",
+     "text": "The one you liked, on its own; matte water."
+    },
+    {
+     "id": "table-long",
+     "label": "Long table",
+     "image": "../../../docs/clips/r25-rooms/props-dungeon/table-long.png",
+     "text": "Laid for a meal; no sheen line."
+    },
+    {
+     "id": "table-round",
+     "label": "Round table",
+     "image": "../../../docs/clips/r25-rooms/props-dungeon/table-round.png",
+     "text": "A tavern table with two stools."
+    },
+    {
+     "id": "table-small",
+     "label": "Writing table",
+     "image": "../../../docs/clips/r25-rooms/props-dungeon/table-small.png",
+     "text": "An open book, ink and quill, a candle."
+    },
+    {
+     "id": "weapon-rack",
+     "label": "Weapon rack",
+     "image": "../../../docs/clips/r25-rooms/props-dungeon/weapon-rack.png",
+     "text": "Seen from straight above: weapons leaning on a rail, feet on the floor, heads over it."
+    },
+    {
+     "id": "mine-cart",
+     "label": "Mine cart",
+     "image": "../../../docs/clips/r25-rooms/props-dungeon/mine-cart.png",
+     "text": "On its track, a tub that widens to its rim, lumps of rock and gold ore."
+    },
+    {
+     "id": "mine-cart-empty",
+     "label": "Empty mine cart",
+     "image": "../../../docs/clips/r25-rooms/props-dungeon/mine-cart-empty.png",
+     "text": "The same cart empty: its inside walls and board floor."
+    }
+   ]
+  },
+  {
+   "id": "dungeon-graves",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Graves and shrines",
+   "text": "Large, through the game's own renderer; each has a game-size shot beside the party.",
+   "why": "Same rules for all: no sheen or line highlight, matte paint, joins checked, things on the grid (2x2 where asked).",
+   "pick": [
+    "grave",
+    "sarcophagus",
+    "bones"
+   ],
+   "items": [
+    {
+     "id": "grave",
+     "label": "Grave",
+     "image": "../../../docs/clips/r25-rooms/props-dungeon/grave.png",
+     "text": "A ledger slab with a cut cross, the headstone at its head."
+    },
+    {
+     "id": "coffin",
+     "label": "Coffin",
+     "image": "../../../docs/clips/r25-rooms/props-dungeon/coffin.png",
+     "text": "Plain wood, two iron straps."
+    },
+    {
+     "id": "sarcophagus",
+     "label": "Sarcophagus",
+     "image": "../../../docs/clips/r25-rooms/props-dungeon/sarcophagus.png",
+     "text": "A stone tomb, a sword in low relief on the lid."
+    },
+    {
+     "id": "altar",
+     "label": "Altar",
+     "image": "../../../docs/clips/r25-rooms/props-dungeon/altar.png",
+     "text": "Stone, a red cloth, a chalice, two unlit candles."
+    },
+    {
+     "id": "bones",
+     "label": "Bone pile",
+     "image": "../../../docs/clips/r25-rooms/props-dungeon/bones.png",
+     "text": "Long bones crossed every way, two skulls."
+    },
+    {
+     "id": "hoard",
+     "label": "Treasure heap",
+     "image": "../../../docs/clips/r25-rooms/props-dungeon/hoard.png",
+     "text": "Fewer, bigger coins on a gold mound, a goblet, a gem."
+    }
+   ]
+  },
+  {
+   "id": "dungeon-stone",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Stone and iron",
+   "text": "Large, through the game's own renderer; each has a game-size shot beside the party.",
+   "why": "Same rules for all: no sheen or line highlight, matte paint, joins checked, things on the grid (2x2 where asked).",
+   "pick": [
+    "well",
+    "anvil",
+    "wall-broken"
+   ],
+   "items": [
+    {
+     "id": "well",
+     "label": "Well",
+     "image": "../../../docs/clips/r25-rooms/props-dungeon/well.png",
+     "text": "Stone ring, dark shaft, matte water, roller and bucket."
+    },
+    {
+     "id": "candelabra",
+     "label": "Candelabrum",
+     "image": "../../../docs/clips/r25-rooms/props-dungeon/candelabra.png",
+     "text": "Iron, five arms, candles unlit."
+    },
+    {
+     "id": "anvil",
+     "label": "Anvil",
+     "image": "../../../docs/clips/r25-rooms/props-dungeon/anvil.png",
+     "text": "On a stump, a hammer on its face."
+    },
+    {
+     "id": "forge",
+     "label": "Forge",
+     "image": "../../../docs/clips/r25-rooms/props-dungeon/forge.png",
+     "text": "Coals painted dark, a few red in the middle; no glow in the file."
+    },
+    {
+     "id": "rubble",
+     "label": "Rubble",
+     "image": "../../../docs/clips/r25-rooms/props-dungeon/rubble.png",
+     "text": "Fallen cut blocks heaped."
+    },
+    {
+     "id": "wall-broken",
+     "label": "Broken wall",
+     "image": "../../../docs/clips/r25-rooms/props-dungeon/wall-broken.png",
+     "text": "Two blocks thick in a bond, broken down to different heights."
+    }
+   ]
+  },
+  {
+   "id": "dungeon-arena",
+   "kind": "report",
+   "rarity": "common",
+   "title": "Dungeon props, game size",
+   "text": "Each piece in a room beside the party, a foe, a kept crate and barrel.",
+   "why": "How they sit next to the fighters and the props you kept, at the size you play at.",
+   "images": [
+    "../../../docs/clips/r25-rooms/props-dungeon/pillar-fallen-row-arena.png"
+   ],
+   "parts": [
+    {
+     "id": "pillar",
+     "title": "Pillar",
+     "text": "Matte now: no sheen, no white ring, no crescent.",
+     "images": [
+      "../../../docs/clips/r25-rooms/props-dungeon/pillar-arena.png"
+     ]
+    },
+    {
+     "id": "pillar-cracked",
+     "title": "Cracked pillar",
+     "text": "One crack from the bite across the top, going on down onto the plinth in line.",
+     "images": [
+      "../../../docs/clips/r25-rooms/props-dungeon/pillar-cracked-arena.png"
+     ]
+    },
+    {
+     "id": "pillar-broken",
+     "title": "Broken pillar",
+     "text": "Same lessons; a rougher break of a few big facets.",
+     "images": [
+      "../../../docs/clips/r25-rooms/props-dungeon/pillar-broken-arena.png"
+     ]
+    },
+    {
+     "id": "pillar-fallen-start",
+     "title": "Fallen pillar: start",
+     "text": "The capital end: the square block, its ring, then the shaft.",
+     "images": [
+      "../../../docs/clips/r25-rooms/props-dungeon/pillar-fallen-start-arena.png"
+     ]
+    },
+    {
+     "id": "pillar-fallen-mid",
+     "title": "Fallen pillar: middle",
+     "text": "One drum, flutes in the same place on every piece, a straight joint.",
+     "images": [
+      "../../../docs/clips/r25-rooms/props-dungeon/pillar-fallen-mid-arena.png"
+     ]
+    },
+    {
+     "id": "pillar-fallen-end",
+     "title": "Fallen pillar: end",
+     "text": "The snapped end: a rough break, chips.",
+     "images": [
+      "../../../docs/clips/r25-rooms/props-dungeon/pillar-fallen-end-arena.png"
+     ]
+    },
+    {
+     "id": "statue",
+     "title": "Statue (2x2)",
+     "text": "The Paladin's own art cast in bronze, on a plinth two cells square.",
+     "images": [
+      "../../../docs/clips/r25-rooms/props-dungeon/statue-arena.png"
+     ]
+    },
+    {
+     "id": "statue-headless",
+     "title": "Headless statue (2x2)",
+     "text": "The same with the head off: the stump on the shoulders, the helmet on the plinth.",
+     "images": [
+      "../../../docs/clips/r25-rooms/props-dungeon/statue-headless-arena.png"
+     ]
+    },
+    {
+     "id": "crates",
+     "title": "Crates (2x2)",
+     "text": "Four crates over two cells by two, a small one stacked on one. Battens and one brace.",
+     "images": [
+      "../../../docs/clips/r25-rooms/props-dungeon/crates-arena.png"
+     ]
+    },
+    {
+     "id": "barrel-water",
+     "title": "Open water barrel",
+     "text": "The one you liked, on its own; matte water.",
+     "images": [
+      "../../../docs/clips/r25-rooms/props-dungeon/barrel-water-arena.png"
+     ]
+    },
+    {
+     "id": "table-long",
+     "title": "Long table",
+     "text": "Laid for a meal; no sheen line.",
+     "images": [
+      "../../../docs/clips/r25-rooms/props-dungeon/table-long-arena.png"
+     ]
+    },
+    {
+     "id": "table-round",
+     "title": "Round table",
+     "text": "A tavern table with two stools.",
+     "images": [
+      "../../../docs/clips/r25-rooms/props-dungeon/table-round-arena.png"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wild",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Natural props",
+   "text": "The ones you named redone; line highlights gone from all of them.",
+   "why": "Large, through the game's renderer, on their own floor. Game-size shots are in the clips folder beside each.",
+   "pick": [
+    "tree",
+    "cactus",
+    "beast-skull",
+    "lily-pads",
+    "web"
+   ],
+   "items": [
+    {
+     "id": "tree",
+     "label": "Tree",
+     "image": "../../../docs/clips/r25-rooms/props-wild/tree.png",
+     "text": "Six clusters round the middle, dark hollows between; no pale top puff."
+    },
+    {
+     "id": "stump",
+     "label": "Stump",
+     "image": "../../../docs/clips/r25-rooms/props-wild/stump.png",
+     "text": "Highlight gone."
+    },
+    {
+     "id": "lava-vent",
+     "label": "Lava vent",
+     "image": "../../../docs/clips/r25-rooms/props-wild/lava-vent.png",
+     "text": "A low mound of ropey black lava, lava in its crater; no baked glow."
+    },
+    {
+     "id": "basalt",
+     "label": "Basalt columns",
+     "image": "../../../docs/clips/r25-rooms/props-wild/basalt.png",
+     "text": "Columns packed like a honeycomb at different heights."
+    },
+    {
+     "id": "cactus",
+     "label": "Barrel cactus",
+     "image": "../../../docs/clips/r25-rooms/props-wild/cactus.png",
+     "text": "One big barrel filling its cell, the flower with a soft rim."
+    },
+    {
+     "id": "beast-skull",
+     "label": "Beast skull",
+     "image": "../../../docs/clips/r25-rooms/props-wild/beast-skull.png",
+     "text": "One moulded skull, ringed horns grown out of it, deep sockets."
+    },
+    {
+     "id": "ribcage",
+     "label": "Ribcage",
+     "image": "../../../docs/clips/r25-rooms/props-wild/ribcage.png",
+     "text": "Each rib's own shadow under its arch, ends sunk in sand."
+    },
+    {
+     "id": "lily-pads",
+     "label": "Lily pads",
+     "image": "../../../docs/clips/r25-rooms/props-wild/lily-pads.png",
+     "text": "On a pool of still water now, not on the ground."
+    },
+    {
+     "id": "web",
+     "label": "Web",
+     "image": "../../../docs/clips/r25-rooms/props-wild/web.png",
+     "text": "Thicker strands with a soft grey-blue edge, no black ink."
+    },
+    {
+     "id": "boulder-cracked",
+     "label": "Cracked boulder",
+     "image": "../../../docs/clips/r25-rooms/props-wild/boulder-cracked.png",
+     "text": "The crack follows the form: thin on the top, wider down the side."
+    },
+    {
+     "id": "crystals",
+     "label": "Crystals",
+     "image": "../../../docs/clips/r25-rooms/props-wild/crystals.png",
+     "text": "Three clean crystals, apart."
+    },
+    {
+     "id": "boulder-moss",
+     "label": "Mossy boulder",
+     "image": "../../../docs/clips/r25-rooms/props-wild/boulder-moss.png",
+     "text": "Line highlight gone."
+    },
+    {
+     "id": "mushroom-big",
+     "label": "Toadstool",
+     "image": "../../../docs/clips/r25-rooms/props-wild/mushroom-big.png",
+     "text": "As picked."
+    },
+    {
+     "id": "log",
+     "label": "Fallen log",
+     "image": "../../../docs/clips/r25-rooms/props-wild/log.png",
+     "text": "Line highlight gone."
+    },
+    {
+     "id": "bramble",
+     "label": "Bramble",
+     "image": "../../../docs/clips/r25-rooms/props-wild/bramble.png",
+     "text": "Unchanged."
+    },
+    {
+     "id": "boulder-snow",
+     "label": "Snowy boulder",
+     "image": "../../../docs/clips/r25-rooms/props-wild/boulder-snow.png",
+     "text": "Unchanged."
+    },
+    {
+     "id": "ice-chunks",
+     "label": "Ice chunks",
+     "image": "../../../docs/clips/r25-rooms/props-wild/ice-chunks.png",
+     "text": "Unchanged."
+    },
+    {
+     "id": "boulder-geode",
+     "label": "Geode boulder",
+     "image": "../../../docs/clips/r25-rooms/props-wild/boulder-geode.png",
+     "text": "Unchanged."
+    },
+    {
+     "id": "ant-mound",
+     "label": "Ant mound",
+     "image": "../../../docs/clips/r25-rooms/props-wild/ant-mound.png",
+     "text": "Line highlight gone."
+    },
+    {
+     "id": "reeds",
+     "label": "Reeds",
+     "image": "../../../docs/clips/r25-rooms/props-wild/reeds.png",
+     "text": "Highlight on the heads gone."
+    }
+   ]
+  }
+ ]
+}
