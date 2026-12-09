@@ -1933,3 +1933,4 @@ r25-ranged, r25-guard (shields, charms), r25-wear (hats, cloaks, body, hair), r2
 r25-arcane, r25-rooms (floors, walls, props). Unreviewed round 24 art decks archived (replaced by round 25's).
 Also from the answers: video wide bars "Ability to name the team instead of just saying who it is."
 - 0.70.0 (lead): video side bars take a team name: scenario "team": {"blue","red"} or &team_blue= / &team_red=; it replaces the list of kinds, the faces stay. Films docs/clips/team25/.
+- 0.71.0: lane r25-ranged merged: ranged pool redone (game renderer pictures, arrows from the game arrow with own outline); js/parts.js: data-ink="own" / data-follow parts (opt-in) and a smoother outline at big sizes.
