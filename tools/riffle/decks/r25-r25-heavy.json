@@ -52,6 +52,34 @@
    ]
   },
   {
+   "id": "r25-heavy-polished",
+   "kind": "report",
+   "rarity": "rare",
+   "title": "Polished",
+   "text": "The halberd axe and the glaive edge now face outward, clear of the chin.",
+   "why": "Each part: round 25 as it was, then polished, both drawn by the game. Nothing else in the deck changed.",
+   "parts": [
+    {
+     "id": "halberd",
+     "title": "Halberd",
+     "text": "The axe was turned in under the chin. Turned out, the head clears the face and reads on the floor.",
+     "images": [
+      "../../../docs/clips/p25-gear/before/r25-heavy/halberd-1.png",
+      "../../../docs/clips/r25-heavy/halberd-1.png"
+     ]
+    },
+    {
+     "id": "glaive",
+     "title": "Glaive",
+     "text": "The edge faces outward now; the effects line follows it.",
+     "images": [
+      "../../../docs/clips/p25-gear/before/r25-heavy/glaive-3.png",
+      "../../../docs/clips/r25-heavy/glaive-3.png"
+     ]
+    }
+   ]
+  },
+  {
    "id": "stick",
    "kind": "board",
    "rarity": "uncommon",
@@ -1314,31 +1342,31 @@
      "id": "halberd-0",
      "label": "1 Voulge",
      "image": "../../../docs/clips/r25-heavy/halberd-0.png",
-     "text": "a cleaver blade tied on"
+     "text": "a cleaver blade tied on. Polished: the axe faces outward."
     },
     {
      "id": "halberd-1",
      "label": "2 Halberd",
      "image": "../../../docs/clips/r25-heavy/halberd-1.png",
-     "text": "axe, spike and fluke"
+     "text": "axe, spike and fluke. Polished: the axe faces outward."
     },
     {
      "id": "halberd-2",
      "label": "3 Bearded halberd",
      "image": "../../../docs/clips/r25-heavy/halberd-2.png",
-     "text": "a longer beard"
+     "text": "a longer beard. Polished: the axe faces outward."
     },
     {
      "id": "halberd-3",
      "label": "4 Crescent halberd",
      "image": "../../../docs/clips/r25-heavy/halberd-3.png",
-     "text": "a crescent blade"
+     "text": "a crescent blade. Polished: the axe faces outward."
     },
     {
      "id": "halberd-4",
      "label": "5 Masterwork halberd",
      "image": "../../../docs/clips/r25-heavy/halberd-4.png",
-     "text": "a longer spike"
+     "text": "a longer spike. Polished: the axe faces outward."
     }
    ]
   },
@@ -1357,31 +1385,31 @@
      "id": "glaive-0",
      "label": "1 Pole knife",
      "image": "../../../docs/clips/r25-heavy/glaive-0.png",
-     "text": "a knife lashed to a pole"
+     "text": "a knife lashed to a pole. Polished: the edge faces outward."
     },
     {
      "id": "glaive-1",
      "label": "2 Glaive",
      "image": "../../../docs/clips/r25-heavy/glaive-1.png",
-     "text": "a curved blade, a collar"
+     "text": "a curved blade, a collar. Polished: the edge faces outward."
     },
     {
      "id": "glaive-2",
      "label": "3 Spurred glaive",
      "image": "../../../docs/clips/r25-heavy/glaive-2.png",
-     "text": "a spur on the back"
+     "text": "a spur on the back. Polished: the edge faces outward."
     },
     {
      "id": "glaive-3",
      "label": "4 Broad glaive",
      "image": "../../../docs/clips/r25-heavy/glaive-3.png",
-     "text": "broader"
+     "text": "broader. Polished: the edge faces outward."
     },
     {
      "id": "glaive-4",
      "label": "5 Masterwork glaive",
      "image": "../../../docs/clips/r25-heavy/glaive-4.png",
-     "text": "a second spur, gold collar"
+     "text": "a second spur, gold collar. Polished: the edge faces outward."
     }
    ]
   },

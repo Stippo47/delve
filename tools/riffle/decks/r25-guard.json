@@ -15,6 +15,65 @@
    ]
   },
   {
+   "id": "r25-guard-polished",
+   "kind": "report",
+   "rarity": "rare",
+   "title": "Polished",
+   "text": "Hand guards now sit on the person's own fist; neck pieces and rings are bigger and bolder.",
+   "why": "Each part: round 25 as it was, then polished, both drawn by the game. Nothing else in the deck changed.",
+   "parts": [
+    {
+     "id": "wraps",
+     "title": "Wraps",
+     "text": "Was a flat, bigger fist of its own. Now the person's own fist with straps on it.",
+     "images": [
+      "../../../docs/clips/p25-gear/before/r25-guard/shields-guard-0.png",
+      "../../../docs/clips/r25-guard/shields/guard-0.png"
+     ]
+    },
+    {
+     "id": "bracer",
+     "title": "Bracer",
+     "text": "The same fist as the other hand, the cuff behind it; no stray shadow under it.",
+     "images": [
+      "../../../docs/clips/p25-gear/before/r25-guard/shields-guard-1.png",
+      "../../../docs/clips/r25-guard/shields/guard-1.png"
+     ]
+    },
+    {
+     "id": "holy",
+     "title": "Holy symbols",
+     "text": "Too small: now a third bigger, and from the fine grade the symbol stands on a dark enamel field inside its rim.",
+     "images": [
+      "../../../docs/clips/p25-gear/before/r25-guard/charms-items-holystar.png",
+      "../../../docs/clips/r25-guard/charms/items-holystar.png",
+      "../../../docs/clips/p25-gear/before/r25-guard/charms-items-hand.png",
+      "../../../docs/clips/r25-guard/charms/items-hand.png"
+     ]
+    },
+    {
+     "id": "pendant",
+     "title": "Pendants",
+     "text": "Every piece hung alone under the chin is drawn a third bigger.",
+     "images": [
+      "../../../docs/clips/p25-gear/before/r25-guard/charms-items-pendant.png",
+      "../../../docs/clips/r25-guard/charms/items-pendant.png",
+      "../../../docs/clips/p25-gear/before/r25-guard/arena-charms.png",
+      "../../../docs/clips/r25-guard/arena/charms.png"
+     ]
+    },
+    {
+     "id": "rings",
+     "title": "Rings",
+     "text": "Finger rings drawn 1.6 times bigger, so the stone reads on the fist.",
+     "images": [
+      "../../../docs/clips/p25-gear/before/r25-guard/charms-items-gemring.png",
+      "../../../docs/clips/r25-guard/charms/items-gemring.png"
+     ]
+    }
+   ]
+  },
+  {
    "id": "found",
    "kind": "board",
    "title": "Found shields",
@@ -432,13 +491,15 @@
      "id": "guard-0",
      "label": "Wraps",
      "image": "../../../docs/clips/r25-guard/shields/guard-0.png",
-     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-guard-0.png"
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-guard-0.png",
+     "text": "Polished: the person's own fist, straps on it."
     },
     {
      "id": "guard-1",
      "label": "Bracer",
      "image": "../../../docs/clips/r25-guard/shields/guard-1.png",
-     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-guard-1.png"
+     "thumb": "../../../docs/clips/r25-guard/thumbs/shields-guard-1.png",
+     "text": "Polished: the person's own fist."
     },
     {
      "id": "guard-2",
@@ -847,19 +908,22 @@
      "id": "items-pendant",
      "label": "Pendant",
      "image": "../../../docs/clips/r25-guard/charms/items-pendant.png",
-     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-pendant.png"
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-pendant.png",
+     "text": "Polished: a third bigger."
     },
     {
      "id": "items-medallion",
      "label": "Medallion",
      "image": "../../../docs/clips/r25-guard/charms/items-medallion.png",
-     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-medallion.png"
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-medallion.png",
+     "text": "Polished: a third bigger."
     },
     {
      "id": "items-locket",
      "label": "Locket",
      "image": "../../../docs/clips/r25-guard/charms/items-locket.png",
-     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-locket.png"
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-locket.png",
+     "text": "Polished: a third bigger."
     },
     {
      "id": "items-shard",
@@ -897,31 +961,36 @@
      "id": "items-sun",
      "label": "Sun disc",
      "image": "../../../docs/clips/r25-guard/charms/items-sun.png",
-     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-sun.png"
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-sun.png",
+     "text": "Polished: a third bigger, a dark field behind the symbol."
     },
     {
      "id": "items-wheel",
      "label": "Star wheel",
      "image": "../../../docs/clips/r25-guard/charms/items-wheel.png",
-     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-wheel.png"
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-wheel.png",
+     "text": "Polished: a third bigger, a dark field behind the symbol."
     },
     {
      "id": "items-crescent",
      "label": "Crescent moon",
      "image": "../../../docs/clips/r25-guard/charms/items-crescent.png",
-     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-crescent.png"
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-crescent.png",
+     "text": "Polished: a third bigger, a dark field behind the symbol."
     },
     {
      "id": "items-holystar",
      "label": "Six-point star",
      "image": "../../../docs/clips/r25-guard/charms/items-holystar.png",
-     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-holystar.png"
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-holystar.png",
+     "text": "Polished: a third bigger, a dark field behind the symbol."
     },
     {
      "id": "items-hand",
      "label": "Open hand",
      "image": "../../../docs/clips/r25-guard/charms/items-hand.png",
-     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-hand.png"
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-hand.png",
+     "text": "Polished: a third bigger, a dark field behind the symbol."
     }
    ],
    "pick": [
@@ -1354,19 +1423,22 @@
      "id": "items-band",
      "label": "Plain band",
      "image": "../../../docs/clips/r25-guard/charms/items-band.png",
-     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-band.png"
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-band.png",
+     "text": "Polished: 1.6 times bigger."
     },
     {
      "id": "items-signet",
      "label": "Signet",
      "image": "../../../docs/clips/r25-guard/charms/items-signet.png",
-     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-signet.png"
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-signet.png",
+     "text": "Polished: 1.6 times bigger."
     },
     {
      "id": "items-gemring",
      "label": "Gem ring",
      "image": "../../../docs/clips/r25-guard/charms/items-gemring.png",
-     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-gemring.png"
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-items-gemring.png",
+     "text": "Polished: 1.6 times bigger."
     },
     {
      "id": "items-knuckles",
@@ -1528,61 +1600,71 @@
      "id": "grades-pendant-0",
      "label": "Pendant: crude",
      "image": "../../../docs/clips/r25-guard/charms/grades-pendant-0.png",
-     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-pendant-0.png"
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-pendant-0.png",
+     "text": "Polished: a third bigger."
     },
     {
      "id": "grades-pendant-1",
      "label": "Pendant: plain",
      "image": "../../../docs/clips/r25-guard/charms/grades-pendant-1.png",
-     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-pendant-1.png"
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-pendant-1.png",
+     "text": "Polished: a third bigger."
     },
     {
      "id": "grades-pendant-2",
      "label": "Pendant: fine",
      "image": "../../../docs/clips/r25-guard/charms/grades-pendant-2.png",
-     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-pendant-2.png"
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-pendant-2.png",
+     "text": "Polished: a third bigger."
     },
     {
      "id": "grades-pendant-3",
      "label": "Pendant: ornate",
      "image": "../../../docs/clips/r25-guard/charms/grades-pendant-3.png",
-     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-pendant-3.png"
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-pendant-3.png",
+     "text": "Polished: a third bigger."
     },
     {
      "id": "grades-pendant-4",
      "label": "Pendant: legendary",
      "image": "../../../docs/clips/r25-guard/charms/grades-pendant-4.png",
-     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-pendant-4.png"
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-pendant-4.png",
+     "text": "Polished: a third bigger."
     },
     {
      "id": "grades-sun-0",
      "label": "Sun: crude",
      "image": "../../../docs/clips/r25-guard/charms/grades-sun-0.png",
-     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-sun-0.png"
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-sun-0.png",
+     "text": "Polished: a third bigger, a dark field behind the symbol."
     },
     {
      "id": "grades-sun-1",
      "label": "Sun: plain",
      "image": "../../../docs/clips/r25-guard/charms/grades-sun-1.png",
-     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-sun-1.png"
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-sun-1.png",
+     "text": "Polished: a third bigger, a dark field behind the symbol."
     },
     {
      "id": "grades-sun-2",
      "label": "Sun: fine",
      "image": "../../../docs/clips/r25-guard/charms/grades-sun-2.png",
-     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-sun-2.png"
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-sun-2.png",
+     "text": "Polished: a third bigger, a dark field behind the symbol."
     },
     {
      "id": "grades-sun-3",
      "label": "Sun: ornate",
      "image": "../../../docs/clips/r25-guard/charms/grades-sun-3.png",
-     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-sun-3.png"
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-sun-3.png",
+     "text": "Polished: a third bigger, a dark field behind the symbol."
     },
     {
      "id": "grades-sun-4",
      "label": "Sun: legendary",
      "image": "../../../docs/clips/r25-guard/charms/grades-sun-4.png",
-     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-sun-4.png"
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-grades-sun-4.png",
+     "text": "Polished: a third bigger, a dark field behind the symbol."
     }
    ],
    "pick": [
@@ -1699,25 +1781,29 @@
      "id": "conds-medallion-new",
      "label": "New",
      "image": "../../../docs/clips/r25-guard/charms/conds-medallion-new.png",
-     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-conds-medallion-new.png"
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-conds-medallion-new.png",
+     "text": "Polished: a third bigger."
     },
     {
      "id": "conds-medallion-worn",
      "label": "Worn",
      "image": "../../../docs/clips/r25-guard/charms/conds-medallion-worn.png",
-     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-conds-medallion-worn.png"
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-conds-medallion-worn.png",
+     "text": "Polished: a third bigger."
     },
     {
      "id": "conds-medallion-chipped",
      "label": "Chipped",
      "image": "../../../docs/clips/r25-guard/charms/conds-medallion-chipped.png",
-     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-conds-medallion-chipped.png"
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-conds-medallion-chipped.png",
+     "text": "Polished: a third bigger."
     },
     {
      "id": "conds-medallion-broken",
      "label": "Broken",
      "image": "../../../docs/clips/r25-guard/charms/conds-medallion-broken.png",
-     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-conds-medallion-broken.png"
+     "thumb": "../../../docs/clips/r25-guard/thumbs/charms-conds-medallion-broken.png",
+     "text": "Polished: a third bigger."
     }
    ],
    "pick": [

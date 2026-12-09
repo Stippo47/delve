@@ -55,6 +55,56 @@
    ]
   },
   {
+   "id": "r25-wear-polished",
+   "kind": "report",
+   "rarity": "rare",
+   "title": "Polished",
+   "text": "Crowns read on fair hair, big hair stays under hats, the hood is a hood, wool and linen show.",
+   "why": "Each part: round 25 as it was, then polished, both drawn by the game. Nothing else in the deck changed.",
+   "parts": [
+    {
+     "id": "crown",
+     "title": "Crowns on fair hair",
+     "text": "A velvet cap fills the ring (crimson, the second colour) and the band sits on a darker shadow. The iron crown stays open.",
+     "images": [
+      "../../../docs/clips/p25-gear/wear-before/crowns-blonde.png",
+      "../../../docs/clips/p25-gear/wear-after/crowns-blonde.png"
+     ]
+    },
+    {
+     "id": "hair",
+     "title": "Hair under hats",
+     "text": "An afro or wild mane showed its full width under a brim. Now the hair is kept close to the head under it.",
+     "images": [
+      "../../../docs/clips/p25-gear/wear-before/hair-under-nasal.png",
+      "../../../docs/clips/p25-gear/wear-after/hair-under-nasal.png",
+      "../../../docs/clips/p25-gear/wear-before/hair-under-strawhat.png",
+      "../../../docs/clips/p25-gear/wear-after/hair-under-strawhat.png"
+     ]
+    },
+    {
+     "id": "hood",
+     "title": "Hooded cloak",
+     "text": "The hood read as a lighter lobe. Now the cloak's own cloth, open: a dark hollow inside it, as a hood fallen back.",
+     "images": [
+      "../../../docs/clips/p25-gear/wear-before/hooded-cloak.png",
+      "../../../docs/clips/p25-gear/wear-after/hooded-cloak.png"
+     ]
+    },
+    {
+     "id": "cloth",
+     "title": "Cloth",
+     "text": "In one dye they matched. Wool now has knitted ribs, linen a few soft folds; felt and cloth stay smooth.",
+     "images": [
+      "../../../docs/clips/p25-gear/wear-before/hood-cloth.png",
+      "../../../docs/clips/p25-gear/wear-after/hood-cloth.png",
+      "../../../docs/clips/p25-gear/wear-before/hat-cloth.png",
+      "../../../docs/clips/p25-gear/wear-after/hat-cloth.png"
+     ]
+    }
+   ]
+  },
+  {
    "id": "hats-soft",
    "kind": "board",
    "rarity": "rare",
@@ -245,14 +295,14 @@
      "label": "Crown",
      "image": "../../../docs/clips/r25-wear/hats/crown-1.png",
      "thumb": "../../../docs/clips/r25-wear/thumbs/hats/crown-1.png",
-     "text": "Crown, step 2 of 3."
+     "text": "Crown, step 2 of 3. Polished: a velvet cap inside the ring."
     },
     {
      "id": "crown-2",
      "label": "Jewelled crown",
      "image": "../../../docs/clips/r25-wear/hats/crown-2.png",
      "thumb": "../../../docs/clips/r25-wear/thumbs/hats/crown-2.png",
-     "text": "Crown, step 3 of 3."
+     "text": "Crown, step 3 of 3. Polished: a velvet cap inside the ring."
     }
    ]
   },
@@ -297,7 +347,7 @@
      "label": "Hooded cloak",
      "image": "../../../docs/clips/r25-wear/back/hooded-cloak-0.png",
      "thumb": "../../../docs/clips/r25-wear/thumbs/back/hooded-cloak-0.png",
-     "text": "Hooded cloak, step 1 of 1."
+     "text": "Hooded cloak, step 1 of 1. Polished: the hood open, a dark hollow."
     },
     {
      "id": "capelet-0",
