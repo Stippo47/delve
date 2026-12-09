@@ -393,8 +393,8 @@ def storm_elemental(head="core"):
     if head == "core":
         core(S, "gStormCore", STORM_CORE, y=124, r=24, deco=zig)
     elif head == "drop":
-        # a thunderhead of a head: a small round cloud, a bolt painted across it
-        S.shape(cloud(100, 122, 22, 8, 0.75), CLOUD, shadow=5, sop=0.35, over=f"url(#{S._grad(DCLOUD, 'side')})",
+        # a thunderhead of a head: a round cloud paler than the body, a bolt painted across it
+        S.shape(cloud(100, 122, 26, 8, 0.75), "#AEB8D8", shadow=5, sop=0.35, over=f"url(#{S._grad(CLOUD, 'side')})",
                 decor=strokes("M 92 110 L 104 121 L 96 125 L 110 138", BOLT, 4))
         fx(S, "core", 100, 122)
     else:

@@ -13,7 +13,7 @@ CLIPS = ROOT / "docs" / "clips" / "r25-arcane"
 def big_box(im):
     """The large view's square: the picture's width-wise middle, from below the title to above the game-size rows."""
     W, H = im.size
-    top, s = 80, min(W - 60, int(H * 0.56))
+    top, s = 70, min(W - 60, int(H * 0.6))
     return ((W - s) // 2, top, (W - s) // 2 + s, top + s)
 
 

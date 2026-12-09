@@ -25,7 +25,7 @@ EARTH_HEAD = {"core": "A: round 24's river stone.", "drop": "B: the stone with o
 
 cards = [{
     "id": "report", "kind": "report", "rarity": "rare", "title": "Magical foes, done again",
-    "text": "Every round 24 piece redone with your notes; heads for all elementals; dark, radiant, plant; a golem generator.",
+    "text": "Every round 24 piece redone to your notes; heads on all elementals; dark, radiant, plant; a golem generator.",
     "why": "Drawn by the game's own renderer at dpr 3, each beside the liked Ent, Wisp and Troll at game size. No baked glows, no "
            "glowing eyes, no arms, no line highlights. What still looks off is said in the details.",
     "details": (ROOT / "docs" / "r25-arcane.md").read_text(encoding="utf-8"),

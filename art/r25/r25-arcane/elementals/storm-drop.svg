@@ -21,8 +21,10 @@
 <linearGradient id="g7" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#515F8D"/><stop offset="1" stop-color="#3E496F"/></linearGradient>
 <path id="s9" d="M 105.1 57 A 21.1 21.1 0 0 1 130.7 72.9 A 21.1 21.1 0 0 1 140 101.5 A 21.1 21.1 0 0 1 128.7 129.4 A 21.1 21.1 0 0 1 102.1 143.6 A 21.1 21.1 0 0 1 72.7 137.3 A 21.1 21.1 0 0 1 54.2 113.6 A 21.1 21.1 0 0 1 55.2 83.5 A 21.1 21.1 0 0 1 75.3 61.2 A 21.1 21.1 0 0 1 105.1 57 Z"/>
 <clipPath id="u9"><use href="#s1" transform="translate(56 74) rotate(134)"/><use href="#s2" transform="translate(100 58) rotate(180)"/><use href="#s3" transform="translate(144 74) rotate(226)"/><use href="#s4" transform="translate(39 134) rotate(-4)"/><use href="#s5"/><use href="#s6" transform="translate(161 134) rotate(4)"/><use href="#s7"/><use href="#s8"/></clipPath>
-<path id="s10" d="M 100 100 A 12.6 12.6 0 0 1 115.6 106.4 A 12.6 12.6 0 0 1 122 122 A 12.6 12.6 0 0 1 115.6 137.6 A 12.6 12.6 0 0 1 100 144 A 12.6 12.6 0 0 1 84.4 137.6 A 12.6 12.6 0 0 1 78 122 A 12.6 12.6 0 0 1 84.4 106.4 A 12.6 12.6 0 0 1 100 100 Z"/>
+<path id="s10" d="M 100 96 A 14.9 14.9 0 0 1 118.4 103.6 A 14.9 14.9 0 0 1 126 122 A 14.9 14.9 0 0 1 118.4 140.4 A 14.9 14.9 0 0 1 100 148 A 14.9 14.9 0 0 1 81.6 140.4 A 14.9 14.9 0 0 1 74 122 A 14.9 14.9 0 0 1 81.6 103.6 A 14.9 14.9 0 0 1 100 96 Z"/>
 <clipPath id="u10"><use href="#s1" transform="translate(56 74) rotate(134)"/><use href="#s2" transform="translate(100 58) rotate(180)"/><use href="#s3" transform="translate(144 74) rotate(226)"/><use href="#s4" transform="translate(39 134) rotate(-4)"/><use href="#s5"/><use href="#s6" transform="translate(161 134) rotate(4)"/><use href="#s7"/><use href="#s8"/><use href="#s9"/></clipPath>
+<linearGradient id="g8" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#C8CFE5"/><stop offset="1" stop-color="#8897C8"/></linearGradient>
+<linearGradient id="g9" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#36467A" stop-opacity="0"/><stop offset="1" stop-color="#36467A" stop-opacity="0.42"/></linearGradient>
 <clipPath id="c10"><use href="#s10"/></clipPath>
 </defs>
 <g id="sprite" data-fx="l-spark 42 190; r-spark 158 190; core 100 122">
@@ -42,7 +44,7 @@
 <g id="body">
 <use href="#s8" fill="url(#g7)"/><use href="#s8" fill="url(#g4)"/>
 <g clip-path="url(#u9)"><use href="#s9" transform="translate(0 4) " fill="#2B2230" opacity="0.3"/></g><use href="#s9" fill="url(#g5)"/><use href="#s9" fill="url(#g6)"/>
-<g clip-path="url(#u10)"><use href="#s10" transform="translate(0 5) " fill="#2B2230" opacity="0.35"/></g><use href="#s10" fill="url(#g5)"/><use href="#s10" fill="url(#g6)"/><use href="#s10" fill="url(#g4)"/><g clip-path="url(#c10)"><path d="M 92 110 L 104 121 L 96 125 L 110 138" fill="none" stroke="#FFE066" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/></g>
+<g clip-path="url(#u10)"><use href="#s10" transform="translate(0 5) " fill="#2B2230" opacity="0.35"/></g><use href="#s10" fill="url(#g8)"/><use href="#s10" fill="url(#g9)"/><use href="#s10" fill="url(#g6)"/><g clip-path="url(#c10)"><path d="M 92 110 L 104 121 L 96 125 L 110 138" fill="none" stroke="#FFE066" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/></g>
 </g>
 </g>
 </svg>
