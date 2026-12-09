@@ -1,0 +1,202 @@
+[
+{
+"out": "docs/clips/r25-beasts/scorpion-parts.mp4",
+"fn": "film",
+"secs": 3.4,
+"fps": 30,
+"spec": {
+"url": "art/r25/r25-beasts/scorpion.svg",
+"sizeU": 110,
+"px": 640,
+"w": 720,
+"h": 760,
+"oy": 20,
+"title": "Scorpion: tail parts, test strike",
+"sub": "game renderer; the separate parts moved by a test pose sequence (preview only)",
+"anims": [
+{
+"fn": "strike",
+"ids": [
+"back-tail-1",
+"back-tail-2",
+"back-tail-3",
+"back-tail-4",
+"back-tail-5",
+"back-tail-6"
+],
+"over": true,
+"overFrom": 1.0,
+"overTo": 2.8
+},
+{
+"fn": "snip",
+"ids": []
+}
+]
+}
+},
+{
+"out": "docs/clips/r25-beasts/giant-rat-parts.mp4",
+"fn": "film",
+"secs": 4.0,
+"fps": 30,
+"spec": {
+"url": "art/r25/r25-beasts/giant-rat.svg",
+"sizeU": 85,
+"px": 640,
+"w": 720,
+"h": 760,
+"oy": 20,
+"title": "Giant rat: four tail parts trailing",
+"sub": "game renderer; the separate parts moved by a test pose sequence (preview only)",
+"anims": [
+{
+"fn": "tail",
+"ids": [
+"back-tail-1",
+"back-tail-2",
+"back-tail-3",
+"back-tail-4"
+]
+}
+]
+}
+},
+{
+"out": "docs/clips/r25-beasts/plague-rat-parts.mp4",
+"fn": "film",
+"secs": 4.0,
+"fps": 30,
+"spec": {
+"url": "art/r25/r25-beasts/plague-rat.svg",
+"sizeU": 85,
+"px": 640,
+"w": 720,
+"h": 760,
+"oy": 20,
+"title": "Plague rat: four tail parts trailing",
+"sub": "game renderer; the separate parts moved by a test pose sequence (preview only)",
+"anims": [
+{
+"fn": "tail",
+"ids": [
+"back-tail-1",
+"back-tail-2",
+"back-tail-3",
+"back-tail-4"
+]
+}
+]
+}
+},
+{
+"out": "docs/clips/r25-beasts/toad-open-parts.mp4",
+"fn": "film",
+"secs": 3.4,
+"fps": 30,
+"spec": {
+"url": "art/r25/r25-beasts/toad-open.svg",
+"sizeU": 105,
+"px": 640,
+"w": 720,
+"h": 820,
+"oy": 130,
+"title": "Toad, mouth open: the tongue part lashing out",
+"sub": "game renderer; the separate parts moved by a test pose sequence (preview only)",
+"anims": [
+{
+"fn": "tongue",
+"ids": [
+"front-tongue"
+]
+}
+]
+}
+},
+{
+"out": "docs/clips/r25-beasts/centipede-parts.mp4",
+"fn": "film",
+"secs": 4.0,
+"fps": 30,
+"spec": {
+"url": "art/r25/r25-beasts/centipede.svg",
+"sizeU": 120,
+"px": 640,
+"w": 720,
+"h": 760,
+"oy": 20,
+"title": "Centipede: head, six middle pieces, tail end",
+"sub": "game renderer; the separate parts moved by a test pose sequence (preview only)",
+"anims": [
+{
+"fn": "tail",
+"ids": [
+"seg-1",
+"seg-2",
+"seg-3",
+"seg-4",
+"seg-5",
+"seg-6",
+"tail"
+]
+}
+]
+}
+},
+{
+"out": "docs/clips/r25-beasts/panther-parts.mp4",
+"fn": "film",
+"secs": 4.0,
+"fps": 30,
+"spec": {
+"url": "art/r25/r25-beasts/panther.svg",
+"sizeU": 125,
+"px": 640,
+"w": 720,
+"h": 760,
+"oy": 20,
+"title": "Panther: five tail parts trailing",
+"sub": "game renderer; the separate parts moved by a test pose sequence (preview only)",
+"anims": [
+{
+"fn": "tail",
+"ids": [
+"back-tail-1",
+"back-tail-2",
+"back-tail-3",
+"back-tail-4",
+"back-tail-5"
+]
+}
+]
+}
+},
+{
+"out": "docs/clips/r25-beasts/monitor-parts.mp4",
+"fn": "film",
+"secs": 4.0,
+"fps": 30,
+"spec": {
+"url": "art/r25/r25-beasts/monitor.svg",
+"sizeU": 120,
+"px": 640,
+"w": 720,
+"h": 760,
+"oy": 20,
+"title": "Monitor: five tail parts trailing",
+"sub": "game renderer; the separate parts moved by a test pose sequence (preview only)",
+"anims": [
+{
+"fn": "tail",
+"ids": [
+"back-tail-1",
+"back-tail-2",
+"back-tail-3",
+"back-tail-4",
+"back-tail-5"
+]
+}
+]
+}
+}
+]

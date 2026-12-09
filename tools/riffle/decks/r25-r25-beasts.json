@@ -1,0 +1,271 @@
+{
+ "title": "Round 25: beasts redone",
+ "topic": "art",
+ "stack": "r25-art",
+ "priority": 2,
+ "cards": [
+  {
+   "id": "report",
+   "kind": "report",
+   "rarity": "rare",
+   "title": "Beasts redone, game size",
+   "text": "Every beast redone from your notes, drawn by the game's own renderer beside heroes and the liked wolves.",
+   "why": "Art only, nothing wired in. Each note answered piece by piece. No head stripes, no eye shine. Tails, the tongue and the scorpion's tail are their own parts, laid straight. The basilisk is cut.",
+   "parts": [
+    {
+     "id": "p-bears",
+     "title": "Bears",
+     "text": "Bear, cave bear, war bear, owlbear beside the wolf and alpha.",
+     "images": [
+      "../../../docs/clips/r25-beasts/arena-bears.png"
+     ]
+    },
+    {
+     "id": "p-hunters",
+     "title": "Hunters",
+     "text": "Stag, Thornback, Old Tusker beside the wolf and dire wolf.",
+     "images": [
+      "../../../docs/clips/r25-beasts/arena-hunters.png"
+     ]
+    },
+    {
+     "id": "p-vermin",
+     "title": "Vermin",
+     "text": "Rats, toad closed and open, the croc.",
+     "images": [
+      "../../../docs/clips/r25-beasts/arena-vermin.png"
+     ]
+    },
+    {
+     "id": "p-shells",
+     "title": "Shells",
+     "text": "Scorpion, centipede, scarab.",
+     "images": [
+      "../../../docs/clips/r25-beasts/arena-shells.png"
+     ]
+    },
+    {
+     "id": "p-others",
+     "title": "Not reviewed",
+     "text": "Panther, bat, vulture, monitor: the same lessons applied.",
+     "images": [
+      "../../../docs/clips/r25-beasts/arena-others.png"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bears",
+   "kind": "board",
+   "rarity": "rare",
+   "title": "Bears",
+   "text": "Pick the bears that are right now.",
+   "why": "Bear: bigger, wider head with the muzzle moulded in, three white claws out of the toes. Cave bear: soft mane, no spikes. War bear: barding cut to the body. Owlbear: mantle, owl head, talons, cuffs, tail fan.",
+   "items": [
+    {
+     "id": "bear",
+     "label": "Bear",
+     "image": "../../../docs/clips/r25-beasts/bear.png",
+     "text": "Wider head, moulded muzzle, three white claws."
+    },
+    {
+     "id": "cave-bear",
+     "label": "Cave bear",
+     "image": "../../../docs/clips/r25-beasts/cave-bear.png",
+     "text": "Soft clumped mane, no spikes."
+    },
+    {
+     "id": "war-bear",
+     "label": "War bear",
+     "image": "../../../docs/clips/r25-beasts/war-bear.png",
+     "text": "Lames and brow plate follow the body."
+    },
+    {
+     "id": "owlbear",
+     "label": "Owlbear",
+     "image": "../../../docs/clips/r25-beasts/owlbear.png",
+     "text": "Feather mantle, owl face, talons, cuffs, tail."
+    }
+   ],
+   "pick": [
+    "bear",
+    "cave-bear",
+    "war-bear",
+    "owlbear"
+   ]
+  },
+  {
+   "id": "hunters",
+   "kind": "board",
+   "rarity": "rare",
+   "title": "Hunters and grazers",
+   "text": "Pick the ones that are right now.",
+   "why": "Stag: antlers grow from round bases on the skull, inside the head; ears out to the sides; a short tail. Thornback: thorns over the whole back, today's tusks under the snout disc. Tusker: a broad bristle saddle, today's tusks grown big.",
+   "items": [
+    {
+     "id": "stag",
+     "label": "Stag",
+     "image": "../../../docs/clips/r25-beasts/stag.png",
+     "text": "Antlers grow from the skull; ears; short tail."
+    },
+    {
+     "id": "thornback",
+     "label": "Thornback",
+     "image": "../../../docs/clips/r25-beasts/thornback.png",
+     "text": "Thorns spread out, today's tusks."
+    },
+    {
+     "id": "tusker",
+     "label": "Old Tusker",
+     "image": "../../../docs/clips/r25-beasts/tusker.png",
+     "text": "Bristle saddle, big old tusks."
+    }
+   ],
+   "pick": [
+    "stag",
+    "thornback",
+    "tusker"
+   ]
+  },
+  {
+   "id": "vermin",
+   "kind": "board",
+   "rarity": "rare",
+   "title": "Rats and toad",
+   "text": "Pick the ones that are right now. The films show the moving parts.",
+   "why": "Rats: the tail is four parts laid straight back, for the springy tail the game draws now; pink nose leather on the tip. Toad: webbed hands and feet, a pale throat round the front, eye domes with lids (no shine), a few big flat warts; an open-mouth version whose tongue is its own part.",
+   "items": [
+    {
+     "id": "giant-rat",
+     "label": "Giant rat",
+     "image": "../../../docs/clips/r25-beasts/giant-rat.png",
+     "text": "Tail in 4 parts, new nose."
+    },
+    {
+     "id": "plague-rat",
+     "label": "Plague rat",
+     "image": "../../../docs/clips/r25-beasts/plague-rat.png",
+     "text": "Same tail and nose."
+    },
+    {
+     "id": "toad",
+     "label": "Giant toad",
+     "image": "../../../docs/clips/r25-beasts/toad.png",
+     "text": "Webbed, pale throat, eye domes, big warts."
+    },
+    {
+     "id": "toad-open",
+     "label": "Toad, mouth open",
+     "image": "../../../docs/clips/r25-beasts/toad-open.png",
+     "text": "Tongue is its own part."
+    },
+    {
+     "id": "rat-film",
+     "label": "Rat tail moving",
+     "video": "../../../docs/clips/r25-beasts/giant-rat-parts.mp4"
+    },
+    {
+     "id": "tongue-film",
+     "label": "Tongue lashing",
+     "video": "../../../docs/clips/r25-beasts/toad-open-parts.mp4"
+    }
+   ],
+   "pick": [
+    "giant-rat",
+    "plague-rat",
+    "toad",
+    "toad-open"
+   ]
+  },
+  {
+   "id": "shells",
+   "kind": "board",
+   "rarity": "rare",
+   "title": "Scales and shells",
+   "text": "Pick the ones that are right now. The films show the moving parts.",
+   "why": "Scorpion: pincers grow from the head with no arms; the tail is six parts so it can rear over the back and strike. Centipede: new, a head, one middle piece that repeats, a tail end. Croc: today's, axe heads cleaned. Scarab: r24 body, today's legs and head.",
+   "items": [
+    {
+     "id": "scorpion",
+     "label": "Scorpion",
+     "image": "../../../docs/clips/r25-beasts/scorpion.png",
+     "text": "No-arm pincers, tail in 6 parts."
+    },
+    {
+     "id": "strike-film",
+     "label": "Scorpion strike",
+     "video": "../../../docs/clips/r25-beasts/scorpion-parts.mp4"
+    },
+    {
+     "id": "centipede",
+     "label": "Centipede",
+     "image": "../../../docs/clips/r25-beasts/centipede.png",
+     "text": "New: head, middle piece, tail end."
+    },
+    {
+     "id": "centipede-film",
+     "label": "Centipede moving",
+     "video": "../../../docs/clips/r25-beasts/centipede-parts.mp4"
+    },
+    {
+     "id": "croc",
+     "label": "Croc",
+     "image": "../../../docs/clips/r25-beasts/croc.png",
+     "text": "Today's croc, cleaner axe heads."
+    },
+    {
+     "id": "scarab",
+     "label": "Scarab",
+     "image": "../../../docs/clips/r25-beasts/scarab.png",
+     "text": "New body, old legs and head."
+    }
+   ],
+   "pick": [
+    "scorpion",
+    "centipede",
+    "croc",
+    "scarab"
+   ]
+  },
+  {
+   "id": "others",
+   "kind": "board",
+   "rarity": "common",
+   "title": "The ones not reviewed",
+   "text": "Round 24 pieces you didn't reach, with the same lessons.",
+   "why": "Panther and monitor: tails straight back in parts. Panther: no muzzle line, a plain nose (its pink dot read as a red eye). Bat: no head line. Vulture: no shine spot. The basilisk is cut.",
+   "items": [
+    {
+     "id": "panther",
+     "label": "Panther",
+     "image": "../../../docs/clips/r25-beasts/panther.png",
+     "text": "Tail in parts, plain nose."
+    },
+    {
+     "id": "giant-bat",
+     "label": "Giant bat",
+     "image": "../../../docs/clips/r25-beasts/giant-bat.png",
+     "text": "No head line."
+    },
+    {
+     "id": "vulture",
+     "label": "Vulture",
+     "image": "../../../docs/clips/r25-beasts/vulture.png",
+     "text": "No shine spot."
+    },
+    {
+     "id": "monitor",
+     "label": "Monitor",
+     "image": "../../../docs/clips/r25-beasts/monitor.png",
+     "text": "Tail in parts, no head line."
+    }
+   ],
+   "pick": [
+    "panther",
+    "giant-bat",
+    "vulture",
+    "monitor"
+   ]
+  }
+ ]
+}

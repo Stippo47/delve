@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">
+<!-- (round 25: round 24's piece with the lessons applied) VULTURE: a griffon vulture from above, wings spread wide: long broad wings with brown coverts and dark primaries splayed like fingers at the tips, a short dark tail fan, a fluffy pale ruff round the base of the neck, a bare pinkish head and a heavy pale hooked beak. Parts: #wing-l / #wing-r (wings), #back (tail fan), #body. Top-down, facing DOWN (+y), centre (100,100), 220 box like art/enemies. Parts in draw order inside #sprite; no outline in the file (the game adds it). No eyes drawn, no glows. -->
+<defs>
+<radialGradient id="gHand" cx="0.38" cy="0.35" r="0.75"><stop offset="0" stop-color="#F8D4B2"/><stop offset="1" stop-color="#DFA57F"/></radialGradient><linearGradient id="gUnder" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A2E2A" stop-opacity="0.5"/><stop offset="0.45" stop-color="#5A2E2A" stop-opacity="0"/></linearGradient><linearGradient id="gFace" x1="0" y1="95" x2="0" y2="153" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#B07560"/><stop offset="0.2" stop-color="#D9A27F"/><stop offset="0.45" stop-color="#F2C7A0"/><stop offset="0.85" stop-color="#F4CBA6"/><stop offset="1" stop-color="#E6B590"/></linearGradient><linearGradient id="gFaceSide" x1="100" y1="0" x2="156" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8A4E36" stop-opacity="0"/><stop offset="1" stop-color="#8A4E36" stop-opacity="0.28"/></linearGradient>
+<path id="s1" d="M 100 76 C 96.7 76 87.9 67.7 86 64 C 84.1 60.3 83.3 47 84 44 C 84.7 41 90.1 38.2 92 38 C 93.9 37.8 98.1 42 100 42 C 101.9 42 106.1 37.8 108 38 C 109.9 38.2 115.3 41 116 44 C 116.7 47 115.9 60.3 114 64 C 112.1 67.7 103.3 76 100 76 Z"/>
+<linearGradient id="g1" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#443937"/><stop offset="1" stop-color="#362D2B"/></linearGradient>
+<linearGradient id="g2" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1C1716" stop-opacity="0"/><stop offset="1" stop-color="#1C1716" stop-opacity="0.42"/></linearGradient>
+<path id="s2" d="M 86 124 C 83.2 128.6 65 128 60 128 C 55 128 39.8 125 36 124 C 32.2 123 25 118.8 22 118 C 19 117.2 7 116.8 6 116 C 5 115.2 12.8 111.2 12 110 C 11.2 108.8 -1.6 105.2 -2 104 C -2.4 102.8 8.2 99.4 8 98 C 7.8 96.6 -4 91.2 -4 90 C -4 88.8 7.6 87.4 8 86 C 8.4 84.6 -0.6 76.8 0 76 C 0.6 75.2 12.8 79 14 78 C 15.2 77 10.8 66.4 12 66 C 13.2 65.6 23.8 73 26 74 C 28.2 75 32 76.4 34 76 C 36 75.6 43.6 70 46 70 C 48.4 70 55.4 75.8 58 76 C 60.6 76.2 69 71.4 72 72 C 75 72.6 86.6 76.8 88 82 C 89.4 87.2 88.8 119.4 86 124 Z"/>
+<linearGradient id="g3" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#755C4B"/><stop offset="1" stop-color="#5C483A"/></linearGradient>
+<linearGradient id="g4" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#31261E" stop-opacity="0"/><stop offset="1" stop-color="#31261E" stop-opacity="0.42"/></linearGradient>
+<clipPath id="c2"><use href="#s2"/></clipPath>
+<path id="s3" d="M 114 124 C 116.8 128.6 135 128 140 128 C 145 128 160.2 125 164 124 C 167.8 123 175 118.8 178 118 C 181 117.2 193 116.8 194 116 C 195 115.2 187.2 111.2 188 110 C 188.8 108.8 201.6 105.2 202 104 C 202.4 102.8 191.8 99.4 192 98 C 192.2 96.6 204 91.2 204 90 C 204 88.8 192.4 87.4 192 86 C 191.6 84.6 200.6 76.8 200 76 C 199.4 75.2 187.2 79 186 78 C 184.8 77 189.2 66.4 188 66 C 186.8 65.6 176.2 73 174 74 C 171.8 75 168 76.4 166 76 C 164 75.6 156.4 70 154 70 C 151.6 70 144.6 75.8 142 76 C 139.4 76.2 131 71.4 128 72 C 125 72.6 113.4 76.8 112 82 C 110.6 87.2 111.2 119.4 114 124 Z"/>
+<clipPath id="c3"><use href="#s3"/></clipPath>
+<path id="s4" d="M 80 98 A 20 30 0 1 0 120 98 A 20 30 0 1 0 80 98 Z"/>
+<clipPath id="u4"><use href="#s1"/><use href="#s2"/><use href="#s3"/></clipPath>
+<clipPath id="c4"><use href="#s4"/></clipPath>
+<path id="s5" d="M 100 107.1 C 101.4 107.2 104.3 110.3 105.9 110.6 C 107.6 110.9 113.1 109.3 114.2 109.8 C 115.4 110.3 114.7 114 115.7 114.8 C 116.8 115.7 122.9 116.4 123.4 117.2 C 123.9 118.1 119.8 120.9 119.7 122 C 119.6 123.1 122.8 125.7 122.4 126.6 C 122 127.4 117.2 128.5 116.2 129.3 C 115.2 130.2 115.3 133.6 114.1 134.1 C 112.9 134.6 107.6 133.1 106 133.5 C 104.3 133.8 101.4 137.2 100 137.2 C 98.6 137.2 95.6 134 94 133.6 C 92.4 133.2 87.5 134.3 86.3 133.8 C 85.1 133.3 85 130.1 83.9 129.3 C 82.9 128.4 77.9 127.4 77.4 126.6 C 77 125.7 79.9 123.1 79.9 122 C 79.8 120.9 76.5 118.2 77.1 117.3 C 77.6 116.5 83.3 115.8 84.3 114.9 C 85.3 114 84.5 110.1 85.6 109.6 C 86.7 109.1 92.2 110.6 93.9 110.3 C 95.6 110 98.6 107.1 100 107.1 Z"/>
+<clipPath id="u5"><use href="#s1"/><use href="#s2"/><use href="#s3"/><use href="#s4"/></clipPath>
+<linearGradient id="g5" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#F7F3ED"/><stop offset="1" stop-color="#D9C5A2"/></linearGradient>
+<linearGradient id="g6" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8F6F37" stop-opacity="0"/><stop offset="1" stop-color="#8F6F37" stop-opacity="0.42"/></linearGradient>
+<path id="s6" d="M 92 130 A 8 8 0 1 0 108 130 A 8 8 0 1 0 92 130 Z M 88.5 140 A 11.5 11.5 0 1 0 111.5 140 A 11.5 11.5 0 1 0 88.5 140 Z"/>
+<clipPath id="u6"><use href="#s1"/><use href="#s2"/><use href="#s3"/><use href="#s4"/><use href="#s5"/></clipPath>
+<linearGradient id="g7" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#D3A79D"/><stop offset="1" stop-color="#BD7363"/></linearGradient>
+<linearGradient id="g8" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6B372C" stop-opacity="0"/><stop offset="1" stop-color="#6B372C" stop-opacity="0.42"/></linearGradient>
+<clipPath id="c6"><use href="#s6"/></clipPath>
+<path id="s7" d="M 92 146 C 94.3 144.9 105.7 144.9 108 146 C 110.3 147.1 109.5 151.6 109 154 C 108.5 156.4 105.2 162.3 104 164 C 102.8 165.7 101.1 167 100 167 C 98.9 167 97.2 165.7 96 164 C 94.8 162.3 91.5 156.4 91 154 C 90.5 151.6 89.7 147.1 92 146 Z"/>
+<clipPath id="u7"><use href="#s1"/><use href="#s2"/><use href="#s3"/><use href="#s4"/><use href="#s5"/><use href="#s6"/></clipPath>
+<linearGradient id="g9" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#E5DCC8"/><stop offset="1" stop-color="#C8B488"/></linearGradient>
+<linearGradient id="g10" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7A6536" stop-opacity="0"/><stop offset="1" stop-color="#7A6536" stop-opacity="0.42"/></linearGradient>
+<clipPath id="c7"><use href="#s7"/></clipPath>
+</defs>
+<g id="sprite">
+<g id="back" data-pivot="100 70"><!-- tail fan -->
+<use href="#s1" fill="url(#g1)"/><use href="#s1" fill="url(#g2)"/>
+</g>
+<g id="wing-l" data-pivot="82 100"><!-- wing, spread -->
+<use href="#s2" fill="url(#g3)"/><use href="#s2" fill="url(#g4)"/><g clip-path="url(#c2)"><path d="M 36 124 C 34 125.8 25 118.8 22 118 C 19 117.2 7 116.8 6 116 C 5 115.2 12.8 111.2 12 110 C 11.2 108.8 -1.6 105.2 -2 104 C -2.4 102.8 8.2 99.4 8 98 C 7.8 96.6 -4 91.2 -4 90 C -4 88.8 7.6 87.4 8 86 C 8.4 84.6 -0.6 76.8 0 76 C 0.6 75.2 12.8 79 14 78 C 15.2 77 10.8 66.4 12 66 C 13.2 65.6 23.8 72.8 26 74 C 28.2 75.2 32.4 75.4 34 78 C 35.6 80.6 41.8 95.4 42 100 C 42.2 104.6 38 122.2 36 124 Z" fill="#3E3432"/><path d="M 86 122 C 82.3 124.4 65.6 124.5 60 124 C 54.4 123.5 45.3 120.4 44 118 C 42.7 115.6 46.5 107.9 50 106 C 53.5 104.1 64.9 104 70 104 C 75.1 104 85.9 103.6 88 106 C 90.1 108.4 89.7 119.6 86 122 Z" fill="#7F6552" opacity="0.6"/><path d="M 40 114 L 8 112 M 38 104 L 4 102 M 36 94 L 4 90 M 36 86 L 12 76" fill="none" stroke="#251F1E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/></g>
+</g>
+<g id="wing-r" data-pivot="118 100"><!-- wing, spread -->
+<use href="#s3" fill="url(#g3)"/><use href="#s3" fill="url(#g4)"/><g clip-path="url(#c3)"><path d="M 164 124 C 166 125.8 175 118.8 178 118 C 181 117.2 193 116.8 194 116 C 195 115.2 187.2 111.2 188 110 C 188.8 108.8 201.6 105.2 202 104 C 202.4 102.8 191.8 99.4 192 98 C 192.2 96.6 204 91.2 204 90 C 204 88.8 192.4 87.4 192 86 C 191.6 84.6 200.6 76.8 200 76 C 199.4 75.2 187.2 79 186 78 C 184.8 77 189.2 66.4 188 66 C 186.8 65.6 176.2 72.8 174 74 C 171.8 75.2 167.6 75.4 166 78 C 164.4 80.6 158.2 95.4 158 100 C 157.8 104.6 162 122.2 164 124 Z" fill="#3E3432"/><path d="M 114 122 C 117.7 124.4 134.4 124.5 140 124 C 145.6 123.5 154.7 120.4 156 118 C 157.3 115.6 153.5 107.9 150 106 C 146.5 104.1 135.1 104 130 104 C 124.9 104 114.1 103.6 112 106 C 109.9 108.4 110.3 119.6 114 122 Z" fill="#7F6552" opacity="0.6"/><path d="M 160 114 L 192 112 M 162 104 L 196 102 M 164 94 L 196 90 M 164 86 L 188 76" fill="none" stroke="#251F1E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/></g>
+</g>
+<g id="body">
+<g clip-path="url(#u4)"><use href="#s4" transform="translate(0 3) " fill="#2B2230" opacity="0.2"/></g><use href="#s4" fill="url(#g3)"/><use href="#s4" fill="url(#g4)"/><g clip-path="url(#c4)"><path d="M 91 90 A 9 18 0 1 0 109 90 A 9 18 0 1 0 91 90 Z" fill="#564336" opacity="0.5"/></g>
+<g clip-path="url(#u5)"><use href="#s5" transform="translate(0 3) " fill="#2B2230" opacity="0.2"/></g><use href="#s5" fill="url(#g5)"/><use href="#s5" fill="url(#g6)"/>
+<g clip-path="url(#u6)"><use href="#s6" transform="translate(0 2) " fill="#2B2230" opacity="0.2"/></g><use href="#s6" fill="url(#g7)"/><use href="#s6" fill="url(#g8)"/><g clip-path="url(#c6)"><path d="M 94 132 A 6 5 0 1 0 106 132 A 6 5 0 1 0 94 132 Z" fill="#B76755" opacity="0.5"/></g>
+<g clip-path="url(#u7)"><use href="#s7" transform="translate(0 2) " fill="#2B2230" opacity="0.25"/></g><use href="#s7" fill="url(#g9)"/><use href="#s7" fill="url(#g10)"/><g clip-path="url(#c7)"><path d="M 92 158 L 108 158 L 100 170 Z" fill="#4A3E36" opacity="0.7"/></g>
+</g>
+</g>
+</svg>
