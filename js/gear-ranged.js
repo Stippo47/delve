@@ -370,7 +370,7 @@ function drawXbow(P, s, F, M) {
   // fine: caps on the prod tips; master: gilt caps; good: a stirrup in front (to put the foot in when spanning)
   if (g >= 3 || s.deco.includes('gilt')) for (const [k, p] of [[0, tL], [1, tR]]) { if (k && snapped) continue; const seg = k ? prod.slice(17) : prod.slice(0, 4).reverse(); const [tx, ty] = tangentAt(prod, k ? 20 : 0);
     o += P.shape(ribbon(seg.concat([[p[0] + tx * (k ? 2 : -2), p[1] + ty * (k ? 2 : -2)]]), () => prodW(0.05) + 1), { color: g >= 4 || s.deco.includes('gilt') ? GILT : HORNCAP, shadow: 1.5 }); }
-  if (g >= 2 && !x0.one) o += P.shape(stirrup(X, front, 30, 15), { color: g >= 4 ? GILT : IRON, shadow: 2 }); // (wide enough to show round the bolt's head and its outline)
+  if (g >= 2 && !x0.one) o += P.shape(stirrup(X, front - 5, x0.hs * 0.95, 15, 5.5), { color: g >= 4 ? GILT : IRON, shadow: 2 }); // (round 25, lane p25-gear: 30 wide and 3.5 thick, it hid behind the bolt's head and outline; now a broad D, as wide as half the prod, its sides standing well clear of the bolt)
   if (g >= 4) for (const y of [butt + 24, lock - 10]) o += P.shape(rr(X, y, sw * 2 + 2, 4, 1.5), { color: GILT, shadow: 1.5 });
   if (s.deco.includes('wrap')) for (const k of [0.28, 0.72]) { const i = Math.round(k * 20); if (snapped && i > 13) continue; const p = prod[i]; o += P.shape(rr(p[0], p[1], 7, prodW(k) * 2 + 3, 2), { color: '#B9483F', shadow: 1.5 }); }
   if (s.condition === 'splinted') { const p = prod[6]; o += P.shape(rr(p[0], p[1], 8, prodW(0.3) * 2 + 4, 2), { color: TWINE, shadow: 1.5, decor: wraps([[p[0] - 4, p[1]], [p[0], p[1]], [p[0] + 4, p[1]]], TWINE) }); }
@@ -379,7 +379,7 @@ function drawXbow(P, s, F, M) {
   return { svg: o, A, nock: sM, front };
 }
 // a stirrup: a loop of iron out in front of the stock
-const stirrup = (X, front, w, h) => `M ${f(X - w / 2 - 2)} ${f(front - 6)} C ${f(X - w / 2 - 4)} ${f(front + h * 0.6)} ${f(X - w / 3)} ${f(front + h)} ${f(X)} ${f(front + h)} C ${f(X + w / 3)} ${f(front + h)} ${f(X + w / 2 + 4)} ${f(front + h * 0.6)} ${f(X + w / 2 + 2)} ${f(front - 6)} L ${f(X + w / 2 - 1.5)} ${f(front - 6)} C ${f(X + w / 2)} ${f(front + h * 0.4)} ${f(X + w / 4)} ${f(front + h - 3.5)} ${f(X)} ${f(front + h - 3.5)} C ${f(X - w / 4)} ${f(front + h - 3.5)} ${f(X - w / 2)} ${f(front + h * 0.4)} ${f(X - w / 2 + 1.5)} ${f(front - 6)} Z`;
+const stirrup = (X, front, w, h, t = 3.5) => `M ${f(X - w / 2 - 2)} ${f(front - 6)} C ${f(X - w / 2 - 4)} ${f(front + h * 0.6)} ${f(X - w / 3)} ${f(front + h)} ${f(X)} ${f(front + h)} C ${f(X + w / 3)} ${f(front + h)} ${f(X + w / 2 + 4)} ${f(front + h * 0.6)} ${f(X + w / 2 + 2)} ${f(front - 6)} L ${f(X + w / 2 + 2 - t)} ${f(front - 6)} C ${f(X + w / 2 + 4 - t * 1.2)} ${f(front + h * 0.5)} ${f(X + w / 4)} ${f(front + h - t)} ${f(X)} ${f(front + h - t)} C ${f(X - w / 4)} ${f(front + h - t)} ${f(X - w / 2 - 4 + t * 1.2)} ${f(front + h * 0.5)} ${f(X - w / 2 - 2 + t)} ${f(front - 6)} Z`;
 
 // ---------------------------------------------------------------- ammunition
 // The game's arrow (js/fx.js drawProjectile): x along it, -22 (the fletch's back) to 17 (the point), y across; the fletch
@@ -467,34 +467,34 @@ function drawAmmo(P, a, x, y0, y1, r) {
 }
 
 // ---------------------------------------------------------------- slings, slingshots, rocks
-// the slingshot: the left fist on the handle, the fork tipped forward so its Y shows; the right fist pinches the pouch
-// under the chin; the stone (the ammo) sits in the pouch just in front of that fist
+// the slingshot (round 25, lane p25-gear: redrawn as the Archer holds a bow). Round 25's had the fork tipped forward
+// and the bands stretched back to a pouch under the chin, a long thin triangle whose outlines filled in: it read as a
+// busy dark wedge at game size. Now the fork's prongs open back toward the body like a bow's limbs, the left fist on
+// the handle in front; the band is the bow's string (the renderer's own live string, thin with a thin outline): at
+// rest straight across the prong tips under the chin, the right fist pinching its middle with the stone in front of
+// it, and pulled back with that fist as it draws.
 function drawSlingshot(P, s, M) {
-  const g = gi(s), crude = s.grade === 'crude', C = [100, 199], H = [100, 186], spread = g >= 3 ? 31 : 27, reach = 12; // (round 25: a wide fork out in front, so the Y and the bands show past the fists)
-  const pL = [C[0] - spread, C[1] + reach], pR = [C[0] + spread, C[1] + reach];
+  const g = gi(s), crude = s.grade === 'crude', C = [100, 184], H = [100, 202], spread = g >= 3 ? 36 : 33, back = 26;
+  const pL = [C[0] - spread, C[1] - back], pR = [C[0] + spread, C[1] - back];
   const wob = (pts) => (crude ? pts.map(([x, y], i) => [x + Math.sin(i * 2.3) * 0.9, y + Math.cos(i * 1.7) * 0.7]) : pts);
-  const armL = wob(qcurve(C, [C[0] - spread * 0.55, C[1] + reach * 0.1], pL, 8)), armR = wob(qcurve(C, [C[0] + spread * 0.55, C[1] + reach * 0.1], pR, 8));
-  const w = crude ? 4 : 3.8;
-  let fork = '';
-  let dec = '';
+  const armL = wob(qcurve(C, [C[0] - spread * 0.7, C[1] + 2], pL, 8)), armR = wob(qcurve(C, [C[0] + spread * 0.7, C[1] + 2], pR, 8));
+  const w = crude ? 4.4 : 4.2;
+  let fork = '', dec = '';
   if (M.bark || crude) [...armL.slice(2), ...armR.slice(2)].forEach(([x, y], i) => { if (i % 3 === 1) dec += stroke(`M ${f(x - 1.5)} ${f(y - 1)} l 3 2`, shade(M.c, 0.6), 1.4, { op: 0.8 }); });
   if (s.condition === 'cracked') dec += stroke(line([lerpP(C, pR, 0.25), lerpP(C, pR, 0.45), lerpP(C, pR, 0.62)].map(([x, y], i) => [x + (i % 2 ? 1.2 : -0.6), y])), shade(M.c, 0.42), 1.4);
-  const forkD = ribbon(armL.slice().reverse().concat(armR.slice(1)), (u) => w * (0.82 + 0.3 * (1 - Math.abs(u * 2 - 1)))) + ' ' + strip([H, lerpP(H, C, 0.5), [C[0], C[1] + 3]], w + 0.6);
+  const forkD = ribbon(armL.slice().reverse().concat(armR.slice(1)), (u) => w * (0.82 + 0.3 * (1 - Math.abs(u * 2 - 1)))) + ' ' + strip([[C[0], C[1] - 2], lerpP(C, H, 0.5), H], w + 0.8);
   fork += P.shape(forkD, { color: M.c, shadow: 0, decor: dec });
-  if (g >= 2) fork += P.shape(ribbon([[H[0], H[1] - 3], [H[0], C[1] - 1]], () => w + 1.4, 0.7), { color: s.deco.includes('gilt') ? GILT : LEATHER, shadow: 1.5, decor: wraps([[H[0], H[1] - 3], [H[0], H[1] + 2], [H[0], C[1] - 1]], LEATHER) }); // a wrapped handle
+  if (g >= 2) fork += P.shape(ribbon([[H[0], C[1] + 3], [H[0], H[1] - 1]], () => w + 1.6, 0.7), { color: s.deco.includes('gilt') ? GILT : LEATHER, shadow: 1.5, decor: wraps([[H[0], C[1] + 3], [H[0], (C[1] + H[1]) / 2], [H[0], H[1] - 1]], LEATHER) }); // a wrapped handle
   if (g >= 3 || s.deco.includes('gilt')) for (const [arm, p] of [[armL, pL], [armR, pR]]) { const seg = arm.slice(-3); const [tx, ty] = tangentAt(arm, arm.length - 1); seg.push([p[0] + tx * 2.4, p[1] + ty * 2.4]); fork += P.shape(ribbon(seg, () => w * 0.82 + 1.1, 0.8), { color: g >= 4 || s.deco.includes('gilt') ? GILT : HORNCAP, shadow: 1.5 }); }
   if (s.condition === 'splinted') fork += P.shape(rr(lerpP(C, pL, 0.5)[0], lerpP(C, pL, 0.5)[1], 7, 9, 2), { color: TWINE, shadow: 1.5 });
   fork += hangers(P, s, [{ p: pL, down: [0, 1] }, { p: pR, down: [0, 1] }]);
-  // the bands from the prong tips back to the pouch, and the pouch (both in the drawing hand's part, so they come back with it)
-  const pouch = [100, 164], bandCol = crude ? '#9B7250' : g >= 2 ? '#A8553E' : '#C79A5C';
-  const tieL = [pL[0] + 1, pL[1] - 1.5], tieR = [pR[0] - 1, pR[1] - 1.5];
-  let pull = '';
-  const bandR = s.condition === 'snapped' ? qcurve(tieR, [tieR[0] + 6, tieR[1] - 8], [tieR[0] + 2, tieR[1] - 18], 5) : [tieR, lerpP(tieR, [pouch[0] + 7, pouch[1]], 0.5), [pouch[0] + 7, pouch[1]]];
-  if (s.condition === 'frayed') pull += P.shape(strip([tieL, lerpP(tieL, [pouch[0] - 7, pouch[1]], 0.5), [pouch[0] - 7, pouch[1]]], 1.1), { color: bandCol, shadow: 0, side: false, catch: false });
-  else pull += P.shape(strip([tieL, lerpP(tieL, [pouch[0] - 7, pouch[1]], 0.5), [pouch[0] - 7, pouch[1]]], crude ? 2 : 1.7), { color: bandCol, shadow: 0, side: false, catch: false });
-  pull += P.shape(strip(bandR, crude ? 2 : 1.7), { color: bandCol, shadow: 0, side: false, catch: false });
-  pull += P.shape(ell(pouch[0], pouch[1] + 1, 10, 5.5), { color: LEATHER, shadow: 0 });
-  return { fork, pull, pouch, A: { line: [pL, pR], path: [pL, C, pR], grip: H } };
+  // the band: the live string from prong tip to prong tip (its middle comes back with the drawing fist)
+  const bandCol = crude ? '#9B7250' : g >= 2 ? '#A8553E' : '#C79A5C';
+  const tieL = [pL[0] + 0.5, pL[1] + 1], tieR = [pR[0] - 0.5, pR[1] + 1], mid = lerpP(tieL, tieR, 0.5);
+  if (s.condition === 'snapped') fork += P.shape(strip(qcurve(tieR, [tieR[0] - 4, tieR[1] + 8], [tieR[0] - 1, tieR[1] + 17], 5), 2), { color: bandCol, shadow: 0, side: false, catch: false });
+  else fork += stroke(line([tieL, mid, tieR]), bandCol, s.condition === 'frayed' ? 1.8 : crude ? 3.2 : 3, { id: 'string' });
+  const pouch = [mid[0], mid[1] + 5];
+  return { fork, pull: '', pouch, A: { line: [pL, pR], path: [pL, C, pR], grip: H } };
 }
 // the sling: two cords from the right fist down to the pouch with its stone (the Slinger's)
 function drawSling(P, s, B, held) {
@@ -628,9 +628,9 @@ export function rangedParts(specIn, folkSpec = {}, { held = true, pre = 'rg' } =
     }
     case 'slingshot': {
       const r = drawSlingshot(P, s, M); both = true;
-      armL = r.fork + (held ? fist(P, B, 100, 191, 0) : '');
-      P.fresh(); armR = r.pull + (held ? fist(P, B, 100, 152, 0) : '');
-      P.fresh(); const st = drawShot(P, am && am.family === 'shot' ? am : { family: 'shot', head: 'pebble' }, r.pouch[0], r.pouch[1] + 1, 7.5); ammo = st.svg; point = st.point; ammoAt = 'after';
+      armL = r.fork + (held ? fist(P, B, 100, 196, 0) : '');
+      P.fresh(); armR = held ? fist(P, B, 100, r.pouch[1] - 16, 0) : ''; // (p25-gear: the right fist pinches the band's middle, as the Archer's holds the string)
+      P.fresh(); const st = drawShot(P, am && am.family === 'shot' ? am : { family: 'shot', head: 'pebble' }, r.pouch[0], r.pouch[1], 7.5); ammo = st.svg; point = st.point; ammoAt = 'after';
       A = r.A; break;
     }
     case 'sling': {

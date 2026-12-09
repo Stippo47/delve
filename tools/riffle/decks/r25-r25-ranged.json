@@ -16,6 +16,37 @@
    ]
   },
   {
+   "id": "r25-ranged-polished",
+   "kind": "report",
+   "rarity": "rare",
+   "title": "Polished",
+   "text": "The slingshot is held like the Archer's bow now; the crossbow stirrup shows past the bolt.",
+   "why": "Each part: round 25 as it was, then polished, both drawn by the game. Nothing else in the deck changed.",
+   "parts": [
+    {
+     "id": "sling",
+     "title": "Slingshot",
+     "text": "Was a busy dark wedge. Now a wide Y with its band as a live string, like the Archer's: straight at rest, pulled back as it draws.",
+     "images": [
+      "../../../docs/clips/p25-gear/before/r25-ranged/slings-slingshot.png",
+      "../../../docs/clips/r25-ranged/slings-slingshot.png"
+     ],
+     "videos": [
+      "../../../docs/clips/r25-ranged/film-draw-slingshot.mp4"
+     ]
+    },
+    {
+     "id": "stirrup",
+     "title": "Crossbow stirrup",
+     "text": "Was hidden behind the bolt. Now a broad iron loop whose sides stand clear of the bolt.",
+     "images": [
+      "../../../docs/clips/p25-gear/before/r25-ranged/crossbows-light-good.png",
+      "../../../docs/clips/r25-ranged/crossbows-light-good.png"
+     ]
+    }
+   ]
+  },
+  {
    "id": "anchors",
    "kind": "report",
    "rarity": "common",
@@ -146,7 +177,7 @@
      "id": "light-good",
      "label": "Light crossbow (good)",
      "image": "../../../docs/clips/r25-ranged/crossbows-light-good.png",
-     "text": "a stirrup in front"
+     "text": "a stirrup in front. Polished: a broad stirrup, clear of the bolt."
     },
     {
      "id": "heavy",
@@ -158,7 +189,7 @@
      "id": "heavy-master",
      "label": "Heavy crossbow (masterwork)",
      "image": "../../../docs/clips/r25-ranged/crossbows-heavy-master.png",
-     "text": "gilt caps, stirrup and bands"
+     "text": "gilt caps, stirrup and bands. Polished: a broad stirrup, clear of the bolt."
     }
    ]
   },
@@ -197,25 +228,25 @@
      "id": "slingshot-crude",
      "label": "Slingshot (crude)",
      "image": "../../../docs/clips/r25-ranged/slings-slingshot-crude.png",
-     "text": "a barked forked stick"
+     "text": "a barked forked stick. Polished: held like a bow, the band a live string."
     },
     {
      "id": "slingshot",
      "label": "Slingshot",
      "image": "../../../docs/clips/r25-ranged/slings-slingshot.png",
-     "text": "the fork tipped forward so its Y shows"
+     "text": "held as the Archer holds a bow. Polished: held like a bow, the band a live string."
     },
     {
      "id": "slingshot-good",
      "label": "Slingshot (good)",
      "image": "../../../docs/clips/r25-ranged/slings-slingshot-good.png",
-     "text": "a wrapped handle"
+     "text": "a wrapped handle. Polished: held like a bow, the band a live string."
     },
     {
      "id": "slingshot-fine",
      "label": "Slingshot (fine)",
      "image": "../../../docs/clips/r25-ranged/slings-slingshot-fine.png",
-     "text": "wider fork, capped prongs"
+     "text": "wider fork, capped prongs. Polished: held like a bow, the band a live string."
     },
     {
      "id": "sling-crude",

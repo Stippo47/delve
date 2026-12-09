@@ -52,6 +52,34 @@
    ]
   },
   {
+   "id": "r25-casters-polished",
+   "kind": "report",
+   "rarity": "rare",
+   "title": "Polished",
+   "text": "The crystal shard and quill wands are held at their ends, not part way along.",
+   "why": "Each part: round 25 as it was, then polished, both drawn by the game. Nothing else in the deck changed.",
+   "parts": [
+    {
+     "id": "crystal",
+     "title": "Crystal shard wand",
+     "text": "The bound end now lies in the fist; the shard runs forward from it.",
+     "images": [
+      "../../../docs/clips/p25-gear/before/r25-casters/form-wand-crystal.png",
+      "../../../docs/clips/r25-casters/form-wand-crystal.png"
+     ]
+    },
+    {
+     "id": "quill",
+     "title": "Quill wand",
+     "text": "The bare quill lies in the fist; the feather starts past it.",
+     "images": [
+      "../../../docs/clips/p25-gear/before/r25-casters/form-wand-quill.png",
+      "../../../docs/clips/r25-casters/form-wand-quill.png"
+     ]
+    }
+   ]
+  },
+  {
    "id": "wandmat",
    "kind": "board",
    "rarity": "common",
@@ -537,13 +565,13 @@
      "id": "form-wand-crystal",
      "label": "Crystal shard wand",
      "image": "../../../docs/clips/r25-casters/form-wand-crystal.png",
-     "text": "one long shard of crystal, its end bound for the grip"
+     "text": "one long shard of crystal, its end bound for the grip. Polished: held at its bound end."
     },
     {
      "id": "form-wand-quill",
      "label": "Quill wand",
      "image": "../../../docs/clips/r25-casters/form-wand-quill.png",
-     "text": "a great feather, its quill the handle"
+     "text": "a great feather, its quill the handle. Polished: held by the bare quill."
     }
    ]
   },

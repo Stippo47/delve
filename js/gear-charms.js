@@ -300,11 +300,17 @@ function strung(K, o, piece, P = {}) {
 // ---------------------------------------------------------------- the items. Each: name, slot, family, defaults (mat,
 // gem), fx (where a touch's effect sits, in the piece's frame: [x, y, r]), draw(K, o) in the piece's frame. Neck
 // pieces: origin = where it hangs from, under the chin; strung pieces and straps draw in the figure's own frame.
+// (round 25, lane p25-gear: the designer on round 24's pieces, "Too small"; round 25's still read as a few pixels at
+// game size. A piece hung on its own under the chin is drawn 1.35 times its size, a finger ring 1.6 times)
+const NECK_S = 1.35, FINGER_S = 1.6, KNUCKLE_S = 1.2;
 const NECK_Y = 148, CORD_LOW = 151; // where a piece hangs from (just under the chin) and how low its cord dips (round 25: was 158)
 const P0 = (K) => { K.P = { x: 0, y: 0, a: 0, s: 1, m: false }; };
+const ENAMEL = '#3A3245';
 const holy = (draw, more = {}) => ({ slot: 'neck', family: 'Holy symbols', mat: 'gold', fx: [0, 15, 16], ...more, draw(K, o) {
   const { grade: g, mat: m } = o, r = 12.5, y = 15;
-  if (g >= 2) frameBehind(K, g, m, 0, y, r);
+  // (p25-gear: the frame behind was the symbol's own metal, so from the fine grade up the symbol sank into a disc of
+  // the same colour and only "a gold shape" read; now a dark enamel field inside the rim, the symbol bold on it)
+  if (g >= 2) { frameBehind(K, g, m, 0, y, r); K.shape(circ(0, y, r + 0.9), { color: ENAMEL, shadow: 0 }); }
   draw(K, o, r, y);
   bail(K, g, m, 0, 0, o.cordCol);
 } });
@@ -387,10 +393,12 @@ export const ITEMS = {
     if (g >= 3) gem(K, o.gem || 'sapphire', 0, y, 3.6);
   }, { name: 'Six-point star', mat: 'silver' }),
   hand: holy((K, o, r, y) => { const { grade: g, mat: m } = o; // an open palm: a blessing
-    const fingers = [-7.2, -2.4, 2.4, 7.2].map((x, i) => rr(x, y - 5 - (i === 1 || i === 2 ? 2 : 0), 4.4, 13, 2.2)).join(' ');
-    paint(K, fingers + ' ' + rr(0, y + 4, 19, 15, 6) + ' ' + band([[-9, y + 4], [-13.5, y - 3]], 2.4), m, { bb: [0, y, r] });
-    if (g >= 2) K.raw(`<circle cx="0" cy="${y + 4}" r="3" fill="${shade(M(m).c, 0.62)}" opacity="0.8"/>`);
-    if (g >= 3) gem(K, o.gem || 'ruby', 0, y + 4, 3.4);
+    // (p25-gear: 0.8 of round 25's size from the fine grade up, so the dark field shows round it inside the rim)
+    const k = g >= 2 ? 0.8 : 1, Y = (v) => y + 1 + (v - y - 1) * k;
+    const fingers = [-7.2, -2.4, 2.4, 7.2].map((x, i) => rr(x * k, Y(y - 5 - (i === 1 || i === 2 ? 2 : 0)), 4.4 * k, 13 * k, 2.2 * k)).join(' ');
+    paint(K, fingers + ' ' + rr(0, Y(y + 4), 19 * k, 15 * k, 6 * k) + ' ' + band([[-9 * k, Y(y + 4)], [-13.5 * k, Y(y - 3)]], 2.4 * k), m, { bb: [0, y, r], shadow: g >= 2 ? 1.2 : 2.4 });
+    if (g >= 2) K.raw(`<circle cx="0" cy="${f(Y(y + 4))}" r="${f(3 * k)}" fill="${shade(M(m).c, 0.62)}" opacity="0.8"/>`);
+    if (g >= 3) gem(K, o.gem || 'ruby', 0, Y(y + 4), 3.4 * k);
   }, { name: 'Open hand' }),
   // ======== lucky charms
   rabbitfoot: { name: "Rabbit's foot", slot: 'neck', family: 'Lucky charms', mat: 'silver', fx: [0, 18, 14], hang: 3, draw(K, o) {
@@ -902,7 +910,7 @@ export function charmPieces(svg, folkSpec, specs) {
     if (I.slot === 'neck' || I.slot === 'strap') {
       const K = make([[shoulders, '']]);
       if (I.slot === 'neck' && !I.strung) { K.P = { x: 0, y: 0, a: 0, s: 1, m: false }; cord(K, s.grade, s.mat, CORD_LOW, { gem: s.gem }); }
-      drawPiece(K, s, {}, { x: 100, y: NECK_Y + (I.hang || 0), a: 0, s: 1, m: false }, n);
+      drawPiece(K, s, {}, { x: 100, y: NECK_Y + (I.hang || 0), a: 0, s: I.slot === 'neck' && !I.strung ? NECK_S : 1, m: false }, n);
       defs.push(...K.defs);
       // a big beard would hide whatever hangs under the chin: the piece goes over the beard instead (the part of it
       // below the chin only), as if tucked in front of it
@@ -923,7 +931,7 @@ export function charmPieces(svg, folkSpec, specs) {
         // the hand's frame: wrist at its top edge; the knuckles at its front edge, the ring on the outer fingers
         const r = a * Math.PI / 180, toW = (x, y) => [cx + x * Math.cos(r) - y * Math.sin(r), cy + x * Math.sin(r) + y * Math.cos(r)];
         const [px, py] = I.slot === 'wrist' ? toW(0, -h / 2) : toW((side === 'l' ? -1 : 1) * w * 0.2, h / 2 - 4.6);
-        drawPiece(K, s, { handW: w }, { x: px, y: py, a, s: I.slot === 'finger' && ITEMS[s.item] !== ITEMS.knuckles ? 1 : 1, m: side === 'r' }, n * 2 + (side === 'r' ? 1 : 0));
+        drawPiece(K, s, { handW: w }, { x: px, y: py, a, s: I.slot === 'finger' ? (s.item === 'knuckles' ? KNUCKLE_S : FINGER_S) : 1, m: side === 'r' }, n * 2 + (side === 'r' ? 1 : 0));
         defs.push(...K.defs); (side === 'l' ? ins.armL : ins.armR).push(...K.out);
       }
     } else if (I.slot === 'hip') {
@@ -957,7 +965,7 @@ export function charmFxAnchor(spec, folkSpec = {}) {
   const s = normalCharm(spec), I = ITEMS[s.item], fs = folkNormal(folkSpec), B = BODY[fs.body] || BODY.average, fx = I.fx || [0, 12, 12];
   const at = (P, x, y) => { const r = P.a * Math.PI / 180, sx = (P.m ? -x : x) * P.s, sy = y * P.s; return [Math.round((P.x + sx * Math.cos(r) - sy * Math.sin(r)) * 10) / 10, Math.round((P.y + sx * Math.sin(r) + sy * Math.cos(r)) * 10) / 10]; };
   if (I.strung || I.slot === 'strap') return { point: [fx[0], fx[1]], r: fx[2] };
-  let P = { x: 100, y: NECK_Y + (I.hang || 0), a: 0, s: 1, m: false };
+  let P = { x: 100, y: NECK_Y + (I.hang || 0), a: 0, s: I.slot === 'neck' ? NECK_S : 1, m: false };
   if (I.slot === 'ear') P = { x: 48.5, y: 114, a: 0, s: 1, m: false };
   else if (I.slot === 'nose') P = { x: 100, y: 138.8, a: 0, s: 1, m: false };
   else if (I.slot === 'hip') { const sx = (s.side || 'l') === 'l' ? -1 : 1; P = { x: 100 + sx * (B.hw - 6), y: B.cy + 14, a: -sx * 14, s: 1.3, m: false }; }

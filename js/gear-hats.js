@@ -78,7 +78,7 @@ def('felthat', { name: 'Felt hat', group: 'hat', mats: ['felt', 'leather', 'wool
     H.shape(brim, { color: P.m, name: 'brim' });
     const prof = [[40, 0], [40, 5], [37, 16], [30, 27], [14, 33], [0, 31]];
     const crown = lathe(prof, { cy }) + ' ' + ell(88, cy - 30, 14, 7) + ' ' + ell(112, cy - 30, 14, 7);
-    H.shape(crown, { color: P.m, on: ['brim'], paint: g >= 1 ? bandOn(H, prof, 0, 9, P.c2, { cy }) : '' });
+    H.shape(crown, { color: P.m, on: ['brim'], paint: P.finish(100, cy - 31) + (g >= 1 ? bandOn(H, prof, 0, 9, P.c2, { cy }) : '') });
   } });
 
 def('wizard', { name: 'Pointed hat', group: 'hat', mats: ['felt', 'cloth', 'wool'], col: 'blue', grades: ['Pointed hat', 'Wizard hat'], col2: '#E7B53E', hair: { line: 84 },
@@ -87,7 +87,7 @@ def('wizard', { name: 'Pointed hat', group: 'hat', mats: ['felt', 'cloth', 'wool
     H.shape(ell(100, BY, R, R * FL), { color: P.m, name: 'brim' });
     const prof = g ? [[36, 0], [33, 10], [26, 30], [17, 52], [9, 70], [3, 82], [0.5, 86]] : [[34, 0], [30, 10], [20, 30], [9, 46], [0.5, 54]];
     const lean = g ? (z) => (z > 40 ? (z - 40) * (z - 40) * 0.011 : 0) : null;
-    H.shape(lathe(prof, { cy, lean }), { color: P.m, on: ['brim'], paint: g ? bandOn(H, prof, 0, 9, P.c2, { cy, lean }) : '' });
+    H.shape(lathe(prof, { cy, lean }), { color: P.m, on: ['brim'], paint: P.finish(100 + (lean ? lean(prof[prof.length - 1][1]) : 0), cy - prof[prof.length - 1][1]) + (g ? bandOn(H, prof, 0, 9, P.c2, { cy, lean }) : '') });
   } });
 
 // --- hoods ---------------------------------------------------------------------------------------------------------
@@ -101,7 +101,7 @@ def('hood', { name: 'Hood', group: 'hood', mats: ['cloth', 'wool', 'linen', 'lea
     const g = s.grade;
     H.shape(hoodOuter(g > 0), { color: P.m, cut: HOOD_OPEN, split: true, name: 'hood', shadow: 4,
       // the trim: a band round the opening, painted on the hood's edge (part of it, as the Archer's gold rim)
-      paint: g === 2 ? paintPath('M 100 64 C 120 70 144 84 148 108 C 152 130 150 152 144 176 L 56 176 C 50 152 48 130 52 108 C 56 84 80 70 100 64 Z', P.c2) : '' });
+      paint: P.finish(100, g > 0 ? 10 : 24) + (g === 2 ? paintPath('M 100 64 C 120 70 144 84 148 108 C 152 130 150 152 144 176 L 56 176 C 50 152 48 130 52 108 C 56 84 80 70 100 64 Z', P.c2) : '') });
   } });
 
 def('bandana', { name: 'Bandana', group: 'band', mats: ['cloth', 'linen', 'wool'], col: 'red', grades: ['Bandana'], hair: { line: 92 },
@@ -109,7 +109,7 @@ def('bandana', { name: 'Bandana', group: 'band', mats: ['cloth', 'linen', 'wool'
     H.L = 'under';
     for (const [sp, w] of [[[[130, 52], [146, 34], [158, 24]], 8.5], [[[132, 54], [154, 48], [170, 52]], 7.5]]) H.shape(ribbon(sp, (t) => w * (1 - 0.3 * t)), { color: shade(P.m, 0.94), shadow: 3 });
     H.L = 'over';
-    H.shape('M 47 99 C 41 70 58 38 100 36 C 142 38 159 70 153 99 C 136 88 118 84 100 84 C 82 84 64 88 47 99 Z', { color: P.m, name: 'cap' });
+    H.shape('M 47 99 C 41 70 58 38 100 36 C 142 38 159 70 153 99 C 136 88 118 84 100 84 C 82 84 64 88 47 99 Z', { color: P.m, name: 'cap', paint: P.finish(100, 44) });
     H.shape(circ(131, 51, 10), { color: shade(P.m, 0.94), on: ['cap'], shadow: 3 }); // the knot
   } });
 
@@ -120,7 +120,7 @@ def('leathercap', { name: 'Leather cap', group: 'helm', mats: ['leather', 'felt'
     const flap = [[44, 88], [58, 92], [63, 108], [61, 128], [50, 131], [42, 114], [41, 96]];
     const flaps = g ? ' ' + blob(flap, 1) + ' ' + blob(mir(flap), 1) : '';
     const rim = 'M 44 88 C 62 76 138 76 156 88 L 156 101 C 138 89 62 89 44 101 Z';
-    H.shape(cap + flaps, { color: m, split: true, splitOp: 0.24, paint: paintPath(rim, shade(m, 0.78)) });
+    H.shape(cap + flaps, { color: m, split: true, splitOp: 0.24, paint: (s.mat === 'leather' ? '' : P.finish(100, 40)) + paintPath(rim, shade(m, 0.78)) });
   } });
 
 // --- helms: the Warhelm's frame (46..154 wide, its rim at y 106, the top 12 above the head) ---------------------------
@@ -181,12 +181,16 @@ function crownPoints(front, tall, n = 7) { // points on the band's top edge, at 
   }
   return out.join(' ');
 }
-def('crown', { name: 'Crown', group: 'crown', mats: ['gold', 'silver', 'iron', 'bronze'], grades: ['Iron crown', 'Crown', 'Jewelled crown'], hair: { up: true },
+def('crown', { name: 'Crown', group: 'crown', mats: ['gold', 'silver', 'iron', 'bronze'], grades: ['Iron crown', 'Crown', 'Jewelled crown'], col2: '#8E2A33', hair: { up: true },
   build(H, s, P) {
     const g = s.grade, m = g === 0 && s.mat === 'gold' ? MATS.iron.c : P.m, tall = g === 0 ? 12 : 19;
-    H.shape(crownBand() + ' ' + crownPoints(false, tall), { color: m, split: 'metal', shadow: 3, on: 'figure', name: 'band', cut: CROWN_HOLE(),
+    // (round 25, lane p25-gear: a gold crown vanished into blonde hair. Its contact shadow on the hair is deeper and
+    // darker now, a dark seat round the band's foot; and from the plain crown up a velvet cap fills the ring (crimson
+    // by default, the second colour), so the gold ring stands on a dark field on any hair)
+    if (g >= 1) H.shape(ell(CR.cx, CR.cy - CR.h - 1, CR.rx - 2.5, CR.ry - 1.5), { color: P.c2, shadow: 0, on: 'figure', name: 'cap' });
+    H.shape(crownBand() + ' ' + crownPoints(false, tall), { color: m, split: 'metal', shadow: 5.5, sop: 0.5, on: 'figure', name: 'band', cut: CROWN_HOLE(),
       paint: g === 2 ? stone(100, CR.cy + CR.ry - 6, 5.5, GEMS.red) + stone(70, CR.cy + CR.ry * 0.7 - 6.5, 4.2, GEMS.blue) + stone(130, CR.cy + CR.ry * 0.7 - 6.5, 4.2, GEMS.blue) : '' });
-    H.shape(crownPoints(true, tall), { color: m, split: 'metal', shadow: 3, on: 'figure' });
+    H.shape(crownPoints(true, tall), { color: m, split: 'metal', shadow: 5.5, sop: 0.5, on: 'figure' });
   } });
 
 // ---------------------------------------------------------------- spec, keys, drawing
@@ -200,7 +204,16 @@ export function normalHat(spec = {}) {
   if (!TRIMS[s.trim]) s.trim = 'gold';
   return s;
 }
-const paints = (s, item) => { const M = MATS[s.mat]; return { m: M.dye && s.col ? (DYES[s.col] || s.col) : M.c, c2: s.col2 ? (DYES[s.col2] || s.col2) : (item.col2 || '#B8423A'), t: TRIMS[s.trim], metal: !!M.metal }; };
+const paints = (s, item) => { const M = MATS[s.mat], m = M.dye && s.col ? (DYES[s.col] || s.col) : M.c; return { m, c2: s.col2 ? (DYES[s.col2] || s.col2) : (item.col2 || '#B8423A'), t: TRIMS[s.trim], metal: !!M.metal, finish: (cx, cy) => clothFinish(s.mat, m, cx, cy) }; };
+// (round 25, lane p25-gear: felt, cloth, wool and linen in one dye drew exactly alike. Now each cloth has its own
+// painted finish, flat, laid out from the piece's top (cx, cy) down its sides: felt and cloth smooth; wool knitted, a
+// close run of ribs; linen gathered, a few soft folds. Big enough to read at game size, nothing raised or shiny)
+function clothFinish(mat, c, cx, cy) {
+  const wedge = (a, w, r0, r1) => { const p = (ang, r) => [cx + Math.cos(ang) * r, cy + Math.sin(ang) * r]; return poly([p(a - w * 0.3, r0), p(a - w, r1), p(a + w, r1), p(a + w * 0.3, r0)]); };
+  if (mat === 'wool') { let d = ''; for (let i = 0; i < 22; i++) d += wedge(i / 22 * 2 * Math.PI, 0.055, 7, 170) + ' '; return paintPath(d, shade(c, 0.6), 0.42); }
+  if (mat === 'linen') { let d = ''; for (const [a, w] of [[0.35, 0.1], [1.2, 0.07], [1.95, 0.11], [2.75, 0.08], [3.6, 0.1], [4.6, 0.09], [5.5, 0.07]]) d += wedge(a, w * 1.15, 10, 150) + ' '; return paintPath(d, shade(c, 0.68), 0.4); }
+  return '';
+}
 export const hatName = (spec) => { const s = normalHat(spec), it = HEADWEAR[s.item]; return `${it.grades[s.grade]}${s.mat !== it.mats[0] ? ` (${MATS[s.mat].name.toLowerCase()})` : ''}`; };
 // a short key, as folk's: item.mat.grade.col.col2.trim
 export const hatKey = (spec) => { const s = normalHat(spec); return [s.item, s.mat, s.grade, s.col || '', s.col2 || '', s.trim].join('.'); };
@@ -236,7 +249,11 @@ export function wearHat(svg, spec) {
     const ids = new Set();
     for (const g of hgs) for (const m of bodyTxt.matchAll(new RegExp(`<use href="#(s\\d+)"[^>]*fill="url\\(#${g}\\)"`, 'g'))) ids.add(m[1]);
     if (ids.size) {
-      extraDefs += `<clipPath id="hwHairKeep"><path d="M -80 ${f(hair.line ?? 96)} H 300 V 300 H -80 Z"/>${hair.keep ? `<path d="${hair.keep}"/>` : ''}</clipPath>`;
+      // (round 25, lane p25-gear: the cut was a straight line across the whole box, so an afro or a wild mane showed its
+      // full width under a brim, puffed out at the brim's sides. Below the line the hair is kept only close to the
+      // head now, widening slowly toward the shoulders, so long hair still falls past them; the piece presses the rest)
+      const L0 = hair.line ?? 96, W0 = 55, W1 = 76;
+      extraDefs += `<clipPath id="hwHairKeep"><path d="M ${f(100 - W0)} ${f(L0)} H ${f(100 + W0)} L ${f(100 + W1)} 300 H ${f(100 - W1)} Z"/>${hair.keep ? `<path d="${hair.keep}"/>` : ''}</clipPath>`;
       for (const id of ids) out = out.replace(`<path id="${id}" `, `<path id="${id}" clip-path="url(#hwHairKeep)" `);
     }
   }

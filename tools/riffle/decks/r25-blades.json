@@ -17,6 +17,43 @@
    ]
   },
   {
+   "id": "r25-blades-polished",
+   "kind": "report",
+   "rarity": "rare",
+   "title": "Polished",
+   "text": "Four weak spots fixed: thin swords told apart, the khopesh a blade, the masterwork guard straight.",
+   "why": "Each part: round 25 as it was, then polished, both drawn by the game. Nothing else in the deck changed.",
+   "parts": [
+    {
+     "id": "thin",
+     "title": "Rapier, sabre, katana",
+     "text": "Rapier: longer, thinner needle under a wider gold cross. Sabre: a strong curve. Katana: bigger dark tsuba, clear of the shoulder.",
+     "images": [
+      "../../../docs/clips/p25-gear/before/r25-blades/study-fam-held.png",
+      "../../../docs/clips/p25-gear/work/fam-held.png"
+     ]
+    },
+    {
+     "id": "khopesh",
+     "title": "Khopesh",
+     "text": "Was an even hook, like a cane. Now a narrow neck opening into a broad sickle crescent with a sharp point.",
+     "images": [
+      "../../../docs/clips/p25-gear/before/r25-blades/sw-shape-fam-khopesh.png",
+      "../../../docs/clips/r25-blades/sw-shape-fam-khopesh.png"
+     ]
+    },
+    {
+     "id": "master",
+     "title": "Masterwork guard",
+     "text": "Its quillons curled toward the point and showed as a C under the fist. Now straight, flaring into broad flat ends.",
+     "images": [
+      "../../../docs/clips/p25-gear/before/r25-blades/sw-grade-grade-arming-master.png",
+      "../../../docs/clips/r25-blades/sw-grade-grade-arming-master.png"
+     ]
+    }
+   ]
+  },
+  {
    "id": "r25-blades-beside",
    "kind": "report",
    "rarity": "uncommon",
@@ -91,7 +128,8 @@
      "id": "fam-sabre",
      "label": "Sabre",
      "image": "../../../docs/clips/r25-blades/sw-shape-fam-sabre.png",
-     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-shape-fam-sabre.png"
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-shape-fam-sabre.png",
+     "text": "Polished: a stronger curve, a bolder knuckle bow."
     },
     {
      "id": "fam-scimitar",
@@ -103,19 +141,22 @@
      "id": "fam-katana",
      "label": "Katana",
      "image": "../../../docs/clips/r25-blades/sw-shape-fam-katana.png",
-     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-shape-fam-katana.png"
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-shape-fam-katana.png",
+     "text": "Polished: a bigger tsuba that clears the shoulder."
     },
     {
      "id": "fam-rapier",
      "label": "Rapier",
      "image": "../../../docs/clips/r25-blades/sw-shape-fam-rapier.png",
-     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-shape-fam-rapier.png"
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-shape-fam-rapier.png",
+     "text": "Polished: longer, thinner, a wider cross."
     },
     {
      "id": "fam-khopesh",
      "label": "Khopesh",
      "image": "../../../docs/clips/r25-blades/sw-shape-fam-khopesh.png",
-     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-shape-fam-khopesh.png"
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-shape-fam-khopesh.png",
+     "text": "Polished: a sickle crescent, not a cane."
     },
     {
      "id": "fam-great",
@@ -179,7 +220,8 @@
      "id": "grade-arming-master",
      "label": "Arming sword, masterwork",
      "image": "../../../docs/clips/r25-blades/sw-grade-grade-arming-master.png",
-     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-grade-grade-arming-master.png"
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-grade-grade-arming-master.png",
+     "text": "Polished: straight flared guard, no C."
     },
     {
      "id": "grade-arming-legend",
@@ -209,7 +251,8 @@
      "id": "grade-great-master",
      "label": "Greatsword, masterwork",
      "image": "../../../docs/clips/r25-blades/sw-grade-grade-great-master.png",
-     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-grade-grade-great-master.png"
+     "thumb": "../../../docs/clips/r25-blades/thumbs/sw-grade-grade-great-master.png",
+     "text": "Polished: straight flared guard."
     },
     {
      "id": "grade-great-legend",

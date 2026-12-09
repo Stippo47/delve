@@ -85,7 +85,11 @@ def('cape', { name: 'Cape', family: 'cape', grades: ['Short cape', 'Cape', 'Trim
 def('hooded-cloak', { name: 'Hooded cloak', family: 'cape', grades: ['Hooded cloak'], c1: '#6B7A4E', c2: '#4E5A38',
   draw(H, s, B) { // the cape, with its hood lying down on the back: a soft point above the head
     drawCape(H, s, B, { grade: 1 });
-    H.shape(blob(B.M(sym([[100, -6], [80, 6], [60, 30], [54, 60], [62, 92]])), 1), { color: light(s.c1, 1.1), on: ['cape'], shadow: 4, split: true, splitOp: 0.24, paint: shadeBehind(B, 5, 0.3) });
+    // (round 25, lane p25-gear: the hood lying back read as a lighter lobe above the head, "a cloak", not "a hood".
+    // Now it is the cape's own cloth and it is open: from above you look into it, a dark hollow inside a rim of cloth,
+    // closed only at its point, the way a hood fallen back on the shoulders shows)
+    const hollow = blob(B.M(sym([[100, 12], [86, 18], [72, 34], [67, 60], [72, 96]])), 1);
+    H.shape(blob(B.M(sym([[100, -6], [80, 6], [60, 30], [54, 60], [62, 92]])), 1), { color: s.c1, on: ['cape'], shadow: 4, split: true, splitOp: 0.24, paint: paintPath(hollow, shade(s.c1, 0.42), 0.95) + shadeBehind(B, 5, 0.3) });
   } });
 
 def('capelet', { name: 'Capelet', family: 'mantle', grades: ['Capelet', 'Scalloped capelet'], c1: '#7188A6', c2: '#E9D8A6',

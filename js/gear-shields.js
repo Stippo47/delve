@@ -614,19 +614,25 @@ function guardParts(s, prefix) {
   const skin = s.skin || '#F0C9A4';
   let sil;
   D.under = null;
-  if (g === 0) { // wraps: a band over the knuckles, a band round the wrist, one crossing the back of the hand; skin between
-    const fistId = D.shape(rr(0, 0, 24, 21, 8), { fill: skin, shadow: 0, side: false });
-    D.under = D.clipOf(rr(0, 0, 24, 21, 8));
+  // (round 25, lane p25-gear: the wraps and the bracer read as a different fist: a flat skin fill, 1.15 times the
+  // person's own and turned apart from it. Now the fist is the folk fist itself (its gHand shading, its size on each
+  // build, its place and turn: placeOf scales these two to the build's hand), and the straps lie on it)
+  const FIST = rr(0, 0, 24, 21, 8);
+  if (g === 0) { // wraps: a strap over the knuckles, one round the wrist, one crossing the back of the hand; skin between
+    D.shape(FIST, { fill: 'url(#gHand)', shadow: 0, side: false });
+    D.under = D.clipOf(FIST);
     const band = (d) => D.shape(d, { color: mc, shadow: 1, sop: 0.3, clip: D.under });
-    band(pathOf([[-14, 3.5], [14, 3.5], [14, 9], [-14, 9]]));
-    band(pathOf([[-14, -11], [14, -11], [14, -5.5], [-14, -5.5]]));
-    band(pathOf([[-8, -6], [-2.5, -6], [8.5, 4], [3, 4]]));
-    void fistId; sil = rr(0, 0, 24, 21, 8);
+    band(pathOf([[-14, 4.5], [14, 4.5], [14, 8.8], [-14, 8.8]]));
+    band(pathOf([[-14, -11], [14, -11], [14, -6.6], [-14, -6.6]]));
+    band(pathOf([[-7, -7], [-2.8, -7], [7.6, 4.8], [3.4, 4.8]]));
+    sil = FIST;
   } else if (g === 1) { // a leather bracer over the forearm (under the body, so mostly its front end shows), a knuckle strap
-    D.shape(pathOf([[-12, -4], [12, -4], [14.5, -30], [-14.5, -30]]), { color: mc, shadow: 0, decor: [-22, -14].map((y) => stroke(`M -3 ${y - 2.5} L 3 ${y + 2.5} M 3 ${y - 2.5} L -3 ${y + 2.5}`, '#E9D3A8', 1.4, 0.9)).join('') });
-    D.shape(rr(0, 0, 24, 21, 8), { fill: skin, shadow: 3, side: false });
-    D.under = D.clipOf(rr(0, 0, 24, 21, 8));
-    D.shape(pathOf([[-14, 2], [14, 2], [14, 8], [-14, 8]]), { color: mc, shadow: 1, sop: 0.3, clip: D.under });
+    const cuff = pathOf([[-12, -4], [12, -4], [14.5, -30], [-14.5, -30]]);
+    D.shape(cuff, { color: mc, shadow: 0, decor: [-22, -14].map((y) => stroke(`M -3 ${y - 2.5} L 3 ${y + 2.5} M 3 ${y - 2.5} L -3 ${y + 2.5}`, '#E9D3A8', 1.4, 0.9)).join('') });
+    D.under = D.clipOf(cuff); // (the fist's contact shadow falls on the cuff only: it smeared below the fist)
+    D.shape(FIST, { fill: 'url(#gHand)', shadow: 3, side: false });
+    D.under = D.clipOf(FIST);
+    D.shape(pathOf([[-14, 3], [14, 3], [14, 8], [-14, 8]]), { color: mc, shadow: 1, sop: 0.3, clip: D.under });
     sil = rr(0, -6, 28, 38, 8);
   } else { // a plate gauntlet: a flared cuff and a plated fist (the parrying one: a bigger cuff with a catching hook)
     const big = g >= 3, cw2 = big ? 21 : 16, yb = big ? -22 : -19;
@@ -646,17 +652,19 @@ export function shieldSvg(specIn, o = {}) {
   const P = shieldParts(specIn, o.prefix || 'sh');
   const sc = o.scale || aloneScale(P);
   const T = `translate(100 ${P.guard ? 110 : 100}) scale(${f(sc * 100) / 100})`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">\n<!-- SHIELD (round 24, lane a24-shields; redone round 25, lane r25-guard; made by js/gear-shields.js, do not edit by hand): ${shieldName(specIn)}. No outline in the file. Front = +y. -->\n<defs>\n${P.defs}\n</defs>\n<g id="sprite">\n<g id="arm-l" data-pivot="100 60" transform="${T}">\n${P.body}\n</g>\n</g>\n</svg>\n`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">\n<!-- SHIELD (round 24, lane a24-shields; redone round 25, lane r25-guard; made by js/gear-shields.js, do not edit by hand): ${shieldName(specIn)}. No outline in the file. Front = +y. -->\n<defs>\n${P.defs}${P.guard ? '\n<radialGradient id="gHand" cx="0.38" cy="0.35" r="0.75"><stop offset="0" stop-color="#F7D6B6"/><stop offset="1" stop-color="#DCA782"/></radialGradient>' : ''}\n</defs>\n<g id="sprite">\n<g id="arm-l" data-pivot="100 60" transform="${T}">\n${P.body}\n</g>\n</g>\n</svg>\n`;
 }
 // how much bigger the shield is drawn alone than on the figure (for a board's outline to match the game's)
 export const shieldAloneScale = (specIn) => aloneScale(shieldParts(specIn, 'x'));
 
 // ---------------------------------------------------------------- on a figure
 // where the left fist is on each folk build (js/folk.js bodyOf: hl, and the figure's scale for that build)
+const HAND_W = { average: 24, skinny: 20, fat: 26, brute: 31, feminine: 21, old: 22, young: 20 }; // (folk.js bodyOf: hand[0])
 const HANDS = { average: [49, 148, 6], skinny: [51, 141, 8], fat: [26, 148, 14], brute: [27, 161, 10], feminine: [41, 138, 14], old: [58, 140, 16], young: [56, 144, 8] };
 // the shield's (or guard's) frame on the figure: translate, turn, scale
 function placeOf(P, build) {
   const [hx2, hy, ha] = HANDS[build] || HANDS.average, big = build === 'brute' || build === 'fat' ? 1.12 : 1;
+  if (P.guard && P.spec.grade <= 1) return { x: hx2, y: hy, a: ha, k: (HAND_W[build] || 24) / 24 }; // (p25-gear: wraps and bracer on the folk fist exactly)
   if (P.guard) return { x: hx2, y: hy, a: ha, k: big * 1.15 * (build === 'brute' ? 1.25 : build === 'fat' ? 1.08 : 1) };
   // (kept inside the 220 box: a long shield on a low hand is lifted till its foot is at 206)
   return { x: hx2 - 2, y: Math.min(hy + 6, 206 - P.size[1] / 2 * big - (P.spec.decor.includes('blade') ? 50 : 0)), a: 0, k: big };
