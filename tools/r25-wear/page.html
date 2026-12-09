@@ -1,0 +1,108 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><base href="/"><title>r25-wear preview</title>
+<style>html,body{margin:0;height:100%;background:#2F2734;overflow:hidden}canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script type="module">
+// Round 25 art lane r25-wear: a preview-only page (no game file is changed). Every figure is drawn by the game's own
+// part renderer (js/parts.js loadArt / getRig / paintRig), so the ink outline is the game's. Taken from
+// tools/e24-arcane/page.html. A figure is { hero: 'paladin' } (an approved hero by its kind) or { svg: '<svg...' } (a
+// folk person in gear, written by the node side) with an optional sizeU (room units per 220 box; a villager's 89.6).
+//   window.item(spec)  -> PNG data URL: one piece. Big figures side by side, then game size in four facings on a light
+//                         and a dark floor, then a game-size line-up beside approved heroes.
+//   window.side(spec)  -> PNG data URL: several figures at one big scale with game size under each (study sheets).
+//   window.arena(spec) -> draws a room with the figures standing in it at game size; screenshot the page.
+import { DEFS } from '/js/units.js';
+import { getRig, paintRig, loadArt } from '/js/parts.js';
+import { loadSprites, headR } from '/js/sprites.js';
+import { layout, draw as drawWorld, setZoom, snapCamera, view } from '/js/render.js';
+import { makeWorld, spawn } from '/js/sim.js';
+import { THEMES } from '/js/themes.js';
+import { buildGrid } from '/js/path.js';
+const PXU = 414 / 494 * 0.8 * 2; // pixels per room unit on an iPhone 11 at the game's default zoom
+const FOLK_U = 22 * 220 / 54;    // the villager's size: vr 22, headR 54
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const cv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+const blobs = new Map();
+function res(it) {
+  if (it.hero) { const k = it.hero, d = DEFS[k], b = d.variantOf ? { ...DEFS[d.variantOf], ...d } : d; return { ...it, url: b.art, sizeU: it.sizeU || b.vr * 220 / (b.headR || headR(k)) * (b.size || 1), label: it.label ?? b.name }; }
+  if (it.svg) { let u = blobs.get(it.svg); if (!u) { u = URL.createObjectURL(new Blob([it.svg], { type: 'image/svg+xml' })); blobs.set(it.svg, u); } return { sizeU: FOLK_U, ...it, url: u }; }
+  return { sizeU: FOLK_U, ...it };
+}
+async function ready(url, px, sizeU) {
+  await loadArt(url);
+  for (let i = 0; i < 200; i++) { const s = getRig(url, px, sizeU); const want = px * 248 / 220; if (s && s.ready && Math.abs(s.px - want) / want < 0.15) return s; await sleep(40); }
+  return getRig(url, px, sizeU);
+}
+function put(g, set, cx, cy, k, deg = 0) { g.save(); g.translate(cx, cy); g.rotate(deg * Math.PI / 180); g.transform(k, 0, 0, k, -100 * k, -100 * k); paintRig(g, set, {}, 'normal'); g.restore(); }
+const BG = '#EDE6D8', INK = '#2B2230', FLOOR = '#D9D0BF', DARK = '#3A3440', SUB = '#6b6070';
+const text = (g, s, x, y, px = 17, w = 600, col = SUB) => { g.fillStyle = col; g.font = `${w} ${px}px Segoe UI, system-ui, sans-serif`; g.fillText(s, x, y); };
+const centred = (g, s, x, y, px = 16, w = 700, col = INK) => { g.font = `${w} ${px}px Segoe UI, system-ui, sans-serif`; const tw = g.measureText(s).width; g.fillStyle = col; g.fillText(s, x - tw / 2, y); };
+
+// spec: { title, sub, S (big px per figure), big: [fig...], game: fig, lineup: [fig...], note }
+window.item = async (spec) => {
+  const big = spec.big.map(res), S = spec.S || 560, n = big.length, gap = 24;
+  const game = res(spec.game || spec.big[0]), gk = PXU * game.sizeU / 220, gcell = Math.max(64, Math.ceil(220 * gk * 1.05));
+  const line = (spec.lineup || []).map(res);
+  const W = Math.max(n * S + (n - 1) * gap + 60, gcell * 8 + 120, 900), head = 74;
+  const lk = PXU, lcell = Math.ceil(PXU * 100), lineH = line.length ? lcell + 40 : 0;
+  const H = head + S + 34 + 30 + gcell + 30 + lineH + 40;
+  const c = cv(W, H), g = c.getContext('2d'); g.fillStyle = BG; g.fillRect(0, 0, W, H);
+  text(g, spec.title || '', 30, 40, 28, 700, INK); text(g, spec.sub || '', 30, 64, 17);
+  let x = W / 2 - (n * S + (n - 1) * gap) / 2;
+  for (const it of big) {
+    const bk = S / 248 * (it.zoom || 1), sb = await ready(it.url, 220 * bk, it.sizeU);
+    g.fillStyle = it.bg || FLOOR; g.beginPath(); g.roundRect(x, head, S, S, 16); g.fill();
+    g.save(); g.beginPath(); g.rect(x, head, S, S); g.clip(); put(g, sb, x + S / 2, head + S / 2 + (it.dy || 0) * bk, bk); g.restore();
+    centred(g, it.label || '', x + S / 2, head + S + 24, 16, 700);
+    x += S + gap;
+  }
+  // game size, four facings, light and dark floor
+  const y1 = head + S + 44; text(g, 'game size (iPhone 11), four facings', 30, y1 - 4, 14);
+  const sg = await ready(game.url, 220 * gk, game.sizeU), facW = gcell * 4;
+  for (let row = 0; row < 2; row++) { const x0 = W / 2 - facW - 10 + row * (facW + 20); g.fillStyle = row ? DARK : FLOOR; g.fillRect(x0, y1 + 4, facW, gcell); [0, -90, 180, 90].forEach((deg, j) => put(g, sg, x0 + gcell * j + gcell / 2, y1 + 4 + gcell / 2, gk, deg)); }
+  // line-up: approved heroes and the new figure at game size, facing the viewer
+  if (line.length) {
+    const y2 = y1 + gcell + 34; text(g, 'game size, beside approved heroes', 30, y2 - 4, 14);
+    const lw = line.length * lcell, x0 = W / 2 - lw / 2; g.fillStyle = FLOOR; g.fillRect(x0 - 20, y2 + 2, lw + 40, lcell + 30);
+    for (let i = 0; i < line.length; i++) { const it = line[i], k = PXU * it.sizeU / 220, s = await ready(it.url, 220 * k, it.sizeU); put(g, s, x0 + lcell * i + lcell / 2, y2 + 6 + lcell / 2, k, 0); text(g, it.label || '', x0 + lcell * i + lcell / 2 - g.measureText(it.label || '').width / 2, y2 + lcell + 26, 11, 600); }
+  }
+  if (spec.note) text(g, spec.note, 30, H - 12, 13);
+  return c.toDataURL('image/png');
+};
+
+// spec: { title, big (scale vs game), items: [fig + label], cols }
+window.side = async (spec) => {
+  const items = spec.items.map(res), big = spec.big || 3, pad = 24, cols = spec.cols || items.length;
+  const cells = items.map((it) => Math.ceil(PXU * big * it.sizeU * 1.06));
+  const gcells = items.map((it) => Math.ceil(PXU * it.sizeU * 1.1));
+  const cmax = Math.max(...cells), gmax = Math.max(...gcells), colW = Math.max(cmax, gmax * 2 + 4);
+  const rows = Math.ceil(items.length / cols), rowH = cmax + 30 + gmax + 16;
+  const W = pad * 2 + cols * (colW + 16), head = 50, H = head + rows * rowH + 10;
+  const c = cv(W, H), g = c.getContext('2d'); g.fillStyle = BG; g.fillRect(0, 0, W, H);
+  text(g, spec.title || '', pad, 32, 22, 700, INK);
+  for (let i = 0; i < items.length; i++) {
+    const it = items[i], bk = PXU * big * it.sizeU / 220, gk = PXU * it.sizeU / 220, x = pad + (i % cols) * (colW + 16), y = head + Math.floor(i / cols) * rowH;
+    const sb = await ready(it.url, 220 * bk, it.sizeU), sg = await ready(it.url, 220 * gk, it.sizeU);
+    g.fillStyle = it.hero ? 'rgba(43,34,48,0.10)' : FLOOR; g.fillRect(x, y, colW, cmax);
+    put(g, sb, x + colW / 2, y + cmax / 2, bk);
+    centred(g, it.label || '', x + colW / 2, y + cmax + 20, 15, 700);
+    for (let j = 0; j < 2; j++) { g.fillStyle = j ? DARK : FLOOR; g.fillRect(x + colW / 2 - gmax - 2 + j * (gmax + 4), y + cmax + 28, gmax, gmax); put(g, sg, x + colW / 2 - gmax / 2 - 2 + j * (gmax + 4), y + cmax + 28 + gmax / 2, gk, 0); }
+  }
+  return c.toDataURL('image/png');
+};
+
+// spec: { theme, W, H, zoom, units: [{ hero | svg, x, y, face(deg, 0 = +x) }] }
+window.arena = async (spec) => {
+  const canvas = document.getElementById('c'), ctx = canvas.getContext('2d');
+  spec.units.forEach((u, i) => { if (u.svg) { const r = res(u); u.kind = 'r25w-' + i; DEFS[u.kind] = { ...DEFS.villager, team: 'enemy', name: u.kind, art: r.url, headR: 54, vr: 22, r: 31, res: undefined, size: 1 }; } else u.kind = u.hero; });
+  await loadSprites();
+  for (const u of spec.units) if (DEFS[u.kind] && DEFS[u.kind].art) await loadArt(DEFS[u.kind].art);
+  const w = makeWorld(spec.W || 620, spec.H || 494);
+  w.doors = []; w.cleared = true; w.cells = null; w.theme = THEMES[spec.theme || 'crypt']; w.walls = []; buildGrid(w);
+  for (const u of spec.units) { const s = spawn(w, u.kind, u.x, u.y); s.facing = (u.face ?? 90) * Math.PI / 180; s.mvA = s.facing; s.team = u.svg ? 'enemy' : 'hero'; s.spd = 0; s.bob = 0; }
+  setZoom(spec.zoom || 0.8); snapCamera();
+  for (let i = 0; i < 14; i++) { layout(canvas, w, 20, 10); drawWorld(ctx, w); await sleep(150); }
+  return { scale: view.scale, dpr: view.dpr, rot: view.rot };
+};
+window.pageReady = true;
+</script></body></html>
