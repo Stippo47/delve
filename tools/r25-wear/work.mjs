@@ -1,0 +1,31 @@
+// Round 25, lane r25-wear: working sheets (my own checking pictures while redoing a pool), through the game renderer.
+//   node tools/r25-wear/shots.mjs tools/r25-wear/work.mjs [filter]
+import { folkSvg, BASE } from '../../js/folk.js';
+import { wearHat, allHats, HEADWEAR } from '../../js/gear-hats.js';
+const O = 'docs/clips/r25-wear/work/';
+const base = folkSvg(BASE);
+const hats = allHats().map((s) => ({ svg: wearHat(base, s), label: HEADWEAR[s.item].grades[s.grade] }));
+const heads = ['warhelm', 'crossbowman', 'archer', 'haymaker'].map((h) => ({ hero: h }));
+const out = [];
+for (let i = 0; i < hats.length; i += 8) out.push({ out: `${O}hats-${i / 8 + 1}.png`, fn: 'side', spec: { title: 'Round 25 headwear (heroes shaded)', big: 2.6, cols: 6, items: heads.slice(0, 2).concat(hats.slice(i, i + 8), heads.slice(2)) } });
+export default out;
+import { dressSvg, allBacks, ITEMS } from '../../js/gear-cloaks.js';
+const backs = allBacks().map((s) => ({ svg: dressSvg(BASE, s), label: ITEMS[s.item].grades[s.grade] }));
+const backRefs = ['oldguard', 'paladin', 'archer', 'bearskin'].map((h) => ({ hero: h }));
+for (let i = 0; i < backs.length; i += 8) out.push({ out: `${O}backs-${i / 8 + 1}.png`, fn: 'side', spec: { title: 'Round 25 back slot (heroes shaded)', big: 2.6, cols: 6, items: backRefs.slice(0, 2).concat(backs.slice(i, i + 8), backRefs.slice(2)) } });
+import { dressedSvg, allBodies, KINDS } from '../../js/gear-body.js';
+const bodies = allBodies().map((s) => ({ svg: dressedSvg(BASE, s), label: KINDS[s.kind].grades[s.grade] }));
+const bodyRefs = ['paladin', 'cleric', 'bulwark', 'oldguard'].map((h) => ({ hero: h }));
+for (let i = 0; i < bodies.length; i += 8) out.push({ out: `${O}bodies-${i / 8 + 1}.png`, fn: 'side', spec: { title: 'Round 25 body slot (heroes shaded)', big: 2.6, cols: 6, items: bodyRefs.slice(0, 2).concat(bodies.slice(i, i + 8), bodyRefs.slice(2)) } });
+import { HAIRS, BEARDS, TACHES_LIST } from '../../js/folk.js';
+const newHair = Object.keys(HAIRS).filter((k) => HAIRS[k].r24), newBeard = Object.keys(BEARDS).filter((k) => BEARDS[k].r24);
+const hairRefs = ['warhelm', 'marksman', 'grandpa', 'chef'].map((h) => ({ hero: h }));
+const hairItems = newHair.map((k) => ({ svg: folkSvg({ ...BASE, hair: k }), label: 'hair ' + k }));
+const beardItems = newBeard.map((k) => ({ svg: folkSvg({ ...BASE, hair: 'crop', hairCol: 'umber', beard: k, beardCol: 'chestnut' }), label: 'beard ' + k }));
+const tacheItems = Object.keys(TACHES_LIST).map((k) => ({ svg: folkSvg({ ...BASE, hair: 'crop', hairCol: 'umber', beard: 'none', tache: k, beardCol: 'chestnut' }), label: 'tache ' + k }));
+const hb = hairItems.concat(beardItems, tacheItems);
+for (let i = 0; i < hb.length; i += 10) out.push({ out: `${O}hair-${i / 10 + 1}.png`, fn: 'side', spec: { title: 'Round 24 hair, beards, moustaches', big: 2.4, cols: 6, items: hairRefs.slice(0, 2).concat(hb.slice(i, i + 10)) } });
+const FOLKS = [{ hair: 'afro', hairCol: 'black', skin: 'dark' }, { hair: 'long', body: 'feminine', hairCol: 'blonde' }, { hair: 'braids', body: 'feminine', hairCol: 'ginger' }, { hair: 'mohawk', body: 'brute', hairCol: 'black' }, { hair: 'bun', body: 'old', hairCol: 'grey', beard: 'long' }, { hair: 'ponytail', body: 'fat', hairCol: 'umber', beard: 'full' }, { hair: 'pigtails', body: 'young', hairCol: 'sandy' }, { hair: 'wild', body: 'skinny', hairCol: 'chestnut' }];
+for (const it of ['strawhat', 'wizard', 'hood', 'bandana', 'leathercap', 'kettle', 'horned', 'greathelm', 'crown', 'felthat', 'nasal']) out.push({ out: `${O}fit-${it}.png`, fn: 'side', spec: { title: `Fit: ${it} on eight people`, big: 2, cols: 8, items: FOLKS.map((fk) => ({ svg: wearHat(folkSvg({ ...BASE, ...fk }), { item: it }), label: fk.hair + ' ' + (fk.body || '') })) } });
+for (const it of ['cape', 'hooded-cloak', 'capelet', 'fur-mantle', 'quiver', 'sword-back', 'shield-back', 'pack']) out.push({ out: `${O}fitb-${it}.png`, fn: 'side', spec: { title: `Fit: ${it} on eight people`, big: 2, cols: 8, items: FOLKS.map((fk) => ({ svg: dressSvg({ ...BASE, ...fk }, { item: it }), label: fk.hair + ' ' + (fk.body || '') })) } });
+for (const it of ['robe', 'padded', 'leather', 'mail', 'plate']) out.push({ out: `${O}fitd-${it}.png`, fn: 'side', spec: { title: `Fit: ${it} on eight people`, big: 2, cols: 8, items: FOLKS.map((fk) => ({ svg: dressedSvg({ ...BASE, ...fk }, { kind: it }), label: fk.hair + ' ' + (fk.body || '') })) } });
