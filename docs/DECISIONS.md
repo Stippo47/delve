@@ -1936,3 +1936,7 @@ Also from the answers: video wide bars "Ability to name the team instead of just
 - 0.71.0: lane r25-ranged merged: ranged pool redone (game renderer pictures, arrows from the game arrow with own outline); js/parts.js: data-ink="own" / data-follow parts (opt-in) and a smoother outline at big sizes.
 Round 25 lanes all merged (2026-12-08/09), every picture checked by the lead, decks sent: r25-ranged (0.71.0: parts.js own-outline parts + smoother big outlines), r25-beasts (stag sent back once: antlers on the skull; toad and bear claws), r25-guard, r25-wear (pools cut hard: quality over count), r25-blades, r25-arcane, r25-folk, r25-heavy (22 families), r25-casters (+ js/fx-touch.js animated school effects; fire embers and frost outline sent back once), r25-rooms. No art wired into fights yet.
 Polish pass started on each lane's self-named weakest pieces (p25-foes, p25-fx, p25-rooms, p25-gear), updating the same decks.
+Polish pass merged (p25-fx, p25-foes, p25-rooms, p25-gear), decks resent with a "Polished" before/after card. Open for the
+designer: sporeling (four tries, unchanged: a face or a different mushroom?), the crown's new velvet cap, the war bear's
+cloth caparison instead of steel, and two one-line game changes left unmade: render.js floor pad 48 -> 56 (door crowns
+flush with walls) and a per-place void colour (sea all round the ship deck).
