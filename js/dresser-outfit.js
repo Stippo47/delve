@@ -195,7 +195,16 @@ const specOf = (st) => { const { kind, ...rest } = st; return KINDS[kind].spec(r
 // ---------------------------------------------------------------- putting it on
 // the bow, sling or thrown weapon on a figure that may wear other gear (js/gear-ranged.js rangedOnFolk does it on a fresh
 // folk figure; this is the same splice, reading the arms' pivots and turn from the figure itself)
-const grabGroup = (svg, id) => svg.match(new RegExp(`<g id="${id}"([^>]*)>[\\s\\S]*?\\n</g>\\n`));
+// a part's whole group, its nested groups counted (a charm's own <g> lines inside it must not end it early): [text, attrs]
+function grabGroup(svg, id) {
+  const at = svg.indexOf(`<g id="${id}"`); if (at < 0) return null;
+  const re = /<g\b[^>]*>|<\/g>/g; re.lastIndex = at; let depth = 0, m;
+  while ((m = re.exec(svg))) { if (m[0] === '</g>') { if (--depth === 0) break; } else if (!m[0].endsWith('/>')) depth++; }
+  if (!m) return null;
+  let end = re.lastIndex; if (svg[end] === '\n') end++;
+  const head = svg.slice(at, svg.indexOf('>', at) + 1);
+  return [svg.slice(at, end), head.slice(`<g id="${id}"`.length, -1)];
+}
 function rangedOn(svg, spec, fs) {
   const p = RG.rangedParts(spec, fs, { held: true, pre: 'rg' });
   const gr = grabGroup(svg, 'arm-r'), gl = grabGroup(svg, 'arm-l');
@@ -233,7 +242,15 @@ export function dress(oIn) {
   let svg = FK.folkSvg(fs);
   if (o.back.kind !== 'none') svg = CL.wearBack(svg, specOf(o.back), fs.body);
   if (o.body.kind !== 'none') svg = BD.wearBody(svg, specOf(o.body), fs.body);
-  const charms = o.charms.filter((c) => c.kind !== 'none').map(specOf);
+  // a wrist or finger piece on a hand that will hold a weapon is left off: every weapon draws its own fist in that hand's
+  // place, so it would go with the fist (and its lines inside the hand's group trip the weapon modules' splice). A pair
+  // keeps the free hand's one. A shield leaves the fist, so its hand keeps them.
+  const busy = { r: o.main.kind !== 'none', l: isTwo(o.main) || ['dagger', 'sword', 'caster'].includes(o.off.kind) };
+  const charms = o.charms.filter((c) => c.kind !== 'none').map(specOf).flatMap((c) => {
+    const slot = CH.ITEMS[c.item].slot; if (slot !== 'wrist' && slot !== 'finger') return [c];
+    const sides = (c.side ? [c.side] : slot === 'wrist' ? ['l', 'r'] : ['r']).filter((x) => !busy[x]);
+    return !sides.length ? [] : sides.length === 1 ? [{ ...c, side: sides[0] }] : [c];
+  });
   if (charms.length) svg = CH.charmPieces(svg, fs, charms);
   if (o.head.kind !== 'none') svg = HT.wearHat(svg, specOf(o.head));
   if (o.off.kind !== 'none') {

@@ -63,7 +63,7 @@ function styleOf(o) {
 const unit = { id: 1, kind: 'dresser', facing: FACES[0], spd: 0, bob: 0, st: {}, buffs: [], anim: null, def: {} };
 
 // ---------------------------------------------------------------- what is shown
-let shown = null, pending = null, failMsg = '';
+let shown = null, pending = null, failMsg = '', buildMs = 0, readyMs = 0;
 let anchorList = [], styleNow = styleOf(outfit);
 function apply(next, { push = true } = {}) {
   outfit = O.normalOutfit(next);
@@ -73,7 +73,8 @@ function apply(next, { push = true } = {}) {
   let svg;
   try { svg = O.dress(outfit); failMsg = ''; }
   catch (e) { failMsg = 'This mix could not be drawn: ' + (e && e.message); console.warn(failMsg, code); $('#what').textContent = failMsg; return; }
-  pending = entryFor(svg);
+  const t0 = performance.now();
+  pending = entryFor(svg); pending.t0 = t0; buildMs = performance.now() - t0;
   pending.anchors = O.anchors(outfit); pending.style = styleOf(outfit);
   $('#busy').hidden = false;
   renderTabs();
@@ -118,8 +119,8 @@ function frame(now) {
   // a pending outfit becomes the shown one once both its sizes are rastered
   if (pending) {
     const big = rig(pending, bigBox * dpr), game = rig(pending, FOLK_U * GAME_PX * dpr);
-    if (big && game) { shown = pending; shown.big = big; shown.game = game; pending = null; $('#busy').hidden = true; }
-    else if (!pending.started) pending.started = now;
+    if (big && game) { readyMs = performance.now() - pending.t0; shown = pending; shown.big = big; shown.game = game; pending = null; $('#busy').hidden = true; }
+    else if (!FILM && performance.now() - pending.t0 > 20000) { failMsg = 'This mix could not be drawn (its picture did not load)'; console.warn(failMsg, O.outfitCode(outfit)); $('#what').textContent = failMsg; $('#busy').hidden = true; pending = null; }
   }
   if (shown) { const b = rig(shown, bigBox * dpr), g = rig(shown, FOLK_U * GAME_PX * dpr); if (b) shown.big = b; if (g) shown.game = g; }
   // turning: hold a facing, then turn a quarter
@@ -144,7 +145,7 @@ function frame(now) {
   const on = shown ? fxTargets(shown.anchors) : [];
   if (shown && shown.big) {
     ctx.save(); ctx.beginPath(); ctx.rect(bx * dpr, by * dpr, bigBox * dpr, bigBox * dpr); ctx.clip();
-    drawFigure(shown.big, bx + bigBox / 2, by + bigBox / 2, faceA, bigBox * 0.92, pose, T, on, 3);
+    drawFigure(shown.big, bx + bigBox / 2, by + bigBox / 2, faceA, bigBox * 0.86, pose, T, on, 3);
     ctx.restore();
   }
   // game size: the four facings on the light and the dark floor (iPhone 11 size, 1:1)
@@ -227,7 +228,7 @@ function renderPanel() {
     h += chipRow('charmtab', 'Which', tabs, UI.charm);
     bindRow('charmtab', tabs, (v) => { UI.charm = v; renderPanel(); });
     h += slotFields('charm', outfit.charms[UI.charm], 'charm' + UI.charm);
-    h += '<p class="note">Worn under the chin, at the ears, nose, wrists, fingers or the hip. A wrist or finger piece on a hand that holds a weapon is hidden by the weapon\'s own fist.</p>';
+    h += '<p class="note">Worn under the chin, at the ears, nose, wrists, fingers or the hip. A wrist or finger piece on a hand that holds a weapon is left off (the weapon brings its own fist); a pair keeps the free hand\'s one. A shield hand keeps them.</p>';
   } else if (t === 'magic') {
     h += headButtons('school', () => { const r = O.randomOutfit(rnd); apply({ ...outfit, school: r.school }); renderPanel(); });
     const sch = O.SCHOOL_KEYS.map((k) => [k, (SCHOOLS[k] || {}).name || k]);
@@ -291,6 +292,6 @@ window.dresser = {
   code: () => O.outfitCode(outfit), ready: () => !pending && !!shown, failed: () => failMsg,
   ui: UI, tab: (t) => { UI.tab = t; renderTabs(); renderPanel(); }, pose: (p) => document.querySelector(`#bar [data-pose="${p}"]`).click(),
   face: (i) => { UI.turning = false; $('#turn').classList.remove('on'); faceI = i; faceA = FACES[i]; },
-  cached: () => cache.size,
+  cached: () => cache.size, timing: () => ({ buildMs, readyMs }),
   step: (dt) => { filmT += dt * 1000; frame(filmT); }, // (film mode: one frame, dt seconds on)
 };

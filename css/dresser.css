@@ -22,7 +22,7 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; }
 #what { margin: 4px 12px 2px; min-height: 1.25em; font-size: 13px; color: #B9AFC4; font-weight: 500; }
 
 #tabs { position: sticky; z-index: 3; display: flex; gap: 2px; padding: 6px 4px; overflow-x: auto; background: #2F2734; border-bottom: 1px solid #463B50; }
-#tabs button { flex: 1 0 auto; min-height: 44px; min-width: 44px; padding: 0 7px; border-radius: 12px; font-size: 14px; background: transparent; color: #B9AFC4; position: relative; }
+#tabs button { flex: 1 0 auto; min-height: 44px; min-width: 40px; padding: 0 4px; border-radius: 12px; font-size: 13.5px; background: transparent; color: #B9AFC4; position: relative; }
 #tabs button.on { background: #463B50; color: #FFF6E4; }
 #tabs button .dot { position: absolute; right: 5px; top: 6px; width: 7px; height: 7px; border-radius: 50%; background: #E7B53E; }
 #tabs button .lk { position: absolute; left: 4px; top: 4px; font-size: 9px; color: #E7B53E; }

@@ -22,7 +22,7 @@ try {
   page.on('pageerror', (e) => errors.push('pageerror ' + e.message));
   page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') errors.push(m.type() + ' ' + m.text()); });
   const open = async (hash = '', q = '') => { await page.goto(BASE + q + (hash ? '#' + hash : '')); await page.waitForFunction(() => window.dresser, null, { timeout: 30000 }); await settle(); };
-  const settle = async (ms = 20000) => { await page.waitForFunction(() => window.dresser.ready(), null, { timeout: ms }).catch(() => errors.push('never drawn: ' + page.url())); };
+  const settle = async (ms = 20000) => { await page.waitForFunction(() => { if (/[?&]film\b/.test(location.search)) window.dresser.step(0); return window.dresser.ready(); }, null, { timeout: ms, polling: 40 }).catch(() => errors.push('never drawn: ' + page.url())); };
   if (mode === 'smoke') {
     await open(arg || '');
     await sleep(600); await page.screenshot({ path: path.join(OUT, 'smoke.png') });
@@ -65,6 +65,7 @@ try {
     const n = +(arg || 300);
     await open();
     await page.evaluate(() => window.dresser.pose('attack'));
+    const times = [], builds = [];
     const locks = [[], ['person'], ['main'], ['off'], ['head', 'body'], ['charms', 'school'], ['main', 'off'], ['back']];
     for (let i = 0; i < n; i++) {
       const lk = locks[i % locks.length];
@@ -72,10 +73,13 @@ try {
       await settle();
       const f = await page.evaluate(() => window.dresser.failed());
       if (f) errors.push('roll ' + i + ': ' + f + ' ' + c);
+      const tm = await page.evaluate(() => window.dresser.timing()); times.push(tm.readyMs); builds.push(tm.buildMs);
       if (i % 50 === 0) console.log('roll', i, c.slice(0, 120));
     }
     await sleep(500); await page.screenshot({ path: path.join(OUT, 'after-rolls.png') });
-    console.log('rolls', n, 'outfits cached', await page.evaluate(() => window.dresser.cached()));
+    const med = (a) => a.slice().sort((x, y) => x - y)[Math.floor(a.length / 2)], mx = (a) => Math.max(...a);
+    console.log('rolls', n, 'outfits cached', await page.evaluate(() => window.dresser.cached()), `| svg written: median ${med(builds).toFixed(1)} ms, max ${mx(builds).toFixed(1)} | tap to drawn: median ${med(times).toFixed(0)} ms, max ${mx(times).toFixed(0)} ms (this PC's headless Edge)`);
+    const mem = await page.evaluate(() => (performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1e6) : -1)); console.log('js heap MB', mem);
   }
   if (mode === 'outfits') {
     const list = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/dress25/outfits.json'), 'utf8'));

@@ -125,7 +125,12 @@ export function wearBody(svg, bodySpec = {}, build = 'average') {
   const tun = lines[bi + 1], m = tun.match(/<use href="#(s\d+)"/);
   const g = bodyParts(bodySpec, build, { figure: m ? [m[1]] : [] });
   // the tunic's line (on the fat build two more follow: the rope's knot) gives way to the garment
-  const drop = build === 'fat' && /clip-path/.test(lines[bi + 2] || '') ? 3 : 1;
+  // (round 25, lane dress25: a bare-armed tunic (sleeveless, torn) or a yoke adds a second cloth clipped to the shoulders,
+  // three lines, which went on showing over the garment, and on the fat build the knot's drop cut that clip group in two,
+  // so the figure's SVG did not parse. They go with the tunic now; the fat build's knot follows them.)
+  let drop = 1;
+  if (lines[bi + 1 + drop] === '<g clip-path="url(#shClip)">') drop += 3;
+  if (build === 'fat' && /clip-path/.test(lines[bi + 1 + drop] || '')) drop += 2;
   lines.splice(bi + 1, drop, `<!-- BODY (round 25, lane r25-wear; js/gear-body.js): ${bodyName(g.s)} -->\n${g.body}`);
   let out = lines.join('\n');
   // later shadows (the head's, the hair's, the fists') fall on the garment: its outline takes the old tunic's id

@@ -1,0 +1,61 @@
+{
+ "title": "The Dresser",
+ "topic": "builds",
+ "stack": "r25",
+ "kind": "report",
+ "cards": [
+  {
+   "id": "dresser",
+   "version": 1,
+   "kind": "report",
+   "rarity": "rare",
+   "title": "The Dresser",
+   "text": "A phone page to dress the plain person in any mix of round 25 gear, drawn by the game's own renderer.",
+   "why": "Try any hat, cloak, garment, weapon, shield and charms together, with a school's animated effect, before any of it goes in the game. Random rolls whole characters; keep a slot while rolling the rest. Share sends the outfit as a link.",
+   "details": "Open it: https://stippo47.github.io/delve/dresser.html (also from the lab's corner button).\n\nTabs: Person, Head, Back, Body, Main, Off, Charms, Magic. Each row of choices scrolls sideways. The figure stays at the top: big on the left, and at game size in the four facings on the light and dark floor on the right. Idle shows the game's breathing pose, Attack the game's own swing, thrust, draw, throw or cast for what is held.\n\nA two-handed weapon empties the off hand. A bangle or ring on a hand holding a weapon is left off (the weapon brings its own fist). In the game a staff or wand does not swing with its arm yet (its part is not posed); here it does.",
+   "images": [
+    "../../../docs/clips/dress25/outfit-1-knight.png",
+    "../../../docs/clips/dress25/outfit-2-wizard.png",
+    "../../../docs/clips/dress25/outfit-3-ranger.png",
+    "../../../docs/clips/dress25/outfit-4-brute.png",
+    "../../../docs/clips/dress25/outfit-5-rogue.png",
+    "../../../docs/clips/dress25/outfit-6-farmer.png",
+    "../../../docs/clips/dress25/outfit-7-cleric.png",
+    "../../../docs/clips/dress25/outfit-8-duelist.png"
+   ],
+   "videos": [
+    "../../../docs/clips/dress25/using-the-dresser.mp4"
+   ],
+   "parts": [
+    {
+     "id": "use",
+     "title": "Using it",
+     "text": "Random a few times, then change one thing at a time. Keep when rolling holds a slot.",
+     "videos": [
+      "../../../docs/clips/dress25/using-the-dresser.mp4"
+     ]
+    },
+    {
+     "id": "looks",
+     "title": "Eight outfits",
+     "text": "Knight, wizard, ranger, brute, rogue, farmer, cleric, duelist, at phone size.",
+     "images": [
+      "../../../docs/clips/dress25/outfit-1-knight.png",
+      "../../../docs/clips/dress25/outfit-2-wizard.png",
+      "../../../docs/clips/dress25/outfit-3-ranger.png",
+      "../../../docs/clips/dress25/outfit-4-brute.png",
+      "../../../docs/clips/dress25/outfit-5-rogue.png",
+      "../../../docs/clips/dress25/outfit-6-farmer.png",
+      "../../../docs/clips/dress25/outfit-7-cleric.png",
+      "../../../docs/clips/dress25/outfit-8-duelist.png"
+     ]
+    },
+    {
+     "id": "off",
+     "title": "What still looks off",
+     "text": "A sword with an off-hand dagger crosses the blades. Beards and robes hide a tome. Big pieces hide hair and face."
+    }
+   ]
+  }
+ ]
+}
