@@ -1,0 +1,576 @@
+[
+ {
+  "out": "docs/clips/r25-folk/work/cmp-skeleton-knight.png",
+  "fn": "side",
+  "spec": {
+   "title": "skeleton-knight: round 24 and round 25 beside the bar",
+   "items": [
+    {
+     "url": "@paladin",
+     "label": "paladin",
+     "liked": true
+    },
+    {
+     "url": "@rattler",
+     "label": "rattler",
+     "liked": true
+    },
+    {
+     "url": "@banditSpear",
+     "label": "banditSpear",
+     "liked": true
+    },
+    {
+     "url": "/art/r24/e24-undead/skeleton-knight.svg",
+     "sizeU": 88,
+     "label": "skeleton-knight (r24)"
+    },
+    {
+     "url": "/art/r25/r25-folk/skeleton-knight.svg",
+     "sizeU": 88,
+     "label": "skeleton-knight"
+    }
+   ]
+  }
+ },
+ {
+  "out": "docs/clips/r25-folk/work/cmp-skeleton-shield.png",
+  "fn": "side",
+  "spec": {
+   "title": "skeleton-shield: round 24 and round 25 beside the bar",
+   "items": [
+    {
+     "url": "@paladin",
+     "label": "paladin",
+     "liked": true
+    },
+    {
+     "url": "@rattler",
+     "label": "rattler",
+     "liked": true
+    },
+    {
+     "url": "@banditSpear",
+     "label": "banditSpear",
+     "liked": true
+    },
+    {
+     "url": "/art/r24/e24-undead/skeleton-shield.svg",
+     "sizeU": 88,
+     "label": "skeleton-shield (r24)"
+    },
+    {
+     "url": "/art/r25/r25-folk/skeleton-shield.svg",
+     "sizeU": 88,
+     "label": "skeleton-shield"
+    }
+   ]
+  }
+ },
+ {
+  "out": "docs/clips/r25-folk/work/cmp-skeleton-mage.png",
+  "fn": "side",
+  "spec": {
+   "title": "skeleton-mage: round 24 and round 25 beside the bar",
+   "items": [
+    {
+     "url": "@paladin",
+     "label": "paladin",
+     "liked": true
+    },
+    {
+     "url": "@rattler",
+     "label": "rattler",
+     "liked": true
+    },
+    {
+     "url": "@banditSpear",
+     "label": "banditSpear",
+     "liked": true
+    },
+    {
+     "url": "/art/r24/e24-undead/skeleton-mage.svg",
+     "sizeU": 88,
+     "label": "skeleton-mage (r24)"
+    },
+    {
+     "url": "/art/r25/r25-folk/skeleton-mage.svg",
+     "sizeU": 88,
+     "label": "skeleton-mage"
+    }
+   ]
+  }
+ },
+ {
+  "out": "docs/clips/r25-folk/work/cmp-skeleton-crossbow.png",
+  "fn": "side",
+  "spec": {
+   "title": "skeleton-crossbow: round 24 and round 25 beside the bar",
+   "items": [
+    {
+     "url": "@paladin",
+     "label": "paladin",
+     "liked": true
+    },
+    {
+     "url": "@rattler",
+     "label": "rattler",
+     "liked": true
+    },
+    {
+     "url": "@banditSpear",
+     "label": "banditSpear",
+     "liked": true
+    },
+    {
+     "url": "/art/r24/e24-undead/skeleton-crossbow.svg",
+     "sizeU": 88,
+     "label": "skeleton-crossbow (r24)"
+    },
+    {
+     "url": "/art/r25/r25-folk/skeleton-crossbow.svg",
+     "sizeU": 88,
+     "label": "skeleton-crossbow"
+    }
+   ]
+  }
+ },
+ {
+  "out": "docs/clips/r25-folk/work/cmp-zombie.png",
+  "fn": "side",
+  "spec": {
+   "title": "zombie: round 24 and round 25 beside the bar",
+   "items": [
+    {
+     "url": "@paladin",
+     "label": "paladin",
+     "liked": true
+    },
+    {
+     "url": "@rattler",
+     "label": "rattler",
+     "liked": true
+    },
+    {
+     "url": "@banditSpear",
+     "label": "banditSpear",
+     "liked": true
+    },
+    {
+     "url": "/art/r24/e24-undead/zombie.svg",
+     "sizeU": 88,
+     "label": "zombie (r24)"
+    },
+    {
+     "url": "/art/r25/r25-folk/zombie.svg",
+     "sizeU": 88,
+     "label": "zombie"
+    },
+    {
+     "url": "/art/r25/r25-folk/zombie-mouth-slack.svg",
+     "sizeU": 88,
+     "label": "mouth: slack"
+    },
+    {
+     "url": "/art/r25/r25-folk/zombie-mouth-gape.svg",
+     "sizeU": 88,
+     "label": "mouth: gape"
+    }
+   ]
+  }
+ },
+ {
+  "out": "docs/clips/r25-folk/work/cmp-zombie-bloated.png",
+  "fn": "side",
+  "spec": {
+   "title": "zombie-bloated: round 24 and round 25 beside the bar",
+   "items": [
+    {
+     "url": "@paladin",
+     "label": "paladin",
+     "liked": true
+    },
+    {
+     "url": "@rattler",
+     "label": "rattler",
+     "liked": true
+    },
+    {
+     "url": "@banditSpear",
+     "label": "banditSpear",
+     "liked": true
+    },
+    {
+     "url": "/art/r24/e24-undead/zombie-bloated.svg",
+     "sizeU": 100,
+     "label": "zombie-bloated (r24)"
+    },
+    {
+     "url": "/art/r25/r25-folk/zombie-bloated.svg",
+     "sizeU": 100,
+     "label": "zombie-bloated"
+    }
+   ]
+  }
+ },
+ {
+  "out": "docs/clips/r25-folk/work/cmp-zombie-crawler.png",
+  "fn": "side",
+  "spec": {
+   "title": "zombie-crawler: round 24 and round 25 beside the bar",
+   "items": [
+    {
+     "url": "@paladin",
+     "label": "paladin",
+     "liked": true
+    },
+    {
+     "url": "@rattler",
+     "label": "rattler",
+     "liked": true
+    },
+    {
+     "url": "@banditSpear",
+     "label": "banditSpear",
+     "liked": true
+    },
+    {
+     "url": "/art/r24/e24-undead/zombie-crawler.svg",
+     "sizeU": 88,
+     "label": "zombie-crawler (r24)"
+    },
+    {
+     "url": "/art/r25/r25-folk/zombie-crawler.svg",
+     "sizeU": 88,
+     "label": "zombie-crawler"
+    }
+   ]
+  }
+ },
+ {
+  "out": "docs/clips/r25-folk/work/cmp-ghoul.png",
+  "fn": "side",
+  "spec": {
+   "title": "ghoul: round 24 and round 25 beside the bar",
+   "items": [
+    {
+     "url": "@paladin",
+     "label": "paladin",
+     "liked": true
+    },
+    {
+     "url": "@rattler",
+     "label": "rattler",
+     "liked": true
+    },
+    {
+     "url": "@banditSpear",
+     "label": "banditSpear",
+     "liked": true
+    },
+    {
+     "url": "/art/r24/e24-undead/ghoul.svg",
+     "sizeU": 88,
+     "label": "ghoul (r24)"
+    },
+    {
+     "url": "/art/r25/r25-folk/ghoul.svg",
+     "sizeU": 88,
+     "label": "ghoul"
+    },
+    {
+     "url": "/art/r25/r25-folk/ghoul-forearm.svg",
+     "sizeU": 88,
+     "label": "ghoul-forearm"
+    }
+   ]
+  }
+ },
+ {
+  "out": "docs/clips/r25-folk/work/cmp-mummy.png",
+  "fn": "side",
+  "spec": {
+   "title": "mummy: round 24 and round 25 beside the bar",
+   "items": [
+    {
+     "url": "@paladin",
+     "label": "paladin",
+     "liked": true
+    },
+    {
+     "url": "@rattler",
+     "label": "rattler",
+     "liked": true
+    },
+    {
+     "url": "@banditSpear",
+     "label": "banditSpear",
+     "liked": true
+    },
+    {
+     "url": "@mummy",
+     "label": "game mummy (the base)",
+     "liked": true
+    },
+    {
+     "url": "/art/r24/e24-undead/mummy.svg",
+     "sizeU": 88,
+     "label": "mummy (r24)"
+    },
+    {
+     "url": "/art/r25/r25-folk/mummy.svg",
+     "sizeU": 88,
+     "label": "mummy"
+    }
+   ]
+  }
+ },
+ {
+  "out": "docs/clips/r25-folk/work/cmp-wraith.png",
+  "fn": "side",
+  "spec": {
+   "title": "wraith: round 24 and round 25 beside the bar",
+   "items": [
+    {
+     "url": "@paladin",
+     "label": "paladin",
+     "liked": true
+    },
+    {
+     "url": "@rattler",
+     "label": "rattler",
+     "liked": true
+    },
+    {
+     "url": "@banditSpear",
+     "label": "banditSpear",
+     "liked": true
+    },
+    {
+     "url": "/art/r24/e24-undead/wraith.svg",
+     "sizeU": 88,
+     "label": "wraith (r24)"
+    },
+    {
+     "url": "/art/r25/r25-folk/wraith.svg",
+     "sizeU": 88,
+     "label": "wraith"
+    }
+   ]
+  }
+ },
+ {
+  "out": "docs/clips/r25-folk/work/cmp-banshee.png",
+  "fn": "side",
+  "spec": {
+   "title": "banshee: round 24 and round 25 beside the bar",
+   "items": [
+    {
+     "url": "@paladin",
+     "label": "paladin",
+     "liked": true
+    },
+    {
+     "url": "@rattler",
+     "label": "rattler",
+     "liked": true
+    },
+    {
+     "url": "@banditSpear",
+     "label": "banditSpear",
+     "liked": true
+    },
+    {
+     "url": "/art/r24/e24-undead/banshee.svg",
+     "sizeU": 88,
+     "label": "banshee (r24)"
+    },
+    {
+     "url": "/art/r25/r25-folk/banshee.svg",
+     "sizeU": 88,
+     "label": "banshee"
+    }
+   ]
+  }
+ },
+ {
+  "out": "docs/clips/r25-folk/work/cmp-lich.png",
+  "fn": "side",
+  "spec": {
+   "title": "lich: round 24 and round 25 beside the bar",
+   "items": [
+    {
+     "url": "@paladin",
+     "label": "paladin",
+     "liked": true
+    },
+    {
+     "url": "@rattler",
+     "label": "rattler",
+     "liked": true
+    },
+    {
+     "url": "@banditSpear",
+     "label": "banditSpear",
+     "liked": true
+    },
+    {
+     "url": "/art/r24/e24-undead/lich.svg",
+     "sizeU": 96,
+     "label": "lich (r24)"
+    },
+    {
+     "url": "/art/r25/r25-folk/lich.svg",
+     "sizeU": 96,
+     "label": "lich"
+    }
+   ]
+  }
+ },
+ {
+  "out": "docs/clips/r25-folk/work/cmp-death-knight.png",
+  "fn": "side",
+  "spec": {
+   "title": "death-knight: round 24 and round 25 beside the bar",
+   "items": [
+    {
+     "url": "@paladin",
+     "label": "paladin",
+     "liked": true
+    },
+    {
+     "url": "@rattler",
+     "label": "rattler",
+     "liked": true
+    },
+    {
+     "url": "@banditSpear",
+     "label": "banditSpear",
+     "liked": true
+    },
+    {
+     "url": "/art/r24/e24-undead/death-knight.svg",
+     "sizeU": 100,
+     "label": "death-knight (r24)"
+    },
+    {
+     "url": "/art/r25/r25-folk/death-knight.svg",
+     "sizeU": 100,
+     "label": "death-knight"
+    }
+   ]
+  }
+ },
+ {
+  "out": "docs/clips/r25-folk/work/cmp-lizardfolk.png",
+  "fn": "side",
+  "spec": {
+   "title": "lizardfolk: round 24 and round 25 beside the bar",
+   "items": [
+    {
+     "url": "@paladin",
+     "label": "paladin",
+     "liked": true
+    },
+    {
+     "url": "@banditSpear",
+     "label": "banditSpear",
+     "liked": true
+    },
+    {
+     "url": "@bandit",
+     "label": "bandit",
+     "liked": true
+    },
+    {
+     "url": "@lizardman",
+     "label": "game lizardman (the base)",
+     "liked": true
+    },
+    {
+     "url": "/art/r24/e24-folk/lizardfolk.svg",
+     "sizeU": 92,
+     "label": "lizardfolk (r24)"
+    },
+    {
+     "url": "/art/r25/r25-folk/lizardfolk.svg",
+     "sizeU": 92,
+     "label": "lizardfolk"
+    }
+   ]
+  }
+ },
+ {
+  "out": "docs/clips/r25-folk/work/cmp-kobold.png",
+  "fn": "side",
+  "spec": {
+   "title": "kobold: round 24 and round 25 beside the bar",
+   "items": [
+    {
+     "url": "@paladin",
+     "label": "paladin",
+     "liked": true
+    },
+    {
+     "url": "@banditSpear",
+     "label": "banditSpear",
+     "liked": true
+    },
+    {
+     "url": "@bandit",
+     "label": "bandit",
+     "liked": true
+    },
+    {
+     "url": "/art/r24/e24-folk/kobold.svg",
+     "sizeU": 62,
+     "label": "kobold (r24)"
+    },
+    {
+     "url": "/art/r25/r25-folk/kobold.svg",
+     "sizeU": 62,
+     "label": "kobold"
+    }
+   ]
+  }
+ },
+ {
+  "out": "docs/clips/r25-folk/work/cmp-goblin-pothelm.png",
+  "fn": "side",
+  "spec": {
+   "title": "goblin-pothelm: round 24 and round 25 beside the bar",
+   "items": [
+    {
+     "url": "@paladin",
+     "label": "paladin",
+     "liked": true
+    },
+    {
+     "url": "@banditSpear",
+     "label": "banditSpear",
+     "liked": true
+    },
+    {
+     "url": "@bandit",
+     "label": "bandit",
+     "liked": true
+    },
+    {
+     "url": "@goblin",
+     "label": "game goblin (the base)",
+     "liked": true
+    },
+    {
+     "url": "/art/r24/e24-folk/goblin-pothelm.svg",
+     "sizeU": 66,
+     "label": "goblin-pothelm (r24)"
+    },
+    {
+     "url": "/art/r25/r25-folk/goblin-pothelm.svg",
+     "sizeU": 66,
+     "label": "goblin-pothelm"
+    }
+   ]
+  }
+ }
+]

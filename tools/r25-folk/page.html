@@ -75,5 +75,23 @@ window.arena = async (spec) => {
   for (let i = 0; i < 14; i++) { layout(canvas, w, 20, 10); drawWorld(ctx, w); await sleep(150); }
   return { scale: view.scale, dpr: view.dpr, rot: view.rot };
 };
+// (round 25, lane r25-folk) window.filmFrame(spec, t) -> PNG data URL: the pieces side by side at one scale, their
+// moving parts posed by the game's own pose (#back swung by spec.back radians, the arms by spec.arms), t in 0..1 of a loop.
+window.filmFrame = async (spec, t) => {
+  const items = spec.items.map(res), big = spec.big || 2.2, pad = 20;
+  const cells = items.map((it) => Math.ceil(PXU * big * it.sizeU * 1.2));
+  const W = pad * 2 + cells.reduce((a, b) => a + b + 10, 0), H = Math.max(...cells) + 60;
+  const c = cv(W - (W % 2), H - (H % 2)), g = c.getContext('2d'); g.fillStyle = BG; g.fillRect(0, 0, c.width, c.height);
+  g.fillStyle = INK; g.font = '700 20px Segoe UI, system-ui, sans-serif'; g.fillText(spec.title || '', pad, 28);
+  let x = pad;
+  const s = Math.sin(t * Math.PI * 2), s2 = Math.sin(t * Math.PI * 2 + 1.2);
+  for (let i = 0; i < items.length; i++) {
+    const it = items[i], bk = PXU * big * it.sizeU / 220, set = await ready(it.url, 220 * bk, it.sizeU);
+    const pose = { back: { r: (spec.back || 0.35) * s }, 'arm-r': { r: (spec.arms || 0.12) * s2 }, 'arm-l': { r: -(spec.arms || 0.12) * s2 } };
+    g.save(); g.translate(x + cells[i] / 2, 40 + cells[i] / 2); g.transform(bk, 0, 0, bk, -100 * bk, -100 * bk); paintRig(g, set, pose, 'normal'); g.restore();
+    x += cells[i] + 10;
+  }
+  return c.toDataURL('image/png');
+};
 window.pageReady = true;
 </script></body></html>

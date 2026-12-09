@@ -279,8 +279,8 @@ def death_knight():
             "#arm-r (greatsword), #body, #arm-l (gauntlet).")
     DK, DK_L = "#64606F", "#8A8698"
     S.group("arm-r", (160, 110), "greatsword")
-    T = frame(166, 142, -10)
-    FK.blade(S, T, 74, w=25, steel=BLADE_L, grip="#3A3440", pommel=DK)
+    T = frame(166, 130, -10)
+    FK.blade(S, T, 70, w=25, steel=BLADE_L, grip="#3A3440", pommel=DK)
     S.shape(rr(0, 6, 38, 9, 4), DK, T=T, shadow=2)
     gauntlet(S, T, DK, DK_L)
     S.group("body")
@@ -659,12 +659,12 @@ def possessed_armour():
             "ridge split light and dark, a rivetted brow band) with a dark visor slit, nothing in it, round steel pauldrons, "
             "steel gauntlets, a halberd in the right gauntlet. Parts: #arm-r (halberd), #body, #arm-l (gauntlet).")
     S.group("arm-r", (160, 110), "halberd")
-    T = frame(160, 128, -4)
-    S.shape(rr(0, 10, 8, 120, 3), "#7A5434", T=T, shadow=0)
+    T = frame(160, 112, -4)
+    S.shape(rr(0, 6, 8, 116, 3), "#7A5434", T=T, shadow=0)
     head = unary_union([g_smooth([(2, 54), (24, 50), (28, 64), (24, 80), (2, 76)], 8), g_poly([(-4, 52), (-14, 58), (-4, 64)]).buffer(1.5, 8),
                         g_poly([(-3, 76), (3, 76), (0, 96)]).buffer(1.5, 8)])
     S.shape(fused(head, r=1), BLADE_L, T=T, shadow=2, decor='<path d="M 2 40 H 40 V 100 H 2 Z" fill="#8E96A4" opacity="0.55"/>')
-    gauntlet(S, T, HSTEEL, RIVET)
+    gauntlet(S, frame(160, 140, -4), HSTEEL, RIVET)
     S.group("body")
     S.shape(SHOULDERS, "#6E7482", shadow=0)
     for x in (40, 160):

@@ -37,7 +37,7 @@ def lizardfolk():
     S.shape(to_d(g_cap([(100, 92), (100, 50), (100, 8)], 30, 9)), SC, shadow=0,
             decor="".join(f'<path d="M 80 {y} Q 100 {y - 5} 120 {y} L 120 {y + 6} Q 100 {y + 1} 80 {y + 6} Z" fill="{SC_D}" opacity="0.55"/>' for y in (22, 40, 58)))
     S.group("arm-r", PR, "the war club")
-    T = frame(158, 148, -14)
+    T = frame(158, 136, -14)
     S.shape(rr(0, 2, 8, 30, 3), "#6A4428", T=T, shadow=0)
     club = g_smooth([(-9, 12), (9, 12), (13, 40), (14, 64), (0, 72), (-14, 64), (-13, 40)], 10)
     S.shape(to_d(club), "#A87444", T=T, shadow=2, decor='<path d="M 0 0 V 80 H 20 V 0 Z" fill="#7A5030" opacity="0.5"/>')

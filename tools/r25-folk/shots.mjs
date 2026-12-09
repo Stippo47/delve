@@ -23,6 +23,13 @@ try {
   await open();
   for (const b of list) {
     const out = path.resolve(ROOT, b.out); fs.mkdirSync(path.dirname(out), { recursive: true });
+    if (b.fn === 'film') { // (round 25, lane r25-folk) a looping film of moving parts: frames through window.filmFrame, then ffmpeg
+      const n = b.frames || 48, dir = fs.mkdtempSync(path.join(path.dirname(out), '.frames-'));
+      for (let i = 0; i < n; i++) { const url = await page.evaluate(([s, t]) => window.filmFrame(s, t), [b.spec, i / n]); fs.writeFileSync(path.join(dir, `f${String(i).padStart(4, '0')}.png`), Buffer.from(url.split(',')[1], 'base64')); }
+      const { execFileSync } = await import('node:child_process');
+      execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-stream_loop', '2', '-framerate', '24', '-i', path.join(dir, 'f%04d.png'), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', out]);
+      fs.rmSync(dir, { recursive: true, force: true }); console.log('wrote', b.out); continue;
+    }
     if (b.fn === 'arena') { await open(); const r = await page.evaluate((s) => window.arena(s), b.spec); await page.screenshot({ path: out }); await open(); console.log('wrote', b.out, JSON.stringify(r)); continue; }
     const url = await page.evaluate(([fn, s]) => window[fn](s), [b.fn, b.spec]);
     fs.writeFileSync(out, Buffer.from(url.split(',')[1], 'base64'));

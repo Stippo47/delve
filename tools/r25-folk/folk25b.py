@@ -77,7 +77,7 @@ def cult_hierophant():
     S.add_def(GOLDG)
     RED, GOLD, BONEC = "#8E2430", "#D9A441", "#EDE4D0"
     S.group("arm-r", PR, "the sun staff")
-    T = frame(156, 80, -2)
+    T = frame(156, 62, -2)
     S.shape(rr(0, 50, 8, 110, 4), "#4A2E1E", T=T, shadow=0)
     sun = unary_union([g_circ(0, 116, 15)] + [g_cap([(0, 116), (24 * math.cos(math.radians(a)), 116 + 24 * math.sin(math.radians(a)))], 9, 6)
                                                for a in range(-90, 270, 60)])
@@ -198,9 +198,9 @@ def deserter_knight():
             + f'<path d="{to_d(g_smooth([(112, 56), (128, 54), (140, 70), (138, 86), (124, 84), (116, 70)], 8))}" fill="#9A6440" opacity="0.6"/>')
     S.shape("M 54 96 C 72 86 128 86 146 96 L 146 104 C 128 94 72 94 54 104 Z", "#6E727A", shadow=2)
     S.group("arm-l", PL, "the longsword, both gauntlets")
-    T = frame(100, 146, 0)
+    T = frame(100, 134, 0)
     S.shape(rr(0, 0, 8, 30, 3), "#3A2A24", T=T, shadow=0)
-    L = 64
+    L = 50
     bl = blob([(-8, 20), (-7, 20 + L * 0.6), (-4, 20 + L * 0.9), (0, 20 + L + 6), (4, 20 + L * 0.9), (7, 20 + L * 0.6), (8, 20)], 0.5)
     S.shape(bl, BLADE_L, T=T, shadow=2, decor=f'<path d="M 0 16 L 0 {20 + L + 8} L 20 {20 + L + 8} L 20 16 Z" fill="#8E96A4"/>'
             + '<path d="M 9 44 L 3 48 L 9 52 Z M -9 64 L -3 67 L -9 70 Z" fill="#5A6070"/>')
@@ -254,13 +254,13 @@ def goblin_pothelm():
     sk = skin(S, "goblin")
     G = "#9AB644"
     S.group("arm-r", PR, "the spear, both fists")
-    T = frame(132, 60, -4)
+    T = frame(132, 30, -4)
     S.shape(rr(0, 70, 7, 160, 3.5), "#9A6A3E", T=T, shadow=0)
     S.shape(rr(0, 122, 10, 8, 2), "#6A4A2A", T=T, shadow=0)
     S.shape(blob([(0, 126), (8, 136), (6, 150), (0, 164), (-6, 150), (-8, 136)], 0.7), BLADE_L, T=T, shadow=0,
             decor='<path d="M 0 120 V 170 H 12 V 120 Z" fill="#8E96A4"/>')
-    hand(S, sk, 0, 52, T=T, w=18, h=22)
-    hand(S, sk, 0, 92, T=T, w=18, h=22)
+    hand(S, sk, 0, 80, T=T, w=18, h=22)
+    hand(S, sk, 0, 116, T=T, w=18, h=22)
     S.group("body")
     S.shape(SHOULDERS, "#6E6A50", shadow=0)
     for s_ in (-1, 1):
@@ -342,11 +342,12 @@ def kobold():
     S.group("body")
     S.shape(SHOULDERS, "#6E5A44", shadow=0, decor='<path d="M 40 84 L 50 80 L 160 134 L 150 140 Z" fill="#4A3828"/>')
     for s_ in (-1, 1):
-        S.shape(to_d(g_cap([(100 + s_ * 28, 70), (100 + s_ * 42, 54), (100 + s_ * 52, 44)], 13, 6)), HORN, shadow=0)
-    head = unary_union([g_ell(100, 88, 44, 40), g_smooth([(70, 100), (130, 100), (122, 140), (112, 162), (100, 166), (88, 162), (78, 140)], 8)])
+        S.shape(to_d(g_cap([(100 + s_ * 24, 66), (100 + s_ * 30, 50), (100 + s_ * 32, 40)], 11, 5)), HORN, shadow=0)
+    head = unary_union([g_ell(100, 84, 38, 34), g_smooth([(72, 96), (128, 96), (118, 130), (110, 160), (104, 174), (96, 174), (90, 160), (82, 130)], 8)])
     S.shape(fused(head, r=6), SC, shadow=5,
             decor=f'<path d="M 93 50 C 97 46 103 46 107 50 L 105 100 C 103 104 97 104 95 100 Z" fill="{SC_D}" opacity="0.6"/>'
-            + f'<path d="{ell(93, 156, 2.6, 3.4)} {ell(107, 156, 2.6, 3.4)}" fill="#3A1A10"/>')
+            + f'<path d="{ell(95, 166, 2.4, 3.2)} {ell(105, 166, 2.4, 3.2)}" fill="#3A1A10"/>'
+            + "".join(f'<path d="{ell(x, y, 4.5, 3.5)}" fill="{SC_D}" opacity="0.45"/>' for x, y in ((80, 76), (120, 76), (84, 100), (116, 100))))
     S.group("arm-l", PL, "the free claw")
     S.shape(rr(52, 146, 22, 24, 8), SC, shadow=3, side=False)
     return save("kobold", S)
@@ -399,11 +400,11 @@ def jackal_guard():
     SC = "#2E2A34"
     S.add_def(GOLDG)
     S.group("arm-r", PR, "the spear")
-    T = frame(150, 60, -3)
+    T = frame(150, 36, -3)
     S.shape(rr(0, 72, 7, 156, 3.5), "#7A5030", T=T, shadow=0)
     S.shape(blob([(0, 130), (10, 144), (8, 160), (0, 174), (-8, 160), (-10, 144)], 0.7), fill="url(#gGold)", T=T, shadow=0, side=False,
             decor='<path d="M 0 126 V 178 H 12 V 126 Z" fill="#A8741E" opacity="0.5"/>')
-    S.shape(rr(0, 84, 21, 25, 8), "#3E3A44", T=T, shadow=3, side=False)
+    S.shape(rr(0, 106, 21, 25, 8), "#3E3A44", T=T, shadow=3, side=False)
     S.group("body")
     col = "M 30 106 C 30 86 60 78 100 78 C 140 78 170 86 170 106 C 170 126 140 136 100 136 C 60 136 30 126 30 106 Z"
     S.shape(col, "#2E8A8A", shadow=0, decor='<path d="M 30 112 C 60 128 140 128 170 112 L 170 122 C 140 138 60 138 30 122 Z" fill="#D9A441"/>'

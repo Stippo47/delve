@@ -11,34 +11,34 @@
   }
  },
  {
-  "out": "docs/clips/r25-folk/sea-raider.png",
+  "out": "docs/clips/r25-folk/deserter-knight.png",
   "fn": "big",
   "spec": {
-   "url": "/art/r25/r25-folk/sea-raider.svg",
+   "url": "/art/r25/r25-folk/deserter-knight.svg",
    "sizeU": 92,
-   "title": "sea-raider",
+   "title": "deserter-knight",
    "sub": "round 25, lane r25-folk",
    "px": 1000
   }
  },
  {
-  "out": "docs/clips/r25-folk/dwarf-delver.png",
+  "out": "docs/clips/r25-folk/lizardfolk.png",
   "fn": "big",
   "spec": {
-   "url": "/art/r25/r25-folk/dwarf-delver.svg",
-   "sizeU": 88,
-   "title": "dwarf-delver",
+   "url": "/art/r25/r25-folk/lizardfolk.svg",
+   "sizeU": 92,
+   "title": "lizardfolk",
    "sub": "round 25, lane r25-folk",
    "px": 1000
   }
  },
  {
-  "out": "docs/clips/r25-folk/kobold.png",
+  "out": "docs/clips/r25-folk/death-knight.png",
   "fn": "big",
   "spec": {
-   "url": "/art/r25/r25-folk/kobold.svg",
-   "sizeU": 62,
-   "title": "kobold",
+   "url": "/art/r25/r25-folk/death-knight.svg",
+   "sizeU": 100,
+   "title": "death-knight",
    "sub": "round 25, lane r25-folk",
    "px": 1000
   }
