@@ -1915,3 +1915,20 @@ The designer: "Look into automated video posting. Handled by you". Research and 
 in Riffle deck r25-posting. Lead's pick: YouTube Shorts first (no review since 2 Nov 2026, 100 uploads/day), Instagram
 Reels second, TikTok drafts until its audit; nightly film + Riffle approval swipe before anything goes public. Nothing
 built until the designer answers and makes the accounts.
+
+## Round 25 (2026-12-08): the art redone with care
+The designer: "I made a lot of comments on the art you did last pass. Wasn't entirely impressed. Some passed but barely.
+I'm not going to finish reviewing the rest. Instead I want you to go back through everything and do it right. You can
+have sub agents. ... So take your time and put care into them. No rushing. Compare to already approved work. ... If you
+can think of anything else you can work on related to this project, go for it. ... I feel like a max of 10 opus agents is good."
+Their comments on the round 24 decks, word for word: docs/riffle-log/2026-12-08-r24-art-answers.txt.
+Lessons drawn (all lanes, ~/Dev/delve-wt/COMMON-r25-art.md): pictures through the game's own outline (no SVG morphology
+filter); no line highlights or crescent shading, matte stays matte; paint lies flat; pieces line up and merge; held items
+held like the heroes hold them, at the right size; effects (sparkles, school touches, glows, eye glows) are not baked:
+an animated effect system (js/fx-touch.js) attaches to an `fxAnchor` every gear generator exports; readable not fussy
+detail; creatures hands with no arms; animating parts separate (tails, tongue, modular pillars); start from the game's
+existing art where it has one; props on the tile grid.
+Lanes (10 Opus): r25-casters (+ effect system), r25-blades (swords, daggers), r25-heavy (axes, blunt, polearms),
+r25-ranged, r25-guard (shields, charms), r25-wear (hats, cloaks, body, hair), r25-beasts, r25-folk (humanoids, undead),
+r25-arcane, r25-rooms (floors, walls, props). Unreviewed round 24 art decks archived (replaced by round 25's).
+Also from the answers: video wide bars "Ability to name the team instead of just saying who it is."

@@ -1,0 +1,370 @@
+
+delve / art / r23-calm23: "Art: effect outlines and layering"
+  fxo-report (Outlines and layering): FINE, on your handled conclusion on the card. Its parts: 4 not marked, 1 good
+      part rats (Rat crowd: little change): GOOD
+
+delve / art / r24-a24-casters: "Casting gear (round 24)"
+  fam-wand (Wands): IDK
+      item form-wand-amber (Amber wand): "Decent. Any sparkle like that should be a particle effect ontop of sprite. "
+  fam-rod (Rods): IDK
+      item form-rod-cluster (Cluster rod): "Decent "
+  fam-sceptre (Sceptres): IDK
+  fam-staff (Staffs): IDK
+      item form-staff-curl (Curled staff): "Almost good. "
+      item form-staff-spine (Spine staff): "Decent. Slight improvements to fix "
+      item form-staff-totem (Totem staff): "Almost good"
+  fam-orb (Orbs): IDK
+  fam-tome (Tomes): IDK
+      item form-tome-book (Plain book): "Bookmark bad. Also maybe spine. "
+      item form-tome-open (Open book): "Needs work. From afar it looks good"
+  fam-fetish (Fetishes): IDK
+      item form-fetish-doll (Hex poppet): "Too small. Too much detail "
+      item form-fetish-idol (Little idol): "Decent "
+  fam-censer (Censers): REDO, none of them
+  fam-symbol (Holy symbols): IDK
+      item form-symbol-sun (Sun disc): "Too small. Many of the held items aren’t being held in the right spot "
+  fam-flask (Flasks): IDK
+      item form-flask-cone (Cone flask): "Decent "
+  ax-wandmat (Amber wand: materials): IDK
+      item wandmat-twig (Amber wand, twig): "All of the handles are decent, how they merge with the amber ain’t great. The amber is too simple. Not even lumpy "
+  ax-wandgrade (Amber wand: grades): IDK
+      item wandgrade-g0 (Crude amber wand): "Off enter "
+      item wandgrade-g3 (Fine amber wand): "The problem with this one is that the metal arms are all seperate looks bad. 
+
+Also doesnt look the best on a warped stick "
+      item wandgrade-g4 (Legendary amber wand): "What’s even going on "
+  ax-staffgrade (Crystal staff: grades): IDK
+      item staffgrade-g0 (Crude crystal staff): "Off center"
+      item staffgrade-g2 (Good crystal staff): "That collar should be over the crystal. "
+      item staffgrade-g3 (Fine crystal staff): "Could be good if done right "
+  ax-crookgrade (Crook: grades): REDO, none of them
+  ax-orbgrade (Orb sceptre: grades): IDK
+      item orbgrade-g2 (Good orb sceptre): "If the top of the eye was indented a bit like a gibbous it could look like it is indented instead of just floating ontop of the collar. "
+      item orbgrade-g3 (Fine orb sceptre): "Could be good. The middle arm should be shorter for 1 so it doesn’t block the eye. 
+
+Same problem of merged arms"
+  ax-cond (Condition): IDK
+      item cond-worn (Worn crystal staff): "Decent"
+      item cond-cracked (Cracked crystal staff): "Decent"
+      item cond-mended (Mended crystal staff): "Too detailed"
+  ax-wandcond (Amber wand: condition): REDO, none of them
+  ax-decor (Decoration): REDO, none of them
+  ax-school (Schools on a staff): REDO, none of them
+  ax-wandschool (Schools on the amber wand): REDO, none of them
+  ax-mix (Mixes): IDK
+      "If they were done well they would have been great"
+  report (Casting gear pool): PROBLEM
+  DECK: done (22 of 22 answered)
+  Their phone tidied this deck away into Archived, three days after Deck's done.
+
+delve / art / r24-a24-charms: "Charms and trinkets"
+  about (Charms and trinkets): GOOD
+  pendants (Pendants): IDK
+      item items-pendant (Pendant): "Seem to be too far way from head. Also seems a bit weird how it’s cheated up. "
+      item items-shard (Crystal shard): "Weird shine on crystal "
+  holy (Holy symbols): IDK
+      "Mainly hard to see and all the previously mentioned problems"
+      item items-crescent (Crescent moon): "Hard to see"
+  lucky (Lucky charms): GO, picked: Rabbit's foot, Lucky dice, Key
+      item items-key (Key): "Better key hoop "
+  strings (Strings round the neck): IDK
+      "Too far from body. Some too detailed or blobby"
+      item items-teeth (Tooth necklace): "Definitely too far out "
+      item items-claws (Claw necklace): "Just don’t like"
+      item items-coins (Coin string): "Detail might also be getting too fine "
+      item items-rosary (Rosary): "Don’t like execution "
+  spirit (Spirit and dark charms): IDK
+      item items-feathers (Feather fetish): "Remove top bead the. Maybe good. Or make beed flat witg no detail on it, doesn’t cast a shadow on the feathers "
+      item items-skull (Skull charm): "No red eye"
+  honours (Honours): REDO, none of them
+  ears (Ears and nose): REDO, none of them
+      "Quality was just not the best for all of them"
+  hands (Wrists and fingers): IDK
+      item items-bangles (Bangles): "No layered shadow…"
+      item items-armcuff (Wide cuff): "Too far up the hands. "
+      item items-beadwrist (Bead bracelet): "Beads slightly closer together/ little overlap. Also maybe a bit bigger"
+  hip (At the hip): REDO, none of them
+  grades (Grades): IDK
+      item grades-pendant-1 (Pendant: plain): "Decent"
+      item grades-sun-1 (Sun disc: plain): "Decent "
+      item grades-teeth-0 (Tooth necklace: crude): "Meh. Mostly because of position and maybe necklace shape "
+      item grades-teeth-1 (Tooth necklace: plain): "Same "
+      item grades-teeth-3 (Tooth necklace: ornate): "Same. Good upgrade chain "
+      item grades-teeth-4 (Tooth necklace: legendary): "I don’t like the small beads. Should just be a golden line like other necklaces "
+      item grades-hoops-0 (Hoop earrings: crude): "Decent "
+      item grades-hoops-1 (Hoop earrings: plain): "Decent "
+  mats (Materials and gems): not swiped yet. On its items:
+      item gems-ruby (Pendant: ruby): "Decent "
+  Still owed: mats, wear, touch, kits
+
+delve / art / r24-a24-ranged: "Ranged weapons and ammo"
+  about (Ranged: 91 pieces): GOOD
+  bows (Bows): REDO, picked: Crude bow, Self bow (masterwork)
+      item self-plain (Self bow (plain)): "Too flat. Maybe too a bit too thick "
+      item self-good (Self bow (good)): "Doesnt align "
+      item self-master (Self bow (masterwork)): "Misalignments"
+  crossbows (Crossbows): IDK
+      item hand-plain (Hand crossbow): "Overall some shapes feel off. Slight misalignments"
+      item hand-fine (Hand crossbow (fine)): "Render above hand? "
+      item hand-master (Hand crossbow (masterwork)): "Tiny bolt "
+      item light-good (Light crossbow (good)): "Why string bending inwards "
+      item light-fine (Light crossbow (fine)): "Bolt is tiny amongst other problems "
+      item heavy-fine (Heavy crossbow (fine)): "Word details "
+      item arbalest-fine (Arbalest): "Confusing "
+      item repeater-plain (Repeating crossbow): "Slightly confusing"
+  slings (Rocks and slings): REDO, none of them
+  thrown (Thrown and blown): REDO, picked: Throwing stars, Throwing stars (good), Bolas, Bolas (good)
+      item stars-plain (Throwing stars): "Why outline pixelated. A bit small "
+      item stars-good (Throwing stars (good)): "Don’t like how they are held like that. Spread out. Maybe a bit small "
+  arrows (Arrows): REDO, picked: Field point, Bodkin, Barbed arrow, Swallowtail, Bird blunt, Whistler, Long flight
+      item field (Field point): "Weird outline. Small fletch "
+      item broadhead (Broadhead): "Why are the outlines so weird for this pass of art. Fletching also is pretty small "
+      item fletch-long (Long flight): "Overall all of these arrows seem small and don’t think they used the base of the arrows in the game. Also arrows/ammo should be seperate/ rendered with own outline on weapon "
+  bolts (Bolts): REDO, none of them
+      item quarrel (Quarrel): "Should be Bolts no tail. Slightly shorter. "
+  shot (Stones and shot): REDO, none of them
+      "Could just be that they are too small, and don’t have their own outline but I do not like them."
+  materials (Materials): REDO, none of them
+  condition (Condition): REDO, none of them
+  deco (Decoration): REDO, picked: Beads
+      item feathers (Feathers): "Weird placement and rotation "
+  school (School touches): REDO, none of them
+      item wind (Wind touch): "Maybe if animated. Most of these effects should be animated. Simply adding particles onto them isnt enough "
+  mixes (Mixes): REDO, none of them
+      item m3 (A cultist's horn bow): "Because overall the bows were done bad I don’t like this. If all the pieces were good this could have potentially been cool"
+  DECK: done (13 of 13 answered)
+  Their phone tidied this deck away into Archived, three days after Deck's done.
+
+delve / art / r24-a24-shields: "Round 24: shields"
+  report (Shields: the pool): GOOD
+  improvised (Found shields): GO, picked: Plank shield, Barrel lid, Cellar door
+      item potlid-0 (Pot lid): "Lid handle off. Overall shading meh. "
+      item plank-0 (Plank shield): "Brace only on top. "
+      item barrel-0 (Barrel lid): "Weird brown blobs at bottom sides. "
+      item door-0 (Cellar door): "Metal looks like it’s floating a bit with the shadow"
+  round (Round shields): IDK
+      item buckler-0 (Buckler, crude): "Middle weird. "
+      item buckler-2 (Buckler, fine): "I don’t understand the crescent shading in these. Highlights feel off."
+      item buckler-3 (Buckler, grand): "Cool shape once again shading off"
+      item round-0 (Round shield, crude): "Stitches? "
+      item round-1 (Round shield, plain): "Almost good. Crescent shading looks off and the small highlight of metal rim on top left should go."
+      item round-2 (Round shield, fine): "Meh"
+      item round-3 (Round shield, grand): "The part in the middle feels a bit odd. Idk why specifically. This goes for all of them. "
+      item targe-2 (Targe, fine): "Overall whole line doesnt look like a targe "
+      item targe-3 (Targe, grand): "Close to being good"
+      item aspis-0 (Great round, plain): "Tim too big and plain"
+      item aspis-1 (Great round, fine): "Could be more interesting "
+      item aspis-2 (Great round, grand): "Small issues good shape"
+  pointed (Heater and kite): GO, picked: Heater, crude, Heater, plain, Heater, fine, Heater, grand, Kite, crude, Kite, plain, Kite, fine
+      "What are those small weird bits of shading on the shields."
+      pictures: answers/img/mx5wysdv-15-xpr7ey.jpg (their drawing over Kite, crude (img/r24-a24-shields-kite-0.jpg))
+      item heater-1 (Heater, plain): "Don’t know if I like the rim highlight on the blue "
+      item heater-3 (Heater, grand): "Gold triangles should be apart of the rim not separate pieces . 
+Crown is a bit odd"
+      item kite-1 (Kite, plain): "Bump could maybe be a bit higher up  "
+      item kite-2 (Kite, fine): "Bolts on perimeter should be symmetrical. "
+      item kite-3 (Kite, grand): "A few things off"
+  tall (Tall shields): IDK
+      "Overall meh. Between highlight. Added accessories not lining up properly. Colour and shading, alignment. 
+Not necessarily bad either. Just needs work overall"
+      item tower-1 (Tower shield, plain): "Rim kinda big. Like others idk if I like the highlight on the top left perimeter."
+      item tower-3 (Tower shield, grand): "I see the vision but not executed great "
+  light (Odd shapes): IDK
+      item spiked-1 (Spiked shield, fine): "Decent. Weird grey detail on sheild, maybe needs more small spikes in between big ones. All previous problems "
+  guard (Hand guards): IDK
+      item guard-0 (Hand guard, wraps): "Mummy "
+      item guard-1 (Hand guard, bracer): "Arm render below body. Top shading of bracer doesn’t go all the way "
+      item guard-2 (Hand guard, gauntlet): "Highlights are off"
+  material (What it is made of): IDK
+  condition (Wear and damage): REDO, picked: As new, As new
+      item cond-heater-cracked (Cracked): "Remove the lighter crack and the smaller offshoot crack"
+      item cond-heater-arrows (Arrows in it): "Should not have in general "
+  emblem (Emblems): IDK
+      item emb-crescent (Crescent): "Also sideways crescent "
+      item emb-tree (Tree): "Meh"
+      item emb-flame (Flame): "Meh "
+      item emb-eye (Eye): "Overall I feel almost the shading makes them seem like they’re floating/tall extrusions. Less like paint "
+  school (Magic touches): REDO, none of them
+  DECK: done (11 of 11 answered)
+  Their phone tidied this deck away into Archived, three days after Deck's done.
+
+delve / art / r24-e24-arcane: "Round 24: magical and made foes"
+  report (Magical and made foes): GOOD
+  elementals (Elementals): GO, picked: Fire elemental, Frost elemental, Earth elemental, Air elemental, Water elemental
+      "I’d like to see more of them for the other “elements” like dark and radiant, plants, etc"
+      item fire-elemental (Fire elemental): "I like the bodies overall. Wouldn’t mind seeing head alternatives although what is here is good if y can’t make something better. This goes for all of them "
+      item storm-elemental (Storm elemental): "I feel like this one is lacking a bit "
+  golems (Golems): GO, picked: Iron golem
+      item iron-golem (Iron golem): "Good body. Idk about the head. 
+Claw or drill hand, or flamethrower or cannon, or laser sword, or current hand. Any combination can be generated. "
+      item clay-golem (Clay golem): "I don’t think it works witg the same base as the stone golem. "
+  animated (Animated things): GO, picked: Haunted blade
+      item living-armour (Living armour): "No arms. Overall doesnt give “living armour”"
+      item grimoire (Grimoire): "Binder looks off bent like that and paper isnt. Just perspective is off I think."
+      item haunted-blade (Haunted blade): "Not bad. Something feels off but I can’t name it"
+  fiends (Fiend and eldritch): GO, picked: Watcher
+      item demon-brute (Demon brute): "No teeth where the eye would go for this body type. Larger eye, top half of eye slightly bowed up. Like a waning gibbous. Maybe eye a bit more up too "
+      item watcher (Watcher): "Eye a bit more forward. Spikes on head aren’t great. Maybe Bigger eye"
+  growing (Fungi, plants, ooze, fey): IDK
+      item toadstool-brute (Toadstool brute): "No arms. Hands are weird "
+      item sporeling (Sporeling): "No arms. Overall a little strange "
+      item bramble-brute (Bramble brute): "Good when looking from afar. But close up you can see some things that don’t look right like alignment/ vine shapes. Flower is meh
+
+Also don’t like head"
+      item tar-ooze (Tar ooze): "Good in theory but somethings take from it like arms. And things in it aren’t tinted. And weird blobs of shading "
+      item pixie (Pixie): "I don’t know what I’m looking at. 
+
+Prob no arms. "
+  DECK: done (6 of 6 answered)
+  Their phone tidied this deck away into Archived, three days after Deck's done.
+
+delve / art / r24-e24-beasts: "Round 24: new beasts"
+  report (New beasts, at game size): GOOD
+  bears (Bears): GO, picked: Bear, Owlbear, (your pick, nothing tapped)
+      item bear (Bear): "Don’t like snoot. Claws don’t actually line up. Maybe bigger wider head "
+      item cave-bear (Cave bear): "Too spikey mane. As well as previous notes"
+      item war-bear (War bear): "Doesnt line up witg body well. Just sits on top"
+      item owlbear (Owlbear): "Almost there. Maine and body a bit off. Head could be better. Claws are just ok. Tail feathers? Feathers on claw cuffs. "
+  hunters (Hunters and grazers): GO, picked: Stag, Thornback (redo), Old Tusker
+      item stag (Stag): "Antlers not on head. Almost good. Ears also seem off and tail"
+      item thornback (Thornback (redo)): "Back detail is too centered. Tusks look off how they attach to head"
+      item tusker (Old Tusker): "Same as prev. 
+
+Idk about this line down the middle of the head for all of the animals. Not horrible. Somethings just feels a bit off "
+  vermin (Cave and swamp vermin): GO, picked: Giant rat, Plague rat, Giant toad
+      item giant-rat (Giant rat): "Tail bad. The tail should also be straight back. Procedural animation handles it like how done now 
+
+Idk but nose feels a bit off "
+      item plague-rat (Plague rat): "Same "
+      item toad (Giant toad): "Ooo. Needs work but as a base. Good. 
+For 1 too much detail in hands and feet. Should see less individual fingers. More like a webbing between them. More of just an indent in gaps of fingers and toes. Better hands
+
+Details on body feels off especially when they are layered. 
+
+I want an open mouth version. And a separate Tongue model that will protrude out when animating."
+  scaled (Scales and shells): IDK
+      item scorpion (Scorpion): "I feel like the tail needs special consideration/ be separate so it can animate striking. 
+
+Claws are off. Probably no arms on claws"
+      item centipede (Giant centipede): "BAD"
+  redos (Redos: today vs new): IDK
+      item croc (Croc): "Worse"
+      item scarab (Scarab): "I like body more on new. Legs and head more on old. Mix around including having old head in new head/ merge into 1 "
+      item thornback-r (Thornback boar): "Old tusks are def better. Everything else is an improvement "
+  DECK: done (6 of 6 answered)
+  Their phone tidied this deck away into Archived, three days after Deck's done.
+
+delve / art / r24-e24-undead: "Undead foes (round 24)"
+  report (Undead: the pool): GOOD
+  skeletons (Skeleton variants): IDK
+      item skeleton-knight (Knight): "Good from afar. Bad when u look close. 
+Armour style looks different "
+      item skeleton-shield (Shieldbearer): "Decent "
+      item skeleton-mage (Mage): "Don’t line want. Weird glow effect for hand and wand. Eyes cool "
+      item skeleton-crossbow (Crossbowman): "Good in theory. I like the quiver if it was done well. Placement of it is also off. 
+Cross bow bad. "
+  bonebeasts (Bone beasts): IDK
+  zombies (Zombies and ghoul): IDK
+      item zombie (Shambler): "Don’t like hands. No arms. Try different mouths. "
+      item zombie-bloated (Bloated): "Same as prev. Can’t tell what’s going on with blue strap "
+      item zombie-crawler (Crawler): "Could be done better "
+      item ghoul (Ghoul): "Could be better. Good from afar. A bunch of small problems. Let me see without arms but maybe a forearm leading out from hand itself "
+  graves (Grave folk): IDK
+      item mummy (Mummy (redo)): "We already had base mummy art. 
+I kinda like how the opening on this one is closed on the sides though. Don’t like eye glow but royal clothing isn’t bad "
+  spirits (Spirits): REDO, none of them
+  court (The King's court): IDK
+      item lich (Lich): "Could be better. As a first pass not bad"
+      item death-knight (Death knight): "Gauntlet. Horns don’t line up. Idk if I like the eye glow you’ve been doing. Don’t like sword "
+  DECK: done (7 of 7 answered)
+  Their phone tidied this deck away into Archived, three days after Deck's done.
+
+delve / art / r24-r24-floors: "Art: new rooms (r24)"
+  report (New rooms: in a fight): GOOD on the card. Its parts: 12 good, 2 problem, 3 decent, 1 words only
+      "Walls for all of these overall don’t work with the doors. Not tall enough/ same angle"
+      part mossy-ruins (Mossy ruins): GOOD
+      part forest-clearing (Forest clearing): PROBLEM
+      part swamp (Swamp): GOOD
+      part bandit-camp (Bandit camp): GOOD
+      part mine-rails (Mine with rails): GOOD
+      part ice-cave (Ice cave): GOOD
+      part lava-cave (Lava cave): DECENT, "Idk about the floor pattern in this one "
+      part crystal-cave (Crystal cave): no mark, "I consistently don’t like how you do crystals. Something about stacking different shards ontop of each other doesnt look good often. Otherwise cave is just fine"
+      part mushroom-grotto (Mushroom grotto): DECENT
+      part library (Library): GOOD, "The protruding walls have to mesh with perimeter walls. Looks especially weird here "
+      part throne-hall (Throne hall): GOOD, "Don’t like walls"
+      part temple (Temple): GOOD, "Don’t like walls. Floor good"
+      part ossuary (Bone ossuary): DECENT, "Mainly a problem for wall detail cause how short they are. Fix that and could be good"
+      part courtyard (Castle courtyard): GOOD
+      part flooded-cellar (Flooded cellar): GOOD
+      part sewer-works (Sewer works): GOOD
+      part ship-deck (Ship deck): GOOD, "Could have more “outside” the deck walls maybe. "
+      part market-street (Market street): PROBLEM
+  wild (Woods and wilds): GO, picked: Mossy ruins, Swamp
+      item mossy-ruins (Mossy ruins): "Moss looks a bit off in walls "
+  caves (Caves): GO, picked: Mine with rails, Ice cave
+      item mine-rails (Mine with rails): "Walls meh"
+      item lava-cave (Lava cave): "I don’t like how the cracks are separate from the cracks in the ground already. Doesnt make much sense imo"
+  halls (Halls): GO, picked: Library, Throne hall, Castle courtyard
+      item library (Library): "Carpets too regular "
+  wet (Water and town): IDK
+      item flooded-cellar (Flooded cellar): "Idk if u likes the stacked puddle look. "
+  DECK: done (5 of 5 answered)
+  Their phone tidied this deck away into Archived, three days after Deck's done.
+
+delve / art / r24-r24-props-dungeon: "Dungeon props (round 24)"
+  report (Dungeon props: the pool): GOOD
+  pillars-and-statues (Pillars and statues): IDK
+      item pillar (Pillar): "Too shiny "
+      item statue-king (Statue): "Could be better. Especially as we already have units that you could just turn into metal so u copy proportions"
+      item pillar-cracked (Cracked pillar): "Bite knocked out not bad. Crack not lined up well "
+      item pillar-toppled (Fallen pillar): "Each column should be 1 unit so you can have it be as long as u want with 1 start and end piece and x middle pieces. Less rounded edges between columns. Don’t entirely like ends. "
+      item statue-headless (Headless statue): "Stature could also be 2x2 tiles for both "
+  wood (Wood): IDK
+      item crates-stacked (Stacked crates): "2x2 cells. 
+Idk if I like the placement of braces on the original crate either. "
+      item barrels (Barrels): "Don’t need this. I like the seperate open water barre though "
+      item table (Table): "Not bad. I want more variants. 
+Don’t line sheen line on table "
+      item bookcase-fallen (Fallen bookcase): "No "
+      item weapon-rack (Weapon rack): "Don’t like how it was done especially perspective. But maybe could work "
+      item mine-cart (Mine cart): "If it was want on a track. Wouldn’t be able to tell it was a Minecart. Also a bit too square. I like the prospects of having Minecraft’s though. 
+
+I want Empty minecart. I also don’t like the look of the ore in it rn. "
+  Still owed: graves-and-shrines, stone-and-iron
+
+delve / art / r24-r24-props-wild: "Round 24: natural props"
+  report (Natural props in rooms): IDK
+      item tree-arena (Tree (crown)): "That’s a bush. That’s no tree. Get rid of top lightest puff. Maybe also smaller puffs "
+      item stump-arena (Stump): "Remove highlight. "
+      item lava-vent-arena (Lava vent): "Meh "
+      item basalt-arena (Basalt columns): "Meh"
+      item cactus-arena (Barrel cacti): "Should be bigger. Take up tile. Flower maybe soft outline "
+      item beast-skull-arena (Beast skull): "Good but Ik u can do better "
+      item ribcage-arena (Ribcage): "Shadow under bad. Like the skull I feel like it could be done better. Cool idea to add. The skull and this part could look like a new boss. "
+      item lily-pads-arena (Lily pads): "Weird just in the ground. "
+      item web-arena (Web): "Too hard to see. Soft outline (not fully black) "
+  rocks (Boulders): IDK
+      item boulder-cracked (Cracked boulder): "Only really this one. And even then, the “top” of the boulder doesn’t make the crack change. Just stamped on without follow boulders depth. Could be better. 
+
+I don’t know if I like the line highlight you’ve beein putting on stuff. Especially things that should be rather matte "
+  wood (Trees and wood): GO, picked: Fallen log, Toadstool, Tree (crown), (your pick, nothing tapped)
+      "Already said in previous card what I had to say"
+  cold-hot (Ice and fire): GO, picked: Crystals, Lava vent, Basalt columns, (your pick, nothing tapped)
+  desert-water (Desert and water): GO, picked: Barrel cacti, Beast skull, Lily pads, (your pick, nothing tapped)
+  DECK: done (5 of 5 answered)
+  Their phone tidied this deck away into Archived, three days after Deck's done.
+
+delve / builds / r24-video24: "Showcase films, round 2"
+  camera (A smoother camera): GOOD on the card. Its parts: 4 good
+      part jitter (No small jitter): GOOD
+      part margin (More room round the fight): GOOD
+      part corner (Fights by a wall): GOOD
+      part lag (Still a little behind a chase): GOOD
+  wide (Wide: both bars on top): GOOD on the card. Its parts: 3 good, 1 decent
+      part bars (Bars along the top): GOOD
+      part long (Long names): GOOD, "Ability to name the team instead of just saying who it is."
+      part end (The winner's card): DECENT
+      part nobars (Wide without bars): GOOD
+  intro (Pick an opening): IDK
+  Still owed: films
