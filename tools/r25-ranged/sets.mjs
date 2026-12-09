@@ -28,7 +28,7 @@ add('slings', 'rock-crude', 'Rock (crude)', 'a broken lump', { family: 'rock', g
 add('slings', 'rock', 'Rock', 'a smooth river stone', { family: 'rock', grade: 'plain' });
 add('slings', 'rock-good', 'Rock (good)', 'a knapped flint point', { family: 'rock', grade: 'good' });
 add('slings', 'slingshot-crude', 'Slingshot (crude)', 'a barked forked stick', { family: 'slingshot', grade: 'crude' });
-add('slings', 'slingshot', 'Slingshot', 'the fork tipped forward so its Y shows', { family: 'slingshot', grade: 'plain' });
+add('slings', 'slingshot', 'Slingshot', 'held as the Archer holds a bow: the band is its string', { family: 'slingshot', grade: 'plain' });
 add('slings', 'slingshot-good', 'Slingshot (good)', 'a wrapped handle', { family: 'slingshot', grade: 'good' });
 add('slings', 'slingshot-fine', 'Slingshot (fine)', 'wider fork, capped prongs', { family: 'slingshot', grade: 'fine' });
 add('slings', 'sling-crude', 'Sling (crude)', 'a strip of rag', { family: 'sling', grade: 'crude' });
