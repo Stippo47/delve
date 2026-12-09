@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">
-<!-- RADIANT ELEMENTAL (round 25, r25-arcane, new; head crest): the elementals' build in light, seen from above: a pale gold body with a sunburst of straight, even rays behind it (a sun's, not a flame's), its mark a solid gold ring standing round the head, two gold fists. No glow: the light is paint; shimmer would be an effect. Head: C: the core with a crest of the element's mark fanning back from it. #back (rays), #arm-l/#arm-r, #body. Parts in draw order inside #sprite; the game draws the outline. Facing = DOWN (+y), centre (100,100). -->
+<!-- RADIANT ELEMENTAL (round 25, r25-arcane, new; head crest): the elementals' build in light, seen from above: a pale gold body with a sunburst of straight, even rays behind it (a sun's, not a flame's), the rays are its mark (a gold ring round the head read as a halo of glow), two gold fists. No glow: the light is paint; shimmer would be an effect. Head: C: the core with a crest of the element's mark fanning back from it. #back (rays), #arm-l/#arm-r, #body. Parts in draw order inside #sprite; the game draws the outline. Facing = DOWN (+y), centre (100,100). -->
 <defs>
 <radialGradient id="gHand" cx="0.38" cy="0.35" r="0.75"><stop offset="0" stop-color="#F8D4B2"/><stop offset="1" stop-color="#DFA57F"/></radialGradient><linearGradient id="gUnder" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A2E2A" stop-opacity="0.5"/><stop offset="0.45" stop-color="#5A2E2A" stop-opacity="0"/></linearGradient><linearGradient id="gFace" x1="0" y1="95" x2="0" y2="153" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#B07560"/><stop offset="0.2" stop-color="#D9A27F"/><stop offset="0.45" stop-color="#F2C7A0"/><stop offset="0.85" stop-color="#F4CBA6"/><stop offset="1" stop-color="#E6B590"/></linearGradient><linearGradient id="gFaceSide" x1="100" y1="0" x2="156" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8A4E36" stop-opacity="0"/><stop offset="1" stop-color="#8A4E36" stop-opacity="0.28"/></linearGradient>
 <path id="s1" d="M -11.3 33.9 Q -12 30 -8 30 L 8 30 Q 12 30 11.3 33.9 L 3.2 76.1 Q 2.5 80 0 80 L 0 80 Q -2.5 80 -3.2 76.1 Z"/>
@@ -21,17 +21,15 @@
 <clipPath id="u11"><use href="#s1" transform="translate(100 104) rotate(90)"/><use href="#s2" transform="translate(100 104) rotate(120)"/><use href="#s3" transform="translate(100 104) rotate(150)"/><use href="#s4" transform="translate(100 104) rotate(180)"/><use href="#s5" transform="translate(100 104) rotate(210)"/><use href="#s6" transform="translate(100 104) rotate(240)"/><use href="#s7" transform="translate(100 104) rotate(270)"/><use href="#s8"/><use href="#s9"/><use href="#s10"/></clipPath>
 <path id="s12" d="M 38 110 C 37 101.5 39.2 89.3 44 82 C 48.8 74.7 59.1 67.8 68 64 C 76.9 60.2 89.9 58 100 58 C 110.1 58 123.1 60.2 132 64 C 140.9 67.8 151.2 74.7 156 82 C 160.8 89.3 162.9 101.5 162 110 C 161.1 118.5 156 129.7 150 136 C 144 142.3 131.9 147.2 124 150 C 116.1 152.8 107.6 154 100 154 C 92.4 154 83.9 152.8 76 150 C 68.1 147.2 56 142.3 50 136 C 44 129.7 39 118.5 38 110 Z"/>
 <clipPath id="u12"><use href="#s1" transform="translate(100 104) rotate(90)"/><use href="#s2" transform="translate(100 104) rotate(120)"/><use href="#s3" transform="translate(100 104) rotate(150)"/><use href="#s4" transform="translate(100 104) rotate(180)"/><use href="#s5" transform="translate(100 104) rotate(210)"/><use href="#s6" transform="translate(100 104) rotate(240)"/><use href="#s7" transform="translate(100 104) rotate(270)"/><use href="#s8"/><use href="#s9"/><use href="#s10"/><use href="#s11"/></clipPath>
-<linearGradient id="g5" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#FBF0C6"/><stop offset="1" stop-color="#F8DA67"/></linearGradient>
-<linearGradient id="g6" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B38F05" stop-opacity="0"/><stop offset="1" stop-color="#B38F05" stop-opacity="0.42"/></linearGradient>
-<path id="s13" d="M 62 122 A 38 38 0 1 0 138 122 A 38 38 0 1 0 62 122 Z M 70 122 A 30 30 0 1 0 130 122 A 30 30 0 1 0 70 122 Z" fill-rule="evenodd" clip-rule="evenodd"/>
-<clipPath id="u13"><use href="#s1" transform="translate(100 104) rotate(90)"/><use href="#s2" transform="translate(100 104) rotate(120)"/><use href="#s3" transform="translate(100 104) rotate(150)"/><use href="#s4" transform="translate(100 104) rotate(180)"/><use href="#s5" transform="translate(100 104) rotate(210)"/><use href="#s6" transform="translate(100 104) rotate(240)"/><use href="#s7" transform="translate(100 104) rotate(270)"/><use href="#s8"/><use href="#s9"/><use href="#s10"/><use href="#s11"/><use href="#s12"/></clipPath>
-<path id="s14" d="M -6.6 16.2 Q -7 13.2 -4 13.2 L 4 13.2 Q 7 13.2 6.6 16.2 L 2.4 49 Q 2 52 0 52 L 0 52 Q -2 52 -2.4 49 Z"/>
-<path id="s15" d="M -6.7 16.2 Q -7 13.2 -4 13.2 L 4 13.2 Q 7 13.2 6.7 16.2 L 2.3 55 Q 2 58 0 58 L 0 58 Q -2 58 -2.3 55 Z"/>
-<path id="s16" d="M -6.6 16.2 Q -7 13.2 -4 13.2 L 4 13.2 Q 7 13.2 6.6 16.2 L 2.4 49 Q 2 52 0 52 L 0 52 Q -2 52 -2.4 49 Z"/>
+<linearGradient id="g5" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#F5E097"/><stop offset="1" stop-color="#F2CA44"/></linearGradient>
+<linearGradient id="g6" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9B7907" stop-opacity="0"/><stop offset="1" stop-color="#9B7907" stop-opacity="0.42"/></linearGradient>
+<path id="s13" d="M -6.6 16.2 Q -7 13.2 -4 13.2 L 4 13.2 Q 7 13.2 6.6 16.2 L 2.4 49 Q 2 52 0 52 L 0 52 Q -2 52 -2.4 49 Z"/>
+<path id="s14" d="M -6.7 16.2 Q -7 13.2 -4 13.2 L 4 13.2 Q 7 13.2 6.7 16.2 L 2.3 55 Q 2 58 0 58 L 0 58 Q -2 58 -2.3 55 Z"/>
+<path id="s15" d="M -6.6 16.2 Q -7 13.2 -4 13.2 L 4 13.2 Q 7 13.2 6.6 16.2 L 2.4 49 Q 2 52 0 52 L 0 52 Q -2 52 -2.4 49 Z"/>
 <radialGradient id="gRadCore" cx="0.42" cy="0.4" r="0.7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.55" stop-color="#FFF8DC"/><stop offset="1" stop-color="#F8DC80"/></radialGradient>
-<path id="s17" d="M 78 122 A 22 22 0 1 0 122 122 A 22 22 0 1 0 78 122 Z"/>
-<clipPath id="u17"><use href="#s1" transform="translate(100 104) rotate(90)"/><use href="#s2" transform="translate(100 104) rotate(120)"/><use href="#s3" transform="translate(100 104) rotate(150)"/><use href="#s4" transform="translate(100 104) rotate(180)"/><use href="#s5" transform="translate(100 104) rotate(210)"/><use href="#s6" transform="translate(100 104) rotate(240)"/><use href="#s7" transform="translate(100 104) rotate(270)"/><use href="#s8"/><use href="#s9"/><use href="#s10"/><use href="#s11"/><use href="#s12"/><use href="#s13"/><use href="#s14" transform="translate(100 122) rotate(140)"/><use href="#s15" transform="translate(100 122) rotate(180)"/><use href="#s16" transform="translate(100 122) rotate(220)"/></clipPath>
-<clipPath id="c17"><use href="#s17"/></clipPath>
+<path id="s16" d="M 78 122 A 22 22 0 1 0 122 122 A 22 22 0 1 0 78 122 Z"/>
+<clipPath id="u16"><use href="#s1" transform="translate(100 104) rotate(90)"/><use href="#s2" transform="translate(100 104) rotate(120)"/><use href="#s3" transform="translate(100 104) rotate(150)"/><use href="#s4" transform="translate(100 104) rotate(180)"/><use href="#s5" transform="translate(100 104) rotate(210)"/><use href="#s6" transform="translate(100 104) rotate(240)"/><use href="#s7" transform="translate(100 104) rotate(270)"/><use href="#s8"/><use href="#s9"/><use href="#s10"/><use href="#s11"/><use href="#s12"/><use href="#s13" transform="translate(100 122) rotate(140)"/><use href="#s14" transform="translate(100 122) rotate(180)"/><use href="#s15" transform="translate(100 122) rotate(220)"/></clipPath>
+<clipPath id="c16"><use href="#s16"/></clipPath>
 </defs>
 <g id="sprite" data-fx="core 100 122">
 <g id="back" data-pivot="100 96"><!-- the sunburst -->
@@ -53,11 +51,10 @@
 </g>
 <g id="body">
 <g clip-path="url(#u12)"><use href="#s12" transform="translate(0 4) " fill="#2B2230" opacity="0.3"/></g><use href="#s12" fill="url(#g5)"/><use href="#s12" fill="url(#g6)"/>
-<g clip-path="url(#u13)"><use href="#s13" transform="translate(0 3) " fill="#2B2230" opacity="0.3"/></g><use href="#s13" fill="url(#g3)"/><use href="#s13" fill="url(#g4)"/>
-<use href="#s14" transform="translate(100 122) rotate(140)" fill="url(#g3)"/><use href="#s14" transform="translate(100 122) rotate(140)" fill="url(#g4)"/>
-<use href="#s15" transform="translate(100 122) rotate(180)" fill="url(#g3)"/><use href="#s15" transform="translate(100 122) rotate(180)" fill="url(#g4)"/>
-<use href="#s16" transform="translate(100 122) rotate(220)" fill="url(#g3)"/><use href="#s16" transform="translate(100 122) rotate(220)" fill="url(#g4)"/>
-<g clip-path="url(#u17)"><use href="#s17" transform="translate(0 5) " fill="#2B2230" opacity="0.3"/></g><use href="#s17" fill="url(#gRadCore)"/><g clip-path="url(#c17)"><path d="M 85.5 114.7 A 7.9 5.9 0 1 0 101.3 114.7 A 7.9 5.9 0 1 0 85.5 114.7 Z" fill="#FFFFFF" opacity="0.3"/></g>
+<use href="#s13" transform="translate(100 122) rotate(140)" fill="url(#g3)"/><use href="#s13" transform="translate(100 122) rotate(140)" fill="url(#g4)"/>
+<use href="#s14" transform="translate(100 122) rotate(180)" fill="url(#g3)"/><use href="#s14" transform="translate(100 122) rotate(180)" fill="url(#g4)"/>
+<use href="#s15" transform="translate(100 122) rotate(220)" fill="url(#g3)"/><use href="#s15" transform="translate(100 122) rotate(220)" fill="url(#g4)"/>
+<g clip-path="url(#u16)"><use href="#s16" transform="translate(0 5) " fill="#2B2230" opacity="0.3"/></g><use href="#s16" fill="url(#gRadCore)"/><g clip-path="url(#c16)"><path d="M 85.5 114.7 A 7.9 5.9 0 1 0 101.3 114.7 A 7.9 5.9 0 1 0 85.5 114.7 Z" fill="#FFFFFF" opacity="0.3"/></g>
 </g>
 </g>
 </svg>

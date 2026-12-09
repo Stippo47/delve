@@ -485,9 +485,8 @@ def radiant_body(S):
     S.group("body")
     body = blob([(38, 110), (44, 82), (68, 64), (100, 58), (132, 64), (156, 82), (162, 110), (150, 136), (124, 150),
                  (100, 154), (76, 150), (50, 136)], 0.95)
-    S.shape(body, "#F8E6A0", shadow=4)
-    # the mark: a solid gold ring standing round the head (a hoop of metal, not a glow)
-    S.shape(circ(100, 122, 38) + " " + circ(100, 122, 30), GOLD, shadow=3, rule="evenodd")
+    S.shape(body, "#F2D676", shadow=4)
+    # (a gold ring round the head was tried: it read as a glow halo, so the rays alone are its mark)
 
 
 def radiant_mark(S, x, y, r):
@@ -500,7 +499,7 @@ def radiant_mark(S, x, y, r):
 def radiant_elemental(head="core"):
     S = Sprite("RADIANT ELEMENTAL (round 25, r25-arcane, new; head " + head + "): the elementals' build in light, seen "
                "from above: a pale gold body with a sunburst of straight, even rays behind it (a sun's, not a flame's), "
-               "its mark a solid gold ring standing round the head, two gold fists. No glow: the light is paint; "
+               "the rays are its mark (a gold ring round the head read as a halo of glow), two gold fists. No glow: the light is paint; "
                "shimmer would be an effect. Head: " + HEAD_WORDS[head] + ". #back (rays), #arm-l/#arm-r, #body. " + LAY)
     radiant_body(S)
     if head == "core":

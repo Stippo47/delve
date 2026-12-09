@@ -41,11 +41,16 @@
 <clipPath id="u16"><use href="#s1" transform="translate(100 96) rotate(116)"/><use href="#s2" transform="translate(100 96) rotate(244)"/><use href="#s3" transform="translate(100 96) rotate(150)"/><use href="#s4" transform="translate(100 96) rotate(210)"/><use href="#s5" transform="translate(100 96) rotate(180)"/><use href="#s6"/><use href="#s7"/><use href="#s8"/><use href="#s9"/><use href="#s10"/><use href="#s11"/><use href="#s12"/><use href="#s13"/><use href="#s14"/><use href="#s15"/></clipPath>
 <linearGradient id="g11" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#75A94B"/><stop offset="1" stop-color="#5B8639"/></linearGradient>
 <linearGradient id="g12" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2F471D" stop-opacity="0"/><stop offset="1" stop-color="#2F471D" stop-opacity="0.42"/></linearGradient>
-<clipPath id="c16"><use href="#s16"/></clipPath>
-<radialGradient id="gSeed" cx="0.42" cy="0.4" r="0.7"><stop offset="0" stop-color="#F4F8C8"/><stop offset="0.55" stop-color="#D8EC88"/><stop offset="1" stop-color="#9CC450"/></radialGradient>
-<path id="s17" d="M 76 122 A 24 24 0 1 0 124 122 A 24 24 0 1 0 76 122 Z"/>
+<path id="s17" d="M 0 0 C 3.8 0 12.3 10.7 14.4 14.4 C 16.5 18.1 17.1 24 16 27.8 C 14.9 31.7 8.5 40.5 6.4 43.2 C 4.3 45.9 1.7 48 0 48 C -1.7 48 -4.3 45.9 -6.4 43.2 C -8.5 40.5 -14.9 31.7 -16 27.8 C -17.1 24 -16.5 18.1 -14.4 14.4 C -12.3 10.7 -3.8 0 0 0 Z"/>
 <clipPath id="u17"><use href="#s1" transform="translate(100 96) rotate(116)"/><use href="#s2" transform="translate(100 96) rotate(244)"/><use href="#s3" transform="translate(100 96) rotate(150)"/><use href="#s4" transform="translate(100 96) rotate(210)"/><use href="#s5" transform="translate(100 96) rotate(180)"/><use href="#s6"/><use href="#s7"/><use href="#s8"/><use href="#s9"/><use href="#s10"/><use href="#s11"/><use href="#s12"/><use href="#s13"/><use href="#s14"/><use href="#s15"/><use href="#s16"/></clipPath>
-<clipPath id="c17"><use href="#s17"/></clipPath>
+<clipPath id="c17"><use href="#s17" transform="translate(76 92) rotate(62)"/></clipPath>
+<path id="s18" d="M 0 0 C 3.8 0 12.3 10.7 14.4 14.4 C 16.5 18.1 17.1 24 16 27.8 C 14.9 31.7 8.5 40.5 6.4 43.2 C 4.3 45.9 1.7 48 0 48 C -1.7 48 -4.3 45.9 -6.4 43.2 C -8.5 40.5 -14.9 31.7 -16 27.8 C -17.1 24 -16.5 18.1 -14.4 14.4 C -12.3 10.7 -3.8 0 0 0 Z"/>
+<clipPath id="u18"><use href="#s1" transform="translate(100 96) rotate(116)"/><use href="#s2" transform="translate(100 96) rotate(244)"/><use href="#s3" transform="translate(100 96) rotate(150)"/><use href="#s4" transform="translate(100 96) rotate(210)"/><use href="#s5" transform="translate(100 96) rotate(180)"/><use href="#s6"/><use href="#s7"/><use href="#s8"/><use href="#s9"/><use href="#s10"/><use href="#s11"/><use href="#s12"/><use href="#s13"/><use href="#s14"/><use href="#s15"/><use href="#s16"/><use href="#s17" transform="translate(76 92) rotate(62)"/></clipPath>
+<clipPath id="c18"><use href="#s18" transform="translate(124 92) rotate(-62)"/></clipPath>
+<radialGradient id="gSeed" cx="0.42" cy="0.4" r="0.7"><stop offset="0" stop-color="#F4F8C8"/><stop offset="0.55" stop-color="#D8EC88"/><stop offset="1" stop-color="#9CC450"/></radialGradient>
+<path id="s19" d="M 76 122 A 24 24 0 1 0 124 122 A 24 24 0 1 0 76 122 Z"/>
+<clipPath id="u19"><use href="#s1" transform="translate(100 96) rotate(116)"/><use href="#s2" transform="translate(100 96) rotate(244)"/><use href="#s3" transform="translate(100 96) rotate(150)"/><use href="#s4" transform="translate(100 96) rotate(210)"/><use href="#s5" transform="translate(100 96) rotate(180)"/><use href="#s6"/><use href="#s7"/><use href="#s8"/><use href="#s9"/><use href="#s10"/><use href="#s11"/><use href="#s12"/><use href="#s13"/><use href="#s14"/><use href="#s15"/><use href="#s16"/><use href="#s17" transform="translate(76 92) rotate(62)"/><use href="#s18" transform="translate(124 92) rotate(-62)"/></clipPath>
+<clipPath id="c19"><use href="#s19"/></clipPath>
 </defs>
 <g id="sprite" data-fx="core 100 122">
 <g id="back" data-pivot="100 92"><!-- the leaves -->
@@ -70,8 +75,10 @@
 <g clip-path="url(#u15)"><use href="#s15" transform="translate(0 3) " fill="#2B2230" opacity="0.3"/></g><use href="#s15" fill="url(#g7)"/><use href="#s15" fill="url(#g8)"/>
 </g>
 <g id="body">
-<g clip-path="url(#u16)"><use href="#s16" transform="translate(0 4) " fill="#2B2230" opacity="0.3"/></g><use href="#s16" fill="url(#g11)"/><use href="#s16" fill="url(#g12)"/><g clip-path="url(#c16)"><path d="M 54 96 Q 76 86 92 98 M 146 96 Q 124 86 108 98 M 60 124 Q 80 114 92 122 M 140 124 Q 120 114 108 122" fill="none" stroke="#3E6A2A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/></g>
-<g clip-path="url(#u17)"><use href="#s17" transform="translate(0 5) " fill="#2B2230" opacity="0.3"/></g><use href="#s17" fill="url(#gSeed)"/><g clip-path="url(#c17)"><path d="M 84.2 114.1 A 8.6 6.5 0 1 0 101.4 114.1 A 8.6 6.5 0 1 0 84.2 114.1 Z" fill="#FFFFFF" opacity="0.3"/></g>
+<g clip-path="url(#u16)"><use href="#s16" transform="translate(0 4) " fill="#2B2230" opacity="0.3"/></g><use href="#s16" fill="url(#g11)"/><use href="#s16" fill="url(#g12)"/>
+<g clip-path="url(#u17)"><use href="#s17" transform="translate(0 3) translate(76 92) rotate(62)" fill="#2B2230" opacity="0.3"/></g><use href="#s17" transform="translate(76 92) rotate(62)" fill="url(#g3)"/><use href="#s17" transform="translate(76 92) rotate(62)" fill="url(#g4)"/><g clip-path="url(#c17)"><g transform="translate(76 92) rotate(62)"><path d="M 0 6 L 0 38" fill="none" stroke="#3E6A2A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/></g></g>
+<g clip-path="url(#u18)"><use href="#s18" transform="translate(0 3) translate(124 92) rotate(-62)" fill="#2B2230" opacity="0.3"/></g><use href="#s18" transform="translate(124 92) rotate(-62)" fill="url(#g3)"/><use href="#s18" transform="translate(124 92) rotate(-62)" fill="url(#g4)"/><g clip-path="url(#c18)"><g transform="translate(124 92) rotate(-62)"><path d="M 0 6 L 0 38" fill="none" stroke="#3E6A2A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/></g></g>
+<g clip-path="url(#u19)"><use href="#s19" transform="translate(0 5) " fill="#2B2230" opacity="0.3"/></g><use href="#s19" fill="url(#gSeed)"/><g clip-path="url(#c19)"><path d="M 84.2 114.1 A 8.6 6.5 0 1 0 101.4 114.1 A 8.6 6.5 0 1 0 84.2 114.1 Z" fill="#FFFFFF" opacity="0.3"/></g>
 </g>
 </g>
 </svg>

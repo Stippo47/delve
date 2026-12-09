@@ -33,8 +33,8 @@ window.big = async (spec) => {
   const bk = S / 248, gk = PXU * it.sizeU / 220, gcell = Math.max(90, Math.ceil(220 * gk * 1.12));
   const big = await ready(it.url, 220 * bk, it.sizeU), game = await ready(it.url, 220 * gk, it.sizeU);
   const rsets = []; for (const r of refs) { const k = PXU * r.sizeU / 220; rsets.push([await ready(r.url, 220 * k, r.sizeU), k, Math.max(90, Math.ceil(220 * k * 1.12))]); }
-  const rowW = rsets.reduce((a, r) => a + r[2], 0) + 24 + gcell * 4;
-  const W = Math.max(S + 60, rowW + 60), head = 80, H = head + S + 50 + gcell * 2 + 70;
+  const rowW = rsets.reduce((a, r) => a + r[2], 0) + 24 + gcell * 4, rowH = Math.max(gcell, ...rsets.map((r) => r[2]));
+  const W = Math.max(S + 60, rowW + 60), head = 80, H = head + S + 50 + rowH * 2 + 70;
   const c = cv(W, H), g = c.getContext('2d'); g.fillStyle = BG; g.fillRect(0, 0, W, H);
   g.fillStyle = INK; g.font = '700 34px Segoe UI, system-ui, sans-serif'; g.fillText(spec.title || '', 30, 46);
   g.fillStyle = '#6b6070'; g.font = '600 20px Segoe UI, system-ui, sans-serif'; g.fillText(spec.sub || '', 30, 72);
@@ -43,10 +43,10 @@ window.big = async (spec) => {
   g.fillStyle = '#6b6070'; g.font = '600 18px Segoe UI, system-ui, sans-serif';
   g.fillText('game size (iPhone, dpr 3): liked Ent, Wisp, Troll, then this in four facings', x0, y1 - 8);
   for (let row = 0; row < 2; row++) {
-    const yy = y1 + row * (gcell + 6); g.fillStyle = row ? '#3A3440' : '#D9D0BF'; g.fillRect(x0, yy, rowW, gcell);
-    let x = x0; for (const [set, k, cell] of rsets) { put(g, set, x + cell / 2, yy + gcell / 2, k, 0); x += cell; }
-    x += 24; g.fillStyle = row ? '#4A4250' : '#CFC4B0'; g.fillRect(x - 12, yy, 2, gcell);
-    [0, -90, 180, 90].forEach((deg, j) => put(g, game, x + gcell * j + gcell / 2, yy + gcell / 2, gk, deg));
+    const yy = y1 + row * (rowH + 6); g.fillStyle = row ? '#3A3440' : '#D9D0BF'; g.fillRect(x0, yy, rowW, rowH);
+    let x = x0; for (const [set, k, cell] of rsets) { put(g, set, x + cell / 2, yy + rowH / 2, k, 0); x += cell; }
+    x += 24; g.fillStyle = row ? '#4A4250' : '#CFC4B0'; g.fillRect(x - 12, yy, 2, rowH);
+    [0, -90, 180, 90].forEach((deg, j) => put(g, game, x + gcell * j + gcell / 2, yy + rowH / 2, gk, deg));
   }
   g.fillStyle = '#6b6070'; g.font = '600 16px Segoe UI, system-ui, sans-serif'; g.fillText('Drawn by the game renderer (js/parts.js), outline by the game. Not wired into the game.', 30, H - 16);
   return c.toDataURL('image/png');

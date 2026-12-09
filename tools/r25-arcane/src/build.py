@@ -1,7 +1,7 @@
 """Build every r25-arcane piece: python tools/r25-arcane/src/build.py [name ...] -> art/r25/r25-arcane/<name>.svg"""
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import arcane, elements, made, wild, iron, wild25, elem25  # noqa: F401  (each module registers its pieces)
+import arcane, elements, made, wild, iron, wild25, elem25, made25  # noqa: F401  (each module registers its pieces)
 from kit import PIECES, save, ROOT
 
 # in-arena shots: name -> (room theme, pieces)

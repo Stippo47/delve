@@ -47,6 +47,23 @@ if __name__ == "__main__":
             it = item(f"{u}:{s}:{title}")
             jobs.append({"out": f"{CLIPS}/{out}.png", "fn": "big", "spec": {"url": it["url"], "sizeU": it["sizeU"], "title": title, "sub": "r25-arcane, round 25"}})
         run(jobs, "bigs")
+    elif mode == "variants":   # every elemental head and every iron golem file, titled
+        import elem25, iron
+        HW = {"core": "head A, round 24's core", "drop": "head B, made of the element", "crest": "head C, core with a crest"}
+        jobs = []
+        for e in elem25.ELEMENTS:
+            for h in elem25.HEADS:
+                jobs.append({"out": f"{CLIPS}/elementals/{e}-{h}.png", "fn": "big", "spec": {"url": f"art/r25/r25-arcane/elementals/{e}-{h}.svg",
+                             "sizeU": 132 if e == "earth" else 124, "title": f"{e.capitalize()} elemental: {HW[h]}", "sub": "Elementals  (r25-arcane, round 25)"}})
+        for f in sorted((ROOT / "art/r25/r25-arcane/iron-golem").glob("*.svg")):
+            n = f.stem.split("-")[1:]
+            title = (f"Iron golem: {n[1]} head" if n[0] == "head" else f"Iron golem: {n[1]} hands" if n[0] == "hands"
+                     else f"Iron golem: {n[0]} head, {n[1]} left, {n[2]} right")
+            jobs.append({"out": f"{CLIPS}/iron-golem/{f.stem}.png", "fn": "big", "spec": {"url": f"art/r25/r25-arcane/iron-golem/{f.name}",
+                         "sizeU": 136, "title": title, "sub": "Golems: the iron golem generator  (r25-arcane, round 25)"}})
+        if args:
+            jobs = [j for j in jobs if any(a in j["out"] for a in args)]
+        run(jobs, "variants")
     elif mode == "board":
         out, title, toks = args[0], args[1], args[2:]
         items = [item(t) for t in toks]
