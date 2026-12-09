@@ -1,0 +1,19 @@
+{
+ "id": "hold26-party",
+ "q": "Five heroes, five ways to hold a weapon, against a bandit camp.",
+ "arena": "wildwood",
+ "size": [1280, 960],
+ "blue": [
+  { "k": "paladin", "n": 1, "tier": 1 },
+  { "k": "berserker", "n": 1, "tier": 1 },
+  { "k": "bulwark", "n": 1, "tier": 1 },
+  { "k": "necromancer", "n": 1, "tier": 1 },
+  { "k": "archer", "n": 1, "tier": 1 }
+ ],
+ "red": [
+  { "k": "bandit", "n": 6, "rank": 0 },
+  { "k": "banditSpear", "n": 3, "rank": 0 },
+  { "k": "banditBrute", "n": 2, "rank": 0 }
+ ],
+ "form": { "blue": "centre", "red": "ring" }
+}

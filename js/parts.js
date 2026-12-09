@@ -15,6 +15,7 @@ import { parseVariantUrl, recolorSvgText } from './recolor.js';
 import { isFolkUrl, parseFolkKey, folkSvg } from './folk.js'; // (round 19, lane bases19: figures built from layers in code)
 import { parseTintUrl, tintSvgText } from './tint.js'; // (round 20, lane tint20: a hero in its own colours)
 import { TELL, holdFor } from './tells.js'; // (round 22, lane tell22: the anim look holds the wind-up until the blow lands)
+import { HOLD, ATK, holdPose, holdOrder, atkPose } from './hold.js'; // (round 26, lane hold26: ?hold= / ?atk= switches; nothing changes unless one is set)
 
 const LINE = 6;            // outline radius in SVG units when the caller doesn't say how big it draws the figure (about OUTLINE at hero size)
 const B0 = -24, BOX = 248; // the raster box: the 220 box plus room for the outline
@@ -381,7 +382,8 @@ function strokeString(g, pts, color, w) {
 const hidden = (pose, L) => { if (L.gearOf) return true; if (L.follow) { const q = pose && pose[L.follow]; return !!(q && (q.hide || q.bare)); } /* (round 25, lane r25-ranged: ammo goes with its arm, and when it is disarmed) */ const p = pose && pose[L.bareOf || L.id]; return L.bareOf ? !(p && p.bare) || !!p.hide : !!(p && (p.hide || (p.bare && L.hasBare))); };
 const pOf = (pose, L) => pose[L.follow || L.bareOf || L.id]; // (round 25, lane r25-ranged: L.follow)
 export function paintRig(g, set, pose, mode = 'normal', ink = null, shift = false, border = null, dark = 0) { // (round 21, lane clarity21: dark, 0..1, the parts drawn that much darker: health, clarity.js)
-  const Ls = overLast(underFirst(set.layers, pose && pose.under), pose && pose.over), str = set.string ? stringPts(set, pose) : null, strLayer = set.string && set.string.layer;
+  // (round 26, lane hold26: holdOrder, with ?hold= set, puts the hands over the body with their own outline; else Ls as before)
+  const Ls = holdOrder(overLast(underFirst(set.layers, pose && pose.under), pose && pose.over), pose, set), str = set.string ? stringPts(set, pose) : null, strLayer = set.string && set.string.layer;
   if (border && mode === 'normal') {
     const ga = g.globalAlpha; g.globalAlpha = ga * (border.a ?? 1);
     for (const L of Ls) { if (hidden(pose, L)) continue; const b = bordered(L, set.k, border.color, set.line || LINE), p = b.pad / set.k;
@@ -533,7 +535,7 @@ export function poseFor(u, w, dt) {
   // readiness, eased
   const rt = u.anim ? 0 : readyTarget(u);
   u._ready = (u._ready || 0) + (rt - (u._ready || 0)) * (1 - Math.exp(-dt * (rt > (u._ready || 0) ? 16 : 8)));
-  let main = ZERO, off = ZERO, glow = 0, pop = 0;
+  let main = ZERO, off = ZERO, glow = 0, pop = 0, a26 = null; // (round 26, lane hold26: a26, the blow's timing for ?atk=)
   const W = scaleP(mv.W, amp), S = scaleP(mv.S, amp);
   if (u.anim) {
     const a = u.anim, big = a.kind === 'ability' || a.big ? 1.45 : 1; // (round 19: a.big, a plain blow swung bigger: the Monk's third)
@@ -543,6 +545,7 @@ export function poseFor(u, w, dt) {
     const t = a.t, st = mv.strike * (big > 1 ? 1.3 : 1), hold = mv.hold;
     if (TELL.anim) { const hf = holdFor(u); if (hf != null) a._tAt = Math.max(at, Math.min(a.dur - st - hold - 0.02, t + hf)); if (a._tAt != null) at = a._tAt; } // (round 22, lane tell22: the arm stays wound back until the zone strikes; it swung at a third of the tell and waited. Drawing only: a._tAt is read nowhere else)
     const pull = a._tAt != null ? 1.3 : 1; // (round 22, lane tell22: and it draws back further the longer it holds)
+    if (ATK.on) a26 = { t, at, st, dur: a.dur, W: scaleP(Wb, pull), S: Sb, ready: at > 0 ? 0 : sm(clamp(u._from ?? 0, 0, 1)), big }; // (round 26, lane hold26)
     const from = at > 0 ? ZERO : scaleP(Wb, Math.max(u._from ?? 0, 0));
     if (t < at) main = pull > 1 ? mixP(from, scaleP(Wb, 1 + (pull - 1) * sm(clamp(t / at, 0, 1))), sm(clamp(t / at * 1.6, 0, 1))) : mixP(from, Wb, sm(t / at)); // (round 22, lane tell22: 1.6: wound back in the first part of the hold, then held)
     else if (t < at + st) main = mixP(at > 0 ? scaleP(Wb, pull) : from, Sb, easeOut((t - at) / st)); // (round 22, lane tell22: pull)
@@ -560,6 +563,12 @@ export function poseFor(u, w, dt) {
   if (!!sty.backhand !== !!(u.anim && u.anim.back) && base === 'swing') main = { ...main, r: -(main.r || 0) }; // (round 19: anim.back, one backhand stroke: the Bandit's Dirty Trick)
   if (sty.straight && base === 'thrust') main = { ...main, r: 0 };
   if (sty.stab && base === 'thrust') main = { r: 0, dx: 0, dy: (main.dy || 0) * sty.stab }; // round 19 (Bulwark: "Don't like stab animation"): drawn back and driven straight out along the shaft, never waved
+  if (ATK.on) { // (round 26, lane hold26: ?atk=b|c, another way to move the blow: js/hold.js atkPose; today's when off)
+    const pv = partPivot(url, hand), piv = pv && (hand === 'arm-l' ? [200 - pv[0], pv[1]] : pv);
+    const m = atkPose({ ...(a26 || { t: null, ready: u._ready, W, S }), base, slam: !!(sty.slamPose && base === 'swing' && kind !== 'ability'), piv, amp: amp * (a26 ? a26.big : 1),
+      back: base === 'swing' && !!sty.backhand !== !!(u.anim && u.anim.back), straight: !!(sty.straight || sty.stab) && base === 'thrust', line: base === 'thrust', sides: !!sty.straight });
+    if (m) main = m;
+  }
   // the other arm (all in arm-r terms, mirrored onto arm-l below): a shield pushes forward as the blow lands, a free
   // hand counters, casters lift both
   if (base === 'cast' || (u.anim && u.anim.kind === 'ability' && !sty.bow)) off = main;
@@ -603,6 +612,7 @@ export function poseFor(u, w, dt) {
   // round 19 (lane rogue19, the Shade: "They are still holding the blades crossed. Should keep them to the sides"):
   // style.sides turns both hands out by that much (radians), so the daggers are held out at her sides, not across her
   if (sty.sides && !u.downed && !(u.anim && u.anim.kind === 'spin')) { pose['arm-r'] = addP(pose['arm-r'], { r: -sty.sides }); pose['arm-l'] = addP(pose['arm-l'], { r: sty.sides }); }
+  if (HOLD.on) holdPose(pose, u, sty, !!sty.twoHand, hand); // (round 26, lane hold26: ?hold=c|d, the hands held further out: js/hold.js)
   // round 10 (the heroes lane: "the falcon still shows on the Falconer's arm while it flies"): the bird rides the
   // left fist as its own part, and is gone from it while it's out hunting (kits2.js looseFalcon)
   pose['arm-l-bird'] = u.kit && u.kit.falconOut ? { hide: true } : pose['arm-l'];

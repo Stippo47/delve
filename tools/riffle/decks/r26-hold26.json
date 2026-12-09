@@ -1,0 +1,136 @@
+{
+ "title": "Holding and swinging",
+ "topic": "art",
+ "stack": "r26",
+ "order": 1,
+ "cards": [
+  {
+   "id": "hands",
+   "kind": "options",
+   "rarity": "rare",
+   "title": "Where the hands are drawn",
+   "text": "Three ways stacked in each film, close up and at game size, then one blow slowed.",
+   "why": "You asked for hands and weapon over the body with their own outline. Today a sword, staff or great axe mostly hides under the body and beard. On top shows it all, ringed by its own outline. Only the hands on top keeps the weapon where it is today. My pick: on top, held a little out.",
+   "videos": [
+    "../../../docs/clips/hold26/hold-swsh.mp4",
+    "../../../docs/clips/hold26/hold-axe2.mp4",
+    "../../../docs/clips/hold26/hold-staff.mp4",
+    "../../../docs/clips/hold26/hold-spear.mp4",
+    "../../../docs/clips/hold26/hold-bow.mp4"
+   ],
+   "options": [
+    {
+     "id": "a",
+     "label": "Today"
+    },
+    {
+     "id": "b",
+     "label": "On top, own outline"
+    },
+    {
+     "id": "c",
+     "label": "On top, a little out"
+    },
+    {
+     "id": "e",
+     "label": "Only the hands on top"
+    }
+   ],
+   "pick": "c"
+  },
+  {
+   "id": "out",
+   "kind": "options",
+   "rarity": "uncommon",
+   "title": "How far from the body",
+   "text": "On top, held at three distances: where it is today, a little out, well out.",
+   "why": "A sword and shield go out to their own sides and a bit forward; a weapon in both hands and a bow go straight forward, so both hands stay on it. Well out starts to look like floating fists. My pick: a little out.",
+   "videos": [
+    "../../../docs/clips/hold26/out-swsh.mp4",
+    "../../../docs/clips/hold26/out-staff.mp4",
+    "../../../docs/clips/hold26/out-axe2.mp4",
+    "../../../docs/clips/hold26/out-bow.mp4",
+    "../../../docs/clips/hold26/out-spear.mp4"
+   ],
+   "options": [
+    {
+     "id": "b",
+     "label": "Where it is today"
+    },
+    {
+     "id": "c",
+     "label": "A little out"
+    },
+    {
+     "id": "d",
+     "label": "Well out"
+    }
+   ],
+   "pick": "c"
+  },
+  {
+   "id": "blows",
+   "kind": "options",
+   "rarity": "rare",
+   "title": "How a blow moves",
+   "text": "Today, Weighty, and Arc, all drawn on top so the weapon can be seen. Watch the slowed blow at the end.",
+   "why": "Weighty: a slower, bigger wind-up held a moment, a quicker blow that carries past, then a little bounce back. Arc: the same timing, and the hand itself travels round the body, not just the weapon turning. Spears lunge out and back. The blow lands at the same moment as today. My pick: Arc.",
+   "videos": [
+    "../../../docs/clips/hold26/atk-swsh.mp4",
+    "../../../docs/clips/hold26/atk-axe2.mp4",
+    "../../../docs/clips/hold26/atk-spear.mp4",
+    "../../../docs/clips/hold26/atk-staff.mp4",
+    "../../../docs/clips/hold26/atk-bow.mp4"
+   ],
+   "options": [
+    {
+     "id": "a",
+     "label": "Today"
+    },
+    {
+     "id": "b",
+     "label": "Weighty"
+    },
+    {
+     "id": "c",
+     "label": "Arc"
+    }
+   ],
+   "pick": "c"
+  },
+  {
+   "id": "fight",
+   "kind": "report",
+   "rarity": "uncommon",
+   "title": "In a real fight",
+   "text": "The same fight three times: today, then two mixes. Paladin, Berserker, Bulwark, Necromancer, Archer.",
+   "why": "The fight plays out the same each time, only the drawing changes. It applies to every fighter with arms, bandits too. The slash streak still follows today's path, so with Arc it parts a little from the blade; that is a small follow-up if you pick Arc.",
+   "parts": [
+    {
+     "id": "today",
+     "title": "Today",
+     "text": "As the game draws it now.",
+     "videos": [
+      "../../../docs/clips/hold26/fight-today.mp4"
+     ]
+    },
+    {
+     "id": "cb",
+     "title": "On top, out, Weighty",
+     "text": "Hands and weapons over the bodies, a little out; blows wind up and carry through.",
+     "videos": [
+      "../../../docs/clips/hold26/fight-holdc-atkb.mp4"
+     ]
+    },
+    {
+     "id": "bc",
+     "title": "On top, Arc",
+     "text": "Hands and weapons over the bodies; the hand swings round on an arc.",
+     "videos": [
+      "../../../docs/clips/hold26/fight-holdb-atkc.mp4"
+     ]
+    }
+   ]
+  }
+ ]
+}
