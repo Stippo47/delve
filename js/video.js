@@ -342,6 +342,10 @@ function text(g, s, x, y, size, col = '#FFF6E6', align = 'center', weight = 800)
   g.lineJoin = 'round'; g.lineWidth = Math.max(3, size * 0.22); g.strokeStyle = 'rgba(20,16,28,0.95)'; g.strokeText(s, x, y);
   g.fillStyle = col; g.fillText(s, x, y);
 }
+// (round 25, lead; the designer on the wide bars: "Ability to name the team instead of just saying who it is.") A side can
+// carry a team name: the scenario's "team": { "blue": "...", "red": "..." }, or &team_blue= / &team_red= in the address.
+// When set it replaces the list of kinds in the side's bar; the faces still show who is in it.
+const teamName = (run, sd) => { const k = sd === 'a' ? 'blue' : 'red', q = P.get('team_' + k); if (q) return q.slice(0, 40); const t = run && run.show && run.show.scn && run.show.scn.team; return t && typeof t[k] === 'string' ? t[k].slice(0, 40) : ''; };
 const nameOf = (x) => (DEFS[x.k] ? (x.rank === 2 ? 'Major ' : x.rank === 1 ? 'Elite ' : '') + DEFS[x.k].name : x.k);
 
 // A side's label: its faces and names, how many are still up, and a bar of its strength left.
@@ -359,7 +363,7 @@ function sideLabel(g, run, sd, cw, ch, fade, top) {
   let x = 26 + fr;
   list.forEach((s, i) => face(g, s.k, x + i * step, cy, fr, col));
   x += (list.length - 1) * step + fr + 12;
-  const label = list.length === 1 ? nameOf(list[0]) : list.map((s) => (DEFS[s.k] ? DEFS[s.k].name : s.k)).join(' + ');
+  const label = teamName(run, sd) || (list.length === 1 ? nameOf(list[0]) : list.map((s) => (DEFS[s.k] ? DEFS[s.k].name : s.k)).join(' + ')); // (round 25, lead: teamName)
   let size = 22; g.font = `800 ${size}px ${FONT}`; while (size > 15 && g.measureText(label).width > right - x) { size--; g.font = `800 ${size}px ${FONT}`; }
   const named = g.measureText(label).width <= right - x;
   if (named) text(g, label, x, cy - 11, size, '#FFF6E6', 'left');
@@ -572,10 +576,11 @@ export function panelLabel(g, run, sd, R, fade, o = {}) {
   const inner = n ? (R.mirror ? xs[n - 1] - fr - 10 : xs[n - 1] + fr + 10) : (R.mirror ? R.x + R.w - 14 : R.x + 14);
   const lo = R.mirror ? R.x + (win ? 54 : 14) : inner, hi = R.mirror ? inner : R.x + R.w - (win ? 54 : 14), room = hi - lo;
   const al = R.mirror ? 'right' : 'left', tx = R.mirror ? hi : lo, nameA = o.nameA ?? 1;
-  let label = n === 1 ? nameOf(list[0]) : list.map((q) => (DEFS[q.k] ? DEFS[q.k].name : q.k)).join(' + ');
+  const team = teamName(run, sd); // (round 25, lead)
+  let label = team || (n === 1 ? nameOf(list[0]) : list.map((q) => (DEFS[q.k] ? DEFS[q.k].name : q.k)).join(' + '));
   let size = 16; g.font = `850 ${size}px ${GFONT}`; while (size > 12 && g.measureText(label).width > room) { size--; g.font = `850 ${size}px ${GFONT}`; }
   // (round 24, lane video24: when all the names won't fit, the first and how many more kinds, rather than no words at all)
-  if (n > 1 && g.measureText(label).width > room) { (run.show.shortName || (run.show.shortName = {}))[sd] = 1; label = `${DEFS[list[0].k] ? DEFS[list[0].k].name : list[0].k} +${n - 1}`; size = 16; g.font = `850 ${size}px ${GFONT}`; while (size > 12 && g.measureText(label).width > room) { size--; g.font = `850 ${size}px ${GFONT}`; } }
+  if (!team && n > 1 && g.measureText(label).width > room) { (run.show.shortName || (run.show.shortName = {}))[sd] = 1; label = `${DEFS[list[0].k] ? DEFS[list[0].k].name : list[0].k} +${n - 1}`; size = 16; g.font = `850 ${size}px ${GFONT}`; while (size > 12 && g.measureText(label).width > room) { size--; g.font = `850 ${size}px ${GFONT}`; } }
   const named = g.measureText(label).width <= room;
   const base = fade * (lose ? 0.6 : 1);
   if (named && nameA > 0) { g.globalAlpha = base * nameA; gtext(g, label, tx, cy - 10, size, lose ? '#9BA2C0' : '#F2E8D2', al); g.globalAlpha = base; }
