@@ -33,7 +33,7 @@ export const FAMILIES = {
   kitchen: fam({ name: 'Kitchen knife', len: 50, prof: [[0, 6, 8], [0.6, 6, 8.6], [0.9, 4, 3.4], [1, 0, 0]], bend: -3, guard: 'bar', span: 6.5, gw: 10, grip: [-21, 3], hilt: 'steel', gripCol: 'wood' }),
   cleaver: fam({ name: 'Cleaver', len: 40, prof: [[0, 13, 13], [1, 15.5, 15.5]], hole: [0.82, 8, 3.2], guard: 'none', gw: 9.5, grip: [-22, 3], gripCol: 'wood' }),
   seax: fam({ name: 'Seax', len: 56, prof: [[0, 5, 8], [0.66, 10.5, 8], [0.97, 1, 7], [1, 0, 0]], guard: 'bar', span: 9, gw: 11, grip: [-21, 3], pr: 5.5, pommel: 'cap' }),
-  tanto: fam({ name: 'Tanto', len: 52, prof: [[0, 6.5], [0.84, 6.3], [0.86, 6.3, 6], [1, 2.5, 0]], guard: 'disc', span: 9, gw: 9, grip: [-22, 3], gripStyle: 'cord', pr: 4.8, pommel: 'cap' }),
+  tanto: fam({ name: 'Tanto', len: 52, prof: [[0, 6.5], [0.84, 6.3], [0.86, 6.3, 6], [1, 2.5, 0]], guard: 'disc', span: 9, gw: 9, grip: [-22, 3], gripStyle: 'cord', pr: 4.8, pommel: 'cap', hilt: 'black', gripCol: 'white' }),
   kunai: fam({ name: 'Kunai', len: 46, prof: [[0, 3.5], [0.25, 8.5], [0.55, 7.6], [1, 0]], guard: 'none', gw: 7, grip: [-20, 3], gripStyle: 'cord', pr: 6, pommel: 'ring', hilt: 'iron', material: 'iron', gripCol: 'cord' }),
   karambit: fam({ name: 'Karambit', len: 44, prof: [[0, 7], [0.6, 6], [1, 0]], hook: [0.05, 20, 1.5], guard: 'none', gw: 10, grip: [-20, 3], pr: 6.5, pommel: 'ring' }),
   sickle: fam({ name: 'Sickle', len: 62, prof: [[0, 4.5], [0.5, 7], [1, 0]], hook: [0.08, 22, 2.6], guard: 'bar', span: 6, gw: 10, grip: [-24, 3], gripCol: 'wood', hilt: 'iron', material: 'iron' }),

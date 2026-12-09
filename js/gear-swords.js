@@ -171,7 +171,16 @@ export function bladeGeom(B) {
     for (let j = n - 1; j >= 1; j--) { const u = -a.wr + (a.wl + a.wr) * j / n; const off = jag[j - 1] * 5; end.push([a.p[0] + a.n[0] * u + a.tan[0] * off, a.p[1] + a.n[1] * u + a.tan[1] * off]); }
     end = end.reverse();
   }
-  const outline = L.concat(end.length ? end.slice().reverse() : []).concat(R.slice().reverse());
+  let outline = L.concat(end.length ? end.slice().reverse() : []).concat(R.slice().reverse());
+  // a sharp point is softened to a tiny round (a quadratic through the tip): the game's outline is grown by stamping
+  // the shape round a ring, and on a needle point those stamps show as a scalloped tip when drawn large
+  if (cut >= 1 && B.tip !== 'square' && B.tip !== 'round') {
+    const tip = S[S.length - 1], D = B.tipSoft ?? 3.2, far = (p) => Math.hypot(p[0] - tip[0], p[1] - tip[1]) > D;
+    let i = L.length - 1; while (i > 0 && !far(L[i])) i--;
+    let j = R.length - 1; while (j > 0 && !far(R[j])) j--;
+    const a = L[i], b = R[j], curve = []; for (let k = 1; k < 8; k++) { const u = k / 8; curve.push([(1 - u) * (1 - u) * a[0] + 2 * (1 - u) * u * tip[0] + u * u * b[0], (1 - u) * (1 - u) * a[1] + 2 * (1 - u) * u * tip[1] + u * u * b[1]]); }
+    outline = L.slice(0, i + 1).concat(curve).concat(R.slice(0, j + 1).reverse());
+  }
   // (end points run from the right edge to the left; outline goes down the left edge, so the break is walked left to right)
   const tipPt = cut < 1 ? at(cut).p : S[S.length - 1];
   return { L, R, S, ts, at, outline, tipPt, len, cut, end };
@@ -251,7 +260,7 @@ export const FAMILIES = {
   cutlass: { name: 'Cutlass', len: 60, prof: [[0, 9.5], [0.55, 11], [0.82, 9], [1, 0]], bend: 11, hold: 'pirate', hands: 1, guard: 'bow', span: 16, grip: [-24, 9], pr: 0, from: 'the Pirate' },
   sabre: { name: 'Sabre', len: 70, prof: [[0, 7], [0.82, 6.6], [1, 0]], bend: 13, hold: 'pirate', hands: 1, guard: 'bow', span: 14, grip: [-26, 9], pr: 0, from: 'the Pirate\'s, longer and thinner' },
   scimitar: { name: 'Scimitar', len: 62, prof: [[0, 6.5, 6.5], [0.5, 10.5, 7.5], [0.82, 12.5, 7], [1, 0, 0]], bend: 17, hold: 'pirate', hands: 1, guard: 'cross', down: 6, span: 15, grip: [-24, 9], pr: 6.5 },
-  katana: { name: 'Katana', len: 66, prof: [[0, 4.6], [0.9, 4.3], [1, 0, 1.2]], bend: -5, hold: 'samurai', hands: 1, guard: 'disc', span: 12, grip: [-24, 16], gy: 22, b0: 26, pr: 0, gripStyle: 'cord', from: 'the Samurai' },
+  katana: { name: 'Katana', len: 66, prof: [[0, 4.6], [0.9, 4.3], [1, 0, 1.2]], bend: -5, hold: 'samurai', hands: 1, guard: 'disc', span: 12, grip: [-24, 16], gy: 22, b0: 26, pr: 0, gripStyle: 'cord', hamon: 2, hilt: 'black', gripCol: 'white', from: 'the Samurai' },
   rapier: { name: 'Rapier', len: 80, prof: [[0, 4.4], [0.9, 3.4], [1, 0]], hold: 'paladin', hands: 1, guard: 'swept', span: 20, grip: [-28, 10], pr: 6.5 },
   khopesh: { name: 'Khopesh', len: 64, prof: [[0, 5], [0.36, 5.4], [0.48, 9.5], [0.86, 8], [1, 0]], hook: [0.38, 17, 2.5], hold: 'paladin', hands: 1, guard: 'bar', span: 11, grip: [-28, 9], pr: 6.5, material: 'bronze' },
   great: { name: 'Greatsword', len: 66, prof: [[0, 14], [0.66, 13], [1, 0]], hold: 'oldguard', hands: 2, guard: 'cross', span: 33, grip: [-47, 10], pr: 7.5, from: 'the Old Guard' },
@@ -269,7 +278,7 @@ export const HOLDS = {
   dame: { x: 50, y: 145, a: -34, layer: 'under', native: 'l', who: 'Dame' },
   gladiator: { x: 152, y: 136, a: 12, layer: 'under', who: 'Gladiator' },
   pirate: { x: 50, y: 142, a: -14, layer: 'under', native: 'l', who: 'Pirate' },
-  samurai: { x: 156, y: 108, a: 6, layer: 'under', who: 'Samurai' },
+  samurai: { x: 156, y: 118, a: 6, layer: 'under', who: 'Samurai' }, // (10 lower than his: the plain person has no shoulder plates, and the tsuba, where the grades show, must clear the shoulder)
   oldguard: { x: 94, y: 161, a: 50, layer: 'over', two: true, who: 'Old Guard' },
   // daggers (js/gear-daggers.js)
   bandit: { x: 166, y: 134, a: 18, layer: 'under', who: 'Bandit' },
@@ -355,7 +364,7 @@ function guardPath(S, F, g, gy, bw) {
   }
   if (st === 'disc') { // a tsuba seen from above: a flat oval across the grip (the Samurai's 12 x 5.5)
     const rx = [10, 12, 13, 14, 15.5][g], ry = [4.6, 5.5, 5.8, 6.2, 6.8][g];
-    if (g <= 2) return { d: g === 0 ? rr(0, gy, rx * 2, ry * 1.8, 2) : ell(0, gy, rx, ry), span: rx, band: g >= 2 };
+    if (g <= 2) return { d: g === 0 ? rr(0, gy, rx * 2, ry * 1.8, 2) : ell(0, gy, rx, ry), span: rx, band: g >= 1 };
     const p = []; const lobes = g === 3 ? 4 : 8; for (let i = 0; i < 48; i++) { const a = i / 48 * 2 * Math.PI, r = 1 + (g === 3 ? 0.09 : 0.06) * Math.cos(lobes * a); p.push([Math.cos(a) * rx * r, gy + Math.sin(a) * ry * r]); }
     return { d: blob(p, 1), span: rx, band: true };
   }
@@ -426,10 +435,10 @@ function bladePaint(K, S, F, G, rnd) {
   // wood grain: two long darker lines (flat, low)
   if (M.grain) for (const v of [-0.45, 0.35]) { const P = bladeMap(G, 0.05, G.cut - 0.06, 0.9), pts = []; for (let i = 0; i <= 20; i++) pts.push(P(i / 20, v + 0.08 * Math.sin(i * 0.9 + v * 9))); paint += line(pts, M.half, 1.4, 0.35); }
   // the temper line (katana): the edge side a paler band with a wavy edge, flat
-  if (S.decor.includes('hamon') && G.cut > 0.3) {
+  if ((S.decor.includes('hamon') || (F.hamon != null && g >= F.hamon)) && G.cut > 0.3) {
     const pts = [], edge = [];
-    for (let i = 0; i <= 40; i++) { const t = 0.03 + (G.cut - 0.06) * i / 40, a = G.at(t), w = a.wl * (0.15 + 0.22 * (0.5 + 0.5 * Math.sin(t * G.len / 3.2))); pts.push([a.p[0] - a.n[0] * w, a.p[1] - a.n[1] * w]); edge.push([a.p[0] + a.n[0] * (a.wl + 2), a.p[1] + a.n[1] * (a.wl + 2)]); }
-    paint += `<path d="${'M ' + pts.concat(edge.reverse()).map(([x, y]) => `${f(x)} ${f(y)}`).join(' L ') + ' Z'}" fill="#FFFFFF" opacity="0.4"/>`;
+    for (let i = 0; i <= 40; i++) { const t = 0.03 + (G.cut - 0.06) * i / 40, a = G.at(t), w = a.wr * (0.08 + 0.42 * (0.5 + 0.5 * Math.sin(t * G.len / 3.2))); pts.push([a.p[0] - a.n[0] * (a.wr - w), a.p[1] - a.n[1] * (a.wr - w)]); edge.push([a.p[0] - a.n[0] * (a.wr + 2), a.p[1] - a.n[1] * (a.wr + 2)]); } // (along the dark facet's edge, where a pale band shows)
+    paint += `<path d="${'M ' + pts.concat(edge.reverse()).map(([x, y]) => `${f(x)} ${f(y)}`).join(' L ') + ' Z'}" fill="#FFFFFF" opacity="0.6"/>`;
   }
   if (tb - ta > 0.15) {
     if (S.decor.includes('engraved')) paint += engraving(G, S.engrave, mix(M.bot, INK, 0.55), 0.55, ta, tb);
@@ -488,7 +497,7 @@ export function weaponParts(S, F, key, o = {}) {
   const [g0, g1] = F.grip, gw = F.gw || (F.hands === 2 ? 10 : 9);
   let gripPaint = '';
   const wrapped = S.decor.includes('wrapped') || F.gripStyle === 'cord' || F.gripStyle === 'bound' || g === 0;
-  if (wrapped) { const cord = F.gripStyle === 'cord' && !S.decor.includes('wrapped'), wc = cord ? '#E6DCC6' : g === 0 ? shade(gripCol, 0.62) : light(gripCol, 1.4); for (let y = g0 + 1; y < g1; y += 7) gripPaint += `<path d="M ${f(-gw)} ${f(y)} L ${f(gw)} ${f(y + 5)}" stroke="${wc}" stroke-width="2.6" opacity="${cord ? 0.9 : 0.8}"/>`; }
+  if (wrapped) { const cord = F.gripStyle === 'cord' && !S.decor.includes('wrapped'), lum = hx(gripCol).reduce((a, b) => a + b) / 3, wc = cord ? (lum > 0.5 ? '#2F3240' : '#E6DCC6') : g === 0 ? shade(gripCol, 0.62) : light(gripCol, 1.4); for (let y = g0 + 1; y < g1; y += 7) gripPaint += `<path d="M ${f(-gw)} ${f(y)} L ${f(gw)} ${f(y + 5)}" stroke="${wc}" stroke-width="${cord ? 3 : 2.6}" opacity="${cord ? 0.95 : 0.8}"/>`; } // (the Samurai's cord: dark bands over a pale grip)
   const grip = part(K, rr(0, (g0 + g1) / 2, gw, g1 - g0, 3.2), { fill: F.gripStyle === 'cord' ? K.fill(light(gripCol, 1.25), gripCol) : gripCol, paint: gripPaint });
   m += grip.svg;
   let pommelAt = null;
@@ -500,7 +509,7 @@ export function weaponParts(S, F, key, o = {}) {
   let gPaint = '', guard = null;
   if (gd) {
     if (gd.lash) gPaint += `<path d="M -4.5 ${f(gy - 6)} L 4.5 ${f(gy + 6)} M 4.5 ${f(gy - 6)} L -4.5 ${f(gy + 6)}" stroke="${shade(GRIPS.rag, 0.7)}" stroke-width="3" />`;
-    if (gd.band) gPaint += `<rect x="-20" y="${f(gy - 1.2)}" width="40" height="2.4" fill="${shade(H.bot, 0.7)}" opacity="0.6"/>`;
+    if (gd.band) gPaint += `<rect x="-20" y="${f(gy - 1.5)}" width="40" height="2.5" fill="#F2B53A"/>`; // (the Samurai's gold line across his dark tsuba)
     guard = part(K, gd.d, { fill: K.fill(H.top, H.bot), side: K.side(H.side, 0.5), shadowOn: under, sy: F.gsy || 4, paint: gPaint, rule: gd.rings && gd.rings.length ? 'evenodd' : null });
     m += guard.svg;
   }
