@@ -1,0 +1,99 @@
+{
+ "title": "Round 26: the sporeling, four ways",
+ "topic": "art",
+ "stack": "r26",
+ "cards": [
+  {
+   "id": "sporeling",
+   "kind": "options",
+   "rarity": "uncommon",
+   "title": "Sporeling: which way?",
+   "text": "Your note: no arms, a little strange. Four different directions. Which one?",
+   "why": "It never got past plain. Each picture is large, then game size beside the brute, Ent and Wisp.",
+   "pick": "a2",
+   "details": "Round 25's plain violet cap (option 0) is kept as it is for comparison, in the spread with a fifth try, C. The four tries before this (a wavy cap, a clump, a veil, small side caps) each read as something else, so these are separate directions rather than another polish.\n\nA1: a little mushroom person: the heroes' face in pale mushroom flesh under a broad, low ochre cap, its gills showing as a fringe round the face, two mitts. Reads as a mushroom with a front. Off: at game size the wide brown cap can read as a bread roll or a bean.\n\nA2: the same face under a tall peaked violet cap leaning back, its point trailing behind, a darker ring round the brim. The clearest outline and facing of all. Off: can read as a garlic bulb or a gnome's hat at a glance.\n\nB: a puffball, its pale skin cracked into plates. Its own shape and colour. Off: reads as a turtle shell or a football; no front.\n\nD: an earthstar, a violet ball on a star of six thick rays it walks on. The most original. Off: reads as a flower or a star first; same from every side.\n\nC (in the spread): a ribbed violet cap with two tiny feet. Off: nearly as plain as 0 at game size.\n\nMy pick is A2: a mushroom and a creature with a front at game size, with an outline nothing else in the game has.",
+   "options": [
+    {
+     "id": "a1",
+     "label": "A1: wide gilled cap",
+     "text": "A face under a wide ochre cap.",
+     "image": "../../../docs/clips/spore26/sporeling-a1.png"
+    },
+    {
+     "id": "a2",
+     "label": "A2: peaked cap",
+     "text": "A face under a peaked violet cap.",
+     "image": "../../../docs/clips/spore26/sporeling-a2.png"
+    },
+    {
+     "id": "b",
+     "label": "B: a puffball",
+     "text": "Cracked puffball skin.",
+     "image": "../../../docs/clips/spore26/sporeling-b.png"
+    },
+    {
+     "id": "d",
+     "label": "D: an earthstar",
+     "text": "A ball on a star of rays.",
+     "image": "../../../docs/clips/spore26/sporeling-d.png"
+    }
+   ]
+  },
+  {
+   "id": "sporeling-spread",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Sporeling: all five",
+   "text": "All six side by side with the brute, Ent and Wisp, plus today's sporeling (0) and each one large.",
+   "why": "Tick any you like. The side-by-side picture shows them at game size together on both floors.",
+   "pick": [
+    "a2"
+   ],
+   "items": [
+    {
+     "id": "lineup",
+     "label": "All side by side",
+     "image": "../../../docs/clips/spore26/lineup.png",
+     "text": "Large, then game size facing both ways, light and dark floor."
+    },
+    {
+     "id": "o0",
+     "label": "0: today's",
+     "image": "../../../docs/clips/spore26/sporeling-0.png",
+     "thumb": "../../../docs/clips/spore26/thumbs/sporeling-0.png",
+     "text": "Round 25's plain violet cap, kept for comparison."
+    },
+    {
+     "id": "a1",
+     "label": "A1: wide gilled cap",
+     "image": "../../../docs/clips/spore26/sporeling-a1.png",
+     "thumb": "../../../docs/clips/spore26/thumbs/sporeling-a1.png"
+    },
+    {
+     "id": "a2",
+     "label": "A2: peaked cap",
+     "image": "../../../docs/clips/spore26/sporeling-a2.png",
+     "thumb": "../../../docs/clips/spore26/thumbs/sporeling-a2.png"
+    },
+    {
+     "id": "b",
+     "label": "B: puffball",
+     "image": "../../../docs/clips/spore26/sporeling-b.png",
+     "thumb": "../../../docs/clips/spore26/thumbs/sporeling-b.png"
+    },
+    {
+     "id": "c",
+     "label": "C: cap, tiny feet",
+     "image": "../../../docs/clips/spore26/sporeling-c.png",
+     "thumb": "../../../docs/clips/spore26/thumbs/sporeling-c.png"
+    },
+    {
+     "id": "d",
+     "label": "D: earthstar",
+     "image": "../../../docs/clips/spore26/sporeling-d.png",
+     "thumb": "../../../docs/clips/spore26/thumbs/sporeling-d.png"
+    }
+   ]
+  }
+ ]
+}

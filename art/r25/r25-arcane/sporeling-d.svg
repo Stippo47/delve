@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">
+<!-- SPORELING, option D (lane spore26, round 26): an earthstar, a real mushroom: a round spore ball sitting in the middle of a star of thick pointed rays (its outer skin, split and peeled back), which it walks on. Seen from above: the rays fan out round the ball, their pale inner face up; the ball is soft grey-violet. No hands, no arms, no face. #body. Parts in draw order inside #sprite; the game draws the outline. Facing = DOWN (+y), centre (100,100). -->
+<defs>
+<radialGradient id="gHand" cx="0.38" cy="0.35" r="0.75"><stop offset="0" stop-color="#F8D4B2"/><stop offset="1" stop-color="#DFA57F"/></radialGradient><linearGradient id="gUnder" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A2E2A" stop-opacity="0.5"/><stop offset="0.45" stop-color="#5A2E2A" stop-opacity="0"/></linearGradient><linearGradient id="gFace" x1="0" y1="95" x2="0" y2="153" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#B07560"/><stop offset="0.2" stop-color="#D9A27F"/><stop offset="0.45" stop-color="#F2C7A0"/><stop offset="0.85" stop-color="#F4CBA6"/><stop offset="1" stop-color="#E6B590"/></linearGradient><linearGradient id="gFaceSide" x1="100" y1="0" x2="156" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8A4E36" stop-opacity="0"/><stop offset="1" stop-color="#8A4E36" stop-opacity="0.28"/></linearGradient>
+<path id="s1" d="M 0 20 C 4.3 20 14.5 29.7 16 34 C 17.5 38.3 13.1 48 11 52 C 8.9 56 2.9 64 0 64 C -2.9 64 -8.9 56 -11 52 C -13.1 48 -17.5 38.3 -16 34 C -14.5 29.7 -4.3 20 0 20 Z"/>
+<linearGradient id="g1" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#C9AF8F"/><stop offset="1" stop-color="#B38B5A"/></linearGradient>
+<linearGradient id="g2" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#62492B" stop-opacity="0"/><stop offset="1" stop-color="#62492B" stop-opacity="0.42"/></linearGradient>
+<path id="s2" d="M 0 20 C 4.3 20 14.5 29.7 16 34 C 17.5 38.3 13.1 48 11 52 C 8.9 56 2.9 64 0 64 C -2.9 64 -8.9 56 -11 52 C -13.1 48 -17.5 38.3 -16 34 C -14.5 29.7 -4.3 20 0 20 Z"/>
+<path id="s3" d="M 0 20 C 4.3 20 14.5 29.7 16 34 C 17.5 38.3 13.1 48 11 52 C 8.9 56 2.9 64 0 64 C -2.9 64 -8.9 56 -11 52 C -13.1 48 -17.5 38.3 -16 34 C -14.5 29.7 -4.3 20 0 20 Z"/>
+<path id="s4" d="M 0 20 C 4.3 20 14.5 29.7 16 34 C 17.5 38.3 13.1 48 11 52 C 8.9 56 2.9 64 0 64 C -2.9 64 -8.9 56 -11 52 C -13.1 48 -17.5 38.3 -16 34 C -14.5 29.7 -4.3 20 0 20 Z"/>
+<path id="s5" d="M 0 20 C 4.3 20 14.5 29.7 16 34 C 17.5 38.3 13.1 48 11 52 C 8.9 56 2.9 64 0 64 C -2.9 64 -8.9 56 -11 52 C -13.1 48 -17.5 38.3 -16 34 C -14.5 29.7 -4.3 20 0 20 Z"/>
+<path id="s6" d="M 0 20 C 4.3 20 14.5 29.7 16 34 C 17.5 38.3 13.1 48 11 52 C 8.9 56 2.9 64 0 64 C -2.9 64 -8.9 56 -11 52 C -13.1 48 -17.5 38.3 -16 34 C -14.5 29.7 -4.3 20 0 20 Z"/>
+<path id="s7" d="M 59 100 A 41 41 0 1 0 141 100 A 41 41 0 1 0 59 100 Z"/>
+<clipPath id="u7"><use href="#s1" transform="translate(100 100) rotate(30)"/><use href="#s2" transform="translate(100 100) rotate(90)"/><use href="#s3" transform="translate(100 100) rotate(150)"/><use href="#s4" transform="translate(100 100) rotate(210)"/><use href="#s5" transform="translate(100 100) rotate(270)"/><use href="#s6" transform="translate(100 100) rotate(330)"/></clipPath>
+<linearGradient id="g3" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#9B8BB2"/><stop offset="1" stop-color="#776296"/></linearGradient>
+<linearGradient id="g4" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3E334F" stop-opacity="0"/><stop offset="1" stop-color="#3E334F" stop-opacity="0.42"/></linearGradient>
+</defs>
+<g id="sprite">
+<g id="body">
+<use href="#s1" transform="translate(100 100) rotate(30)" fill="url(#g1)"/><use href="#s1" transform="translate(100 100) rotate(30)" fill="url(#g2)"/>
+<use href="#s2" transform="translate(100 100) rotate(90)" fill="url(#g1)"/><use href="#s2" transform="translate(100 100) rotate(90)" fill="url(#g2)"/>
+<use href="#s3" transform="translate(100 100) rotate(150)" fill="url(#g1)"/><use href="#s3" transform="translate(100 100) rotate(150)" fill="url(#g2)"/>
+<use href="#s4" transform="translate(100 100) rotate(210)" fill="url(#g1)"/><use href="#s4" transform="translate(100 100) rotate(210)" fill="url(#g2)"/>
+<use href="#s5" transform="translate(100 100) rotate(270)" fill="url(#g1)"/><use href="#s5" transform="translate(100 100) rotate(270)" fill="url(#g2)"/>
+<use href="#s6" transform="translate(100 100) rotate(330)" fill="url(#g1)"/><use href="#s6" transform="translate(100 100) rotate(330)" fill="url(#g2)"/>
+<g clip-path="url(#u7)"><use href="#s7" transform="translate(0 5) " fill="#2B2230" opacity="0.3"/></g><use href="#s7" fill="url(#g3)"/><use href="#s7" fill="url(#g4)"/>
+</g>
+</g>
+</svg>

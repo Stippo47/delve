@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">
+<!-- SPORELING, option A2 (lane spore26, round 26): a little mushroom person: the heroes' head in pale mushroom flesh with their mouth (no eyes), under a tall peaked cap of muted violet (a liberty-cap mushroom) leaning back, so from above its point trails out behind the head; a darker ring painted flat round the brim, following its edge, and faint streaks running up toward the point. No spots. Two mitts (no arms). #arm-l/#arm-r, #body. Parts in draw order inside #sprite; the game draws the outline. Facing = DOWN (+y), centre (100,100). -->
+<defs>
+<radialGradient id="gHand" cx="0.38" cy="0.35" r="0.75"><stop offset="0" stop-color="#F8D4B2"/><stop offset="1" stop-color="#DFA57F"/></radialGradient><linearGradient id="gUnder" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A2E2A" stop-opacity="0.5"/><stop offset="0.45" stop-color="#5A2E2A" stop-opacity="0"/></linearGradient><linearGradient id="gFace" x1="0" y1="95" x2="0" y2="153" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#B07560"/><stop offset="0.2" stop-color="#D9A27F"/><stop offset="0.45" stop-color="#F2C7A0"/><stop offset="0.85" stop-color="#F4CBA6"/><stop offset="1" stop-color="#E6B590"/></linearGradient><linearGradient id="gFaceSide" x1="100" y1="0" x2="156" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8A4E36" stop-opacity="0"/><stop offset="1" stop-color="#8A4E36" stop-opacity="0.28"/></linearGradient>
+<path id="s1" d="M -2 -11 H 2 A 10 10 0 0 1 12 -1 V 1 A 10 10 0 0 1 2 11 H -2 A 10 10 0 0 1 -12 1 V -1 A 10 10 0 0 1 -2 -11 Z"/>
+<linearGradient id="g1" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#F4EEE3"/><stop offset="1" stop-color="#D9C397"/></linearGradient>
+<linearGradient id="g2" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8F7032" stop-opacity="0"/><stop offset="1" stop-color="#8F7032" stop-opacity="0.42"/></linearGradient>
+<path id="s2" d="M -2 -11 H 2 A 10 10 0 0 1 12 -1 V 1 A 10 10 0 0 1 2 11 H -2 A 10 10 0 0 1 -12 1 V -1 A 10 10 0 0 1 -2 -11 Z"/>
+<clipPath id="u2"><use href="#s1" transform="translate(50 142) rotate(-12)"/></clipPath>
+<linearGradient id="gSporeFace" x1="0" y1="95" x2="0" y2="153" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8E7E6A"/><stop offset="0.25" stop-color="#E9D7AE"/><stop offset="0.5" stop-color="#F2E8D2"/><stop offset="0.85" stop-color="#F2E8D2"/><stop offset="1" stop-color="#E2D4B6"/></linearGradient>
+<path id="s3" d="M 100 47.8 C 129.6 47.8 147.8 68.7 147.8 98.3 C 147.8 122.6 136.5 140 120.9 147.8 C 113.9 151.3 107 153.1 100 153.1 C 93 153.1 86.1 151.3 79.1 147.8 C 63.5 140 52.1 122.6 52.1 98.3 C 52.1 68.7 70.4 47.8 100 47.8 Z"/>
+<clipPath id="c3"><use href="#s3"/></clipPath>
+<path id="s4" d="M 100 2 C 104.8 2 110 16.8 116 24 C 122 31.2 133.1 42.2 140 50 C 146.9 57.8 158.4 68.5 162 76 C 165.6 83.5 166.1 94.3 164 100 C 161.9 105.7 154 112.8 148 114 C 142 115.2 131.2 109.2 124 108 C 116.8 106.8 107.2 106 100 106 C 92.8 106 83.2 106.8 76 108 C 68.8 109.2 58 115.2 52 114 C 46 112.8 38.1 105.7 36 100 C 33.9 94.3 34.4 83.5 38 76 C 41.6 68.5 53.1 57.8 60 50 C 66.9 42.2 78 31.2 84 24 C 90 16.8 95.2 2 100 2 Z"/>
+<clipPath id="u4"><use href="#s1" transform="translate(50 142) rotate(-12)"/><use href="#s2" transform="translate(150 142) rotate(12)"/><use href="#s3"/></clipPath>
+<linearGradient id="g3" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#8777A1"/><stop offset="1" stop-color="#695882"/></linearGradient>
+<linearGradient id="g4" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#372E45" stop-opacity="0"/><stop offset="1" stop-color="#372E45" stop-opacity="0.42"/></linearGradient>
+<clipPath id="c4"><use href="#s4"/></clipPath>
+</defs>
+<g id="sprite">
+<g id="arm-l" data-pivot="60 128"><!-- a little mitt -->
+<use href="#s1" transform="translate(50 142) rotate(-12)" fill="url(#g1)"/><use href="#s1" transform="translate(50 142) rotate(-12)" fill="url(#g2)"/>
+</g>
+<g id="arm-r" data-pivot="140 128"><!-- a little mitt -->
+<g clip-path="url(#u2)"><use href="#s2" transform="translate(0 3) translate(150 142) rotate(12)" fill="#2B2230" opacity="0.3"/></g><use href="#s2" transform="translate(150 142) rotate(12)" fill="url(#g1)"/><use href="#s2" transform="translate(150 142) rotate(12)" fill="url(#g2)"/>
+</g>
+<g id="body">
+<use href="#s3" fill="url(#gSporeFace)"/><g clip-path="url(#c3)"><rect x="100" y="40" width="56" height="120" fill="url(#gFaceSide)" opacity="0.6"/></g>
+<path d="M96 141 Q100 143.5 104 141" fill="none" stroke="#B89A78" stroke-width="2.5" stroke-linecap="round"/>
+<g clip-path="url(#u4)"><use href="#s4" transform="translate(0 4) " fill="#2B2230" opacity="0.25"/></g><use href="#s4" fill="url(#g3)"/><use href="#s4" fill="url(#g4)"/><g clip-path="url(#c4)"><path d="M 91 30 Q 74.8 60 64 92 M 96.5 30 Q 90.2 60 86 92 M 103.5 30 Q 109.8 60 114 92 M 109 30 Q 125.2 60 136 92" fill="none" stroke="#665482" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/><path d="M 100 2 C 104.8 2 110 16.8 116 24 C 122 31.2 133.1 42.2 140 50 C 146.9 57.8 158.4 68.5 162 76 C 165.6 83.5 166.1 94.3 164 100 C 161.9 105.7 154 112.8 148 114 C 142 115.2 131.2 109.2 124 108 C 116.8 106.8 107.2 106 100 106 C 92.8 106 83.2 106.8 76 108 C 68.8 109.2 58 115.2 52 114 C 46 112.8 38.1 105.7 36 100 C 33.9 94.3 34.4 83.5 38 76 C 41.6 68.5 53.1 57.8 60 50 C 66.9 42.2 78 31.2 84 24 C 90 16.8 95.2 2 100 2 Z M 100 16 C 103.9 16 108.2 28 113 34 C 117.8 40 126.5 49.4 132 56 C 137.6 62.6 147.2 72 150 78 C 152.8 84 152.5 92.4 151 96 C 149.5 99.6 144.3 101.8 140 102 C 135.7 102.2 128 98 122 97 C 116 96 106.6 95 100 95 C 93.4 95 84 96 78 97 C 72 98 64.3 102.2 60 102 C 55.6 101.8 50.5 99.6 49 96 C 47.5 92.4 47.1 84 50 78 C 52.9 72 62.5 62.6 68 56 C 73.5 49.4 82.2 40 87 34 C 91.8 28 96.1 16 100 16 Z" fill="#5C4C7A" fill-rule="evenodd" opacity="0.55"/></g>
+</g>
+</g>
+</svg>
