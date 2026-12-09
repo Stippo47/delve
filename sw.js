@@ -1,5 +1,5 @@
 // Keeps the whole game on the phone so it opens with no signal. Bump VERSION on every release.
-const VERSION = '0.71.4';
+const VERSION = '0.72.0';
 const CACHE = `delve-${VERSION}`;
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png',
   'icons/icon-512.png', 'js/agile.js', 'js/armour.js', 'js/audio.js', 'js/audio20.js', 'js/audio21.js',
@@ -18,10 +18,10 @@ const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-180.png',
   'js/gear-axes.js', 'js/gear-blunt.js', 'js/gear-body.js', 'js/gear-casters.js', 'js/gear-charms.js',
   'js/gear-cloaks.js', 'js/gear-daggers.js', 'js/gear-hats.js', 'js/gear-kit-heavy.js', 'js/gear-kit.js',
   'js/gear-polearms.js', 'js/gear-ranged.js', 'js/gear-shields.js', 'js/gear-swords.js', 'js/height.js',
-  'js/heroes-water.js', 'js/heroes.js', 'js/heroes2.js', 'js/heroes3.js', 'js/herotune.js', 'js/hpstyle.js',
-  'js/hud.js', 'js/icons-r19-alt.js', 'js/icons-r19.js', 'js/icons.js', 'js/inspect.js', 'js/kits-charm.js',
-  'js/kits-water.js', 'js/kits.js', 'js/kits2.js', 'js/kits3.js', 'js/layers.js', 'js/layout.js', 'js/leash.js',
-  'js/looks.js', 'js/looks2.js', 'js/main.js', 'js/map.js', 'js/meta.js', 'js/mob.js', 'js/move20.js',
+  'js/heroes-water.js', 'js/heroes.js', 'js/heroes2.js', 'js/heroes3.js', 'js/herotune.js', 'js/hold.js',
+  'js/hpstyle.js', 'js/hud.js', 'js/icons-r19-alt.js', 'js/icons-r19.js', 'js/icons.js', 'js/inspect.js',
+  'js/kits-charm.js', 'js/kits-water.js', 'js/kits.js', 'js/kits2.js', 'js/kits3.js', 'js/layers.js', 'js/layout.js',
+  'js/leash.js', 'js/looks.js', 'js/looks2.js', 'js/main.js', 'js/map.js', 'js/meta.js', 'js/mob.js', 'js/move20.js',
   'js/movetext.js', 'js/numbers.js', 'js/pager.js', 'js/parts.js', 'js/path.js', 'js/potions.js',
   'js/preview-scenes.js', 'js/preview-sim.js', 'js/preview.js', 'js/prices.js', 'js/progress.js', 'js/puddles.js',
   'js/recolor.js', 'js/render.js', 'js/save.js', 'js/scenery.js', 'js/sfx.js', 'js/sfx21-list.js',

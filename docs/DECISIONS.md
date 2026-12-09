@@ -1955,3 +1955,4 @@ and with its own outline separately, but maybe held further from body". Lane hol
 behind ?hold= / ?atk= (game and Dresser), filmed with sword+shield, two-handed axe, spear, staff, bow. Also running:
 fix26 (door crowns flush, sea void, casting items follow the arm, behind switches) and spore26 (sporeling options).
 - 0.71.4: lane fix26 merged: ?floorpad=56 (door crowns flush), ?seavoid=1 (a place sets its own void colour; no current room does), casting items arm-*-weapon follow their arm (no art changes).
+- 0.72.0: lane hold26 merged: js/hold.js, ?hold=a..e (on top with own outline, held out 7/14, hands on top) and ?atk=a..c (weighty, arc) in game and Dresser; default unchanged. Lead pick: hold c + atk c.
