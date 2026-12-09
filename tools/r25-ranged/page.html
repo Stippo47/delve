@@ -1,0 +1,157 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><base href="/"><title>r25-ranged preview</title>
+<style>html,body{margin:0;height:100%;background:#2F2734;overflow:hidden}canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script type="module">
+// Round 25 art lane r25-ranged: a preview-only page (nothing here is part of the game). Every picture is drawn by the
+// game's own part renderer (js/parts.js: loadArt / getRig / paintRig and the ink outline it grows), as
+// tools/e24-arcane/page.html does. Pieces come from js/gear-ranged.js as SVG text, handed to the renderer as blob URLs.
+//   window.board(spec)  one item: alone (zoomed, the outline zoomed with it), held by the plain person (large), then the
+//                       person at game size in four facings on a light and a dark floor, the matching hero beside them
+//   window.side(spec)   several pieces side by side at one scale (studies and critiques)
+//   window.arena(spec)  a themed room with heroes and folk holding the new gear at game size; screenshot the page
+//   window.film(spec)   frames of the drawing pose (the drawing hand pulled back, the arrow riding with it)
+import { DEFS } from '/js/units.js';
+import { getRig, paintRig, loadArt } from '/js/parts.js';
+import { loadSprites, headR } from '/js/sprites.js';
+import { layout, draw as drawWorld, setZoom, snapCamera, view } from '/js/render.js';
+import { makeWorld, spawn } from '/js/sim.js';
+import { THEMES } from '/js/themes.js';
+import { buildGrid } from '/js/path.js';
+const G = await import('/js/gear-ranged.js?v=' + Date.now());
+const PXU = 414 / 494 * 0.8 * 3; // pixels per room unit on a phone at dpr 3
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const cv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+const BG = '#EDE6D8', INK = '#2B2230', PANEL = '#E3DAC6';
+const blobs = new Map();
+const blobOf = (text) => { if (blobs.has(text)) return blobs.get(text); const u = URL.createObjectURL(new Blob([text], { type: 'image/svg+xml' })); blobs.set(text, u); return u; };
+// what to draw: { url } (a file or '@kind'), or { item: spec }, { folk: spec, f: folkSpec }, { ammo: spec }, { svg }
+function svgOf(it) {
+  if (it.svg) return it.svg;
+  if (it.item) return G.rangedSvg(it.item, { pre: 'i' });
+  if (it.folk) return G.rangedOnFolk(it.folk, it.f || {}, { pre: 'f' });
+  if (it.ammo) return G.ammoSvg(it.ammo, { pre: 'a', flat: it.flat !== false });
+  return null;
+}
+// zoomed about (cx, cy) by z: the sprite's transform, and the bow string's numbers too (js/parts.js draws the string live
+// from its path's numbers, outside the raster, so it would not follow the transform)
+const zoomed = (text, z) => { if (!z) return text; const [cx, cy, k] = z, X = (x, y) => [100 + (x - cx) * k, 100 + (y - cy) * k].map((v) => Math.round(v * 10) / 10).join(' ');
+  text = text.replace(/(<path id="string" d=")M ([\d.-]+) ([\d.-]+) L ([\d.-]+) ([\d.-]+) L ([\d.-]+) ([\d.-]+)("[^>]*stroke-width=")([\d.]+)/, (m, a, x1, y1, x2, y2, x3, y3, b, w) => `${a}M ${X(+x1, +y1)} L ${X(+x2, +y2)} L ${X(+x3, +y3)}${b}${Math.round(w * k * 100) / 100}`);
+  return text.replace('<g id="sprite"', `<g id="sprite" transform="translate(100 100) scale(${k}) translate(${-cx} ${-cy})"`); };
+async function resolve(it) {
+  if (it.url && it.url.startsWith('@')) { const k = it.url.slice(1), d = DEFS[k], b = d.variantOf ? { ...DEFS[d.variantOf], ...d } : d; const text = await (await fetch(b.art)).text(); return { url: b.art, sizeU: b.vr * 220 / (b.headR || headR(k)) * (b.size || 1), text }; }
+  if (it.url) { const text = await (await fetch(it.url)).text(); return { url: it.url, sizeU: it.sizeU || 86.4, text }; }
+  const text = svgOf(it); return { url: blobOf(text), sizeU: it.sizeU || 86.4, text };
+}
+async function ready(url, px, sizeU) {
+  await loadArt(url);
+  for (let i = 0; i < 300; i++) { const s = getRig(url, px, sizeU); const want = Math.min(640, px * 248 / 220); if (s && s.ready && Math.abs(s.px - want) / want < 0.15) return s; await sleep(30); }
+  return getRig(url, px, sizeU);
+}
+// the drawn box of a rig, in SVG units (its layers' crops, less the outline margin)
+function boxOf(set) { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; const m = (set.line || 6) + 2 / set.k; for (const L of set.layers) { if (L.bareOf || L.gearOf) continue; x0 = Math.min(x0, L.x + m); y0 = Math.min(y0, L.y + m); x1 = Math.max(x1, L.x + L.w - m); y1 = Math.max(y1, L.y + L.h - m); } return [x0, y0, x1, y1]; }
+function put(g, set, cx, cy, k, deg = 0, pose = {}) { g.save(); g.translate(cx, cy); g.rotate(deg * Math.PI / 180); g.transform(k, 0, 0, k, -100 * k, -100 * k); paintRig(g, set, pose, 'normal'); g.restore(); }
+// a piece zoomed to fill a square of S pixels (its outline zoomed with it: drawn for a figure 1/z the size)
+async function zoomFill(it, S, fill = 0.8, zmax = 4) {
+  const r = await resolve(it);
+  const probe = await ready(r.url, 300, r.sizeU), [x0, y0, x1, y1] = boxOf(probe);
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, ext = Math.max(x1 - x0, y1 - y0) + 2 * probe.line;
+  const z = Math.min(zmax, 200 * fill / ext);
+  const url = blobOf(zoomed(r.text, [cx, cy, z]));
+  const k = S / 248, set = await ready(url, 220 * k, r.sizeU / z);
+  return { set, k, z };
+}
+function label(g, t, x, y, size = 16, col = INK, align = 'left', w = 700) { g.fillStyle = col; g.font = `${w} ${size}px Segoe UI, system-ui, sans-serif`; g.textAlign = align; g.fillText(t, x, y); g.textAlign = 'left'; }
+function rrect(g, x, y, w, h, r, col) { g.fillStyle = col; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); }
+async function gameRow(g, items, x, y, w, dark) {
+  const h = 150; rrect(g, x, y, w, h, 18, dark ? '#3A3440' : '#7A8A5C');
+  label(g, 'game size', x + 22, y + 34, 15, dark ? '#E8E0F0' : '#F4F0E0', 'left', 600);
+  const cells = []; for (const it of items) for (const deg of it.facings || [0]) cells.push([it, deg]);
+  const cw = (w - 140) / cells.length;
+  for (let i = 0; i < cells.length; i++) {
+    const [it, deg] = cells[i], r = await resolve(it), gk = PXU * r.sizeU / 220, set = await ready(r.url, 220 * gk, r.sizeU);
+    put(g, set, x + 130 + cw * i + cw / 2, y + h / 2 + 4, gk, deg);
+    if (it.tag && deg === (it.facings || [0])[0]) label(g, it.tag, x + 130 + cw * i + cw / 2, y + h - 10, 12, dark ? '#CFC6D8' : '#EEF0DC', 'center', 600);
+  }
+}
+window.board = async (spec) => {
+  const S = 640, pad = 30, W = pad * 3 + S * 2, top = 96, H = top + S + 30 + 150 * 2 + 16 + 50;
+  const c = cv(W, H), g = c.getContext('2d'); g.fillStyle = BG; g.fillRect(0, 0, W, H);
+  label(g, spec.title || '', pad, 46, 32); label(g, spec.sub || '', pad, 78, 17, '#6b6070', 'left', 600);
+  rrect(g, pad, top, S, S, 22, PANEL); rrect(g, pad * 2 + S, top, S, S, 22, PANEL);
+  if (spec.alone) { const a = await zoomFill(spec.alone, S, spec.fill || 0.78, spec.zmax || 4); put(g, a.set, pad + S / 2, top + S / 2, a.k); label(g, spec.aloneLabel || 'alone', pad + 20, top + S - 18, 14, '#8a7f86', 'left', 600); }
+  if (spec.held) { const z = spec.heldZoom || [100, 128, 1.35]; const r = await resolve(spec.held); const url = blobOf(zoomed(r.text, z)); const k = S / 248, set = await ready(url, 220 * k, r.sizeU / z[2]); put(g, set, pad * 2 + S * 1.5, top + S / 2, k); label(g, spec.heldLabel || 'held', pad * 2 + S + 20, top + S - 18, 14, '#8a7f86', 'left', 600); }
+  const row = (spec.game || [spec.held]).filter(Boolean).map((it) => ({ facings: [0, -90, 180, 90], ...it }));
+  if (spec.ref) row.push({ facings: [0, 180], ...spec.ref });
+  const y1 = top + S + 30;
+  await gameRow(g, row, pad, y1, W - pad * 2, false);
+  await gameRow(g, row, pad, y1 + 150 + 16, W - pad * 2, true);
+  label(g, 'Drawn by the game renderer (js/parts.js). Game size: phone at 3x, facings down, right, up, left' + (spec.ref ? '; last: ' + (spec.refName || 'the approved hero') : '') + '.', pad, H - 18, 13, '#6b6070', 'left', 600);
+  return c.toDataURL('image/png');
+};
+// side by side: items [{ ...what, label, zoom: [cx, cy, z] | null, liked }], each drawn in a cell of size cell px
+window.side = async (spec) => {
+  const cell = spec.cell || 420, pad = 24, n = spec.items.length, cols = Math.min(n, spec.cols || n), rows = Math.ceil(n / cols), head = spec.title ? 60 : 16;
+  const W = pad + cols * (cell + pad), H = head + rows * (cell + 44 + pad) + (spec.game ? 140 : 0);
+  const c = cv(W, H), g = c.getContext('2d'); g.fillStyle = BG; g.fillRect(0, 0, W, H);
+  if (spec.title) label(g, spec.title, pad, 40, 24);
+  for (let i = 0; i < n; i++) {
+    const it = spec.items[i], x = pad + (i % cols) * (cell + pad), y = head + Math.floor(i / cols) * (cell + 44 + pad);
+    rrect(g, x, y, cell, cell, 16, it.liked ? '#D8E2C8' : PANEL);
+    const r = await resolve(it), z = it.zoom || [100, 100, 1];
+    const url = r.text ? blobOf(zoomed(r.text, z)) : r.url; const k = cell / 248, set = await ready(url, 220 * k, r.sizeU / z[2]);
+    put(g, set, x + cell / 2, y + cell / 2, k, it.deg || 0);
+    label(g, it.label || '', x + cell / 2, y + cell + 28, 16, INK, 'center');
+  }
+  if (spec.game) { const y = H - 186; rrect(g, pad, y, W - pad * 2, 170, 14, '#7A8A5C'); const cw = (W - pad * 2) / n;
+    for (let i = 0; i < n; i++) { const r = await resolve(spec.items[i]); const gk = PXU * r.sizeU / 220, set = await ready(r.url, 220 * gk, r.sizeU); put(g, set, pad + cw * i + cw / 2, y + 85, gk, 0); } }
+  return c.toDataURL('image/png');
+};
+// frames of the drawing pose: pose { 'arm-r': { dy } } pulled back step by step (what poseFor does for the Archer)
+window.film = async (spec) => {
+  const S = spec.size || 560, r = await resolve(spec.what), z = spec.zoom || [100, 130, 1.5];
+  const url = blobOf(zoomed(r.text, z)), k = S / 248, set = await ready(url, 220 * k, r.sizeU / z[2]);
+  const out = [];
+  for (let i = 0; i < spec.frames; i++) {
+    const t = i / (spec.frames - 1), pull = -Math.sin(Math.PI * t) * (spec.pull || 18) / z[2];
+    const c = cv(S, S), g = c.getContext('2d'); g.fillStyle = PANEL; g.fillRect(0, 0, S, S);
+    put(g, set, S / 2, S / 2, k, 0, { 'arm-r': { dy: pull } });
+    out.push(c.toDataURL('image/png'));
+  }
+  return out;
+};
+// spec: { theme, W, H, zoom, units: [{ kind | what (as above) , x, y, face(deg, 0 = +x), team }] }
+window.arena = async (spec) => {
+  const canvas = document.getElementById('c'), ctx = canvas.getContext('2d');
+  for (const [i, u] of spec.units.entries()) if (!u.kind && u.url && u.url.startsWith('@')) u.kind = u.url.slice(1); else if (!u.kind) { const r = await resolve(u); u.kind = 'r25-' + i; DEFS[u.kind] = { ...DEFS.skeleton, team: 'enemy', name: u.kind, art: r.url, headR: 54, vr: r.sizeU * 54 / 220, r: 26, attackAnim: 'swing', res: undefined, size: 1 }; }
+  await loadSprites();
+  for (const u of spec.units) if (DEFS[u.kind] && DEFS[u.kind].art) await loadArt(DEFS[u.kind].art);
+  const w = makeWorld(spec.W || 620, spec.H || 494);
+  w.doors = []; w.cleared = true; w.cells = null; w.theme = THEMES[spec.theme || 'crypt']; w.walls = []; buildGrid(w);
+  for (const u of spec.units) { const s = spawn(w, u.kind, u.x, u.y); s.facing = (u.face || 0) * Math.PI / 180; s.mvA = s.facing; if (u.team) s.team = u.team; s.spd = 0; s.bob = 0; }
+  setZoom(spec.zoom || 0.8); snapCamera();
+  for (let i = 0; i < 14; i++) { layout(canvas, w, 20, 10); drawWorld(ctx, w); await sleep(150); }
+  return { scale: view.scale, dpr: view.dpr };
+};
+// the effect anchors (fxAnchor) drawn over the held weapons: the line in teal, the point as a ring
+window.anchors = async (spec) => {
+  const cell = spec.cell || 360, pad = 20, n = spec.items.length, cols = Math.min(n, spec.cols || 4), rows = Math.ceil(n / cols);
+  const W = pad + cols * (cell + pad), H = 60 + rows * (cell + 40 + pad);
+  const c = cv(W, H), g = c.getContext('2d'); g.fillStyle = BG; g.fillRect(0, 0, W, H);
+  label(g, spec.title || '', pad, 40, 22);
+  for (let i = 0; i < n; i++) {
+    const it = spec.items[i], x = pad + (i % cols) * (cell + pad), y = 60 + Math.floor(i / cols) * (cell + 40 + pad);
+    rrect(g, x, y, cell, cell, 14, PANEL);
+    const r = await resolve({ folk: it.spec, f: it.f }), z = it.zoom || [100, 150, 1.3], url = blobOf(zoomed(r.text, z)), k = cell / 248;
+    const set = await ready(url, 220 * k, r.sizeU / z[2]); put(g, set, x + cell / 2, y + cell / 2, k);
+    const A = G.fxAnchor(it.spec, (it.f || {}).body), M = ([px, py]) => [x + cell / 2 + (100 + (px - z[0]) * z[2] - 100) * k, y + cell / 2 + (100 + (py - z[1]) * z[2] - 100) * k];
+    g.strokeStyle = 'rgba(30,170,160,0.95)'; g.lineWidth = 4; g.setLineDash([10, 6]); g.beginPath(); g.moveTo(...M(A.line[0])); g.lineTo(...M(A.line[1])); g.stroke(); g.setLineDash([]);
+    g.strokeStyle = '#E0306A'; g.lineWidth = 4; g.beginPath(); g.arc(...M(A.point), 12, 0, Math.PI * 2); g.stroke();
+    label(g, it.label || '', x + cell / 2, y + cell + 26, 15, INK, 'center');
+  }
+  return c.toDataURL('image/png');
+};
+window.svgText = (it) => svgOf(it);
+window.anchor = (spec, build) => G.fxAnchor ? G.fxAnchor(spec, build) : null;
+window.pageReady = true;
+</script></body></html>

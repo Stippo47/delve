@@ -64,6 +64,11 @@ function splitSvg(text) {
     root.setAttribute('viewBox', `${B0} ${B0} ${BOX} ${BOX}`);
     root.removeAttribute('width'); root.removeAttribute('height');
     const L = { id, pivot, moves: /^(arm-|back|front|top)/.test(id) && el.hasAttribute('data-pivot'), text: ser.serializeToString(root) };
+    // (round 25, lane r25-ranged: "arrows/ammo should be separate/ rendered with own outline on weapon": a part marked
+    // data-ink="own" gets its outline drawn just under itself, over the parts before it, not in the shared outline pass;
+    // data-follow="arm-r" makes it ride with that arm's pose (the nocked arrow with the drawing hand). No art used it before.)
+    if (el.getAttribute('data-ink') === 'own') L.own = true;
+    if (el.getAttribute('data-follow')) L.follow = el.getAttribute('data-follow');
     layers.push(L);
     // round 19 (lane rogue19, Disarmed): an arm that holds a weapon also gets a bare copy, the hand alone (drawn in its
     // place while its owner is disarmed: pose[arm].bare)
@@ -78,6 +83,7 @@ function splitSvg(text) {
   // poseFor puts it under the body while the other hand holds the weapon (pose.under; paintRig)
   const bodyAt = kids.findIndex((el) => el.getAttribute('id') === 'body'), free = new Set();
   kids.forEach((el, i) => { const id = el.getAttribute('id') || ''; if (bodyAt >= 0 && i > bodyAt && /^arm-[lr]$/.test(id) && el.querySelectorAll('path,rect,circle,ellipse,polygon,line,use').length <= 3) free.add(id); });
+  for (const L of layers) if (L.follow) { const T = layers.find((x) => x.id === L.follow); if (T) { L.pivot = T.pivot; L.moves = T.moves; } } // (round 25, lane r25-ranged)
   return { layers, string, line, free, has: Object.fromEntries(layers.map((l) => [l.id, true])) };
 }
 
@@ -149,7 +155,7 @@ async function buildSet(rig, px, line) {
     }
     const w = x1 - x0, h = y1 - y0;
     const img = canvas(w, h); img.getContext('2d').drawImage(cvs[i], -x0, -y0);
-    out.push({ id: l.id, bareOf: l.bareOf, gearOf: l.gearOf, pivot: l.pivot, moves: l.moves, img, ink: grow(img, line * k, INK), x: B0 + x0 / k, y: B0 + y0 / k, w: w / k, h: h / k, tints: {}, dom });
+    out.push({ id: l.id, bareOf: l.bareOf, gearOf: l.gearOf, pivot: l.pivot, moves: l.moves, own: l.own, follow: l.follow, img, ink: grow(img, line * k, INK), x: B0 + x0 / k, y: B0 + y0 / k, w: w / k, h: h / k, tints: {}, dom }); // (round 25, lane r25-ranged: own, follow)
   });
   for (const L of out) if (L.bareOf) { const A = out.find((x) => x.id === L.bareOf); if (A) A.hasBare = true; } // (round 19: Disarmed)
   const set = { px, k, line, layers: out, string: rig.string, used: 0, dom: topOf(all) };
@@ -177,7 +183,10 @@ export function growInk(src, r, color) { return grow(src, r, color); }
 function grow(src, r, color) {
   const c = canvas(src.width, src.height), g = c.getContext('2d');
   const ring = (rr, n, ph) => { for (let i = 0; i < n; i++) { const a = (i + ph) / n * Math.PI * 2; g.drawImage(src, Math.cos(a) * rr, Math.sin(a) * rr); } };
-  g.drawImage(src, 0, 0); ring(r, 24, 0); ring(r * 0.55, 12, 0.5);
+  // (round 25, lane r25-ranged: "Why outline pixelated": at a big size 24 stamps leave teeth round sharp points; the stamps
+  // now sit at most about 2 px apart round the ring. At game size r is a few pixels, so nothing changes there.)
+  const n = Math.max(24, Math.ceil(Math.PI * r));
+  g.drawImage(src, 0, 0); ring(r, n, 0); ring(r * 0.55, Math.max(12, n >> 1), 0.5);
   g.globalCompositeOperation = 'source-in'; g.fillStyle = color; g.fillRect(0, 0, c.width, c.height);
   return c;
 }
@@ -188,7 +197,7 @@ function grow(src, r, color) {
 export function growOwn(src, r) {
   const c = canvas(src.width, src.height), g = c.getContext('2d');
   const ring = (rr, n, ph) => { for (let i = 0; i < n; i++) { const a = (i + ph) / n * Math.PI * 2; g.drawImage(src, Math.cos(a) * rr, Math.sin(a) * rr); } };
-  ring(r, 24, 0); ring(r * 0.55, 12, 0.5); g.drawImage(src, 0, 0);
+  const n = Math.max(24, Math.ceil(Math.PI * r)); ring(r, n, 0); ring(r * 0.55, Math.max(12, n >> 1), 0.5); g.drawImage(src, 0, 0); // (round 25, lane r25-ranged: as grow)
   try { const d = g.getImageData(0, 0, c.width, c.height); shadePixels(d.data); g.putImageData(d, 0, 0); }
   catch { g.globalCompositeOperation = 'source-atop'; g.globalAlpha = OLCOL.k; g.fillStyle = INK; g.fillRect(0, 0, c.width, c.height); }
   return c;
@@ -368,8 +377,8 @@ function strokeString(g, pts, color, w) {
 // given. shift: our summons' cool hue (round 8; they wore a purple outline in round 7).
 // a part that's away (the Falconer's falcon in flight); round 19 (lane rogue19): an arm's bare copy is drawn only while
 // its arm is bare (pose[arm].bare: its owner disarmed), and the arm itself not then
-const hidden = (pose, L) => { if (L.gearOf) return true; const p = pose && pose[L.bareOf || L.id]; return L.bareOf ? !(p && p.bare) || !!p.hide : !!(p && (p.hide || (p.bare && L.hasBare))); };
-const pOf = (pose, L) => pose[L.bareOf || L.id];
+const hidden = (pose, L) => { if (L.gearOf) return true; if (L.follow) { const q = pose && pose[L.follow]; return !!(q && (q.hide || q.bare)); } /* (round 25, lane r25-ranged: ammo goes with its arm, and when it is disarmed) */ const p = pose && pose[L.bareOf || L.id]; return L.bareOf ? !(p && p.bare) || !!p.hide : !!(p && (p.hide || (p.bare && L.hasBare))); };
+const pOf = (pose, L) => pose[L.follow || L.bareOf || L.id]; // (round 25, lane r25-ranged: L.follow)
 export function paintRig(g, set, pose, mode = 'normal', ink = null, shift = false, border = null, dark = 0) { // (round 21, lane clarity21: dark, 0..1, the parts drawn that much darker: health, clarity.js)
   const Ls = overLast(underFirst(set.layers, pose && pose.under), pose && pose.over), str = set.string ? stringPts(set, pose) : null, strLayer = set.string && set.string.layer;
   if (border && mode === 'normal') {
@@ -386,7 +395,7 @@ export function paintRig(g, set, pose, mode = 'normal', ink = null, shift = fals
       if (str) strokeString(g, str, '#FFFFFF', set.string.w); return; }
   } else if (mode !== 'sil') {
     for (const L of Ls) {
-      if (hidden(pose, L)) continue;
+      if (hidden(pose, L) || (L.own && mode !== 'flash' && mode !== 'ink')) continue; // (round 25, lane r25-ranged: an own-outline part is inked with its fill, below)
       g.save(); place(g, L, pOf(pose, L)); place(g, L, swayOf(pose, L));
       g.drawImage(mode === 'flash' ? filled(L, '#FFFFFF') : ink ? filled(L, ink) : OLCOL.own ? ownInk(L, set, shift) : L.ink, L.x, L.y, L.w, L.h); // (round 19, lane looks19: Own colour)
       g.restore();
@@ -398,6 +407,7 @@ export function paintRig(g, set, pose, mode = 'normal', ink = null, shift = fals
     if (hidden(pose, L)) continue;
     if (str && L.id === strLayer) strokeString(g, str, mode === 'grey' ? '#9A929C' : set.string.color, set.string.w);
     g.save(); place(g, L, pOf(pose, L)); place(g, L, swayOf(pose, L));
+    if (L.own && OUTLINES && mode !== 'sil') g.drawImage(ink ? filled(L, ink) : OLCOL.own ? ownInk(L, set, shift) : L.ink, L.x, L.y, L.w, L.h); // (round 25, lane r25-ranged: its own outline, over what is under it)
     g.drawImage(mode === 'grey' ? washed(L, 'rgb(120,112,125)', 0.72) : dark > 0 && mode === 'normal' ? darkened(L, dark, shift) : shift ? shifted(L) : L.img, L.x, L.y, L.w, L.h); // (round 21, lane clarity21: darkened)
     g.restore();
   }
