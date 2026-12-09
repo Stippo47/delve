@@ -145,7 +145,7 @@ export const FAMILIES = {
 };
 // how much bigger than its drawing an item is drawn in the hand (the heroes' held things are big: the Warlock's orb is 34
 // across, the Frost Mage's flake 40)
-export const HOLD = { wand: 1.5, rod: 1.3, sceptre: 1.35, staff: 1, orb: 1.25, tome: 1.3, fetish: 1.6, censer: 1.3, symbol: 1.6, flask: 1.4 };
+export const HOLD = { wand: 1.5, rod: 1.3, sceptre: 1.35, staff: 1, orb: 1.25, tome: 1.3, fetish: 1.6, censer: 1.55, symbol: 1.6, flask: 1.4 };
 // where along the item the fist closes (its frame's y)
 export const GRIP = { wand: 26, rod: 36, sceptre: 20, staff: 12, orb: 0, tome: 0, fetish: 4, censer: 0, symbol: 6, flask: 0 };
 // how much bigger the head is drawn than the shaft's own scale
@@ -892,7 +892,7 @@ FORMS.fetish = {
     const { s, y, g } = X, r = 11 * g, cy = y + r + 1, c = s.school === 'none' ? '#E2C89A' : mixc('#E2C89A', sc(s).c, 0.4);
     const wr = headWear(K, s, 0, cy, r);
     K.shape(blob([[0, cy - r], [r * 0.8, cy - r * 0.8], [r, cy], [r * 0.7, cy + r * 0.8], [0, cy + r * 1.15], [-r * 0.7, cy + r * 0.8], [-r, cy], [-r * 0.8, cy - r * 0.8]], 0.85), { color: c, shadow: 2.2, mask: wr.mask, decor: paint(ell(-r * 0.38, cy - r * 0.02, r * 0.21, r * 0.14), '#2B2230') + paint(ell(r * 0.38, cy - r * 0.02, r * 0.21, r * 0.14), '#2B2230') + paint(rr(0, cy + r * 0.55, r * 0.5, r * 0.15, 0.6), '#2B2230', 0.8) + paint(poly([[-r * 0.7, cy - r * 0.5], [-r * 0.12, cy - r * 0.36], [-r * 0.12, cy - r * 0.24], [-r * 0.7, cy - r * 0.34]]), '#C4473D', 0.85) + paint(poly([[r * 0.7, cy - r * 0.5], [r * 0.12, cy - r * 0.36], [r * 0.12, cy - r * 0.24], [r * 0.7, cy - r * 0.34]]), '#C4473D', 0.85) });
-    if (s.grade >= 2) K.shape([-1, 1].map((sg) => drop(sg * r * 1.05, cy - r * 0.2, 3, 10, sg, -0.5)).join(' '), { color: s.grade >= 3 ? '#2C9C94' : '#F2EEE4', shadow: 1.3 });
+    if (s.grade >= 2) K.shape([-1, 1].map((sg) => drop(sg * r * 0.78, cy + r * 0.72, 2.2, 7, sg * 0.45, 0.9)).join(' '), { color: s.grade >= 3 ? '#2C9C94' : '#F2EEE4', shadow: 1.3 });
     headCracks(K, s, 0, cy, r);
     return [0, cy, r];
   } },
@@ -913,7 +913,7 @@ function chain(K, y0, y1, col) { // chunky links, alternately flat and edge-on
   K.shape(Array.from({ length: n }, (_, i) => { const yy = y0 + step * (i + 0.5); return i % 2 ? rr(0, yy, 2.4, step + 2.6, 1.2) : `${ell(0, yy, 3.2, step / 2 + 1.4)} ${hole(ell(0, yy, 1.4, step / 2 - 0.6))}`; }).join(' '), { color: col, shadow: 1.2, rule: 'evenodd' });
 }
 function censer(K, X, kind) {
-  const { s, g } = X, m = ownMetal(s, kind === 'skull' ? '#8A8478' : '#B98A40'), r = 11.5 * g, cy = 15 + r;
+  const { s, g } = X, m = ownMetal(s, kind === 'skull' ? '#8A8478' : '#B98A40'), r = 11.5 * g, cy = 19 + r;
   chain(K, 1, cy - r + 1, kind === 'skull' ? '#8A8A92' : shade(m, 0.95));
   const wr = headWear(K, s, 0, cy, r);
   if (kind === 'thurible') { // a round pot, its domed lid pierced (painted holes), a knob on top
@@ -941,7 +941,7 @@ function symbolHead(K, X, kind) {
   const neck = rr(0, y - 1, w + 3, 6, 2);
   if (s.grade <= 1) rough(K, s, y, w);
   if (kind === 'sun') K.shape(neck + ' ' + softStar(0, cy, 12, r * 1.32, r * 0.82), { ...o, decor: paint(circ(0, cy, r * 0.6), light(m, 1.12)) + (s.school !== 'none' ? paint(circ(0, cy, r * 0.3), sc(s).c) : '') });
-  if (kind === 'moon') K.shape(neck + ' ' + `M ${f(-r * 1.1)} ${f(cy - r * 0.1)} A ${f(r * 1.1)} ${f(r * 1.1)} 0 0 0 ${f(r * 1.1)} ${f(cy - r * 0.1)} A ${f(r * 1.0)} ${f(r * 0.72)} 0 0 1 ${f(-r * 1.1)} ${f(cy - r * 0.1)} Z`, { ...o, decor: paint(circ(0, cy + r * 0.55, r * 0.18), focusCol(s, light(m, 1.25))) });
+  if (kind === 'moon') { const d = r * 0.45, rb = r * 0.82, xi = (d * d + r * r - rb * rb) / (2 * d), yi = Math.sqrt(r * r - xi * xi); K.shape(neck + ' ' + `M ${f(xi)} ${f(cy - yi)} A ${f(r)} ${f(r)} 0 1 0 ${f(xi)} ${f(cy + yi)} A ${f(rb)} ${f(rb)} 0 1 1 ${f(xi)} ${f(cy - yi)} Z`, { ...o, decor: paint(circ(-r * 0.62, cy, r * 0.16), focusCol(s, light(m, 1.25))) }); } // a crescent opening to the side
   if (kind === 'star') K.shape(neck + ' ' + softStar(0, cy, 8, r * 1.3, r * 0.55), { ...o, decor: paint(circ(0, cy, r * 0.3), focusCol(s, light(m, 1.2))) });
   if (kind === 'wheel') K.shape(neck + ' ' + `${circ(0, cy, r)} ${hole(circ(0, cy, r * 0.74))} ` + [0, 60, 120].map((a) => band([[Math.cos(a * R) * r * 0.8, cy + Math.sin(a * R) * r * 0.8], [-Math.cos(a * R) * r * 0.8, cy - Math.sin(a * R) * r * 0.8]], 1.5)).join(' ') + ' ' + circ(0, cy, r * 0.28), { ...o, decor: s.school !== 'none' ? paint(circ(0, cy, r * 0.18), sc(s).c) : '' });
   if (kind === 'hand') K.shape(neck + ' ' + blob([[-r * 0.6, cy - r * 0.4], [-r * 0.95, cy + r * 0.3], [-r * 0.7, cy + r * 1.1], [-r * 0.3, cy + r * 1.45], [r * 0.3, cy + r * 1.45], [r * 0.7, cy + r * 1.1], [r * 0.95, cy + r * 0.3], [r * 0.6, cy - r * 0.4], [0, cy - r * 0.7]], 0.7), { ...o, decor: paint(ell(0, cy + r * 0.35, r * 0.42, r * 0.27), '#F2EDD6') + paint(circ(0, cy + r * 0.35, r * 0.17), focusCol(s, '#3F7FE0')) + [-0.38, 0, 0.38].map((x) => paint(rr(r * x, cy + r * 1.1, r * 0.08, r * 0.5, 0.5), shade(m, 0.65), 0.6)).join('') });
@@ -992,36 +992,38 @@ FORMS.flask = {
   skullflask: { name: 'Skull bottle', mat: false, note: 'a bottle blown in the shape of a skull', head(K, X) { return flaskBody(K, X, 'skull'); } },
 };
 
-// ---------------------------------------------------------------- decoration (the designer: REDO, none of them). It sits on
-// the neck, the stretch of shaft between the fist and the head (what shows when it is held), big enough to read at game
-// size; hanging things are tied there and fall back along the shaft and out to the side. Marks (runes, gilt) are paint.
-const SHOWN = (fam) => fam === 'staff' ? [22, 30] : fam === 'wand' ? [33.5, 39] : fam === 'rod' ? [44, 53] : fam === 'sceptre' ? [28.5, 35] : [8, 16];
+// ---------------------------------------------------------------- decoration (the designer: REDO, none of them). It goes where it
+// shows when the item is held: on a staff, its top end (what sticks out past the shoulder); on a wand, rod, sceptre or a
+// short handle, the neck between the fist and the head. Big enough to read at game size; hanging things are tied on and
+// stream out to the side. Marks (runes, gilt) are paint, flat on the wood.
+const SHOWN = (fam, back) => fam === 'staff' ? [-back + 7, -back + 27] : fam === 'wand' ? [33.5, 39] : fam === 'rod' ? [44, 53] : fam === 'sceptre' ? [28.5, 35] : [8, 16];
 function decorate(K, s, y0, y1, w, d, fam) {
-  const M = metalOf({ ...s, grade: Math.max(2, s.grade) }), [a, b] = SHOWN(fam), mid = (a + b) / 2, side = w / 2;
-  const tie = (col = TWINE) => ring(K, b - 1, w, col, 3.6);
+  const M = metalOf({ ...s, grade: Math.max(2, s.grade) }), [a, b] = SHOWN(fam, -y0), mid = (a + b) / 2, side = w / 2;
+  const top = fam === 'staff', ty = top ? a + 2 : b - 1, hd = top ? 1 : -1; // where hanging things are tied, which way they fall
+  const tie = (col = TWINE) => ring(K, ty, w, col, 4.4);
   const sch = s.school === 'none' ? null : sc(s).c, wood = MATERIALS[s.material].c;
   switch (d) {
-    case 'wrap': { const col = sch ? shade(sch, 0.62) : CLOTH; K.shape(rr(0, mid, w + 3, b - a + 2, 2.2), { color: col, kind: 'pole', shadow: 1.5, decor: [0.33, 0.66].map((t) => paintLine([[-w, a + (b - a) * t - 1.8], [w, a + (b - a) * t + 1.8]], shade(col, 0.62), 1.4, 0.8)).join('') }); break; }
-    case 'bands': for (const y of [a + 1, b - 1]) ring(K, y, w, M, 3.4); ring(K, y0 * 0.45, w, M, 3.4); break;
-    case 'runes': K.raw([a + 1.5, mid + 1.5].map((y) => paintLine([[-side * 0.6, y - 2], [side * 0.5, y], [-side * 0.6, y + 2]], shade(wood, 0.5), 1.3, 0.9)).join('') + paintLine([[side * 0.1, b - 3.5], [side * 0.1, b]], shade(wood, 0.5), 1.3, 0.9)); break;
-    case 'studs': K.shape(circles([[0, a + 2, w * 0.38 + 0.6], [0, b - 2, w * 0.38 + 0.6]]), { color: sch || '#C63B45', kind: 'glass', shadow: 1.2 }); break;
-    case 'gilt': K.raw(paint(rr(0, mid, w + 0.6, b - a, 1.6), '#F0C24A', 0.95) + [0.3, 0.7].map((t) => paintLine([[-side, a + (b - a) * t + 1.4], [0, a + (b - a) * t - 1], [side, a + (b - a) * t + 1.4]], '#B8861E', 1.1, 0.9)).join('')); break;
-    case 'ribbons': { // two ribbon tails tied at the neck, falling back and out
-      for (const [L, col, sg] of [[30, sch || CLOTH, 1], [24, '#EFE6D2', 1.3]]) { const pts = Array.from({ length: 9 }, (_, i) => { const t = i / 8; return [side + 1 + sg * t * L * 0.42, b - 1 - t * L * 0.85 + Math.sin(t * 5 + L) * 2]; }); K.shape(ribbon(pts, (t) => 2.4 - t * 0.5), { color: col, shadow: 1.2 }); }
+    case 'wrap': { const col = sch ? shade(sch, 0.62) : CLOTH; K.shape(rr(0, mid, w + 3, b - a + 2, 2.2), { color: col, kind: 'pole', shadow: 1.5, decor: [0.2, 0.4, 0.6, 0.8].map((t) => paintLine([[-w, a + (b - a) * t - 1.8], [w, a + (b - a) * t + 1.8]], shade(col, 0.62), 1.4, 0.8)).join('') }); break; }
+    case 'bands': for (const y of top ? [a + 2, mid, b - 2] : [a + 1.5, b - 1.5]) ring(K, y, w, M, 4); break;
+    case 'runes': K.raw((top ? [a + 3, a + 9, a + 15] : [a + 1.5, mid + 1.5]).map((y, i) => i % 2 ? paintLine([[-side * 0.55, y - 2.2], [side * 0.55, y + 2.2]], shade(wood, 0.45), 1.5, 0.9) + paintLine([[-side * 0.55, y + 2.2], [side * 0.55, y - 2.2]], shade(wood, 0.45), 1.5, 0.9) : paintLine([[-side * 0.6, y - 2.4], [side * 0.5, y], [-side * 0.6, y + 2.4]], shade(wood, 0.45), 1.5, 0.9)).join('')); break;
+    case 'studs': K.shape(circles((top ? [a + 3, mid, b - 3] : [a + 2, b - 2]).map((y) => [0, y, w * 0.4 + 0.8])), { color: sch || '#C63B45', kind: 'glass', shadow: 1.2 }); break;
+    case 'gilt': K.raw(paint(rr(0, mid, w + 0.6, b - a, 1.6), '#F0C24A', 0.95) + [0.25, 0.5, 0.75].map((t) => paintLine([[-side, a + (b - a) * t + 1.6], [0, a + (b - a) * t - 1.2], [side, a + (b - a) * t + 1.6]], '#B8861E', 1.2, 0.9)).join('')); break;
+    case 'ribbons': { // two ribbon tails tied on, streaming out
+      for (const [L, col, sg] of [[36, sch || CLOTH, 1], [28, '#EFE6D2', 1.35]]) { const pts = Array.from({ length: 9 }, (_, i) => { const t = i / 8; return [side + 1 + sg * t * L * 0.62, ty + hd * t * L * 0.66 + Math.sin(t * 5 + L) * 2.4]; }); K.shape(ribbon(pts, (t) => 3 - t * 0.6), { color: col, shadow: 1.2 }); }
       tie(sch || CLOTH); break;
     }
-    case 'feathers': for (const [ang, L, col] of [[-62, 18, '#F2EEE4'], [-88, 15, '#B98A5A']]) { const x0 = side, x1 = x0 + Math.cos(ang * R) * -L * 0.2 + L * 0.5, y1 = b - 1 + Math.sin(ang * R) * L; K.shape(blob([[x0, b - 1], [x1 - 3.2, (b - 1 + y1) / 2], [x1, y1], [x1 + 3.2, (b - 1 + y1) / 2 + 2]], 0.9), { color: col, shadow: 1.4, decor: paint(circ(x1, y1 + 3, 2.6), shade(col, 0.7), 0.7) }); }
+    case 'feathers': for (const [ang, L, col] of [[24, 20, '#F2EEE4'], [52, 17, '#B98A5A']]) { const x1 = side + Math.cos(ang * R) * L, y1 = ty + hd * Math.sin(ang * R) * L; K.shape(blob([[side, ty], [(side + x1) / 2 - 2, (ty + y1) / 2 - 3.6 * hd], [x1, y1], [(side + x1) / 2 + 2, (ty + y1) / 2 + 3.6 * hd]], 0.9), { color: col, shadow: 1.4, decor: paint(circ(x1 - (x1 - side) * 0.18, y1 - (y1 - ty) * 0.18, 2.6), shade(col, 0.7), 0.7) }); }
       tie(); break;
-    case 'beads': { const pts = qcurve([side, b - 1], [side + 10, b - 6], [side + 7, b - 22], 6); K.shape(circles(pts.slice(1).map(([x, y], i) => [x, y, i === pts.length - 2 ? 3.6 : 2.6])), { color: sch || '#3FA7A0', kind: 'glass', shadow: 1.2 }); tie(); break; }
-    case 'charms': { const x1 = side + 5, y1 = b - 14; K.shape(band([[side, b - 1], [x1, y1]], 0.7), { color: '#5A4A3A', shadow: 0, side: false }); K.shape(blob([[x1 - 3.4, y1], [x1 + 3.4, y1], [x1 + 2.4, y1 - 4], [x1 + 3.8, y1 - 7.6], [x1, y1 - 6.4], [x1 - 3.8, y1 - 7.6], [x1 - 2.4, y1 - 4]], 0.7), { color: '#ECE2C8', shadow: 1.3 }); tie(); break; }
-    case 'bells': for (const [dx, L] of [[1, 10], [-1, 7]]) { const x = dx * (side + 4.5), y = b - 1 - L; K.shape(band([[dx * side, b - 1], [x, y]], 0.7), { color: '#5A4A3A', shadow: 0, side: false }); K.shape(blob([[x - 3.6, y + 1], [x + 3.6, y + 1], [x + 4, y - 4.2], [x, y - 6.2], [x - 4, y - 4.2]], 0.8), { color: '#EBB13C', shadow: 1.3, decor: paint(circ(x, y + 0.6, 1.2), '#7A5A20', 0.8) }); }
+    case 'beads': { const pts = qcurve([side, ty], [side + 11, ty + hd * 5], [side + 9, ty + hd * 22], 6); K.shape(circles(pts.slice(1).map(([x, y], i) => [x, y, i === pts.length - 2 ? 3.8 : 2.8])), { color: sch || '#3FA7A0', kind: 'glass', shadow: 1.2 }); tie(); break; }
+    case 'charms': { const x1 = side + 7, y1 = ty + hd * 13; K.shape(band([[side, ty], [x1, y1]], 0.8), { color: '#5A4A3A', shadow: 0, side: false }); K.shape(blob([[x1 - 3.8, y1], [x1 + 3.8, y1], [x1 + 2.6, y1 + hd * 4.4], [x1 + 4.2, y1 + hd * 8.4], [x1, y1 + hd * 7], [x1 - 4.2, y1 + hd * 8.4], [x1 - 2.6, y1 + hd * 4.4]], 0.7), { color: '#ECE2C8', shadow: 1.3 }); tie(); break; }
+    case 'bells': for (const [dx, L] of [[1, 10], [-1, 7]]) { const x = dx * (side + 5), y = ty + hd * L; K.shape(band([[dx * side, ty], [x, y]], 0.8), { color: '#5A4A3A', shadow: 0, side: false }); K.shape(blob([[x - 4, y - hd], [x + 4, y - hd], [x + 4.4, y + hd * 4.6], [x, y + hd * 6.8], [x - 4.4, y + hd * 4.6]], 0.8), { color: '#EBB13C', shadow: 1.3, decor: paint(circ(x, y + hd * 5.4, 1.3), '#7A5A20', 0.8) }); }
       tie(M); break;
     default: break;
   }
 }
 // condition on the shaft: worn nicks and a loose scrap of wrap, one wide strip of cloth over a break
 function shaftWear(K, s, y0, y1, w, fam) {
-  const [a, b] = SHOWN(fam);
+  const [a, b] = fam === 'staff' ? [y0 + 26, y0 + 36] : SHOWN(fam, -y0); // where it shows when held (a staff: above the shoulder)
   if (s.condition === 'worn') {
     K.raw([0.35, 0.7].map((t, i) => { const y = y0 + (y1 - y0) * t, sg = i % 2 ? 1 : -1; return paint(poly([[sg * w * 0.55, y - 2.6], [sg * w * 0.08, y], [sg * w * 0.55, y + 2.6]]), INK, 0.5); }).join(''));
     K.shape(rr(0, (a + b) / 2, w + 2.4, 5, 1.6) + ' ' + ribbon([[w * 0.5, (a + b) / 2], [w * 0.5 + 5, (a + b) / 2 - 4], [w * 0.5 + 7, (a + b) / 2 - 12]], (t) => 1.9 - t * 0.7), { color: shade(LEATHER, 1.15), kind: 'fill', shadow: 1.2 });

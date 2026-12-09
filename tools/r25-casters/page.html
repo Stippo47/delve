@@ -99,10 +99,11 @@ function drawFig(g, set, x, y, face, sizeU, scale) { g.save(); g.translate(x * s
 const GEAR = {};
 async function gearOf(kind) { if (!GEAR[kind]) GEAR[kind] = await import(`/js/gear-${kind === 'sword' ? 'swords' : kind === 'axe' ? 'axes' : 'casters'}.js`); return GEAR[kind]; }
 async function figure(f) {
-  if (f.kind === 'caster') { const svg = GC.dressFolk(f.folk || BASE, f.spec); return { svg, anchor: GC.heldAnchor(f.folk || BASE, f.spec) }; }
+  const folk = f.folk || BASE;
+  if (f.kind === 'caster') return { svg: GC.dressFolk(folk, f.spec), anchor: GC.fxAnchor(f.spec, folk) };
   const M = await gearOf(f.kind);
-  const svg = M.dressFolk ? M.dressFolk(f.folk || BASE, f.spec) : null;
-  const anchor = FT.anchorFor(M, f.spec, svg, f.folk || BASE);
+  const svg = f.kind === 'sword' ? M.heldSvg(folkSvg(folk), folk, f.spec) : M.wieldAxe(folkSvg(folk), f.spec);
+  const anchor = await FT.anchorFor(M, f.spec, svg, folk, f.kind === 'axe' ? 'head' : 'blade');
   return { svg, anchor };
 }
 window.FT = FT;
@@ -111,35 +112,46 @@ window.FT = FT;
 window.filmSetup = async (spec) => {
   const figs = [];
   for (const f of spec.figs) { const r = await figure(f); const url = urlOf(r.svg); figs.push({ ...f, url, anchor: r.anchor }); }
-  const CU = spec.close || 4.2; // close-up: px per room unit
-  for (const f of figs) { f.big = await ready(f.url, 220 * CU * HERO_U / 220, HERO_U); f.game = await ready(f.url, 220 * PXU * HERO_U / 220, HERO_U); }
-  window._film = { spec, figs, CU };
+  const CC = spec.closeUp || 7.5, CM = spec.close || 3.2;
+  for (const f of figs) { f.cc = await ready(f.url, 220 * CC * HERO_U / 220, HERO_U); f.mid = await ready(f.url, 220 * CM * HERO_U / 220, HERO_U); f.game = await ready(f.url, 220 * PXU * HERO_U / 220, HERO_U); }
+  window._film = { spec, figs, CC, CM };
   return figs.map((f) => f.anchor);
 };
+// one frame: per figure a column: close up on the item (the effect large), the whole figure, then game size (iPhone 11
+// pixels, 1:1) in four facings, two on the floor and two on the dark floor
 window.filmFrame = (i) => {
-  const { spec, figs, CU } = window._film, fps = spec.fps || 30, T = i / fps + (spec.t0 || 0);
-  const panel = Math.round(HERO_U * CU * 1.25), gameH = 120, W = panel * figs.length + 16 * (figs.length + 1), H = 54 + panel + 12 + gameH + 12;
+  const { spec, figs, CC, CM } = window._film, fps = spec.fps || 30, T = i / fps + (spec.t0 || 0);
+  const cw = 380, ch = 330, mh = 330, gh = 150, W = 16 + figs.length * (cw + 16), H = 52 + ch + 8 + mh + 8 + gh * 2 + 16;
   const c = cv(W, H), g = c.getContext('2d'); g.fillStyle = BG; g.fillRect(0, 0, W, H);
   text(g, spec.title || '', 16, 34, 24, 700, INK);
+  const face0 = Math.PI / 2;
   figs.forEach((f, j) => {
-    const x0 = 16 + j * (panel + 16), y0 = 54;
-    g.fillStyle = spec.dark ? DARK : FLOOR; g.fillRect(x0, y0, panel, panel);
-    // close-up: the figure facing down the screen (face = +y), drawn at CU px per room unit
-    const ux = (x0 + panel / 2) / CU, uy = (y0 + panel / 2 - panel * 0.08) / CU, face = Math.PI / 2;
-    drawFig(g, f.big, ux, uy, face, HERO_U, CU);
-    FT.drawTouch(g, { school: spec.school, anchor: f.anchor, x: ux, y: uy, face, sizeU: HERO_U, scale: CU, T, seed: j * 7 + 3 });
-    text(g, f.label || '', x0 + 10, y0 + panel - 12, 15, 700, spec.dark ? '#E8E0EE' : INK);
-    // game size: four facings at phone pixels, on the floor and the dark floor
-    const gy = y0 + panel + 12;
-    for (let row = 0; row < 2; row++) {
-      const yy = gy + row * (gameH / 2), bx = x0;
-      g.fillStyle = row ? DARK : FLOOR; g.fillRect(bx, yy, panel, gameH / 2);
-      [Math.PI / 2, 0, -Math.PI / 2, Math.PI].forEach((fc, q) => {
-        const cx = (bx + panel * (0.125 + q * 0.25)) / PXU, cy = (yy + gameH / 4) / PXU;
-        drawFig(g, f.game, cx, cy, fc, HERO_U, PXU);
-        FT.drawTouch(g, { school: spec.school, anchor: f.anchor, x: cx, y: cy, face: fc, sizeU: HERO_U, scale: PXU, T: T + q * 0.37, seed: j * 7 + q + 11 });
-      });
-    }
+    const x0 = 16 + j * (cw + 16);
+    let y0 = 52;
+    // close up: the figure placed so the anchor's point sits in the middle of the panel
+    g.save(); g.beginPath(); g.rect(x0, y0, cw, ch); g.clip(); g.fillStyle = spec.dark ? DARK : FLOOR; g.fillRect(x0, y0, cw, ch);
+    const pp = FT.boxToRoom(f.anchor.point, 0, 0, face0, HERO_U), ux = (x0 + cw / 2) / CC - pp[0], uy = (y0 + ch / 2) / CC - pp[1];
+    drawFig(g, f.cc, ux, uy, face0, HERO_U, CC);
+    FT.drawTouch(g, { school: spec.school, anchor: f.anchor, x: ux, y: uy, face: face0, sizeU: HERO_U, scale: CC, T, seed: j * 7 + 3 });
+    g.restore();
+    text(g, (f.label || '') + ' (close up)', x0 + 10, y0 + ch - 12, 15, 700, spec.dark ? '#E8E0EE' : INK);
+    y0 += ch + 8;
+    // the whole figure
+    g.fillStyle = spec.dark ? DARK : FLOOR; g.fillRect(x0, y0, cw, mh);
+    const mx = (x0 + cw / 2) / CM, my = (y0 + mh / 2 - 20) / CM;
+    drawFig(g, f.mid, mx, my, face0, HERO_U, CM);
+    FT.drawTouch(g, { school: spec.school, anchor: f.anchor, x: mx, y: my, face: face0, sizeU: HERO_U, scale: CM, T, seed: j * 7 + 3 });
+    if (spec.showAnchor && f.anchor) { const to = (p) => FT.boxToRoom(p, mx, my, face0, HERO_U).map((v) => v * CM), a = to(f.anchor.line[0]), b = to(f.anchor.line[1]), p = to(f.anchor.point); g.save(); g.strokeStyle = '#E0306A'; g.lineWidth = 3; g.setLineDash([8, 6]); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); g.setLineDash([]); g.fillStyle = '#E0306A'; g.beginPath(); g.arc(p[0], p[1], 6, 0, Math.PI * 2); g.fill(); g.restore(); }
+    y0 += mh + 8;
+    // game size
+    [[face0, 0], [0, 0], [-Math.PI / 2, 1], [Math.PI, 1]].forEach(([fc, row], q) => {
+      const cx0 = x0 + (q % 2) * cw / 2, cy0 = y0 + row * gh;
+      g.fillStyle = row ? DARK : FLOOR; g.fillRect(cx0, cy0, cw / 2, gh);
+      const cx = (cx0 + cw / 4) / PXU, cy = (cy0 + gh / 2) / PXU;
+      drawFig(g, f.game, cx, cy, fc, HERO_U, PXU);
+      FT.drawTouch(g, { school: spec.school, anchor: f.anchor, x: cx, y: cy, face: fc, sizeU: HERO_U, scale: PXU, T: T + q * 0.37, seed: j * 7 + q + 11 });
+    });
+    text(g, 'game size', x0 + 8, y0 + 18, 13, 700, '#6b6070');
   });
   return c.toDataURL('image/png');
 };
