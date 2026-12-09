@@ -1,0 +1,68 @@
+{
+  "title": "Builds: doors, sea, staffs (r26)",
+  "topic": "builds",
+  "stack": "r26",
+  "cards": [
+    {
+      "id": "door-crowns",
+      "kind": "question",
+      "rarity": "uncommon",
+      "title": "Door arches flush?",
+      "text": "The arch over each door stood a bit above the wall. With walls 8 taller it sits flush. Make it the default?",
+      "why": "The room's picture stopped just short of the arch's top, so a wall could not reach it. Now it can, behind a switch. Old rooms just show a little more rock. Shown in the new throne hall and mine (still previews): old on the left, new on the right.",
+      "pick": "Yes: the arches flush, as soon as the new rooms go in.",
+      "videos": [
+        {
+          "src": "../../../docs/clips/fix26/crowns-throne-hall.mp4",
+          "sides": [
+            "Before",
+            "After"
+          ]
+        },
+        {
+          "src": "../../../docs/clips/fix26/crowns-mine.mp4",
+          "sides": [
+            "Before",
+            "After"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ship-sea",
+      "kind": "question",
+      "rarity": "uncommon",
+      "title": "Sea to the screen's edge?",
+      "text": "On the ship deck the sea faded into dark a short way out. Now it can run right to the screen's edge.",
+      "why": "Only the ship deck gets it: a place picks its own colour past the room. Today's rooms keep their dark. A thin dark line still shows where the room's picture ends; I'll fix that when the new rooms go in. Old on the left, new on the right.",
+      "pick": "Yes, sea to the edge on the ship deck, with that line fixed first.",
+      "videos": [
+        {
+          "src": "../../../docs/clips/fix26/sea-ship-deck.mp4",
+          "sides": [
+            "Before",
+            "After"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "staff-swing",
+      "kind": "question",
+      "rarity": "common",
+      "title": "Staffs swing with the arm?",
+      "text": "A staff stayed put while its hand swung. Now it moves with the hand, as a sword does. Keep it?",
+      "why": "Shown in the Dresser with a plain staff attacking: old on the left, new on the right. No hero or foe in the game looks any different: I checked every one in three poses. When a hero is disarmed, the staff goes too, like a sword.",
+      "pick": "Yes, keep it: wands, staffs, orbs and tomes move with their hand.",
+      "videos": [
+        {
+          "src": "../../../docs/clips/fix26/staff-dresser.mp4",
+          "sides": [
+            "Before",
+            "After"
+          ]
+        }
+      ]
+    }
+  ]
+}

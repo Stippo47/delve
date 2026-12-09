@@ -69,6 +69,7 @@ function splitSvg(text) {
     // data-follow="arm-r" makes it ride with that arm's pose (the nocked arrow with the drawing hand). No art used it before.)
     if (el.getAttribute('data-ink') === 'own') L.own = true;
     if (el.getAttribute('data-follow')) L.follow = el.getAttribute('data-follow');
+    else if (/^arm-[lr]-weapon$/.test(id)) L.follow = id.slice(0, 5); // (round 26, lane fix26: a held item's own part, #arm-r-weapon / #arm-l-weapon (gear-casters.js), swings with its arm as data-follow does; no art before it had one)
     layers.push(L);
     // round 19 (lane rogue19, Disarmed): an arm that holds a weapon also gets a bare copy, the hand alone (drawn in its
     // place while its owner is disarmed: pose[arm].bare)

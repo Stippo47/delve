@@ -31,18 +31,11 @@ const edge = await openEdge({ flags: ['--headless=new', '--disable-gpu', '--hide
 const errors = [];
 try {
   const ctx = await edge.browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: dpr });
-  if (wireVoid || padTo !== 48) await ctx.route('**/js/render.js', async (route) => { // preview-only patches of one line each
-    const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1')), '..', '..');
-    let t = fs.readFileSync(path.join(root, 'js', 'render.js'), 'utf8');
-    const swap = (a, b) => { if (!t.includes(a)) throw new Error('patch point gone: ' + a); t = t.replace(a, b); };
-    if (wireVoid) swap('ctx.fillStyle = voidColor(w); ctx.fillRect(0, 0, view.cw, view.ch);', 'ctx.fillStyle = w.voidCol || voidColor(w); ctx.fillRect(0, 0, view.cw, view.ch);');
-    if (padTo !== 48) swap('const pad = 48; // the walls round the room', `const pad = ${padTo}; // the walls round the room`);
-    await route.fulfill({ status: 200, contentType: 'text/javascript', body: t });
-  });
+  // (round 26, lane fix26: the two one-line patches are the game's own switches now, ?seavoid=1 and ?floorpad=N, js/render.js)
   const page = await ctx.newPage();
   page.on('pageerror', (e) => errors.push('' + e));
   page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') errors.push(m.text()); });
-  await page.goto(`http://localhost:${site}/?seed=${seed}&env=1`);
+  await page.goto(`http://localhost:${site}/?seed=${seed}&env=1${wireVoid ? '&seavoid=1' : ''}${padTo !== 48 ? '&floorpad=' + padTo : ''}`); // (round 26, lane fix26)
   await page.waitForFunction(() => window.GAME && GAME.ready && GAME.state === 'camp', null, { timeout: 180000 });
   const places = await page.evaluate(async ([mod, wv, pad]) => { const P = await import(mod); P.install(); P.PREVIEW.wiredVoid = wv; P.PREVIEW.pad = pad; return Object.values(P.PLACES).map((p) => ({ id: p.id, theme: p.theme, foes: p.foes || null, layout: p.layout || null })); }, [mod, wireVoid, padTo]);
   if (before) { // today's rooms: one per dungeon
