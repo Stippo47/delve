@@ -1,0 +1,460 @@
+[
+{
+"out": "docs/clips/r25-beasts/bear.png",
+"fn": "big",
+"spec": {
+"url": "art/r25/r25-beasts/bear.svg",
+"sizeU": 145,
+"title": "Bear",
+"sub": "bigger, wider head; muzzle moulded into it; claws come out of the toes",
+"px": 900
+}
+},
+{
+"out": "docs/clips/r25-beasts/cave-bear.png",
+"fn": "big",
+"spec": {
+"url": "art/r25/r25-beasts/cave-bear.svg",
+"sizeU": 160,
+"title": "Cave bear",
+"sub": "soft clumped mane, no spikes; the bear's new head and claws",
+"px": 900
+}
+},
+{
+"out": "docs/clips/r25-beasts/war-bear.png",
+"fn": "big",
+"spec": {
+"url": "art/r25/r25-beasts/war-bear.svg",
+"sizeU": 150,
+"title": "War bear",
+"sub": "barding shaped to the body; brow plate shaped to the skull",
+"px": 900
+}
+},
+{
+"out": "docs/clips/r25-beasts/owlbear.png",
+"fn": "big",
+"spec": {
+"url": "art/r25/r25-beasts/owlbear.svg",
+"sizeU": 150,
+"title": "Owlbear",
+"sub": "one feather mantle, owl head, talons, cuffs, tail fan",
+"px": 900
+}
+},
+{
+"out": "docs/clips/r25-beasts/stag.png",
+"fn": "big",
+"spec": {
+"url": "art/r25/r25-beasts/stag.svg",
+"sizeU": 135,
+"title": "Stag",
+"sub": "antlers grow from the skull; ears out to the sides; short tail",
+"px": 900
+}
+},
+{
+"out": "docs/clips/r25-beasts/thornback.png",
+"fn": "big",
+"spec": {
+"url": "art/r25/r25-beasts/thornback.svg",
+"sizeU": 130,
+"title": "Thornback",
+"sub": "thorns spread over the back; today's tusks, under the snout disc",
+"px": 900
+}
+},
+{
+"out": "docs/clips/r25-beasts/tusker.png",
+"fn": "big",
+"spec": {
+"url": "art/r25/r25-beasts/tusker.svg",
+"sizeU": 135,
+"title": "Old Tusker",
+"sub": "broad bristle saddle; today's tusks grown big; no head stripe",
+"px": 900
+}
+},
+{
+"out": "docs/clips/r25-beasts/giant-rat.png",
+"fn": "big",
+"spec": {
+"url": "art/r25/r25-beasts/giant-rat.svg",
+"sizeU": 85,
+"title": "Giant rat",
+"sub": "tail straight back in 4 parts; pink nose leather on the tip",
+"px": 900
+}
+},
+{
+"out": "docs/clips/r25-beasts/plague-rat.png",
+"fn": "big",
+"spec": {
+"url": "art/r25/r25-beasts/plague-rat.svg",
+"sizeU": 85,
+"title": "Plague rat",
+"sub": "same tail and nose as the giant rat",
+"px": 900
+}
+},
+{
+"out": "docs/clips/r25-beasts/toad.png",
+"fn": "big",
+"spec": {
+"url": "art/r25/r25-beasts/toad.svg",
+"sizeU": 105,
+"title": "Giant toad",
+"sub": "webbed hands and feet; markings painted flat; no eye shine",
+"px": 900
+}
+},
+{
+"out": "docs/clips/r25-beasts/toad-open.png",
+"fn": "big",
+"spec": {
+"url": "art/r25/r25-beasts/toad-open.svg",
+"sizeU": 105,
+"title": "Giant toad, mouth open",
+"sub": "open mouth; the tongue is its own part",
+"px": 900
+}
+},
+{
+"out": "docs/clips/r25-beasts/scorpion.png",
+"fn": "big",
+"spec": {
+"url": "art/r25/r25-beasts/scorpion.svg",
+"sizeU": 110,
+"title": "Scorpion",
+"sub": "tail in 6 parts for the strike; pincers with no arms",
+"px": 900
+}
+},
+{
+"out": "docs/clips/r25-beasts/centipede.png",
+"fn": "big",
+"spec": {
+"url": "art/r25/r25-beasts/centipede.svg",
+"sizeU": 120,
+"title": "Giant centipede",
+"sub": "new: head, one repeatable middle piece, tail end",
+"px": 900
+}
+},
+{
+"out": "docs/clips/r25-beasts/croc.png",
+"fn": "big",
+"spec": {
+"url": "art/r25/r25-beasts/croc.svg",
+"sizeU": 106,
+"title": "Croc",
+"sub": "today's croc; only the axe heads cleaned (no rust, no streak)",
+"px": 900
+}
+},
+{
+"out": "docs/clips/r25-beasts/scarab.png",
+"fn": "big",
+"spec": {
+"url": "art/r25/r25-beasts/scarab.svg",
+"sizeU": 80,
+"title": "Scarab",
+"sub": "round 24's body, today's legs and head",
+"px": 900
+}
+},
+{
+"out": "docs/clips/r25-beasts/arena-bears.png",
+"fn": "arena",
+"clip": {
+"x": 0,
+"y": 200,
+"width": 414,
+"height": 510
+},
+"spec": {
+"theme": "wildwood",
+"W": 640,
+"H": 494,
+"units": [
+{
+"kind": "knight",
+"x": 150,
+"y": 400,
+"face": -90,
+"team": "hero"
+},
+{
+"kind": "rogue",
+"x": 320,
+"y": 410,
+"face": -90,
+"team": "hero"
+},
+{
+"kind": "archer",
+"x": 490,
+"y": 400,
+"face": -90,
+"team": "hero"
+},
+{
+"kind": "wolf",
+"x": 70.0,
+"y": 190,
+"face": 90
+},
+{
+"kind": "alpha",
+"x": 170.0,
+"y": 250,
+"face": 90
+},
+{
+"url": "art/r25/r25-beasts/bear.svg",
+"sizeU": 145,
+"x": 270.0,
+"y": 190,
+"face": 90
+},
+{
+"url": "art/r25/r25-beasts/cave-bear.svg",
+"sizeU": 160,
+"x": 370.0,
+"y": 250,
+"face": 90
+},
+{
+"url": "art/r25/r25-beasts/war-bear.svg",
+"sizeU": 150,
+"x": 470.0,
+"y": 190,
+"face": 90
+},
+{
+"url": "art/r25/r25-beasts/owlbear.svg",
+"sizeU": 150,
+"x": 570.0,
+"y": 250,
+"face": 90
+}
+]
+}
+},
+{
+"out": "docs/clips/r25-beasts/arena-hunters.png",
+"fn": "arena",
+"clip": {
+"x": 0,
+"y": 200,
+"width": 414,
+"height": 510
+},
+"spec": {
+"theme": "wildwood",
+"W": 640,
+"H": 494,
+"units": [
+{
+"kind": "knight",
+"x": 150,
+"y": 400,
+"face": -90,
+"team": "hero"
+},
+{
+"kind": "rogue",
+"x": 320,
+"y": 410,
+"face": -90,
+"team": "hero"
+},
+{
+"kind": "archer",
+"x": 490,
+"y": 400,
+"face": -90,
+"team": "hero"
+},
+{
+"kind": "wolf",
+"x": 70.0,
+"y": 190,
+"face": 90
+},
+{
+"kind": "direWolf",
+"x": 195.0,
+"y": 250,
+"face": 90
+},
+{
+"url": "art/r25/r25-beasts/stag.svg",
+"sizeU": 135,
+"x": 320.0,
+"y": 190,
+"face": 90
+},
+{
+"url": "art/r25/r25-beasts/thornback.svg",
+"sizeU": 130,
+"x": 445.0,
+"y": 250,
+"face": 90
+},
+{
+"url": "art/r25/r25-beasts/tusker.svg",
+"sizeU": 135,
+"x": 570.0,
+"y": 190,
+"face": 90
+}
+]
+}
+},
+{
+"out": "docs/clips/r25-beasts/arena-vermin.png",
+"fn": "arena",
+"clip": {
+"x": 0,
+"y": 200,
+"width": 414,
+"height": 510
+},
+"spec": {
+"theme": "sewers",
+"W": 640,
+"H": 494,
+"units": [
+{
+"kind": "knight",
+"x": 150,
+"y": 400,
+"face": -90,
+"team": "hero"
+},
+{
+"kind": "rogue",
+"x": 320,
+"y": 410,
+"face": -90,
+"team": "hero"
+},
+{
+"kind": "archer",
+"x": 490,
+"y": 400,
+"face": -90,
+"team": "hero"
+},
+{
+"kind": "wolf",
+"x": 70.0,
+"y": 190,
+"face": 90
+},
+{
+"url": "art/r25/r25-beasts/giant-rat.svg",
+"sizeU": 85,
+"x": 170.0,
+"y": 250,
+"face": 90
+},
+{
+"url": "art/r25/r25-beasts/plague-rat.svg",
+"sizeU": 85,
+"x": 270.0,
+"y": 190,
+"face": 90
+},
+{
+"url": "art/r25/r25-beasts/toad.svg",
+"sizeU": 105,
+"x": 370.0,
+"y": 250,
+"face": 90
+},
+{
+"url": "art/r25/r25-beasts/toad-open.svg",
+"sizeU": 105,
+"x": 470.0,
+"y": 190,
+"face": 90
+},
+{
+"url": "art/r25/r25-beasts/croc.svg",
+"sizeU": 106,
+"x": 570.0,
+"y": 250,
+"face": 90
+}
+]
+}
+},
+{
+"out": "docs/clips/r25-beasts/arena-shells.png",
+"fn": "arena",
+"clip": {
+"x": 0,
+"y": 200,
+"width": 414,
+"height": 510
+},
+"spec": {
+"theme": "dunes",
+"W": 640,
+"H": 494,
+"units": [
+{
+"kind": "knight",
+"x": 150,
+"y": 400,
+"face": -90,
+"team": "hero"
+},
+{
+"kind": "rogue",
+"x": 320,
+"y": 410,
+"face": -90,
+"team": "hero"
+},
+{
+"kind": "archer",
+"x": 490,
+"y": 400,
+"face": -90,
+"team": "hero"
+},
+{
+"kind": "wolf",
+"x": 70.0,
+"y": 190,
+"face": 90
+},
+{
+"url": "art/r25/r25-beasts/scorpion.svg",
+"sizeU": 110,
+"x": 236.66666666666666,
+"y": 250,
+"face": 90
+},
+{
+"url": "art/r25/r25-beasts/centipede.svg",
+"sizeU": 120,
+"x": 403.3333333333333,
+"y": 190,
+"face": 90
+},
+{
+"url": "art/r25/r25-beasts/scarab.svg",
+"sizeU": 80,
+"x": 570.0,
+"y": 250,
+"face": 90
+}
+]
+}
+}
+]

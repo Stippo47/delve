@@ -9,19 +9,19 @@ import sys, math
 from kit import *
 
 
-def webfoot(n, w, L, dent=2.6):
-    """A webbed foot or hand in its own frame (wrist at 0,0, toes forward +y): one paddle whose front edge has n shallow
-    lobes, the gaps between toes only indents in the web."""
-    pts = [(0, -3), (w * 0.42, 0), (w * 0.95, L * 0.62)]
-    xs = [w - (2 * w) * (i + 0.5) / n for i in range(n)]      # right to left
+def webfoot(n, w, L, dent=2.2):
+    """A webbed foot or hand in its own frame (wrist at 0,0, toes forward +y): one paddle whose front edge is n rounded
+    toe ends with only a shallow indent in the web between them (no separate fingers)."""
+    tw = 2 * w / n
+    xs = [w - tw * (i + 0.5) for i in range(n)]      # right to left
+    pts = [(0, -3), (w * 0.42, 0), (w * 0.96, L * 0.6)]
     for i, x in enumerate(xs):
-        spread = 1 + 0.12 * abs(x) / w                         # the outer toes reach a little out
-        pts.append((x * spread, L + (1.5 if abs(x) < w * 0.5 else 0)))
+        sp = 1 + 0.1 * abs(x) / w
+        pts += [((x + tw * 0.42) * sp, L - 0.8), (x * sp, L + 1.6), ((x - tw * 0.42) * sp, L - 0.8)]
         if i < n - 1:
-            xm = (x + xs[i + 1]) / 2
-            pts.append((xm * spread, L - dent))
-    pts += [(-w * 0.95, L * 0.62), (-w * 0.42, 0)]
-    return blob(pts, 0.75)
+            pts.append(((x - tw / 2) * sp, L - dent))
+    pts += [(-w * 0.96, L * 0.6), (-w * 0.42, 0)]
+    return blob(pts, 0.9)
 
 
 TOAD = dict(skin="#866A3E", lip="#E2D0A0", dark="#5E4630", gland="#9A7C50", eye="#A89058", mouth="#6E3440", tongue="#D27884")
@@ -54,12 +54,11 @@ def toad(name="toad", open_=False):
         S.shape(jaw, c["lip"], shadow=0,
                 decor=f'<path d="{ell(100, 169, 33, 15)}" fill="{c["mouth"]}"/>')
         S.group("front-tongue", (100, 166), "the tongue: lies straight in the mouth; slides forward out of it (dy) when it lashes")
-        tl = blob([(100, 70), (106, 80), (107, 150), (112, 168), (110, 178), (100, 182), (90, 178), (88, 168), (93, 150), (94, 80)], 0.8)
+        tl = blob([(100, 56), (106, 64), (107, 150), (112, 168), (110, 178), (100, 182), (90, 178), (88, 168), (93, 150), (94, 64)], 0.8)
         S.shape(tl, c["tongue"], shadow=0)
     S.group("body")
-    mott = "".join(f'<path d="{blob(pts, 0.9)}" fill="{c["dark"]}" opacity="0.26"/>' for pts in (
-        [(76, 60), (90, 58), (94, 70), (86, 80), (74, 76)], [(112, 62), (126, 60), (130, 72), (118, 78)],
-        [(62, 96), (72, 92), (76, 104), (66, 112)], [(126, 94), (138, 98), (136, 110), (126, 108)], [(94, 98), (106, 96), (108, 106), (96, 108)]))
+    mott = "".join(f'<path d="{ell(0, 0, rx, ry)}" transform="translate({x} {y}) rotate({a})" fill="{c["dark"]}" opacity="0.24"/>'
+                   for x, y, rx, ry, a in ((84, 68, 10, 8, 20), (120, 66, 9, 7, -15), (68, 102, 6, 8, 10), (132, 102, 6, 8, -10), (100, 100, 7, 6, 0)))
     warts = "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{light(skin, 1.22)}" opacity="0.7"/>'
                     for x, y, r in ((86, 50 + 40, 3.2), (116, 86, 2.8), (70, 72, 3), (132, 76, 3.2), (100, 126, 2.6), (82, 118, 2.4), (120, 120, 2.6), (60, 120, 2.4), (140, 124, 2.4)))
     glands = "".join(f'<path d="{ell(0, 0, 6.5, 14)}" transform="translate({100 + sd * 25} 104) rotate({sd * 12})" fill="{c["gland"]}" opacity="0.8"/>' for sd in (-1, 1))

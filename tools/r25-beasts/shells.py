@@ -4,7 +4,7 @@ python shells.py [name ...] -> art/r25/r25-beasts/<name>.svg
 Notes (round 24): scorpion "I feel like the tail needs special consideration/ be separate so it can animate striking.
 Claws are off. Probably no arms on claws"; centipede "BAD"; scarab "I like body more on new. Legs and head more on old.
 Mix around including having old head in new head/ merge into 1"."""
-import sys
+import sys, re
 from kit import *
 
 SC = dict(shell="#B9813F", plate="#C9954E", dark="#7C4E26", tip="#3A2A2C", leg="#7C4E26")
@@ -53,7 +53,86 @@ def scorpion(name="scorpion"):
     return save(name, S)
 
 
-BUILD = {"scorpion": scorpion}
+def today_paths(file):
+    t = (ROOT / "art" / "enemies" / file).read_text(encoding="utf-8")
+    return dict(re.findall(r'<path id="(s\d+)" d="([^"]+)"', t))
+
+
+def scarab(name="scarab", shell="#2E9C82", shell2="#2C6C9A", leg="#2A3A3E"):
+    """Round 24's body (the grooved wing cases with the blue cast, its shield) with today's legs and today's head and
+    mandibles (art/enemies/scarab.svg, paths copied as they are), the head merged into round 24's broader head plate."""
+    T = today_paths("scarab.svg")
+    S = Sprite("SCARAB (round 25 redo): round 24's body (two domed wing cases meeting down a seam, faint grooves along "
+               "them, a cast of blue towards the back, a broad shield behind the head) with today's six legs and today's "
+               "head and curved mandibles, the head grown into one broad head plate. No eyes, no shine spots. Parts: "
+               "#back (the four back legs), #arm-l / #arm-r (the front legs), #body. " + LAYOUT)
+    S.group("back", (100, 100), "the four back legs (today's)")
+    for k in ("s1", "s2", "s3", "s4"):
+        S.shape(T[k], leg, shadow=0)
+    for g, k, x in (("arm-l", "s5", 70), ("arm-r", "s6", 130)):
+        S.group(g, (x, 124), "front leg (today's)")
+        S.shape(T[k], leg, shadow=0)
+    S.group("body")
+    S.add_def(f'<linearGradient id="scBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{shell2}" stop-opacity="0.75"/>'
+              f'<stop offset="0.6" stop-color="{shell2}" stop-opacity="0"/></linearGradient>')
+    shellp = blob(sym([(100, 34), (78, 36), (61, 50), (55, 76), (57, 102), (67, 120), (100, 123)]), 0.95)
+    grooves = "".join(strokes(f"M {100 + sd * dx} 50 Q {100 + sd * (dx + 6)} 80 {100 + sd * dx} 112", shade(shell, 0.7), 2.2, 0.4) for sd in (-1, 1) for dx in (13, 26))
+    S.shape(shellp, shell, shadow=0,
+            decor=f'<rect x="40" y="28" width="120" height="96" fill="url(#scBlue)"/>' + grooves + strokes("M 100 40 L 100 122", shade(shell, 0.55), 3, 0.75))
+    S.shape(blob(sym([(100, 108), (78, 110), (64, 120), (64, 134), (78, 144), (100, 147)]), 0.9), shell, shadow=4, sop=0.3)
+    head = blob(sym([(100, 141), (87, 142), (80, 149), (81, 159), (88, 166), (100, 168)]), 0.95)
+    S.shape(head, "#2A5C64", shadow=3, sop=0.3)
+    for k in ("s10", "s11"):   # today's mandibles
+        S.shape(T[k], leg, shadow=2, sop=0.3)
+    return save(name, S)
+
+
+CP = dict(plate="#7A4030", edge="#5A2C22", leg="#C8944A", head="#A4502E", fang="#3A2228")
+
+
+def centipede(name="centipede", n=6, gap=18.0):
+    """Redone from nothing (round 24's was "BAD"). Built as parts that repeat: one head, n copies of one middle segment
+    (the same shape, the same legs), one tail end, laid out straight down -y; the game can chain as many middles as it
+    wants and trail them like a snake."""
+    c = CP
+    S = Sprite("GIANT CENTIPEDE (round 25, new): one head, a row of identical middle segments and a tail end, laid "
+               "straight back. Each segment is one flat rounded plate with its back edge a shade darker (painted) and one "
+               "pair of thin legs that sweep out and back; the head is a rounded shield with two curved fangs and two long "
+               "antennae; the tail end carries two long trailing legs. Parts, drawn back to front: #tail, #seg-%d..#seg-1 "
+               "(the repeatable middle piece; pivot at its front joint), #head. " % n + LAYOUT)
+    y_head = 160
+    ys = [y_head - 22 - i * gap for i in range(n)]          # each middle segment's centre
+    def legs(cy, w):
+        out = ""
+        for sd in (-1, 1):
+            P = side(sd)
+            out += " " + taper(P([(100 - w + 6, cy), (100 - w - 10, cy - 2), (100 - w - 20, cy - 10)]), 2.6, 1.6)
+        return out
+    def plate(cy, w, h):
+        return ell(100, cy, w, h)
+    ty = ys[-1] - gap
+    S.group("tail", (100, ty + 8), "the tail end: a small plate and two long trailing legs, straight back")
+    for sd in (-1, 1):
+        S.shape(taper(side(sd)([(94, ty), (88, ty - 16), (86, ty - 34)]), 2.6, 1.5), c["leg"], shadow=0)
+    S.shape(plate(ty, 13, 9), c["plate"], shadow=2, sop=0.2, decor=f'<path d="M 80 {ty - 2} Q 100 {ty - 10} 120 {ty - 2} L 120 {ty - 20} L 80 {ty - 20} Z" fill="{c["edge"]}" opacity="0.6"/>')
+    for i in range(n - 1, -1, -1):
+        cy = ys[i]
+        w = 19 - i * 0.6
+        S.group(f"seg-{i + 1}", (100, cy + gap / 2), "middle segment (all the same piece): its plate and one pair of legs")
+        S.shape(legs(cy, w), c["leg"], shadow=0)
+        S.shape(plate(cy, w, 11.5), c["plate"], shadow=2, sop=0.22,
+                decor=f'<path d="M {100 - w - 2} {cy - 3} Q 100 {cy - 12} {100 + w + 2} {cy - 3} L {100 + w + 2} {cy - 16} L {100 - w - 2} {cy - 16} Z" fill="{c["edge"]}" opacity="0.6"/>')
+    S.group("head", (100, y_head - 8), "the head: shield, fangs, antennae")
+    for sd in (-1, 1):   # antennae: out in a V from under the head
+        S.shape(taper(side(sd)([(92, y_head + 8), (82, y_head + 26), (70, y_head + 42)]), 1.9, 1.2), c["leg"], shadow=0)
+    S.shape(blob(sym([(100, y_head - 13), (84, y_head - 11), (76, y_head - 3), (77, y_head + 7), (85, y_head + 14), (100, y_head + 16)]), 0.95),
+            c["head"], shadow=3, sop=0.25)
+    for sd in (-1, 1):   # the fangs: two dark hooks over the front of the head, curving in
+        S.shape(taper(side(sd)([(86, y_head + 6), (85, y_head + 17), (91, y_head + 25), (96, y_head + 26)]), 4.2, 1.6), c["fang"], shadow=2, sop=0.25)
+    return save(name, S)
+
+
+BUILD = {"scorpion": scorpion, "scarab": scarab, "centipede": centipede}
 if __name__ == "__main__":
     for n in sys.argv[1:] or list(BUILD):
         print(BUILD[n]().relative_to(ROOT).as_posix())

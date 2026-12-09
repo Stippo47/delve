@@ -24,7 +24,7 @@ try {
   await open();
   for (const b of list) {
     const out = path.resolve(ROOT, b.out); fs.mkdirSync(path.dirname(out), { recursive: true });
-    if (b.fn === 'arena') { await open(); const r = await page.evaluate((s) => window.arena(s), b.spec); await page.screenshot({ path: out }); await open(); console.log('wrote', b.out, JSON.stringify(r)); continue; }
+    if (b.fn === 'arena') { await open(); const r = await page.evaluate((s) => window.arena(s), b.spec); await page.screenshot({ path: out, ...(b.clip ? { clip: b.clip } : {}) }); await open(); console.log('wrote', b.out, JSON.stringify(r)); continue; }
     if (b.fn === 'film') { const fps = b.fps || 30, n = Math.round((b.secs || 4) * fps), dir = out + '.frames'; fs.mkdirSync(dir, { recursive: true });
       for (let i = 0; i < n; i++) { const u = await page.evaluate((s) => window.frame(s), { ...b.spec, t: i / fps }); fs.writeFileSync(path.join(dir, `f${String(i).padStart(4, '0')}.png`), Buffer.from(u.split(',')[1], 'base64')); }
       execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(fps), '-i', path.join(dir, 'f%04d.png'), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-vf', 'pad=ceil(iw/2)*2:ceil(ih/2)*2', out]);
