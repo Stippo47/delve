@@ -23,6 +23,12 @@
 //     cond  : new | worn | chipped | broken  (shape too: scratches, bites out of the edge, a crack and a missing piece)
 //     touch : a key of TOUCHES: a school's effect on it (glow, motes, drips), never a recolour of the piece
 //     side  : 'l' | 'r' (ear, wrist, finger and hip pieces: which side; ears and wrists default to both)
+//
+// Round 25 (lane r25-guard), a redo after the designer's review ("go back through everything and do it right"): pieces
+// round the neck hang close under the chin (round 24's were "too far way from head", "cheated up"); chains are a plain
+// line of metal, no beads of links ("Should just be a golden line like other necklaces"); no glints on metal, no shine
+// on crystal, no grain or pores on small pieces; no baked school touches (an animated effect attaches at charmFxAnchor);
+// no red eyes; stacked pieces don't shade each other ("No layered shadow"); ears, honours and the hip redrawn.
 import { shade, light, folkSvg, normal as folkNormal } from './folk.js';
 
 // ---------------------------------------------------------------- geometry (as folk.js: closed paths clockwise on
@@ -136,8 +142,8 @@ class Kit {
     const key = c + kind; if (this.cache.has(key)) return this.cache.get(key);
     const i = this.pre + 'g' + (this.cache.size + 1);
     if (kind === 'fill') this.defs.push(`<linearGradient id="${i}" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="${light(c, 1.1)}"/><stop offset="1" stop-color="${shade(c, 0.86)}"/></linearGradient>`);
-    else if (kind === 'metal') this.defs.push(`<linearGradient id="${i}" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0" stop-color="${light(c, 1.2)}"/><stop offset="0.45" stop-color="${c}"/><stop offset="1" stop-color="${shade(c, 0.7)}"/></linearGradient>`);
-    else if (kind === 'gem') this.defs.push(`<radialGradient id="${i}" cx="0.36" cy="0.32" r="0.8"><stop offset="0" stop-color="${light(c, 1.45)}"/><stop offset="0.5" stop-color="${c}"/><stop offset="1" stop-color="${shade(c, 0.62)}"/></radialGradient>`);
+    else if (kind === 'metal') this.defs.push(`<linearGradient id="${i}" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="${light(c, 1.12)}"/><stop offset="1" stop-color="${shade(c, 0.8)}"/></linearGradient>`); // (round 25: no bright band)
+    else if (kind === 'gem') this.defs.push(`<linearGradient id="${i}" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="${light(c, 1.18)}"/><stop offset="1" stop-color="${shade(c, 0.8)}"/></linearGradient>`); // (round 25: the soft fill, no hot spot)
     else if (kind === 'side') { const dk = shade(c, 0.45, 1.1); this.defs.push(`<linearGradient id="${i}" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${dk}" stop-opacity="0"/><stop offset="1" stop-color="${dk}" stop-opacity="0.42"/></linearGradient>`); }
     else if (kind === 'glow') this.defs.push(`<radialGradient id="${i}"><stop offset="0" stop-color="${c}" stop-opacity="0.75"/><stop offset="0.55" stop-color="${c}" stop-opacity="0.32"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`);
     this.cache.set(key, i); return i;
@@ -176,11 +182,11 @@ function paint(K, d, m, o = {}) {
   let decor = o.decor || '';
   const bb = o.bb || [0, 0, 10]; // [cx, cy, r] of the shape (in the piece's frame) for the finish marks
   const [x, y, r] = bb;
-  if (m.kind === 'metal' && o.glint !== false) decor += `<ellipse cx="${f(x - r * 0.38)}" cy="${f(y - r * 0.42)}" rx="${f(Math.max(1.3, r * 0.26))}" ry="${f(Math.max(0.9, r * 0.15))}" transform="rotate(-30 ${f(x - r * 0.38)} ${f(y - r * 0.42)})" fill="${glintOf(m)}" opacity="0.85"/>`;
-  if (m.kind === 'wood' && o.grain !== false) decor += [-0.35, 0.05, 0.42].map((k, i) => `<path d="M ${f(x - r + i)} ${f(y + k * r)} q ${f(r * 0.7)} ${f(-r * 0.25)} ${f(r * 1.6)} ${f(r * 0.08)}" fill="none" stroke="${shade(c, 0.66)}" stroke-width="${f(Math.max(0.9, r * 0.1))}" stroke-linecap="round" opacity="0.6"/>`).join('');
-  if (m.kind === 'bone' && o.grain !== false) decor += [[-0.3, -0.1], [0.25, 0.3], [0.05, -0.45]].map(([a, b]) => `<circle cx="${f(x + a * r)}" cy="${f(y + b * r)}" r="${f(Math.max(0.7, r * 0.07))}" fill="${shade(c, 0.7)}" opacity="0.6"/>`).join('');
-  if (m.kind === 'crystal' && o.grain !== false) decor += `<path d="M ${f(x - r * 0.15)} ${f(y - r)} L ${f(x - r * 0.35)} ${f(y + r)}" stroke="${glintOf(m)}" stroke-width="${f(Math.max(1, r * 0.12))}" opacity="0.7"/><path d="M ${f(x + r * 0.3)} ${f(y - r)} L ${f(x + r * 0.15)} ${f(y + r)}" stroke="${shade(c, 0.7)}" stroke-width="${f(Math.max(0.8, r * 0.1))}" opacity="0.5"/>`;
-  if (m.kind === 'stone' && o.grain !== false) decor += `<ellipse cx="${f(x - r * 0.35)}" cy="${f(y - r * 0.4)}" rx="${f(Math.max(1, r * 0.22))}" ry="${f(Math.max(0.7, r * 0.13))}" fill="${light(c, 1.5)}" opacity="0.6"/>`;
+  if (false) decor += `<ellipse cx="${f(x - r * 0.38)}" cy="${f(y - r * 0.42)}" rx="${f(Math.max(1.3, r * 0.26))}" ry="${f(Math.max(0.9, r * 0.15))}" transform="rotate(-30 ${f(x - r * 0.38)} ${f(y - r * 0.42)})" fill="${glintOf(m)}" opacity="0.85"/>`;
+  if (m.kind === 'wood' && o.grain !== false && r >= 9) decor += [-0.35, 0.05, 0.42].map((k, i) => `<path d="M ${f(x - r + i)} ${f(y + k * r)} q ${f(r * 0.7)} ${f(-r * 0.25)} ${f(r * 1.6)} ${f(r * 0.08)}" fill="none" stroke="${shade(c, 0.66)}" stroke-width="${f(Math.max(0.9, r * 0.1))}" stroke-linecap="round" opacity="0.6"/>`).join('');
+  if (false) decor += [[-0.3, -0.1], [0.25, 0.3], [0.05, -0.45]].map(([a, b]) => `<circle cx="${f(x + a * r)}" cy="${f(y + b * r)}" r="${f(Math.max(0.7, r * 0.07))}" fill="${shade(c, 0.7)}" opacity="0.6"/>`).join('');
+  if (false) decor += `<path d="M ${f(x - r * 0.15)} ${f(y - r)} L ${f(x - r * 0.35)} ${f(y + r)}" stroke="${glintOf(m)}" stroke-width="${f(Math.max(1, r * 0.12))}" opacity="0.7"/><path d="M ${f(x + r * 0.3)} ${f(y - r)} L ${f(x + r * 0.15)} ${f(y + r)}" stroke="${shade(c, 0.7)}" stroke-width="${f(Math.max(0.8, r * 0.1))}" opacity="0.5"/>`;
+  if (false) decor += `<ellipse cx="${f(x - r * 0.35)}" cy="${f(y - r * 0.4)}" rx="${f(Math.max(1, r * 0.22))}" ry="${f(Math.max(0.7, r * 0.13))}" fill="${light(c, 1.5)}" opacity="0.6"/>`;
   return K.shape(d, { color: c, kind: m.kind === 'metal' ? 'metal' : 'fill', shadow: o.shadow ?? 2.4, rule: o.rule, decor, side: o.side ?? true, own: o.own, op: o.op });
 }
 // a gem in its own cut, centred at x, y, size r
@@ -198,10 +204,14 @@ export function gemPath(cut, x, y, r) {
 function gem(K, g, x, y, r, o = {}) {
   g = typeof g === 'string' ? GEMS[g] || GEMS.ruby : g;
   const hl = g.cut === 'pearl' ? `<ellipse cx="${f(x - r * 0.3)}" cy="${f(y - r * 0.35)}" rx="${f(r * 0.42)}" ry="${f(r * 0.3)}" fill="#FFFFFF" opacity="0.9"/>`
-    : `<ellipse cx="${f(x - r * 0.3)}" cy="${f(y - r * 0.38)}" rx="${f(Math.max(1, r * 0.3))}" ry="${f(Math.max(0.8, r * 0.2))}" transform="rotate(-30 ${f(x - r * 0.3)} ${f(y - r * 0.38)})" fill="#FFFFFF" opacity="0.85"/>`
-      + (g.cut === 'step' ? `<path d="${rr(x, y, r * 0.8, r * 1.1, r * 0.15)}" fill="none" stroke="${light(g.c, 1.35)}" stroke-width="${f(Math.max(0.8, r * 0.12))}" opacity="0.6"/>` : '')
-      + (g.cut === 'point' ? `<path d="M ${f(x)} ${f(y - r * 1.2)} L ${f(x)} ${f(y + r * 1.25)}" stroke="${shade(g.c, 0.7)}" stroke-width="${f(Math.max(0.8, r * 0.12))}" opacity="0.6"/>` : '');
+    : r >= 4 ? `<ellipse cx="${f(x - r * 0.3)}" cy="${f(y - r * 0.38)}" rx="${f(r * 0.24)}" ry="${f(r * 0.36)}" fill="#FFFFFF" opacity="0.6"/>` : ''; // folk.js's soft spot on its pendant stone, on big stones only
   return K.shape(gemPath(g.cut, x, y, r), { color: g.c, kind: 'gem', shadow: o.shadow ?? 1.8, decor: hl, side: false });
+}
+// several pieces that touch or overlap (beads on a bracelet) as one: their shadows first, then the pieces, so none of
+// them shades its neighbour (round 25: the designer on the bangles, "No layered shadow")
+function cluster(K, ds, m, o = {}) {
+  K.shape(ds.join(' '), { fill: 'none', side: false, shadow: o.shadow ?? 1.6, sop: 0.32, own: false });
+  for (const d of ds) paint(K, d, m, { bb: o.bb || [0, 0, 4], shadow: 0, own: false, grain: false });
 }
 // a dash of a darker shade (scratches, seams, engraving)
 const line = (pts, col, w = 1.4, op = 0.7) => `<path d="M ${pts.map(([x, y]) => `${f(x)} ${f(y)}`).join(' L ')}" fill="none" stroke="${col}" stroke-width="${f(w)}" stroke-linecap="round" stroke-linejoin="round" opacity="${op}"/>`;
@@ -248,25 +258,17 @@ function cord(K, g, m, low, o = {}) {
     else K.shape(band(sp, w), { color: col, shadow: 1.8 });
     return;
   }
-  // a chain: links as small lobes, bigger with the grade; heavier grades put a spacer bead every few links
+  // a chain: a plain line of metal, heavier with the grade (round 25: no links or spacer beads; the designer on the
+  // legendary tooth necklace: "I don't like the small beads. Should just be a golden line like other necklaces")
   const path = whole ? pts.concat([pts[0]]) : sp;
-  const len = path.reduce((a, p, i) => i ? a + Math.hypot(p[0] - path[i - 1][0], p[1] - path[i - 1][1]) : 0, 0);
-  const r = g === 2 ? 2.1 : g === 3 ? 2.5 : 3, step = r * 1.45, n = Math.floor(len / step);
-  const at = (d) => { let acc = 0; for (let i = 1; i < path.length; i++) { const s = Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]); if (acc + s >= d) { const t = (d - acc) / s; return [lerp(path[i - 1][0], path[i][0], t), lerp(path[i - 1][1], path[i][1], t)]; } acc += s; } return path[path.length - 1]; };
-  const links = Array.from({ length: n + 1 }, (_, i) => at(i * len / n));
-  K.shape(links.map(([x, y]) => circ(x, y, r)).join(' '), { color: M(m).c, kind: 'metal', shadow: 1.6 });
-  if (g >= 3) { // spacer beads
-    const sp2 = links.filter((_, i) => i % 5 === 2 && i > 1 && i < links.length - 2);
-    if (g === 4) sp2.forEach(([x, y]) => gem(K, o.gem || 'ruby', x, y, 2.9, { shadow: 1.2 }));
-    else K.shape(sp2.map(([x, y]) => circ(x, y, r + 1.1)).join(' '), { color: M(m).c, kind: 'metal', shadow: 1.4 });
-  }
+  K.shape(band(path, g === 2 ? 1.9 : g === 3 ? 2.3 : 2.6), { color: M(m).c, kind: 'metal', shadow: 1.6 });
 }
 
 // ---------------------------------------------------------------- things strung along the cord (teeth, claws, shells,
 // coins, beads): by grade, crude 3 on twine with a knot, plain 5, fine 7 with spacers, ornate 7 and a big centre one in
 // a cap, legendary 9 with metal caps and a set centrepiece. piece(K, x, y, angle, big, i) draws one, hanging outward.
 function strung(K, o, piece, P = {}) {
-  const g = o.grade, low = P.low ?? 168, sp = neckSpine(low, P.spread ?? 36, P.top ?? 136);
+  const g = o.grade, low = P.low ?? 157, sp = neckSpine(low, P.spread ?? 33, P.top ?? 136); // (round 25: close under the chin; was 168)
   const counts = P.counts || [3, 5, 7, 7, 9], n = counts[g];
   const span = P.span ?? 0.68, t0 = 0.5 - span / 2;
   const at = (t) => { const i = Math.min(sp.length - 2, Math.floor(t * (sp.length - 1))), u = t * (sp.length - 1) - i; const p = [lerp(sp[i][0], sp[i + 1][0], u), lerp(sp[i][1], sp[i + 1][1], u)], q = sp[i + 1], a = Math.atan2(q[1] - sp[i][1], q[0] - sp[i][0]) * 180 / Math.PI; return [p[0], p[1], a + 90]; };
@@ -281,8 +283,8 @@ function strung(K, o, piece, P = {}) {
     if (g >= 3 && (i === mid || g === 4) && P.caps !== false) paint(K, rr(0, 0.5, i === mid && bigC ? 9 : 7, 4.4, 2), o.mat2 || 'gold', { bb: [0, 0, 4], shadow: 1.2 });
   }
   K.P = { x: 0, y: 0, a: 0, s: 1, m: false };
-  cord(K, g >= 2 ? Math.min(g, 2) : g, g >= 2 ? (o.mat2 || 'gold') : 'leather', low, { spread: P.spread ?? 36, top: P.top ?? 136, cordOnly: g < 4, whole: o.whole, cordCol: P.cordCol });
-  if (g >= 2 && P.spacers !== false) { // spacer beads between the pieces
+  cord(K, g >= 2 ? Math.min(g, 2) : g, g >= 2 ? (o.mat2 || 'gold') : 'leather', low, { spread: P.spread ?? 33, top: P.top ?? 136, cordOnly: g < 4, whole: o.whole, cordCol: P.cordCol });
+  if (g >= 2 && g < 4 && P.spacers !== false) { // spacer beads between the pieces (none on a legendary string: a plain gold line)
     const bs = ts.slice(0, -1).map((t, i) => at((t + ts[i + 1]) / 2));
     K.P = { x: 0, y: 0, a: 0, s: 1, m: false };
     K.shape(bs.map(([x, y]) => circ(x, y, 2.6)).join(' '), { color: M(o.mat2 || 'gold').c, kind: 'metal', shadow: 1.2 });
@@ -298,6 +300,7 @@ function strung(K, o, piece, P = {}) {
 // ---------------------------------------------------------------- the items. Each: name, slot, family, defaults (mat,
 // gem), fx (where a touch's effect sits, in the piece's frame: [x, y, r]), draw(K, o) in the piece's frame. Neck
 // pieces: origin = where it hangs from, under the chin; strung pieces and straps draw in the figure's own frame.
+const NECK_Y = 148, CORD_LOW = 151; // where a piece hangs from (just under the chin) and how low its cord dips (round 25: was 158)
 const P0 = (K) => { K.P = { x: 0, y: 0, a: 0, s: 1, m: false }; };
 const holy = (draw, more = {}) => ({ slot: 'neck', family: 'Holy symbols', mat: 'gold', fx: [0, 15, 16], ...more, draw(K, o) {
   const { grade: g, mat: m } = o, r = 12.5, y = 15;
@@ -444,56 +447,47 @@ export const ITEMS = {
     if (g === 4) paint(K, [-1, 1].map((s) => blob([[s * 6, 3], [s * 18, -2], [s * 20, 4], [s * 14, 9], [s * 7, 8]])).join(' '), m, { bb: [0, 4, 10], glint: false, shadow: 1.2 });
   } },
   // ======== strung round the neck
-  teeth: { name: 'Tooth necklace', slot: 'neck', family: 'Teeth and claws', mat: 'bone', strung: true, fx: [100, 170, 22], draw(K, o) {
-    strung(K, o, (K, big, i, g) => { const L = big ? 17 : 12, w = big ? 5 : 3.8;
-      paint(K, `M ${-w} 0 C ${-w} ${L * 0.5} ${-w * 0.4} ${L * 0.85} ${w * 0.3} ${L} C ${w * 0.6} ${L * 0.7} ${w} ${L * 0.4} ${w} 0 Z`, o.mat, { bb: [0, L / 2, w], grain: false }); }, { spread: 38 });
+  teeth: { name: 'Tooth necklace', slot: 'neck', family: 'Teeth and claws', mat: 'bone', strung: true, fx: [100, 162, 20], draw(K, o) {
+    strung(K, o, (K, big, i, g) => { const L = big ? 14 : 10.5, w = big ? 4.6 : 3.6;
+      paint(K, `M ${-w} 0 C ${-w} ${L * 0.5} ${-w * 0.4} ${L * 0.85} ${w * 0.3} ${L} C ${w * 0.6} ${L * 0.7} ${w} ${L * 0.4} ${w} 0 Z`, o.mat, { bb: [0, L / 2, w], grain: false }); });
   } },
-  claws: { name: 'Claw necklace', slot: 'neck', family: 'Teeth and claws', mat: 'obsidian', strung: true, fx: [100, 170, 22], draw(K, o) {
-    strung(K, o, (K, big, i, g) => { const L = big ? 19 : 14, s = i % 2 ? 1 : -1;
-      paint(K, `M -4 0 C -5 ${L * 0.5} ${s * 2} ${L * 0.9} ${s * 7} ${L} C ${s * 3} ${L * 0.7} 4 ${L * 0.45} 4 0 Z`, o.mat, { bb: [0, L / 2, 5], grain: false }); }, { spread: 38, counts: [3, 5, 5, 7, 7] });
+  shells: { name: 'Shell string', slot: 'neck', family: 'Teeth and claws', mat: 'bone', strung: true, fx: [100, 162, 20], draw(K, o) {
+    strung(K, o, (K, big) => { const r = big ? 6.6 : 5;
+      paint(K, ell(0, r * 0.9, r * 0.72, r), o.mat, { bb: [0, r, r], grain: false, decor: line([[0, r * 0.3], [0.6, r * 0.9], [0, r * 1.5]], shade(M(o.mat).c, 0.55), 1.6, 0.8) }); });
   } },
-  shells: { name: 'Shell string', slot: 'neck', family: 'Teeth and claws', mat: 'bone', strung: true, fx: [100, 170, 22], draw(K, o) {
-    strung(K, o, (K, big) => { const r = big ? 7.5 : 5.6;
-      paint(K, ell(0, r * 0.9, r * 0.72, r), o.mat, { bb: [0, r, r], grain: false, decor: line([[0, r * 0.2], [0.8, r * 0.9], [0, r * 1.6]], shade(M(o.mat).c, 0.55), 1.3, 0.8) }); }, { spread: 38 });
+  coins: { name: 'Coin string', slot: 'neck', family: 'Teeth and claws', mat: 'gold', strung: true, fx: [100, 162, 20], draw(K, o) {
+    // plain coins, fewer and bigger (the designer: "Detail might also be getting too fine")
+    strung(K, o, (K, big) => { const r = big ? 7.4 : 6; paint(K, circ(0, r - 1, r), o.mat, { bb: [0, r, r] }); }, { tilt: 0.4, caps: false, mat2: 'gold', counts: [3, 5, 5, 7, 7], spacers: false });
   } },
-  coins: { name: 'Coin string', slot: 'neck', family: 'Teeth and claws', mat: 'gold', strung: true, fx: [100, 170, 22], draw(K, o) {
-    strung(K, o, (K, big) => { const r = big ? 8 : 6;
-      paint(K, circ(0, r - 1, r), o.mat, { bb: [0, r, r], decor: `<circle cx="0" cy="${r - 1}" r="${r - 2.2}" fill="none" stroke="${shade(M(o.mat).c, 0.65)}" stroke-width="1.1" opacity="0.7"/><circle cx="0" cy="${r - 1}" r="1.6" fill="${shade(M(o.mat).c, 0.6)}"/>` }); }, { spread: 38, tilt: 0.4, caps: false, mat2: 'gold' });
-  } },
-  beads: { name: 'Bead string', slot: 'neck', family: 'Beads', mat: 'wood', gem: 'ruby', strung: true, fx: [100, 166, 22], lift: 'folk.js bead string (wooden beads, one big one in front)', draw(K, o) {
-    const g = o.grade, pts = qcurve([64, 136], [100, 196], [136, 136], [9, 11, 13, 13, 15][g]).slice(1, -1), mid = Math.floor(pts.length / 2);
+  beads: { name: 'Bead string', slot: 'neck', family: 'Beads', mat: 'wood', gem: 'ruby', strung: true, fx: [100, 160, 20], lift: 'folk.js bead string (wooden beads, one big one in front)', draw(K, o) {
+    const g = o.grade, pts = qcurve([66, 136], [100, 180], [134, 136], [9, 11, 13, 13, 15][g]).slice(1, -1), mid = Math.floor(pts.length / 2);
     const big = pts[mid], rest = pts.filter((_, i) => i !== mid);
-    if (o.whole) { const back = qcurve([64, 136], [100, 96], [136, 136], 11).slice(1, -1); paint(K, back.map(([x, y]) => circ(x, y, 4.8)).join(' '), o.mat, { bb: [100, 120, 30], grain: false }); }
-    const sizes = (i) => g === 0 ? 4.8 + 1.4 * Math.sin(i * 2.3) : 5.4;
-    paint(K, rest.map(([x, y], i) => circ(x, y, sizes(i))).join(' '), o.mat, { bb: [100, 160, 30], glint: false, grain: false });
-    if (g >= 2) K.shape(rest.filter((_, i) => i % 2 === 1).map(([x, y]) => circ(x, y + 0.4, 3.2)).join(' '), { color: M('gold').c, kind: 'metal', shadow: 1.2 });
-    if (g >= 3) K.shape(ribbon([[big[0], big[1] + 4], [big[0] - 1, big[1] + 14], [big[0] + 1, big[1] + 22]], (t) => 2.4 + 3 * t), { color: '#C4473D', shadow: 1.6 }); // a tassel
-    if (g >= 1) gem(K, { c: GEMS[o.gem].c, cut: g >= 4 ? GEMS[o.gem].cut : 'round' }, big[0], big[1] + 1, g >= 4 ? 8.4 : 7.4, { shadow: 2.2 });
+    if (o.whole) { const back = qcurve([66, 136], [100, 96], [134, 136], 11).slice(1, -1); paint(K, back.map(([x, y]) => circ(x, y, 4.8)).join(' '), o.mat, { bb: [100, 120, 30], grain: false }); }
+    const sizes = (i) => g === 0 ? 4.8 + 1.2 * Math.sin(i * 2.3) : 5.2;
+    paint(K, rest.map(([x, y], i) => circ(x, y, sizes(i))).join(' '), o.mat, { bb: [100, 152, 30], grain: false });
+    if (g >= 2) K.shape(rest.filter((_, i) => i % 2 === 1).map(([x, y]) => circ(x, y + 0.4, 3.4)).join(' '), { color: M('gold').c, kind: 'metal', shadow: 1.2 });
+    if (g >= 1) gem(K, { c: GEMS[o.gem].c, cut: g >= 4 ? GEMS[o.gem].cut : 'round' }, big[0], big[1] + 1, g >= 4 ? 8 : 7.2, { shadow: 2 });
     else paint(K, circ(big[0], big[1] + 1, 7), 'clay', { bb: [big[0], big[1], 7] });
-    if (g >= 4) paint(K, ring(big[0], big[1] + 1, 9, 2.2), 'gold', { rule: 'evenodd', bb: [big[0], big[1], 9], shadow: 1.2 });
+    if (g >= 3) paint(K, ring(big[0], big[1] + 1, g >= 4 ? 9 : 8.2, 2.2), 'gold', { rule: 'evenodd', bb: [big[0], big[1], 9], shadow: 1 });
   } },
-  prayer: { name: 'Prayer beads', slot: 'neck', family: 'Beads', mat: 'wood', gem: 'ruby', strung: true, fx: [100, 166, 24], lift: "the Monk's big wooden beads and red bead under the chin", draw(K, o) {
-    const g = o.grade, pts = qcurve([60, 140], [100, 190], [140, 140], 9).slice(1, -1), mid = 3;
-    if (o.whole) { const back = qcurve([60, 140], [100, 92], [140, 140], 9).slice(1, -1); paint(K, back.map(([x, y]) => circ(x, y, 7)).join(' '), o.mat, { bb: [100, 120, 30], grain: false }); }
-    paint(K, pts.filter((_, i) => i !== mid).map(([x, y], i) => circ(x, y, g === 0 ? 6.4 + 1.4 * Math.sin(i * 2.1) : 8)).join(' '), o.mat, { bb: [100, 160, 30], glint: false, grain: false });
-    if (g >= 2) K.shape(pts.filter((_, i) => i === 1 || i === 5).map(([x, y]) => circ(x, y, 5.4)).join(' '), { color: M('gold').c, kind: 'metal', shadow: 1.4 });
+  prayer: { name: 'Prayer beads', slot: 'neck', family: 'Beads', mat: 'wood', gem: 'ruby', strung: true, fx: [100, 160, 22], lift: "the Monk's big wooden beads and red bead under the chin", draw(K, o) {
+    const g = o.grade, pts = qcurve([62, 138], [100, 178], [138, 138], 9).slice(1, -1), mid = 3;
+    if (o.whole) { const back = qcurve([62, 138], [100, 96], [138, 138], 9).slice(1, -1); paint(K, back.map(([x, y]) => circ(x, y, 7)).join(' '), o.mat, { bb: [100, 120, 30], grain: false }); }
+    paint(K, pts.filter((_, i) => i !== mid).map(([x, y], i) => circ(x, y, g === 0 ? 6.4 + 1.2 * Math.sin(i * 2.1) : 7.6)).join(' '), o.mat, { bb: [100, 152, 30], grain: false });
+    if (g >= 2) K.shape(pts.filter((_, i) => i === 1 || i === 5).map(([x, y]) => circ(x, y, 5.2)).join(' '), { color: M('gold').c, kind: 'metal', shadow: 1.2 });
     const [bx, by] = pts[mid];
-    if (g >= 3) K.shape(ribbon([[bx, by + 6], [bx - 1, by + 18], [bx + 1, by + 27]], (t) => 2.6 + 3.6 * t), { color: g >= 4 ? M('gold').c : '#C4473D', kind: g >= 4 ? 'metal' : 'fill', shadow: 1.6 });
-    gem(K, { c: g === 0 ? M(o.mat).c : GEMS[o.gem].c, cut: 'round' }, bx, by + 1, 11, { shadow: 2.4 });
-    if (g >= 4) paint(K, around(bx, by + 1, 6, 11).map(([x, y]) => circ(x, y, 2.6)).join(' '), 'gold', { bb: [bx, by, 11], shadow: 1.2, glint: false });
+    gem(K, { c: g === 0 ? M(o.mat).c : GEMS[o.gem].c, cut: 'round' }, bx, by + 1, g >= 3 ? 11 : 10, { shadow: 2.2 });
+    if (g >= 4) paint(K, ring(bx, by + 1, 12.4, 2.4), 'gold', { rule: 'evenodd', bb: [bx, by, 12], shadow: 1 });
   } },
-  rosary: { name: 'Rosary', slot: 'neck', family: 'Beads', mat: 'wood', strung: true, fx: [100, 186, 16], draw(K, o) {
-    const g = o.grade, pts = qcurve([64, 138], [100, 186], [136, 138], 17).slice(1, -1);
-    if (o.whole) { const back = qcurve([64, 138], [100, 98], [136, 138], 15).slice(1, -1); paint(K, back.map(([x, y]) => circ(x, y, 3)).join(' '), o.mat, { bb: [100, 120, 30], grain: false }); }
-    paint(K, pts.map(([x, y], i) => circ(x, y, i % 5 === 2 && g >= 2 ? 4.4 : 3.2)).join(' '), o.mat, { bb: [100, 160, 30], glint: false, grain: false });
-    // the tail: three beads and the token at the end
-    const tail = [[100, 168], [100, 175], [100, 182]];
-    paint(K, tail.map(([x, y]) => circ(x, y, 3.2)).join(' '), o.mat, { bb: [100, 175, 4], glint: false, grain: false });
-    K.P = { x: 100, y: 185, a: 0, s: 1, m: false };
-    const tok = g >= 2 ? 'gold' : o.mat;
-    if (g >= 4) paint(K, poly(star(0, 9, 8, 13, 7, -90 + 22.5)), tok, { bb: [0, 9, 10] });
-    paint(K, poly(star(0, 9, g >= 3 ? 12 : 8, g === 0 ? 7 : 9.5, 5.5)), tok, { bb: [0, 9, 8] });
-    if (g >= 3) gem(K, o.gem || 'ruby', 0, 9, 3.4);
+  rosary: { name: 'Rosary', slot: 'neck', family: 'Beads', mat: 'wood', strung: true, fx: [100, 166, 14], draw(K, o) {
+    // (round 25 redo, the designer: "Don't like execution"): bigger beads, fewer, and a plain cross under the chin, no tail
+    const g = o.grade, pts = qcurve([66, 136], [100, 178], [134, 136], 13).slice(1, -1), mid = Math.floor(pts.length / 2);
+    if (o.whole) { const back = qcurve([66, 136], [100, 96], [134, 136], 13).slice(1, -1); paint(K, back.map(([x, y]) => circ(x, y, 3.8)).join(' '), o.mat, { bb: [100, 120, 30], grain: false }); }
+    paint(K, pts.filter((_, i) => i !== mid).map(([x, y], i) => circ(x, y, g >= 2 && i % 4 === 1 ? 4.8 : 3.9)).join(' '), o.mat, { bb: [100, 152, 30], grain: false });
+    const [bx, by] = pts[mid]; K.P = { x: bx, y: by - 1, a: 0, s: 1, m: false };
+    const tok = g >= 2 ? 'gold' : o.mat, k = g >= 3 ? 1.15 : 1;
+    paint(K, rr(0, 9 * k, 4.6 * k, 19 * k, 1.4) + ' ' + rr(0, 5.4 * k, 14 * k, 4.6 * k, 1.4), tok, { bb: [0, 9, 8] });
+    if (g >= 4) gem(K, o.gem || 'ruby', 0, 5.4 * k, 2.6);
     P0(K);
   } },
   feathers: { name: 'Feather fetish', slot: 'neck', family: 'Spirit charms', mat: 'wood', fx: [0, 18, 18], draw(K, o) {
@@ -502,10 +496,8 @@ export const ITEMS = {
       K.shape(blob([T(0, 2), T(4, 8), T(4.2, L * 0.6), T(0, L), T(-4.2, L * 0.6), T(-4, 8)], 0.9), { color: c, shadow: 2, decor: line([T(0, 3), T(0, L - 1)], shade(c, 0.6), 1.2, 0.7) + (g >= 3 ? `<path d="${poly([T(-5, L * 0.72), T(5, L * 0.6), T(5, L * 0.7), T(-5, L * 0.82)])}" fill="${shade(c, 0.5)}" opacity="0.6"/>` : '') }); };
     const angles = n === 2 ? [-16, 16] : n === 3 ? [-24, 0, 24] : [-40, -20, 0, 20, 40];
     angles.forEach((a, i) => fe(a, i === Math.floor(n / 2) ? 30 : 25, cols[i % cols.length]));
-    if (g >= 1) paint(K, circ(0, 3, g >= 2 ? 6 : 4.6), g >= 4 ? 'gold' : o.mat, { bb: [0, 3, 5] });
-    else K.shape(circ(0, 3, 3.4), { color: TWINE, shadow: 1.2 });
-    if (g >= 2) K.shape([-1, 1].map((s) => circ(s * 8, 2, 2.8)).join(' '), { color: '#C4473D', kind: 'gem', shadow: 1.2 });
-    if (g >= 4) gem(K, o.gem || 'aqua', 0, 3, 3.6);
+    // (round 25, the designer: "Remove top bead ... doesn't cast a shadow on the feathers"): the quills tied with a flat binding
+    K.shape(rr(0, 4.5, 9, 5, 2), { color: g >= 3 ? '#C4473D' : g >= 1 ? CORD : TWINE, shadow: 0, side: false, own: false });
   } },
   mask: { name: 'Spirit mask', slot: 'neck', family: 'Spirit charms', mat: 'wood', fx: [0, 16, 15], draw(K, o) {
     const { grade: g, mat: m } = o, y = 17;
@@ -522,143 +514,124 @@ export const ITEMS = {
     const sk = `M 0 ${y - 12} C 9 ${y - 12} 12 ${y - 6} 12 ${y} C 12 ${y + 4} 9 ${y + 6} 7 ${y + 7} L 7 ${y + 12} C 4 ${y + 14} -4 ${y + 14} -7 ${y + 12} L -7 ${y + 7} C -9 ${y + 6} -12 ${y + 4} -12 ${y} C -12 ${y - 6} -9 ${y - 12} 0 ${y - 12} Z`;
     const holes = [-1, 1].map((s) => `<path d="${ell(s * 4.6, y + 0.5, 3.2, 3.6)}" fill="${INK}" opacity="0.9"/>`).join('') + `<path d="M -1.2 ${y + 6} L 0 ${y + 4} L 1.2 ${y + 6} Z" fill="${INK}" opacity="0.85"/>` + [-3, 0, 3].map((x) => line([[x, y + 9], [x, y + 12.5]], INK, 1, 0.6)).join('');
     paint(K, sk, m, { bb: [0, y, 12], decor: holes, grain: false });
-    if (g >= 2) K.raw([-1, 1].map((s) => `<circle cx="${s * 4.6}" cy="${y + 0.5}" r="1.5" fill="${GEMS[o.gem || 'emerald'].c}"/>`).join(''));
     if (g >= 4) paint(K, poly([[-9, y - 10], [-7, y - 18], [-3.5, y - 13], [0, y - 20], [3.5, y - 13], [7, y - 18], [9, y - 10]]), 'gold', { bb: [0, y - 14, 6], shadow: 1.4 });
     bail(K, g, g >= 2 ? 'iron' : m, 0, 0, TWINE);
   } },
-  medal: { name: 'Medal', slot: 'neck', family: 'Honours', mat: 'bronze', fx: [0, 18, 14], draw(K, o) {
-    const { grade: g, mat: m } = o, y = 20, c1 = '#B23A48', c2 = '#F1E6CF';
-    // the ribbon from under the chin down to the medal
-    K.shape(poly([[-7, -6], [7, -6], [6, y - 9], [-6, y - 9]]), { color: c1, shadow: 2, decor: `<rect x="-2" y="-6" width="4" height="${y}" fill="${c2}" opacity="0.9"/>` });
-    if (g >= 3) paint(K, [-1, 1].map((s) => ribbon(qcurve([s * 3, y + 12], [s * 15, y + 6], [s * 12, y - 8], 8), (t) => 2.6 - t * 1.2)).join(' '), 'gold', { bb: [0, y, 12], glint: false });
-    const shapeD = g <= 1 ? circ(0, y, 10) : g === 2 ? poly(star(0, y, 5, 13, 6.4)) : poly(star(0, y, 8, 14, 9, -90 + 22.5));
-    paint(K, shapeD, m, { bb: [0, y, 11], decor: g <= 1 ? `<circle cx="0" cy="${y}" r="6.5" fill="none" stroke="${shade(M(m).c, 0.6)}" stroke-width="1.4" opacity="0.8"/>` : '' });
-    if (g >= 3) paint(K, circ(0, y, 6), 'gold', { bb: [0, y, 6], shadow: 1.2 });
-    if (g >= 4) gem(K, o.gem || 'ruby', 0, y, 4);
-    paint(K, rr(0, y - 10.5, 10, 4, 1.4), 'gold', { bb: [0, y - 10, 4], shadow: 1.2, glint: false });
-    if (g === 0) K.raw(line([[-8, y - 2], [8, y + 3]], shade(M(m).c, 0.45), 1.4, 0.7));
+  medal: { name: 'Medal', slot: 'neck', family: 'Honours', mat: 'bronze', fx: [0, 15, 12], draw(K, o) {
+    // (round 25 redo): a short ribbon from under the chin to the medal; each grade a new outline
+    const { grade: g, mat: m } = o, y = 15, c1 = '#B23A48', c2 = '#F1E6CF';
+    K.shape(poly([[-6, -6], [6, -6], [5, y - 6], [-5, y - 6]]), { color: c1, shadow: 1.6, decor: `<rect x="-1.8" y="-6" width="3.6" height="${y}" fill="${c2}"/>` });
+    if (g >= 3) paint(K, circ(0, y, 14), m, { bb: [0, y, 14] }); // a plate behind the star
+    paint(K, g <= 1 ? circ(0, y, 9.5) : g === 2 ? poly(star(0, y, 5, 12, 6.2)) : poly(star(0, y, 8, 12.5, 8.6, -90 + 22.5)), g >= 3 ? 'gold' : m, { bb: [0, y, 11], shadow: g >= 3 ? 1.2 : 2.4 });
+    if (g >= 4) gem(K, o.gem || 'ruby', 0, y, 4.2);
+    else if (g >= 3) paint(K, circ(0, y, 4.6), m, { bb: [0, y, 5], shadow: 1 });
   } },
-  torc: { name: 'Torc', slot: 'neck', family: 'Honours', mat: 'gold', strung: true, fx: [100, 160, 20], lift: 'folk.js torc (a thick open ring, its knobs meeting in front)', draw(K, o) {
-    const { grade: g, mat: m } = o, w = [3.4, 4.4, 4.8, 5.2, 5.6][g], kr = [4.6, 6.6, 7.2, 8.4, 9.2][g];
-    const sideSpine = (s) => qcurve([100 + s * 38, 130], [100 + s * 31, 162], [100 + s * 10.5, 165], 10);
-    if (o.whole) paint(K, band(qcurve([62, 130], [100, 92], [138, 130], 11), w), m, { bb: [100, 110, 30], glint: false });
-    for (const s of [-1, 1]) paint(K, band(sideSpine(s), w), m, { bb: [100 + s * 26, 155, 10], glint: false, c: s > 0 ? shade(M(m).c, 0.9) : null,
-      decor: g >= 2 ? sideSpine(s).filter((_, i) => i % 1 === 0).map(([x, y]) => line([[x - 2.6, y - 2.6], [x + 2.6, y + 2.6]], shade(M(m).c, 0.6), 1.3, 0.7)).join('') : '' });
-    for (const s of [-1, 1]) {
-      if (g === 4) paint(K, poly(star(100 + s * 9.5, 166, 6, kr + 3, kr - 1)), m, { bb: [100 + s * 9.5, 166, kr], shadow: 1.4, glint: false });
-      if (g >= 3) gem(K, o.gem || 'ruby', 100 + s * 9.5, 166, kr * 0.95); else paint(K, circ(100 + s * 9.5, 166, kr), m, { bb: [100 + s * 9.5, 166, kr] });
-    }
+  torc: { name: 'Torc', slot: 'neck', family: 'Honours', mat: 'gold', strung: true, fx: [100, 156, 18], lift: 'folk.js torc (a thick open ring, its knobs meeting in front)', draw(K, o) {
+    // (round 25 redo): folk.js's torc, heavier and with bigger knobs by grade; no twist marks
+    const { grade: g, mat: m } = o, w = [3.6, 4.2, 4.8, 5.2, 5.6][g], kr = [5, 6.2, 7, 7.6, 8.2][g];
+    const sideSpine = (s) => qcurve([100 + s * 36, 132], [100 + s * 30, 156], [100 + s * 10, 158], 10);
+    if (o.whole) paint(K, band(qcurve([64, 132], [100, 96], [136, 132], 11), w), m, { bb: [100, 110, 30] });
+    for (const s of [-1, 1]) paint(K, band(sideSpine(s), w), m, { bb: [100 + s * 26, 150, 10], c: s > 0 ? shade(M(m).c, 0.9) : null });
+    for (const s of [-1, 1]) { paint(K, circ(100 + s * 9.5, 159, kr), m, { bb: [100 + s * 9.5, 159, kr] }); if (g >= 3) gem(K, o.gem || 'ruby', 100 + s * 9.5, 159, kr * (g >= 4 ? 0.66 : 0.5), { shadow: 1 }); }
   } },
-  collar: { name: 'Jewelled collar', slot: 'strap', family: 'Honours', mat: 'gold', gem: 'sapphire', fx: [100, 160, 26], draw(K, o) {
-    // a broad collar of plates round the neck: it lies on the shoulders and shows all round the head
-    const { grade: g, mat: m } = o, n = [8, 10, 12, 14, 16][g], R = 58, Ry = 50, cy = 114, w = [8, 10, 11, 12, 13][g];
-    const pts = Array.from({ length: n + 1 }, (_, i) => { const a = (-15 + i * 210 / n) * Math.PI / 180; return [100 + R * Math.cos(a), cy + Ry * Math.sin(a)]; });
-    const plates = pts.map(([x, y], i) => { const a = Math.atan2((y - cy) / Ry, (x - 100) / R); return g === 0 ? blob(wobble(x, y, w * 0.6, w * 0.6, 6, 0.12, i + 1)) : g >= 3 ? poly([[x + Math.cos(a) * (w + 3), y + Math.sin(a) * (w + 3)], [x + Math.cos(a + 1.57) * w * 0.7, y + Math.sin(a + 1.57) * w * 0.7], [x - Math.cos(a) * w * 0.45, y - Math.sin(a) * w * 0.45], [x - Math.cos(a + 1.57) * w * 0.7, y - Math.sin(a + 1.57) * w * 0.7]]) : rr(x, y, w * 1.2, w * 1.2, 3); });
-    if (o.whole) { const back = Array.from({ length: n }, (_, i) => { const a = (195 + i * 150 / n) * Math.PI / 180; return [100 + R * Math.cos(a), cy + Ry * Math.sin(a)]; }); paint(K, back.map(([x, y]) => rr(x, y, w * 1.1, w * 1.1, 3)).join(' '), m, { bb: [100, 70, 30], glint: false }); }
-    paint(K, plates.join(' '), m, { bb: [100, 150, 40], glint: false });
-    if (g >= 2) pts.forEach(([x, y], i) => { if (i % (g >= 4 ? 1 : 2) === 0) gem(K, o.gem, x, y, g >= 4 ? 3.6 : 3, { shadow: 1 }); });
+  collar: { name: 'Jewelled collar', slot: 'neck', family: 'Honours', mat: 'gold', gem: 'sapphire', strung: true, fx: [100, 156, 24], draw(K, o) {
+    // (round 25 redo): a broad collar lying round the neck on the shoulders; the head covers its inside, so it shows as
+    // a band round the head's lower half. Grades: a plain band, then a scalloped edge, gems, points, a drop in front.
+    const { grade: g, mat: m } = o, cx = 100, cy = 106, R = 55, Ri = 44;
+    const edge = Array.from({ length: 144 }, (_, i) => { const a = i / 144 * Math.PI * 2, k = g === 0 ? 0 : g < 3 ? 2 * Math.max(0, Math.cos(a * 16)) : 4.5 * Math.pow(Math.max(0, Math.cos(a * 8)), 3); return [cx + Math.cos(a) * (R + k), cy + Math.sin(a) * (R + k) * 0.96]; });
+    paint(K, poly(edge) + ' ' + ell(cx, cy, Ri, Ri * 0.96), m, { rule: 'evenodd', bb: [cx, cy, R] });
+    if (g >= 2) Array.from({ length: 5 }, (_, i) => (40 + i * 25) * Math.PI / 180).forEach((a) => gem(K, o.gem, cx + Math.cos(a) * (R + Ri) / 2, cy + Math.sin(a) * (R + Ri) / 2 * 0.96, g >= 4 ? 3.6 : 3, { shadow: 0.8 }));
+    if (g >= 4) { drop(K, m, cx, cy + R + 1, 4.4); }
   } },
-  office: { name: 'Chain of office', slot: 'strap', family: 'Honours', mat: 'gold', fx: [100, 182, 16], draw(K, o) {
-    // a heavy chain lying across both shoulders, down to a badge under the chin
-    const { grade: g, mat: m } = o, rL = [3.4, 3.8, 4.2, 4.6, 5][g];
-    const sp = [...qcurve([34, 96], [58, 160], [100, 168], 11), ...qcurve([100, 168], [142, 160], [166, 96], 11).slice(1)];
-    if (o.whole) sp.unshift(...qcurve([166, 96], [100, 52], [34, 96], 13).slice(0, -1));
-    const links = sp.filter((_, i) => i % 1 === 0);
-    paint(K, links.map(([x, y], i) => g >= 2 && i % 2 ? rr(x, y, rL * 2.6, rL * 1.6, rL * 0.7) : circ(x, y, rL)).join(' '), m, { bb: [100, 150, 40], glint: false });
-    if (g >= 3) links.filter((_, i) => i % 4 === 2).forEach(([x, y]) => gem(K, o.gem || 'ruby', x, y, 2.6, { shadow: 1 }));
-    K.P = { x: 100, y: 168, a: 0, s: 1, m: false };
-    const badge = g === 0 ? circ(0, 12, 9) : g === 1 ? `M -10 4 H 10 V 14 C 10 20 5 24 0 26 C -5 24 -10 20 -10 14 Z` : g === 2 ? poly(star(0, 14, 8, 13, 9.5, -90 + 22.5)) : poly(star(0, 15, 12, 16, 10.5));
-    paint(K, badge, m, { bb: [0, 14, 12] });
-    if (g >= 2) gem(K, o.gem || 'ruby', 0, 14, g >= 4 ? 6 : 4.6);
+  office: { name: 'Chain of office', slot: 'strap', family: 'Honours', mat: 'gold', fx: [100, 170, 14], draw(K, o) {
+    // (round 25 redo): a heavy chain over both shoulders down to a badge under the chin: square plates on a thick line
+    const { grade: g, mat: m } = o, wd = [2.2, 2.6, 2.8, 3, 3.2][g];
+    const sp = [...qcurve([36, 96], [56, 156], [100, 160], 12), ...qcurve([100, 160], [144, 156], [164, 96], 12).slice(1)];
+    if (o.whole) sp.unshift(...qcurve([164, 96], [100, 54], [36, 96], 13).slice(0, -1));
+    paint(K, band(sp, wd), m, { bb: [100, 140, 40] });
+    const plates = sp.filter((_, i) => i % 4 === 2 && Math.abs(sp[i][0] - 100) > 14);
+    K.shape(plates.map(([x, y]) => rr(x, y, wd * 3.2, wd * 3.2, 1.2)).join(' '), { color: M(m).c, kind: 'metal', shadow: 1.2 });
+    if (g >= 3) plates.forEach(([x, y]) => gem(K, o.gem || 'ruby', x, y, wd * 0.9, { shadow: 0.6 }));
+    K.P = { x: 100, y: 158, a: 0, s: 1, m: false };
+    const badge = g === 0 ? circ(0, 10, 8.5) : g === 1 ? `M -9 2 H 9 V 11 C 9 17 4.5 20 0 22 C -4.5 20 -9 17 -9 11 Z` : g === 2 ? poly(star(0, 11, 8, 12, 8.8, -90 + 22.5)) : poly(star(0, 12, 12, 14.5, 10));
+    paint(K, badge, m, { bb: [0, 11, 11] });
+    if (g >= 2) gem(K, o.gem || 'ruby', 0, g >= 3 ? 12 : 11, g >= 4 ? 5.4 : 4.2);
     P0(K);
   } },
-  // ======== ears (the piece's frame: the lobe, hanging down)
-  hoops: { name: 'Hoop earrings', slot: 'ear', family: 'Earrings', mat: 'gold', fx: [0, 9, 10], lift: 'folk.js earrings', draw(K, o) {
+  // ======== ears (round 25 redo: the piece's frame is the ear lobe, at folk.js's size, hanging down onto the shoulder;
+  // nothing reaches the hands, nothing bigger than reads; the designer: "Quality was just not the best for all of them")
+  hoops: { name: 'Hoop earrings', slot: 'ear', family: 'Earrings', mat: 'gold', fx: [0, 7, 8], lift: 'folk.js earrings', draw(K, o) {
+    const { grade: g, mat: m } = o, R = [5.4, 6.2, 6.6, 7, 7.4][g], w = [2.6, 3, 3.4, 3.6, 3.8][g];
+    paint(K, g === 0 ? blob(wobble(0, R - 1, R, R, 9, 0.08, 2)) + ' ' + blob(wobble(0, R - 1, R - w, R - w, 9, 0.08, 2)) : ring(0, R - 1, R - w / 2, w), m, { bb: [0, R, R], rule: 'evenodd' });
+    if (g >= 2) gem(K, o.gem || 'ruby', 0, 2 * R - 1.5, g >= 4 ? 3 : 2.4, { shadow: 1 });
+    if (g >= 3) paint(K, circ(0, -0.5, 2.4), m, { bb: [0, 0, 2], shadow: 0.8 });
+  } },
+  studs: { name: 'Ear studs', slot: 'ear', family: 'Earrings', mat: 'gold', fx: [0, 0, 6], lift: 'folk.js studs', draw(K, o) {
     const { grade: g, mat: m } = o;
-    if (g === 0) { paint(K, blob(wobble(0, 8, 7.5, 7.5, 9, 0.08, 2)) + ' ' + blob(wobble(0, 8, 4.8, 4.8, 9, 0.08, 2)), m, { bb: [0, 8, 7], rule: 'evenodd', glint: false }); return; }
-    const R = [0, 8.5, 9.5, 9.5, 10.5][g];
-    paint(K, ring(0, R, R, g >= 2 ? 3.8 : 3), m, { bb: [0, R, R], rule: 'evenodd' });
-    if (g === 3) paint(K, ring(0, R + 3, R - 3.5, 2.4), m, { bb: [0, R, R], rule: 'evenodd', shadow: 1.2 });
-    if (g >= 2) gem(K, o.gem || 'ruby', 0, 2 * R, g >= 3 ? 3.4 : 2.8, { shadow: 1.2 });
-    if (g === 4) for (const s of [-1, 1]) { drop(K, m, s * R * 0.72, R * 1.7, 3); }
+    if (g >= 3) paint(K, poly(star(0, 0, g >= 4 ? 8 : 6, 6.4, 4)), m, { bb: [0, 0, 6], shadow: 1.2 });
+    paint(K, g === 0 ? blob(wobble(0, 0, 3.6, 3.6, 7, 0.12, 4)) : circ(0, 0, 4), m, { bb: [0, 0, 4], shadow: 1.4 });
+    if (g >= 2) gem(K, o.gem || 'sapphire', 0, 0, 2.8, { shadow: 0.8 });
   } },
-  studs: { name: 'Ear studs', slot: 'ear', family: 'Earrings', mat: 'gold', fx: [0, -2, 7], lift: 'folk.js studs (made bigger to read)', draw(K, o) {
-    const { grade: g, mat: m } = o, y = -2.5;
-    if (g === 0) { paint(K, blob(wobble(0, y, 4.4, 4.4, 7, 0.12, 4)), m, { bb: [0, y, 4] }); return; }
-    if (g >= 3) paint(K, poly(star(0, y, g >= 4 ? 8 : 6, 8.4, 5)), m, { bb: [0, y, 7], glint: false });
-    paint(K, circ(0, y, 5.4), m, { bb: [0, y, 5] });
-    if (g >= 2) gem(K, o.gem || 'sapphire', 0, y, 3.6, { shadow: 1 });
+  gemdrops: { name: 'Gem drops', slot: 'ear', family: 'Earrings', mat: 'silver', gem: 'emerald', fx: [0, 9, 8], draw(K, o) {
+    const { grade: g, mat: m } = o, y = [7, 8, 8.5, 9, 9.5][g], r = [3.4, 3.8, 4, 4.2, 4.4][g];
+    paint(K, band([[0, -1], [0, y - r]], 0.9) + ' ' + circ(0, -1, 2), m, { bb: [0, 2, 2], shadow: 1 });
+    if (g >= 2) paint(K, g >= 3 ? poly(star(0, y, 8, r + 2.4, r + 1)) : circ(0, y, r + 1.5), m, { bb: [0, y, r + 2], shadow: 1.4 });
+    gem(K, g === 0 ? { c: GEMS[o.gem].c, cut: 'cabochon' } : o.gem, 0, y, r, { shadow: g >= 2 ? 0.8 : 1.4 });
+    if (g >= 4) gem(K, o.gem, 0, y + r + 3.4, 2.2, { shadow: 0.8 });
   } },
-  gemdrops: { name: 'Gem drops', slot: 'ear', family: 'Earrings', mat: 'silver', gem: 'emerald', fx: [0, 12, 10], draw(K, o) {
-    const { grade: g, mat: m } = o, L = [8, 10, 11, 13, 14][g];
-    paint(K, band([[0, -2], [0, L - 5]], 1.3) + ' ' + circ(0, -1.5, 2.8), m, { bb: [0, 2, 3], glint: false, shadow: 1.2 });
-    if (g >= 4) for (const s of [-1, 1]) { paint(K, band([[0, 2], [s * 7, L - 2]], 1.1), m, { glint: false, shadow: 1 }); gem(K, o.gem, s * 7, L + 1, 3, { shadow: 1 }); }
-    if (g >= 2) paint(K, circ(0, L + 1, 7.2), m, { bb: [0, L + 1, 7] });
-    if (g >= 3) paint(K, poly(star(0, L + 1, 6, 9.6, 6.6)), m, { bb: [0, L + 1, 8], glint: false, shadow: 1.2 });
-    gem(K, g === 0 ? { c: GEMS[o.gem].c, cut: 'cabochon' } : o.gem, 0, L + 1, g >= 2 ? 5.4 : 5.6);
-  } },
-  featherear: { name: 'Feather earring', slot: 'ear', family: 'Earrings', mat: 'wood', fx: [0, 14, 12], draw(K, o) {
-    const g = o.grade, L = [18, 22, 24, 26, 28][g], c = g >= 3 ? '#6F7F9A' : '#E9E2D4';
+  featherear: { name: 'Feather earring', slot: 'ear', family: 'Earrings', mat: 'wood', fx: [0, 9, 8], draw(K, o) {
+    const g = o.grade, L = [12, 13, 14, 15, 16][g], c = g >= 3 ? '#6F7F9A' : '#E9E2D4';
     K.P = { ...K.P, a: K.P.a + (K.P.m ? -14 : 14) };
-    K.shape(blob([[0, 3], [4.2, 9], [4.4, L * 0.62], [0, L], [-4.4, L * 0.62], [-4.2, 9]], 0.9), { color: c, shadow: 2, decor: line([[0, 4], [0, L - 1]], shade(c, 0.6), 1.2, 0.7) + (g >= 2 ? `<path d="${poly([[-5, L * 0.7], [5, L * 0.58], [5, L * 0.68], [-5, L * 0.8]])}" fill="${shade(c, 0.45)}" opacity="0.6"/>` : '') });
-    if (g >= 4) K.shape(blob([[0, 3], [3, 8], [3, L * 0.5], [0, L * 0.7], [-3, L * 0.5], [-3, 8]].map(([x, y]) => [x + 6, y]), 0.9), { color: '#C4473D', shadow: 1.6 });
-    paint(K, circ(0, 1.5, g >= 1 ? 3.6 : 2.8), g >= 2 ? 'gold' : o.mat, { bb: [0, 1.5, 3], shadow: 1.2 });
-    if (g >= 3) gem(K, o.gem || 'aqua', 0, 1.5, 2.6, { shadow: 1 });
+    K.shape(blob([[0, 2], [3.2, 6], [3.4, L * 0.62], [0, L], [-3.4, L * 0.62], [-3.2, 6]], 0.9), { color: c, shadow: 1.6, decor: line([[0, 3], [0, L - 1]], shade(c, 0.6), 1.1, 0.7) });
+    paint(K, circ(0, 1, g >= 1 ? 2.6 : 2.2), g >= 2 ? 'gold' : o.mat, { bb: [0, 1, 2], shadow: 0, own: false }); // (no shadow on the feather)
   } },
-  fangear: { name: 'Fang earring', slot: 'ear', family: 'Earrings', mat: 'bone', fx: [0, 10, 9], draw(K, o) {
-    const g = o.grade, L = [12, 14, 15, 17, 18][g], w = 4.2;
+  fangear: { name: 'Fang earring', slot: 'ear', family: 'Earrings', mat: 'bone', fx: [0, 7, 7], draw(K, o) {
+    const g = o.grade, L = [9, 10, 11, 12, 13][g], w = 3.4;
     paint(K, `M ${-w} 2 C ${-w} ${L * 0.5} ${-w * 0.3} ${L * 0.85} ${w * 0.6} ${L + 2} C ${w * 0.7} ${L * 0.7} ${w} ${L * 0.4} ${w} 2 Z`, o.mat, { bb: [0, L / 2, w], grain: false });
-    if (g >= 2) paint(K, rr(0, 2.5, 10, 4.4, 2), 'gold', { bb: [0, 2, 4], shadow: 1.2 });
-    else K.shape(circ(0, 1, 2.8), { color: TWINE, shadow: 1.2 });
-    if (g >= 3) gem(K, o.gem || 'ruby', 0, 2.5, 2.4, { shadow: 1 });
-    if (g >= 4) paint(K, `M ${-w} 6 C ${-w - 5} ${L * 0.5} ${-w - 4} ${L * 0.8} ${-w - 1} ${L} C ${-w} ${L * 0.6} ${-w + 1} 10 ${-w + 2} 6 Z`, o.mat, { bb: [-6, L / 2, 4], grain: false, shadow: 1.4 });
+    if (g >= 2) paint(K, rr(0, 2, 8.4, 3.8, 1.6), g >= 4 ? 'gold' : 'bronze', { bb: [0, 2, 4], shadow: 1 });
+    else K.shape(circ(0, 1, 2.2), { color: TWINE, shadow: 1 });
+    if (g >= 3) gem(K, o.gem || 'ruby', 0, 2, 1.8, { shadow: 0.6 });
   } },
-  cuff: { name: 'Ear cuff', slot: 'ear', family: 'Earrings', mat: 'silver', fx: [0, -6, 9], draw(K, o) {
-    // rings up the outer rim of the ear: more of them, then a chain between, with the grade
-    const g = o.grade, n = [1, 2, 3, 3, 4][g], pts = [[-5.4, -3], [-6.8, -8.8], [-6.4, -14.4], [-4.4, -19]].slice(0, n);
-    pts.forEach(([x, y]) => paint(K, ring(x, y, 3.2, 2.2), o.mat, { bb: [x, y, 3], rule: 'evenodd', glint: false, shadow: 1.2 }));
-    if (g >= 3) paint(K, band([[-7, -3], [-1, 6], [0, 9]], 1.1), o.mat, { glint: false, shadow: 1 });
-    if (g >= 3) gem(K, o.gem || 'amethyst', 0, 10.5, 3.2, { shadow: 1 });
+  plug: { name: 'Ear plug', slot: 'ear', family: 'Earrings', mat: 'wood', fx: [0, 1, 6], draw(K, o) {
+    const g = o.grade, R = [4, 4.6, 5, 5.4, 5.8][g], y = 1;
+    paint(K, g === 0 ? blob(wobble(0, y, R, R, 7, 0.1, 6)) : circ(0, y, R), o.mat, { bb: [0, y, R], grain: false, shadow: 1.4 });
+    if (g >= 1) K.raw(`<circle cx="0" cy="${y}" r="${f(R * 0.48)}" fill="${shade(M(o.mat).c, 0.55)}" opacity="0.85"/>`);
+    if (g >= 2) paint(K, ring(0, y, R + 0.4, 1.8), 'gold', { rule: 'evenodd', bb: [0, y, R], shadow: 0.8 });
+    if (g >= 3) gem(K, o.gem || 'jet', 0, y, R * 0.46, { shadow: 0.6 });
   } },
-  plug: { name: 'Ear plug', slot: 'ear', family: 'Earrings', mat: 'wood', fx: [0, -2, 8], draw(K, o) {
-    const g = o.grade, R = [5.4, 6.4, 6.8, 7.2, 7.6][g], y = -2;
-    paint(K, g === 0 ? blob(wobble(0, y, R, R, 7, 0.1, 6)) : circ(0, y, R), o.mat, { bb: [0, y, R], grain: false });
-    if (g >= 1) K.raw(`<circle cx="0" cy="${y}" r="${f(R * 0.5)}" fill="${shade(M(o.mat).c, 0.55)}" opacity="0.85"/>`);
-    if (g >= 2) paint(K, ring(0, y, R + 0.6, 2), 'gold', { rule: 'evenodd', bb: [0, y, R], shadow: 1, glint: false });
-    if (g >= 3) gem(K, o.gem || 'jet', 0, y, R * 0.46, { shadow: 0.8 });
-    if (g >= 4) for (const s of [-1, 1]) drop(K, 'gold', s * 3.2, y + R, 2.6);
+  // ======== nose (folk.js's nose ring sits at 100, 142; round 25: the same spot and size, grades add weight and a bead)
+  nosering: { name: 'Nose ring', slot: 'nose', family: 'Nose rings', mat: 'gold', fx: [0, 4, 5], lift: 'folk.js nose ring', draw(K, o) {
+    const g = o.grade, r = [3, 3.4, 3.6, 3.8, 4][g], w = [2, 2.3, 2.5, 2.7, 2.9][g];
+    paint(K, ring(0, r, r, w), o.mat, { rule: 'evenodd', bb: [0, r, r], shadow: 1 });
+    if (g >= 3) gem(K, o.gem || 'ruby', 0, 2 * r, g >= 4 ? 2 : 1.7, { shadow: 0.6 });
   } },
-  // ======== nose
-  nosering: { name: 'Nose ring', slot: 'nose', family: 'Nose rings', mat: 'gold', fx: [0, 6, 6], lift: 'folk.js nose ring (bigger)', draw(K, o) {
-    const g = o.grade, r = [3.6, 4.4, 4.8, 5.2, 5.6][g];
-    paint(K, ring(0, r, r, g >= 2 ? 2.8 : 2.4), o.mat, { rule: 'evenodd', bb: [0, r, r], glint: false, shadow: 1.2 });
-    if (g >= 3) gem(K, o.gem || 'ruby', 0, 2 * r, 2.2, { shadow: 0.8 });
+  bullring: { name: 'Septum ring', slot: 'nose', family: 'Nose rings', mat: 'iron', fx: [0, 5, 6], draw(K, o) {
+    const g = o.grade, R = [4.2, 4.8, 5.2, 5.6, 6][g], br = [1.8, 2, 2.2, 2.4, 2.6][g];
+    const arcP = Array.from({ length: 13 }, (_, i) => { const a = (15 + i * 150 / 12) * Math.PI / 180; return [Math.cos(a) * R, 1 + Math.sin(a) * R]; });
+    paint(K, band(arcP, 1.2) + ' ' + [arcP[0], arcP[12]].map(([x, y]) => circ(x, y, br)).join(' '), o.mat, { bb: [0, 4, R], shadow: 1 });
+    if (g >= 4) gem(K, o.gem || 'ruby', 0, 1 + R, 1.8, { shadow: 0.6 });
   } },
-  bullring: { name: 'Septum ring', slot: 'nose', family: 'Nose rings', mat: 'iron', fx: [0, 6, 7], draw(K, o) {
-    const g = o.grade, R = [5.4, 6.4, 6.8, 7.2, 7.8][g], th = 3;
-    const pts = []; for (let i = 0; i <= 12; i++) { const a = (200 + i * 140 / 12) * Math.PI / 180; pts.push([R * Math.cos(a), -R * Math.sin(a) + 0.5]); }
-    paint(K, band(pts.map(([x, y]) => [x, -y + 0.5]).reverse(), th / 2) + ' ' + [-1, 1].map((s) => circ(s * R * 0.94, 2.3, g >= 2 ? 2.6 : 2.2)).join(' '), o.mat, { bb: [0, 4, R], glint: false, shadow: 1.2 });
-    if (g >= 3) paint(K, poly(star(0, R + 1, 4, 3.6, 1.4)), 'gold', { bb: [0, R, 3], shadow: 0.8, glint: false });
+  // ======== wrists (the hand's frame: the wrist's edge at y 0, fingers toward +y). Round 25: on the wrist, not up the
+  // hand; pieces that stack are one shape, so one never shades the next ("No layered shadow")
+  bangles: { name: 'Bangles', slot: 'wrist', family: 'Bracelets', mat: 'gold', fx: [0, 2, 10], lift: 'folk.js bangles', draw(K, o) {
+    const { grade: g, mat: m } = o, w = o.handW, n = [1, 1, 2, 2, 3][g], ys = [2.2, 5.4, 8.6].slice(0, n);
+    const d = ys.map((y) => (g === 0 ? blob(wobble(0, y, w / 2 + 1.5, 3, 10, 0.12, 3)) : rr(0, y, w + 2.5, 5, 2.5))).join(' ');
+    paint(K, d, m, { bb: [0, 4, w / 2], decor: ys.slice(1).map((y) => `<rect x="-30" y="${f(y - 2.6)}" width="60" height="1.1" fill="${shade(M(m).c, 0.6)}" opacity="0.7"/>`).join('') });
+    if (g >= 4) [-1, 0, 1].forEach((k) => gem(K, o.gem || 'ruby', k * w * 0.28, 2.2, 1.9, { shadow: 0.6 }));
   } },
-  // ======== wrists (the hand's frame: the wrist's edge, fingers toward +y)
-  bangles: { name: 'Bangles', slot: 'wrist', family: 'Bracelets', mat: 'gold', fx: [0, 4, 12], lift: 'folk.js bangles', draw(K, o) {
-    const { grade: g, mat: m } = o, w = o.handW, n = [1, 1, 2, 3, 3][g];
-    for (let i = n - 1; i >= 0; i--) paint(K, g === 0 ? blob(wobble(0, 2.4 + i * 4.4, w / 2 + 2, 3, 10, 0.12, 3)) : rr(0, 2.4 + i * 4.6, w + 3, 5.4, 2.6), m, { bb: [0, 2.4 + i * 4.4, w / 2] });
-    if (g >= 4) [-1, 0, 1].forEach((k) => gem(K, o.gem || 'ruby', k * w * 0.3, 2.4, 2.4, { shadow: 0.8 }));
+  armcuff: { name: 'Wide cuff', slot: 'wrist', family: 'Bracelets', mat: 'bronze', fx: [0, 2, 10], draw(K, o) {
+    // (round 25: at the wrist, its top edge just past the hand's, not up the hand: the designer "Too far up the hands")
+    const { grade: g, mat: m } = o, w = o.handW, h = [6, 6.5, 7, 7.5, 8][g], y0 = -2;
+    const shapeD = g === 0 ? poly([[-w / 2 - 1.5, y0], [w / 2 + 1.5, y0 - 0.5], [w / 2 + 2, y0 + h], [-w / 2 - 2, y0 + h + 0.5]]) : g >= 3 ? poly([[-w / 2 - 2, y0], [w / 2 + 2, y0], [w / 2 + 3.4, y0 + h / 2], [w / 2 + 2, y0 + h], [-w / 2 - 2, y0 + h], [-w / 2 - 3.4, y0 + h / 2]]) : rr(0, y0 + h / 2, w + 4, h, 2);
+    paint(K, shapeD, m, { bb: [0, y0 + h / 2, w / 2] });
+    if (g >= 2) gem(K, o.gem || 'sapphire', 0, y0 + h / 2, g >= 4 ? 3 : 2.4, { shadow: 0.6 });
   } },
-  armcuff: { name: 'Wide cuff', slot: 'wrist', family: 'Bracelets', mat: 'bronze', fx: [0, 4, 12], draw(K, o) {
-    const { grade: g, mat: m } = o, w = o.handW, h = [7, 8, 9, 10, 11][g];
-    const shapeD = g === 0 ? poly([[-w / 2 - 2, -0.5], [-w * 0.1, 0.6], [w / 2 + 3, -1], [w / 2 + 2, h * 0.55], [w / 2 + 3.4, h + 0.4], [w * 0.15, h - 0.8], [-w / 2 - 3, h + 0.6], [-w / 2 - 2.2, h * 0.45]]) : g >= 3 ? poly([[-w / 2 - 2.5, -1], [w / 2 + 2.5, -1], [w / 2 + 4, h / 2 + 1], [w / 2 + 2.5, h + 1], [-w / 2 - 2.5, h + 1], [-w / 2 - 4, h / 2 + 1]]) : rr(0, h / 2, w + 5, h, 2.2);
-    paint(K, shapeD, m, { bb: [0, h / 2, w / 2], decor: g >= 1 ? line([[-w / 2, h / 2], [w / 2, h / 2]], shade(M(m).c, 0.6), 1.1, 0.6) : '' });
-    if (g >= 2) gem(K, o.gem || 'sapphire', 0, h / 2, g >= 4 ? 3.6 : 2.8, { shadow: 0.8 });
-    if (g >= 4) for (const s of [-1, 1]) paint(K, poly([[s * (w / 2 + 3), 1], [s * (w / 2 + 9), h / 2 + 1], [s * (w / 2 + 3), h]]), m, { bb: [s * w / 2, h / 2, 4], glint: false, shadow: 1 });
-  } },
-  beadwrist: { name: 'Bead bracelet', slot: 'wrist', family: 'Bracelets', mat: 'wood', fx: [0, 3, 12], draw(K, o) {
-    const g = o.grade, w = o.handW, n = [4, 5, 5, 6, 6][g];
-    const xs = Array.from({ length: n }, (_, i) => -w / 2 - 1 + (w + 2) * i / (n - 1));
-    paint(K, xs.map((x, i) => circ(x, 2.6, g === 0 ? 2.8 + Math.sin(i * 2.4) * 0.6 : 3.2)).join(' '), o.mat, { bb: [0, 2.6, w / 2], glint: false, grain: false });
-    if (g >= 2) gem(K, o.gem || 'ruby', 0, 2.6, g >= 3 ? 4.2 : 3.6, { shadow: 1 });
-    if (g >= 3) K.shape(ribbon([[w / 2 + 2, 3], [w / 2 + 6, 9], [w / 2 + 6, 15]], (t) => 1.4 + 2.2 * t), { color: '#C4473D', shadow: 1.4 });
+  beadwrist: { name: 'Bead bracelet', slot: 'wrist', family: 'Bracelets', mat: 'wood', fx: [0, 2, 10], draw(K, o) {
+    // (round 25: bigger beads, closer, a little overlap: the designer)
+    const g = o.grade, w = o.handW, r = [3.6, 3.8, 4, 4.1, 4.2][g], n = Math.floor((w + 4) / (r * 1.55)) + 1;
+    const xs = Array.from({ length: n }, (_, i) => -(w + 4) / 2 + (w + 4) * i / (n - 1)), y = 1.6;
+    cluster(K, xs.map((x, i) => circ(x, y, g === 0 ? r + Math.sin(i * 2.4) * 0.5 : r)), o.mat, { shadow: 1.4 });
+    if (g >= 2) gem(K, o.gem || 'ruby', 0, y, r + 0.6, { shadow: 0.6 });
   } },
   charmwrist: { name: 'Charm bracelet', slot: 'wrist', family: 'Bracelets', mat: 'silver', fx: [0, 4, 14], draw(K, o) {
     // little charms hanging off the outside of the wrist, past the hand's edge so they show
@@ -711,114 +684,75 @@ export const ITEMS = {
     paint(K, rr(0, 0, 7.6, 4.8, 2), o.mat, { bb: [0, 0, 3], shadow: 1 });
     if (g >= 3) gem(K, o.gem || 'jet', 0, 0, 2.2, { shadow: 0.6 });
   } },
-  // ======== the hip (hung from the belt at the side, beside the hand and under it)
-  pouch: { name: 'Coin pouch', slot: 'hip', family: 'Pouches', mat: 'leather', fx: [0, 14, 13], draw(K, o) {
+  // ======== the hip (round 25 redo): hung from the belt at the body's side, under the shoulders and the arm (drawn
+  // first in #body), so its top is tucked under the body and the rest shows past the body's edge. The piece's frame:
+  // the belt at 0,0, hanging toward +y. Fewer, bigger shapes.
+  pouch: { name: 'Coin pouch', slot: 'hip', family: 'Pouches', mat: 'leather', fx: [0, 14, 12], draw(K, o) {
     const { grade: g, mat: m } = o, c = g === 0 ? MATS.cloth.c : M(m).c;
-    const body = g === 0 ? blob(wobble(0, 15, 11.5, 11, 9, 0.1, 7)) : blob([[0, 4], [9, 6], [13, 14], [11.5, 23], [0, 26.5], [-11.5, 23], [-13, 14], [-9, 6]], 1);
-    const tie = blob([[-5, 1], [0, -1.5], [5, 1], [3.5, 6], [-3.5, 6]], 1);
-    K.shape(body, { color: c, shadow: 2.4, decor: line([[-6, 6], [-3, 12]], shade(c, 0.6), 1.3, 0.6) + line([[6, 6], [3, 12]], shade(c, 0.6), 1.3, 0.6) + (g === 0 ? `<path d="${rr(5, 18, 7, 6, 1.5)}" fill="${shade(c, 0.75)}"/>` : '') });
-    K.shape(tie, { color: shade(c, 0.92), shadow: 1.6 });
-    if (g >= 1) K.shape(band([[-6, 4.5], [6, 4.5]], 1.4) + ' ' + ribbon([[5, 5], [8, 10], [8.5, 14]], (t) => 1.2 + t), { color: g >= 2 ? M('gold').c : TWINE, kind: g >= 2 ? 'metal' : 'fill', shadow: 1.2 });
-    if (g >= 3) K.shape([-1, 1].map((s) => ribbon([[s * 7, 24], [s * 8, 30], [s * 7.5, 35]], (t) => 1.4 + 1.8 * t)).join(' '), { color: '#C4473D', shadow: 1.4 });
-    if (g >= 3) paint(K, circ(0, 16, 4.6), 'gold', { bb: [0, 16, 4.6], shadow: 1.2 });
-    if (g >= 4) { gem(K, o.gem || 'ruby', 0, 16, 3.2); paint(K, [-1, 1].map((s) => poly([[s * 11, 18], [s * 15.5, 22], [s * 10, 25]])).join(' '), 'gold', { glint: false, shadow: 1 }); }
+    K.shape(g === 0 ? blob(wobble(0, 15, 11, 10.5, 9, 0.08, 7)) : blob([[0, 5], [9, 7], [12.5, 15], [11, 23], [0, 26], [-11, 23], [-12.5, 15], [-9, 7]], 1), { color: c, shadow: 0 });
+    K.shape(rr(0, 4.5, 10, 6, 2.6), { color: shade(c, 0.88), shadow: 1.2 });
+    K.shape(band([[-6, 6.6], [6, 6.6]], 1.3), { color: g >= 2 ? M('gold').c : g ? CORD : TWINE, kind: g >= 2 ? 'metal' : 'fill', shadow: 0.8 });
+    if (g >= 3) paint(K, circ(0, 16.5, 4.6), 'gold', { bb: [0, 16, 4.6], shadow: 1 });
+    if (g >= 4) gem(K, o.gem || 'ruby', 0, 16.5, 3);
   } },
-  satchel: { name: 'Belt satchel', slot: 'hip', family: 'Pouches', mat: 'leather', fx: [0, 14, 14], draw(K, o) {
-    const { grade: g, mat: m } = o, c = M(m).c, w = [20, 22, 22, 24, 25][g], h = [18, 20, 21, 22, 23][g];
-    K.shape(g === 0 ? blob(wobble(0, h / 2 + 4, w / 2, h / 2, 8, 0.06, 2)) : rr(0, h / 2 + 4, w, h, 4), { color: c, shadow: 2.4 });
-    const flap = g >= 3 ? `M ${-w / 2} 4 H ${w / 2} V ${h * 0.5} L 0 ${h * 0.5 + 8} L ${-w / 2} ${h * 0.5} Z` : rr(0, 4 + h * 0.26, w, h * 0.55, 4);
-    K.shape(flap, { color: shade(c, 0.92), shadow: 1.8 });
-    if (g >= 2) paint(K, rr(0, g >= 3 ? h * 0.5 + 5 : h * 0.55 + 3, 6, 6, 1.6), g >= 4 ? 'gold' : 'bronze', { bb: [0, h * 0.5 + 4, 3], shadow: 1.2 });
-    if (g >= 4) { gem(K, o.gem || 'emerald', 0, h * 0.5 + 5, 2.2, { shadow: 0.6 }); paint(K, [-1, 1].map((s) => poly([[s * w / 2, h + 4], [s * (w / 2 - 6), h + 4], [s * w / 2, h - 2]])).join(' ') + ' ' + [-1, 1].map((s) => poly([[s * w / 2, 4], [s * (w / 2 - 6), 4], [s * w / 2, 10]])).join(' '), 'gold', { glint: false, shadow: 1 }); }
-    if (g === 0) K.shape(band([[-w / 2 + 2, 11], [w / 2 - 2, 12]], 1.4), { color: TWINE, shadow: 1 });
+  satchel: { name: 'Belt satchel', slot: 'hip', family: 'Pouches', mat: 'leather', fx: [0, 13, 12], draw(K, o) {
+    const { grade: g, mat: m } = o, c = M(m).c, w = [19, 20, 21, 22, 23][g], h = [17, 18, 19, 20, 21][g];
+    K.shape(g === 0 ? blob(wobble(0, h / 2 + 3, w / 2, h / 2, 8, 0.06, 2)) : rr(0, h / 2 + 3, w, h, 3.6), { color: c, shadow: 0 });
+    K.shape(g >= 3 ? `M ${-w / 2} 3 H ${w / 2} V ${h * 0.5} L 0 ${h * 0.5 + 6} L ${-w / 2} ${h * 0.5} Z` : rr(0, 3 + h * 0.27, w, h * 0.55, 3.6), { color: shade(c, 0.9), shadow: 1.2 });
+    if (g >= 2) paint(K, rr(0, g >= 3 ? h * 0.5 + 4 : h * 0.55 + 2, 5.6, 5.6, 1.4), g >= 4 ? 'gold' : 'bronze', { bb: [0, h * 0.5 + 4, 3], shadow: 1 });
+    if (g >= 4) gem(K, o.gem || 'emerald', 0, h * 0.5 + 4, 1.8, { shadow: 0.5 });
   } },
-  flask: { name: 'Potion flask', slot: 'hip', family: 'Bottles', mat: 'crystal', gem: 'ruby', fx: [0, 15, 13], draw(K, o) {
-    const g = o.grade, liq = GEMS[o.gem].c, y = 17, r = [9.5, 10.5, 11, 11.5, 12][g];
-    K.shape((g === 0 ? blob(wobble(0, y, r, r, 9, 0.06, 4)) : circ(0, y, r)) + ' ' + rr(0, y - r - 3.5, 7.6, 8, 2.4), { color: '#DCEEF2', shadow: 2.4, decor: `<path d="M ${-r} ${y} Q 0 ${y - 3} ${r} ${y} L ${r} ${y + r} L ${-r} ${y + r} Z" fill="${liq}" opacity="0.92"/><ellipse cx="${-r * 0.4}" cy="${y - r * 0.4}" rx="3" ry="2" fill="#FFF" opacity="0.85"/>` });
-    K.shape(rr(0, y - r - 6.5, 8.4, 5.4, 2), { color: g === 0 ? '#B08A5C' : g >= 3 ? M('gold').c : '#B08A5C', kind: g >= 3 ? 'metal' : 'fill', shadow: 1.4 });
-    if (g >= 2) paint(K, rr(0, y - r - 1.6, 10, 3, 1.4), 'bronze', { glint: false, shadow: 1 });
-    if (g >= 3) paint(K, [-1, 1].map((s) => band(qcurve([s * 2, y - r], [s * r * 1.15, y], [s * 2, y + r], 7), 1.2)).join(' ') + ' ' + band([[-r, y], [r, y]], 1.2), 'bronze', { glint: false, shadow: 1 });
-    if (g >= 4) { paint(K, poly(star(0, y + r + 2, 4, 5, 2)), 'gold', { shadow: 1, glint: false }); gem(K, o.gem, 0, y - r - 9, 3); }
+  flask: { name: 'Potion flask', slot: 'hip', family: 'Bottles', mat: 'crystal', gem: 'ruby', fx: [0, 15, 12], draw(K, o) {
+    const g = o.grade, liq = GEMS[o.gem].c, r = [9, 9.5, 10, 10.5, 11][g], y = 6 + r + 4;
+    K.shape((g === 0 ? blob(wobble(0, y, r, r, 9, 0.06, 4)) : circ(0, y, r)) + ' ' + rr(0, y - r - 2, 7, 7, 2.2), { color: '#D6E8EC', shadow: 0, decor: `<path d="M ${-r - 1} ${f(y)} Q 0 ${f(y - 2.4)} ${r + 1} ${f(y)} L ${r + 1} ${f(y + r + 1)} L ${-r - 1} ${f(y + r + 1)} Z" fill="${liq}"/>` });
+    K.shape(rr(0, y - r - 5.5, 8, 5, 2), { color: g >= 3 ? M('gold').c : '#B08A5C', kind: g >= 3 ? 'metal' : 'fill', shadow: 1 });
+    if (g >= 2) paint(K, band([[-r, y], [r, y]], 1.2), 'bronze', { shadow: 0.8 });
+    if (g >= 4) gem(K, o.gem, 0, y - r - 5.5, 2.2, { shadow: 0.5 });
   } },
-  hipflask: { name: 'Hip flask', slot: 'hip', family: 'Bottles', mat: 'silver', fx: [0, 14, 12], draw(K, o) {
-    const { grade: g, mat: m } = o, w = [15, 17, 17, 18, 19][g], h = [20, 22, 23, 24, 25][g];
-    const body = g >= 3 ? `M ${-w / 2} 6 H ${w / 2} C ${w / 2 + 2} ${6 + h * 0.5} ${w / 2} ${6 + h} 0 ${6 + h + 2} C ${-w / 2} ${6 + h} ${-w / 2 - 2} ${6 + h * 0.5} ${-w / 2} 6 Z` : rr(0, 6 + h / 2, w, h, 5);
-    paint(K, body + ' ' + rr(0, 4, 7, 6, 2), m, { bb: [0, 6 + h / 2, w / 2], decor: g >= 2 ? `<path d="${rr(0, 6 + h / 2, w - 6, h - 7, 3)}" fill="none" stroke="${shade(M(m).c, 0.6)}" stroke-width="1.2" opacity="0.7"/>` : '' });
-    paint(K, rr(0, 1, 8, 4.4, 1.6), g >= 2 ? 'gold' : m, { bb: [0, 1, 3], shadow: 1.2, glint: false });
-    if (g >= 4) gem(K, o.gem || 'sapphire', 0, 6 + h / 2, 3.6);
-    if (g === 0) K.raw(line([[-4, 12], [-1, 15]], shade(M(m).c, 0.5), 1.2) + line([[3, 20], [5, 24]], shade(M(m).c, 0.5), 1.2));
+  hipflask: { name: 'Hip flask', slot: 'hip', family: 'Bottles', mat: 'silver', fx: [0, 14, 11], draw(K, o) {
+    const { grade: g, mat: m } = o, w = [15, 16, 17, 17, 18][g], h = [19, 20, 21, 22, 23][g];
+    const body = g >= 3 ? `M ${-w / 2} 6 H ${w / 2} C ${w / 2 + 2} ${6 + h * 0.5} ${w / 2} ${6 + h} 0 ${6 + h + 2} C ${-w / 2} ${6 + h} ${-w / 2 - 2} ${6 + h * 0.5} ${-w / 2} 6 Z` : rr(0, 6 + h / 2, w, h, 4.6);
+    paint(K, body + ' ' + rr(0, 4, 6.4, 6, 2), m, { bb: [0, 6 + h / 2, w / 2], shadow: 0 });
+    paint(K, rr(0, 1.5, 7.6, 4, 1.6), g >= 2 ? 'gold' : m, { bb: [0, 1, 3], shadow: 1 });
+    if (g >= 4) gem(K, o.gem || 'sapphire', 0, 6 + h / 2, 3);
   } },
-  gourd: { name: 'Gourd', slot: 'hip', family: 'Bottles', mat: 'wood', fx: [0, 16, 13], draw(K, o) {
+  gourd: { name: 'Gourd', slot: 'hip', family: 'Bottles', mat: 'wood', fx: [0, 16, 12], draw(K, o) {
     const g = o.grade, c = '#C99B4E';
-    K.shape(circ(0, 23, [10.5, 11, 11.5, 12, 12.5][g]) + ' ' + circ(0, 9.5, [6.4, 6.8, 7, 7.2, 7.4][g]) + ' ' + rr(0, 14.5, 8, 6, 2), { color: c, shadow: 2.4, decor: `<ellipse cx="-4" cy="19" rx="2.6" ry="1.6" fill="#FFF" opacity="0.45"/>` });
-    K.shape(rr(0, 2.5, 5.4, 5, 1.6), { color: '#8A5A3A', shadow: 1.2 });
-    K.shape(band([[-7, 15], [7, 15]], 1.5), { color: g >= 2 ? M('bronze').c : TWINE, kind: g >= 2 ? 'metal' : 'fill', shadow: 1 });
-    if (g >= 3) K.shape(ribbon([[6.5, 15], [10, 22], [9.5, 29]], (t) => 1.3 + 1.8 * t), { color: '#C4473D', shadow: 1.2 });
-    if (g >= 4) { paint(K, ring(0, 23, 8, 2), 'gold', { rule: 'evenodd', glint: false, shadow: 1 }); gem(K, o.gem || 'aqua', 0, 23, 3.4); }
+    K.shape(circ(0, 22, [10, 10.5, 11, 11.5, 12][g]) + ' ' + circ(0, 9, [6.2, 6.6, 6.8, 7, 7.2][g]) + ' ' + rr(0, 14, 7.4, 6, 2), { color: c, shadow: 0 });
+    K.shape(rr(0, 2.5, 5, 4.6, 1.6), { color: '#8A5A3A', shadow: 1 });
+    K.shape(band([[-6.6, 14.5], [6.6, 14.5]], 1.4), { color: g >= 2 ? M('bronze').c : TWINE, kind: g >= 2 ? 'metal' : 'fill', shadow: 0.8 });
+    if (g >= 4) gem(K, o.gem || 'aqua', 0, 22, 3);
   } },
-  lantern: { name: 'Belt lantern', slot: 'hip', family: 'Lights', mat: 'iron', fx: [0, 16, 12], draw(K, o) {
-    const { grade: g, mat: m } = o, w = [12, 13, 13, 14, 15][g], h = [15, 16, 17, 18, 19][g], y = 8;
-    paint(K, ring(0, 1.5, 3, 1.8), m, { rule: 'evenodd', glint: false, shadow: 1 });
-    K.shape(rr(0, y + h / 2, w - 2, h - 2, 2), { color: '#FFD66B', shadow: 2.2, side: false, decor: `<ellipse cx="0" cy="${y + h / 2}" rx="${w * 0.25}" ry="${h * 0.3}" fill="#FFF6C8" opacity="0.9"/>` });
-    const cage = (g >= 3 ? poly([[-w / 2 - 1, y], [0, y - 6], [w / 2 + 1, y]]) : rr(0, y, w + 1, 4, 1.4)) + ' ' + rr(0, y + h, w + 2, 4, 1.4) + ' ' + [-1, 0, 1].map((k) => rr(k * (w / 2 - 0.4), y + h / 2, 1.8, h, 0.8)).join(' ');
-    paint(K, cage, m, { bb: [0, y + h / 2, w / 2], glint: false, shadow: 1.2 });
-    if (g >= 2) paint(K, rr(0, y + h + 3.5, w - 4, 3, 1), m, { glint: false, shadow: 1 });
-    if (g >= 4) { paint(K, poly(star(0, y - 7, 4, 5, 2)), 'gold', { shadow: 1, glint: false }); for (const s of [-1, 1]) paint(K, poly([[s * (w / 2 + 1), y + 2], [s * (w / 2 + 6), y + h / 2], [s * (w / 2 + 1), y + h - 2]]), m, { glint: false, shadow: 1 }); }
-    if (g === 0) K.raw(line([[-w / 2 + 2, y + 4], [w / 2 - 3, y + h - 4]], INK, 1, 0.4));
+  lantern: { name: 'Belt lantern', slot: 'hip', family: 'Lights', mat: 'iron', fx: [0, 15, 11], draw(K, o) {
+    const { grade: g, mat: m } = o, w = [12, 13, 13, 14, 15][g], h = [15, 16, 17, 18, 19][g], y = 7;
+    K.shape(rr(0, y + h / 2, w - 2, h - 2, 2), { color: '#FFD66B', shadow: 0, side: false });
+    const cage = (g >= 3 ? poly([[-w / 2 - 1, y], [0, y - 5], [w / 2 + 1, y]]) : rr(0, y, w + 1, 4, 1.4)) + ' ' + rr(0, y + h, w + 2, 4, 1.4) + ' ' + [-1, 0, 1].map((k) => rr(k * (w / 2 - 0.4), y + h / 2, 2, h, 0.8)).join(' ');
+    paint(K, cage, m, { bb: [0, y + h / 2, w / 2], shadow: 1 });
+    if (g >= 4) paint(K, circ(0, y - 6, 2.6), 'gold', { shadow: 0.8 });
   } },
-  keyring: { name: 'Key ring', slot: 'hip', family: 'Keys', mat: 'iron', fx: [0, 14, 14], draw(K, o) {
-    const { grade: g, mat: m } = o, n = [2, 3, 4, 4, 5][g], R = 6.5;
-    const angs = Array.from({ length: n }, (_, i) => -40 + 80 * (n === 1 ? 0.5 : i / (n - 1)));
-    angs.forEach((a, i) => { K.P = { ...K.P, a: (K.P.base ?? 0) + a, base: K.P.base ?? 0 }; const L = 18 + (i % 2) * 3;
-      paint(K, rr(0, R + L / 2 + 2, 3.2, L, 1.2) + ' ' + `M 1 ${R + L - 2} H 5.6 V ${R + L + 1} H 1 Z` + ' ' + (g >= 3 && i === Math.floor(n / 2) ? poly(star(0, R + 4, 4, 5, 2)) : circ(0, R + 3.5, 3.4)), m, { bb: [0, R + L / 2, 4], glint: false }); });
-    K.P = { ...K.P, a: K.P.base ?? 0 };
-    paint(K, ring(0, R - 1, R, 2.2), g >= 2 ? 'bronze' : m, { rule: 'evenodd', bb: [0, R, R], shadow: 1.2 });
-    if (g >= 4) gem(K, o.gem || 'ruby', 0, R + 4, 2.6, { shadow: 0.8 });
+  keyring: { name: 'Key ring', slot: 'hip', family: 'Keys', mat: 'iron', fx: [0, 14, 12], draw(K, o) {
+    const { grade: g, mat: m } = o, n = [2, 3, 3, 4, 4][g], R = 5.5;
+    const angs = Array.from({ length: n }, (_, i) => -36 + 72 * (n === 1 ? 0.5 : i / (n - 1))), keep = K.P;
+    angs.forEach((a, i) => { K.P = { ...keep, a: keep.a + a }; const L = 16 + (i % 2) * 3;
+      paint(K, rr(0, R + L / 2 + 2, 3.4, L, 1.2) + ' ' + `M 1 ${R + L - 2} H 6 V ${R + L + 1.4} H 1 Z` + ' ' + circ(0, R + 4, 3.4), m, { bb: [0, R + L / 2, 4], shadow: 0 }); });
+    K.P = keep;
+    paint(K, ring(0, R - 1, R, 2.2), g >= 2 ? 'bronze' : m, { rule: 'evenodd', bb: [0, R, R], shadow: 1 });
+    if (g >= 4) gem(K, o.gem || 'ruby', 0, R + 4, 2, { shadow: 0.5 });
   } },
-  fetish: { name: 'Fetish bundle', slot: 'hip', family: 'Spirit charms', mat: 'bone', fx: [0, 16, 14], draw(K, o) {
+  horn: { name: 'Horn', slot: 'hip', family: 'Lights', mat: 'bone', fx: [0, 14, 12], draw(K, o) {
+    const { grade: g, mat: m } = o, sp = qcurve([-8, 4], [13, 8], [4, 26], 12);
+    paint(K, ribbon(sp, (t) => 5.6 - 4.2 * t), m, { bb: [2, 14, 8], grain: false, shadow: 0 });
+    paint(K, ell(-8, 4, 4.4, 6.2), g >= 2 ? 'bronze' : m, { bb: [-8, 4, 5], shadow: 1, grain: false });
+    if (g >= 3) paint(K, circ(sp[11][0], sp[11][1], 2.6), 'gold', { shadow: 0.8 });
+    if (g >= 4) gem(K, o.gem || 'ruby', -8, 4, 2.6, { shadow: 0.6 });
+  } },
+  fetish: { name: 'Fetish bundle', slot: 'hip', family: 'Spirit charms', mat: 'bone', fx: [0, 15, 12], draw(K, o) {
     const { grade: g, mat: m } = o;
-    const sticks = [-16, -6, 4, 14].slice(0, [2, 3, 3, 4, 4][g]);
-    sticks.forEach((a, i) => { const r = a * Math.PI / 180, L = 22 + (i % 2) * 4; paint(K, band([[Math.sin(-r) * 2, 4], [Math.sin(-r) * L, 4 + Math.cos(r) * L]], 2) + ' ' + circ(Math.sin(-r) * L, 4 + Math.cos(r) * L, 2.8), m, { bb: [0, 14, 4], glint: false, grain: false }); });
-    K.shape(blob([[-3, 6], [-6, 14], [-4, 26], [-1.5, 15]], 0.9), { color: '#E9E2D4', shadow: 1.6 });
-    if (g >= 2) K.shape(blob([[3, 6], [7, 14], [5, 27], [1.5, 15]], 0.9), { color: '#6F7F9A', shadow: 1.6 });
-    K.shape(rr(0, 6, 10, 6, 2.4), { color: g >= 3 ? '#C4473D' : TWINE, shadow: 1.4 });
-    if (g >= 3) K.shape(circ(0, 2, 3.2), { color: '#C4473D', kind: 'gem', shadow: 1 });
-    if (g >= 4) { const keep = K.P, [x, y] = K.at(0, 7); K.P = { ...keep, x, y, s: keep.s * 0.62 }; ITEMS.skull.draw(K, { grade: 1, mat: 'bone' }); K.P = keep; }
+    [-14, -4, 6, 16].slice(0, [2, 3, 3, 4, 4][g]).forEach((a, i) => { const r = a * Math.PI / 180, L = 21 + (i % 2) * 4; paint(K, band([[Math.sin(-r) * 2, 4], [Math.sin(-r) * L, 4 + Math.cos(r) * L]], 2) + ' ' + circ(Math.sin(-r) * L, 4 + Math.cos(r) * L, 2.8), m, { bb: [0, 14, 4], grain: false, shadow: 0 }); });
+    K.shape(blob([[-3, 6], [-6, 14], [-4, 25], [-1.5, 15]], 0.9), { color: '#E9E2D4', shadow: 0 });
+    if (g >= 2) K.shape(blob([[3, 6], [7, 14], [5, 26], [1.5, 15]], 0.9), { color: '#6F7F9A', shadow: 0 });
+    K.shape(rr(0, 6, 10, 5.4, 2.2), { color: g >= 3 ? '#C4473D' : TWINE, shadow: 0, side: false });
   } },
-  scrollcase: { name: 'Scroll case', slot: 'hip', family: 'Pouches', mat: 'leather', fx: [0, 15, 12], draw(K, o) {
-    const { grade: g, mat: m } = o, L = [24, 26, 27, 28, 30][g];
-    K.shape(rr(0, 4 + L / 2, 10, L, 4.6), { color: M(m).c, shadow: 2.4 });
-    const caps = g === 0 ? '#B08A5C' : g >= 2 ? 'bronze' : 'leather';
-    paint(K, rr(0, 5, 12, 6, 2.6) + ' ' + rr(0, 4 + L - 1, 12, 6, 2.6), caps === '#B08A5C' ? 'wood' : caps, { bb: [0, 5, 5], glint: false, shadow: 1.4 });
-    if (g >= 3) paint(K, rr(0, 4 + L / 2, 11.4, 3, 1), 'gold', { glint: false, shadow: 1 });
-    if (g >= 4) { gem(K, o.gem || 'sapphire', 0, 4 + L / 2, 2.8, { shadow: 0.6 }); paint(K, circ(0, 4 + L + 3, 3), 'gold', { shadow: 1 }); }
-  } },
-  horn: { name: 'Horn', slot: 'hip', family: 'Lights', mat: 'bone', fx: [0, 14, 13], draw(K, o) {
-    const { grade: g, mat: m } = o;
-    const sp = qcurve([-9, 4], [14, 8], [4, 28], 12);
-    paint(K, ribbon(sp, (t) => 6 - 4.6 * t), m, { bb: [2, 14, 8], grain: false, decor: g >= 1 ? [0.3, 0.55].map((t) => { const p = sp[Math.round(t * 11)]; return `<circle cx="${f(p[0])}" cy="${f(p[1])}" r="${f(6 - 4.6 * t)}" fill="none" stroke="${shade(M(m).c, 0.65)}" stroke-width="1.2" opacity="0.6"/>`; }).join('') : '' });
-    paint(K, ell(-9, 4, 4.6, 6.6), g >= 2 ? 'bronze' : m, { bb: [-9, 4, 5], shadow: 1.4, grain: false });
-    if (g >= 3) paint(K, circ(sp[11][0], sp[11][1], 2.8), 'gold', { shadow: 1 });
-    if (g >= 4) { paint(K, ring(sp[5][0], sp[5][1], 4.6, 2.2), 'gold', { rule: 'evenodd', glint: false, shadow: 1 }); gem(K, o.gem || 'ruby', sp[5][0], sp[5][1], 2.6); }
-  } },
-  bell: { name: 'Bell', slot: 'hip', family: 'Lights', mat: 'bronze', fx: [0, 14, 12], draw(K, o) {
-    const { grade: g, mat: m } = o, w = [9, 10, 10.5, 11, 12][g];
-    paint(K, `M 0 3 C ${w * 0.7} 3 ${w * 0.8} 9 ${w * 0.85} 16 C ${w * 0.9} 20 ${w + 2} 21 ${w + 2} 23 L ${-w - 2} 23 C ${-w - 2} 21 ${-w * 0.9} 20 ${-w * 0.85} 16 C ${-w * 0.8} 9 ${-w * 0.7} 3 0 3 Z`, m, { bb: [0, 14, w], decor: g >= 2 ? line([[-w * 0.85, 16], [w * 0.85, 16]], shade(M(m).c, 0.6), 1.3, 0.7) : '' });
-    paint(K, circ(0, 25, 3), m, { shadow: 1.2, glint: false });
-    paint(K, ring(0, 1, 2.6, 1.6), m, { rule: 'evenodd', glint: false, shadow: 1 });
-    if (g >= 3) gem(K, o.gem || 'sapphire', 0, 11, 2.6);
-    if (g >= 4) for (const s of [-1, 1]) paint(K, poly([[s * 3, 4], [s * 12, -1], [s * 9, 6]]), 'gold', { glint: false, shadow: 1 });
-  } },
-  book: { name: 'Girdle book', slot: 'hip', family: 'Lights', mat: 'leather', fx: [0, 15, 13], draw(K, o) {
-    const { grade: g, mat: m } = o, w = [16, 18, 18, 19, 20][g], h = [20, 22, 23, 24, 25][g], c = g >= 2 ? '#7A2E3A' : M(m).c;
-    paint(K, band([[0, -1], [0, 5]], 1.3), 'iron', { glint: false, shadow: 1 });
-    K.shape(rr(0, 5 + h / 2, w, h, 2.4), { color: c, shadow: 2.4, decor: `<rect x="${-w / 2}" y="${5 + h - 3}" width="${w}" height="2.2" fill="#F1E6CF" opacity="0.9"/>` });
-    if (g >= 2) paint(K, [-1, 1].map((s) => [-1, 1].map((t) => poly([[s * w / 2, 5 + (t < 0 ? 0 : h)], [s * (w / 2 - 5), 5 + (t < 0 ? 0 : h)], [s * w / 2, 5 + (t < 0 ? 5 : h - 5)]])).join(' ')).join(' '), 'gold', { glint: false, shadow: 1 });
-    if (g >= 3) paint(K, poly(star(0, 5 + h / 2, g >= 4 ? 8 : 4, 6, 2.4)), 'gold', { shadow: 1 });
-    if (g >= 4) gem(K, o.gem || 'ruby', 0, 5 + h / 2, 2.4, { shadow: 0.6 });
-    if (g === 0) K.raw(line([[-w / 2 + 2, 9], [w / 2 - 4, 7]], INK, 1, 0.35));
-  } },
-  hipskull: { name: 'Belt skull', slot: 'hip', family: 'Dark charms', mat: 'bone', fx: [0, 16, 14], draw(K, o) { ITEMS.skull.draw(K, o); } },
   // ======== straps over the shoulders
   bandolier: { name: 'Vial bandolier', slot: 'strap', family: 'Bottles', mat: 'leather', gem: 'emerald', fx: [60, 110, 30], lift: "the Grenadier's bandolier over the left shoulder", draw(K, o) {
     const { grade: g, mat: m } = o, n = [2, 3, 4, 5, 5][g];
@@ -916,7 +850,6 @@ function drawPiece(K, s, ctx, place, seed) {
   K.P = place;
   const fx = I.fx || [0, 12, 12], strungFrame = I.strung || I.slot === 'strap';
   const [cx, cy] = strungFrame ? [fx[0], fx[1]] : K.at(fx[0], fx[1]), cr = fx[2] * (strungFrame ? 1 : place.s || 1);
-  if (s.touch !== 'none') glowBehind(K, TOUCHES[s.touch], cx, cy, cr);
   const i0 = K.mark();
   if (strungFrame) K.P = { x: 0, y: 0, a: 0, s: 1, m: false };
   I.draw(K, o);
@@ -924,19 +857,18 @@ function drawPiece(K, s, ctx, place, seed) {
   if (clip) { const id = K.pre + 'cond' + seed; K.defs.push(`<clipPath id="${id}">${clip}</clipPath>`); K.wrap(i0, `<g clip-path="url(#${id})">`, '</g>'); }
   const marks = condMarks(s.cond, cx, cy, cr * 0.7);
   if (marks) K.raw(marks, false);
-  const tm = touchMarks(K, s.touch, cx, cy, cr, seed);
-  if (tm) K.raw(tm, false);
+  // (round 25: a school's touch is not drawn into the piece; the casters lane's animated effect goes at charmFxAnchor)
 }
 
 // ---------------------------------------------------------------- the piece alone
 export function charmSvg(specIn, o = {}) {
   const s = normalCharm(specIn), I = ITEMS[s.item], K = new Kit(o.pre || 'k');
   const B = BODY.average, [hw, hh] = B.hand;
-  const place = I.slot === 'neck' ? { x: 100, y: 158, a: 0, s: 1, m: false } : I.slot === 'ear' ? { x: 100, y: 100, a: 0, s: 1.6, m: false }
-    : I.slot === 'nose' ? { x: 100, y: 100, a: 0, s: 2, m: false } : I.slot === 'wrist' ? { x: 100, y: 96, a: 0, s: 1.6, m: false }
-      : I.slot === 'finger' ? { x: 100, y: 100, a: 0, s: 2.4, m: false } : I.slot === 'hip' ? { x: 100, y: 84, a: 0, s: 1.3, m: false } : { x: 0, y: 0, a: 0, s: 1, m: false };
+  const place = I.slot === 'neck' ? { x: 100, y: NECK_Y, a: 0, s: 1, m: false } : I.slot === 'ear' ? { x: 100, y: 84, a: 0, s: 4.2, m: false }
+    : I.slot === 'nose' ? { x: 100, y: 84, a: 0, s: 5, m: false } : I.slot === 'wrist' ? { x: 100, y: 96, a: 0, s: 3, m: false }
+      : I.slot === 'finger' ? { x: 100, y: 100, a: 0, s: 2.4, m: false } : I.slot === 'hip' ? { x: 100, y: 60, a: 0, s: 3.2, m: false } : { x: 0, y: 0, a: 0, s: 1, m: false };
   if (I.slot === 'neck' && !I.strung) { // the cord, as a whole loop, behind
-    K.P = { x: 0, y: 0, a: 0, s: 1, m: false }; cord(K, s.grade, s.mat, 158, { whole: true, gem: s.gem });
+    K.P = { x: 0, y: 0, a: 0, s: 1, m: false }; cord(K, s.grade, s.mat, CORD_LOW, { whole: true, gem: s.gem });
   }
   drawPiece(K, s, { whole: true, handW: hw }, place, 1);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">\n<!-- CHARM (round 24, lane a24-charms; made by js/gear-charms.js): ${describeCharm(s)} -->\n<defs>\n${K.defs.join('\n')}\n</defs>\n<g id="sprite">\n${K.out.join('\n')}\n</g>\n</svg>\n`;
@@ -956,7 +888,7 @@ export function charmPieces(svg, folkSpec, specs) {
   for (let i = bodyAt + 1; i < headAt; i++) if (hairG.some((g) => lines[i].includes(`url(#${g})`)) || earIds.some((e) => lines[i].includes(`href="#${e}"`))) { neckAt = i; break; }
   const armL = find(/^<g id="arm-l"/), armR = find(/^<g id="arm-r"/);
   const fistT = (at) => { const l = lines[find(/url\(#gHand\)/, at)]; return [idOf(l), (l.match(/transform="([^"]+)"/) || [])[1]]; };
-  const ins = { neck: [], face: [], armL: [], armR: [] }, defs = [];
+  const ins = { neck: [], face: [], armL: [], armR: [], hip: [] }, defs = [];
   const earsShow = !EARS_HIDDEN.includes(fs.hair);
   let n = 0;
   const sc = fs.body === 'old' ? 0.96 : fs.body === 'young' ? 0.86 : 1;
@@ -965,8 +897,8 @@ export function charmPieces(svg, folkSpec, specs) {
     const make = (ext) => new Kit(pre, ext);
     if (I.slot === 'neck' || I.slot === 'strap') {
       const K = make([[shoulders, '']]);
-      if (I.slot === 'neck' && !I.strung) { K.P = { x: 0, y: 0, a: 0, s: 1, m: false }; cord(K, s.grade, s.mat, 158, { gem: s.gem }); }
-      drawPiece(K, s, {}, { x: 100, y: 158, a: 0, s: 1, m: false }, n);
+      if (I.slot === 'neck' && !I.strung) { K.P = { x: 0, y: 0, a: 0, s: 1, m: false }; cord(K, s.grade, s.mat, CORD_LOW, { gem: s.gem }); }
+      drawPiece(K, s, {}, { x: 100, y: NECK_Y, a: 0, s: 1, m: false }, n);
       defs.push(...K.defs);
       // a big beard would hide whatever hangs under the chin: the piece goes over the beard instead (the part of it
       // below the chin only), as if tucked in front of it
@@ -975,10 +907,10 @@ export function charmPieces(svg, folkSpec, specs) {
     } else if (I.slot === 'ear') {
       if (!earsShow) continue;
       const K = make([[head, ''], [shoulders, '']]);
-      for (const side of s.side ? [s.side] : ['l', 'r']) { const m = side === 'r'; K.pre = pre + side; drawPiece(K, s, {}, { x: m ? 151.5 : 48.5, y: 114, a: 0, s: 1.25, m }, n * 2 + (m ? 1 : 0)); }
+      for (const side of s.side ? [s.side] : ['l', 'r']) { const m = side === 'r'; K.pre = pre + side; drawPiece(K, s, {}, { x: m ? 151.5 : 48.5, y: 114, a: 0, s: 1, m }, n * 2 + (m ? 1 : 0)); }
       defs.push(...K.defs); ins.face.push(...K.out);
     } else if (I.slot === 'nose') {
-      const K = make([[head, '']]); drawPiece(K, s, {}, { x: 100, y: 138.5, a: 0, s: 0.9, m: false }, n);
+      const K = make([[head, '']]); drawPiece(K, s, {}, { x: 100, y: 138.8, a: 0, s: 1, m: false }, n);
       defs.push(...K.defs); ins.face.push(...K.out);
     } else if (I.slot === 'wrist' || I.slot === 'finger') {
       const [w, h] = B.hand;
@@ -991,11 +923,11 @@ export function charmPieces(svg, folkSpec, specs) {
         defs.push(...K.defs); (side === 'l' ? ins.armL : ins.armR).push(...K.out);
       }
     } else if (I.slot === 'hip') {
-      const side = s.side || 'l', [hx, hy] = side === 'l' ? B.hl : B.hr, [w] = B.hand, K = make([[shoulders, '']]);
-      // hung from the belt beside the hand, a little further out and lower, so it shows past the hand's edge
-      const x = hx + (side === 'l' ? -1 : 1) * (w * 0.62), y = hy + 2;
-      drawPiece(K, s, {}, { x, y, a: side === 'l' ? 10 : -10, s: 1.4, m: false }, n);
-      defs.push(...K.defs); ins.neck.push(...K.out); // in #body, under the hands
+      // (round 25 redo) hung from the belt at the body's side, under the shoulders: drawn first in #body, its top tucked
+      // under the shoulder and the rest showing past the body's edge, behind the hand
+      const side = s.side || 'l', sx = side === 'l' ? -1 : 1, K = make([]);
+      drawPiece(K, s, {}, { x: 100 + sx * (B.hw - 9), y: B.cy + 10, a: -sx * 12, s: 1.25, m: false }, n);
+      defs.push(...K.defs); ins.hip.push(...K.out);
     }
   }
   // splice: arm groups first (later lines), then the face pieces before the arm-l group, then the neck pieces
@@ -1008,11 +940,26 @@ export function charmPieces(svg, folkSpec, specs) {
   put(armLEnd, ins.armL);
   put(closeBefore(armL), ins.face);
   put(neckAt, ins.neck);
+  put(bodyAt + 1, ins.hip);
   let t = out.join('\n');
   t = t.replace('\n</defs>', '\n' + defs.join('\n') + '\n</defs>');
   return t.replace('-->', `; worn charms (round 24, lane a24-charms, js/gear-charms.js): ${specs.map((x) => describeCharm(x)).join('; ')} -->`);
 }
 export const wearCharms = (folkSpec, specs) => charmPieces(folkSvg(folkSpec), folkSpec, specs);
+// Where a school's animated effect attaches to a worn charm (round 25, lane r25-guard; the effect itself is the casters
+// lane's): { point: [x, y], r } in the 220-box figure frame of wearCharms(folkSpec, [spec]). For pieces worn in pairs
+// (ears, wrists) the point is the left one's.
+export function charmFxAnchor(spec, folkSpec = {}) {
+  const s = normalCharm(spec), I = ITEMS[s.item], fs = folkNormal(folkSpec), B = BODY[fs.body] || BODY.average, fx = I.fx || [0, 12, 12];
+  const at = (P, x, y) => { const r = P.a * Math.PI / 180, sx = (P.m ? -x : x) * P.s, sy = y * P.s; return [Math.round((P.x + sx * Math.cos(r) - sy * Math.sin(r)) * 10) / 10, Math.round((P.y + sx * Math.sin(r) + sy * Math.cos(r)) * 10) / 10]; };
+  if (I.strung || I.slot === 'strap') return { point: [fx[0], fx[1]], r: fx[2] };
+  let P = { x: 100, y: NECK_Y, a: 0, s: 1, m: false };
+  if (I.slot === 'ear') P = { x: 48.5, y: 114, a: 0, s: 1, m: false };
+  else if (I.slot === 'nose') P = { x: 100, y: 138.8, a: 0, s: 1, m: false };
+  else if (I.slot === 'hip') { const sx = (s.side || 'l') === 'l' ? -1 : 1; P = { x: 100 + sx * (B.hw - 9), y: B.cy + 10, a: -sx * 12, s: 1.25, m: false }; }
+  else if (I.slot === 'wrist' || I.slot === 'finger') { const [cx, cy, a] = (s.side || 'l') === 'l' || I.slot === 'wrist' ? B.hl : B.hr; return { point: [cx, cy], r: fx[2] }; }
+  return { point: at(P, fx[0], fx[1]), r: fx[2] * P.s };
+}
 // a random charm (rnd: the caller's dice)
 export function randomCharm(rnd, o = {}) {
   const keys = Object.keys(ITEMS).filter((k) => !o.slot || ITEMS[k].slot === o.slot), pick = (l) => l[Math.floor(rnd() * l.length) % l.length];

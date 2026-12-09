@@ -1,0 +1,103 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><base href="/"><title>r25-guard preview</title>
+<style>html,body{margin:0;height:100%;background:#2F2734;overflow:hidden}canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script type="module">
+// Round 25 art lane r25-guard (shields, guards, charms): a preview-only page, nothing here is part of the game.
+// Every picture is drawn by the game's own part renderer (js/parts.js loadArt / getRig / paintRig), so the ink outline
+// is the game's, grown at the figure's in-game size (lineFor). Based on tools/e24-arcane/page.html.
+//   window.item(spec)  -> PNG data URL: one item. Left: the piece alone, large. Right: worn by the plain person, large.
+//                         Below: worn at game size (iPhone 11), four facings, on a grass floor and a dark floor.
+//   window.side(spec)  -> PNG data URL: several figures side by side at one scale, each with its game size below.
+//   window.arena(spec) -> draws a room on the page's canvas with figures in it at game size; screenshot the page.
+// A piece is { svg } (SVG text, made in node by the generators) or { url } ('@kind' = a game kind's art and size).
+import { DEFS } from '/js/units.js';
+import { getRig, paintRig, loadArt } from '/js/parts.js';
+import { loadSprites, headR } from '/js/sprites.js';
+import { layout, draw as drawWorld, setZoom, snapCamera, view } from '/js/render.js';
+import { makeWorld, spawn } from '/js/sim.js';
+import { THEMES } from '/js/themes.js';
+import { buildGrid } from '/js/path.js';
+const PXU = 414 / 494 * 0.8 * 2; // px per room unit at game size (iPhone 11 at dpr 2, room zoom 0.8)
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const cv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+const HERO = () => { const d = DEFS.paladin; return d.vr * 220 / (d.headR || headR('paladin')) * (d.size || 1); };
+let nBlob = 0;
+const urlOf = (it) => {
+  if (it.svg) { const u = URL.createObjectURL(new Blob([it.svg], { type: 'image/svg+xml' })); return { ...it, url: u, sizeU: it.sizeU || HERO() }; }
+  if (it.url.startsWith('@')) { const k = it.url.slice(1), d = DEFS[k], b = d.variantOf ? { ...DEFS[d.variantOf], ...d } : d; return { ...it, url: b.art, sizeU: it.sizeU || b.vr * 220 / (b.headR || headR(k)) * (b.size || 1) }; }
+  return { sizeU: HERO(), ...it };
+};
+async function ready(url, px, sizeU) {
+  await loadArt(url);
+  // (the game rasterises a figure at 640 px at most: parts.js bucket; ask for more and it never comes)
+  for (let i = 0; i < 200; i++) { const s = getRig(url, px, sizeU); const want = Math.min(640, px * 248 / 220); if (s && s.ready && Math.abs(s.px - want) / want < 0.15) return s; await sleep(40); }
+  return getRig(url, px, sizeU);
+}
+function put(g, set, cx, cy, k, deg = 0) { g.save(); g.translate(cx, cy); g.rotate(deg * Math.PI / 180); g.transform(k, 0, 0, k, -100 * k, -100 * k); paintRig(g, set, {}, 'normal'); g.restore(); }
+const BG = '#EDE6D8', INK = '#2B2230', GRASS = '#77895A', DARK = '#3A3440', PANEL = '#D9D0BF';
+const text = (g, s, x, y, size = 16, col = INK, w = 700, align = 'left') => { g.fillStyle = col; g.font = `${w} ${size}px Segoe UI, system-ui, sans-serif`; g.textAlign = align; g.fillText(s, x, y); g.textAlign = 'left'; };
+const panel = (g, x, y, w, h, c) => { g.fillStyle = c; g.beginPath(); g.roundRect(x, y, w, h, 14); g.fill(); };
+// one item: { title, sub, alone: { svg, k }, worn: { svg }, sizeU, px }
+//   alone.k: how many times bigger the piece is drawn in its own box than on the figure, so its outline is drawn at
+//   the same thickness relative to the piece as in the game
+window.item = async (spec) => {
+  const S = spec.px || 620, sizeU = spec.sizeU || HERO();
+  const head = 76, gap = 24, W = spec.alone ? S * 2 + gap * 3 : S + gap * 2;
+  const gk = PXU * sizeU / 220, gcell = Math.max(64, Math.ceil(220 * gk * 1.12)), H = head + S + 16 + Math.ceil(gcell * 1.15) + 34;
+  const c = cv(W, H), g = c.getContext('2d'); g.fillStyle = BG; g.fillRect(0, 0, W, H);
+  text(g, spec.title || '', W / 2, 40, 30, INK, 700, 'center'); text(g, spec.sub || '', W / 2, 66, 17, '#6b6070', 600, 'center');
+  let x = gap;
+  if (spec.alone) {
+    const a = urlOf({ ...spec.alone, sizeU: sizeU * (spec.alone.k || 1) }), bk = S / 248;
+    panel(g, x, head, S, S, PANEL); put(g, await ready(a.url, 220 * bk, a.sizeU), x + S / 2, head + S / 2, bk);
+    x += S + gap;
+  }
+  const w = urlOf({ ...spec.worn, sizeU }), bk = S / 248;
+  panel(g, x, head, S, S, spec.floor || GRASS); put(g, await ready(w.url, 220 * bk, w.sizeU), x + S / 2, head + S / 2, bk);
+  const game = await ready(w.url, 220 * gk, w.sizeU), facW = gcell * 4, gx = W / 2 - facW - 12; // two rows of four side by side, centred
+  for (let row = 0; row < 2; row++) {
+    const yy = head + S + 16, xx = gx + row * (facW + 24);
+    panel(g, xx, yy, facW, gcell * 1.15, row ? DARK : GRASS);
+    [0, -90, 180, 90].forEach((deg, j) => put(g, game, xx + gcell * j + gcell / 2, yy + gcell * 0.575, gk, deg));
+  }
+  text(g, 'below: worn at game size (iPhone 11), four facings. Every outline drawn by the game renderer.', 30, H - 12, 13, '#6b6070', 600);
+  return c.toDataURL('image/png');
+};
+// several figures side by side: { title, items: [{ svg | url, label, sizeU, liked }], big }
+window.side = async (spec) => {
+  const items = spec.items.map(urlOf), big = spec.big || 3, pad = 24;
+  const cells = items.map((it) => Math.ceil(PXU * big * it.sizeU * 1.1));
+  const gcells = items.map((it) => Math.ceil(PXU * it.sizeU * 1.2));
+  const cmax = Math.max(...cells), gmax = Math.max(...gcells);
+  const colW = items.map((it, i) => Math.max(cells[i], gcells[i] * 2 + 4, 120));
+  const W = pad * 2 + colW.reduce((a, b) => a + b + 16, 0) - 16, head = 54, H = head + cmax + 34 + gmax * 2 + 20;
+  const c = cv(W, H), g = c.getContext('2d'); g.fillStyle = BG; g.fillRect(0, 0, W, H);
+  text(g, spec.title || '', pad, 34, 22);
+  let x = pad;
+  for (let i = 0; i < items.length; i++) {
+    const it = items[i], bk = PXU * big * it.sizeU / 220 * (it.zoom || 1), gk = PXU * it.sizeU / 220;
+    const sb = await ready(it.url, 220 * bk, it.sizeU), sg = await ready(it.url, 220 * gk, it.sizeU);
+    panel(g, x - 4, head - 4, colW[i] + 8, cmax + 8, it.liked ? '#E2D9C4' : PANEL);
+    put(g, sb, x + colW[i] / 2, head + cmax / 2, bk);
+    text(g, it.label || '', x + colW[i] / 2, head + cmax + 22, 15, INK, 700, 'center');
+    for (let row = 0; row < 2; row++) { const yy = head + cmax + 30 + row * gmax; g.fillStyle = row ? DARK : GRASS; g.fillRect(x, yy, colW[i], gmax); [0, 180].forEach((deg, j) => put(g, sg, x + colW[i] / 2 + (j ? 1 : -1) * gcells[i] / 2, yy + gmax / 2, gk, deg)); }
+    x += colW[i] + 16;
+  }
+  return c.toDataURL('image/png');
+};
+// spec: { theme, W, H, zoom, units: [{ kind | svg+sizeU, x, y, face(deg, 0 = +x), team }] }
+window.arena = async (spec) => {
+  const canvas = document.getElementById('c'), ctx = canvas.getContext('2d');
+  spec.units.forEach((u, i) => { if (u.svg) { const it = urlOf(u); u.kind = 'r25g-' + i; DEFS[u.kind] = { ...DEFS.paladin, team: 'hero', name: u.kind, art: it.url, vr: it.sizeU * (DEFS.paladin.headR || headR('paladin')) / 220, size: 1 }; } });
+  await loadSprites();
+  for (const u of spec.units) if (DEFS[u.kind] && DEFS[u.kind].art) await loadArt(DEFS[u.kind].art);
+  const w = makeWorld(spec.W || 620, spec.H || 494);
+  w.doors = []; w.cleared = true; w.cells = null; w.theme = THEMES[spec.theme || 'crypt']; w.walls = []; buildGrid(w);
+  for (const u of spec.units) { const s = spawn(w, u.kind, u.x, u.y); s.facing = (u.face || 0) * Math.PI / 180; s.mvA = s.facing; if (u.team) s.team = u.team; s.spd = 0; s.bob = 0; }
+  setZoom(spec.zoom || 0.8); snapCamera();
+  for (let i = 0; i < 14; i++) { layout(canvas, w, 20, 10); drawWorld(ctx, w); await sleep(150); }
+  return { scale: view.scale, dpr: view.dpr, rot: view.rot };
+};
+window.pageReady = true;
+</script></body></html>
