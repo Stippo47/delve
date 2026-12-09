@@ -1,0 +1,1894 @@
+[
+ {
+  "out": "docs/clips/r25-rooms/props-wild/boulder-moss.png",
+  "theme": "wildwood",
+  "zoom": 3.4,
+  "cam": [
+   2.5,
+   3.5
+  ],
+  "heroes": [],
+  "foes": [],
+  "things": [
+   {
+    "name": "r25/r25-props-wild/boulder-moss",
+    "at": [
+     2.5,
+     3.5
+    ],
+    "sc": 1.2,
+    "r": 24,
+    "sh": null,
+    "flat": false,
+    "rot": 0
+   }
+  ],
+  "crop": [
+   49.400000000000006,
+   231.4,
+   291.2,
+   291.2
+  ]
+ },
+ {
+  "out": "docs/clips/r25-rooms/props-wild/boulder-moss-arena.png",
+  "theme": "wildwood",
+  "crop": [
+   20,
+   150,
+   350,
+   330
+  ],
+  "heroes": [
+   [
+    4.4,
+    2.9
+   ],
+   [
+    4.5,
+    4.2
+   ],
+   [
+    0.5,
+    4.9
+   ]
+  ],
+  "foes": [
+   {
+    "kind": "wolf",
+    "at": [
+     2.3,
+     1.5
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "r25/r25-props-wild/boulder-moss",
+    "at": [
+     2.5,
+     3.5
+    ],
+    "sc": 1.2,
+    "r": 24,
+    "sh": null,
+    "flat": false,
+    "rot": 0
+   },
+   {
+    "old": "crate",
+    "at": [
+     5.1,
+     1.5
+    ]
+   },
+   {
+    "old": "barrel",
+    "at": [
+     -0.10000000000000009,
+     1.9
+    ]
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/r25-rooms/props-wild/stump.png",
+  "theme": "wildwood",
+  "zoom": 3.4,
+  "cam": [
+   2.5,
+   3.5
+  ],
+  "heroes": [],
+  "foes": [],
+  "things": [
+   {
+    "name": "r25/r25-props-wild/stump",
+    "at": [
+     2.5,
+     3.5
+    ],
+    "sc": 1.2,
+    "r": 20,
+    "sh": null,
+    "flat": false,
+    "rot": 0
+   }
+  ],
+  "crop": [
+   49.400000000000006,
+   231.4,
+   291.2,
+   291.2
+  ]
+ },
+ {
+  "out": "docs/clips/r25-rooms/props-wild/stump-arena.png",
+  "theme": "wildwood",
+  "crop": [
+   20,
+   150,
+   350,
+   330
+  ],
+  "heroes": [
+   [
+    4.4,
+    2.9
+   ],
+   [
+    4.5,
+    4.2
+   ],
+   [
+    0.5,
+    4.9
+   ]
+  ],
+  "foes": [
+   {
+    "kind": "wolf",
+    "at": [
+     2.3,
+     1.5
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "r25/r25-props-wild/stump",
+    "at": [
+     2.5,
+     3.5
+    ],
+    "sc": 1.2,
+    "r": 20,
+    "sh": null,
+    "flat": false,
+    "rot": 0
+   },
+   {
+    "old": "crate",
+    "at": [
+     5.1,
+     1.5
+    ]
+   },
+   {
+    "old": "barrel",
+    "at": [
+     -0.10000000000000009,
+     1.9
+    ]
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/r25-rooms/props-wild/mushroom-big.png",
+  "theme": "wildwood",
+  "zoom": 3.4,
+  "cam": [
+   2.5,
+   3.5
+  ],
+  "heroes": [],
+  "foes": [],
+  "things": [
+   {
+    "name": "r25/r25-props-wild/mushroom-big",
+    "at": [
+     2.5,
+     3.5
+    ],
+    "sc": 1.2,
+    "r": 22,
+    "sh": null,
+    "flat": false,
+    "rot": 0
+   }
+  ],
+  "crop": [
+   49.400000000000006,
+   231.4,
+   291.2,
+   291.2
+  ]
+ },
+ {
+  "out": "docs/clips/r25-rooms/props-wild/mushroom-big-arena.png",
+  "theme": "wildwood",
+  "crop": [
+   20,
+   150,
+   350,
+   330
+  ],
+  "heroes": [
+   [
+    4.4,
+    2.9
+   ],
+   [
+    4.5,
+    4.2
+   ],
+   [
+    0.5,
+    4.9
+   ]
+  ],
+  "foes": [
+   {
+    "kind": "wolf",
+    "at": [
+     2.3,
+     1.5
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "r25/r25-props-wild/mushroom-big",
+    "at": [
+     2.5,
+     3.5
+    ],
+    "sc": 1.2,
+    "r": 22,
+    "sh": null,
+    "flat": false,
+    "rot": 0
+   },
+   {
+    "old": "crate",
+    "at": [
+     5.1,
+     1.5
+    ]
+   },
+   {
+    "old": "barrel",
+    "at": [
+     -0.10000000000000009,
+     1.9
+    ]
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/r25-rooms/props-wild/log.png",
+  "theme": "wildwood",
+  "zoom": 1.55,
+  "cam": [
+   3,
+   3.5
+  ],
+  "heroes": [],
+  "foes": [],
+  "things": [
+   {
+    "name": "r25/r25-props-wild/log",
+    "at": [
+     3,
+     3.5
+    ],
+    "sc": 2.4,
+    "r": 22,
+    "sh": [
+     [
+      -62,
+      -4,
+      17
+     ],
+     [
+      -31,
+      -2,
+      18
+     ],
+     [
+      0,
+      0,
+      18
+     ],
+     [
+      31,
+      1,
+      18
+     ],
+     [
+      62,
+      3,
+      16
+     ]
+    ],
+    "flat": false,
+    "rot": 0
+   }
+  ],
+  "crop": [
+   87.13823529411762,
+   269.13823529411764,
+   215.72352941176476,
+   215.72352941176476
+  ]
+ },
+ {
+  "out": "docs/clips/r25-rooms/props-wild/log-arena.png",
+  "theme": "wildwood",
+  "crop": [
+   20,
+   150,
+   350,
+   330
+  ],
+  "heroes": [
+   [
+    4.9,
+    2.9
+   ],
+   [
+    5,
+    4.2
+   ],
+   [
+    1,
+    4.9
+   ]
+  ],
+  "foes": [
+   {
+    "kind": "wolf",
+    "at": [
+     2.8,
+     1.5
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "r25/r25-props-wild/log",
+    "at": [
+     3,
+     3.5
+    ],
+    "sc": 2.4,
+    "r": 22,
+    "sh": [
+     [
+      -62,
+      -4,
+      17
+     ],
+     [
+      -31,
+      -2,
+      18
+     ],
+     [
+      0,
+      0,
+      18
+     ],
+     [
+      31,
+      1,
+      18
+     ],
+     [
+      62,
+      3,
+      16
+     ]
+    ],
+    "flat": false,
+    "rot": 0
+   },
+   {
+    "old": "crate",
+    "at": [
+     5.6,
+     1.5
+    ]
+   },
+   {
+    "old": "barrel",
+    "at": [
+     0.3999999999999999,
+     1.9
+    ]
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/r25-rooms/props-wild/tree.png",
+  "theme": "wildwood",
+  "zoom": 3.4,
+  "cam": [
+   2.5,
+   3.5
+  ],
+  "heroes": [],
+  "foes": [],
+  "things": [
+   {
+    "name": "r25/r25-props-wild/tree",
+    "at": [
+     2.5,
+     3.5
+    ],
+    "sc": 1.2,
+    "r": 27,
+    "sh": null,
+    "flat": false,
+    "rot": 0
+   }
+  ],
+  "crop": [
+   49.400000000000006,
+   231.4,
+   291.2,
+   291.2
+  ]
+ },
+ {
+  "out": "docs/clips/r25-rooms/props-wild/tree-arena.png",
+  "theme": "wildwood",
+  "crop": [
+   20,
+   150,
+   350,
+   330
+  ],
+  "heroes": [
+   [
+    4.4,
+    2.9
+   ],
+   [
+    4.5,
+    4.2
+   ],
+   [
+    0.5,
+    4.9
+   ]
+  ],
+  "foes": [
+   {
+    "kind": "wolf",
+    "at": [
+     2.3,
+     1.5
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "r25/r25-props-wild/tree",
+    "at": [
+     2.5,
+     3.5
+    ],
+    "sc": 1.2,
+    "r": 27,
+    "sh": null,
+    "flat": false,
+    "rot": 0
+   },
+   {
+    "old": "crate",
+    "at": [
+     5.1,
+     1.5
+    ]
+   },
+   {
+    "old": "barrel",
+    "at": [
+     -0.10000000000000009,
+     1.9
+    ]
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/r25-rooms/props-wild/bramble.png",
+  "theme": "wildwood",
+  "zoom": 3.4,
+  "cam": [
+   2.5,
+   3.5
+  ],
+  "heroes": [],
+  "foes": [],
+  "things": [
+   {
+    "name": "r25/r25-props-wild/bramble",
+    "at": [
+     2.5,
+     3.5
+    ],
+    "sc": 1.2,
+    "r": 20,
+    "sh": null,
+    "flat": false,
+    "rot": 0
+   }
+  ],
+  "crop": [
+   49.400000000000006,
+   231.4,
+   291.2,
+   291.2
+  ]
+ },
+ {
+  "out": "docs/clips/r25-rooms/props-wild/bramble-arena.png",
+  "theme": "wildwood",
+  "crop": [
+   20,
+   150,
+   350,
+   330
+  ],
+  "heroes": [
+   [
+    4.4,
+    2.9
+   ],
+   [
+    4.5,
+    4.2
+   ],
+   [
+    0.5,
+    4.9
+   ]
+  ],
+  "foes": [
+   {
+    "kind": "wolf",
+    "at": [
+     2.3,
+     1.5
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "r25/r25-props-wild/bramble",
+    "at": [
+     2.5,
+     3.5
+    ],
+    "sc": 1.2,
+    "r": 20,
+    "sh": null,
+    "flat": false,
+    "rot": 0
+   },
+   {
+    "old": "crate",
+    "at": [
+     5.1,
+     1.5
+    ]
+   },
+   {
+    "old": "barrel",
+    "at": [
+     -0.10000000000000009,
+     1.9
+    ]
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/r25-rooms/props-wild/boulder-cracked.png",
+  "theme": "warren",
+  "zoom": 3.4,
+  "cam": [
+   2.5,
+   3.5
+  ],
+  "heroes": [],
+  "foes": [],
+  "things": [
+   {
+    "name": "r25/r25-props-wild/boulder-cracked",
+    "at": [
+     2.5,
+     3.5
+    ],
+    "sc": 1.2,
+    "r": 24,
+    "sh": null,
+    "flat": false,
+    "rot": 0
+   }
+  ],
+  "crop": [
+   49.400000000000006,
+   231.4,
+   291.2,
+   291.2
+  ]
+ },
+ {
+  "out": "docs/clips/r25-rooms/props-wild/boulder-cracked-arena.png",
+  "theme": "warren",
+  "crop": [
+   20,
+   150,
+   350,
+   330
+  ],
+  "heroes": [
+   [
+    4.4,
+    2.9
+   ],
+   [
+    4.5,
+    4.2
+   ],
+   [
+    0.5,
+    4.9
+   ]
+  ],
+  "foes": [
+   {
+    "kind": "goblin",
+    "at": [
+     2.3,
+     1.5
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "r25/r25-props-wild/boulder-cracked",
+    "at": [
+     2.5,
+     3.5
+    ],
+    "sc": 1.2,
+    "r": 24,
+    "sh": null,
+    "flat": false,
+    "rot": 0
+   },
+   {
+    "old": "crate",
+    "at": [
+     5.1,
+     1.5
+    ]
+   },
+   {
+    "old": "barrel",
+    "at": [
+     -0.10000000000000009,
+     1.9
+    ]
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/r25-rooms/props-wild/crystals.png",
+  "theme": "frost",
+  "zoom": 3.4,
+  "cam": [
+   2.5,
+   3.5
+  ],
+  "heroes": [],
+  "foes": [],
+  "things": [
+   {
+    "name": "r25/r25-props-wild/crystals",
+    "at": [
+     2.5,
+     3.5
+    ],
+    "sc": 1.45,
+    "r": 20,
+    "sh": null,
+    "flat": false,
+    "rot": 0
+   }
+  ],
+  "crop": [
+   49.400000000000006,
+   231.4,
+   291.2,
+   291.2
+  ]
+ },
+ {
+  "out": "docs/clips/r25-rooms/props-wild/crystals-arena.png",
+  "theme": "frost",
+  "crop": [
+   20,
+   150,
+   350,
+   330
+  ],
+  "heroes": [
+   [
+    4.4,
+    2.9
+   ],
+   [
+    4.5,
+    4.2
+   ],
+   [
+    0.5,
+    4.9
+   ]
+  ],
+  "foes": [
+   {
+    "kind": "frostWolf",
+    "at": [
+     2.3,
+     1.5
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "r25/r25-props-wild/crystals",
+    "at": [
+     2.5,
+     3.5
+    ],
+    "sc": 1.45,
+    "r": 20,
+    "sh": null,
+    "flat": false,
+    "rot": 0
+   },
+   {
+    "old": "crate",
+    "at": [
+     5.1,
+     1.5
+    ]
+   },
+   {
+    "old": "barrel",
+    "at": [
+     -0.10000000000000009,
+     1.9
+    ]
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/r25-rooms/props-wild/boulder-geode.png",
+  "theme": "warren",
+  "zoom": 3.4,
+  "cam": [
+   2.5,
+   3.5
+  ],
+  "heroes": [],
+  "foes": [],
+  "things": [
+   {
+    "name": "r25/r25-props-wild/boulder-geode",
+    "at": [
+     2.5,
+     3.5
+    ],
+    "sc": 1.2,
+    "r": 24,
+    "sh": null,
+    "flat": false,
+    "rot": 0
+   }
+  ],
+  "crop": [
+   49.400000000000006,
+   231.4,
+   291.2,
+   291.2
+  ]
+ },
+ {
+  "out": "docs/clips/r25-rooms/props-wild/boulder-geode-arena.png",
+  "theme": "warren",
+  "crop": [
+   20,
+   150,
+   350,
+   330
+  ],
+  "heroes": [
+   [
+    4.4,
+    2.9
+   ],
+   [
+    4.5,
+    4.2
+   ],
+   [
+    0.5,
+    4.9
+   ]
+  ],
+  "foes": [
+   {
+    "kind": "goblin",
+    "at": [
+     2.3,
+     1.5
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "r25/r25-props-wild/boulder-geode",
+    "at": [
+     2.5,
+     3.5
+    ],
+    "sc": 1.2,
+    "r": 24,
+    "sh": null,
+    "flat": false,
+    "rot": 0
+   },
+   {
+    "old": "crate",
+    "at": [
+     5.1,
+     1.5
+    ]
+   },
+   {
+    "old": "barrel",
+    "at": [
+     -0.10000000000000009,
+     1.9
+    ]
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/r25-rooms/props-wild/boulder-snow.png",
+  "theme": "frost",
+  "zoom": 3.4,
+  "cam": [
+   2.5,
+   3.5
+  ],
+  "heroes": [],
+  "foes": [],
+  "things": [
+   {
+    "name": "r25/r25-props-wild/boulder-snow",
+    "at": [
+     2.5,
+     3.5
+    ],
+    "sc": 1.2,
+    "r": 24,
+    "sh": null,
+    "flat": false,
+    "rot": 0
+   }
+  ],
+  "crop": [
+   49.400000000000006,
+   231.4,
+   291.2,
+   291.2
+  ]
+ },
+ {
+  "out": "docs/clips/r25-rooms/props-wild/boulder-snow-arena.png",
+  "theme": "frost",
+  "crop": [
+   20,
+   150,
+   350,
+   330
+  ],
+  "heroes": [
+   [
+    4.4,
+    2.9
+   ],
+   [
+    4.5,
+    4.2
+   ],
+   [
+    0.5,
+    4.9
+   ]
+  ],
+  "foes": [
+   {
+    "kind": "frostWolf",
+    "at": [
+     2.3,
+     1.5
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "r25/r25-props-wild/boulder-snow",
+    "at": [
+     2.5,
+     3.5
+    ],
+    "sc": 1.2,
+    "r": 24,
+    "sh": null,
+    "flat": false,
+    "rot": 0
+   },
+   {
+    "old": "crate",
+    "at": [
+     5.1,
+     1.5
+    ]
+   },
+   {
+    "old": "barrel",
+    "at": [
+     -0.10000000000000009,
+     1.9
+    ]
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/r25-rooms/props-wild/ice-chunks.png",
+  "theme": "frost",
+  "zoom": 3.4,
+  "cam": [
+   2.5,
+   3.5
+  ],
+  "heroes": [],
+  "foes": [],
+  "things": [
+   {
+    "name": "r25/r25-props-wild/ice-chunks",
+    "at": [
+     2.5,
+     3.5
+    ],
+    "sc": 1.2,
+    "r": 20,
+    "sh": null,
+    "flat": false,
+    "rot": 0
+   }
+  ],
+  "crop": [
+   49.400000000000006,
+   231.4,
+   291.2,
+   291.2
+  ]
+ },
+ {
+  "out": "docs/clips/r25-rooms/props-wild/ice-chunks-arena.png",
+  "theme": "frost",
+  "crop": [
+   20,
+   150,
+   350,
+   330
+  ],
+  "heroes": [
+   [
+    4.4,
+    2.9
+   ],
+   [
+    4.5,
+    4.2
+   ],
+   [
+    0.5,
+    4.9
+   ]
+  ],
+  "foes": [
+   {
+    "kind": "frostWolf",
+    "at": [
+     2.3,
+     1.5
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "r25/r25-props-wild/ice-chunks",
+    "at": [
+     2.5,
+     3.5
+    ],
+    "sc": 1.2,
+    "r": 20,
+    "sh": null,
+    "flat": false,
+    "rot": 0
+   },
+   {
+    "old": "crate",
+    "at": [
+     5.1,
+     1.5
+    ]
+   },
+   {
+    "old": "barrel",
+    "at": [
+     -0.10000000000000009,
+     1.9
+    ]
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/r25-rooms/props-wild/lava-vent.png",
+  "theme": "ember",
+  "zoom": 3.4,
+  "cam": [
+   2.5,
+   3.5
+  ],
+  "heroes": [],
+  "foes": [],
+  "things": [
+   {
+    "name": "r25/r25-props-wild/lava-vent",
+    "at": [
+     2.5,
+     3.5
+    ],
+    "sc": 1.2,
+    "r": 24,
+    "sh": null,
+    "flat": false,
+    "rot": 0
+   }
+  ],
+  "crop": [
+   49.400000000000006,
+   231.4,
+   291.2,
+   291.2
+  ]
+ },
+ {
+  "out": "docs/clips/r25-rooms/props-wild/lava-vent-arena.png",
+  "theme": "ember",
+  "crop": [
+   20,
+   150,
+   350,
+   330
+  ],
+  "heroes": [
+   [
+    4.4,
+    2.9
+   ],
+   [
+    4.5,
+    4.2
+   ],
+   [
+    0.5,
+    4.9
+   ]
+  ],
+  "foes": [
+   {
+    "kind": "imp",
+    "at": [
+     2.3,
+     1.5
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "r25/r25-props-wild/lava-vent",
+    "at": [
+     2.5,
+     3.5
+    ],
+    "sc": 1.2,
+    "r": 24,
+    "sh": null,
+    "flat": false,
+    "rot": 0
+   },
+   {
+    "old": "crate",
+    "at": [
+     5.1,
+     1.5
+    ]
+   },
+   {
+    "old": "barrel",
+    "at": [
+     -0.10000000000000009,
+     1.9
+    ]
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/r25-rooms/props-wild/basalt.png",
+  "theme": "ember",
+  "zoom": 3.4,
+  "cam": [
+   2.5,
+   3.5
+  ],
+  "heroes": [],
+  "foes": [],
+  "things": [
+   {
+    "name": "r25/r25-props-wild/basalt",
+    "at": [
+     2.5,
+     3.5
+    ],
+    "sc": 1.2,
+    "r": 22,
+    "sh": null,
+    "flat": false,
+    "rot": 0
+   }
+  ],
+  "crop": [
+   49.400000000000006,
+   231.4,
+   291.2,
+   291.2
+  ]
+ },
+ {
+  "out": "docs/clips/r25-rooms/props-wild/basalt-arena.png",
+  "theme": "ember",
+  "crop": [
+   20,
+   150,
+   350,
+   330
+  ],
+  "heroes": [
+   [
+    4.4,
+    2.9
+   ],
+   [
+    4.5,
+    4.2
+   ],
+   [
+    0.5,
+    4.9
+   ]
+  ],
+  "foes": [
+   {
+    "kind": "imp",
+    "at": [
+     2.3,
+     1.5
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "r25/r25-props-wild/basalt",
+    "at": [
+     2.5,
+     3.5
+    ],
+    "sc": 1.2,
+    "r": 22,
+    "sh": null,
+    "flat": false,
+    "rot": 0
+   },
+   {
+    "old": "crate",
+    "at": [
+     5.1,
+     1.5
+    ]
+   },
+   {
+    "old": "barrel",
+    "at": [
+     -0.10000000000000009,
+     1.9
+    ]
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/r25-rooms/props-wild/cactus.png",
+  "theme": "dunes",
+  "zoom": 3.4,
+  "cam": [
+   2.5,
+   3.5
+  ],
+  "heroes": [],
+  "foes": [],
+  "things": [
+   {
+    "name": "r25/r25-props-wild/cactus",
+    "at": [
+     2.5,
+     3.5
+    ],
+    "sc": 1.2,
+    "r": 30,
+    "sh": null,
+    "flat": false,
+    "rot": 0
+   }
+  ],
+  "crop": [
+   49.400000000000006,
+   231.4,
+   291.2,
+   291.2
+  ]
+ },
+ {
+  "out": "docs/clips/r25-rooms/props-wild/cactus-arena.png",
+  "theme": "dunes",
+  "crop": [
+   20,
+   150,
+   350,
+   330
+  ],
+  "heroes": [
+   [
+    4.4,
+    2.9
+   ],
+   [
+    4.5,
+    4.2
+   ],
+   [
+    0.5,
+    4.9
+   ]
+  ],
+  "foes": [
+   {
+    "kind": "scarab",
+    "at": [
+     2.3,
+     1.5
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "r25/r25-props-wild/cactus",
+    "at": [
+     2.5,
+     3.5
+    ],
+    "sc": 1.2,
+    "r": 30,
+    "sh": null,
+    "flat": false,
+    "rot": 0
+   },
+   {
+    "old": "crate",
+    "at": [
+     5.1,
+     1.5
+    ]
+   },
+   {
+    "old": "barrel",
+    "at": [
+     -0.10000000000000009,
+     1.9
+    ]
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/r25-rooms/props-wild/beast-skull.png",
+  "theme": "dunes",
+  "zoom": 3.4,
+  "cam": [
+   2.5,
+   3.5
+  ],
+  "heroes": [],
+  "foes": [],
+  "things": [
+   {
+    "name": "r25/r25-props-wild/beast-skull",
+    "at": [
+     2.5,
+     3.5
+    ],
+    "sc": 1.2,
+    "r": 24,
+    "sh": null,
+    "flat": false,
+    "rot": 0
+   }
+  ],
+  "crop": [
+   49.400000000000006,
+   231.4,
+   291.2,
+   291.2
+  ]
+ },
+ {
+  "out": "docs/clips/r25-rooms/props-wild/beast-skull-arena.png",
+  "theme": "dunes",
+  "crop": [
+   20,
+   150,
+   350,
+   330
+  ],
+  "heroes": [
+   [
+    4.4,
+    2.9
+   ],
+   [
+    4.5,
+    4.2
+   ],
+   [
+    0.5,
+    4.9
+   ]
+  ],
+  "foes": [
+   {
+    "kind": "scarab",
+    "at": [
+     2.3,
+     1.5
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "r25/r25-props-wild/beast-skull",
+    "at": [
+     2.5,
+     3.5
+    ],
+    "sc": 1.2,
+    "r": 24,
+    "sh": null,
+    "flat": false,
+    "rot": 0
+   },
+   {
+    "old": "crate",
+    "at": [
+     5.1,
+     1.5
+    ]
+   },
+   {
+    "old": "barrel",
+    "at": [
+     -0.10000000000000009,
+     1.9
+    ]
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/r25-rooms/props-wild/ribcage.png",
+  "theme": "dunes",
+  "zoom": 1.55,
+  "cam": [
+   3,
+   3.5
+  ],
+  "heroes": [],
+  "foes": [],
+  "things": [
+   {
+    "name": "r25/r25-props-wild/ribcage",
+    "at": [
+     3,
+     3.5
+    ],
+    "sc": 2.4,
+    "r": 24,
+    "sh": null,
+    "flat": true,
+    "rot": 0
+   }
+  ],
+  "crop": [
+   87.13823529411762,
+   269.13823529411764,
+   215.72352941176476,
+   215.72352941176476
+  ]
+ },
+ {
+  "out": "docs/clips/r25-rooms/props-wild/ribcage-arena.png",
+  "theme": "dunes",
+  "crop": [
+   20,
+   150,
+   350,
+   330
+  ],
+  "heroes": [
+   [
+    4.9,
+    2.9
+   ],
+   [
+    5,
+    4.2
+   ],
+   [
+    1,
+    4.9
+   ]
+  ],
+  "foes": [
+   {
+    "kind": "scarab",
+    "at": [
+     2.8,
+     1.5
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "r25/r25-props-wild/ribcage",
+    "at": [
+     3,
+     3.5
+    ],
+    "sc": 2.4,
+    "r": 24,
+    "sh": null,
+    "flat": true,
+    "rot": 0
+   },
+   {
+    "old": "crate",
+    "at": [
+     5.6,
+     1.5
+    ]
+   },
+   {
+    "old": "barrel",
+    "at": [
+     0.3999999999999999,
+     1.9
+    ]
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/r25-rooms/props-wild/ant-mound.png",
+  "theme": "dunes",
+  "zoom": 3.4,
+  "cam": [
+   2.5,
+   3.5
+  ],
+  "heroes": [],
+  "foes": [],
+  "things": [
+   {
+    "name": "r25/r25-props-wild/ant-mound",
+    "at": [
+     2.5,
+     3.5
+    ],
+    "sc": 1.2,
+    "r": 24,
+    "sh": null,
+    "flat": false,
+    "rot": 0
+   }
+  ],
+  "crop": [
+   49.400000000000006,
+   231.4,
+   291.2,
+   291.2
+  ]
+ },
+ {
+  "out": "docs/clips/r25-rooms/props-wild/ant-mound-arena.png",
+  "theme": "dunes",
+  "crop": [
+   20,
+   150,
+   350,
+   330
+  ],
+  "heroes": [
+   [
+    4.4,
+    2.9
+   ],
+   [
+    4.5,
+    4.2
+   ],
+   [
+    0.5,
+    4.9
+   ]
+  ],
+  "foes": [
+   {
+    "kind": "scarab",
+    "at": [
+     2.3,
+     1.5
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "r25/r25-props-wild/ant-mound",
+    "at": [
+     2.5,
+     3.5
+    ],
+    "sc": 1.2,
+    "r": 24,
+    "sh": null,
+    "flat": false,
+    "rot": 0
+   },
+   {
+    "old": "crate",
+    "at": [
+     5.1,
+     1.5
+    ]
+   },
+   {
+    "old": "barrel",
+    "at": [
+     -0.10000000000000009,
+     1.9
+    ]
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/r25-rooms/props-wild/reeds.png",
+  "theme": "sewers",
+  "zoom": 3.4,
+  "cam": [
+   2.5,
+   3.5
+  ],
+  "heroes": [],
+  "foes": [],
+  "things": [
+   {
+    "name": "r25/r25-props-wild/reeds",
+    "at": [
+     2.5,
+     3.5
+    ],
+    "sc": 1.2,
+    "r": 16,
+    "sh": null,
+    "flat": false,
+    "rot": 0
+   }
+  ],
+  "crop": [
+   49.400000000000006,
+   231.4,
+   291.2,
+   291.2
+  ]
+ },
+ {
+  "out": "docs/clips/r25-rooms/props-wild/reeds-arena.png",
+  "theme": "sewers",
+  "crop": [
+   20,
+   150,
+   350,
+   330
+  ],
+  "heroes": [
+   [
+    4.4,
+    2.9
+   ],
+   [
+    4.5,
+    4.2
+   ],
+   [
+    0.5,
+    4.9
+   ]
+  ],
+  "foes": [
+   {
+    "kind": "rat",
+    "at": [
+     2.3,
+     1.5
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "r25/r25-props-wild/reeds",
+    "at": [
+     2.5,
+     3.5
+    ],
+    "sc": 1.2,
+    "r": 16,
+    "sh": null,
+    "flat": false,
+    "rot": 0
+   },
+   {
+    "old": "crate",
+    "at": [
+     5.1,
+     1.5
+    ]
+   },
+   {
+    "old": "barrel",
+    "at": [
+     -0.10000000000000009,
+     1.9
+    ]
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/r25-rooms/props-wild/lily-pads.png",
+  "theme": "sewers",
+  "zoom": 3.4,
+  "cam": [
+   2.5,
+   3.5
+  ],
+  "heroes": [],
+  "foes": [],
+  "things": [
+   {
+    "name": "r25/r25-props-wild/lily-pads",
+    "at": [
+     2.5,
+     3.5
+    ],
+    "sc": 1.2,
+    "r": 30,
+    "sh": null,
+    "flat": true,
+    "rot": 0
+   }
+  ],
+  "crop": [
+   49.400000000000006,
+   231.4,
+   291.2,
+   291.2
+  ]
+ },
+ {
+  "out": "docs/clips/r25-rooms/props-wild/lily-pads-arena.png",
+  "theme": "sewers",
+  "crop": [
+   20,
+   150,
+   350,
+   330
+  ],
+  "heroes": [
+   [
+    4.4,
+    2.9
+   ],
+   [
+    4.5,
+    4.2
+   ],
+   [
+    0.5,
+    4.9
+   ]
+  ],
+  "foes": [
+   {
+    "kind": "rat",
+    "at": [
+     2.3,
+     1.5
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "r25/r25-props-wild/lily-pads",
+    "at": [
+     2.5,
+     3.5
+    ],
+    "sc": 1.2,
+    "r": 30,
+    "sh": null,
+    "flat": true,
+    "rot": 0
+   },
+   {
+    "old": "crate",
+    "at": [
+     5.1,
+     1.5
+    ]
+   },
+   {
+    "old": "barrel",
+    "at": [
+     -0.10000000000000009,
+     1.9
+    ]
+   }
+  ]
+ },
+ {
+  "out": "docs/clips/r25-rooms/props-wild/web.png",
+  "theme": "frost",
+  "zoom": 3.4,
+  "cam": [
+   2.5,
+   3.5
+  ],
+  "heroes": [],
+  "foes": [],
+  "things": [
+   {
+    "name": "r25/r25-props-wild/web",
+    "at": [
+     2.5,
+     3.5
+    ],
+    "sc": 1.2,
+    "r": 30,
+    "sh": null,
+    "flat": true,
+    "rot": 0
+   }
+  ],
+  "crop": [
+   49.400000000000006,
+   231.4,
+   291.2,
+   291.2
+  ]
+ },
+ {
+  "out": "docs/clips/r25-rooms/props-wild/web-arena.png",
+  "theme": "frost",
+  "crop": [
+   20,
+   150,
+   350,
+   330
+  ],
+  "heroes": [
+   [
+    4.4,
+    2.9
+   ],
+   [
+    4.5,
+    4.2
+   ],
+   [
+    0.5,
+    4.9
+   ]
+  ],
+  "foes": [
+   {
+    "kind": "frostWolf",
+    "at": [
+     2.3,
+     1.5
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "r25/r25-props-wild/web",
+    "at": [
+     2.5,
+     3.5
+    ],
+    "sc": 1.2,
+    "r": 30,
+    "sh": null,
+    "flat": true,
+    "rot": 0
+   },
+   {
+    "old": "crate",
+    "at": [
+     5.1,
+     1.5
+    ]
+   },
+   {
+    "old": "barrel",
+    "at": [
+     -0.10000000000000009,
+     1.9
+    ]
+   }
+  ]
+ }
+]

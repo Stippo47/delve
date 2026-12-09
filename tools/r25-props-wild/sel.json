@@ -1,0 +1,288 @@
+[
+ {
+  "name": "boulder-moss",
+  "art": "r25/r25-props-wild/boulder-moss",
+  "cells": [
+   1,
+   1
+  ],
+  "sc": 1.2,
+  "theme": "wildwood",
+  "r": 24,
+  "sh": null,
+  "flat": false
+ },
+ {
+  "name": "stump",
+  "art": "r25/r25-props-wild/stump",
+  "cells": [
+   1,
+   1
+  ],
+  "sc": 1.2,
+  "theme": "wildwood",
+  "r": 20,
+  "sh": null,
+  "flat": false
+ },
+ {
+  "name": "mushroom-big",
+  "art": "r25/r25-props-wild/mushroom-big",
+  "cells": [
+   1,
+   1
+  ],
+  "sc": 1.2,
+  "theme": "wildwood",
+  "r": 22,
+  "sh": null,
+  "flat": false
+ },
+ {
+  "name": "log",
+  "art": "r25/r25-props-wild/log",
+  "cells": [
+   2,
+   1
+  ],
+  "sc": 2.4,
+  "theme": "wildwood",
+  "r": 22,
+  "sh": [
+   [
+    -62,
+    -4,
+    17
+   ],
+   [
+    -31,
+    -2,
+    18
+   ],
+   [
+    0,
+    0,
+    18
+   ],
+   [
+    31,
+    1,
+    18
+   ],
+   [
+    62,
+    3,
+    16
+   ]
+  ],
+  "flat": false
+ },
+ {
+  "name": "tree",
+  "art": "r25/r25-props-wild/tree",
+  "cells": [
+   1,
+   1
+  ],
+  "sc": 1.2,
+  "theme": "wildwood",
+  "r": 27,
+  "sh": null,
+  "flat": false
+ },
+ {
+  "name": "bramble",
+  "art": "r25/r25-props-wild/bramble",
+  "cells": [
+   1,
+   1
+  ],
+  "sc": 1.2,
+  "theme": "wildwood",
+  "r": 20,
+  "sh": null,
+  "flat": false
+ },
+ {
+  "name": "boulder-cracked",
+  "art": "r25/r25-props-wild/boulder-cracked",
+  "cells": [
+   1,
+   1
+  ],
+  "sc": 1.2,
+  "theme": "warren",
+  "r": 24,
+  "sh": null,
+  "flat": false
+ },
+ {
+  "name": "crystals",
+  "art": "r25/r25-props-wild/crystals",
+  "cells": [
+   1,
+   1
+  ],
+  "sc": 1.45,
+  "theme": "frost",
+  "r": 20,
+  "sh": null,
+  "flat": false
+ },
+ {
+  "name": "boulder-geode",
+  "art": "r25/r25-props-wild/boulder-geode",
+  "cells": [
+   1,
+   1
+  ],
+  "sc": 1.2,
+  "theme": "warren",
+  "r": 24,
+  "sh": null,
+  "flat": false
+ },
+ {
+  "name": "boulder-snow",
+  "art": "r25/r25-props-wild/boulder-snow",
+  "cells": [
+   1,
+   1
+  ],
+  "sc": 1.2,
+  "theme": "frost",
+  "r": 24,
+  "sh": null,
+  "flat": false
+ },
+ {
+  "name": "ice-chunks",
+  "art": "r25/r25-props-wild/ice-chunks",
+  "cells": [
+   1,
+   1
+  ],
+  "sc": 1.2,
+  "theme": "frost",
+  "r": 20,
+  "sh": null,
+  "flat": false
+ },
+ {
+  "name": "lava-vent",
+  "art": "r25/r25-props-wild/lava-vent",
+  "cells": [
+   1,
+   1
+  ],
+  "sc": 1.2,
+  "theme": "ember",
+  "r": 24,
+  "sh": null,
+  "flat": false
+ },
+ {
+  "name": "basalt",
+  "art": "r25/r25-props-wild/basalt",
+  "cells": [
+   1,
+   1
+  ],
+  "sc": 1.2,
+  "theme": "ember",
+  "r": 22,
+  "sh": null,
+  "flat": false
+ },
+ {
+  "name": "cactus",
+  "art": "r25/r25-props-wild/cactus",
+  "cells": [
+   1,
+   1
+  ],
+  "sc": 1.2,
+  "theme": "dunes",
+  "r": 30,
+  "sh": null,
+  "flat": false
+ },
+ {
+  "name": "beast-skull",
+  "art": "r25/r25-props-wild/beast-skull",
+  "cells": [
+   1,
+   1
+  ],
+  "sc": 1.2,
+  "theme": "dunes",
+  "r": 24,
+  "sh": null,
+  "flat": false
+ },
+ {
+  "name": "ribcage",
+  "art": "r25/r25-props-wild/ribcage",
+  "cells": [
+   2,
+   1
+  ],
+  "sc": 2.4,
+  "theme": "dunes",
+  "r": 24,
+  "sh": null,
+  "flat": true
+ },
+ {
+  "name": "ant-mound",
+  "art": "r25/r25-props-wild/ant-mound",
+  "cells": [
+   1,
+   1
+  ],
+  "sc": 1.2,
+  "theme": "dunes",
+  "r": 24,
+  "sh": null,
+  "flat": false
+ },
+ {
+  "name": "reeds",
+  "art": "r25/r25-props-wild/reeds",
+  "cells": [
+   1,
+   1
+  ],
+  "sc": 1.2,
+  "theme": "sewers",
+  "r": 16,
+  "sh": null,
+  "flat": false
+ },
+ {
+  "name": "lily-pads",
+  "art": "r25/r25-props-wild/lily-pads",
+  "cells": [
+   1,
+   1
+  ],
+  "sc": 1.2,
+  "theme": "sewers",
+  "r": 30,
+  "sh": null,
+  "flat": true
+ },
+ {
+  "name": "web",
+  "art": "r25/r25-props-wild/web",
+  "cells": [
+   1,
+   1
+  ],
+  "sc": 1.2,
+  "theme": "frost",
+  "r": 30,
+  "sh": null,
+  "flat": true
+ }
+]
