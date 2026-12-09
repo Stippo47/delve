@@ -1,0 +1,104 @@
+{
+ "title": "Art: the Zoo (r25)",
+ "topic": "art",
+ "stack": "r25-art",
+ "order": 9,
+ "cards": [
+  {
+   "id": "zoo",
+   "kind": "report",
+   "title": "The Zoo: all r25 art",
+   "text": "Every new foe and prop at game size, drawn by the game. Tap one: big, facings, moving parts.",
+   "why": "On the phone: https://stippo47.github.io/delve/zoo.html (also linked from the lab). Tails, tongue, sting, crawl and wings move; effects play at their anchors. Build any iron golem; pick elemental heads.",
+   "images": [
+    "../../../docs/clips/zoo25/grid-top.png"
+   ],
+   "parts": [
+    {
+     "id": "grid",
+     "title": "The grid",
+     "text": "Each family at game size with its shadow; a note says what moves or has versions.",
+     "images": [
+      "../../../docs/clips/zoo25/grid-top.png",
+      "../../../docs/clips/zoo25/grid-undead.png",
+      "../../../docs/clips/zoo25/grid-magical.png",
+      "../../../docs/clips/zoo25/grid-props.png"
+     ],
+     "videos": [
+      "../../../docs/clips/zoo25/grid-beasts.mp4"
+     ]
+    },
+    {
+     "id": "tails",
+     "title": "Tails on springs",
+     "text": "Tail parts trail as the body turns to and fro. Rat, panther, monitor, kobold, demon brute.",
+     "images": [
+      "../../../docs/clips/zoo25/piece-giant-rat-all.png"
+     ],
+     "videos": [
+      "../../../docs/clips/zoo25/giant-rat.mp4",
+      "../../../docs/clips/zoo25/monitor.mp4",
+      "../../../docs/clips/zoo25/panther.mp4",
+      "../../../docs/clips/zoo25/kobold.mp4"
+     ]
+    },
+    {
+     "id": "strikes",
+     "title": "Tongue, sting, crawl",
+     "text": "The toad opens and shoots its tongue; the scorpion strikes; a wave runs down the centipede.",
+     "videos": [
+      "../../../docs/clips/zoo25/toad.mp4",
+      "../../../docs/clips/zoo25/scorpion.mp4",
+      "../../../docs/clips/zoo25/centipede.mp4"
+     ]
+    },
+    {
+     "id": "wings",
+     "title": "Wings and sways",
+     "text": "Bat and vulture wings fold in and out; the pixie's wings flutter; the wraith's cloak sways.",
+     "videos": [
+      "../../../docs/clips/zoo25/giant-bat.mp4",
+      "../../../docs/clips/zoo25/vulture.mp4",
+      "../../../docs/clips/zoo25/pixie.mp4",
+      "../../../docs/clips/zoo25/wraith.mp4"
+     ]
+    },
+    {
+     "id": "golem",
+     "title": "Iron golem builder",
+     "text": "Pick a head and each hand: all 147. Smoke, fire and sparks are effects at the anchors.",
+     "images": [
+      "../../../docs/clips/zoo25/piece-iron-golem-Head-horned-Lefthand-drill-Righthand-flamer-all.png"
+     ],
+     "videos": [
+      "../../../docs/clips/zoo25/iron-golem-Head-horned-Lefthand-flamer-Righthand-current.mp4",
+      "../../../docs/clips/zoo25/iron-golem-Head-helm-Lefthand-cannon-Righthand-laser.mp4"
+     ]
+    },
+    {
+     "id": "fx",
+     "title": "Effects at anchors",
+     "text": "Elemental cores, lanterns, censers, staffs and candles show their effect over the art.",
+     "images": [
+      "../../../docs/clips/zoo25/piece-frost-elemental-HeadB-all.png"
+     ],
+     "videos": [
+      "../../../docs/clips/zoo25/fire-elemental.mp4",
+      "../../../docs/clips/zoo25/storm-elemental.mp4",
+      "../../../docs/clips/zoo25/plague-bearer.mp4",
+      "../../../docs/clips/zoo25/candelabra.mp4"
+     ]
+    },
+    {
+     "id": "props",
+     "title": "Props on the cells",
+     "text": "Props sit on the floor's cells beside a hero; the fallen pillar is laid as a row.",
+     "images": [
+      "../../../docs/clips/zoo25/piece-statue-all.png",
+      "../../../docs/clips/zoo25/piece-pillar-fallen-row-all.png"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -442,13 +442,16 @@ function loop(now) {
 // ?clock=manual (the film tool): no loop of its own; ZOO.step(dt) draws one frame dt seconds on
 const MANUAL = Q.get('clock') === 'manual';
 let clockT = 0;
+const PERF = { n: 0, ms: 0, views: 0 };
 function frame(T, dt) {
+  const t0 = performance.now();
   for (const v of views) {
     if (!v.canvas.isConnected) { views.delete(v); io.unobserve(v.canvas); continue; }
     if (!v.visible || (v.main && detailOpen())) continue;
     const live = S.move && v.actors.some((a) => moves(a.piece)) || S.fx && v.actors.some((a) => a.piece.fx || a.piece.fxFolk);
-    if (live || v.dirty) drawView(v, T, dt);
+    if (live || v.dirty) { drawView(v, T, dt); PERF.views++; }
   }
+  PERF.n++; PERF.ms += performance.now() - t0;
 }
 
 // ---------------------------------------------------------------- the grid
@@ -467,7 +470,7 @@ function buildGrid() {
     for (const p of ps) {
       if (p.sub !== sub || !grid) { sub = p.sub; if (sub) sec.append(h('h3', {}, sub === 'dungeon' ? 'Dungeon props' : 'Natural props')); grid = h('div', { class: 'grid' }); sec.append(grid); }
       const u = footU(p), wpx = Math.max(76, Math.ceil(u * ppu)), hpx = Math.max(60, Math.ceil((p.row ? CELL * 1.3 : u) * ppu));
-      const c = h('canvas'), mv = hasMoves(p) || (p.vars || p.golem ? 'variants' : '');
+      const c = h('canvas'), mv = [hasMoves(p), p.golem ? 'builder' : p.vars ? 'versions' : ''].filter(Boolean).join(' · ');
       const t = h('div', { class: 'tile', style: `width:${wpx + 4}px`, onclick: () => { location.hash = p.id; } }, c, h('span', {}, p.name, mv ? h('b', {}, ' · ' + mv) : null));
       grid.append(t);
       makeView(c, wpx, hpx, [actor(p, wpx / 2, hpx / 2, ppu, { url: p.golem ? A + 'iron-golem.svg' : p.url })], { lazy: true });
@@ -488,7 +491,7 @@ function openDetail(id) {
     h('h2', {}, p.name, h('small', {}, FAMS.find((f) => f[0] === p.fam)[1] + (p.sub ? ' · ' + p.sub : '') + ' · ' + sizeTxt))));
   const cur = { url: p.golem ? A + 'iron-golem.svg' : p.url, head: 'dome', left: 'fist', right: 'fist' };
   const all = [], vs = [];
-  const setUrl = (u) => { cur.url = u; for (const a of all) if (a.piece === p) { a.url = u; a.chains = {}; } for (const v of vs) v.dirty = true; };
+  const artNote = h('code', {}, ''); const setUrl = (u) => { cur.url = u; artNote.textContent = u.startsWith('blob:') ? `r25-arcane/iron-golem/ iron-head-${cur.head} + iron-hands-${cur.left} (left) + iron-hands-${cur.right} (right), put together here` : u.replace('art/r25/', ''); for (const a of all) if (a.piece === p) { a.url = u; a.chains = {}; } for (const v of vs) v.dirty = true; };
   // the large view: the 220 box about 58% of the width (room for a tongue, a raised tail), a prop's box about 82%
   const big = h('canvas', { class: 'stage' });
   const bigU = p.row ? p.row.length * CELL * 1.05 : p.prop ? Math.max(86.4 * p.prop.sc, cells[0] * CELL) / 0.82 : p.sizeU / (p.toad || p.strike ? 0.56 : 0.66);
@@ -543,7 +546,8 @@ function openDetail(id) {
   };
   if (mv) D.append(h('p', { class: 'note' }, h('b', {}, 'Moving parts: '), notes[mv]));
   if (p.fx || p.fxFolk) D.append(h('p', { class: 'note' }, h('b', {}, 'Effects: '), 'drawn over the sprite by fx-touch.js at the art\'s effect anchors (data-fx); nothing glows in the art itself.'));
-  D.append(h('p', { class: 'note' }, 'Art: ', h('code', {}, p.row ? 'r25-props-dungeon/pillar-fallen-start, -mid ×3, -end' : p.golem ? 'r25-arcane/iron-golem/ (head and hand files, put together here)' : p.url.replace('art/r25/', ''))));
+  artNote.textContent = p.row ? 'r25-props-dungeon/pillar-fallen-start, -mid ×3, -end' : p.golem ? 'r25-arcane/iron-golem/ (head and hand files, put together here)' : p.url.replace('art/r25/', '');
+  D.append(h('p', { class: 'note' }, 'Art: ', artNote));
 }
 window.addEventListener('hashchange', () => openDetail(decodeURIComponent(location.hash.slice(1))));
 
@@ -562,4 +566,4 @@ if (location.hash.length > 1) openDetail(decodeURIComponent(location.hash.slice(
 if (!MANUAL) requestAnimationFrame(loop);
 // for the checks (tools/zoo25/shots.mjs): every piece's id, and whether everything on screen is drawn at its right size
 window.ZOO = { ids: PIECES.map((p) => p.id), settled: () => ![...views].some((v) => v.visible && v.dirty && !(v.main && detailOpen())), golemUrl, S, dirtyAll,
-  step: (dt) => { clockT += dt; frame(clockT, dt); }, set: (k, v) => { S[k] = v; dirtyAll(); } };
+  perf: PERF, dbg: () => [...views].filter((v) => v.visible && !(v.main && detailOpen())).map((v) => v.actors.map((a) => a.piece.id).join('+') + (v.dirty ? ' DIRTY' : '')), step: (dt) => { clockT += dt; frame(clockT, dt); }, set: (k, v) => { S[k] = v; dirtyAll(); } };

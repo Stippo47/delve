@@ -3,6 +3,7 @@
 //   node tools/zoo25/shots.mjs check            open every piece (zoo.html#<id>), wait until all of it is drawn at its size,
 //                                               print console errors (exit 1 on any)
 //   node tools/zoo25/shots.mjs shots [ids...]   grid pictures (top and each family) and one picture per piece named
+//   node tools/zoo25/shots.mjs perf             time the page's own drawing (ms a frame) at each family and in a few pieces
 //   node tools/zoo25/shots.mjs films [ids...]   short mp4s of the large view of each piece named (a manual clock: frame
 //                                               by frame, 30 fps), plus grid-<family>.mp4 of the tiles moving at game size
 // Pictures go to docs/clips/zoo25/ (git-ignored). Its own little server on ZOO_PORT (9132).
@@ -73,7 +74,7 @@ try {
     for (const spec of ids) { // id or id:click1,click2 (button labels to press first)
       const [id, clicks] = spec.split(':'); await open(id);
       for (const c of (clicks || '').split(',').filter(Boolean)) { const [k, o] = c.includes('=') ? c.split('=') : [null, c];
-        await page.evaluate(([k, o]) => { const rows = [...document.querySelectorAll('#detail .chips')].filter((r) => !k || (r.querySelector('.k') && r.querySelector('.k').textContent === k)); for (const r of rows) { const b = [...r.querySelectorAll('button')].find((b) => b.textContent === o); if (b) { b.click(); return; } } }, [k, o]);
+        await page.evaluate(([k, o]) => { const rows = [...document.querySelectorAll('#detail .chips')].filter((r) => !k || (r.querySelector('.k') && r.querySelector('.k').textContent === k)); for (const r of rows) { const b = [...r.querySelectorAll('button')].find((b) => b.textContent === o || b.textContent.startsWith(o)); if (b) { b.click(); return; } } }, [k, o]);
         await page.waitForTimeout(150); await settle(); }
       const name = spec.replace(/[:=,]/g, '-').replace(/\s+/g, '');
       await page.screenshot({ path: path.join(OUT, `piece-${name}.png`) });
@@ -83,6 +84,12 @@ try {
       await page.setViewportSize({ width: 390, height: 844 });
       console.log(`wrote piece-${name}.png, -all.png`);
     }
+  }
+  if (mode === 'perf') { // the page's drawing time a frame (zoo.js frame()), 3 s at each spot, real clock
+    const spot = async (name) => { await settle(); await page.evaluate(() => { const P = window.ZOO.perf; P.n = 0; P.ms = 0; P.views = 0; }); await page.waitForTimeout(3000);
+      const P = await page.evaluate(() => ({ ...window.ZOO.perf })); console.log(`${name.padEnd(22)} ${(P.ms / P.n).toFixed(2)} ms a frame, ${(P.views / P.n).toFixed(1)} views drawn a frame, ${P.n} frames`); };
+    for (const f of ['beasts', 'undead', 'folk', 'magical', 'props']) { where = f; await page.evaluate((f) => { location.hash = ''; const e = document.getElementById('f-' + f); window.scrollTo(0, e.offsetTop - 96); }, f); await page.waitForTimeout(300); await spot('grid ' + f); }
+    for (const id of ids.length ? ids : ['giant-rat', 'scorpion', 'iron-golem', 'storm-elemental', 'candelabra']) { await open(id); await spot(id); }
   }
   if (mode === 'films') {
     const film = async (name, grab, secs = 4, fps = 30) => {
