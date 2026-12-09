@@ -29,15 +29,24 @@ import { FXO } from './fxo.js';
 // ---------------------------------------------------------------- small drawing helpers (fx.js's, kept local)
 const hash = (a, b = 0, c = 0) => { let h = (a * 374761393 + b * 668265263 + c * 2147483647) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
 const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
-function inked(ctx, pathFn, fill) {
-  if (OUTLINES) { const o = inkFor(fill); ctx.fillStyle = o; ctx.strokeStyle = o; ctx.lineWidth = OUTLINE * 2; ctx.lineJoin = 'round'; pathFn(); ctx.fill(); ctx.stroke(); }
+// The soft outline in a darker shade of the effect's own colour (round 23). util.js's soft ink takes a pale colour toward
+// the ink until it is dark enough, which turns white and pale yellow grey (muddy flakes, khaki glints): for those this
+// module names its own shade, keeping the hue. thin: a tiny particle's outline, so it stays a solid spark, not a ring.
+const OWN = { '#F4FCFF': '#7DB4D8', '#C4ECFC': '#6FA8CC', '#FFF6C8': '#D8942A', '#FFD86A': '#D8942A', '#FFC040': '#D8701E', '#FFE6A0': '#D8701E',
+  '#E8FAF6': '#7EC0B2', '#F2F0E6': '#A8A28C', '#FFF4C0': '#D4A030', '#FFE48A': '#D4A030', '#D4C6FF': '#8A78D0', '#EAE2FF': '#8A78D0',
+  '#F4E87A': '#B89A28', '#EDF4D8': '#5E9A80', '#E2FFB8': '#7ABF3A', '#A8EC64': '#6AA83A' };
+const inkOf = (fill) => OWN[fill] || inkFor(fill);
+function inked(ctx, pathFn, fill, thin = false) {
+  if (OUTLINES) { const o = inkOf(fill); ctx.fillStyle = o; ctx.strokeStyle = o; ctx.lineWidth = OUTLINE * (thin ? 0.8 : 2); ctx.lineJoin = 'round'; pathFn(); ctx.fill(); ctx.stroke(); }
   ctx.fillStyle = fill; pathFn(); ctx.fill();
 }
-function inkStroke(ctx, pathFn, color, width) {
+function inkStroke(ctx, pathFn, color, width, thin = false) {
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  if (OUTLINES) { ctx.strokeStyle = inkFor(color); ctx.lineWidth = width + OUTLINE * 2; pathFn(); ctx.stroke(); }
+  if (OUTLINES) { ctx.strokeStyle = inkOf(color); ctx.lineWidth = width + OUTLINE * (thin ? 1 : 2); pathFn(); ctx.stroke(); }
   ctx.strokeStyle = color; ctx.lineWidth = width; pathFn(); ctx.stroke();
 }
+// a tiny solid particle: a dot with a thin outline in its own darker shade
+const dot = (ctx, x, y, r, fill) => inked(ctx, () => { ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); }, fill, true);
 // a flame pointing up its own -y, base round at 0,0, size r
 function flamePath(ctx, r, lean = 0) {
   ctx.beginPath(); ctx.moveTo(lean * r, -r * 1.9);
@@ -83,7 +92,7 @@ export const TOUCHES = {
       const [ph, cyc] = life(G, i, 1.1, 1); if (ph > 0.42) continue;
       const q = ph / 0.42, a = hash(cyc, i, G.seed) * TAU, d = G.r * (0.85 + 0.7 * Math.sqrt(q)), [x, y] = around(G, a, d), s = G.k * 2.6 * Math.sin(Math.PI * Math.min(1, q * 1.4 + 0.15));
       if (s < 0.3) continue;
-      inked(ctx, () => starPath(ctx, x, y, s, 4, 0.34, a), q < 0.35 ? '#FFF6C8' : '#FFD86A');
+      inked(ctx, () => starPath(ctx, x, y, s, 4, 0.34, a), q < 0.35 ? '#FFF6C8' : '#FFD86A', s < 2);
     }
   } },
   // a censer's incense: soft puffs welling up, growing, drifting off, thinning away
@@ -153,7 +162,7 @@ export const TOUCHES = {
     for (let i = 0; i < 3; i++) {
       const [ph, cyc] = life(G, i + 7, 1.2, 6), [bx, by] = spawn(G, i, cyc, 6, 0.3), fall = ph * ph * 12 * G.k;
       ctx.globalAlpha = 1 - ph;
-      inked(ctx, () => { ctx.beginPath(); ctx.rect(bx - G.up[0] * fall - G.k * 0.8, by - G.up[1] * fall - G.k * 0.8, G.k * 1.6, G.k * 1.6); }, '#7A6A58');
+      inked(ctx, () => { ctx.beginPath(); ctx.rect(bx - G.up[0] * fall - G.k * 0.8, by - G.up[1] * fall - G.k * 0.8, G.k * 1.6, G.k * 1.6); }, '#7A6A58', true);
     }
     ctx.globalAlpha = 1;
   } },
@@ -206,7 +215,7 @@ export const TOUCHES = {
     for (let i = 0; i < 3; i++) {
       const [ph, cyc] = life(G, i + 4, 2, 12), [bx, by] = spawn(G, i, cyc, 12, 0.4), lift = ph * 18 * G.k;
       ctx.globalAlpha = Math.sin(ph * Math.PI);
-      inked(ctx, () => starPath(ctx, bx + G.up[0] * lift, by + G.up[1] * lift, G.k * 1.6, 4, 0.5, 0), '#FFE48A');
+      inked(ctx, () => starPath(ctx, bx + G.up[0] * lift, by + G.up[1] * lift, G.k * 1.8, 4, 0.5, 0), '#FFE48A', true);
     }
     ctx.globalAlpha = 1;
   } },
@@ -234,7 +243,7 @@ export const TOUCHES = {
       } else { // the pop: four droplets flung out, falling away
         const q = (ph - 0.8) / 0.2, lift = 15 * G.k, x = bx + G.up[0] * lift, y = by + G.up[1] * lift;
         ctx.globalAlpha = 1 - q;
-        for (let j = 0; j < 4; j++) { const a = j / 4 * TAU + 0.4, d = G.k * (2 + 5 * q); inked(ctx, () => { ctx.beginPath(); ctx.arc(x + Math.cos(a) * d, y + Math.sin(a) * d, G.k * 0.9, 0, TAU); }, col); }
+        for (let j = 0; j < 4; j++) { const a = j / 4 * TAU + 0.4, d = G.k * (2 + 5 * q); dot(ctx, x + Math.cos(a) * d, y + Math.sin(a) * d, G.k * 1.1, col); }
         ctx.globalAlpha = 1;
       }
     }
@@ -251,7 +260,7 @@ export const TOUCHES = {
     for (let i = 0; i < 2; i++) { // a curse mote or two drifting off
       const [ph, cyc] = life(G, i + 3, 1.9, 15), [bx, by] = spawn(G, i, cyc, 15, 0.4), lift = ph * 10 * G.k;
       ctx.globalAlpha = Math.sin(ph * Math.PI) * 0.9;
-      inked(ctx, () => { ctx.beginPath(); ctx.arc(bx + G.up[0] * lift + Math.sin(ph * 7) * G.k * 2, by + G.up[1] * lift, G.k * (1.6 - ph), 0, TAU); }, '#5A2A80');
+      dot(ctx, bx + G.up[0] * lift + Math.sin(ph * 7) * G.k * 2, by + G.up[1] * lift, G.k * (1.7 - ph * 0.7), '#7A3AA8');
     }
     ctx.globalAlpha = 1;
   } },
@@ -311,7 +320,7 @@ export const TOUCHES = {
     for (let i = 0; i < 3; i++) {
       const t = G.T * 1.3 + i / 3 * TAU, s = Math.sin(t), c = Math.cos(t), den = 1 + s * s, R = G.r * 1.7;
       const lx = R * c / den, ly = R * s * c / den, x = G.P[0] + lx * G.nrm[0] + ly * G.dir[0], y = G.P[1] + lx * G.nrm[1] + ly * G.dir[1];
-      inked(ctx, () => starPath(ctx, x, y, G.k * 1.8, 4, 0.5, t), '#EAE2FF');
+      inked(ctx, () => starPath(ctx, x, y, G.k * 2, 4, 0.5, t), '#EAE2FF', true);
     }
   } },
   // nature (the Druid's): leaves on a little wind, whirling up round it in a rising spiral; pollen bobbing and winking
@@ -325,7 +334,7 @@ export const TOUCHES = {
     for (let i = 0; i < 3; i++) {
       const [ph, cyc] = life(G, i + 5, 1.6, 23), [bx, by] = spawn(G, i, cyc, 23, 0.3), b = Math.sin(G.T * 3 + i) * 2 * G.k;
       ctx.globalAlpha = Math.sin(ph * Math.PI);
-      inked(ctx, () => { ctx.beginPath(); ctx.arc(bx + G.up[0] * (b + 4 * G.k), by + G.up[1] * (b + 4 * G.k), G.k * 1, 0, TAU); }, '#F4E87A');
+      dot(ctx, bx + G.up[0] * (b + 4 * G.k), by + G.up[1] * (b + 4 * G.k), G.k * 1.2, '#F4E87A');
     }
     ctx.globalAlpha = 1;
   } },
@@ -342,17 +351,18 @@ function fireFx(ctx, G, n, size, lineShare) {
     inked(ctx, () => flamePath(ctx, s), '#FF8A3D'); ctx.fillStyle = '#FFE08A'; flamePath(ctx, s * 0.5); ctx.fill();
     ctx.restore();
   }
-  for (let i = 0; i < 2; i++) { // embers drifting up, winking out
+  for (let i = 0; i < (size > 1.2 ? 2 : 1); i++) { // embers: a small bright spark or two drifting up, fading out
     const [ph, cyc] = life(G, i + n, 1.3, 31), [bx, by] = spawn(G, i, cyc, 31, lineShare), lift = (6 + ph * 18) * G.k * size, sw = Math.sin(ph * 8 + i) * 3 * G.k;
-    const er = G.k * 1.2 * (1 - ph * 0.8); if (er < 0.25) continue;
-    inked(ctx, () => { ctx.beginPath(); ctx.arc(bx + G.up[0] * lift - G.up[1] * sw, by + G.up[1] * lift + G.up[0] * sw, er, 0, TAU); }, ph < 0.5 ? '#FFE08A' : '#FFB040');
+    const er = G.k * 1.7 * (1 - ph * 0.6), x = bx + G.up[0] * lift - G.up[1] * sw, y = by + G.up[1] * lift + G.up[0] * sw;
+    ctx.globalAlpha = 1 - ph * ph;
+    inked(ctx, () => starPath(ctx, x, y, er, 4, 0.45, ph * 3), ph < 0.5 ? '#FFE6A0' : '#FFC040', true);
   }
   ctx.globalAlpha = 1;
 }
 function flakeShape(ctx, x, y, s, rot) {
   ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
   const arms = () => { ctx.beginPath(); for (let i = 0; i < 3; i++) { const a = i / 3 * Math.PI; ctx.moveTo(Math.cos(a) * s, Math.sin(a) * s); ctx.lineTo(-Math.cos(a) * s, -Math.sin(a) * s); } };
-  inkStroke(ctx, arms, '#F4FCFF', s * 0.3);
+  inkStroke(ctx, arms, '#F4FCFF', s * 0.36, true); // crisp: thin arms, a thin pale-blue line round them
   ctx.restore();
 }
 function boltPath(ctx, p0, p1, seed, k) { // a jagged arc: a thin glow under, a bright core

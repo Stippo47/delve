@@ -109,6 +109,14 @@ and the point at 75%; `head` the far end's middle and its outer edge. Shown on j
 Cost: two to four effects' worth of small paths per item (about 6 to 14 fills), no gradients (lightning has one thin
 additive stroke), no shadowBlur, no filters, nothing allocated between frames.
 
+**Lead review fix (round 25):** fire's embers were hollow olive rings with a dark centre and frost's flakes had a grey
+outline. util.js's soft ink takes pale colours toward the ink until they are dark enough, which turns white and pale
+yellow grey. fx-touch now names its own darker shade for its pale colours (`OWN`: pale blue for flakes and ice, amber for
+sparks and glints, teal for wind, violet for mind's motes and rings, olive-gold for pollen). Tiny particles (embers,
+sparks, grit, droplets, pollen, curse motes) get a thin outline (`dot`, `inked(..., thin)`), so they read as solid specks,
+not rings. Embers are now one or two small four-point sparks, rising and fading. Flakes have thin arms and a thin
+pale-blue line. Re-filmed: fire, frost, earth, air, radiant, alchemy, hexes, mind, nature, idle.
+
 ## Calls I made
 
 1. A school still colours the focus (gem, orb, cover) on the sprite; its effect is the animated touch.
