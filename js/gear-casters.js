@@ -432,23 +432,27 @@ FORMS.wand = {
     K.shape(band(Array.from({ length: 22 }, (_, i) => { const t = i / 21; return [Math.sin(t * Math.PI * 7) * (w * 0.62), y - 28 + t * 26]; }), 0.9), { color: '#E0A060', kind: 'pole', shadow: 1, side: false });
     return socketHead(K, X, r, (cx, cy, rr2, mask) => gem(K, cx, cy, rr2, focusCol(s, '#FFE7A0'), { mask }));
   } },
-  crystal: { name: 'Crystal shard wand', material: 'crystal', mat: false, shaftless: true, note: 'one long shard of crystal, its end bound for the grip', head(K, X) {
-    const { s, g } = X, col = focusCol(s, '#BDE6F0'), L = 50 * g;
-    const wr = headWear(K, s, 0, L * 0.6, 5);
-    crystal(K, 0, -16, 9, L + 16, col, { mask: wr.mask, shoulder: 0.8, shadow: 0 });
-    K.shape(rr(0, -10, 12, 13, 3), { color: s.grade >= 2 ? metalOf(s) : LEATHER, kind: 'pole', shadow: 1.4 });
-    headCracks(K, s, 0, L * 0.6, 4.5);
-    return [0, L * 0.72, 5];
+  // (round 25, lane p25-gear: the crystal shard and the quill had their grips 28 behind the fist (the wand's fist sits at
+  // GRIP.wand, 26 along), so the fist closed on the middle of the shard and the feather. Now the bound end and the bare
+  // quill lie in the fist, a short butt just behind it, the shard and the vane running forward from it)
+  crystal: { name: 'Crystal shard wand', material: 'crystal', mat: false, shaftless: true, from: 26, note: 'one long shard of crystal, its end bound for the grip', head(K, X) {
+    const { s, g } = X, col = focusCol(s, '#BDE6F0'), L = 46 * g, y0 = 13;
+    const wr = headWear(K, s, 0, y0 + L * 0.62, 5);
+    crystal(K, 0, y0, 9, L + 8, col, { mask: wr.mask, shoulder: 0.8, shadow: 0 });
+    K.shape(rr(0, 25.5, 12, 22, 3), { color: s.grade >= 2 ? metalOf(s) : LEATHER, kind: 'pole', shadow: 1.4 }); // (the binding: under the fist, a sliver past each side of it)
+    headCracks(K, s, 0, y0 + L * 0.62, 4.5);
+    return [0, y0 + L * 0.74, 5];
   } },
-  quill: { name: 'Quill wand', mat: false, shaftless: true, note: 'a great feather, its quill the handle', head(K, X) {
-    const { s, g } = X, L = 48 * g, col = s.school === 'none' ? '#F2EEE4' : mixc('#F2EEE4', sc(s).c, 0.3);
-    const wr = headWear(K, s, 0, L * 0.6, 6);
+  quill: { name: 'Quill wand', mat: false, shaftless: true, from: 26, note: 'a great feather, its quill the handle', head(K, X) {
+    const { s, g } = X, L = 37 * g, col = s.school === 'none' ? '#F2EEE4' : mixc('#F2EEE4', sc(s).c, 0.3), V = 32; // (the vane starts at V, just past the fist)
+    const wr = headWear(K, s, 0, V + L * 0.6, 6);
     // the vane: one soft shape, two notches cut in its edge (no barb lines)
-    const vane = blob([[0, -4], [3.4, 4], [6.4, L * 0.32], [4.4, L * 0.4], [7, L * 0.48], [6.8, L * 0.72], [3.6, L * 0.95], [0.4, L + 2], [-2.8, L * 0.9], [-5.2, L * 0.64], [-3.4, L * 0.57], [-5.4, L * 0.44], [-4.4, L * 0.22], [-1.8, 4]], 0.9);
-    K.shape(vane, { color: col, shadow: 0, mask: wr.mask, decor: paint(blob([[0.6, L * 0.7], [4.6, L * 0.8], [2, L * 0.98], [-2.2, L * 0.86]], 0.9), s.school === 'none' ? '#3A5A8A' : shade(sc(s).c, 0.8), 0.9) + paintLine([[0.2, 2], [0.2, L * 0.92]], shade(col, 0.7), 1.4, 0.8) });
-    K.shape(ribbon([[0, -16], [0, 0]], (t) => 1.6 + t * 0.4), { color: '#E8DCC4', kind: 'pole', shadow: 0.8 });
-    if (s.grade >= 2) ring(K, -6, 3.6, metalOf(s), 4.5);
-    return [0, L * 0.66, 7];
+    const vp = (pts) => pts.map(([x, y]) => [x, y + V]);
+    const vane = blob(vp([[0, -4], [3.4, 4], [6.4, L * 0.32], [4.4, L * 0.4], [7, L * 0.48], [6.8, L * 0.72], [3.6, L * 0.95], [0.4, L + 2], [-2.8, L * 0.9], [-5.2, L * 0.64], [-3.4, L * 0.57], [-5.4, L * 0.44], [-4.4, L * 0.22], [-1.8, 4]]), 0.9);
+    K.shape(vane, { color: col, shadow: 0, mask: wr.mask, decor: paint(blob(vp([[0.6, L * 0.7], [4.6, L * 0.8], [2, L * 0.98], [-2.2, L * 0.86]]), 0.9), s.school === 'none' ? '#3A5A8A' : shade(sc(s).c, 0.8), 0.9) + paintLine(vp([[0.2, 2], [0.2, L * 0.92]]), shade(col, 0.7), 1.4, 0.8) });
+    K.shape(ribbon([[0, 12], [0, V + 2]], (t) => 1.8 + t * 0.4), { color: '#E8DCC4', kind: 'pole', shadow: 0.8 }); // the bare quill, in the fist
+    if (s.grade >= 2) ring(K, V - 1, 3.6, metalOf(s), 4.5);
+    return [0, V + L * 0.66, 7];
   } },
 };
 
@@ -1097,7 +1101,7 @@ function holdOf(folkSpec, spec) {
 export function fxAnchor(spec, build) {
   const H = holdOf(build, spec), K = new Kit('fa', H.a), it = drawItem(K, spec), F = FORMS[H.s.family][H.s.form];
   const [hx0, hy0, hr] = it.head, lenAll = it.back + it.front;
-  const y0 = it.shaftless ? Math.min(0, hy0 - hr * 2.2) : Math.max(-it.back, it.front - lenAll / 3);
+  const y0 = it.shaftless ? (F.from ?? Math.min(0, hy0 - hr * 2.2)) : Math.max(-it.back, it.front - lenAll / 3); // (p25-gear: F.from, a shaftless wand's line starts at the fist)
   const rd = (p) => p.map((v) => Math.round(v * 10) / 10);
   return { line: [rd(H.map([0, y0])), rd(H.map([hx0, hy0 + hr * 0.6]))], point: rd(H.map([hx0, hy0])), r: Math.round(hr * H.scale * 10) / 10, idle: F.idle || null, school: H.s.school };
 }
@@ -1109,7 +1113,7 @@ export function casterSvgFit(spec, o = {}) {
   const s = normalCaster(spec), fam = FAMILIES[s.family];
   const K = new Kit('cx', fam.a);
   const it = drawItem(K, s), head = it.head;
-  const y0 = it.shaftless ? -14 : -it.back - 8, y1 = head[1] + head[2] * 1.6 + 4;
+  const Fm = FORMS[s.family] && FORMS[s.family][s.form], y0 = it.shaftless ? (Fm && Fm.from != null ? Fm.from - 16 : -14) : -it.back - 8, y1 = head[1] + head[2] * 1.6 + 4;
   const len = y1 - y0, sc2 = o.scale || Math.min(2.4, 176 / len), a = fam.a, cy = (y0 + y1) / 2;
   const T = `translate(100 100) rotate(${a}) scale(${f(sc2)}) translate(${f(-head[0] * 0.3)} ${f(-cy)})`;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">\n<!-- CASTING GEAR (round 25, lane r25-casters; made by js/gear-casters.js, do not edit by hand): ${describeCaster(s)}. Laid at the angle it is held; no outline in the file. -->\n<defs>\n${K.defs.join('\n')}\n</defs>\n<g id="sprite">\n<g id="item" transform="${T}">\n${K.L.under.join('\n')}\n${K.L.over.join('\n')}\n</g>\n</g>\n</svg>\n`;
