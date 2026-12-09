@@ -78,13 +78,13 @@
      "id": "war-bear",
      "label": "War bear",
      "image": "../../../docs/clips/r25-beasts/war-bear.png",
-     "text": "Lames and brow plate follow the body."
+     "text": "Polished: a red cloth caparison over the back (not armadillo bands), steel brow plate."
     },
     {
      "id": "owlbear",
      "label": "Owlbear",
      "image": "../../../docs/clips/r25-beasts/owlbear.png",
-     "text": "Feather mantle, owl face, talons, cuffs, tail."
+     "text": "Polished: wrist cuffs now round feather scallops like the mantle, not a zigzag."
     }
    ],
    "pick": [
@@ -106,7 +106,7 @@
      "id": "stag",
      "label": "Stag",
      "image": "../../../docs/clips/r25-beasts/stag.png",
-     "text": "Antlers grow from the skull; ears; short tail."
+     "text": "Polished: haunches, a pale rump patch round a short tail (was a peg on a round end)."
     },
     {
      "id": "thornback",
@@ -200,7 +200,7 @@
      "id": "centipede",
      "label": "Centipede",
      "image": "../../../docs/clips/r25-beasts/centipede.png",
-     "text": "New: head, middle piece, tail end."
+     "text": "Polished: broad rust head, big fangs, long antennae; tail end short legs held close."
     },
     {
      "id": "centipede-film",
@@ -217,7 +217,7 @@
      "id": "scarab",
      "label": "Scarab",
      "image": "../../../docs/clips/r25-beasts/scarab.png",
-     "text": "New body, old legs and head."
+     "text": "Polished: wing cases one rounded egg, no longer squarish. Old legs and head."
     }
    ],
    "pick": [

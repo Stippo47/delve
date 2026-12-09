@@ -90,11 +90,16 @@ def stag(name="stag", fur="#9A6A44", pale="#E6D6BE", bone="#E8DCC2", dark="#6E4A
                "short tail straight back, a soft neck mane, a long head (no line down it) with the antlers growing out "
                "of the top of the skull (each from a burr on the head, one shape with its tines), big leaf ears out to "
                "the sides below them, a pale muzzle and a dark nose. Parts: #back (tail; pivot at its root), #body. " + LAYOUT)
-    S.group("back", (100, 34), "short tail, straight back")
-    S.shape(blob(sym([(100, 38), (93, 34), (92, 24), (96, 16), (100, 15)]), 0.8), shade(fur, 0.9), shadow=0)
+    # (p25-foes polish: the stag's rump was a plain round end with a dark peg of a tail, which read as a nub or a second
+    # head.) A red deer's rump from above: the haunches a little fuller than the waist, a pale rump patch painted over
+    # the back end (it reaches the body's edge, so it reads as the coat's colour, not a hole), and a short tail of the
+    # coat's colour lying on the patch, just past the body.
+    S.group("back", (100, 32), "short tail, straight back, out of the pale rump patch")
+    S.shape(blob(sym([(100, 34), (93.5, 31), (92.5, 20), (95.5, 13), (100, 11.5)]), 0.8), shade(fur, 0.92), shadow=0)
     S.group("body")
-    bd = blob(sym([(100, 26), (84, 28), (71, 40), (66, 60), (71, 82), (69, 102), (71, 118), (84, 128), (100, 130)]), 0.95)
-    S.shape(bd, fur, shadow=0, decor=f'<path d="{ell(100, 82, 16, 36)}" fill="{shade(fur, 0.8)}" opacity="0.45"/>')
+    bd = blob(sym([(100, 27), (91, 24), (79, 27), (69.5, 37), (66, 50), (70, 66), (74.5, 82), (71, 100), (71, 118), (84, 128), (100, 130)]), 0.95)
+    rump = f'<path d="{ell(100, 25, 21, 19)}" fill="{pale}" opacity="0.95"/>'
+    S.shape(bd, fur, shadow=0, decor=f'<path d="{ell(100, 84, 15, 30)}" fill="{shade(fur, 0.8)}" opacity="0.4"/>' + rump)
     S.shape(cloud(100, 124, 22, 10, 0.55, 9), shade(fur, 0.84), shadow=3, sop=0.18, T="translate(100 124) scale(1.15 0.85) translate(-100 -124)")
     for sd in (-1, 1):   # the ears: out to the sides, a little back, tucked under the skull
         S.shape(blob([(0, -2), (6, 4), (8, 14), (4, 24), (0, 27), (-4, 24), (-8, 14), (-6, 4)], 0.85), fur,

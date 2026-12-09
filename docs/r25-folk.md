@@ -147,3 +147,9 @@ docs/clips/r25-folk/: <name>.png (one large piece, its four facings at game size
 beside this one beside the bar), moving-parts.mp4 (the separate parts posed by the game's own pose), study/ (the
 references). Draft deck: tools/riffle/decks/r25-r25-folk.json (built by tools/r25-folk/deck.py; not sent; its picture
 paths point at docs/clips/r25-folk, which is git-ignored, so copy that folder to the main checkout before sending).
+
+## Polished afterwards (lane p25-foes)
+
+Redone in place by lane p25-foes (docs/p25-foes.md): bloated zombie (real torn holes, skin bulging through), bone golem
+(rib cage over a dark hollow), wraith (gaunt skull in a peaked hood, long fingers), goblin pot-helm (an upturned
+saucepan, not a bowler), kobold (swept-back horns, tail, loot sack).

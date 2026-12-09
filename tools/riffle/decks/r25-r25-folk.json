@@ -106,7 +106,7 @@
     {
      "id": "zombie-bloated",
      "title": "Bloated",
-     "text": "Blue strap gone: the shirt now covers the body, split where the skin bulges.",
+     "text": "Polished: strap gone; the shirt is torn in three real tears with the swollen skin bulging out.",
      "images": [
       "../../../docs/clips/r25-folk/work/cmp-zombie-bloated.png"
      ]
@@ -253,7 +253,7 @@
      "id": "bone-golem",
      "label": "Bone golem",
      "image": "../../../docs/clips/r25-folk/bone-golem.png",
-     "text": "One mass of fused bone, bone ends at its edge, big fists."
+     "text": "Polished: a cage of thick ribs and a spine over a dark hollow; big fists."
     }
    ]
   },
@@ -279,7 +279,7 @@
      "id": "zombie-bloated",
      "label": "Bloated",
      "image": "../../../docs/clips/r25-folk/zombie-bloated.png",
-     "text": "Shirt stretched over the swollen body, split."
+     "text": "Polished: real torn holes in the shirt, the swollen skin bulging out."
     },
     {
      "id": "zombie-crawler",
@@ -395,7 +395,7 @@
      "id": "wraith",
      "label": "Wraith",
      "image": "../../../docs/clips/r25-folk/wraith.png",
-     "text": "Slate hood, pale bony face, torn train."
+     "text": "Polished: peaked hood, a gaunt skull face in shadow, long bony fingers."
     },
     {
      "id": "banshee",
@@ -473,7 +473,7 @@
      "id": "goblin-pothelm",
      "label": "Pot-helm goblin",
      "image": "../../../docs/clips/r25-folk/goblin-pothelm.png",
-     "text": "The game's goblin, a cooking pot, a spear."
+     "text": "Polished: an upturned saucepan, round, rim and handle; not a bowler."
     },
     {
      "id": "orc-berserker",
@@ -485,7 +485,7 @@
      "id": "kobold",
      "label": "Kobold",
      "image": "../../../docs/clips/r25-folk/kobold.png",
-     "text": "Rust-red snout, horns, a pick. Fewer pieces."
+     "text": "Polished: swept-back horns, a tail, a tied loot sack, a pick."
     },
     {
      "id": "lizardfolk",

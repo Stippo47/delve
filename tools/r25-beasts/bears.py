@@ -47,16 +47,25 @@ def bear(name="bear"):
     if cave:   # a shaggy mane of soft rounded clumps: the ruff made heavier, no spikes
         S.shape(cloud(100, 116, 58, 13, 0.62, 7), c["ruff"], shadow=3, sop=0.2,
                 T="translate(100 116) scale(1.08 0.78) translate(-100 -116)")
-    else:
+    elif not war:
         S.shape(cloud(100, 118, 46, 14, 0.55, 6), c["ruff"], shadow=3, sop=0.2,
                 T="translate(100 118) scale(1.14 0.74) translate(-100 -118)")
-    if war:
-        steel, dk = "#8E96A4", "#5E6674"
-        # three lames, each the body's own band (its edges are the body's edge, a hair proud), the front one over the ruff
-        for ya, yb in ((40, 64), (60, 84), (80, 104)):
-            S.shape(band_of(PROF, ya, yb, out=1.2, sag=5), steel, shadow=3, sop=0.28,
-                    decor=f'<path d="{band_of(PROF, yb - 5, yb + 2, out=3, sag=5)}" fill="{dk}" opacity="0.35"/>'
-                          + "".join(f'<circle cx="{f(100 + sd * interp(PROF, (ya + yb) / 2) * 0.62)}" cy="{f((ya + yb) / 2 + 3)}" r="2.4" fill="{dk}"/>' for sd in (-1, 1)))
+    if war:   # (p25-foes polish: the three equal lames read as an armadillo's bands)
+        # a war mount's dress instead: one red cloth caparison laid over the back, following the body (its sides hang a
+        # little past the body's edge and end in a row of rounded dags), its border and a gold trim painted on flat;
+        # the steel stays on the head (the brow plate)
+        cloth, hem, gold = "#8A3A34", "#5C2226", "#C9A055"
+        half = [(100, 44), (86, 45), (74, 50)]
+        ys = [57 + i * 13 for i in range(5)]          # rounded dags down each side
+        for y in ys:
+            w = interp(PROF, y + 2) + 3
+            half += [(100 - w + 2, y - 5), (100 - w - 1.5, y - 1), (100 - w - 2.8, y + 3.5), (100 - w + 0.5, y + 7.5)]
+        half += [(100 - interp(PROF, 124) + 3, 122), (80, 120), (100, 120)]
+        cap = blob(sym(half), 0.75)
+        trim = blob(sym([(100, 52), (84, 53), (74, 58)] + [(100 - interp(PROF, y) + 7.5, y) for y in (66, 80, 94, 108)] + [(100 - interp(PROF, 124) + 10, 124)]), 0.9)
+        S.shape(cap, cloth, shadow=3, sop=0.3,
+                decor=f'<path d="{cap}" fill="none" stroke="{hem}" stroke-width="10" opacity="0.8"/>'
+                      f'<path d="{trim}" fill="none" stroke="{gold}" stroke-width="2.8" opacity="0.9"/>')
     for s in (-1, 1):   # ears on the skull's top corners
         S.shape(circ(100 + s * 37, 116, 11.5), fur, shadow=2, sop=0.18,
                 decor=f'<path d="{circ(100 + s * 37.5, 117.5, 6)}" fill="{c["ear"]}" opacity="0.9"/>')
@@ -89,7 +98,7 @@ def owlbear(name="owlbear", fur="#7A5E46", feather="#B4A488", disc="#ECE0C4", be
                 tuft if a else shade(tuft, 0.92), T=f"translate(100 40) rotate({a})", shadow=2 if a else 0, sop=0.18)
     for s, g in ((-1, "arm-l"), (1, "arm-r")):
         S.group(g, (100 + s * 40, 132), "forepaw with talons, a cuff of feathers round the wrist; under the body")
-        toe_paw(S, fur, 100 + s * 46, 166, -s * 6, 1.4, toes=3, claw=talon, cl=6.5, cw=2.8, cuff=(feather, 5))
+        toe_paw(S, fur, 100 + s * 46, 166, -s * 6, 1.4, toes=3, claw=talon, cl=6.5, cw=2.8, cuff=(feather, 4))
     S.group("body")
     S.shape(body(PROF, 26, 160), fur, shadow=0, decor=f'<path d="{ell(100, 76, 26, 40)}" fill="{shade(fur, 0.84)}" opacity="0.45"/>')
     # the mantle: one scalloped shape (its scallops are feather tips), two more rows of tips painted inside it

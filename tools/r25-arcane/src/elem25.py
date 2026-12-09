@@ -358,19 +358,24 @@ def bolt(S, T, L=60, w=11, shadow=2):
 
 
 def storm_body(S):
-    S.group("back", (100, 90), "two great bolts forking back out of the cloud")
-    # round 24: three thin bolt-hairs. Now two big chunky bolts swept back like the fire's tongues, one either side
-    for x, y, a, L in ((56, 74, 180 - 46, 62), (100, 58, 180, 66), (144, 74, 180 + 46, 62)):
-        bolt(S, f"translate({x} {y}) rotate({a})", L=L, w=14, shadow=0)
+    # (p25-foes polish: three long bolts forking out of the back and two long bolts in the fists made it the spikiest
+    # thing at game size.) Now the silhouette is the cloud's: the thunderhead trails back in a tail of heaped billows
+    # (as the fire trails its tongues), only two bolts fork out past its back edge, and each fist grips a short
+    # bolt whose point alone shows past the knuckles. Five jagged things became two small tips and two points.
+    S.group("back", (100, 90), "the thunderhead's trailing billows and two short bolts")
+    for x, y, a in ((80, 50, 180 - 32), (120, 50, 180 + 32)):
+        bolt(S, f"translate({x} {y}) rotate({a})", L=46, w=12, shadow=0)
+    S.shape(circles([(100, 70, 28), (76, 80, 22), (124, 80, 22), (100, 46, 21), (84, 56, 16), (116, 56, 16)]),
+            DCLOUD, shadow=0, over=f"url(#{S._grad(DCLOUD, 'side')})")
 
     def fist(S, s):
         x, y = 100 + s * 58, 154
-        # a cloud fist clutching a short bolt held like a javelin, point forward (the heroes' grip: the fist over it)
-        bolt(S, f"translate({x + s * 3} {y - 20}) rotate({s * 4})", L=64, w=12, shadow=0)
+        # a cloud fist gripping a short bolt, point forward (the heroes' grip: the fist over it)
+        bolt(S, f"translate({x + s * 2} {y - 6}) rotate({s * 4})", L=44, w=10, shadow=0)
         S.shape(circles([(x - 9, y - 2, 12), (x + 9, y - 2, 12), (x, y - 10, 12), (x, y + 6, 11)]), CLOUD, shadow=3,
                 over=f"url(#{S._grad(DCLOUD, 'side')})")
-        fx(S, ("l" if s < 0 else "r") + "-spark", x, y + 36)
-    fist_pair(S, fist, 54, 110, "a cloud fist holding a bolt")
+        fx(S, ("l" if s < 0 else "r") + "-spark", x, y + 30)
+    fist_pair(S, fist, 54, 110, "a cloud fist gripping a short bolt")
     S.group("body")
     # the thundercloud in two tones: a dark heavy underside, lighter billows heaped on top of it
     S.shape(cloud(100, 112, 60, 14, 0.62), DCLOUD, shadow=0)
@@ -393,10 +398,14 @@ def storm_elemental(head="core"):
     if head == "core":
         core(S, "gStormCore", STORM_CORE, y=124, r=24, deco=zig)
     elif head == "drop":
-        # a thunderhead of a head: a round cloud paler than the body, a bolt painted across it
-        S.shape(cloud(100, 122, 26, 8, 0.75), "#AEB8D8", shadow=5, sop=0.35, over=f"url(#{S._grad(CLOUD, 'side')})",
-                decor=strokes("M 92 110 L 104 121 L 96 125 L 110 138", BOLT, 4))
-        fx(S, "core", 100, 122)
+        # (p25-foes polish: a small pale cloud with a thin bolt line painted on it was the weakest head.) Now a
+        # thunderhead of a head in the wisp's way: a big round billow of pale storm cloud, clearly lighter than the
+        # body, its two side billows swept back, and the storm's own small bright core set in its front where the
+        # cloud parts (the same core as head A, smaller), so it reads as a head with the lightning inside it.
+        S.shape(circles([(100, 118, 22), (82, 108, 14), (118, 108, 14), (88, 94, 12), (112, 94, 12), (100, 100, 16)]), "#C6CEEA",
+                shadow=5, sop=0.35, over=f"url(#{S._grad(CLOUD, 'side')})")
+        S.shape(circ(100, 128, 11.5), fill=grad(S, "gStormCoreB", STORM_CORE), shadow=2, side=False)
+        fx(S, "core", 100, 128)
     else:
         crest(S, "gStormCore", STORM_CORE, storm_mark, y=124, r=22)
     return S

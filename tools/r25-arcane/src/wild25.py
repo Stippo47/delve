@@ -190,8 +190,8 @@ def bramble_brute():
                "/ vine shapes. Flower is meh. Also don't like head'): a hunched beast of bramble in the Ent's family seen "
                "from above: a dark tangle with four thick vines of even width woven over the back, two each way, with "
                "their thorns set along its outer edge and pointing along it; one wild rose of five round petals on a "
-               "shoulder; a new head: a great rose hip, the bramble's own fruit, five green sepals spreading back from "
-               "its crown (no face); the Ent's wooden hands with a thorn at each knuckle, no arms. #arm-l/#arm-r, #body. " + LAY)
+               "shoulder; a head that is a knot of old bramble wood with two great thorns "
+               "sweeping back from it like horns (no face); the Ent's wooden hands with a thorn at each knuckle, no arms. #arm-l/#arm-r, #body. " + LAY)
     VINE, DVINE, CORE, WOOD = "#5E7A3E", "#3E5228", "#3E4A2A", "#6E5A3E"
     for gid, s in (("arm-l", -1), ("arm-r", 1)):
         S.group(gid, (100 + s * 52, 126), "a thorned wooden hand")
@@ -221,14 +221,17 @@ def bramble_brute():
             d = math.hypot(nx, ny) or 1
             sgn = -1 if ny / d > 0 else 1   # the outer edge: the side facing back (-y)
             thorn(S, sp[j][0] + sgn * nx / d * 7, sp[j][1] + sgn * ny / d * 7, ang + (-40 if sgn > 0 else 40) + (180 if p0[0] > 100 else 0), 12, 4.5)
-    rose(S, 56, 80, 13)
-    # the head: a great rose hip, the bramble's own fruit: a glossless red-orange oval, five green sepals spreading
-    # back from its crown (drawn first, so the hip covers their roots). No face.
-    for a in (-56, -28, 0, 28, 56):
-        T = f"translate(100 116) rotate({180 + a})"
-        S.shape(blob([(-8, 0), (-9, 14), (0, 40), (9, 14), (8, 0)], 0.8), "#7EAA50", T=T, shadow=0)
-    S.shape(blob([(100, 104), (120, 110), (130, 128), (124, 148), (100, 158), (76, 148), (70, 128), (80, 110)], 0.95), "#C04A3A",
-            shadow=6, sop=0.4)
+    rose(S, 50, 92, 13)
+    # the head (p25-foes polish: the rose hip, a round red ball with a star of green sepals, read as a tomato): now a
+    # knot of the bramble's old wood, the same wood as its hands, a blunt wedge pointing forward, and two great thorns
+    # growing out of its back corners and hooking back like short horns (drawn first: the head covers their
+    # roots). Plain wood, like the hands (thorns on its crown were tried: three pale points read as a face). No face.
+    for s in (-1, 1):
+        pts = [(100 + s * 20, 120), (100 + s * 31, 109), (100 + s * 38, 98), (100 + s * 40, 88)]
+        S.shape(band_taper(pts, 16, 2.2, 0.9), "#E8DCC0", shadow=3)
+    head = blob([(100, 102), (118, 106), (130, 118), (129, 134), (120, 148), (108, 158), (100, 161), (92, 158), (80, 148),
+                 (71, 134), (70, 118), (82, 106)], 0.95)
+    S.shape(head, WOOD, shadow=6, sop=0.4)
     return S
 
 

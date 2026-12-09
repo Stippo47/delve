@@ -316,19 +316,24 @@ def zombie_bloated():
     S.group("arm-r", (150, 130), "hand")
     zombie_hand(S, 146, 168, -14, flip=True, k=0.95)
     S.group("body")
-    belly = g_smooth([(100, 16), (150, 30), (182, 76), (184, 120), (162, 160), (100, 172), (38, 160), (16, 120), (18, 76), (50, 30)], 10)
-    # the shirt stretched over the whole swollen body, split in three rips with the grey-green skin bulging through
-    def rip(cx, cy, rx, ry, a, n=14):
-        pts = []
-        for i in range(n):
-            t = math.radians(360 * i / n)
-            k = 1.0 if i % 2 == 0 else 0.86
-            x, y = rx * k * math.cos(t), ry * k * math.sin(t)
-            c, s_ = math.cos(math.radians(a)), math.sin(math.radians(a))
-            pts.append((cx + x * c - y * s_, cy + x * s_ + y * c))
-        return Polygon(pts).buffer(0.8, 4)
-    rips = "".join(f'<path d="{to_d(g)}" fill="{ZSKIN}"/>' for g in (rip(42, 104, 8, 26, 14, 10), rip(162, 84, 7, 22, -22, 10), rip(122, 36, 22, 6.5, 14, 10)))
-    S.shape(to_d(belly), RAG, shadow=0, decor=rips)
+    # (p25-foes polish: the three rips were plain lens shapes cut in the shirt.) The body is one heavy swollen mass,
+    # wider at the flanks than at the back, in the shambler's dull shirt stretched over all of it; the shirt has burst in
+    # three real tears (uneven torn outlines, different sizes, not lenses), and the swollen skin domes up
+    # through each (lit like the hands: a round soft light, so it bulges), the torn cloth's edge dark against it.
+    belly = unary_union([g_ell(100, 92, 80, 70), g_ell(100, 140, 70, 32), g_ell(42, 116, 36, 38), g_ell(158, 116, 36, 38)])
+    belly = belly.buffer(4, 16).buffer(-4, 16)
+    tears = [  # torn outlines, uneven (each a split the swelling opened along the stretch of the cloth)
+        [(46, 70), (58, 52), (72, 40), (86, 34), (98, 38), (92, 46), (100, 52), (86, 60), (76, 72), (66, 76), (60, 86), (52, 84)],
+        [(150, 86), (160, 78), (170, 84), (176, 98), (172, 112), (166, 106), (160, 110), (156, 98)],
+        [(118, 30), (132, 30), (140, 38), (130, 40), (122, 44), (116, 38)],
+    ]
+    holes = unary_union([Polygon(tp).buffer(3, 8).buffer(-2.2, 8) for tp in tears])
+    holes = holes.intersection(belly.buffer(-3, 16))
+    edge = holes.buffer(1.8, 8).difference(holes)
+    S.add_def('<radialGradient id="gZBulge" cx="0.4" cy="0.38" r="0.7"><stop offset="0" stop-color="#B9CAA4"/><stop offset="1" stop-color="#7E9470"/></radialGradient>')
+    S.shape(to_d(belly), RAG, shadow=0,
+            decor=f'<path d="{to_d(edge)}" fill="{RAG_D}"/><path d="{to_d(holes)}" fill="url(#gZBulge)"/>'
+                  f'<path d="{to_d(holes.intersection(affinity.translate(edge, 0, 3.5)))}" fill="#4A4458" opacity="0.35"/>')
     TH = "translate(100 128) scale(0.8) translate(-100 -100)"
     hair = f'<path d="{to_d(g_smooth([(62, 84), (66, 62), (82, 48), (100, 45), (118, 48), (134, 60), (139, 82), (131, 76), (126, 92), (118, 70), (108, 78), (100, 66), (90, 86), (82, 68), (72, 80), (66, 94)], 10))}" fill="#3C3A33"/>'
     S.shape(HEAD, fill="url(#gZFace)", T=TH, shadow=6, decor='<rect x="100" y="40" width="56" height="120" fill="url(#gZSide)"/>' + hair + MOUTHS["crooked"])
@@ -639,10 +644,20 @@ def bone_golem():
         ux, uy = math.sin(math.radians(a_)), -math.cos(math.radians(a_))
         px, py = uy, -ux
         knobs += [g_circ(x + px * 7, y + py * 7, 8.5), g_circ(x - px * 7, y - py * 7, 8.5)]
-    seams = "".join(f'<path d="M {a} C {b}" stroke="#8E7C5A" stroke-width="4" fill="none" opacity="0.6" stroke-linecap="round"/>' for a, b in (
-        ("62 44", "74 62 86 76 92 96"), ("138 46", "126 62 114 76 108 96"), ("36 98", "50 94 62 100 70 116"), ("164 96", "150 92 138 100 130 116"), ("100 30", "98 46 102 60 100 74")))
-    S.shape(fused(hump, *knobs, r=3), fill="url(#gBone2)", over="url(#shX)", shadow=0, decor=seams)
-    UK.skull(S, T=scl(0.7, 100, 120, 0, 10))
+    # (p25-foes polish: one beige hump with faint seams read as a lump at game size.) Now it is a cage of bone over a
+    # dark hollow: the hump is its rim of fused bone (the knobs at its edge kept), inside it the dark of the body shows
+    # between four pairs of thick ribs that sweep out from a spine of big vertebrae, so the light/dark of bone over
+    # shadow carries it at game size. Ribs and vertebrae are moulded bone with contact shadows; nothing is lit.
+    S.shape(fused(hump, *knobs, r=3), fill="url(#gBone2)", over="url(#shX)", shadow=0,
+            decor=f'<path d="{to_d(hump.buffer(-11, 16).intersection(g_poly([(0, 0), (200, 0), (200, 128), (0, 128)])))}" fill="#3E3442"/>')
+    ribs = []
+    for y0, w in ((38, 46), (58, 62), (78, 68), (98, 66)):
+        for s_ in (-1, 1):
+            ribs.append(g_cap([(100 + s_ * 6, y0), (100 + s_ * w * 0.55, y0 - 3), (100 + s_ * w * 0.9, y0 + 6), (100 + s_ * w, y0 + 18)], 9, 6.5))
+    S.shape(to_d(unary_union(ribs).intersection(hump.buffer(-4, 16))), fill="url(#gBone)", over="url(#shB)", shadow=3)
+    spine = unary_union([g_ell(100, y, 9 - (y - 28) * 0.012, 6.5) for y in range(28, 122, 12)])
+    S.shape(to_d(spine), fill="url(#gBone)", over="url(#shB)", shadow=3)
+    UK.skull(S, T=scl(0.78, 100, 120, 0, 12))
     S.group("arm-l", (50, 120), "fist")
     UK.bone_fist(S, frame(42, 158, 6), y=0, side=1, k=1.6)
     return save("bone-golem", S)
@@ -692,23 +707,32 @@ def wraith():
             "torn tail trails back (#back, its own part, sways), a deep hood with a pale bony face inside it (dark eye "
             "holes, a thin dark mouth, nothing lit), two pale bony hands in front. No arms. Parts: #back (tail), #arm-r, "
             "#body, #arm-l.")
-    CL, CL_D, FACE = "#4E5672", "#343A52", "#D4D6E2"
-    S.group("back", (100, 86), "the cloak's torn tail")
-    tail = g_smooth([(62, 96), (70, 60), (82, 34), (88, 12), (96, 28), (102, 6), (110, 28), (118, 10), (124, 36), (134, 62), (140, 96), (100, 104)], 8)
+    # (p25-foes polish: it read cute: a round pale mask with two round eyes and a little frown, and mitten hands.) Now
+    # it is gaunt: the hood is taller and peaked, its cloak and train end in long torn points; inside the hood's dark the
+    # face is a narrow skull with its brow in the hood's shadow, deep slanted sockets and a nose hole; the hands are long
+    # bony fingers, reaching. Still nothing lit.
+    CL, CL_D, FACE = "#454B66", "#2E3348", "#CDD0DB"
+    S.group("back", (100, 86), "the cloak's torn train")
+    tail = g_smooth([(60, 96), (66, 64), (74, 36), (76, 4), (88, 30), (96, -2), (104, 26), (114, 0), (120, 30), (130, 8), (134, 50), (140, 96), (100, 104)], 4)
     S.shape(to_d(tail), CL_D, shadow=0)
-    S.group("arm-r", (146, 120), "bony hand")
-    S.shape(fused(place(open_hand(spread=1.6, fl=15, fw=5.2, palm=(18, 14)), 150, 160, -12, 1.0, True), r=0.8), FACE, shadow=3, side=False)
+    hand = open_hand(spread=1.3, fl=23, fw=4.3, palm=(16, 13))
+    S.group("arm-r", (146, 120), "bony hand, long fingers")
+    S.shape(fused(place(hand, 150, 152, -14, 1.0, True), r=0.6), FACE, shadow=3, side=False)
     S.group("body")
-    cloak = g_smooth([(28, 122), (36, 92), (60, 76), (100, 70), (140, 76), (164, 92), (172, 122), (156, 140), (132, 132), (116, 142), (100, 134), (84, 142), (68, 132), (44, 140)], 8)
+    cloak = g_smooth([(24, 128), (34, 92), (60, 76), (100, 70), (140, 76), (166, 92), (176, 128), (160, 138), (150, 126), (138, 146), (124, 130),
+                      (112, 148), (100, 132), (88, 148), (76, 130), (62, 146), (50, 126), (40, 138)], 4)
     S.shape(to_d(cloak), CL, shadow=0)
-    hood = g_smooth([(56, 118), (54, 80), (70, 52), (100, 42), (130, 52), (146, 80), (144, 118), (130, 146), (100, 156), (70, 146)], 10)
-    opening = g_smooth([(72, 118), (76, 96), (100, 88), (124, 96), (128, 118), (120, 142), (100, 150), (80, 142)], 10)
-    S.shape(to_d(hood), CL, shadow=5, decor=f'<path d="{to_d(opening)}" fill="#24222E"/>')
-    face = g_smooth([(80, 118), (84, 102), (100, 96), (116, 102), (120, 118), (114, 138), (100, 146), (86, 138)], 10)
+    hood = g_smooth([(54, 122), (54, 84), (68, 54), (90, 36), (100, 24), (110, 36), (132, 54), (146, 84), (146, 122), (132, 150), (100, 162), (68, 150)], 8)
+    opening = g_smooth([(70, 122), (74, 98), (100, 86), (126, 98), (130, 122), (122, 148), (100, 158), (78, 148)], 10)
+    S.shape(to_d(hood), CL, shadow=5, decor=f'<path d="{to_d(opening)}" fill="#1C1A24"/>')
+    face = g_smooth([(84, 112), (90, 102), (100, 99), (110, 102), (116, 112), (115, 128), (109, 144), (100, 154), (91, 144), (85, 128)], 10)
+    brow = g_smooth([(70, 104), (100, 92), (130, 104), (130, 117), (110, 111), (100, 113), (90, 111), (70, 117)], 6)
     S.shape(to_d(face), FACE, shadow=4,
-            decor=f'<path d="{ell(91, 116, 5.5, 7)} {ell(109, 116, 5.5, 7)}" fill="#24222E"/><path d="M 93 136 Q 100 133 107 136" stroke="#24222E" stroke-width="3" fill="none" stroke-linecap="round"/>')
-    S.group("arm-l", (54, 120), "bony hand")
-    S.shape(fused(place(open_hand(spread=1.6, fl=15, fw=5.2, palm=(18, 14)), 50, 160, 12), r=0.8), FACE, shadow=3, side=False)
+            decor=f'<path d="{to_d(brow)}" fill="#1C1A24" opacity="0.85"/>'
+                  '<path d="M 86 116 L 98 121 L 97 128 L 88 126 Z M 114 116 L 102 121 L 103 128 L 112 126 Z" fill="#1C1A24"/>'
+                  '<path d="M 100 131 L 103 138 L 97 138 Z" fill="#1C1A24"/>')
+    S.group("arm-l", (54, 120), "bony hand, long fingers")
+    S.shape(fused(place(hand, 50, 152, 14), r=0.6), FACE, shadow=3, side=False)
     return save("wraith", S)
 
 

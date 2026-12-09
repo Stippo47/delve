@@ -28,7 +28,7 @@
 "url": "art/r25/r25-beasts/war-bear.svg",
 "sizeU": 150,
 "title": "War bear",
-"sub": "barding shaped to the body; brow plate shaped to the skull",
+"sub": "polished: a red cloth caparison laid over the back (not armadillo bands); steel brow plate",
 "px": 900
 }
 },
@@ -39,7 +39,7 @@
 "url": "art/r25/r25-beasts/owlbear.svg",
 "sizeU": 150,
 "title": "Owlbear",
-"sub": "one feather mantle, owl head, talons, cuffs, tail fan",
+"sub": "polished: wrist cuffs are round feather scallops like the mantle (not a zigzag)",
 "px": 900
 }
 },
@@ -50,7 +50,7 @@
 "url": "art/r25/r25-beasts/stag.svg",
 "sizeU": 135,
 "title": "Stag",
-"sub": "antlers grow from the skull, inside its outline; ears out to the sides; short tail",
+"sub": "polished: haunches, a pale rump patch round a short tail (no peg on a round end)",
 "px": 900
 }
 },
@@ -138,7 +138,7 @@
 "url": "art/r25/r25-beasts/centipede.svg",
 "sizeU": 120,
 "title": "Giant centipede",
-"sub": "new: head, one repeatable middle piece, tail end",
+"sub": "polished: broad rust head, big fangs, long antennae; tail end tapers, short legs held close",
 "px": 900
 }
 },
@@ -160,7 +160,7 @@
 "url": "art/r25/r25-beasts/scarab.svg",
 "sizeU": 80,
 "title": "Scarab",
-"sub": "round 24's body, today's legs and head",
+"sub": "polished: the wing cases one rounded egg (no longer squarish)",
 "px": 900
 }
 },

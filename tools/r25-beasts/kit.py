@@ -102,14 +102,15 @@ def toe_paw(S, fur, cx, cy, a, k=1.0, toes=4, claw="#E8E0CE", cl=8.0, cw=3.0, un
             pts.append(((x + xs[i + 1]) / 2, ty - 1.8))
     S.shape(blob(pts, 0.8), fur, T=T, shadow=3)
     if cuff:
-        col, n = cuff   # one band over the wrist, its front edge a row of n feather tips pointing to the toes
-        pts = [(15, -12), (0, -15), (-15, -12)]
-        for k in range(n):
-            x0, x1 = -15 + 30 * k / n, -15 + 30 * (k + 1) / n
-            xm = (x0 + x1) / 2
-            pts += [(x0 + 0.6, -3), (xm, 3.5 - abs(xm) * 0.12)]
-        pts.append((15, -3))
-        S.shape(blob(pts, 0.7), col, T=T, shadow=2, sop=0.2)
+        col, n = cuff   # one band over the wrist, its front edge a row of n rounded feather tips pointing to the toes
+        # (p25-foes polish: the tips were sharp points and read as a zigzag band; now round scallops, the mantle's own)
+        d = "M -16 -3 C -17 -10 -9 -15.5 0 -15.5 C 9 -15.5 17 -10 16 -3"
+        for k in range(n):   # back along the front edge, right to left: one round scallop per feather
+            x0, x1 = 16 - 32 * k / n, 16 - 32 * (k + 1) / n
+            r = (x0 - x1) / 2
+            y0, y1 = 1.5 - abs(x0) * 0.12, 1.5 - abs(x1) * 0.12
+            d += f" L {f(x0)} {f(y0)} A {f(r)} {f(r * 0.95)} 0 0 1 {f(x1)} {f(y1)}"
+        S.shape(d + " Z", col, T=T, shadow=2, sop=0.22)
 
 
 def nose(S, x, y, rx=8.5, ry=6.5, col=INKC, dot="#6A6278"):
