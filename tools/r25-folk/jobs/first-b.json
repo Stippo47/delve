@@ -1,0 +1,46 @@
+[
+ {
+  "out": "docs/clips/r25-folk/work/first-b.png",
+  "fn": "side",
+  "spec": {
+   "title": "First three, take 2",
+   "items": [
+    {
+     "url": "@paladin",
+     "label": "paladin",
+     "liked": true
+    },
+    {
+     "url": "@rattler",
+     "label": "rattler",
+     "liked": true
+    },
+    {
+     "url": "@lizardman",
+     "label": "lizardman",
+     "liked": true
+    },
+    {
+     "url": "/art/r25/r25-folk/skeleton-knight.svg",
+     "sizeU": 88,
+     "label": "skeleton-knight"
+    },
+    {
+     "url": "/art/r25/r25-folk/zombie.svg",
+     "sizeU": 88,
+     "label": "zombie"
+    },
+    {
+     "url": "/art/r25/r25-folk/zombie-mouth-slack.svg",
+     "sizeU": 88,
+     "label": "zombie-mouth-slack"
+    },
+    {
+     "url": "/art/r25/r25-folk/lizardfolk.svg",
+     "sizeU": 92,
+     "label": "lizardfolk"
+    }
+   ]
+  }
+ }
+]

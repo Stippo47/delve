@@ -1,0 +1,100 @@
+[
+ {
+  "out": "docs/clips/r25-folk/study/game-folk.png",
+  "fn": "side",
+  "spec": {
+   "title": "Game art already there: folk",
+   "items": [
+    {
+     "url": "@goblin",
+     "label": "goblin",
+     "liked": true
+    },
+    {
+     "url": "@hobgoblin",
+     "label": "hobgoblin",
+     "liked": true
+    },
+    {
+     "url": "@orc",
+     "label": "orc",
+     "liked": true
+    },
+    {
+     "url": "@orcShaman",
+     "label": "orcShaman",
+     "liked": true
+    },
+    {
+     "url": "@jackal",
+     "label": "jackal",
+     "liked": true
+    },
+    {
+     "url": "@poacher",
+     "label": "poacher",
+     "liked": true
+    },
+    {
+     "url": "@lizardman",
+     "label": "lizardman",
+     "liked": true
+    },
+    {
+     "url": "@lizardBlade",
+     "label": "lizardBlade",
+     "liked": true
+    }
+   ]
+  }
+ },
+ {
+  "out": "docs/clips/r25-folk/study/game-undead.png",
+  "fn": "side",
+  "spec": {
+   "title": "Game art already there: undead + people heroes",
+   "items": [
+    {
+     "url": "@ghost",
+     "label": "ghost",
+     "liked": true
+    },
+    {
+     "url": "@frostWraith",
+     "label": "frostWraith",
+     "liked": true
+    },
+    {
+     "url": "@graveWarden",
+     "label": "graveWarden",
+     "liked": true
+    },
+    {
+     "url": "@cultist",
+     "label": "cultist",
+     "liked": true
+    },
+    {
+     "url": "@pirate",
+     "label": "pirate",
+     "liked": true
+    },
+    {
+     "url": "@oldguard",
+     "label": "oldguard",
+     "liked": true
+    },
+    {
+     "url": "@samurai",
+     "label": "samurai",
+     "liked": true
+    },
+    {
+     "url": "@berserker",
+     "label": "berserker",
+     "liked": true
+    }
+   ]
+  }
+ }
+]

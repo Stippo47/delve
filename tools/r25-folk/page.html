@@ -1,0 +1,79 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><base href="/"><title>r25-folk preview</title>
+<style>html,body{margin:0;height:100%;background:#2F2734;overflow:hidden}canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script type="module">
+// Round 25 art lane r25-folk (copied from tools/e24-arcane): a preview-only page (nothing here is part of the game, no game file is changed).
+//   window.big(spec)   -> PNG data URL: one piece large, then at game size in four facings on a light and a dark floor.
+//   window.side(spec)  -> PNG data URL: several pieces side by side at one scale (the study and critique pictures).
+//   window.arena(spec) -> draws a themed room on the page's canvas with heroes, liked foes and the new pieces
+//                         standing in it at game size (throwaway kinds made in this page only); screenshot the page.
+// Drawn by the game's own part renderer (js/parts.js), so the ink outline is the game's.
+import { DEFS } from '/js/units.js';
+import { getRig, paintRig, loadArt } from '/js/parts.js';
+import { loadSprites, headR } from '/js/sprites.js';
+import { layout, draw as drawWorld, setZoom, snapCamera, view } from '/js/render.js';
+import { makeWorld, spawn } from '/js/sim.js';
+import { THEMES } from '/js/themes.js';
+import { buildGrid } from '/js/path.js';
+const PXU = 414 / 494 * 0.8 * 2;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const cv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+const res = (it) => { if (it.url.startsWith('@')) { const k = it.url.slice(1), d = DEFS[k], b = d.variantOf ? { ...DEFS[d.variantOf], ...d } : d; return { ...it, url: b.art, sizeU: it.sizeU || b.vr * 220 / (b.headR || headR(k)) * (b.size || 1) }; } return { sizeU: 86.4, ...it }; };
+async function ready(url, px, sizeU) {
+  await loadArt(url);
+  for (let i = 0; i < 200; i++) { const s = getRig(url, px, sizeU); const want = px * 248 / 220; if (s && s.ready && Math.abs(s.px - want) / want < 0.15) return s; await sleep(40); }
+  return getRig(url, px, sizeU);
+}
+function put(g, set, cx, cy, k, deg = 0) { g.save(); g.translate(cx, cy); g.rotate(deg * Math.PI / 180); g.transform(k, 0, 0, k, -100 * k, -100 * k); paintRig(g, set, {}, 'normal'); g.restore(); }
+const BG = '#EDE6D8', INK = '#2B2230';
+window.big = async (spec) => {
+  const it = res(spec), S = spec.px || 1000;
+  const bk = S / 248, gk = PXU * it.sizeU / 220, gcell = Math.max(60, Math.ceil(220 * gk * 1.15));
+  const big = await ready(it.url, 220 * bk, it.sizeU), game = await ready(it.url, 220 * gk, it.sizeU);
+  const W = S + 60, head = 70, H = head + S + 30 + gcell * 2 + 60;
+  const c = cv(W, H), g = c.getContext('2d'); g.fillStyle = BG; g.fillRect(0, 0, W, H);
+  g.fillStyle = INK; g.font = '700 28px Segoe UI, system-ui, sans-serif'; g.fillText(spec.title || '', 30, 40);
+  g.fillStyle = '#6b6070'; g.font = '600 17px Segoe UI, system-ui, sans-serif'; g.fillText(spec.sub || '', 30, 63);
+  put(g, big, W / 2, head + S / 2, bk);
+  const facW = gcell * 4, x0 = W / 2 - facW / 2, y1 = head + S + 20;
+  for (let row = 0; row < 2; row++) { const yy = y1 + row * (gcell + 6); g.fillStyle = row ? '#3A3440' : '#D9D0BF'; g.fillRect(x0, yy, facW, gcell); [0, -90, 180, 90].forEach((deg, j) => put(g, game, x0 + gcell * j + gcell / 2, yy + gcell / 2, gk, deg)); }
+  g.fillStyle = '#6b6070'; g.font = '600 13px Segoe UI, system-ui, sans-serif'; g.fillText('below: game size (iPhone 11), four facings. Outline by the game renderer.', 30, H - 12);
+  return c.toDataURL('image/png');
+};
+window.side = async (spec) => {
+  const items = spec.items.map(res), big = spec.big || 3, pad = 24;
+  const cells = items.map((it) => Math.ceil(PXU * big * it.sizeU * 1.14));
+  const gcells = items.map((it) => Math.ceil(PXU * it.sizeU * 1.2));
+  const cmax = Math.max(...cells), gmax = Math.max(...gcells);
+  const colW = items.map((it, i) => Math.max(cells[i], gcells[i] * 2 + 4));
+  const W = pad * 2 + colW.reduce((a, b) => a + b + 16, 0), head = 50, H = head + cmax + 34 + gmax * 2 + 20;
+  const c = cv(W, H), g = c.getContext('2d'); g.fillStyle = BG; g.fillRect(0, 0, W, H);
+  g.fillStyle = INK; g.font = '700 22px Segoe UI, system-ui, sans-serif'; g.fillText(spec.title || '', pad, 32);
+  let x = pad;
+  for (let i = 0; i < items.length; i++) {
+    const it = items[i], bk = PXU * big * it.sizeU / 220, gk = PXU * it.sizeU / 220;
+    const sb = await ready(it.url, 220 * bk, it.sizeU), sg = await ready(it.url, 220 * gk, it.sizeU);
+    if (it.liked) { g.fillStyle = 'rgba(43,34,48,0.07)'; g.fillRect(x - 6, head - 4, colW[i] + 12, H - head); }
+    put(g, sb, x + colW[i] / 2, head + cmax / 2, bk);
+    g.fillStyle = INK; g.font = '700 16px Segoe UI, system-ui, sans-serif'; const tw = g.measureText(it.label || '').width; g.fillText(it.label || '', x + colW[i] / 2 - tw / 2, head + cmax + 20);
+    for (let row = 0; row < 2; row++) { const yy = head + cmax + 30 + row * gmax; g.fillStyle = row ? '#3A3440' : '#D9D0BF'; g.fillRect(x, yy, colW[i], gmax); [0, 180].forEach((deg, j) => put(g, sg, x + colW[i] / 2 + (j ? 1 : -1) * gcells[i] / 2, yy + gmax / 2, gk, deg)); }
+    x += colW[i] + 16;
+  }
+  return c.toDataURL('image/png');
+};
+// spec: { theme, W, H, zoom, units: [{ kind | url+sizeU+r, x, y, face(deg, 0 = +x), team }] }
+window.arena = async (spec) => {
+  const canvas = document.getElementById('c'), ctx = canvas.getContext('2d');
+  spec.units.forEach((u, i) => { if (u.url) { u.kind = 'e24-' + i; DEFS[u.kind] = { ...DEFS.skeleton, team: 'enemy', name: u.kind, art: u.url, headR: 54, vr: u.sizeU * 54 / 220, r: u.r || u.sizeU * 0.3, attackAnim: 'swing', res: undefined, size: 1 }; } });
+  await loadSprites();
+  for (const u of spec.units) if (DEFS[u.kind] && DEFS[u.kind].art) await loadArt(DEFS[u.kind].art);
+  const w = makeWorld(spec.W || 620, spec.H || 494);
+  w.doors = []; w.cleared = true; w.cells = null; w.theme = THEMES[spec.theme || 'crypt']; w.walls = []; buildGrid(w);
+  for (const u of spec.units) { const s = spawn(w, u.kind, u.x, u.y); s.facing = (u.face || 0) * Math.PI / 180; s.mvA = s.facing; if (u.team) s.team = u.team; s.spd = 0; s.bob = 0; }
+  setZoom(spec.zoom || 0.8); snapCamera();
+  for (let i = 0; i < 14; i++) { layout(canvas, w, 20, 10); drawWorld(ctx, w); await sleep(150); }
+  return { scale: view.scale, dpr: view.dpr, rot: view.rot };
+};
+window.pageReady = true;
+</script></body></html>

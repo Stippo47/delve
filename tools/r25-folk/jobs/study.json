@@ -1,0 +1,364 @@
+[
+ {
+  "out": "docs/clips/r25-folk/study/refs-a.png",
+  "fn": "side",
+  "spec": {
+   "title": "Bar: heroes, bandits, rattlers",
+   "items": [
+    {
+     "url": "@paladin",
+     "label": "paladin",
+     "liked": true
+    },
+    {
+     "url": "@crossbowman",
+     "label": "crossbowman",
+     "liked": true
+    },
+    {
+     "url": "@huntress",
+     "label": "huntress",
+     "liked": true
+    },
+    {
+     "url": "@bandit",
+     "label": "bandit",
+     "liked": true
+    },
+    {
+     "url": "@banditSpear",
+     "label": "banditSpear",
+     "liked": true
+    },
+    {
+     "url": "@rattler",
+     "label": "rattler",
+     "liked": true
+    },
+    {
+     "url": "@rattlerBow",
+     "label": "rattlerBow",
+     "liked": true
+    }
+   ]
+  }
+ },
+ {
+  "out": "docs/clips/r25-folk/study/refs-b.png",
+  "fn": "side",
+  "spec": {
+   "title": "Bar: liked foes",
+   "items": [
+    {
+     "url": "@troll",
+     "label": "troll",
+     "liked": true
+    },
+    {
+     "url": "@wolf",
+     "label": "wolf",
+     "liked": true
+    },
+    {
+     "url": "@wisp",
+     "label": "wisp",
+     "liked": true
+    },
+    {
+     "url": "@ent",
+     "label": "ent",
+     "liked": true
+    },
+    {
+     "url": "@mummy",
+     "label": "mummy",
+     "liked": true
+    },
+    {
+     "url": "@ghost",
+     "label": "ghost",
+     "liked": true
+    },
+    {
+     "url": "@goblin",
+     "label": "goblin",
+     "liked": true
+    },
+    {
+     "url": "@lizardman",
+     "label": "lizardman",
+     "liked": true
+    }
+   ]
+  }
+ },
+ {
+  "out": "docs/clips/r25-folk/study/r24-undead-0.png",
+  "fn": "side",
+  "spec": {
+   "title": "Round 24 undead (game renderer)",
+   "items": [
+    {
+     "url": "@rattler",
+     "label": "rattler",
+     "liked": true
+    },
+    {
+     "url": "/art/r24/e24-undead/skeleton-knight.svg",
+     "sizeU": 88,
+     "label": "skeleton-knight"
+    },
+    {
+     "url": "/art/r24/e24-undead/skeleton-shield.svg",
+     "sizeU": 88,
+     "label": "skeleton-shield"
+    },
+    {
+     "url": "/art/r24/e24-undead/skeleton-mage.svg",
+     "sizeU": 88,
+     "label": "skeleton-mage"
+    },
+    {
+     "url": "/art/r24/e24-undead/skeleton-crossbow.svg",
+     "sizeU": 88,
+     "label": "skeleton-crossbow"
+    },
+    {
+     "url": "/art/r24/e24-undead/lich.svg",
+     "sizeU": 88,
+     "label": "lich"
+    },
+    {
+     "url": "/art/r24/e24-undead/death-knight.svg",
+     "sizeU": 88,
+     "label": "death-knight"
+    }
+   ]
+  }
+ },
+ {
+  "out": "docs/clips/r25-folk/study/r24-undead-1.png",
+  "fn": "side",
+  "spec": {
+   "title": "Round 24 undead (game renderer)",
+   "items": [
+    {
+     "url": "@rattler",
+     "label": "rattler",
+     "liked": true
+    },
+    {
+     "url": "/art/r24/e24-undead/zombie.svg",
+     "sizeU": 88,
+     "label": "zombie"
+    },
+    {
+     "url": "/art/r24/e24-undead/zombie-bloated.svg",
+     "sizeU": 88,
+     "label": "zombie-bloated"
+    },
+    {
+     "url": "/art/r24/e24-undead/zombie-crawler.svg",
+     "sizeU": 88,
+     "label": "zombie-crawler"
+    },
+    {
+     "url": "/art/r24/e24-undead/ghoul.svg",
+     "sizeU": 88,
+     "label": "ghoul"
+    },
+    {
+     "url": "/art/r24/e24-undead/mummy.svg",
+     "sizeU": 88,
+     "label": "mummy"
+    },
+    {
+     "url": "/art/r24/e24-undead/gravedigger.svg",
+     "sizeU": 88,
+     "label": "gravedigger"
+    },
+    {
+     "url": "/art/r24/e24-undead/plague-bearer.svg",
+     "sizeU": 88,
+     "label": "plague-bearer"
+    }
+   ]
+  }
+ },
+ {
+  "out": "docs/clips/r25-folk/study/r24-undead-2.png",
+  "fn": "side",
+  "spec": {
+   "title": "Round 24 undead (game renderer)",
+   "items": [
+    {
+     "url": "@rattler",
+     "label": "rattler",
+     "liked": true
+    },
+    {
+     "url": "/art/r24/e24-undead/bone-giant.svg",
+     "sizeU": 88,
+     "label": "bone-giant"
+    },
+    {
+     "url": "/art/r24/e24-undead/bone-hound.svg",
+     "sizeU": 88,
+     "label": "bone-hound"
+    },
+    {
+     "url": "/art/r24/e24-undead/bone-rat.svg",
+     "sizeU": 88,
+     "label": "bone-rat"
+    },
+    {
+     "url": "/art/r24/e24-undead/bone-golem.svg",
+     "sizeU": 88,
+     "label": "bone-golem"
+    },
+    {
+     "url": "/art/r24/e24-undead/possessed-armour.svg",
+     "sizeU": 88,
+     "label": "possessed-armour"
+    },
+    {
+     "url": "/art/r24/e24-undead/wraith.svg",
+     "sizeU": 88,
+     "label": "wraith"
+    },
+    {
+     "url": "/art/r24/e24-undead/banshee.svg",
+     "sizeU": 88,
+     "label": "banshee"
+    }
+   ]
+  }
+ },
+ {
+  "out": "docs/clips/r25-folk/study/r24-folk-0.png",
+  "fn": "side",
+  "spec": {
+   "title": "Round 24 humanoids (game renderer)",
+   "items": [
+    {
+     "url": "@banditSpear",
+     "label": "banditSpear",
+     "liked": true
+    },
+    {
+     "url": "/art/r24/e24-folk/cult-acolyte.svg",
+     "sizeU": 86.4,
+     "label": "cult-acolyte"
+    },
+    {
+     "url": "/art/r24/e24-folk/cult-hierophant.svg",
+     "sizeU": 104,
+     "label": "cult-hierophant"
+    },
+    {
+     "url": "/art/r24/e24-folk/pirate-deckhand.svg",
+     "sizeU": 86.4,
+     "label": "pirate-deckhand"
+    },
+    {
+     "url": "/art/r24/e24-folk/sea-raider.svg",
+     "sizeU": 92,
+     "label": "sea-raider"
+    },
+    {
+     "url": "/art/r24/e24-folk/deserter-knight.svg",
+     "sizeU": 92,
+     "label": "deserter-knight"
+    },
+    {
+     "url": "/art/r24/e24-folk/poacher.svg",
+     "sizeU": 86.4,
+     "label": "poacher"
+    }
+   ]
+  }
+ },
+ {
+  "out": "docs/clips/r25-folk/study/r24-folk-1.png",
+  "fn": "side",
+  "spec": {
+   "title": "Round 24 humanoids (game renderer)",
+   "items": [
+    {
+     "url": "@banditSpear",
+     "label": "banditSpear",
+     "liked": true
+    },
+    {
+     "url": "/art/r24/e24-folk/goblin-cutter.svg",
+     "sizeU": 66,
+     "label": "goblin-cutter"
+    },
+    {
+     "url": "/art/r24/e24-folk/goblin-pothelm.svg",
+     "sizeU": 66,
+     "label": "goblin-pothelm"
+    },
+    {
+     "url": "/art/r24/e24-folk/hobgoblin.svg",
+     "sizeU": 90,
+     "label": "hobgoblin"
+    },
+    {
+     "url": "/art/r24/e24-folk/orc-warrior.svg",
+     "sizeU": 100,
+     "label": "orc-warrior"
+    },
+    {
+     "url": "/art/r24/e24-folk/orc-shaman.svg",
+     "sizeU": 96,
+     "label": "orc-shaman"
+    },
+    {
+     "url": "/art/r24/e24-folk/orc-berserker.svg",
+     "sizeU": 100,
+     "label": "orc-berserker"
+    }
+   ]
+  }
+ },
+ {
+  "out": "docs/clips/r25-folk/study/r24-folk-2.png",
+  "fn": "side",
+  "spec": {
+   "title": "Round 24 humanoids (game renderer)",
+   "items": [
+    {
+     "url": "@banditSpear",
+     "label": "banditSpear",
+     "liked": true
+    },
+    {
+     "url": "/art/r24/e24-folk/kobold.svg",
+     "sizeU": 62,
+     "label": "kobold"
+    },
+    {
+     "url": "/art/r24/e24-folk/lizardfolk.svg",
+     "sizeU": 92,
+     "label": "lizardfolk"
+    },
+    {
+     "url": "/art/r24/e24-folk/gnoll.svg",
+     "sizeU": 96,
+     "label": "gnoll"
+    },
+    {
+     "url": "/art/r24/e24-folk/jackal-guard.svg",
+     "sizeU": 92,
+     "label": "jackal-guard"
+    },
+    {
+     "url": "/art/r24/e24-folk/dwarf-delver.svg",
+     "sizeU": 88,
+     "label": "dwarf-delver"
+    }
+   ]
+  }
+ }
+]
