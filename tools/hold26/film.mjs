@@ -48,7 +48,7 @@ try {
     const n1 = Math.round(secs * fps);
     // a "slow" mark over the slowed part
     const chain = panels.map((_, pi) => `[${pi}:v]scale=trunc(iw/2)*2:trunc(ih/2)*2[v${pi}]`).join(';') + ';' + (panels.length > 1 ? panels.map((_, pi) => `[v${pi}]`).join('') + `vstack=inputs=${panels.length}[st]` : '[v0]copy[st]') +
-      (slow ? `;[st]drawtext=fontfile='C\\:/Windows/Fonts/segoeuib.ttf':text='slowed to a third':fontcolor=0xE7B53E:fontsize=${14 * dpr}:x=w-tw-${10 * dpr}:y=${6 * dpr}:enable='gte(n\\,${n1})'[out]` : ';[st]copy[out]');
+      (slow ? `;[st]drawtext=fontfile='C\\:/Windows/Fonts/segoeuib.ttf':text='slowed to a third':fontcolor=0xE7B53E:fontsize=${14 * dpr}:x=${10 * dpr}:y=${4 * dpr}:enable='gte(n\\,${n1})'[out]` : ';[st]copy[out]');
     const out = path.join(OUT, name + '.mp4');
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...ins, '-filter_complex', chain, '-map', '[out]', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-movflags', '+faststart', out]);
     console.log('wrote', path.relative(ROOT, out));

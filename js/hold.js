@@ -71,6 +71,9 @@ export function holdOrder(Ls, pose, set) {
     const arm = handPart(L) || L.gearOf ? armOf(L) : null;
     if (!arm || arm === under) { (i <= b ? before : after).push(L); return; } // (the free hand stays behind the body)
     const disarmed = !!(pose && pose[arm] && pose[arm].bare);
+    // ('hands': a weapon in a part of its own that rides the hand, a casting item's arm-r-weapon, Warhelm's hammer, a nocked
+    // arrow, stays where it is today, like the weapon in the arm)
+    if (HOLD.over === 'hands' && L.id !== arm && !L.bareOf && !L.gearOf) { (i <= b ? before : after).push(L); return; }
     const strung = str && (L.id === str || L.bareOf === str || L.gearOf === str);
     if (strung && L.gearOf) return;
     if (HOLD.over === 'hands' && !disarmed && !strung && (L.hasBare || L.gearOf || L.bareOf)) {
