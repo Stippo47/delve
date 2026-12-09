@@ -96,7 +96,7 @@ def('wizard', { name: 'Pointed hat', group: 'hat', mats: ['felt', 'cloth', 'wool
 // puffy: its sides stay within 8 of the head and come down onto the shoulders.
 const HOOD_OPEN = 'M 100 74 C 116 80 134 88 138 108 C 142 128 140 150 134 176 L 66 176 C 60 150 58 128 62 108 C 66 88 84 80 100 74 Z';
 const hoodOuter = (pointed) => blob(sym([[100, pointed ? 10 : 24], ...(pointed ? [[84, 24], [64, 44]] : [[78, 28], [58, 44]]), [46, 72], [43, 100], [40, 124], [32, 142], [42, 156], [64, 154], [100, 150]]), 1); // the sides spread onto the shoulders
-def('hood', { name: 'Hood', group: 'hood', mats: ['cloth', 'wool', 'linen', 'leather'], col: 'green', grades: ['Sack hood', 'Hood', 'Trimmed hood'], col2: '#E7B53E', hair: { line: 300, keep: HOOD_OPEN },
+def('hood', { name: 'Hood', group: 'hood', mats: ['cloth', 'wool', 'linen', 'leather'], col: 'green', grades: ['Sack hood', 'Hood', 'Trimmed hood'], col2: '#E7B53E', hair: { line: 300, keep: 'M 56 93 H 144 V 180 H 56 Z' }, // (only a fringe shows in the opening)
   build(H, s, P) {
     const g = s.grade;
     H.shape(hoodOuter(g > 0), { color: P.m, cut: HOOD_OPEN, split: true, name: 'hood', shadow: 4,

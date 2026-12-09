@@ -5,11 +5,11 @@
 // (texture scribbles for quilting, mail and scales that are noise at game size, cuff bands floating on the fists, line
 // highlights on plate). So this is a smaller pool drawn like the approved heroes (docs/r25-wear.md). Seen from above the
 // head hides the chest: a garment shows as the shoulders beside the head (the Cleric's puffed robe, the Bulwark's padded
-// shoulders, the Paladin's round plates) and the sleeve ends round the fists. So every step changes those: the outline
-// of the shoulders (smooth, puffed, scalloped mail), plates on the shoulder tips, a sleeve behind each fist.
+// shoulders, the Paladin's round plates). So every step changes those: the outline of the shoulders (smooth, puffed,
+// scalloped mail), bands or plates on the shoulder tips, a trim along the edge.
 //   - matte: one soft top-left-lit fill, a darker right side, contact shadows (the head's, the hair's and the fists'
 //     fall on the garment: it takes the old tunic's place and id). Plates shade like the Paladin's, no light strips;
-//   - a sleeve end is behind the fist (the hand comes out of it, its shadow on the sleeve), never a band over the hand;
+//   - no sleeves or cuffs: the heroes draw none (hands, no arms); a sleeve behind the fist read as a box or an arm;
 //   - trims are painted along the garment's own edge, part of it.
 //
 // Spec: { kind, grade, col, col2, metal }: kind a key of KINDS; grade 0.. (each kind names its steps); col / col2 the
@@ -60,14 +60,14 @@ const LEATHER = '#B5824F', MAIL = '#9AA1AD';
 
 // ---------------------------------------------------------------- the kinds
 // make(s): the layers: shell { grow, col, edge: 'smooth' | 'puff' | 'mail', trim, grooves }, plates { size, lame, rim,
-// col, edge }, sleeve { type: 'bell' | 'vambrace', col }
+// col, odd }
 export const KINDS = {
-  robe: { name: 'Robe', grades: ['Robe', 'Trimmed robe'], col: '#7188A6', col2: '#E7B53E', make: (s) => ({ shell: { grow: 7, col: s.col, edge: 'puff', puffs: 2, trim: s.grade ? s.col2 : null }, sleeve: { type: 'bell', col: s.col, trim: s.grade ? s.col2 : null } }) },
-  padded: { name: 'Padded coat', grades: ['Padded coat'], col: '#C9B48A', make: (s) => ({ shell: { grow: 6, col: s.col, edge: 'puff', puffs: 6, grooves: true } }) },
-  leather: { name: 'Leather', grades: ['Leather jerkin', 'Leather armour'], col: LEATHER, make: (s) => ({ shell: { grow: 3, col: s.col, edge: 'smooth', hem: shade(s.col, 0.72) }, plates: s.grade ? { size: 0.8, flat: 0.78, inset: 6, col: shade(s.col, 0.86), rim: shade(s.col, 0.6), metal: false } : null }) },
+  robe: { name: 'Robe', grades: ['Robe', 'Trimmed robe'], col: '#7188A6', col2: '#E7B53E', make: (s) => ({ shell: { grow: 7, col: s.col, edge: 'puff', puffs: 2, trim: s.grade ? s.col2 : null } }) },
+  padded: { name: 'Padded coat', grades: ['Padded coat'], col: '#C9B48A', make: (s) => ({ shell: { grow: 6, col: s.col, edge: 'puff', puffs: 6 } }) },
+  leather: { name: 'Leather', grades: ['Leather jerkin'], col: LEATHER, make: (s) => ({ shell: { grow: 3, col: s.col, edge: 'smooth', hem: shade(s.col, 0.72) } }) }, // (round 25: 'leather armour' cut: its shoulder caps read as buns, bands as rings)
   mail: { name: 'Mail', grades: ['Mail shirt'], col: MAIL, make: (s) => ({ shell: { grow: 3, col: s.col, edge: 'mail' } }) },
   plate: { name: 'Plate', grades: ['Crude plate', 'Knight plate', 'Fine plate'], col: MAIL, col2: '#E8B144',
-    make: (s) => ({ shell: { grow: 3, col: s.col, edge: 'mail' }, plates: { size: [0.72, 1, 1][s.grade], odd: s.grade === 0, lame: s.grade === 2, rim: s.grade === 2 ? s.col2 : null, col: METALS[s.metal] || METALS.steel, metal: true }, sleeve: s.grade ? { type: 'vambrace', col: METALS[s.metal] || METALS.steel } : null }) },
+    make: (s) => ({ shell: { grow: 3, col: s.col, edge: 'mail' }, plates: { size: [0.72, 1, 1][s.grade], odd: s.grade === 0, lame: s.grade === 2, rim: s.grade === 2 ? s.col2 : null, col: METALS[s.metal] || METALS.steel, metal: true } }) },
 };
 
 // ---------------------------------------------------------------- drawing
@@ -83,7 +83,6 @@ function drawShell(H, B, L) {
   // mail: its hem shows as round teeth at the sleeve ends (the outer shoulders), the rest a plain grey
   if (sh.edge === 'mail') d += ' ' + edgeLobes(torsoLoop(B, sh.grow - 2, 96), 10, 5, (x) => Math.abs(x - 100) > B.hw * 0.62);
   let paint = '';
-  if (sh.grooves) for (const k of [0.8, 0.6]) paint += `<path d="${loopD(torsoLoop(B, (sh.grow + B.hw) * k - B.hw, 48))}" fill="none" stroke="${shade(sh.col, 0.6)}" stroke-width="2.6" opacity="0.35"/>`;
   if (sh.hem) paint += `<path d="${loopD(base)}" fill="none" stroke="${sh.hem}" stroke-width="7"/>`;
   if (sh.trim) paint += `<path d="${loopD(edge)}" fill="none" stroke="${sh.trim}" stroke-width="12"/>`;
   H.shape(d, { color: sh.col, shadow: 0, paint, name: 'shell' });
@@ -101,22 +100,6 @@ function drawPlates(H, B, P) { // the Paladin's round plates on the shoulder tip
   }
   return out.join(' ');
 }
-// a sleeve end behind a fist: [cx, cy, a] the fist's frame, [w, h] its size; fistId: its shape (its shadow on the sleeve)
-function sleeveShapes(H, B, S, side, fistId) {
-  const [w, h] = B.hand, [cx, cy, a] = side < 0 ? B.hl : B.hr, T = `translate(${f(cx)} ${f(cy)}) rotate(${f(a)})`;
-  const fistShadow = fistId ? `<use href="#${fistId}" transform="translate(0 3) ${T}" fill="${INK}" opacity="0.3"/>` : '';
-  let d;
-  let trim = '';
-  if (S.type === 'bell') { // a wide sleeve, the hand coming out of its open end; its trim a band round that end
-    const W = w * 1.6, y0 = -h * 0.5; d = blob([[-W * 0.32, y0 - 13], [W * 0.32, y0 - 13], [W * 0.5, y0 + 3], [W * 0.46, y0 + 9], [0, y0 + 11], [-W * 0.46, y0 + 9], [-W * 0.5, y0 + 3]], 0.8);
-    if (S.trim) trim = `<path d="${blob([[-W * 0.55, y0 - 1], [W * 0.55, y0 - 1], [W * 0.5, y0 + 12], [0, y0 + 14], [-W * 0.5, y0 + 12]], 0.8)}" fill="${S.trim}"/>`; }
-  else { const W = w + 7; d = blob([[-W * 0.42, -h * 0.5 - 13], [W * 0.42, -h * 0.5 - 13], [W * 0.5, -h * 0.5 + 6], [0, -h * 0.5 + 8], [-W * 0.5, -h * 0.5 + 6]], 0.6); }
-  // the paint is in the sprite's frame (the shape's own clip is transformed with it): the fist's shadow, a trim
-  H.shape(d, { color: S.col, T, shadow: 3, on: 'figure', paint: trim, catch: false });
-  // the fist's shadow falls on the sleeve: clipped to it, in the sprite's frame
-  if (fistShadow) { const c = H.id('c'); H.defs.push(`<clipPath id="${c}"><path d="${d}" transform="${T}"/></clipPath>`); H.raw(`<g clip-path="url(#${c})">${fistShadow}</g>`); }
-}
-
 export function normalBody(spec = {}) {
   const K = KINDS[spec.kind] ? spec.kind : 'robe', k = KINDS[K];
   const grade = Math.max(0, Math.min(k.grades.length - 1, Math.round(+(spec.grade ?? (k.grades.length > 1 ? 1 : 0)) || 0)));
@@ -126,29 +109,24 @@ export const bodyName = (spec) => { const s = normalBody(spec); return KINDS[s.k
 export const bodyKey = (spec) => { const s = normalBody(spec); return [s.kind, s.grade, s.metal, s.col.slice(1), s.col2.slice(1)].join('.'); };
 export function parseBodyKey(key) { const [kind, grade, metal, col, col2] = String(key).split('.'); return normalBody({ kind, grade: +grade, metal, col: col && '#' + col, col2: col2 && '#' + col2 }); }
 
-// the garment's pieces for a build: { body (svg), union (its outline, for later shadows), defs, sleeves {l, r} }
+// the garment's pieces for a build: { body (svg), union (its outline, for later shadows), defs }
 export function bodyParts(bodySpec, build = 'average', o = {}) {
   const s = normalBody(bodySpec), L = KINDS[s.kind].make(s), B = BODY[build] || BODY.average;
   const H = new HS('bd', o.under || []);
   const shell = drawShell(H, B, L);
   const plates = L.plates ? drawPlates(H, B, L.plates) : '';
   const body = H.out.over.splice(0).join('\n');
-  const sleeves = { l: '', r: '' };
-  if (L.sleeve) for (const [side, key] of [[-1, 'l'], [1, 'r']]) { H.under = o.figure || []; sleeveShapes(H, B, L.sleeve, side, (o.fists || {})[key]); sleeves[key] = H.out.over.splice(0).join('\n'); }
-  return { s, body, union: [shell, plates].filter(Boolean).join(' '), defs: H.defs.join('\n'), sleeves };
+  return { s, body, union: [shell, plates].filter(Boolean).join(' '), defs: H.defs.join('\n') };
 }
 
 export function wearBody(svg, bodySpec = {}, build = 'average') {
   const lines = svg.split('\n');
   const bi = lines.findIndex((l) => l.startsWith('<g id="body"'));
   const tun = lines[bi + 1], m = tun.match(/<use href="#(s\d+)"/);
-  const fist = (id) => { const at = lines.findIndex((l) => l.startsWith(`<g id="${id}"`)); return at >= 0 ? ((lines[at + 1] || '').match(/<use href="#(s\d+)" transform/) || [])[1] : null; };
-  const g = bodyParts(bodySpec, build, { figure: m ? [m[1]] : [], fists: { l: fist('arm-l'), r: fist('arm-r') } });
+  const g = bodyParts(bodySpec, build, { figure: m ? [m[1]] : [] });
   // the tunic's line (on the fat build two more follow: the rope's knot) gives way to the garment
   const drop = build === 'fat' && /clip-path/.test(lines[bi + 2] || '') ? 3 : 1;
   lines.splice(bi + 1, drop, `<!-- BODY (round 25, lane r25-wear; js/gear-body.js): ${bodyName(g.s)} -->\n${g.body}`);
-  // sleeves: behind each fist, first in its arm group
-  for (const [id, c] of [['arm-l', g.sleeves.l], ['arm-r', g.sleeves.r]]) { if (!c) continue; const ai = lines.findIndex((l) => l.startsWith(`<g id="${id}"`)); lines.splice(ai + 1, 0, c); }
   let out = lines.join('\n');
   // later shadows (the head's, the hair's, the fists') fall on the garment: its outline takes the old tunic's id
   if (m) out = out.replace(new RegExp(`<path id="${m[1]}" d="[^"]*"`), `<path id="${m[1]}" d="${g.union}"`);
@@ -157,6 +135,6 @@ export function wearBody(svg, bodySpec = {}, build = 'average') {
 export function dressedSvg(folkSpec = {}, bodySpec = {}) { const fs = normal({ ...folkSpec, jewels: (folkSpec.jewels || []).filter((j) => j !== 'armbands' && j !== 'bangles') }); return wearBody(folkSvg(fs), bodySpec, fs.body); }
 export function bodyAloneSvg(bodySpec = {}, build = 'average') {
   const g = bodyParts(bodySpec, build);
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">\n<!-- BODY GEAR alone (round 25, lane r25-wear): ${bodyName(g.s)} -->\n<defs>\n${g.defs}\n</defs>\n<g id="sprite">\n<g id="body">\n${g.body}\n</g>\n<g id="arm-l">${g.sleeves.l}</g>\n<g id="arm-r">${g.sleeves.r}</g>\n</g>\n</svg>\n`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">\n<!-- BODY GEAR alone (round 25, lane r25-wear): ${bodyName(g.s)} -->\n<defs>\n${g.defs}\n</defs>\n<g id="sprite">\n<g id="body">\n${g.body}\n</g>\n</g>\n</svg>\n`;
 }
 export function allBodies() { const out = []; for (const k of Object.keys(KINDS)) for (let g = 0; g < KINDS[k].grades.length; g++) out.push({ kind: k, grade: g }); return out; }
