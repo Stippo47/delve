@@ -1,0 +1,1587 @@
+{
+ "title": "Round 25: heavy weapons, redone",
+ "topic": "art",
+ "stack": "r25-art",
+ "order": 25,
+ "cards": [
+  {
+   "id": "report",
+   "kind": "report",
+   "rarity": "rare",
+   "title": "Heavy weapons, redone",
+   "text": "Axes, blunt weapons and polearms done again from the approved heroes, drawn by the game itself.",
+   "why": "Round 24's versions had the faults you named on other pools: odd outlines, shiny streaks, baked effects, small heads held in odd spots. Pin anything that still looks off.",
+   "details": "Every picture is drawn and outlined by the game's own renderer, at full size and at game size.\n\nShading is the heroes' only: a soft fill lit from the top left and a darker right side. No streaks on wood, stone or iron. Steel blades keep the soft ground edge the Werewolf's hatchet has.\n\nEvery hold copies a hero: the Bearskin's club, the Tower's mace, the Berserker's flail, the Warhelm's hammer, the Werewolf's hatchet, the Chef's pan, the Bulwark's and Harpooner's spears, the Huntress's javelin, the Haymaker's fork, and the Granny's two-handed hold for scythes, halberds, great axes and mauls. Each family has the hero's own piece as one of its steps.\n\nNo glows, flames or sparkles are drawn on any weapon. Each one says where an effect would attach (along its edge or head) so animated effects can go on top.\n\nEvery grade step changes the outline seen from above. A material changes how it is made: knapped stone is chipped and lashed on, cast metal is thicker and rounder, forged metal sits on a socket, a metal club gets a cap.\n\nCut: round 24's cleavers, hand axes, cudgels, bone clubs, rolling pins, meat mallets, the war staff and great club, pikes, lances, and the many in-between polearms (ranseur, partisan, bardiche and others). Fewer families, each done properly.",
+   "parts": [
+    {
+     "id": "before",
+     "title": "Round 24 (before)",
+     "text": "Round 24's axes, blunt weapons and polearms on the plain person, drawn by the game.",
+     "images": [
+      "../../../docs/clips/r25-heavy/study/r24-axes.png",
+      "../../../docs/clips/r25-heavy/study/r24-blunt.png",
+      "../../../docs/clips/r25-heavy/study/r24-pole.png"
+     ]
+    },
+    {
+     "id": "heroes",
+     "title": "Beside the heroes",
+     "text": "Each family beside the approved hero who holds that kind of thing.",
+     "images": [
+      "../../../docs/clips/r25-heavy/cmp-blunt.png",
+      "../../../docs/clips/r25-heavy/cmp-axes.png",
+      "../../../docs/clips/r25-heavy/cmp-pole.png"
+     ]
+    },
+    {
+     "id": "effects",
+     "title": "Where effects go",
+     "text": "No glow or flame is drawn on. Each weapon marks its edge or head (pink) for animated effects.",
+     "images": [
+      "../../../docs/clips/r25-heavy/anchors.png"
+     ]
+    },
+    {
+     "id": "arena",
+     "title": "In a fight",
+     "text": "Plain people holding a few of them in a room, at game size.",
+     "images": [
+      "../../../docs/clips/r25-heavy/arena-1.png"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stick",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Sticks",
+   "text": "Your first base weapon. Five steps, each a new outline from above.",
+   "why": "5 pictures. Each: the weapon alone, then held, then held at game size. Tick the ones that work and comment on any that don't.",
+   "pick": [
+    "stick-1",
+    "stick-4"
+   ],
+   "items": [
+    {
+     "id": "stick-0",
+     "label": "1 Crooked branch",
+     "image": "../../../docs/clips/r25-heavy/stick-0.png",
+     "text": "a bent branch, two cut twigs, bark on"
+    },
+    {
+     "id": "stick-1",
+     "label": "2 Stick",
+     "image": "../../../docs/clips/r25-heavy/stick-1.png",
+     "text": "straight and trimmed, one knot"
+    },
+    {
+     "id": "stick-2",
+     "label": "3 Knobstick",
+     "image": "../../../docs/clips/r25-heavy/stick-2.png",
+     "text": "a round knob at the end"
+    },
+    {
+     "id": "stick-3",
+     "label": "4 Shillelagh",
+     "image": "../../../docs/clips/r25-heavy/stick-3.png",
+     "text": "thicker, knobbly, a heavy root knob"
+    },
+    {
+     "id": "stick-4",
+     "label": "5 Knobkerrie",
+     "image": "../../../docs/clips/r25-heavy/stick-4.png",
+     "text": "a big round ball and a pommel knob"
+    }
+   ]
+  },
+  {
+   "id": "stick-mats",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Stick: materials",
+   "text": "What the stick is made of. Each changes how it is made, not only its colour.",
+   "why": "8 pictures. Each: the weapon alone, then held, then held at game size. Tick the ones that work and comment on any that don't.",
+   "pick": [
+    "stickm-wood",
+    "stickm-iron"
+   ],
+   "items": [
+    {
+     "id": "stickm-green",
+     "label": "Green wood",
+     "image": "../../../docs/clips/r25-heavy/stickm-green.png",
+     "text": "fresh-cut, bark still on"
+    },
+    {
+     "id": "stickm-wood",
+     "label": "Ash",
+     "image": "../../../docs/clips/r25-heavy/stickm-wood.png",
+     "text": "pale and smooth"
+    },
+    {
+     "id": "stickm-oak",
+     "label": "Dark oak",
+     "image": "../../../docs/clips/r25-heavy/stickm-oak.png",
+     "text": "dark and hard"
+    },
+    {
+     "id": "stickm-bone",
+     "label": "Bone",
+     "image": "../../../docs/clips/r25-heavy/stickm-bone.png",
+     "text": "a long bone, knuckled ends"
+    },
+    {
+     "id": "stickm-copper",
+     "label": "Copper-shod",
+     "image": "../../../docs/clips/r25-heavy/stickm-copper.png",
+     "text": "a copper cap and ring"
+    },
+    {
+     "id": "stickm-iron",
+     "label": "Iron-shod",
+     "image": "../../../docs/clips/r25-heavy/stickm-iron.png",
+     "text": "an iron cap and ring"
+    },
+    {
+     "id": "stickk-copper",
+     "label": "Copper knob",
+     "image": "../../../docs/clips/r25-heavy/stickk-copper.png",
+     "text": "a cast copper knob"
+    },
+    {
+     "id": "stickk-iron",
+     "label": "Iron knob",
+     "image": "../../../docs/clips/r25-heavy/stickk-iron.png",
+     "text": "a cast iron knob"
+    }
+   ]
+  },
+  {
+   "id": "club",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Clubs",
+   "text": "Your second base weapon. Step 3 is the Bearskin's own club.",
+   "why": "5 pictures. Each: the weapon alone, then held, then held at game size. Tick the ones that work and comment on any that don't.",
+   "pick": [
+    "club-1",
+    "club-2",
+    "club-3"
+   ],
+   "items": [
+    {
+     "id": "club-0",
+     "label": "1 Tree branch",
+     "image": "../../../docs/clips/r25-heavy/club-0.png",
+     "text": "a lumpy branch, two cut stubs, bark on"
+    },
+    {
+     "id": "club-1",
+     "label": "2 Carved club",
+     "image": "../../../docs/clips/r25-heavy/club-1.png",
+     "text": "smooth, swelling to a round end"
+    },
+    {
+     "id": "club-2",
+     "label": "3 Root club",
+     "image": "../../../docs/clips/r25-heavy/club-2.png",
+     "text": "the Bearskin's gnarled root club"
+    },
+    {
+     "id": "club-3",
+     "label": "4 War club",
+     "image": "../../../docs/clips/r25-heavy/club-3.png",
+     "text": "a big bulb, a carved collar, a pommel"
+    },
+    {
+     "id": "club-4",
+     "label": "5 Ringed war club",
+     "image": "../../../docs/clips/r25-heavy/club-4.png",
+     "text": "three carved rings, a crown knob"
+    }
+   ]
+  },
+  {
+   "id": "club-mats",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Club: materials",
+   "text": "The carved club in each material: wood kinds, bone, a lashed stone, a metal cap.",
+   "why": "7 pictures. Each: the weapon alone, then held, then held at game size. Tick the ones that work and comment on any that don't.",
+   "pick": [
+    "clubm-wood",
+    "clubm-stone",
+    "clubm-iron"
+   ],
+   "items": [
+    {
+     "id": "clubm-green",
+     "label": "Green wood",
+     "image": "../../../docs/clips/r25-heavy/clubm-green.png",
+     "text": "bark on, fresh-cut"
+    },
+    {
+     "id": "clubm-wood",
+     "label": "Ash",
+     "image": "../../../docs/clips/r25-heavy/clubm-wood.png",
+     "text": "pale and smooth"
+    },
+    {
+     "id": "clubm-oak",
+     "label": "Dark oak",
+     "image": "../../../docs/clips/r25-heavy/clubm-oak.png",
+     "text": "dark and hard"
+    },
+    {
+     "id": "clubm-bone",
+     "label": "Thighbone",
+     "image": "../../../docs/clips/r25-heavy/clubm-bone.png",
+     "text": "a great bone, knuckled end"
+    },
+    {
+     "id": "clubm-stone",
+     "label": "Stone-headed",
+     "image": "../../../docs/clips/r25-heavy/clubm-stone.png",
+     "text": "a knapped stone set in the split end, lashed"
+    },
+    {
+     "id": "clubm-copper",
+     "label": "Copper-capped",
+     "image": "../../../docs/clips/r25-heavy/clubm-copper.png",
+     "text": "a cast cap with a thick rim"
+    },
+    {
+     "id": "clubm-iron",
+     "label": "Iron-capped",
+     "image": "../../../docs/clips/r25-heavy/clubm-iron.png",
+     "text": "a forged cap, riveted"
+    }
+   ]
+  },
+  {
+   "id": "mace",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Maces",
+   "text": "Step 4 is the Tower's flanged mace, at its size.",
+   "why": "5 pictures. Each: the weapon alone, then held, then held at game size. Tick the ones that work and comment on any that don't.",
+   "pick": [
+    "mace-1",
+    "mace-3"
+   ],
+   "items": [
+    {
+     "id": "mace-0",
+     "label": "1 Lump mace",
+     "image": "../../../docs/clips/r25-heavy/mace-0.png",
+     "text": "a lumpy cast lump on a stick"
+    },
+    {
+     "id": "mace-1",
+     "label": "2 Ball mace",
+     "image": "../../../docs/clips/r25-heavy/mace-1.png",
+     "text": "a smooth ball and a collar"
+    },
+    {
+     "id": "mace-2",
+     "label": "3 Knobbed mace",
+     "image": "../../../docs/clips/r25-heavy/mace-2.png",
+     "text": "six round knobs, a top knob"
+    },
+    {
+     "id": "mace-3",
+     "label": "4 Flanged mace",
+     "image": "../../../docs/clips/r25-heavy/mace-3.png",
+     "text": "the Tower's: flanges, gold collar"
+    },
+    {
+     "id": "mace-4",
+     "label": "5 Winged mace",
+     "image": "../../../docs/clips/r25-heavy/mace-4.png",
+     "text": "six swept flanges, a crown spike, straps"
+    }
+   ]
+  },
+  {
+   "id": "mace-mats",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Mace: materials",
+   "text": "The ball mace in each material. Stone is knapped and lashed; bronze and gold are cast.",
+   "why": "6 pictures. Each: the weapon alone, then held, then held at game size. Tick the ones that work and comment on any that don't.",
+   "pick": [
+    "macem-steel",
+    "macem-stone"
+   ],
+   "items": [
+    {
+     "id": "macem-stone",
+     "label": "Stone",
+     "image": "../../../docs/clips/r25-heavy/macem-stone.png",
+     "text": "a knapped lump, lashed on"
+    },
+    {
+     "id": "macem-bronze",
+     "label": "Bronze",
+     "image": "../../../docs/clips/r25-heavy/macem-bronze.png",
+     "text": "cast"
+    },
+    {
+     "id": "macem-iron",
+     "label": "Iron",
+     "image": "../../../docs/clips/r25-heavy/macem-iron.png",
+     "text": "dull grey"
+    },
+    {
+     "id": "macem-steel",
+     "label": "Steel",
+     "image": "../../../docs/clips/r25-heavy/macem-steel.png",
+     "text": "the heroes' steel"
+    },
+    {
+     "id": "macem-black",
+     "label": "Black iron",
+     "image": "../../../docs/clips/r25-heavy/macem-black.png",
+     "text": "dark"
+    },
+    {
+     "id": "macem-gold",
+     "label": "Gold",
+     "image": "../../../docs/clips/r25-heavy/macem-gold.png",
+     "text": "cast"
+    }
+   ]
+  },
+  {
+   "id": "star",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Morning stars",
+   "text": "Spiked heads on a haft, the Berserker's spikes.",
+   "why": "5 pictures. Each: the weapon alone, then held, then held at game size. Tick the ones that work and comment on any that don't.",
+   "pick": [
+    "star-2",
+    "star-3"
+   ],
+   "items": [
+    {
+     "id": "star-0",
+     "label": "1 Nail bat",
+     "image": "../../../docs/clips/r25-heavy/star-0.png",
+     "text": "a club with nails driven through"
+    },
+    {
+     "id": "star-1",
+     "label": "2 Spiked ball",
+     "image": "../../../docs/clips/r25-heavy/star-1.png",
+     "text": "six spikes round a ball"
+    },
+    {
+     "id": "star-2",
+     "label": "3 Morning star",
+     "image": "../../../docs/clips/r25-heavy/star-2.png",
+     "text": "a collar under the ball"
+    },
+    {
+     "id": "star-3",
+     "label": "4 Crowned star",
+     "image": "../../../docs/clips/r25-heavy/star-3.png",
+     "text": "the Berserker's four-sided top spike"
+    },
+    {
+     "id": "star-4",
+     "label": "5 Great star",
+     "image": "../../../docs/clips/r25-heavy/star-4.png",
+     "text": "eight long spikes, straps, a butt spike"
+    }
+   ]
+  },
+  {
+   "id": "flail",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Flails",
+   "text": "A head on a chain. Step 4 is the Berserker's own.",
+   "why": "5 pictures. Each: the weapon alone, then held, then held at game size. Tick the ones that work and comment on any that don't.",
+   "pick": [
+    "flail-3"
+   ],
+   "items": [
+    {
+     "id": "flail-0",
+     "label": "1 Grain flail",
+     "image": "../../../docs/clips/r25-heavy/flail-0.png",
+     "text": "a swingle tied on by a thong"
+    },
+    {
+     "id": "flail-1",
+     "label": "2 Ball flail",
+     "image": "../../../docs/clips/r25-heavy/flail-1.png",
+     "text": "a smooth iron ball"
+    },
+    {
+     "id": "flail-2",
+     "label": "3 Spiked flail",
+     "image": "../../../docs/clips/r25-heavy/flail-2.png",
+     "text": "six spikes"
+    },
+    {
+     "id": "flail-3",
+     "label": "4 War flail",
+     "image": "../../../docs/clips/r25-heavy/flail-3.png",
+     "text": "the Berserker's: spikes and a top spike"
+    },
+    {
+     "id": "flail-4",
+     "label": "5 Twin flail",
+     "image": "../../../docs/clips/r25-heavy/flail-4.png",
+     "text": "two spiked balls"
+    }
+   ]
+  },
+  {
+   "id": "hammer",
+   "kind": "board",
+   "rarity": "common",
+   "title": "War hammers",
+   "text": "Step 3 is the Warhelm's hammer, put in the right hand.",
+   "why": "5 pictures. Each: the weapon alone, then held, then held at game size. Tick the ones that work and comment on any that don't.",
+   "pick": [
+    "hammer-2",
+    "hammer-4"
+   ],
+   "items": [
+    {
+     "id": "hammer-0",
+     "label": "1 Mallet",
+     "image": "../../../docs/clips/r25-heavy/hammer-0.png",
+     "text": "a wooden barrel head"
+    },
+    {
+     "id": "hammer-1",
+     "label": "2 Smith's hammer",
+     "image": "../../../docs/clips/r25-heavy/hammer-1.png",
+     "text": "a square face, a wedge peen"
+    },
+    {
+     "id": "hammer-2",
+     "label": "3 War hammer",
+     "image": "../../../docs/clips/r25-heavy/hammer-2.png",
+     "text": "the Warhelm's: block and beak"
+    },
+    {
+     "id": "hammer-3",
+     "label": "4 Bearded hammer",
+     "image": "../../../docs/clips/r25-heavy/hammer-3.png",
+     "text": "a flared face, a hooked beak, a top spike"
+    },
+    {
+     "id": "hammer-4",
+     "label": "5 Lucerne hammer",
+     "image": "../../../docs/clips/r25-heavy/hammer-4.png",
+     "text": "three prongs, a long beak"
+    }
+   ]
+  },
+  {
+   "id": "maul",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Mauls (two hands)",
+   "text": "Held in both fists the Granny's way, the head out in front.",
+   "why": "5 pictures. Each: the weapon alone, then held, then held at game size. Tick the ones that work and comment on any that don't.",
+   "pick": [
+    "maul-2"
+   ],
+   "items": [
+    {
+     "id": "maul-0",
+     "label": "1 Beetle",
+     "image": "../../../docs/clips/r25-heavy/maul-0.png",
+     "text": "a wooden beetle, iron bands"
+    },
+    {
+     "id": "maul-1",
+     "label": "2 Sledgehammer",
+     "image": "../../../docs/clips/r25-heavy/maul-1.png",
+     "text": "a plain iron block"
+    },
+    {
+     "id": "maul-2",
+     "label": "3 Maul",
+     "image": "../../../docs/clips/r25-heavy/maul-2.png",
+     "text": "a barrel head, two bands"
+    },
+    {
+     "id": "maul-3",
+     "label": "4 Great hammer",
+     "image": "../../../docs/clips/r25-heavy/maul-3.png",
+     "text": "flared faces, a top spike, gold collar"
+    },
+    {
+     "id": "maul-4",
+     "label": "5 War maul",
+     "image": "../../../docs/clips/r25-heavy/maul-4.png",
+     "text": "bigger, iron straps down the haft"
+    }
+   ]
+  },
+  {
+   "id": "pan",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Frying pans",
+   "text": "Step 2 is the Chef's pan.",
+   "why": "3 pictures. Each: the weapon alone, then held, then held at game size. Tick the ones that work and comment on any that don't.",
+   "pick": [
+    "pan-1"
+   ],
+   "items": [
+    {
+     "id": "pan-0",
+     "label": "1 Skillet",
+     "image": "../../../docs/clips/r25-heavy/pan-0.png",
+     "text": "small, a wooden handle"
+    },
+    {
+     "id": "pan-1",
+     "label": "2 Frying pan",
+     "image": "../../../docs/clips/r25-heavy/pan-1.png",
+     "text": "the Chef's"
+    },
+    {
+     "id": "pan-2",
+     "label": "3 Cast pan",
+     "image": "../../../docs/clips/r25-heavy/pan-2.png",
+     "text": "thick rim, spouts, a helper loop"
+    }
+   ]
+  },
+  {
+   "id": "blunt-wear",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Blunt: wear",
+   "text": "The carved club and the flanged mace, worn and damaged. Each changes the outline.",
+   "why": "8 pictures. Each: the weapon alone, then held, then held at game size. Tick the ones that work and comment on any that don't.",
+   "pick": [
+    "bwear-chipped",
+    "bwear-cracked"
+   ],
+   "items": [
+    {
+     "id": "bwear-sound",
+     "label": "As new",
+     "image": "../../../docs/clips/r25-heavy/bwear-sound.png",
+     "text": "whole"
+    },
+    {
+     "id": "bwear-chipped",
+     "label": "Chipped",
+     "image": "../../../docs/clips/r25-heavy/bwear-chipped.png",
+     "text": "bites out of the head"
+    },
+    {
+     "id": "bwear-cracked",
+     "label": "Cracked",
+     "image": "../../../docs/clips/r25-heavy/bwear-cracked.png",
+     "text": "a split down the head, a notch at the end"
+    },
+    {
+     "id": "bwear-broken",
+     "label": "Broken",
+     "image": "../../../docs/clips/r25-heavy/bwear-broken.png",
+     "text": "the end snapped off"
+    },
+    {
+     "id": "bwear-rusted",
+     "label": "Rotten",
+     "image": "../../../docs/clips/r25-heavy/bwear-rusted.png",
+     "text": "damp patches and moss"
+    },
+    {
+     "id": "bwearm-chipped",
+     "label": "Chipped mace",
+     "image": "../../../docs/clips/r25-heavy/bwearm-chipped.png",
+     "text": "bites out of the flanges"
+    },
+    {
+     "id": "bwearm-broken",
+     "label": "Broken mace",
+     "image": "../../../docs/clips/r25-heavy/bwearm-broken.png",
+     "text": "a flange knocked off"
+    },
+    {
+     "id": "bwearm-rusted",
+     "label": "Rusty mace",
+     "image": "../../../docs/clips/r25-heavy/bwearm-rusted.png",
+     "text": "rust eating in"
+    }
+   ]
+  },
+  {
+   "id": "blunt-trim",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Blunt: trim",
+   "text": "Things added to a club. Any mix works.",
+   "why": "5 pictures. Each: the weapon alone, then held, then held at game size. Tick the ones that work and comment on any that don't.",
+   "pick": [
+    "btrim-studs",
+    "btrim-wrap"
+   ],
+   "items": [
+    {
+     "id": "btrim-wrap",
+     "label": "Leather grip",
+     "image": "../../../docs/clips/r25-heavy/btrim-wrap.png",
+     "text": "a wrapped grip"
+    },
+    {
+     "id": "btrim-bands",
+     "label": "Iron bands",
+     "image": "../../../docs/clips/r25-heavy/btrim-bands.png",
+     "text": "two bands round the head"
+    },
+    {
+     "id": "btrim-studs",
+     "label": "Studs",
+     "image": "../../../docs/clips/r25-heavy/btrim-studs.png",
+     "text": "five domed iron studs (the Bearskin's round 5)"
+    },
+    {
+     "id": "btrim-spikes",
+     "label": "Spikes",
+     "image": "../../../docs/clips/r25-heavy/btrim-spikes.png",
+     "text": "iron spikes out of the sides and tip"
+    },
+    {
+     "id": "btrim-paint",
+     "label": "Painted bands",
+     "image": "../../../docs/clips/r25-heavy/btrim-paint.png",
+     "text": "two painted rings"
+    }
+   ]
+  },
+  {
+   "id": "hatchet",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Hatchets",
+   "text": "Step 2 is the Werewolf's hatchet, held as he holds it.",
+   "why": "5 pictures. Each: the weapon alone, then held, then held at game size. Tick the ones that work and comment on any that don't.",
+   "pick": [
+    "hatchet-1",
+    "hatchet-3"
+   ],
+   "items": [
+    {
+     "id": "hatchet-0",
+     "label": "1 Crude hatchet",
+     "image": "../../../docs/clips/r25-heavy/hatchet-0.png",
+     "text": "a small lumpy wedge, tied on"
+    },
+    {
+     "id": "hatchet-1",
+     "label": "2 Hatchet",
+     "image": "../../../docs/clips/r25-heavy/hatchet-1.png",
+     "text": "the Werewolf's"
+    },
+    {
+     "id": "hatchet-2",
+     "label": "3 Good hatchet",
+     "image": "../../../docs/clips/r25-heavy/hatchet-2.png",
+     "text": "the horns reach further out"
+    },
+    {
+     "id": "hatchet-3",
+     "label": "4 Fine hatchet",
+     "image": "../../../docs/clips/r25-heavy/hatchet-3.png",
+     "text": "sweeping horns, a back spike"
+    },
+    {
+     "id": "hatchet-4",
+     "label": "5 Masterwork hatchet",
+     "image": "../../../docs/clips/r25-heavy/hatchet-4.png",
+     "text": "long curled horns, a top spike"
+    }
+   ]
+  },
+  {
+   "id": "bearded",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Bearded axes",
+   "text": "A long beard down toward the hand (the Axe Bandit's).",
+   "why": "5 pictures. Each: the weapon alone, then held, then held at game size. Tick the ones that work and comment on any that don't.",
+   "pick": [
+    "bearded-1",
+    "bearded-3"
+   ],
+   "items": [
+    {
+     "id": "bearded-0",
+     "label": "1 Crude bearded axe",
+     "image": "../../../docs/clips/r25-heavy/bearded-0.png",
+     "text": "lumpy, tied on"
+    },
+    {
+     "id": "bearded-1",
+     "label": "2 Bearded axe",
+     "image": "../../../docs/clips/r25-heavy/bearded-1.png",
+     "text": "the Axe Bandit's"
+    },
+    {
+     "id": "bearded-2",
+     "label": "3 Long-bearded axe",
+     "image": "../../../docs/clips/r25-heavy/bearded-2.png",
+     "text": "a longer beard"
+    },
+    {
+     "id": "bearded-3",
+     "label": "4 Hooked bearded axe",
+     "image": "../../../docs/clips/r25-heavy/bearded-3.png",
+     "text": "the beard hooks back, a back spike"
+    },
+    {
+     "id": "bearded-4",
+     "label": "5 Masterwork bearded axe",
+     "image": "../../../docs/clips/r25-heavy/bearded-4.png",
+     "text": "a top spike too"
+    }
+   ]
+  },
+  {
+   "id": "battle",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Battle axes",
+   "text": "A broad crescent (the Brute's).",
+   "why": "5 pictures. Each: the weapon alone, then held, then held at game size. Tick the ones that work and comment on any that don't.",
+   "pick": [
+    "battle-1",
+    "battle-4"
+   ],
+   "items": [
+    {
+     "id": "battle-0",
+     "label": "1 Crude battle axe",
+     "image": "../../../docs/clips/r25-heavy/battle-0.png",
+     "text": "a lumpy crescent, tied on"
+    },
+    {
+     "id": "battle-1",
+     "label": "2 Battle axe",
+     "image": "../../../docs/clips/r25-heavy/battle-1.png",
+     "text": "the Brute's crescent"
+    },
+    {
+     "id": "battle-2",
+     "label": "3 Spiked battle axe",
+     "image": "../../../docs/clips/r25-heavy/battle-2.png",
+     "text": "a back spike"
+    },
+    {
+     "id": "battle-3",
+     "label": "4 Horned battle axe",
+     "image": "../../../docs/clips/r25-heavy/battle-3.png",
+     "text": "the horns curl in"
+    },
+    {
+     "id": "battle-4",
+     "label": "5 Masterwork battle axe",
+     "image": "../../../docs/clips/r25-heavy/battle-4.png",
+     "text": "wider, a top spike"
+    }
+   ]
+  },
+  {
+   "id": "double",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Double axes",
+   "text": "Two matched blades.",
+   "why": "5 pictures. Each: the weapon alone, then held, then held at game size. Tick the ones that work and comment on any that don't.",
+   "pick": [
+    "double-2"
+   ],
+   "items": [
+    {
+     "id": "double-0",
+     "label": "1 Crude double axe",
+     "image": "../../../docs/clips/r25-heavy/double-0.png",
+     "text": "two lumpy wedges, tied on"
+    },
+    {
+     "id": "double-1",
+     "label": "2 Double axe",
+     "image": "../../../docs/clips/r25-heavy/double-1.png",
+     "text": "two blades"
+    },
+    {
+     "id": "double-2",
+     "label": "3 Butterfly axe",
+     "image": "../../../docs/clips/r25-heavy/double-2.png",
+     "text": "wider flare"
+    },
+    {
+     "id": "double-3",
+     "label": "4 Crowned double axe",
+     "image": "../../../docs/clips/r25-heavy/double-3.png",
+     "text": "a top spike"
+    },
+    {
+     "id": "double-4",
+     "label": "5 Masterwork double axe",
+     "image": "../../../docs/clips/r25-heavy/double-4.png",
+     "text": "curled horns"
+    }
+   ]
+  },
+  {
+   "id": "pick",
+   "kind": "board",
+   "rarity": "common",
+   "title": "War picks",
+   "text": "A beak on one side, a hammer or spike behind.",
+   "why": "5 pictures. Each: the weapon alone, then held, then held at game size. Tick the ones that work and comment on any that don't.",
+   "pick": [
+    "pick-2"
+   ],
+   "items": [
+    {
+     "id": "pick-0",
+     "label": "1 Stone pick",
+     "image": "../../../docs/clips/r25-heavy/pick-0.png",
+     "text": "a knapped point, lashed"
+    },
+    {
+     "id": "pick-1",
+     "label": "2 War pick",
+     "image": "../../../docs/clips/r25-heavy/pick-1.png",
+     "text": "a straight beak, a small hammer"
+    },
+    {
+     "id": "pick-2",
+     "label": "3 Crow's beak",
+     "image": "../../../docs/clips/r25-heavy/pick-2.png",
+     "text": "a hooked beak"
+    },
+    {
+     "id": "pick-3",
+     "label": "4 Spiked pick",
+     "image": "../../../docs/clips/r25-heavy/pick-3.png",
+     "text": "a spike behind"
+    },
+    {
+     "id": "pick-4",
+     "label": "5 Masterwork pick",
+     "image": "../../../docs/clips/r25-heavy/pick-4.png",
+     "text": "a toothed hammer, a top spike"
+    }
+   ]
+  },
+  {
+   "id": "great",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Great axes (two hands)",
+   "text": "Held in both fists the Granny's way, the blade turned out in front.",
+   "why": "5 pictures. Each: the weapon alone, then held, then held at game size. Tick the ones that work and comment on any that don't.",
+   "pick": [
+    "great-1",
+    "great-3"
+   ],
+   "items": [
+    {
+     "id": "great-0",
+     "label": "1 Crude great axe",
+     "image": "../../../docs/clips/r25-heavy/great-0.png",
+     "text": "a big lumpy wedge, tied on"
+    },
+    {
+     "id": "great-1",
+     "label": "2 Great axe",
+     "image": "../../../docs/clips/r25-heavy/great-1.png",
+     "text": "a big crescent"
+    },
+    {
+     "id": "great-2",
+     "label": "3 Bearded great axe",
+     "image": "../../../docs/clips/r25-heavy/great-2.png",
+     "text": "a long beard (a Dane axe)"
+    },
+    {
+     "id": "great-3",
+     "label": "4 Double great axe",
+     "image": "../../../docs/clips/r25-heavy/great-3.png",
+     "text": "two blades, a top spike"
+    },
+    {
+     "id": "great-4",
+     "label": "5 Masterwork great axe",
+     "image": "../../../docs/clips/r25-heavy/great-4.png",
+     "text": "curled horns"
+    }
+   ]
+  },
+  {
+   "id": "axe-mats",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Axe: materials",
+   "text": "The good hatchet in each. Knapped stone is chipped and lashed; cast metal is thicker.",
+   "why": "10 pictures. Each: the weapon alone, then held, then held at game size. Tick the ones that work and comment on any that don't.",
+   "pick": [
+    "axem-flint",
+    "axem-bronze",
+    "axem-steel"
+   ],
+   "items": [
+    {
+     "id": "axem-stone",
+     "label": "Stone",
+     "image": "../../../docs/clips/r25-heavy/axem-stone.png",
+     "text": "knapped, lashed into the haft"
+    },
+    {
+     "id": "axem-flint",
+     "label": "Flint",
+     "image": "../../../docs/clips/r25-heavy/axem-flint.png",
+     "text": "knapped, lashed"
+    },
+    {
+     "id": "axem-obsidian",
+     "label": "Obsidian",
+     "image": "../../../docs/clips/r25-heavy/axem-obsidian.png",
+     "text": "black glass, knapped"
+    },
+    {
+     "id": "axem-bone",
+     "label": "Bone",
+     "image": "../../../docs/clips/r25-heavy/axem-bone.png",
+     "text": "a shoulder blade, lashed"
+    },
+    {
+     "id": "axem-copper",
+     "label": "Copper",
+     "image": "../../../docs/clips/r25-heavy/axem-copper.png",
+     "text": "cast, thick, rounded"
+    },
+    {
+     "id": "axem-bronze",
+     "label": "Bronze",
+     "image": "../../../docs/clips/r25-heavy/axem-bronze.png",
+     "text": "cast"
+    },
+    {
+     "id": "axem-iron",
+     "label": "Iron",
+     "image": "../../../docs/clips/r25-heavy/axem-iron.png",
+     "text": "forged, matte"
+    },
+    {
+     "id": "axem-steel",
+     "label": "Steel",
+     "image": "../../../docs/clips/r25-heavy/axem-steel.png",
+     "text": "forged, a ground edge"
+    },
+    {
+     "id": "axem-black",
+     "label": "Black iron",
+     "image": "../../../docs/clips/r25-heavy/axem-black.png",
+     "text": "forged, dark"
+    },
+    {
+     "id": "axem-gold",
+     "label": "Gold",
+     "image": "../../../docs/clips/r25-heavy/axem-gold.png",
+     "text": "cast"
+    }
+   ]
+  },
+  {
+   "id": "axe-wear",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Axe: wear",
+   "text": "An iron battle axe, worn and damaged. Each changes the outline.",
+   "why": "5 pictures. Each: the weapon alone, then held, then held at game size. Tick the ones that work and comment on any that don't.",
+   "pick": [
+    "awear-chipped",
+    "awear-broken"
+   ],
+   "items": [
+    {
+     "id": "awear-sound",
+     "label": "As new",
+     "image": "../../../docs/clips/r25-heavy/awear-sound.png",
+     "text": "whole"
+    },
+    {
+     "id": "awear-chipped",
+     "label": "Chipped",
+     "image": "../../../docs/clips/r25-heavy/awear-chipped.png",
+     "text": "two bites out of the edge"
+    },
+    {
+     "id": "awear-cracked",
+     "label": "Cracked",
+     "image": "../../../docs/clips/r25-heavy/awear-cracked.png",
+     "text": "a crack in from the edge"
+    },
+    {
+     "id": "awear-broken",
+     "label": "Broken",
+     "image": "../../../docs/clips/r25-heavy/awear-broken.png",
+     "text": "the lower blade snapped off"
+    },
+    {
+     "id": "awear-rusted",
+     "label": "Rusted",
+     "image": "../../../docs/clips/r25-heavy/awear-rusted.png",
+     "text": "rust eating in"
+    }
+   ]
+  },
+  {
+   "id": "axe-trim",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Axe: trim",
+   "text": "Things added to an axe. Any mix works.",
+   "why": "4 pictures. Each: the weapon alone, then held, then held at game size. Tick the ones that work and comment on any that don't.",
+   "pick": [
+    "atrim-wrap"
+   ],
+   "items": [
+    {
+     "id": "atrim-wrap",
+     "label": "Leather grip",
+     "image": "../../../docs/clips/r25-heavy/atrim-wrap.png",
+     "text": "a wrapped grip"
+    },
+    {
+     "id": "atrim-langets",
+     "label": "Iron straps",
+     "image": "../../../docs/clips/r25-heavy/atrim-langets.png",
+     "text": "straps down the haft from the head"
+    },
+    {
+     "id": "atrim-paint",
+     "label": "Painted band",
+     "image": "../../../docs/clips/r25-heavy/atrim-paint.png",
+     "text": "a band across the cheek"
+    },
+    {
+     "id": "atrim-inlay",
+     "label": "Gold inlay",
+     "image": "../../../docs/clips/r25-heavy/atrim-inlay.png",
+     "text": "a gold lozenge set in the cheek"
+    }
+   ]
+  },
+  {
+   "id": "spear",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Spears",
+   "text": "From a sharpened stick to the Bulwark's winged spear (step 4), held as he holds it.",
+   "why": "5 pictures. Each: the weapon alone, then held, then held at game size. Tick the ones that work and comment on any that don't.",
+   "pick": [
+    "spear-0",
+    "spear-3"
+   ],
+   "items": [
+    {
+     "id": "spear-0",
+     "label": "1 Sharpened stick",
+     "image": "../../../docs/clips/r25-heavy/spear-0.png",
+     "text": "the shaft whittled to a charred point"
+    },
+    {
+     "id": "spear-1",
+     "label": "2 Leaf spear",
+     "image": "../../../docs/clips/r25-heavy/spear-1.png",
+     "text": "a leaf head on a socket"
+    },
+    {
+     "id": "spear-2",
+     "label": "3 Kite spear",
+     "image": "../../../docs/clips/r25-heavy/spear-2.png",
+     "text": "the Bulwark's kite head"
+    },
+    {
+     "id": "spear-3",
+     "label": "4 Winged spear",
+     "image": "../../../docs/clips/r25-heavy/spear-3.png",
+     "text": "the Bulwark's: kite head, gold wings"
+    },
+    {
+     "id": "spear-4",
+     "label": "5 Masterwork spear",
+     "image": "../../../docs/clips/r25-heavy/spear-4.png",
+     "text": "a long leaf, lugs, a gold ring"
+    }
+   ]
+  },
+  {
+   "id": "javelin",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Javelins",
+   "text": "Thin and light. Step 2 is the Huntress's.",
+   "why": "5 pictures. Each: the weapon alone, then held, then held at game size. Tick the ones that work and comment on any that don't.",
+   "pick": [
+    "javelin-1"
+   ],
+   "items": [
+    {
+     "id": "javelin-0",
+     "label": "1 Fire-hardened javelin",
+     "image": "../../../docs/clips/r25-heavy/javelin-0.png",
+     "text": "a charred point"
+    },
+    {
+     "id": "javelin-1",
+     "label": "2 Javelin",
+     "image": "../../../docs/clips/r25-heavy/javelin-1.png",
+     "text": "the Huntress's slim leaf"
+    },
+    {
+     "id": "javelin-2",
+     "label": "3 Barbed javelin",
+     "image": "../../../docs/clips/r25-heavy/javelin-2.png",
+     "text": "barbs at the foot"
+    },
+    {
+     "id": "javelin-3",
+     "label": "4 Long-necked javelin",
+     "image": "../../../docs/clips/r25-heavy/javelin-3.png",
+     "text": "a long iron neck"
+    },
+    {
+     "id": "javelin-4",
+     "label": "5 Masterwork javelin",
+     "image": "../../../docs/clips/r25-heavy/javelin-4.png",
+     "text": "straps down the shaft"
+    }
+   ]
+  },
+  {
+   "id": "harpoon",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Harpoons",
+   "text": "Barbed, a rope tied on. Step 3 is the Harpooner's.",
+   "why": "5 pictures. Each: the weapon alone, then held, then held at game size. Tick the ones that work and comment on any that don't.",
+   "pick": [
+    "harpoon-2"
+   ],
+   "items": [
+    {
+     "id": "harpoon-0",
+     "label": "1 Bone harpoon",
+     "image": "../../../docs/clips/r25-heavy/harpoon-0.png",
+     "text": "a one-sided bone point"
+    },
+    {
+     "id": "harpoon-1",
+     "label": "2 Harpoon",
+     "image": "../../../docs/clips/r25-heavy/harpoon-1.png",
+     "text": "small barbs"
+    },
+    {
+     "id": "harpoon-2",
+     "label": "3 Barbed harpoon",
+     "image": "../../../docs/clips/r25-heavy/harpoon-2.png",
+     "text": "the Harpooner's barbed head"
+    },
+    {
+     "id": "harpoon-3",
+     "label": "4 Twice-barbed harpoon",
+     "image": "../../../docs/clips/r25-heavy/harpoon-3.png",
+     "text": "two pairs of barbs"
+    },
+    {
+     "id": "harpoon-4",
+     "label": "5 Masterwork harpoon",
+     "image": "../../../docs/clips/r25-heavy/harpoon-4.png",
+     "text": "three pairs"
+    }
+   ]
+  },
+  {
+   "id": "trident",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Tridents",
+   "text": "Three prongs off a bar.",
+   "why": "5 pictures. Each: the weapon alone, then held, then held at game size. Tick the ones that work and comment on any that don't.",
+   "pick": [
+    "trident-2"
+   ],
+   "items": [
+    {
+     "id": "trident-0",
+     "label": "1 Lashed trident",
+     "image": "../../../docs/clips/r25-heavy/trident-0.png",
+     "text": "three sharpened sticks, lashed"
+    },
+    {
+     "id": "trident-1",
+     "label": "2 Trident",
+     "image": "../../../docs/clips/r25-heavy/trident-1.png",
+     "text": "three plain prongs"
+    },
+    {
+     "id": "trident-2",
+     "label": "3 Barbed trident",
+     "image": "../../../docs/clips/r25-heavy/trident-2.png",
+     "text": "barbed prongs"
+    },
+    {
+     "id": "trident-3",
+     "label": "4 Flared trident",
+     "image": "../../../docs/clips/r25-heavy/trident-3.png",
+     "text": "the outer prongs flare out"
+    },
+    {
+     "id": "trident-4",
+     "label": "5 Masterwork trident",
+     "image": "../../../docs/clips/r25-heavy/trident-4.png",
+     "text": "flared, barbed, a gold ring"
+    }
+   ]
+  },
+  {
+   "id": "pitchfork",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Pitchforks",
+   "text": "Turned in toward the middle the Haymaker's way. Step 3 is his.",
+   "why": "5 pictures. Each: the weapon alone, then held, then held at game size. Tick the ones that work and comment on any that don't.",
+   "pick": [
+    "pitchfork-2"
+   ],
+   "items": [
+    {
+     "id": "pitchfork-0",
+     "label": "1 Forked branch",
+     "image": "../../../docs/clips/r25-heavy/pitchfork-0.png",
+     "text": "a forked branch"
+    },
+    {
+     "id": "pitchfork-1",
+     "label": "2 Hayfork",
+     "image": "../../../docs/clips/r25-heavy/pitchfork-1.png",
+     "text": "two iron tines"
+    },
+    {
+     "id": "pitchfork-2",
+     "label": "3 Pitchfork",
+     "image": "../../../docs/clips/r25-heavy/pitchfork-2.png",
+     "text": "the Haymaker's three tines"
+    },
+    {
+     "id": "pitchfork-3",
+     "label": "4 Four-tined fork",
+     "image": "../../../docs/clips/r25-heavy/pitchfork-3.png",
+     "text": "four tines"
+    },
+    {
+     "id": "pitchfork-4",
+     "label": "5 War fork",
+     "image": "../../../docs/clips/r25-heavy/pitchfork-4.png",
+     "text": "two long prongs and a hook"
+    }
+   ]
+  },
+  {
+   "id": "halberd",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Halberds (two hands)",
+   "text": "Held the Granny's way, the blade across the front.",
+   "why": "5 pictures. Each: the weapon alone, then held, then held at game size. Tick the ones that work and comment on any that don't.",
+   "pick": [
+    "halberd-1",
+    "halberd-3"
+   ],
+   "items": [
+    {
+     "id": "halberd-0",
+     "label": "1 Voulge",
+     "image": "../../../docs/clips/r25-heavy/halberd-0.png",
+     "text": "a cleaver blade tied on"
+    },
+    {
+     "id": "halberd-1",
+     "label": "2 Halberd",
+     "image": "../../../docs/clips/r25-heavy/halberd-1.png",
+     "text": "axe, spike and fluke"
+    },
+    {
+     "id": "halberd-2",
+     "label": "3 Bearded halberd",
+     "image": "../../../docs/clips/r25-heavy/halberd-2.png",
+     "text": "a longer beard"
+    },
+    {
+     "id": "halberd-3",
+     "label": "4 Crescent halberd",
+     "image": "../../../docs/clips/r25-heavy/halberd-3.png",
+     "text": "a crescent blade"
+    },
+    {
+     "id": "halberd-4",
+     "label": "5 Masterwork halberd",
+     "image": "../../../docs/clips/r25-heavy/halberd-4.png",
+     "text": "a longer spike"
+    }
+   ]
+  },
+  {
+   "id": "glaive",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Glaives (two hands)",
+   "text": "A single-edged blade on a pole.",
+   "why": "5 pictures. Each: the weapon alone, then held, then held at game size. Tick the ones that work and comment on any that don't.",
+   "pick": [
+    "glaive-1"
+   ],
+   "items": [
+    {
+     "id": "glaive-0",
+     "label": "1 Pole knife",
+     "image": "../../../docs/clips/r25-heavy/glaive-0.png",
+     "text": "a knife lashed to a pole"
+    },
+    {
+     "id": "glaive-1",
+     "label": "2 Glaive",
+     "image": "../../../docs/clips/r25-heavy/glaive-1.png",
+     "text": "a curved blade, a collar"
+    },
+    {
+     "id": "glaive-2",
+     "label": "3 Spurred glaive",
+     "image": "../../../docs/clips/r25-heavy/glaive-2.png",
+     "text": "a spur on the back"
+    },
+    {
+     "id": "glaive-3",
+     "label": "4 Broad glaive",
+     "image": "../../../docs/clips/r25-heavy/glaive-3.png",
+     "text": "broader"
+    },
+    {
+     "id": "glaive-4",
+     "label": "5 Masterwork glaive",
+     "image": "../../../docs/clips/r25-heavy/glaive-4.png",
+     "text": "a second spur, gold collar"
+    }
+   ]
+  },
+  {
+   "id": "scythe",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Scythes (two hands)",
+   "text": "Step 2 is the Granny's, held as she holds it.",
+   "why": "5 pictures. Each: the weapon alone, then held, then held at game size. Tick the ones that work and comment on any that don't.",
+   "pick": [
+    "scythe-1"
+   ],
+   "items": [
+    {
+     "id": "scythe-0",
+     "label": "1 Pole sickle",
+     "image": "../../../docs/clips/r25-heavy/scythe-0.png",
+     "text": "a small blade, lashed"
+    },
+    {
+     "id": "scythe-1",
+     "label": "2 Scythe",
+     "image": "../../../docs/clips/r25-heavy/scythe-1.png",
+     "text": "the Granny's"
+    },
+    {
+     "id": "scythe-2",
+     "label": "3 Long scythe",
+     "image": "../../../docs/clips/r25-heavy/scythe-2.png",
+     "text": "a longer blade"
+    },
+    {
+     "id": "scythe-3",
+     "label": "4 War scythe",
+     "image": "../../../docs/clips/r25-heavy/scythe-3.png",
+     "text": "a strengthened back"
+    },
+    {
+     "id": "scythe-4",
+     "label": "5 Masterwork scythe",
+     "image": "../../../docs/clips/r25-heavy/scythe-4.png",
+     "text": "a back spike"
+    }
+   ]
+  },
+  {
+   "id": "pole-mats",
+   "kind": "board",
+   "rarity": "uncommon",
+   "title": "Spear: materials",
+   "text": "The kite spear in each. Knapped and bone heads are lashed on; metal sits on a socket.",
+   "why": "9 pictures. Each: the weapon alone, then held, then held at game size. Tick the ones that work and comment on any that don't.",
+   "pick": [
+    "polem-flint",
+    "polem-steel"
+   ],
+   "items": [
+    {
+     "id": "polem-flint",
+     "label": "Flint",
+     "image": "../../../docs/clips/r25-heavy/polem-flint.png",
+     "text": "knapped, lashed"
+    },
+    {
+     "id": "polem-obsidian",
+     "label": "Obsidian",
+     "image": "../../../docs/clips/r25-heavy/polem-obsidian.png",
+     "text": "black glass, lashed"
+    },
+    {
+     "id": "polem-bone",
+     "label": "Bone",
+     "image": "../../../docs/clips/r25-heavy/polem-bone.png",
+     "text": "lashed"
+    },
+    {
+     "id": "polem-copper",
+     "label": "Copper",
+     "image": "../../../docs/clips/r25-heavy/polem-copper.png",
+     "text": "cast, rounded"
+    },
+    {
+     "id": "polem-bronze",
+     "label": "Bronze",
+     "image": "../../../docs/clips/r25-heavy/polem-bronze.png",
+     "text": "cast"
+    },
+    {
+     "id": "polem-iron",
+     "label": "Iron",
+     "image": "../../../docs/clips/r25-heavy/polem-iron.png",
+     "text": "forged"
+    },
+    {
+     "id": "polem-steel",
+     "label": "Steel",
+     "image": "../../../docs/clips/r25-heavy/polem-steel.png",
+     "text": "forged"
+    },
+    {
+     "id": "polem-black",
+     "label": "Black iron",
+     "image": "../../../docs/clips/r25-heavy/polem-black.png",
+     "text": "forged"
+    },
+    {
+     "id": "polem-gold",
+     "label": "Gold",
+     "image": "../../../docs/clips/r25-heavy/polem-gold.png",
+     "text": "cast"
+    }
+   ]
+  },
+  {
+   "id": "pole-wear",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Polearm: wear",
+   "text": "The winged spear, worn and damaged.",
+   "why": "5 pictures. Each: the weapon alone, then held, then held at game size. Tick the ones that work and comment on any that don't.",
+   "pick": [
+    "pwear-bent"
+   ],
+   "items": [
+    {
+     "id": "pwear-sound",
+     "label": "As new",
+     "image": "../../../docs/clips/r25-heavy/pwear-sound.png",
+     "text": "whole"
+    },
+    {
+     "id": "pwear-chipped",
+     "label": "Chipped",
+     "image": "../../../docs/clips/r25-heavy/pwear-chipped.png",
+     "text": "bites out of the edges"
+    },
+    {
+     "id": "pwear-cracked",
+     "label": "Cracked",
+     "image": "../../../docs/clips/r25-heavy/pwear-cracked.png",
+     "text": "a crack down the head"
+    },
+    {
+     "id": "pwear-bent",
+     "label": "Bent",
+     "image": "../../../docs/clips/r25-heavy/pwear-bent.png",
+     "text": "the head knocked crooked"
+    },
+    {
+     "id": "pwear-broken",
+     "label": "Broken",
+     "image": "../../../docs/clips/r25-heavy/pwear-broken.png",
+     "text": "the point snapped off"
+    }
+   ]
+  },
+  {
+   "id": "pole-trim",
+   "kind": "board",
+   "rarity": "common",
+   "title": "Polearm: trim",
+   "text": "Things added to a polearm, in your colour. Any mix works.",
+   "why": "5 pictures. Each: the weapon alone, then held, then held at game size. Tick the ones that work and comment on any that don't.",
+   "pick": [
+    "ptrim-tassel",
+    "ptrim-pennant"
+   ],
+   "items": [
+    {
+     "id": "ptrim-wrap",
+     "label": "Leather grip",
+     "image": "../../../docs/clips/r25-heavy/ptrim-wrap.png",
+     "text": "a wrapped grip"
+    },
+    {
+     "id": "ptrim-bands",
+     "label": "Iron bands",
+     "image": "../../../docs/clips/r25-heavy/ptrim-bands.png",
+     "text": "bands down the shaft"
+    },
+    {
+     "id": "ptrim-tassel",
+     "label": "Tassel",
+     "image": "../../../docs/clips/r25-heavy/ptrim-tassel.png",
+     "text": "horsehair under the head"
+    },
+    {
+     "id": "ptrim-pennant",
+     "label": "Pennant",
+     "image": "../../../docs/clips/r25-heavy/ptrim-pennant.png",
+     "text": "a cloth tied under the head"
+    },
+    {
+     "id": "ptrim-paint",
+     "label": "Painted shaft",
+     "image": "../../../docs/clips/r25-heavy/ptrim-paint.png",
+     "text": "painted rings"
+    }
+   ]
+  }
+ ]
+}
