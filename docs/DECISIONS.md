@@ -1954,3 +1954,4 @@ where the hands are held, play around with that. Aswell as alternative draw rule
 and with its own outline separately, but maybe held further from body". Lane hold26: labelled hold and attack variants
 behind ?hold= / ?atk= (game and Dresser), filmed with sword+shield, two-handed axe, spear, staff, bow. Also running:
 fix26 (door crowns flush, sea void, casting items follow the arm, behind switches) and spore26 (sporeling options).
+- 0.71.4: lane fix26 merged: ?floorpad=56 (door crowns flush), ?seavoid=1 (a place sets its own void colour; no current room does), casting items arm-*-weapon follow their arm (no art changes).
