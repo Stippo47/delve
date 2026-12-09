@@ -1,0 +1,14 @@
+[
+{"out":"docs/clips/r25-beasts/study/refs.png","fn":"side","spec":{"title":"The bar: liked foes, game renderer (large over game size)","big":2.2,"items":[
+ {"url":"@wolf","label":"Wolf","liked":true},{"url":"@direWolf","label":"Dire wolf","liked":true},{"url":"@alpha","label":"Alpha","liked":true},{"url":"@troll","label":"Troll","liked":true},{"url":"@ent","label":"Ent","liked":true},{"url":"@boar","label":"Boar (today)"}]}},
+{"out":"docs/clips/r25-beasts/study/r24-bears.png","fn":"side","spec":{"title":"Round 24 bears beside the wolf","big":2.2,"items":[
+ {"url":"@wolf","label":"Wolf","liked":true},{"url":"art/r24/e24-beasts/bear.svg","sizeU":145,"label":"Bear r24"},{"url":"art/r24/e24-beasts/cave-bear.svg","sizeU":160,"label":"Cave bear r24"},{"url":"art/r24/e24-beasts/war-bear.svg","sizeU":150,"label":"War bear r24"},{"url":"art/r24/e24-beasts/owlbear.svg","sizeU":150,"label":"Owlbear r24"}]}},
+{"out":"docs/clips/r25-beasts/study/r24-hunters.png","fn":"side","spec":{"title":"Round 24 hunters and grazers","big":2.2,"items":[
+ {"url":"@wolf","label":"Wolf","liked":true},{"url":"@boar","label":"Boar (today)"},{"url":"art/r24/e24-beasts/thornback.svg","sizeU":130,"label":"Thornback r24"},{"url":"art/r24/e24-beasts/tusker.svg","sizeU":135,"label":"Tusker r24"},{"url":"art/r24/e24-beasts/stag.svg","sizeU":135,"label":"Stag r24"}]}},
+{"out":"docs/clips/r25-beasts/study/r24-vermin.png","fn":"side","spec":{"title":"Round 24 vermin, scales, shells","big":2.6,"items":[
+ {"url":"@wolf","label":"Wolf","liked":true},{"url":"art/r24/e24-beasts/giant-rat.svg","sizeU":85,"label":"Giant rat r24"},{"url":"art/r24/e24-beasts/plague-rat.svg","sizeU":85,"label":"Plague rat r24"},{"url":"art/r24/e24-beasts/toad.svg","sizeU":105,"label":"Toad r24"},{"url":"art/r24/e24-beasts/scorpion.svg","sizeU":110,"label":"Scorpion r24"},{"url":"art/r24/e24-beasts/centipede.svg","sizeU":120,"label":"Centipede r24"}]}},
+{"out":"docs/clips/r25-beasts/study/r24-redos.png","fn":"side","spec":{"title":"Redos: today vs round 24","big":2.6,"items":[
+ {"url":"@croc","label":"Croc today"},{"url":"art/r24/e24-beasts/croc.svg","sizeU":106,"label":"Croc r24"},{"url":"@scarab","label":"Scarab today"},{"url":"art/r24/e24-beasts/scarab.svg","sizeU":80,"label":"Scarab r24"}]}},
+{"out":"docs/clips/r25-beasts/study/r24-unreviewed.png","fn":"side","spec":{"title":"Round 24 pieces the designer did not reach","big":2.0,"items":[
+ {"url":"art/r24/e24-beasts/panther.svg","sizeU":125,"label":"Panther"},{"url":"art/r24/e24-beasts/giant-bat.svg","sizeU":110,"label":"Giant bat"},{"url":"art/r24/e24-beasts/vulture.svg","sizeU":125,"label":"Vulture"},{"url":"art/r24/e24-beasts/monitor.svg","sizeU":120,"label":"Monitor"},{"url":"art/r24/e24-beasts/basilisk.svg","sizeU":135,"label":"Basilisk"}]}}
+]

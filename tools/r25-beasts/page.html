@@ -1,0 +1,135 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><base href="/"><title>r25-beasts preview</title>
+<style>html,body{margin:0;height:100%;background:#2F2734;overflow:hidden}canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script type="module">
+// Round 25 art lane r25-beasts: a preview-only page (no game file is changed). Copied from tools/e24-arcane/page.html.
+// Every picture is drawn by the game's own part renderer (js/parts.js), so the ink outline is the game's.
+//   window.big(spec)   -> PNG: one piece large, then at game size in four facings on a light and a dark floor.
+//   window.side(spec)  -> PNG: several pieces side by side at one scale, large over game size.
+//   window.arena(spec) -> a themed room on the page's canvas with heroes, liked foes and new pieces at game size.
+//   window.frame(spec) -> PNG: one piece large in a test pose at time spec.t (spec.anim: the moving parts' test sequence).
+import { DEFS } from '/js/units.js';
+import { getRig, paintRig, loadArt, partPivot } from '/js/parts.js';
+import { loadSprites, headR } from '/js/sprites.js';
+import { layout, draw as drawWorld, setZoom, snapCamera, view } from '/js/render.js';
+import { makeWorld, spawn } from '/js/sim.js';
+import { THEMES } from '/js/themes.js';
+import { buildGrid } from '/js/path.js';
+const PXU = 414 / 494 * 0.8 * 2;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const cv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+const res = (it) => { if (it.url.startsWith('@')) { const k = it.url.slice(1), d = DEFS[k], b = d.variantOf ? { ...DEFS[d.variantOf], ...d } : d; return { ...it, url: b.art, sizeU: it.sizeU || b.vr * 220 / (b.headR || headR(k)) * (b.size || 1) }; } return { sizeU: 86.4, ...it }; };
+window.sizeOf = (k) => res({ url: '@' + k }).sizeU;
+async function ready(url, px, sizeU) {
+  await loadArt(url);
+  for (let i = 0; i < 200; i++) { const s = getRig(url, px, sizeU); const want = px * 248 / 220; if (s && s.ready && Math.abs(s.px - want) / want < 0.15) return s; await sleep(40); }
+  return getRig(url, px, sizeU);
+}
+function put(g, set, cx, cy, k, deg = 0, pose = {}) { g.save(); g.translate(cx, cy); g.rotate(deg * Math.PI / 180); g.transform(k, 0, 0, k, -100 * k, -100 * k); paintRig(g, set, pose, 'normal'); g.restore(); }
+const BG = '#EDE6D8', INK = '#2B2230';
+window.big = async (spec) => {
+  const it = res(spec), S = spec.px || 1000;
+  const bk = S / 248, gk = PXU * it.sizeU / 220, gcell = Math.max(60, Math.ceil(220 * gk * 1.15));
+  const big = await ready(it.url, 220 * bk, it.sizeU), game = await ready(it.url, 220 * gk, it.sizeU);
+  const W = S + 60, head = 70, H = head + S + 30 + gcell * 2 + 60;
+  const c = cv(W, H), g = c.getContext('2d'); g.fillStyle = BG; g.fillRect(0, 0, W, H);
+  g.fillStyle = INK; g.font = '700 28px Segoe UI, system-ui, sans-serif'; g.fillText(spec.title || '', 30, 40);
+  g.fillStyle = '#6b6070'; g.font = '600 17px Segoe UI, system-ui, sans-serif'; g.fillText(spec.sub || '', 30, 63);
+  put(g, big, W / 2, head + S / 2, bk);
+  const facW = gcell * 4, x0 = W / 2 - facW / 2, y1 = head + S + 20;
+  for (let row = 0; row < 2; row++) { const yy = y1 + row * (gcell + 6); g.fillStyle = row ? '#3A3440' : '#D9D0BF'; g.fillRect(x0, yy, facW, gcell); [0, -90, 180, 90].forEach((deg, j) => put(g, game, x0 + gcell * j + gcell / 2, yy + gcell / 2, gk, deg)); }
+  g.fillStyle = '#6b6070'; g.font = '600 13px Segoe UI, system-ui, sans-serif'; g.fillText('below: game size (iPhone 11), four facings. Outline by the game renderer.', 30, H - 12);
+  return c.toDataURL('image/png');
+};
+window.side = async (spec) => {
+  const items = spec.items.map(res), big = spec.big || 3, pad = 24;
+  const cells = items.map((it) => Math.ceil(PXU * big * it.sizeU * 1.14));
+  const gcells = items.map((it) => Math.ceil(PXU * it.sizeU * 1.2));
+  const cmax = Math.max(...cells), gmax = Math.max(...gcells);
+  const colW = items.map((it, i) => Math.max(cells[i], gcells[i] * 2 + 4));
+  const W = pad * 2 + colW.reduce((a, b) => a + b + 16, 0), head = 50, H = head + cmax + 34 + gmax * 2 + 20;
+  const c = cv(W, H), g = c.getContext('2d'); g.fillStyle = BG; g.fillRect(0, 0, W, H);
+  g.fillStyle = INK; g.font = '700 22px Segoe UI, system-ui, sans-serif'; g.fillText(spec.title || '', pad, 32);
+  let x = pad;
+  for (let i = 0; i < items.length; i++) {
+    const it = items[i], bk = PXU * big * it.sizeU / 220, gk = PXU * it.sizeU / 220;
+    const sb = await ready(it.url, 220 * bk, it.sizeU), sg = await ready(it.url, 220 * gk, it.sizeU);
+    if (it.liked) { g.fillStyle = 'rgba(43,34,48,0.07)'; g.fillRect(x - 6, head - 4, colW[i] + 12, H - head); }
+    put(g, sb, x + colW[i] / 2, head + cmax / 2, bk);
+    g.fillStyle = INK; g.font = '700 16px Segoe UI, system-ui, sans-serif'; const tw = g.measureText(it.label || '').width; g.fillText(it.label || '', x + colW[i] / 2 - tw / 2, head + cmax + 20);
+    for (let row = 0; row < 2; row++) { const yy = head + cmax + 30 + row * gmax; g.fillStyle = row ? '#3A3440' : '#D9D0BF'; g.fillRect(x, yy, colW[i], gmax); [0, 180].forEach((deg, j) => put(g, sg, x + colW[i] / 2 + (j ? 1 : -1) * gcells[i] / 2, yy + gmax / 2, gk, deg)); }
+    x += colW[i] + 16;
+  }
+  return c.toDataURL('image/png');
+};
+// spec: { theme, W, H, zoom, units: [{ kind | url+sizeU+r, x, y, face(deg, 0 = +x), team }] }
+window.arena = async (spec) => {
+  const canvas = document.getElementById('c'), ctx = canvas.getContext('2d');
+  spec.units.forEach((u, i) => { if (u.url) { u.kind = 'r25b-' + i; DEFS[u.kind] = { ...DEFS.skeleton, team: 'enemy', name: u.kind, art: u.url, headR: 54, vr: u.sizeU * 54 / 220, r: u.r || u.sizeU * 0.3, attackAnim: 'swing', res: undefined, size: 1 }; } });
+  await loadSprites();
+  for (const u of spec.units) if (DEFS[u.kind] && DEFS[u.kind].art) await loadArt(DEFS[u.kind].art);
+  const w = makeWorld(spec.W || 620, spec.H || 494);
+  w.doors = []; w.cleared = true; w.cells = null; w.theme = THEMES[spec.theme || 'crypt']; w.walls = []; buildGrid(w);
+  for (const u of spec.units) { const s = spawn(w, u.kind, u.x, u.y); s.facing = (u.face || 0) * Math.PI / 180; s.mvA = s.facing; if (u.team) s.team = u.team; s.spd = 0; s.bob = 0; s.ai = null; s.think = () => {}; }
+  setZoom(spec.zoom || 0.8); snapCamera();
+  for (let i = 0; i < 14; i++) { layout(canvas, w, 20, 10); drawWorld(ctx, w); await sleep(150); }
+  return { scale: view.scale, dpr: view.dpr, rot: view.rot };
+};
+
+// ---------------------------------------------------------------- test poses for the moving parts (preview only)
+// A chain of parts (tail segments, root first), each with its pivot at its root joint, laid straight back in the file.
+// angs: each segment's bend from the one before (radians). Returns pose entries that put each segment's pivot at the
+// end of the one before it.
+function chain(url, ids, angs, lift = null) {
+  const P = ids.map((id) => partPivot(url, id));
+  const out = {}; let jx = P[0][0], jy = P[0][1], th = 0;
+  for (let i = 0; i < ids.length; i++) {
+    th += angs[i] || 0;
+    out[ids[i]] = { r: th, dx: jx - P[i][0], dy: jy - P[i][1] };
+    if (i + 1 < ids.length) { let vx = P[i + 1][0] - P[i][0], vy = P[i + 1][1] - P[i][1]; const k = lift ? lift[i] : 1;
+      const c = Math.cos(th), s = Math.sin(th); jx += (vx * c - vy * s) * k; jy += (vx * s + vy * c) * k; }
+  }
+  return out;
+}
+const ease = (x) => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
+const pulse = (t, a, b, c, d) => t < a ? 0 : t < b ? ease((t - a) / (b - a)) : t < c ? 1 : t < d ? 1 - ease((t - c) / (d - c)) : 0;
+const ANIM = {
+  // a tail that trails: a travelling wave down the chain (what a spring chain gives when the body turns), then still
+  tail(url, ids, t) { const n = ids.length, amp = 0.32 * pulse(t, 0.2, 0.7, 3.2, 3.9);
+    return chain(url, ids, ids.map((_, i) => amp * Math.sin(t * 5 - i * 0.9) * (0.5 + i / n))); },
+  // the scorpion: a little idle sway, then the tail rears up over the back and the sting stabs forward past the head
+  strike(url, ids, t) { const P = ids.map((id) => partPivot(url, id)), n = ids.length, sw = 0.08 * Math.sin(t * 3);
+    const rear = pulse(t, 0.7, 1.3, 2.5, 3.0), stab = pulse(t, 1.6, 1.72, 1.95, 2.3);
+    // each segment's pitch out of the ground plane (0 = lying back, PI = lying forward over the back); seen from above a
+    // segment is foreshortened by cos(pitch), and turns to point forward once it is past upright
+    const PIT = [1.35, 2.05, 2.45, 2.75, 3.0, 3.35], STAB = [0, -0.1, -0.25, -0.4, -0.5, -0.35];
+    const out = {}; let jx = P[0][0], jy = P[0][1];
+    for (let i = 0; i < n; i++) { const p = rear * PIT[i] + stab * STAB[i], c = Math.cos(p), r = (c < 0 ? Math.PI : 0) + sw * (1 - rear);
+      out[ids[i]] = { r, dx: jx - P[i][0], dy: jy - P[i][1] };
+      if (i + 1 < n) { const vx = P[i + 1][0] - P[i][0], vy = (P[i + 1][1] - P[i][1]) * c; const cs = Math.cos(sw * (1 - rear)), sn = Math.sin(sw * (1 - rear)); jx += vx * cs - vy * sn; jy += vx * sn + vy * cs; } }
+    return out; },
+  // the toad's tongue: lashes straight out of the open mouth and back
+  tongue(url, ids, t) { const k = pulse(t, 0.8, 1.0, 1.25, 1.6) + pulse(t, 2.4, 2.6, 2.85, 3.2); const L = ids[0];
+    return { [L]: { dy: k * 95 } }; },
+  // pincers that open, snip and close (a rotation about the hand's pivot)
+  snip(url, ids, t) { const k = Math.sin(t * 6) * 0.18 * pulse(t, 0.3, 0.6, 3.4, 3.9); return { 'arm-l': { r: k }, 'arm-r': { r: -k } }; },
+};
+window.frame = async (spec) => {
+  const it = res(spec), S = spec.px || 720, W = spec.w || S, H = spec.h || S;
+  const bk = S / 248, set = await ready(it.url, 220 * bk, it.sizeU);
+  const c = cv(W, H), g = c.getContext('2d'); g.fillStyle = spec.bg || BG; g.fillRect(0, 0, W, H);
+  const pose = {};
+  for (const a of spec.anims || []) { Object.assign(pose, ANIM[a.fn](it.url, a.ids, spec.t)); if (a.over && spec.t > (a.overFrom || 0) && spec.t < (a.overTo || 99)) pose.over = (pose.over || []).concat(a.ids); }
+  if (spec.title) { g.fillStyle = INK; g.font = '700 26px Segoe UI, system-ui, sans-serif'; g.fillText(spec.title, 24, 40); }
+  if (spec.sub) { g.fillStyle = '#6b6070'; g.font = '600 16px Segoe UI, system-ui, sans-serif'; g.fillText(spec.sub, 24, 64); }
+  // parts lifted over the body (pose.over: the scorpion's tail over its back) get their own outline, drawn after the rest
+  // (as the game would draw a part that rises over the body: lesson 11, its own ink)
+  if (pose.over) { const ov = new Set(pose.over), lo = { ...set, layers: set.layers.filter((L) => !ov.has(L.id)) }, hi = { ...set, layers: set.layers.filter((L) => ov.has(L.id)) };
+    const p2 = { ...pose }; delete p2.over;
+    put(g, lo, W / 2 + (spec.ox || 0), H / 2 + (spec.oy || 0), bk, spec.deg ?? 180, p2); put(g, hi, W / 2 + (spec.ox || 0), H / 2 + (spec.oy || 0), bk, spec.deg ?? 180, p2); }
+  else put(g, set, W / 2 + (spec.ox || 0), H / 2 + (spec.oy || 0), bk, spec.deg ?? 180, pose);
+  return c.toDataURL('image/png');
+};
+window.pageReady = true;
+</script></body></html>
