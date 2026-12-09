@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">
+  <!-- Sarcophagus: A stone tomb two cells long: its lid carved with a border and a long sword lying on it in low relief. (round 25, lane r25-rooms) -->
+  <defs>
+    <clipPath id="c1"><path d="M4 61 Q4 58 7 58 L193 58 Q196 58 196 61 L196 139 Q196 142 193 142 L7 142 Q4 142 4 139 Z"/></clipPath>
+    <linearGradient id="g2" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#D3CABB"/><stop offset="1" stop-color="#9A8F80"/></linearGradient>
+    <clipPath id="c3"><path d="M11.7 64.4 Q11.7 61.4 14.7 61.4 L185.3 61.4 Q188.3 61.4 188.3 64.4 L188.3 135.6 Q188.3 138.6 185.3 138.6 L14.7 138.6 Q11.7 138.6 11.7 135.6 Z"/></clipPath>
+    <clipPath id="c4"><path d="M11.7 64.4 Q11.7 61.4 14.7 61.4 L185.3 61.4 Q188.3 61.4 188.3 64.4 L188.3 135.6 Q188.3 138.6 185.3 138.6 L14.7 138.6 Q11.7 138.6 11.7 135.6 Z"/></clipPath>
+    <linearGradient id="g5" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#DCD4C6"/><stop offset="1" stop-color="#AFA494"/></linearGradient>
+  </defs>
+  <g id="sprite" stroke-linejoin="round">
+    <path d="M4 61 Q4 58 7 58 L193 58 Q196 58 196 61 L196 139 Q196 142 193 142 L7 142 Q4 142 4 139 Z" fill="#756C60"/>
+    <g clip-path="url(#c1)"><polygon points="4,58 196,58 188.3,61.4 11.7,61.4" fill="#C9C0B1"/><polygon points="196,58 196,142 188.3,138.6 188.3,61.4" fill="#625A50"/><polygon points="196,142 4,142 11.7,138.6 188.3,138.6" fill="#625A50"/><polygon points="4,142 4,58 11.7,61.4 11.7,138.6" fill="#C9C0B1"/></g>
+    <path d="M11.7 64.1 Q11.7 61.4 14.4 61.4 L185.6 61.4 Q188.3 61.4 188.3 64.1 L188.3 135.9 Q188.3 138.6 185.6 138.6 L14.4 138.6 Q11.7 138.6 11.7 135.9 Z" fill="url(#g2)"/>
+    <g clip-path="url(#c3)"><rect x="20" y="70" width="160" height="60" rx="4" fill="none" stroke="#8A8072" stroke-width="3"/><rect x="21.5" y="71.5" width="160" height="60" rx="4" fill="none" stroke="#E2DACB" stroke-width="1.6" opacity="0.6"/></g>
+    <g clip-path="url(#c4)"><g transform="translate(2 3)"><path d="M40 96 H140 L160 100 L140 104 H40 Z" fill="#2B2230" opacity="0.25"/></g><g transform="translate(2 3)"><rect x="36" y="84" width="8" height="32" rx="3" fill="#2B2230" opacity="0.25"/></g><g transform="translate(2 3)"><rect x="22" y="96.5" width="14" height="7" rx="3" fill="#2B2230" opacity="0.25"/></g><g transform="translate(2 3)"><circle cx="18" cy="100" r="6" fill="#2B2230" opacity="0.25"/></g></g>
+    <path d="M40 96 H140 L160 100 L140 104 H40 Z" fill="url(#g5)"/>
+    <rect x="36" y="84" width="8" height="32" rx="3" fill="url(#g5)"/>
+    <rect x="22" y="96.5" width="14" height="7" rx="3" fill="url(#g5)"/>
+    <circle cx="18" cy="100" r="6" fill="url(#g5)"/>
+  </g>
+</svg>

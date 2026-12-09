@@ -1,0 +1,302 @@
+[
+ {
+  "name": "pillar",
+  "art": "r24/r24-props-dungeon/pillar",
+  "cells": [
+   1,
+   1
+  ],
+  "sc": 1.2,
+  "theme": "crypt"
+ },
+ {
+  "name": "statue-king",
+  "art": "r24/r24-props-dungeon/statue-king",
+  "cells": [
+   1,
+   1
+  ],
+  "sc": 1.3,
+  "theme": "crypt"
+ },
+ {
+  "name": "well",
+  "art": "r24/r24-props-dungeon/well",
+  "cells": [
+   1,
+   1
+  ],
+  "sc": 1.25,
+  "theme": "warren"
+ },
+ {
+  "name": "pillar-cracked",
+  "art": "r24/r24-props-dungeon/pillar-cracked",
+  "cells": [
+   1,
+   1
+  ],
+  "sc": 1.3,
+  "theme": "crypt"
+ },
+ {
+  "name": "pillar-broken",
+  "art": "r24/r24-props-dungeon/pillar-broken",
+  "cells": [
+   1,
+   1
+  ],
+  "sc": 1.3,
+  "theme": "crypt"
+ },
+ {
+  "name": "pillar-toppled",
+  "art": "r24/r24-props-dungeon/pillar-toppled",
+  "cells": [
+   2,
+   1
+  ],
+  "sc": 2.1,
+  "theme": "crypt"
+ },
+ {
+  "name": "statue-headless",
+  "art": "r24/r24-props-dungeon/statue-headless",
+  "cells": [
+   1,
+   1
+  ],
+  "sc": 1.3,
+  "theme": "crypt"
+ },
+ {
+  "name": "crates-stacked",
+  "art": "r24/r24-props-dungeon/crates-stacked",
+  "cells": [
+   1,
+   1
+  ],
+  "sc": 1.5,
+  "theme": "warren"
+ },
+ {
+  "name": "barrels",
+  "art": "r24/r24-props-dungeon/barrels",
+  "cells": [
+   1,
+   1
+  ],
+  "sc": 1.5,
+  "theme": "warren"
+ },
+ {
+  "name": "table",
+  "art": "r24/r24-props-dungeon/table",
+  "cells": [
+   2,
+   1
+  ],
+  "sc": 2.1,
+  "theme": "spire"
+ },
+ {
+  "name": "bookcase-fallen",
+  "art": "r24/r24-props-dungeon/bookcase-fallen",
+  "cells": [
+   2,
+   1
+  ],
+  "sc": 2.1,
+  "theme": "spire"
+ },
+ {
+  "name": "weapon-rack",
+  "art": "r24/r24-props-dungeon/weapon-rack",
+  "cells": [
+   2,
+   1
+  ],
+  "sc": 2.1,
+  "theme": "spire"
+ },
+ {
+  "name": "coffin",
+  "art": "r24/r24-props-dungeon/coffin",
+  "cells": [
+   2,
+   1
+  ],
+  "sc": 2,
+  "theme": "crypt"
+ },
+ {
+  "name": "mine-cart",
+  "art": "r24/r24-props-dungeon/mine-cart",
+  "cells": [
+   1,
+   1
+  ],
+  "sc": 1.5,
+  "theme": "warren"
+ },
+ {
+  "name": "altar",
+  "art": "r24/r24-props-dungeon/altar",
+  "cells": [
+   1,
+   1
+  ],
+  "sc": 1.5,
+  "theme": "crypt"
+ },
+ {
+  "name": "sarcophagus",
+  "art": "r24/r24-props-dungeon/sarcophagus",
+  "cells": [
+   2,
+   1
+  ],
+  "sc": 2,
+  "theme": "crypt"
+ },
+ {
+  "name": "grave",
+  "art": "r24/r24-props-dungeon/grave",
+  "cells": [
+   1,
+   1
+  ],
+  "sc": 1.3,
+  "theme": "crypt"
+ },
+ {
+  "name": "candelabra",
+  "art": "r24/r24-props-dungeon/candelabra",
+  "cells": [
+   1,
+   1
+  ],
+  "sc": 1.6,
+  "theme": "crypt"
+ },
+ {
+  "name": "anvil",
+  "art": "r24/r24-props-dungeon/anvil",
+  "cells": [
+   1,
+   1
+  ],
+  "sc": 1.3,
+  "theme": "warren"
+ },
+ {
+  "name": "forge",
+  "art": "r24/r24-props-dungeon/forge",
+  "cells": [
+   1,
+   1
+  ],
+  "sc": 1.5,
+  "theme": "warren"
+ },
+ {
+  "name": "rubble",
+  "art": "r24/r24-props-dungeon/rubble",
+  "cells": [
+   1,
+   1
+  ],
+  "sc": 1.4,
+  "theme": "crypt"
+ },
+ {
+  "name": "wall-broken",
+  "art": "r24/r24-props-dungeon/wall-broken",
+  "cells": [
+   2,
+   1
+  ],
+  "sc": 2.1,
+  "theme": "crypt"
+ },
+ {
+  "name": "bones",
+  "art": "r24/r24-props-dungeon/bones",
+  "cells": [
+   1,
+   1
+  ],
+  "sc": 1.2,
+  "theme": "crypt"
+ },
+ {
+  "name": "hoard",
+  "art": "r24/r24-props-dungeon/hoard",
+  "cells": [
+   1,
+   1
+  ],
+  "sc": 1.3,
+  "theme": "crypt"
+ },
+ {
+  "name": "kept-crate",
+  "art": "crate",
+  "cells": [
+   1,
+   1
+  ],
+  "sc": 1.0,
+  "theme": "crypt"
+ },
+ {
+  "name": "kept-barrel",
+  "art": "barrel",
+  "cells": [
+   1,
+   1
+  ],
+  "sc": 1.5,
+  "theme": "crypt"
+ },
+ {
+  "name": "kept-brazier",
+  "art": "brazier",
+  "cells": [
+   1,
+   1
+  ],
+  "sc": 1.25,
+  "theme": "crypt"
+ },
+ {
+  "name": "kept-obstacle-pillar",
+  "art": "obstacle-pillar",
+  "cells": [
+   1,
+   1
+  ],
+  "sc": 1.2,
+  "theme": "crypt"
+ },
+ {
+  "name": "kept-fountain",
+  "art": "fountain",
+  "cells": [
+   1,
+   1
+  ],
+  "sc": 1.0,
+  "theme": "crypt"
+ },
+ {
+  "name": "kept-rock-1",
+  "art": "rock-1",
+  "cells": [
+   1,
+   1
+  ],
+  "sc": 1.2,
+  "theme": "crypt"
+ }
+]

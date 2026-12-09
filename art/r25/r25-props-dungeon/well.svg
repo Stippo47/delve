@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">
+  <!-- Well: A round stone well: a ring of cut stones, the dark shaft with water far down, a roller across it on two posts, its rope and a bucket. (round 25, lane r25-rooms) -->
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#CFC6B6"/><stop offset="1" stop-color="#8E8476"/></linearGradient>
+    <linearGradient id="g2" x1="0.45" y1="0" x2="1" y2="0.25"><stop offset="0" stop-color="#3E3630" stop-opacity="0"/><stop offset="1" stop-color="#3E3630" stop-opacity="0.3"/></linearGradient>
+    <linearGradient id="g3" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#3E6E84"/><stop offset="1" stop-color="#24485A"/></linearGradient>
+    <clipPath id="c4"><circle cx="100" cy="100" r="44"/></clipPath>
+    <clipPath id="c5"><circle cx="100" cy="100" r="44"/></clipPath>
+    <linearGradient id="g6" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#E2AA6C"/><stop offset="1" stop-color="#7E4F2B"/></linearGradient>
+    <linearGradient id="g7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C99A62"/><stop offset="0.45" stop-color="#A87A4A"/><stop offset="1" stop-color="#6E4628"/></linearGradient>
+    <linearGradient id="g8" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6D2A0"/><stop offset="0.45" stop-color="#C9AC74"/><stop offset="1" stop-color="#8E7244"/></linearGradient>
+    <clipPath id="c9"><path d="M16 90 Q16 88 18 88 L34 88 Q36 88 36 90 L36 109 Q36 111 34 111 L18 111 Q16 111 16 109 Z"/></clipPath>
+    <linearGradient id="g10" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#E2AA6C"/><stop offset="1" stop-color="#A86E3C"/></linearGradient>
+    <clipPath id="c11"><path d="M164 90 Q164 88 166 88 L182 88 Q184 88 184 90 L184 109 Q184 111 182 111 L166 111 Q164 111 164 109 Z"/></clipPath>
+  </defs>
+  <g id="sprite" stroke-linejoin="round">
+    <circle cx="100" cy="100" r="74" fill="url(#g1)"/>
+    <circle cx="100" cy="100" r="74" fill="url(#g2)"/>
+    <path d="M144.6 111.4 L170.7 118.1 M129.4 135.4 L146.6 156.2 M102.9 145.9 L104.7 172.8 M75.4 138.9 L61 161.7 M57.3 117 L32.2 127 M55.4 88.6 L29.3 81.9 M70.6 64.6 L53.4 43.8 M97.1 54.1 L95.3 27.2 M124.6 61.1 L139 38.3 M142.7 83 L167.8 73" fill="none" stroke="#7A7064" stroke-width="2.4" stroke-linecap="round" opacity="0.55"/>
+    <circle cx="100" cy="100" r="44" fill="#2A2630"/>
+    <circle cx="102" cy="104" r="26" fill="url(#g3)"/>
+    <g clip-path="url(#c4)"><circle cx="84" cy="82" r="50" fill="none" stroke="#17141C" stroke-width="18" opacity="0.55"/></g>
+    <g clip-path="url(#c5)"><g transform="translate(4 6)"><circle cx="112" cy="120" r="14" fill="#2B2230" opacity="0.4"/></g></g>
+    <circle cx="112" cy="120" r="14" fill="url(#g6)"/>
+    <circle cx="112" cy="120" r="14" fill="none" stroke="#4A4550" stroke-width="3"/>
+    <circle cx="112" cy="120" r="9" fill="#3C2618"/>
+    <path d="M112 106 V100" fill="none" stroke="#C9A66B" stroke-width="3" stroke-linecap="butt" opacity="1"/>
+    <g transform="translate(4 8)"><rect x="28" y="92" width="144" height="15" rx="6" fill="#2B2230" opacity="0.32"/></g>
+    <rect x="28" y="92" width="144" height="15" rx="6" fill="url(#g7)"/>
+    <rect x="92" y="90" width="32" height="19" rx="5" fill="url(#g8)"/>
+    <path d="M98 90 L100 109 M106 90 L108 109 M114 90 L116 109" fill="none" stroke="#7A5E34" stroke-width="1.8" stroke-linecap="butt" opacity="0.6"/>
+    <path d="M16 90 Q16 88 18 88 L34 88 Q36 88 36 90 L36 109 Q36 111 34 111 L18 111 Q16 111 16 109 Z" fill="#7E4F2B"/>
+    <g clip-path="url(#c9)"><polygon points="16,88 36,88 33.5,90.9 18.5,90.9" fill="#D29A5E"/><polygon points="36,88 36,111 33.5,108.1 33.5,90.9" fill="#6A4122"/><polygon points="36,111 16,111 18.5,108.1 33.5,108.1" fill="#6A4122"/><polygon points="16,111 16,88 18.5,90.9 18.5,108.1" fill="#D29A5E"/></g>
+    <path d="M18.5 92.4 Q18.5 90.9 20 90.9 L32 90.9 Q33.5 90.9 33.5 92.4 L33.5 106.6 Q33.5 108.1 32 108.1 L20 108.1 Q18.5 108.1 18.5 106.6 Z" fill="url(#g10)"/>
+    <path d="M164 90 Q164 88 166 88 L182 88 Q184 88 184 90 L184 109 Q184 111 182 111 L166 111 Q164 111 164 109 Z" fill="#7E4F2B"/>
+    <g clip-path="url(#c11)"><polygon points="164,88 184,88 181.5,90.9 166.5,90.9" fill="#D29A5E"/><polygon points="184,88 184,111 181.5,108.1 181.5,90.9" fill="#6A4122"/><polygon points="184,111 164,111 166.5,108.1 181.5,108.1" fill="#6A4122"/><polygon points="164,111 164,88 166.5,90.9 166.5,108.1" fill="#D29A5E"/></g>
+    <path d="M166.5 92.4 Q166.5 90.9 168 90.9 L180 90.9 Q181.5 90.9 181.5 92.4 L181.5 106.6 Q181.5 108.1 180 108.1 L168 108.1 Q166.5 108.1 166.5 106.6 Z" fill="url(#g10)"/>
+    <path d="M184 99.5 H192 V116" fill="none" stroke="#4A4550" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

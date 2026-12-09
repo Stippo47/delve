@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">
+  <!-- Statue: The Paladin cast in old bronze, sword and shield, on a plinth two cells square: the hero’s own proportions, turned to metal. (round 25, lane r25-rooms) -->
+  <defs>
+    <clipPath id="c1"><path d="M19.9 6.1 Q22 4 25 4 L175 4 Q178 4 180.1 6.1 L193.9 19.9 Q196 22 196 25 L196 175 Q196 178 193.9 180.1 L180.1 193.9 Q178 196 175 196 L25 196 Q22 196 19.9 193.9 L6.1 180.1 Q4 178 4 175 L4 25 Q4 22 6.1 19.9 Z"/></clipPath>
+    <linearGradient id="g2" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#ABA295"/><stop offset="1" stop-color="#857B6E"/></linearGradient>
+    <clipPath id="c3"><path d="M19.9 6.1 Q22 4 25 4 L175 4 Q178 4 180.1 6.1 L193.9 19.9 Q196 22 196 25 L196 175 Q196 178 193.9 180.1 L180.1 193.9 Q178 196 175 196 L25 196 Q22 196 19.9 193.9 L6.1 180.1 Q4 178 4 175 L4 25 Q4 22 6.1 19.9 Z"/></clipPath>
+    
+<radialGradient id="hpaladin_gHand" cx="0.38" cy="0.35" r="0.75"><stop offset="0" stop-color="#F8D4B2"/><stop offset="1" stop-color="#DFA57F"/></radialGradient>
+<linearGradient id="hpaladin_gFace" x1="0" y1="94.8" x2="0" y2="153.1" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#D9A27F"/><stop offset="0.2" stop-color="#E6B590"/><stop offset="0.45" stop-color="#F2C7A0"/><stop offset="0.85" stop-color="#F4CBA6"/><stop offset="1" stop-color="#E6B590"/></linearGradient>
+<linearGradient id="hpaladin_gFaceSide" x1="100" y1="0" x2="156" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8A4E36" stop-opacity="0"/><stop offset="1" stop-color="#8A4E36" stop-opacity="0.28"/></linearGradient>
+<linearGradient id="hpaladin_g1" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#5B8CDB"/><stop offset="1" stop-color="#2E5AA8"/></linearGradient>
+<path id="hpaladin_s1" data-part="cape" d="M 40 96 C 24 76 18 46 30 22 Q 44 -2 64 12 Q 82 -6 100 8 Q 118 -6 136 12 Q 156 -2 170 22 C 182 46 176 76 160 96 Z"/>
+<linearGradient id="hpaladin_g2" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1F3F7A" stop-opacity="0"/><stop offset="1" stop-color="#1F3F7A" stop-opacity="0.45"/></linearGradient>
+<clipPath id="hpaladin_c2"><use href="#hpaladin_s1"/></clipPath>
+<linearGradient id="hpaladin_g3" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#4F7FCF"/><stop offset="1" stop-color="#3462B0"/></linearGradient>
+<path id="hpaladin_s3" data-part="shoulders" d="M 26 108 C 26 82 54 76 100 76 C 146 76 174 82 174 108 C 174 134 146 140 100 140 C 54 140 26 134 26 108 Z"/>
+<clipPath id="hpaladin_u4"><use href="#hpaladin_s1"/></clipPath>
+<linearGradient id="hpaladin_g4" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1F3F7A" stop-opacity="0"/><stop offset="1" stop-color="#1F3F7A" stop-opacity="0.4"/></linearGradient>
+<linearGradient id="hpaladin_g5" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#B4BCC8"/><stop offset="1" stop-color="#7D879A"/></linearGradient>
+<path id="hpaladin_s5" data-part="pauldron" d="M 17 110 C 17 93.4 29.1 80 44 80 C 58.9 80 71 93.4 71 110 C 71 126.6 58.9 140 44 140 C 29.1 140 17 126.6 17 110 Z"/>
+<clipPath id="hpaladin_u6"><use href="#hpaladin_s1"/><use href="#hpaladin_s3"/></clipPath>
+<linearGradient id="hpaladin_g6" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4A5468" stop-opacity="0"/><stop offset="1" stop-color="#4A5468" stop-opacity="0.42"/></linearGradient>
+<clipPath id="hpaladin_c7"><use href="#hpaladin_s5"/></clipPath>
+<path id="hpaladin_s8" data-part="pauldron" d="M 129 110 C 129 93.4 141.1 80 156 80 C 170.9 80 183 93.4 183 110 C 183 126.6 170.9 140 156 140 C 141.1 140 129 126.6 129 110 Z"/>
+<clipPath id="hpaladin_u9"><use href="#hpaladin_s1"/><use href="#hpaladin_s3"/><use href="#hpaladin_s5"/></clipPath>
+<clipPath id="hpaladin_c10"><use href="#hpaladin_s8"/></clipPath>
+<path id="hpaladin_s11" data-part="head" d="M 100 47.8 C 129.6 47.8 147.8 68.7 147.8 98.3 C 147.8 122.6 136.5 140 120.9 147.8 C 113.9 151.3 107 153.1 100 153.1 C 93 153.1 86.1 151.3 79.1 147.8 C 63.5 140 52.1 122.6 52.1 98.3 C 52.1 68.7 70.4 47.8 100 47.8 Z"/>
+<clipPath id="hpaladin_u12"><use href="#hpaladin_s1"/><use href="#hpaladin_s3"/><use href="#hpaladin_s5"/><use href="#hpaladin_s8"/></clipPath>
+<clipPath id="hpaladin_c13"><use href="#hpaladin_s11"/></clipPath>
+<linearGradient id="hpaladin_g7" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#E3E7ED"/><stop offset="1" stop-color="#A9B2C0"/></linearGradient>
+<path id="hpaladin_s14" data-part="sallet" d="M 46 118 C 38 70 62 40 100 40 C 138 40 162 70 154 118 C 151 128 139 128 137 117 C 133 106 120 100 100 100 C 80 100 67 106 63 117 C 61 128 49 128 46 118 Z"/>
+<clipPath id="hpaladin_u15"><use href="#hpaladin_s1"/><use href="#hpaladin_s3"/><use href="#hpaladin_s5"/><use href="#hpaladin_s8"/><use href="#hpaladin_s11"/></clipPath>
+<linearGradient id="hpaladin_g8" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4A5468" stop-opacity="0"/><stop offset="1" stop-color="#4A5468" stop-opacity="0.45"/></linearGradient>
+<clipPath id="hpaladin_c16"><use href="#hpaladin_s14"/></clipPath>
+<linearGradient id="hpaladin_g9" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#F9CB5C"/><stop offset="1" stop-color="#E09A2E"/></linearGradient>
+<path id="hpaladin_s17" data-part="comb" d="M 100 26 C 109 38 110 76 106 98 L 94 98 C 90 76 91 38 100 26 Z"/>
+<clipPath id="hpaladin_u18"><use href="#hpaladin_s1"/><use href="#hpaladin_s3"/><use href="#hpaladin_s5"/><use href="#hpaladin_s8"/><use href="#hpaladin_s11"/><use href="#hpaladin_s14"/></clipPath>
+<linearGradient id="hpaladin_g10" x1="0.4" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A86A16" stop-opacity="0"/><stop offset="1" stop-color="#A86A16" stop-opacity="0.6"/></linearGradient>
+<path id="hpaladin_s19" data-part="shield" d="M 14 126 C 38 117 68 117 90 126 C 92 160 79 186 52 203 C 25 186 12 160 14 126 Z"/>
+<clipPath id="hpaladin_u20"><use href="#hpaladin_s1"/><use href="#hpaladin_s3"/><use href="#hpaladin_s5"/><use href="#hpaladin_s8"/><use href="#hpaladin_s11"/><use href="#hpaladin_s14"/><use href="#hpaladin_s17"/></clipPath>
+<linearGradient id="hpaladin_g11" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A86A16" stop-opacity="0"/><stop offset="1" stop-color="#A86A16" stop-opacity="0.4"/></linearGradient>
+<clipPath id="hpaladin_c21"><use href="#hpaladin_s19"/></clipPath>
+<path id="hpaladin_s22" data-part="pommel" d="M 163.3 103.7 C 165.6 100.3 170.3 99.4 173.7 101.7 C 177.1 104 178 108.7 175.7 112.1 C 173.4 115.5 168.7 116.4 165.3 114.1 C 161.9 111.8 161 107.1 163.3 103.7 Z"/>
+<clipPath id="hpaladin_u23"><use href="#hpaladin_s1"/><use href="#hpaladin_s3"/><use href="#hpaladin_s5"/><use href="#hpaladin_s8"/><use href="#hpaladin_s11"/><use href="#hpaladin_s14"/><use href="#hpaladin_s17"/><use href="#hpaladin_s19"/></clipPath>
+<path id="hpaladin_s24" d="M 166.6 109.6 L 169.1 111.2 C 170.4 112.2 170.8 114 169.9 115.4 L 158.7 132 C 157.8 133.4 155.9 133.7 154.5 132.8 L 152 131.1 C 150.7 130.2 150.3 128.3 151.2 126.9 L 162.4 110.4 C 163.3 109 165.2 108.6 166.6 109.6 Z"/>
+<clipPath id="hpaladin_u25"><use href="#hpaladin_s1"/><use href="#hpaladin_s3"/><use href="#hpaladin_s5"/><use href="#hpaladin_s8"/><use href="#hpaladin_s11"/><use href="#hpaladin_s14"/><use href="#hpaladin_s17"/><use href="#hpaladin_s19"/><use href="#hpaladin_s22"/></clipPath>
+<path id="hpaladin_s26" data-part="blade" d="M 139.7 132.4 L 157.9 144.7 L 131.7 183.7 L 106.9 200.8 L 113.4 171.4 Z"/>
+<clipPath id="hpaladin_u27"><use href="#hpaladin_s1"/><use href="#hpaladin_s3"/><use href="#hpaladin_s5"/><use href="#hpaladin_s8"/><use href="#hpaladin_s11"/><use href="#hpaladin_s14"/><use href="#hpaladin_s17"/><use href="#hpaladin_s19"/><use href="#hpaladin_s22"/><use href="#hpaladin_s24"/></clipPath>
+<clipPath id="hpaladin_c28"><use href="#hpaladin_s26"/></clipPath>
+<path id="hpaladin_s29" data-part="crossguard" d="M 138.4 118.3 L 171.5 140.6 C 173.8 142.2 174.4 145.3 172.9 147.6 L 172.3 148.4 C 170.8 150.7 167.7 151.3 165.4 149.8 L 132.2 127.4 C 129.9 125.9 129.3 122.7 130.9 120.5 L 131.4 119.6 C 133 117.3 136.1 116.7 138.4 118.3 Z"/>
+<clipPath id="hpaladin_u30"><use href="#hpaladin_s1"/><use href="#hpaladin_s3"/><use href="#hpaladin_s5"/><use href="#hpaladin_s8"/><use href="#hpaladin_s11"/><use href="#hpaladin_s14"/><use href="#hpaladin_s17"/><use href="#hpaladin_s19"/><use href="#hpaladin_s22"/><use href="#hpaladin_s24"/><use href="#hpaladin_s26"/></clipPath>
+<linearGradient id="hpaladin_g12" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A86A16" stop-opacity="0"/><stop offset="1" stop-color="#A86A16" stop-opacity="0.5"/></linearGradient>
+<path id="hpaladin_s31" d="M 156 111.5 L 164 111.5 C 168.4 111.5 172 115.1 172 119.5 L 172 124.5 C 172 128.9 168.4 132.5 164 132.5 L 156 132.5 C 151.6 132.5 148 128.9 148 124.5 L 148 119.5 C 148 115.1 151.6 111.5 156 111.5 Z"/>
+<clipPath id="hpaladin_u32"><use href="#hpaladin_s1"/><use href="#hpaladin_s3"/><use href="#hpaladin_s5"/><use href="#hpaladin_s8"/><use href="#hpaladin_s11"/><use href="#hpaladin_s14"/><use href="#hpaladin_s17"/><use href="#hpaladin_s19"/><use href="#hpaladin_s22"/><use href="#hpaladin_s24"/><use href="#hpaladin_s26"/><use href="#hpaladin_s29"/></clipPath>
+<path id="hpaladin_pBlade" d="M -14.5 17 L 14.5 17 L 13 58 L 0 77 L -13 58 Z"/>
+<path id="hpaladin_pGuard" d="M -26 9 Q 0 5 26 9 Q 29.5 12.5 26 16.5 Q 0 20.5 -26 16.5 Q -29.5 12.5 -26 9 Z"/>
+<clipPath id="hpaladin_pcBlade"><use href="#hpaladin_pBlade"/></clipPath>
+<clipPath id="hpaladin_pcGuard"><use href="#hpaladin_pGuard"/><use href="#hpaladin_pBlade"/></clipPath>
+<clipPath id="hpaladin_pcBack"><use href="#hpaladin_s1" transform="rotate(-37) translate(-154 -142)"/></clipPath>
+<clipPath id="hpaladin_pcWpn"><g transform="translate(154 142) rotate(37)"><use href="#hpaladin_pBlade"/><use href="#hpaladin_pGuard"/><use href="#hpaladin_fistR"/></g></clipPath>
+<path id="hpaladin_fistR" d="M -4.5 -13.5 L 5.3 -13.5 Q 7.9 -13.5 7.9 -10.5 A 3.52 3.52 0 0 1 7.9 -5.25 A 3.52 3.52 0 0 1 7.9 0 A 3.52 3.52 0 0 1 7.9 5.25 A 3.52 3.52 0 0 1 7.9 10.5 Q 7.9 13.5 5.3 13.5 L -4.5 13.5 Q -10.5 13.5 -10.5 7.5 L -10.5 -7.5 Q -10.5 -13.5 -4.5 -13.5 Z"/>
+
+    <filter id="g4" color-interpolation-filters="sRGB" x="-5%" y="-5%" width="110%" height="110%"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.14 0.38 0.61 0.80"/><feFuncG type="table" tableValues="0.15 0.36 0.56 0.72"/><feFuncB type="table" tableValues="0.11 0.25 0.38 0.48"/></feComponentTransfer></filter>
+  </defs>
+  <g id="sprite" stroke-linejoin="round">
+    <path d="M19.9 6.1 Q22 4 25 4 L175 4 Q178 4 180.1 6.1 L193.9 19.9 Q196 22 196 25 L196 175 Q196 178 193.9 180.1 L180.1 193.9 Q178 196 175 196 L25 196 Q22 196 19.9 193.9 L6.1 180.1 Q4 178 4 175 L4 25 Q4 22 6.1 19.9 Z" fill="#6C6359"/>
+    <g clip-path="url(#c1)"><polygon points="22,4 178,4 170.2,13.6 29.8,13.6" fill="#B7AE9F"/><polygon points="178,4 196,22 186.4,29.8 170.2,13.6" fill="#958C7F"/><polygon points="196,22 196,178 186.4,170.2 186.4,29.8" fill="#5A5249"/><polygon points="196,178 178,196 170.2,186.4 186.4,170.2" fill="#5A5249"/><polygon points="178,196 22,196 29.8,186.4 170.2,186.4" fill="#5A5249"/><polygon points="22,196 4,178 13.6,170.2 29.8,186.4" fill="#6C6359"/><polygon points="4,178 4,22 13.6,29.8 13.6,170.2" fill="#B7AE9F"/><polygon points="4,22 22,4 29.8,13.6 13.6,29.8" fill="#B7AE9F"/></g>
+    <path d="M27.9 15.5 Q29.8 13.6 32.5 13.6 L167.5 13.6 Q170.2 13.6 172.1 15.5 L184.5 27.9 Q186.4 29.8 186.4 32.5 L186.4 167.5 Q186.4 170.2 184.5 172.1 L172.1 184.5 Q170.2 186.4 167.5 186.4 L32.5 186.4 Q29.8 186.4 27.9 184.5 L15.5 172.1 Q13.6 170.2 13.6 167.5 L13.6 32.5 Q13.6 29.8 15.5 27.9 Z" fill="url(#g2)"/>
+    <g clip-path="url(#c3)"><g transform="translate(9 12)" opacity="0.32"><g transform="translate(100 100) scale(0.84) translate(-100 -100)"><circle cx="100" cy="104" r="74" fill="#2B2230"/></g></g></g>
+    <g transform="translate(100 100) scale(0.84) translate(-100 -100)"><g filter="url(#g4)"><g id="hpaladin_figure">
+<g id="hpaladin_back" data-pivot="100 88">
+  
+  <use href="#hpaladin_s1" fill="url(#hpaladin_g1)"/>
+  <use href="#hpaladin_s1" fill="url(#hpaladin_g2)"/>
+  <g clip-path="url(#hpaladin_c2)"><path d="M 100 -10 C 96 30 96 60 100 96 L 104 96 C 100 60 100 30 104 -10 Z" fill="#244C92" opacity="0.5"/></g>
+</g>
+<g id="hpaladin_arm-r" data-pivot="150 108">
+  
+  <g transform="translate(154 142) rotate(37)">
+    <use href="#hpaladin_pBlade" transform="translate(0 3)" fill="#2B2230" opacity="0.22" clip-path="url(#hpaladin_pcBack)"/>
+    <use href="#hpaladin_pBlade" fill="url(#hpaladin_g7)"/>
+    <g clip-path="url(#hpaladin_pcBlade)"><rect x="0" y="0" width="20" height="120" fill="#6F7A8E" opacity="0.5"/><rect x="-1.2" y="20" width="2.4" height="64" fill="#F4F6FA" opacity="0.55"/></g>
+    <rect x="-4.5" y="-30" width="9" height="40" rx="3" fill="#6E4222"/>
+    <circle cx="0" cy="-32" r="7.5" fill="url(#hpaladin_g9)"/>
+    <g clip-path="url(#hpaladin_pcBlade)"><use href="#hpaladin_pGuard" transform="translate(0 4)" fill="#2B2230" opacity="0.3"/></g>
+    <use href="#hpaladin_pGuard" fill="url(#hpaladin_g9)"/>
+    <use href="#hpaladin_pGuard" fill="url(#hpaladin_g12)"/>
+    <g clip-path="url(#hpaladin_pcGuard)"><use href="#hpaladin_fistR" transform="translate(0 3)" fill="#2B2230" opacity="0.3"/></g>
+    <use href="#hpaladin_fistR" fill="url(#hpaladin_gHand)"/>
+  </g>
+</g>
+<g id="hpaladin_body">
+  
+  <g clip-path="url(#hpaladin_u4)"><use href="#hpaladin_s3" transform="translate(0 3)" fill="#2B2230" opacity="0.28"/></g>
+  <use href="#hpaladin_s3" fill="url(#hpaladin_g3)"/>
+  <use href="#hpaladin_s3" fill="url(#hpaladin_g4)"/>
+  
+  <g clip-path="url(#hpaladin_pcWpn)"><use href="#hpaladin_s8" transform="translate(-1 5)" fill="#2B2230" opacity="0.32"/><use href="#hpaladin_s3" transform="translate(0 5)" fill="#2B2230" opacity="0.32"/><use href="#hpaladin_s11" transform="translate(0 5)" fill="#2B2230" opacity="0.32"/></g>
+  
+  <g clip-path="url(#hpaladin_u6)"><use href="#hpaladin_s5" transform="translate(0 3)" fill="#2B2230" opacity="0.28"/></g>
+  <use href="#hpaladin_s5" fill="url(#hpaladin_g5)"/>
+  <use href="#hpaladin_s5" fill="url(#hpaladin_g6)"/>
+  <g clip-path="url(#hpaladin_c7)"><path d="M 17 128 C 17 120.3 29.1 114 44 114 C 58.9 114 71 120.3 71 128 C 71 135.7 58.9 142 44 142 C 29.1 142 17 135.7 17 128 Z" fill="#8A93A3" opacity="0.45"/></g>
+  
+  <g clip-path="url(#hpaladin_u9)"><use href="#hpaladin_s8" transform="translate(0 3)" fill="#2B2230" opacity="0.28"/></g>
+  <use href="#hpaladin_s8" fill="url(#hpaladin_g5)"/>
+  <use href="#hpaladin_s8" fill="url(#hpaladin_g6)"/>
+  <g clip-path="url(#hpaladin_c10)"><path d="M 129 128 C 129 120.3 141.1 114 156 114 C 170.9 114 183 120.3 183 128 C 183 135.7 170.9 142 156 142 C 141.1 142 129 135.7 129 128 Z" fill="#8A93A3" opacity="0.45"/></g>
+  
+  <g clip-path="url(#hpaladin_u12)"><use href="#hpaladin_s11" transform="translate(0 5)" fill="#2B2230" opacity="0.3"/></g>
+  <use href="#hpaladin_s11" fill="url(#hpaladin_gFace)"/>
+  <g clip-path="url(#hpaladin_c13)"><rect x="100" y="40" width="56" height="120" fill="url(#hpaladin_gFaceSide)"/></g>
+  <path d="M96 136.5 Q100 139 104 136.5" fill="none" stroke="#C98868" stroke-width="2.5" stroke-linecap="round"/>
+  
+  <g clip-path="url(#hpaladin_u15)"><use href="#hpaladin_s14" transform="translate(0 4)" fill="#2B2230" opacity="0.3"/></g>
+  <use href="#hpaladin_s14" fill="url(#hpaladin_g7)"/>
+  <use href="#hpaladin_s14" fill="url(#hpaladin_g8)"/>
+  <g clip-path="url(#hpaladin_c16)"><path d="M 40 112 C 60 100 80 96 100 96 C 120 96 140 100 160 112 L 160 140 L 40 140 Z" fill="#7F8898" opacity="0.35"/></g>
+  
+  <g clip-path="url(#hpaladin_u18)"><use href="#hpaladin_s17" transform="translate(0 3)" fill="#2B2230" opacity="0.28"/></g>
+  <use href="#hpaladin_s17" fill="url(#hpaladin_g9)"/>
+  <use href="#hpaladin_s17" fill="url(#hpaladin_g10)"/>
+</g>
+<g id="hpaladin_arm-l" data-pivot="50 108">
+  
+  <g clip-path="url(#hpaladin_u20)"><use href="#hpaladin_s19" transform="translate(0 3)" fill="#2B2230" opacity="0.28"/></g>
+  <use href="#hpaladin_s19" fill="url(#hpaladin_g9)"/>
+  <use href="#hpaladin_s19" fill="url(#hpaladin_g11)"/>
+  <g clip-path="url(#hpaladin_c21)"><path d="M 23 132 C 43 125 61 125 81 132 C 82 158 72 178 52 192 C 32 178 22 158 23 132 Z" fill="#3D6CC0"/><path d="M 52 110 L 52 210 L 95 210 L 95 110 Z" fill="#1F3F7A" opacity="0.35"/><path d="M 23 132 C 43 125 61 125 81 132 L 81 140 C 61 133 43 133 23 140 Z" fill="#6F9BE6" opacity="0.6"/></g>
+</g>
+</g>
+</g></g>
+  </g>
+</svg>

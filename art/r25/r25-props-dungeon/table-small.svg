@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">
+  <!-- Writing table: A small square table: an open book, an ink pot with its quill, an unlit candle. (round 25, lane r25-rooms) -->
+  <defs>
+    <clipPath id="c1"><path d="M28 37 Q28 34 31 34 L169 34 Q172 34 172 37 L172 163 Q172 166 169 166 L31 166 Q28 166 28 163 Z"/></clipPath>
+    <linearGradient id="g2" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#C89A68"/><stop offset="1" stop-color="#9A6A40"/></linearGradient>
+    <clipPath id="c3"><path d="M31.6 39.3 Q31.6 37.3 33.6 37.3 L166.4 37.3 Q168.4 37.3 168.4 39.3 L168.4 160.7 Q168.4 162.7 166.4 162.7 L33.6 162.7 Q31.6 162.7 31.6 160.7 Z"/></clipPath>
+    <linearGradient id="g4" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#F2EAD6"/><stop offset="1" stop-color="#D6C9AC"/></linearGradient>
+    <linearGradient id="g5" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#EDE4CE"/><stop offset="1" stop-color="#CFC1A2"/></linearGradient>
+    <linearGradient id="g6" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#5A6A7A"/><stop offset="1" stop-color="#2E3A48"/></linearGradient>
+    <linearGradient id="g7" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#8E8890"/><stop offset="1" stop-color="#55505A"/></linearGradient>
+    <linearGradient id="g8" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#F4EAD2"/><stop offset="1" stop-color="#D3C6A8"/></linearGradient>
+  </defs>
+  <g id="sprite" stroke-linejoin="round">
+    <path d="M28 37 Q28 34 31 34 L169 34 Q172 34 172 37 L172 163 Q172 166 169 166 L31 166 Q28 166 28 163 Z" fill="#6E4628"/>
+    <g clip-path="url(#c1)"><polygon points="28,34 172,34 168.4,37.3 31.6,37.3" fill="#B98A58"/><polygon points="172,34 172,166 168.4,162.7 168.4,37.3" fill="#5E3C22"/><polygon points="172,166 28,166 31.6,162.7 168.4,162.7" fill="#5E3C22"/><polygon points="28,166 28,34 31.6,37.3 31.6,162.7" fill="#B98A58"/></g>
+    <path d="M31.6 40.2 Q31.6 37.3 34.5 37.3 L165.5 37.3 Q168.4 37.3 168.4 40.2 L168.4 159.9 Q168.4 162.7 165.5 162.7 L34.5 162.7 Q31.6 162.7 31.6 159.9 Z" fill="url(#g2)"/>
+    <g clip-path="url(#c3)"><path d="M32 78 H168 M32 122 H168" fill="none" stroke="#7A5030" stroke-width="2" stroke-linecap="round" opacity="0.4"/></g>
+    <g transform="translate(2 3)"><rect x="54" y="74" width="80" height="56" rx="3" fill="#2B2230" opacity="0.3"/></g>
+    <rect x="54" y="74" width="80" height="56" rx="3" fill="#6E3A3A"/>
+    <rect x="58" y="77" width="35" height="50" rx="2" fill="url(#g4)"/>
+    <rect x="95" y="77" width="35" height="50" rx="2" fill="url(#g5)"/>
+    <path d="M63 88 H88 M63 96 H86 M63 104 H88 M100 88 H125 M100 96 H122 M100 104 H125 M100 112 H118" fill="none" stroke="#8A7E66" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
+    <g transform="translate(1 2.5)"><circle cx="148" cy="64" r="7" fill="#2B2230" opacity="0.3"/></g>
+    <circle cx="148" cy="64" r="7" fill="url(#g6)"/>
+    <circle cx="148" cy="64" r="3.5" fill="#101820"/>
+    <path d="M150 62 L170 40 Q172 44 168 48 Z" fill="#EDE6D8"/>
+    <g transform="translate(1 2.5)"><circle cx="54" cy="148" r="6.5" fill="#2B2230" opacity="0.3"/></g>
+    <circle cx="54" cy="148" r="6.5" fill="url(#g7)"/>
+    <circle cx="54" cy="148" r="3.6" fill="url(#g8)"/>
+    <circle cx="54" cy="148" r="1" fill="#3A3430"/>
+  </g>
+</svg>
