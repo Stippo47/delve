@@ -103,7 +103,7 @@ window.arena = async (spec) => {
 // one item: the weapon alone (as an icon, filling its box) and held by the plain person, both large; then the person
 // holding it at game size, four facings, on a light and a dark floor
 window.item = async (spec) => {
-  const S = spec.px || 760, held = res({ ...spec, hold: spec.hold || {} }), solo = res({ ...spec, hold: null });
+  const S = spec.px || 600, held = res({ ...spec, hold: spec.hold || {} }), solo = res({ ...spec, hold: null });
   const bk = S / 248, gk = PXU * held.sizeU / 220, gcell = Math.max(64, Math.ceil(220 * gk * 1.25));
   const A = await ready(solo.url, 220 * bk, solo.sizeU), B = await ready(held.url, 220 * bk, held.sizeU), G = await ready(held.url, 220 * gk, held.sizeU);
   const W = S * 2 + 90, head = 74, H = head + S + 34 + gcell * 2 + 52;

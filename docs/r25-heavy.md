@@ -72,7 +72,11 @@ through the game renderer.
    javelin = the Bulwark and Harpooner (the fist at the shoulder's outer edge, the shaft nearly upright, bare shaft to
    the head, the butt showing behind the shoulder), pitchfork = the Haymaker (turned 18 in and slid toward the middle),
    two-handers (scythe, halberd, glaive, great axe, maul) = the Granny (the shaft in from behind the right shoulder,
-   both fists at the right side, the head out in front; no hand on the face). The weapon and its fists are `#arm-r`,
+   both fists at the right side, the head out in front; no hand on the face). Two holds named in the brief are not
+   used: the Digger's (the haft from behind the left shoulder, one fist) because the Granny's keeps both fists on the
+   weapon arm's side and every two-hander here then swings from one side; the Valkyrie's spear across the front
+   (turned 52) because the Bulwark's and Harpooner's upright hold is what the other three spear heroes share. The
+   Paladin holds a sword, so the mace is sized to the Tower's flanged mace, the game's one approved mace. The weapon and its fists are `#arm-r`,
    drawn before `#body` (the haft runs under the shoulder; the body's shadow falls on it where it comes out), the fist
    is the heroes' wrapped fist (`fistR`, knuckles outward) drawn over the grip, sized from the build's own fist. Sizes
    match the hero's piece (the Tower's mace head is 51 wide; the Berserker's ball 16.5 with tips at 27.5; the
