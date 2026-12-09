@@ -10,26 +10,26 @@
    "title": "Sporeling: which way?",
    "text": "Your note: no arms, a little strange. Four different directions. Which one?",
    "why": "It never got past plain. Each picture is large, then game size beside the brute, Ent and Wisp.",
-   "pick": "a",
-   "details": "Round 25's plain violet cap (option 0, in the spread) is kept as it is for comparison. The four tries before this (a wavy cap, a clump, a veil, small side caps) each read as something else, so these are four separate directions rather than another polish.\n\nA: a little mushroom person: the heroes' face in pale mushroom flesh under a broad violet cap, two mitts. Reads at once, has a front. Off: it will remind people of a famous game's mushroom helper; the spots echo the brute's.\n\nB: a puffball, its pale skin cracked into plates. Its own shape and colour. Off: reads as a turtle shell or a football; no front.\n\nC: all cap, a ribbed violet bell cap with two tiny feet, no hands. Simplest. Off: nearly as plain as 0 at game size; the feet read as a beetle's.\n\nD: an earthstar, a violet ball on a star of six thick rays it walks on, no hands. The most original. Off: reads as a flower or a star first; same from every side, so no front.\n\nMy pick is A: the only one that reads as both a mushroom and a creature with a front at game size, in the heroes' language like the pixie.",
+   "pick": "a2",
+   "details": "Round 25's plain violet cap (option 0) is kept as it is for comparison, in the spread with a fifth try, C. The four tries before this (a wavy cap, a clump, a veil, small side caps) each read as something else, so these are separate directions rather than another polish.\n\nA1: a little mushroom person: the heroes' face in pale mushroom flesh under a broad, low ochre cap, its gills showing as a fringe round the face, two mitts. Reads as a mushroom with a front. Off: at game size the wide brown cap can read as a bread roll or a bean.\n\nA2: the same face under a tall peaked violet cap leaning back, its point trailing behind, a darker ring round the brim. The clearest outline and facing of all. Off: can read as a garlic bulb or a gnome's hat at a glance.\n\nB: a puffball, its pale skin cracked into plates. Its own shape and colour. Off: reads as a turtle shell or a football; no front.\n\nD: an earthstar, a violet ball on a star of six thick rays it walks on. The most original. Off: reads as a flower or a star first; same from every side.\n\nC (in the spread): a ribbed violet cap with two tiny feet. Off: nearly as plain as 0 at game size.\n\nMy pick is A2: a mushroom and a creature with a front at game size, with an outline nothing else in the game has.",
    "options": [
     {
-     "id": "a",
-     "label": "A: face under the cap",
-     "text": "The heroes' face under a cap.",
-     "image": "../../../docs/clips/spore26/sporeling-a.png"
+     "id": "a1",
+     "label": "A1: wide gilled cap",
+     "text": "A face under a wide ochre cap.",
+     "image": "../../../docs/clips/spore26/sporeling-a1.png"
+    },
+    {
+     "id": "a2",
+     "label": "A2: peaked cap",
+     "text": "A face under a peaked violet cap.",
+     "image": "../../../docs/clips/spore26/sporeling-a2.png"
     },
     {
      "id": "b",
      "label": "B: a puffball",
      "text": "Cracked puffball skin.",
      "image": "../../../docs/clips/spore26/sporeling-b.png"
-    },
-    {
-     "id": "c",
-     "label": "C: all cap, tiny feet",
-     "text": "Ribbed cap, tiny feet.",
-     "image": "../../../docs/clips/spore26/sporeling-c.png"
     },
     {
      "id": "d",
@@ -44,10 +44,10 @@
    "kind": "board",
    "rarity": "common",
    "title": "Sporeling: all five",
-   "text": "The four new directions, today's sporeling (0), and all five side by side with the brute, Ent and Wisp.",
+   "text": "All six side by side with the brute, Ent and Wisp, plus today's sporeling (0) and each one large.",
    "why": "Tick any you like. The side-by-side picture shows them at game size together on both floors.",
    "pick": [
-    "a"
+    "a2"
    ],
    "items": [
     {
@@ -64,10 +64,16 @@
      "text": "Round 25's plain violet cap, kept for comparison."
     },
     {
-     "id": "a",
-     "label": "A: face under cap",
-     "image": "../../../docs/clips/spore26/sporeling-a.png",
-     "thumb": "../../../docs/clips/spore26/thumbs/sporeling-a.png"
+     "id": "a1",
+     "label": "A1: wide gilled cap",
+     "image": "../../../docs/clips/spore26/sporeling-a1.png",
+     "thumb": "../../../docs/clips/spore26/thumbs/sporeling-a1.png"
+    },
+    {
+     "id": "a2",
+     "label": "A2: peaked cap",
+     "image": "../../../docs/clips/spore26/sporeling-a2.png",
+     "thumb": "../../../docs/clips/spore26/thumbs/sporeling-a2.png"
     },
     {
      "id": "b",

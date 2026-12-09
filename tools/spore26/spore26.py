@@ -40,10 +40,10 @@ def face_grad(S, gid, top, mid, low):
     return f"url(#{gid})"
 
 
-# ==================================================================== A: a face under the cap
-@option("a", 74, "A: a face under the cap", "a little mushroom person: the heroes' face in pale mushroom flesh under a "
-        "broad violet cap with three big soft spots, two mitts")
-def spore_a():
+# ==================================================================== A (dropped): a face under a spotted cap
+# Lead review: a round cap with big pale spots over a small face is too close to a well-known game's mushroom helper.
+# Kept here (not built) for the record; its SVG and picture are in docs/clips/spore26/work/sporeling-a-spotted.*
+def spore_a_spotted():
     S = Sprite("SPORELING, option A (lane spore26, round 26): a little mushroom person, built the way the heroes and the "
                "pixie are: a round head of pale mushroom flesh with the heroes' face at the front (a mouth, no eyes), "
                "a broad violet cap over the back of it overhanging the sides like a brim, three big soft pale spots "
@@ -63,6 +63,69 @@ def spore_a():
     spots = [(74, 64, 13, 11), (124, 58, 11, 9.5), (150, 92, 9, 8), (100, 86, 7, 6)]
     S.shape(cap, CAPB, shadow=4, sop=0.25,
             decor="".join(f'<path d="{ell(x, y, rx, ry)}" fill="{SPOTC}"/>' for x, y, rx, ry in spots[:3]))
+    return S
+
+
+# ==================================================================== A1, A2: a face under the cap, its own cap
+def face_head(S, gid="gSporeFace"):
+    face = face_grad(S, gid, "#8E7E6A", "#F2E8D2", "#E2D4B6")
+    S.shape(HEAD, fill=face, shadow=0, decor='<rect x="100" y="40" width="56" height="120" fill="url(#gFaceSide)" opacity="0.6"/>')
+    S.mouth(y=141, col="#B89A78")
+
+
+@option("a1", 74, "A1: face under a wide gilled cap", "the heroes' face under a broad low ochre umbrella cap, its "
+        "gills showing as a fringe round the face, faint streaks on the cap, two mitts")
+def spore_a1():
+    S = Sprite("SPORELING, option A1 (lane spore26, round 26): a little mushroom person: the heroes' head in pale "
+               "mushroom flesh with their mouth (no eyes), under a broad, low umbrella cap of muted ochre that is much "
+               "wider than the head; under the cap's front edge its cream gills show as a fringe round the face (the "
+               "toadstool brute's gill lip, the family mark); faint darker streaks painted flat on the cap, running out "
+               "from its crown. No spots. Two mitts (no arms). #arm-l/#arm-r, #body. " + LAY)
+    CAP, STREAK, GILL = "#B08A4E", "#8E6C38", "#EADCB4"
+    for gid, s_ in (("arm-l", -1), ("arm-r", 1)):
+        S.group(gid, (100 + s_ * 44, 128), "a little mitt")
+        mitt(S, 100 + s_ * 54, 142, s_ * 14)
+    S.group("body")
+    face_head(S)
+    cap = blob([(100, 36), (140, 40), (168, 58), (178, 84), (170, 106), (148, 114), (124, 107), (100, 104), (76, 107),
+                (52, 114), (30, 106), (22, 84), (32, 58), (60, 40)], 0.95)
+    # the gills: the cap's own outline dropped a little, so only a crescent shows under its front edge, lined toward
+    # the crown (drawn under the cap, over the head)
+    gl = " ".join(f"M {f(100 + 30 * math.sin(math.radians(a)))} {f(80 + 22 * math.cos(math.radians(a)))} "
+                  f"L {f(100 + 96 * math.sin(math.radians(a)))} {f(80 + 50 * math.cos(math.radians(a)))}"
+                  for a in range(-80, 81, 8))
+    S.shape(cap, GILL, T="translate(0 10)", shadow=0, decor=strokes(gl, "#B8A27A", 2, 0.8))
+    # (v1's streaks all left one point and read as whiskers: now short, faint, spread round the cap, running out
+    # toward the rim)
+    streaks = " ".join(f"M {f(100 + 46 * math.sin(math.radians(a)))} {f(76 - 24 * math.cos(math.radians(a)))} "
+                       f"L {f(100 + 70 * math.sin(math.radians(a)))} {f(76 - 34 * math.cos(math.radians(a)))}"
+                       for a in range(-150, 151, 25) if abs(a) > 10)
+    S.shape(cap, CAP, shadow=4, sop=0.25, decor=strokes(streaks, STREAK, 2.4, 0.3))
+    return S
+
+
+@option("a2", 74, "A2: face under a peaked cap", "the heroes' face under a muted violet peaked cap whose tip "
+        "trails back, a darker ring painted round its brim, two mitts")
+def spore_a2():
+    S = Sprite("SPORELING, option A2 (lane spore26, round 26): a little mushroom person: the heroes' head in pale "
+               "mushroom flesh with their mouth (no eyes), under a tall peaked cap of muted violet (a liberty-cap "
+               "mushroom) leaning back, so from above its point trails out behind the head; a darker ring painted flat "
+               "round the brim, following its edge, and faint streaks running up toward the point. No spots. Two mitts "
+               "(no arms). #arm-l/#arm-r, #body. " + LAY)
+    CAP, RING, STREAK = "#7A6896", "#5C4C7A", "#665482"
+    for gid, s_ in (("arm-l", -1), ("arm-r", 1)):
+        S.group(gid, (100 + s_ * 40, 128), "a little mitt")
+        mitt(S, 100 + s_ * 50, 142, s_ * 12)
+    S.group("body")
+    face_head(S)
+    # a teardrop: the brim round the front and sides, the point trailing back (the cap leans back)
+    cap = blob([(100, 2), (116, 24), (140, 50), (162, 76), (164, 100), (148, 114), (124, 108), (100, 106), (76, 108),
+                (52, 114), (36, 100), (38, 76), (60, 50), (84, 24)], 0.9)
+    inner = blob([(100, 16), (113, 34), (132, 56), (150, 78), (151, 96), (140, 102), (122, 97), (100, 95), (78, 97),
+                  (60, 102), (49, 96), (50, 78), (68, 56), (87, 34)], 0.9)
+    ring = f'<path d="{cap} {inner}" fill="{RING}" fill-rule="evenodd" opacity="0.55"/>'
+    streaks = " ".join(f"M {f(100 + dx * 0.25)} 30 Q {f(100 + dx * 0.7)} 60 {f(100 + dx)} 92" for dx in (-36, -14, 14, 36))
+    S.shape(cap, CAP, shadow=4, sop=0.25, decor=strokes(streaks, STREAK, 2.4, 0.5) + ring)
     return S
 
 
