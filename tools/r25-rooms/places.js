@@ -741,7 +741,7 @@ def({
     edgeBand(g, R, { depth: 22, col: shade(CY.grout, 0.04), d: 2, hk: 0.08, lk: 0.1 });
   },
   wall: {
-    D: 15, T: 20, ink: CY.wall, top: CY.top,
+    D: 15, T: 20, ink: CY.wall, top: CY.top, D25: 32, T25: 16, // (round 25) a wall walk wide enough for its merlons
     strip(g, S) {
       const { D, T } = S;
       K.masonry({ base: CY.wall, top: CY.top, courses: 2, bw: 46, joint: 0.15 })(g, { ...S, T: 0 });

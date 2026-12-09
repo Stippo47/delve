@@ -110,8 +110,8 @@ export const pillarBroken = {
 // ---- the fallen column: one cell per piece, so it can lie as long as wanted (a start, any number of middles, an end).
 // The shaft runs the whole cell (x -1.9 .. 201.9 at sc 1, exactly 80 room units), its flutes in the same places in every
 // piece so they run on from one to the next; the joints between drums are a plain straight groove.
-const SH = { y0: 70, y1: 130 }; // the shaft's sides
-const FL = [78, 88, 100, 112, 122]; // flute lines, along the shaft
+const SH = { y0: 46, y1: 154 }; // the shaft's sides (about the standing column's width)
+const FL = [58, 74, 90, 106, 122, 138]; // flute lines, along the shaft
 function drum(A, x0, x1, { jointL = true, jointR = true } = {}) {
   const s = rect(x0, SH.y0, x1 - x0, SH.y1 - SH.y0, 2.5), out = [];
   out.push(drop(s, 0, 9, 0.3));
@@ -135,7 +135,7 @@ export const fallenStart = {
     const ring = rect(40, SH.y0 - 6, 16, SH.y1 - SH.y0 + 12, 3);
     A.add(drop(ring, 0, 8, 0.3), ring({ fill: A.lin3('#E6DFD1', '#CFC5B3', '#8A7E6C', 0.42, 0, 0, 0, 1) }));
     // the abacus: a square block lying on its side, taller than everything else, its top face and its end face
-    A.add(slab(A, box(6, 46, 36, 108), { k: 0.84, cx: 24, cy: 100, top: ['#E2DACB', '#B3A794'], faces: ['#D2C9B9', '#B6AB99', '#857A69', '#71675A'], rx: 2 }));
+    A.add(slab(A, box(4, 24, 40, 152), { k: 0.86, cx: 24, cy: 100, top: ['#E2DACB', '#B3A794'], faces: ['#D2C9B9', '#B6AB99', '#857A69', '#71675A'], rx: 2 }));
   },
 };
 export const fallenEnd = {
@@ -143,7 +143,7 @@ export const fallenEnd = {
   what: 'The broken end of a fallen column: the shaft snapped off in a rough break, a chip or two beside it.',
   draw(A) {
     const R = rng(5), br = [];
-    for (let i = 0; i <= 8; i++) { const y = SH.y0 + (SH.y1 - SH.y0) * i / 8; br.push([132 + (R() - 0.5) * 22 + (i % 2 ? 8 : 0), y]); }
+    for (let i = 0; i <= 10; i++) { const y = SH.y0 + (SH.y1 - SH.y0) * i / 10; br.push([132 + (R() - 0.5) * 22 + (i % 2 ? 8 : 0), y]); }
     const shape = P(`M-1.9 ${SH.y0} L${br.map((p) => f(p[0]) + ' ' + f(p[1])).join(' L')} L-1.9 ${SH.y1} Z`);
     A.add(drop(shape, 0, 9, 0.3), shape({ fill: A.lin3('#ECE5D8', '#D6CCBA', '#8E8270', 0.42, 0, 0, 0, 1) }));
     A.add(A.in(shape({}), line(FL.map((y) => `M-2 ${y} H160`).join(' '), '#7E7262', 1.6, 0.32)));
@@ -151,7 +151,7 @@ export const fallenEnd = {
     // the break's face: the end of the shaft seen a little, paler, a few facets
     const face = P(`M${br.map((p) => f(p[0] - 6) + ' ' + f(p[1])).join(' L')} L${br.slice().reverse().map((p) => f(p[0] + 3) + ' ' + f(p[1])).join(' L')} Z`);
     A.add(face({ fill: '#B9AD99' }));
-    A.add(chip(A, 168, 82, 7, 11), chip(A, 160, 124, 5, 13), chip(A, 182, 104, 4, 17));
+    A.add(chip(A, 170, 70, 7, 11), chip(A, 164, 132, 5, 13), chip(A, 184, 100, 4, 17));
   },
 };
 
