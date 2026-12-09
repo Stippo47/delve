@@ -43,11 +43,11 @@ const panel = (g, x, y, w, h, c) => { g.fillStyle = c; g.beginPath(); g.roundRec
 //   the same thickness relative to the piece as in the game
 window.item = async (spec) => {
   const S = spec.px || 620, sizeU = spec.sizeU || HERO();
-  const head = 76, gap = 24, W = spec.alone ? S * 2 + gap * 3 : S + gap * 2;
-  const gk = PXU * sizeU / 220, gcell = Math.max(64, Math.ceil(220 * gk * 1.12)), H = head + S + 16 + Math.ceil(gcell * 1.15) + 34;
+  const head = 76, gap = 24, gk = PXU * sizeU / 220, gcell = Math.max(64, Math.ceil(220 * gk * 1.12));
+  const W = Math.max(spec.alone ? S * 2 + gap * 3 : S + gap * 2, gcell * 8 + 72), H = head + S + 16 + Math.ceil(gcell * 1.15) + 34;
   const c = cv(W, H), g = c.getContext('2d'); g.fillStyle = BG; g.fillRect(0, 0, W, H);
   text(g, spec.title || '', W / 2, 40, 30, INK, 700, 'center'); text(g, spec.sub || '', W / 2, 66, 17, '#6b6070', 600, 'center');
-  let x = gap;
+  let x = spec.alone ? (W - S * 2 - gap) / 2 : (W - S) / 2;
   if (spec.alone) {
     const a = urlOf({ ...spec.alone, sizeU: sizeU * (spec.alone.k || 1) }), bk = S / 248;
     panel(g, x, head, S, S, PANEL); put(g, await ready(a.url, 220 * bk, a.sizeU), x + S / 2, head + S / 2, bk);

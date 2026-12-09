@@ -48,7 +48,8 @@ const mixc = (a, b, t) => { const p = hx(a), q = hx(b); return to(p[0] + (q[0] -
 const INK = '#2B2230';
 
 // ---------------------------------------------------------------- geometry: shapes as point lists (centre 0,0)
-const f = (v) => String(Math.round(v * 10) / 10);
+let PREC = 10; // (round 25: emblems are built where the field's half-width is 1, so they are written to a thousandth)
+const f = (v) => String(Math.round(v * PREC) / PREC);
 const pathOf = (pts) => 'M ' + pts.map(([x, y]) => `${f(x)} ${f(y)}`).join(' L ') + ' Z';
 const openPath = (pts) => 'M ' + pts.map(([x, y]) => `${f(x)} ${f(y)}`).join(' L ');
 const circ = (cx, cy, r) => `M ${f(cx - r)} ${f(cy)} A ${f(r)} ${f(r)} 0 1 1 ${f(cx + r)} ${f(cy)} A ${f(r)} ${f(r)} 0 1 1 ${f(cx - r)} ${f(cy)} Z`;
@@ -225,7 +226,7 @@ export const FAMILIES = {
     looks: [{ material: 'oak', decor: ['bands'], rough: 1.1 }, { material: 'wood', trim: 'iron', paint: true, decor: ['boss'] }, { material: 'wood', trim: 'steel', paint: true, emblem: 'pale', decor: ['boss', 'rimstuds'] }, { material: 'steel', trim: 'gold', paint: true, emblem: 'tower', decor: ['rimstuds'] }] },
   pavise: { name: 'Pavise', group: 'tall', size: [68, 94], grades: G4, shape: (w, h, g) => rectPts(w, h, 8, g, 'pavise'), rim: [0, 4, 4, 5],
     looks: [{ material: 'wood', decor: ['bands'], rough: 1 }, { material: 'wood', trim: 'wood', paint: true, decor: ['channel'] }, { material: 'wood', trim: 'iron', paint: true, emblem: 'cross', decor: ['channel', 'rimstuds'] }, { material: 'wood', trim: 'steel', paint: true, emblem: 'sun', decor: ['channel', 'rimstuds', 'foot'] }] },
-  scutum: { name: 'Legion shield', group: 'tall', size: [60, 90], grades: ['plain', 'fine', 'grand'], shape: (w, h) => rectPts(w, h, 20, 1, 'scutum'), rim: [4, 4, 4.5], curved: true,
+  scutum: { name: 'Legion shield', group: 'tall', size: [60, 90], grades: ['plain', 'fine', 'grand'], shape: (w, h) => rectPts(w, h, 20, 1, 'scutum'), rim: [4, 4, 4.5], curved: true, at: -0.62, // (the wings above the boss)
     looks: [{ material: 'wood', trim: 'leather', paint: true, decor: ['hboss'] }, { material: 'wood', trim: 'bronze', paint: true, emblem: 'wings', decor: ['hboss'] }, { material: 'wood', trim: 'bronze', paint: true, emblem: 'wings', decor: ['hboss', 'rimstuds', 'paintband'] }] },
   oval:   { name: 'Long oval', group: 'tall', size: [52, 90], grades: ['plain', 'fine', 'grand'], shape: (w, h) => ellPts(w / 2, h / 2), rim: [3.5, 4, 4.5],
     looks: [{ material: 'wood', trim: 'leather', paint: true, decor: ['spine'] }, { material: 'wood', trim: 'bronze', paint: true, decor: ['spine', 'longboss', 'paintband'] }, { material: 'wood', trim: 'bronze', paint: true, decor: ['spine', 'longboss', 'paintband', 'rimstuds'] }] },
@@ -285,12 +286,11 @@ const E = {
 };
 // a crescent: a disc of radius R with a disc of radius r bitten out, its middle d off toward angle a (degrees, 90 = up)
 function crescentPts(R, r, d, a) {
-  const u = [Math.cos(a * Math.PI / 180), -Math.sin(a * Math.PI / 180)], c = [u[0] * d, u[1] * d], n = 120;
-  const out = ellPts(R, R, n).filter(([x, y]) => Math.hypot(x - c[0], y - c[1]) >= r);
-  const ang = (p) => (Math.atan2(p[1], p[0]) - Math.atan2(u[1], u[0]) + Math.PI * 4) % (Math.PI * 2);
-  out.sort((p, q) => ang(p) - ang(q));
-  const ins = ellPts(r, r, n, c[0], c[1]).filter(([x, y]) => Math.hypot(x, y) < R).sort((p, q) => ang([q[0] - c[0], q[1] - c[1]]) - ang([p[0] - c[0], p[1] - c[1]]));
-  return cw([...out, ...ins]);
+  const u = Math.atan2(-Math.sin(a * Math.PI / 180), Math.cos(a * Math.PI / 180)), c = [Math.cos(u) * d, Math.sin(u) * d];
+  const phi = Math.acos((R * R + d * d - r * r) / (2 * R * d)), psi = Math.acos((R * R - d * d - r * r) / (2 * d * r)), n = 48;
+  const out = Array.from({ length: n + 1 }, (_, i) => { const t = u + phi + (2 * Math.PI - 2 * phi) * i / n; return [Math.cos(t) * R, Math.sin(t) * R]; });
+  const ins = Array.from({ length: n + 1 }, (_, i) => { const t = u + (2 * Math.PI - psi) - (2 * Math.PI - 2 * psi) * i / n; return [c[0] + Math.cos(t) * r, c[1] + Math.sin(t) * r]; });
+  return cw([...out, ...ins.slice(1, -1)]);
 }
 function circles4() { return [[0, -0.36], [0.36, 0], [0, 0.36], [-0.36, 0]].map(([x, y]) => circ(x, y, 0.3)).join(' ') + ' ' + circ(0, 0, 0.26); }
 function rectP(cx, cy, w, h) { return [[cx - w / 2, cy - h / 2], [cx + w / 2, cy - h / 2], [cx + w / 2, cy + h / 2], [cx - w / 2, cy + h / 2]]; }
@@ -412,7 +412,8 @@ export function shieldParts(specIn, prefix = 'sh') {
     const x = W * 0.24; face += `<rect x="${f(-x)}" y="-80" width="${f(2 * x)}" height="160" fill="${light(fieldC, 1.12)}"/>` + [-x, x].map((xx) => `<rect x="${f(xx - 0.7)}" y="-80" width="1.4" height="160" fill="${shade(fieldC, 0.5)}" opacity="0.55"/>`).join('');
   }
   if (s.decor.includes('paintband') && s.paint2) face += stroke(pathOf(inset(outer, rimW + 5.5)), s.paint2, 4);
-  face += emblem(s, F, W, H, cy, s.decor.includes('channel') ? W * 0.22 : 0);
+  face += emblem(s, F, W, H, cy, s.decor.includes('channel') ? W * 0.42 : 0);
+  face += surfaceMarks(s, outer, W, H, cy); // dents, a crack, scratches: on the painted surface, under the raised parts
   if (s.paint) face += paintWear(s, mc, inner, r);
   if (rimW) face += `<path d="${sil}" fill="none" stroke="url(#${D.grad(trimC, 'fill')})" stroke-width="${f(rimW * 2)}"/>`;
   if (s.decor.includes('corners') && rimW) face += cornerCaps(outer, w, h, `url(#${D.grad(trimC, 'fill')})`); // part of the rim, one piece with it
@@ -482,7 +483,7 @@ function emblem(s, F, W, H, cy, narrow = 0) {
   if (!s.emblem) return '';
   const full = s.emblem === 'quarter' || s.emblem === 'chief' || s.emblem === 'gyron';
   const k = narrow || Math.min(W, H * 0.9) * (full ? 1 : s.emblem === 'crown' ? 0.72 : 0.95), at = cy + (F.at || 0) * H * 0.6;
-  const d = E[s.emblem](), ev = EVENODD.has(s.emblem) ? ' fill-rule="evenodd"' : '';
+  PREC = 1000; const d = E[s.emblem](); PREC = 10; const ev = EVENODD.has(s.emblem) ? ' fill-rule="evenodd"' : '';
   return `<g transform="translate(0 ${f(at)}) scale(${f(k * 100) / 100})"><path d="${d}"${ev} fill="${s.paint2}"/></g>`;
 }
 
@@ -561,13 +562,11 @@ function condition(D, s, F, P) {
   const { outer, W, H, cy, mc, bites, after } = P, c = s.condition;
   const wooden = ['planks', 'weave'].includes(MATERIALS[s.material].marks), metal = MATERIALS[s.material].metal;
   const edgeAt = (a) => rim(outer, a), inFace = (x) => D.raw(`<g clip-path="url(#${D.under})">${x}</g>`);
-  if (c === 'dented') { // shallow dents (a soft dark scoop, no light line) and two dents knocked into the rim
-    inFace([[-0.42, -0.3, 6.5], [0.3, 0.12, 5], [-0.12, 0.5, 4.2]].map(([u, v, R]) => { const x = u * W, y = cy + v * H; return `<path d="M ${f(x - R)} ${f(y)} A ${f(R)} ${f(R)} 0 0 1 ${f(x + R)} ${f(y)} A ${f(R)} ${f(R * 0.7)} 0 0 0 ${f(x - R)} ${f(y)} Z" fill="${INK}" opacity="0.28"/>`; }).join(''));
+  if (c === 'dented') { // two dents knocked into the rim (the dents in the face are surfaceMarks')
     for (const a of [200, 35]) { const p = edgeAt(a); bites.push(circ(p[0], p[1], 4)); }
   }
-  if (c === 'cracked') { // one crack in from the rim, a dark painted line (the designer: no lighter crack, no offshoot)
-    const p = edgeAt(232), pts = [p]; for (let i = 1; i <= 7; i++) pts.push([lerp(p[0], W * 0.28, i / 7) + (i % 2 ? 3 : -3), lerp(p[1], cy + H * 0.3, i / 7)]);
-    inFace(stroke(openPath(pts), INK, 2.6, 0.75));
+  if (c === 'cracked') { // a notch where the crack starts (the crack itself: surfaceMarks)
+    const p = edgeAt(232), pts = crackPts(outer, W, H, cy);
     bites.push(pathOf([[p[0] - 5, p[1] - 3], [p[0] + 4, p[1] - 4], [pts[1][0], pts[1][1]]]));
   }
   if (c === 'splintered' || c === 'broken') { // jagged bites out of the edge; on wood, splinters left standing in them
@@ -592,14 +591,24 @@ function condition(D, s, F, P) {
     const x = -W * 0.3, y = cy + H * 0.42, pc = metal ? '#93603A' : shade(mc, 0.82);
     D.shape(rr(0, 0, W * 0.62, H * 0.42, 2), { color: pc, shadow: 1.4, clip: D.under, T: `translate(${f(x)} ${f(y)}) rotate(-14)`, decor: (metal ? '' : `<rect x="-40" y="-0.8" width="80" height="1.6" fill="${shade(pc, 0.6)}" opacity="0.7"/>`) + [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => `<circle cx="${f(a * (W * 0.31 - 3))}" cy="${f(b * (H * 0.21 - 3))}" r="1.4" fill="#59606C"/>`).join('') });
   }
-  if (c === 'worn') inFace([[-0.3, -0.2, 28, 22], [0.2, 0.25, -35, 18], [0.35, -0.35, 15, 12]].map(([u, v, a, L]) => dash(u * W, cy + v * H, a, L, INK, 1.3, 0.35)).join(''));
+}
+// marks in the surface, drawn into the painted face (so the boss and bands lie over them, and the hard step shades them):
+// dents (a soft dark scoop, no light line), one crack in from the rim (the designer: no lighter crack, no offshoot),
+// scratches
+function crackPts(outer, W, H, cy) { const p = rim(outer, 232), pts = [p]; for (let i = 1; i <= 7; i++) pts.push([lerp(p[0], W * 0.28, i / 7) + (i % 2 ? 3 : -3), lerp(p[1], cy + H * 0.3, i / 7)]); return pts; }
+function surfaceMarks(s, outer, W, H, cy) {
+  const c = s.condition;
+  if (c === 'dented') return [[-0.42, -0.3, 6.5], [0.3, 0.12, 5], [-0.12, 0.5, 4.2]].map(([u, v, R]) => { const x = u * W, y = cy + v * H; return `<path d="M ${f(x - R)} ${f(y)} A ${f(R)} ${f(R)} 0 0 1 ${f(x + R)} ${f(y)} A ${f(R)} ${f(R * 0.7)} 0 0 0 ${f(x - R)} ${f(y)} Z" fill="${INK}" opacity="0.28"/>`; }).join('');
+  if (c === 'cracked') return stroke(openPath(crackPts(outer, W, H, cy)), INK, 2.6, 0.75);
+  if (c === 'worn') return [[-0.3, -0.2, 28, 22], [0.2, 0.25, -35, 18], [0.35, -0.35, 15, 12]].map(([u, v, a, L]) => dash(u * W, cy + v * H, a, L, INK, 1.3, 0.35)).join('');
+  return '';
 }
 
 // ---------------------------------------------------------------- hand guards (no shield: the fist is the piece)
 // local frame: the fist at 0,0 (24 x 21, as the folk hand), the forearm behind it (-y). Round 25: the guard's arm is
 // drawn under the body (the designer: "Arm render below body"), the wraps show the skin between the bands (round 24's
 // read as a mummy's hand), no light lines on the gauntlet's plates.
-const GUARD_MATS = { linen: '#D8C29A', leather: '#93603A', bronze: '#C98A3E', iron: '#858E9C', steel: '#C3CAD5', gold: '#F2B53A', bone: '#E8DEC4' };
+const GUARD_MATS = { linen: '#8A4B32', leather: '#93603A', bronze: '#C98A3E', iron: '#858E9C', steel: '#C3CAD5', gold: '#F2B53A', bone: '#E8DEC4' };
 function guardParts(s, prefix) {
   const D = new Draw(prefix), g = s.grade, mc = GUARD_MATS[s.material] || GUARD_MATS.steel, tc = TRIMS[s.trim] || mc;
   const skin = s.skin || '#F0C9A4';

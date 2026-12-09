@@ -393,7 +393,7 @@ export const ITEMS = {
     if (g >= 3) gem(K, o.gem || 'ruby', 0, y + 4, 3.4);
   }, { name: 'Open hand' }),
   // ======== lucky charms
-  rabbitfoot: { name: "Rabbit's foot", slot: 'neck', family: 'Lucky charms', mat: 'silver', fx: [0, 18, 14], draw(K, o) {
+  rabbitfoot: { name: "Rabbit's foot", slot: 'neck', family: 'Lucky charms', mat: 'silver', fx: [0, 18, 14], hang: 3, draw(K, o) {
     const { grade: g, mat: m } = o, fur = '#E9E2D4';
     // fuzzy outline: a soft lumpy oval, toes at the end
     const pts = wobble(0, 19, 8.5, 13, 16, 0.08, 9).map(([x, y]) => [x, y > 26 ? y + 1.5 * Math.abs(Math.sin(x)) : y]);
@@ -435,16 +435,15 @@ export const ITEMS = {
     if (g === 0) K.shape(circ(0, 4, 3), { color: TWINE, shadow: 1.2 }); else bail(K, g, 'gold', 0, 2);
     if (g >= 4) gem(K, o.gem || 'ruby', 0, 4, 3.2);
   } },
-  key: { name: 'Key', slot: 'neck', family: 'Lucky charms', mat: 'iron', fx: [0, 18, 16], draw(K, o) {
-    const { grade: g, mat: m } = o;
-    // the bow (the ring you hold) up top, the shaft down, the bit's teeth sticking out to one side at the bottom
-    const bow = g === 0 ? ring(0, 6, 5, 3.4) : g === 1 ? ring(0, 6, 6, 3.6) : g === 2 ? [[-4.5, 6], [4.5, 6], [0, 1.5]].map(([x, y]) => ring(x, y, 3.4, 2.6)).join(' ') : ring(0, 6, 7, 4);
-    paint(K, bow, m, { bb: [0, 6, 7], rule: 'evenodd' });
-    const teeth = g === 0 ? 'M 1 29 H 7 V 33 H 1 Z' : 'M 1 27 H 8 V 30 H 5 V 32 H 8 V 35 H 1 Z';
-    paint(K, rr(0, 22, 4.2, g === 0 ? 22 : 26, 1.6) + ' ' + teeth + (g >= 2 ? ' ' + rr(0, 14.5, 8.5, 3, 1.3) : ''), m, { bb: [0, 22, 6] });
-    if (g >= 3) paint(K, poly(star(0, 6, 4, 13, 4.5, -45)), m, { bb: [0, 6, 6], shadow: 1.2 });
-    if (g >= 3) gem(K, o.gem || 'sapphire', 0, 6, g === 4 ? 4.2 : 3.4);
-    if (g === 4) paint(K, [-1, 1].map((s) => blob([[s * 6, 3], [s * 18, -2], [s * 20, 4], [s * 14, 9], [s * 7, 8]])).join(' '), m, { bb: [0, 4, 10], glint: false, shadow: 1.2 });
+  key: { name: 'Key', slot: 'neck', family: 'Lucky charms', mat: 'iron', fx: [0, 18, 16], hang: 7, draw(K, o) {
+    // (round 25, hung lower so its bow shows below the chin; the designer: "Better key hoop"): the bow is one bold round
+    // ring with a collar where it meets the shaft, at every grade (round 24's fine key had three small rings)
+    const { grade: g, mat: m } = o, R = [6, 6.6, 7, 7.4, 7.8][g], wd = [3.2, 3.6, 3.8, 4, 4.2][g];
+    paint(K, g === 0 ? blob(wobble(0, 6, R, R, 9, 0.07, 3)) + ' ' + blob(wobble(0, 6, R - wd, R - wd, 9, 0.07, 3)) : ring(0, 6, R - wd / 2, wd), m, { bb: [0, 6, R], rule: 'evenodd' });
+    const top = 6 + R - 1, teeth = g === 0 ? 'M 1 29 H 7 V 33 H 1 Z' : 'M 1 28 H 8 V 31 H 5 V 33 H 8 V 36 H 1 Z';
+    paint(K, rr(0, (top + 35) / 2, 4.2, 35 - top, 1.6) + ' ' + teeth + (g >= 1 ? ' ' + rr(0, top + 1.6, 8.6, 3.6, 1.4) : ''), m, { bb: [0, 24, 6] });
+    if (g >= 3) gem(K, o.gem || 'sapphire', 0, top + 1.6, g >= 4 ? 2.4 : 2, { shadow: 0.6 });
+    if (g >= 4) paint(K, [-1, 1].map((s) => blob([[s * (R - 1), 2], [s * (R + 7), -1], [s * (R + 8), 5], [s * (R + 3), 9]])).join(' '), m, { bb: [0, 4, 10], shadow: 1 });
   } },
   // ======== strung round the neck
   teeth: { name: 'Tooth necklace', slot: 'neck', family: 'Teeth and claws', mat: 'bone', strung: true, fx: [100, 162, 20], draw(K, o) {
@@ -864,15 +863,20 @@ function drawPiece(K, s, ctx, place, seed) {
 export function charmSvg(specIn, o = {}) {
   const s = normalCharm(specIn), I = ITEMS[s.item], K = new Kit(o.pre || 'k');
   const B = BODY.average, [hw, hh] = B.hand;
-  const place = I.slot === 'neck' ? { x: 100, y: NECK_Y, a: 0, s: 1, m: false } : I.slot === 'ear' ? { x: 100, y: 84, a: 0, s: 4.2, m: false }
+  const place = I.slot === 'neck' ? { x: 100, y: NECK_Y + (I.hang || 0), a: 0, s: 1, m: false } : I.slot === 'ear' ? { x: 100, y: 84, a: 0, s: 4.2, m: false }
     : I.slot === 'nose' ? { x: 100, y: 84, a: 0, s: 5, m: false } : I.slot === 'wrist' ? { x: 100, y: 96, a: 0, s: 3, m: false }
-      : I.slot === 'finger' ? { x: 100, y: 100, a: 0, s: 2.4, m: false } : I.slot === 'hip' ? { x: 100, y: 60, a: 0, s: 3.2, m: false } : { x: 0, y: 0, a: 0, s: 1, m: false };
+      : I.slot === 'finger' ? { x: 100, y: 100, a: 0, s: 5, m: false } : I.slot === 'hip' ? { x: 100, y: 60, a: 0, s: 3.2, m: false } : { x: 0, y: 0, a: 0, s: 1, m: false };
   if (I.slot === 'neck' && !I.strung) { // the cord, as a whole loop, behind
     K.P = { x: 0, y: 0, a: 0, s: 1, m: false }; cord(K, s.grade, s.mat, CORD_LOW, { whole: true, gem: s.gem });
   }
   drawPiece(K, s, { whole: true, handW: hw }, place, 1);
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">\n<!-- CHARM (round 24, lane a24-charms; made by js/gear-charms.js): ${describeCharm(s)} -->\n<defs>\n${K.defs.join('\n')}\n</defs>\n<g id="sprite">\n${K.out.join('\n')}\n</g>\n</svg>\n`;
+  // (round 25) pieces round the neck are drawn at the figure's size, so the view zooms in on them
+  const z = aloneZoom(I), body = z === 1 ? K.out.join('\n') : `<g transform="translate(100 100) scale(${z}) translate(-100 -138)">\n${K.out.join('\n')}\n</g>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">\n<!-- CHARM (round 24, lane a24-charms; redone round 25, lane r25-guard; made by js/gear-charms.js): ${describeCharm(s)} -->\n<defs>\n${K.defs.join('\n')}\n</defs>\n<g id="sprite">\n${body}\n</g>\n</svg>\n`;
 }
+const aloneZoom = (I) => (I.slot === 'strap' ? 1.35 : I.slot !== 'neck' ? 1 : I.name === 'Jewelled collar' ? 1.15 : I.strung ? 1.7 : 1.9);
+// how much bigger the piece is drawn alone than worn (for a board's outline to match the game's)
+export const charmAloneScale = (spec) => { const I = ITEMS[normalCharm(spec).item]; return { neck: aloneZoom(I), strap: aloneZoom(I), ear: 4.2, nose: 5, wrist: 3, finger: 5, hip: 3.2 / 1.3 }[I.slot] || 1; };
 
 // ---------------------------------------------------------------- worn: the pieces dropped into a folk figure's text
 export function charmPieces(svg, folkSpec, specs) {
@@ -898,7 +902,7 @@ export function charmPieces(svg, folkSpec, specs) {
     if (I.slot === 'neck' || I.slot === 'strap') {
       const K = make([[shoulders, '']]);
       if (I.slot === 'neck' && !I.strung) { K.P = { x: 0, y: 0, a: 0, s: 1, m: false }; cord(K, s.grade, s.mat, CORD_LOW, { gem: s.gem }); }
-      drawPiece(K, s, {}, { x: 100, y: NECK_Y, a: 0, s: 1, m: false }, n);
+      drawPiece(K, s, {}, { x: 100, y: NECK_Y + (I.hang || 0), a: 0, s: 1, m: false }, n);
       defs.push(...K.defs);
       // a big beard would hide whatever hangs under the chin: the piece goes over the beard instead (the part of it
       // below the chin only), as if tucked in front of it
@@ -926,7 +930,7 @@ export function charmPieces(svg, folkSpec, specs) {
       // (round 25 redo) hung from the belt at the body's side, under the shoulders: drawn first in #body, its top tucked
       // under the shoulder and the rest showing past the body's edge, behind the hand
       const side = s.side || 'l', sx = side === 'l' ? -1 : 1, K = make([]);
-      drawPiece(K, s, {}, { x: 100 + sx * (B.hw - 9), y: B.cy + 10, a: -sx * 12, s: 1.25, m: false }, n);
+      drawPiece(K, s, {}, { x: 100 + sx * (B.hw - 6), y: B.cy + 14, a: -sx * 14, s: 1.3, m: false }, n);
       defs.push(...K.defs); ins.hip.push(...K.out);
     }
   }
@@ -953,10 +957,10 @@ export function charmFxAnchor(spec, folkSpec = {}) {
   const s = normalCharm(spec), I = ITEMS[s.item], fs = folkNormal(folkSpec), B = BODY[fs.body] || BODY.average, fx = I.fx || [0, 12, 12];
   const at = (P, x, y) => { const r = P.a * Math.PI / 180, sx = (P.m ? -x : x) * P.s, sy = y * P.s; return [Math.round((P.x + sx * Math.cos(r) - sy * Math.sin(r)) * 10) / 10, Math.round((P.y + sx * Math.sin(r) + sy * Math.cos(r)) * 10) / 10]; };
   if (I.strung || I.slot === 'strap') return { point: [fx[0], fx[1]], r: fx[2] };
-  let P = { x: 100, y: NECK_Y, a: 0, s: 1, m: false };
+  let P = { x: 100, y: NECK_Y + (I.hang || 0), a: 0, s: 1, m: false };
   if (I.slot === 'ear') P = { x: 48.5, y: 114, a: 0, s: 1, m: false };
   else if (I.slot === 'nose') P = { x: 100, y: 138.8, a: 0, s: 1, m: false };
-  else if (I.slot === 'hip') { const sx = (s.side || 'l') === 'l' ? -1 : 1; P = { x: 100 + sx * (B.hw - 9), y: B.cy + 10, a: -sx * 12, s: 1.25, m: false }; }
+  else if (I.slot === 'hip') { const sx = (s.side || 'l') === 'l' ? -1 : 1; P = { x: 100 + sx * (B.hw - 6), y: B.cy + 14, a: -sx * 14, s: 1.3, m: false }; }
   else if (I.slot === 'wrist' || I.slot === 'finger') { const [cx, cy, a] = (s.side || 'l') === 'l' || I.slot === 'wrist' ? B.hl : B.hr; return { point: [cx, cy], r: fx[2] }; }
   return { point: at(P, fx[0], fx[1]), r: fx[2] * P.s };
 }
