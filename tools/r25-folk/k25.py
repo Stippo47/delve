@@ -49,7 +49,8 @@ def save(name, S):
 
 def fx(S, x, y):
     """Mark the part just opened (S.group) with where an animated effect attaches: data-fx="x y" in sprite units."""
-    S.out[-1] = S.out[-1].replace(">", f' data-fx="{f(x)} {f(y)}">', 1)
+    i = max(j for j, o in enumerate(S.out) if o.startswith("<g id="))
+    S.out[i] = S.out[i].replace(">", f' data-fx="{f(x)} {f(y)}">', 1)
 
 
 # ---------------------------------------------------------------- light (the heroes' only highlight: one soft oval)

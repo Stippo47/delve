@@ -1,0 +1,51 @@
+[
+ {
+  "out": "docs/clips/r25-folk/work/u1.png",
+  "fn": "side",
+  "spec": {
+   "title": "Undead batch 1",
+   "items": [
+    {
+     "url": "@paladin",
+     "label": "paladin",
+     "liked": true
+    },
+    {
+     "url": "@rattler",
+     "label": "rattler",
+     "liked": true
+    },
+    {
+     "url": "/art/r25/r25-folk/skeleton-knight.svg",
+     "sizeU": 88,
+     "label": "skeleton-knight"
+    },
+    {
+     "url": "/art/r25/r25-folk/skeleton-shield.svg",
+     "sizeU": 88,
+     "label": "skeleton-shield"
+    },
+    {
+     "url": "/art/r25/r25-folk/skeleton-mage.svg",
+     "sizeU": 88,
+     "label": "skeleton-mage"
+    },
+    {
+     "url": "/art/r25/r25-folk/skeleton-crossbow.svg",
+     "sizeU": 88,
+     "label": "skeleton-crossbow"
+    },
+    {
+     "url": "/art/r25/r25-folk/lich.svg",
+     "sizeU": 96,
+     "label": "lich"
+    },
+    {
+     "url": "/art/r25/r25-folk/death-knight.svg",
+     "sizeU": 100,
+     "label": "death-knight"
+    }
+   ]
+  }
+ }
+]
