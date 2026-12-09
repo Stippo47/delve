@@ -1,0 +1,104 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><base href="/"><title>r25-blades preview</title>
+<style>html,body{margin:0;height:100%;background:#2F2734;overflow:hidden}canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script type="module">
+// Round 25 art lane r25-blades: a preview-only page (no game file is changed). Every picture is drawn by the game's own
+// part renderer (js/parts.js loadArt / getRig / paintRig: the ink outline it grows), like tools/e24-arcane/page.html.
+//   window.big(job)   -> PNG data URL: one piece large (and, if job.alone, the weapon alone large beside it), then at
+//                        game size in four facings on a light and a dark floor.
+//   window.side(job)  -> PNG data URL: several pieces side by side at one scale, large and at game size.
+//   window.arena(job) -> draws a room on the page canvas with the pieces standing in it at game size; screenshot it.
+// A piece is { url } (a file, '@kind' for a game unit, or a folk url) or { make: "<js: (M) => svg text>" }: the source
+// is run with M = { folk, swords, daggers, oldSwords, oldDaggers, ... } and its SVG text becomes a blob url.
+import { DEFS } from '/js/units.js';
+import { getRig, paintRig, loadArt } from '/js/parts.js';
+import { loadSprites, headR } from '/js/sprites.js';
+import { layout, draw as drawWorld, setZoom, snapCamera, view } from '/js/render.js';
+import { makeWorld, spawn } from '/js/sim.js';
+import { THEMES } from '/js/themes.js';
+import { buildGrid } from '/js/path.js';
+import * as folk from '/js/folk.js';
+const M = { folk };
+const bust = '?v=' + Date.now();
+M.swords = await import('/js/gear-swords.js' + bust).catch((e) => { console.error('swords', e.message); return null; });
+M.daggers = await import('/js/gear-daggers.js' + bust).catch((e) => { console.error('daggers', e.message); return null; });
+window.M = M;
+const DPR = +(new URLSearchParams(location.search).get("dpr") || 3), PXU = 414 / 494 * 0.8 * DPR; // game size at the phone's scale, drawn at dpr 3
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const cv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+const HERO_U = (() => { const d = DEFS.paladin; return d.vr * 220 / (d.headR || headR('paladin')) * (d.size || 1); })();
+async function res(it) {
+  if (it.make) { const fn = new Function('M', 'return (' + it.make + ')(M)'); const svg = await fn(M); return { sizeU: HERO_U, ...it, url: URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })) }; }
+  if (it.url && it.url.startsWith('@')) { const k = it.url.slice(1), d = DEFS[k], b = d.variantOf ? { ...DEFS[d.variantOf], ...d } : d; return { ...it, url: b.art, sizeU: it.sizeU || b.vr * 220 / (b.headR || headR(k)) * (b.size || 1) }; }
+  return { sizeU: HERO_U, ...it };
+}
+async function ready(url, px, sizeU) {
+  await loadArt(url);
+  for (let i = 0; i < 200; i++) { const s = getRig(url, px, sizeU); const want = px * 248 / 220; if (s && s.ready && Math.abs(s.px - want) / want < 0.15) return s; await sleep(40); }
+  return getRig(url, px, sizeU);
+}
+function put(g, set, cx, cy, k, deg = 0) { g.save(); g.translate(cx, cy); g.rotate(deg * Math.PI / 180); g.transform(k, 0, 0, k, -100 * k, -100 * k); paintRig(g, set, {}, 'normal'); g.restore(); }
+const BG = '#EDE6D8', INK = '#2B2230';
+const text = (g, s, x, y, size = 16, col = INK, w = 700) => { g.fillStyle = col; g.font = `${w} ${size}px Segoe UI, system-ui, sans-serif`; g.fillText(s, x, y); };
+window.big = async (job) => {
+  const it = await res(job), S = job.px || 900;
+  const al = job.alone ? await res({ make: job.alone, sizeU: it.sizeU }) : null;
+  const bk = S / 248, gk = PXU * it.sizeU / 220, gcell = Math.max(60, Math.ceil(220 * gk * 1.15));
+  const big = await ready(it.url, 220 * bk, it.sizeU), game = await ready(it.url, 220 * gk, it.sizeU);
+  const abig = al ? await ready(al.url, 220 * bk, it.sizeU) : null;
+  const W = (al ? S * 2 : S) + 60, head = 70, H = head + S + 30 + gcell * 2 + 50;
+  const c = cv(W, H), g = c.getContext('2d'); g.fillStyle = BG; g.fillRect(0, 0, W, H);
+  text(g, job.title || '', 30, 40, 28); text(g, job.sub || '', 30, 63, 17, '#6b6070', 600);
+  if (abig) put(g, abig, 30 + S / 2, head + S / 2, bk);
+  const bx = al ? 30 + S * 1.5 : W / 2, by = head + S / 2;
+  put(g, big, bx, by, bk);
+  if (job.anchor) { // the effects anchor (fxAnchor), drawn over the picture: the line guard to tip, the point
+    const A = await new Function('M', 'return (' + job.anchor + ')(M)')(M), P = ([x, y]) => [bx + (x - 100) * bk, by + (y - 100) * bk];
+    for (const a of A.pair || [A]) { const [p0, p1] = a.line.map(P), q = P(a.point); g.strokeStyle = '#FF3D7F'; g.lineWidth = 5; g.setLineDash([14, 8]); g.beginPath(); g.moveTo(...p0); g.lineTo(...p1); g.stroke(); g.setLineDash([]); g.fillStyle = '#FF3D7F'; g.beginPath(); g.arc(q[0], q[1], 11, 0, 7); g.fill(); g.fillStyle = '#FFFFFF'; g.beginPath(); g.arc(q[0], q[1], 4, 0, 7); g.fill(); }
+  }
+  const facW = gcell * 4, x0 = W / 2 - facW / 2, y1 = head + S + 20;
+  for (let row = 0; row < 2; row++) { const yy = y1 + row * (gcell + 6); g.fillStyle = row ? '#3A3440' : '#D9D0BF'; g.fillRect(x0, yy, facW, gcell); [0, -90, 180, 90].forEach((deg, j) => put(g, game, x0 + gcell * j + gcell / 2, yy + gcell / 2, gk, deg)); }
+  text(g, 'below: game size (iPhone 11), four facings. Drawn by the game renderer.', 30, H - 12, 13, '#6b6070', 600);
+  return c.toDataURL('image/png');
+};
+window.side = async (job) => {
+  const items = []; for (const x of job.items) items.push(await res(x));
+  const big = job.big || 3, pad = 24, U = Math.max(...items.map((i) => i.sizeU));
+  const cell = Math.ceil(PXU * big * U * 1.02), gcell = Math.ceil(PXU * U * 1.12);
+  const per = job.cols || items.length, rows = Math.ceil(items.length / per);
+  const colW = Math.max(cell, gcell * 2 + 4);
+  const W = pad * 2 + per * (colW + 14), head = job.title ? 46 : 12, rowH = cell + 30 + gcell + 10, H = head + rows * rowH + 8;
+  const c = cv(W, H), g = c.getContext('2d'); g.fillStyle = BG; g.fillRect(0, 0, W, H);
+  if (job.title) text(g, job.title, pad, 32, 22);
+  for (let i = 0; i < items.length; i++) {
+    const it = items[i], col = i % per, row = Math.floor(i / per), x = pad + col * (colW + 14), y = head + row * rowH;
+    const bk = PXU * big * it.sizeU / 220, gk = PXU * it.sizeU / 220;
+    const sb = await ready(it.url, 220 * bk, it.sizeU), sg = await ready(it.url, 220 * gk, it.sizeU);
+    if (it.liked) { g.fillStyle = 'rgba(43,34,48,0.08)'; g.fillRect(x - 6, y - 4, colW + 12, rowH - 4); }
+    put(g, sb, x + colW / 2, y + cell / 2, bk);
+    g.font = '700 15px Segoe UI, system-ui, sans-serif'; const tw = g.measureText(it.label || '').width; text(g, it.label || '', x + colW / 2 - tw / 2, y + cell + 18, 15);
+    const yy = y + cell + 24; g.fillStyle = '#D9D0BF'; g.fillRect(x, yy, colW / 2 - 2, gcell); g.fillStyle = '#3A3440'; g.fillRect(x + colW / 2 + 2, yy, colW / 2 - 2, gcell);
+    put(g, sg, x + colW / 4, yy + gcell / 2, gk, 0); put(g, sg, x + colW * 3 / 4, yy + gcell / 2, gk, 0);
+  }
+  return c.toDataURL('image/png');
+};
+// job: { theme, W, H, zoom, units: [{ kind | url | make, x, y, face(deg, 0 = +x), team }] }
+window.arena = async (job) => {
+  const canvas = document.getElementById('c'), ctx = canvas.getContext('2d');
+  for (let i = 0; i < job.units.length; i++) { const u = job.units[i]; if (u.url || u.make) { const it = await res(u); u.kind = 'r25b-' + i; DEFS[u.kind] = { ...DEFS.skeleton, team: 'enemy', name: u.kind, art: it.url, headR: 54, vr: it.sizeU * 54 / 220, r: it.sizeU * 0.3, attackAnim: 'swing', res: undefined, size: 1 }; } }
+  await loadSprites();
+  for (const u of job.units) if (DEFS[u.kind] && DEFS[u.kind].art) await loadArt(DEFS[u.kind].art);
+  const w = makeWorld(job.W || 620, job.H || 494);
+  w.doors = []; w.cleared = true; w.cells = null; w.theme = THEMES[job.theme || 'crypt']; w.walls = []; buildGrid(w);
+  for (const u of job.units) { const s = spawn(w, u.kind, u.x, u.y); s.facing = (u.face ?? 90) * Math.PI / 180; s.mvA = s.facing; if (u.team) s.team = u.team; s.spd = 0; s.bob = 0; }
+  setZoom(job.zoom || 0.8); snapCamera();
+  for (let i = 0; i < 14; i++) { layout(canvas, w, 20, 10); drawWorld(ctx, w); await sleep(150); }
+  return { scale: view.scale, dpr: view.dpr };
+};
+// debugging: each layer of a piece's raster set alone, side by side
+window.layers = async (job) => { const it = await res(job), k = 3, set = await ready(it.url, 220 * k, it.sizeU); const Ls = set.layers; const c = cv(260 * k * Ls.length / 1.5, 260 * k / 1.5), g = c.getContext('2d'); g.fillStyle = '#7FD0A0'; g.fillRect(0, 0, c.width, c.height);
+  Ls.forEach((L, i) => { g.save(); g.translate(i * 260 * k / 1.5, 0); g.scale(1 / 1.5, 1 / 1.5); g.translate(24 * k, 24 * k); g.drawImage(L.img, L.x * k, L.y * k, L.w * k, L.h * k); g.fillStyle = '#000'; g.font = '40px sans-serif'; g.fillText(L.id, 0, 40); g.restore(); }); return c.toDataURL('image/png'); };
+window.svgOf = async (make) => { const fn = new Function('M', 'return (' + make + ')(M)'); return fn(M); };
+window.pageReady = true;
+</script></body></html>
