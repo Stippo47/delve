@@ -74,6 +74,7 @@ def lizard_claw_T(S, T, col):
 
 
 if __name__ == "__main__":
+    import folk25b  # noqa: F401  (the other humanoids; they register themselves in BUILD)
     names = sys.argv[1:] or list(BUILD)
     for n in names:
         print("built", BUILD[n]())

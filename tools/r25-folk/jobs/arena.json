@@ -1,0 +1,451 @@
+[
+ {
+  "out": "docs/clips/r25-folk/arena-skeletons.png",
+  "fn": "arena",
+  "spec": {
+   "theme": "crypt",
+   "W": 620,
+   "H": 494,
+   "zoom": 0.8,
+   "units": [
+    {
+     "kind": "paladin",
+     "x": 90,
+     "y": 90,
+     "face": 0,
+     "team": "hero"
+    },
+    {
+     "kind": "crossbowman",
+     "x": 90,
+     "y": 185,
+     "face": 0,
+     "team": "hero"
+    },
+    {
+     "kind": "banditSpear",
+     "x": 90,
+     "y": 280,
+     "face": 0
+    },
+    {
+     "kind": "bandit",
+     "x": 90,
+     "y": 375,
+     "face": 0
+    },
+    {
+     "url": "/art/r25/r25-folk/skeleton-knight.svg",
+     "sizeU": 88,
+     "x": 250,
+     "y": 80,
+     "face": 180
+    },
+    {
+     "url": "/art/r25/r25-folk/skeleton-shield.svg",
+     "sizeU": 88,
+     "x": 370,
+     "y": 80,
+     "face": 180
+    },
+    {
+     "url": "/art/r25/r25-folk/skeleton-mage.svg",
+     "sizeU": 88,
+     "x": 490,
+     "y": 80,
+     "face": 180
+    },
+    {
+     "url": "/art/r25/r25-folk/skeleton-crossbow.svg",
+     "sizeU": 88,
+     "x": 250,
+     "y": 185,
+     "face": 180
+    },
+    {
+     "url": "/art/r25/r25-folk/lich.svg",
+     "sizeU": 96,
+     "x": 370,
+     "y": 185,
+     "face": 180
+    },
+    {
+     "url": "/art/r25/r25-folk/death-knight.svg",
+     "sizeU": 100,
+     "x": 490,
+     "y": 185,
+     "face": 180
+    },
+    {
+     "url": "/art/r25/r25-folk/possessed-armour.svg",
+     "sizeU": 88,
+     "x": 250,
+     "y": 290,
+     "face": 180
+    },
+    {
+     "url": "/art/r25/r25-folk/bone-giant.svg",
+     "sizeU": 120,
+     "x": 370,
+     "y": 290,
+     "face": 180
+    },
+    {
+     "url": "/art/r25/r25-folk/bone-golem.svg",
+     "sizeU": 120,
+     "x": 490,
+     "y": 290,
+     "face": 180
+    }
+   ]
+  }
+ },
+ {
+  "out": "docs/clips/r25-folk/arena-flesh.png",
+  "fn": "arena",
+  "spec": {
+   "theme": "crypt",
+   "W": 620,
+   "H": 494,
+   "zoom": 0.8,
+   "units": [
+    {
+     "kind": "paladin",
+     "x": 90,
+     "y": 90,
+     "face": 0,
+     "team": "hero"
+    },
+    {
+     "kind": "crossbowman",
+     "x": 90,
+     "y": 185,
+     "face": 0,
+     "team": "hero"
+    },
+    {
+     "kind": "banditSpear",
+     "x": 90,
+     "y": 280,
+     "face": 0
+    },
+    {
+     "kind": "bandit",
+     "x": 90,
+     "y": 375,
+     "face": 0
+    },
+    {
+     "url": "/art/r25/r25-folk/zombie.svg",
+     "sizeU": 88,
+     "x": 250,
+     "y": 80,
+     "face": 180
+    },
+    {
+     "url": "/art/r25/r25-folk/zombie-bloated.svg",
+     "sizeU": 100,
+     "x": 370,
+     "y": 80,
+     "face": 180
+    },
+    {
+     "url": "/art/r25/r25-folk/zombie-crawler.svg",
+     "sizeU": 88,
+     "x": 490,
+     "y": 80,
+     "face": 180
+    },
+    {
+     "url": "/art/r25/r25-folk/ghoul.svg",
+     "sizeU": 88,
+     "x": 250,
+     "y": 185,
+     "face": 180
+    },
+    {
+     "url": "/art/r25/r25-folk/ghoul-forearm.svg",
+     "sizeU": 86.4,
+     "x": 370,
+     "y": 185,
+     "face": 180
+    },
+    {
+     "url": "/art/r25/r25-folk/mummy.svg",
+     "sizeU": 88,
+     "x": 490,
+     "y": 185,
+     "face": 180
+    },
+    {
+     "url": "/art/r25/r25-folk/gravedigger.svg",
+     "sizeU": 88,
+     "x": 250,
+     "y": 290,
+     "face": 180
+    },
+    {
+     "url": "/art/r25/r25-folk/plague-bearer.svg",
+     "sizeU": 88,
+     "x": 370,
+     "y": 290,
+     "face": 180
+    },
+    {
+     "url": "/art/r25/r25-folk/wraith.svg",
+     "sizeU": 88,
+     "x": 490,
+     "y": 290,
+     "face": 180
+    }
+   ]
+  }
+ },
+ {
+  "out": "docs/clips/r25-folk/arena-beasts-spirits.png",
+  "fn": "arena",
+  "spec": {
+   "theme": "crypt",
+   "W": 620,
+   "H": 494,
+   "zoom": 0.8,
+   "units": [
+    {
+     "kind": "paladin",
+     "x": 90,
+     "y": 90,
+     "face": 0,
+     "team": "hero"
+    },
+    {
+     "kind": "crossbowman",
+     "x": 90,
+     "y": 185,
+     "face": 0,
+     "team": "hero"
+    },
+    {
+     "kind": "banditSpear",
+     "x": 90,
+     "y": 280,
+     "face": 0
+    },
+    {
+     "kind": "bandit",
+     "x": 90,
+     "y": 375,
+     "face": 0
+    },
+    {
+     "url": "/art/r25/r25-folk/bone-hound.svg",
+     "sizeU": 88,
+     "x": 250,
+     "y": 80,
+     "face": 180
+    },
+    {
+     "url": "/art/r25/r25-folk/bone-rat.svg",
+     "sizeU": 48,
+     "x": 370,
+     "y": 80,
+     "face": 180
+    },
+    {
+     "url": "/art/r25/r25-folk/banshee.svg",
+     "sizeU": 88,
+     "x": 490,
+     "y": 80,
+     "face": 180
+    },
+    {
+     "url": "/art/r25/r25-folk/wraith.svg",
+     "sizeU": 88,
+     "x": 250,
+     "y": 185,
+     "face": 180
+    },
+    {
+     "url": "/art/r25/r25-folk/mummy.svg",
+     "sizeU": 88,
+     "x": 370,
+     "y": 185,
+     "face": 180
+    },
+    {
+     "url": "/art/r25/r25-folk/death-knight.svg",
+     "sizeU": 100,
+     "x": 490,
+     "y": 185,
+     "face": 180
+    }
+   ]
+  }
+ },
+ {
+  "out": "docs/clips/r25-folk/arena-folk-a.png",
+  "fn": "arena",
+  "spec": {
+   "theme": "wildwood",
+   "W": 620,
+   "H": 494,
+   "zoom": 0.8,
+   "units": [
+    {
+     "kind": "paladin",
+     "x": 90,
+     "y": 90,
+     "face": 0,
+     "team": "hero"
+    },
+    {
+     "kind": "crossbowman",
+     "x": 90,
+     "y": 185,
+     "face": 0,
+     "team": "hero"
+    },
+    {
+     "kind": "banditSpear",
+     "x": 90,
+     "y": 280,
+     "face": 0
+    },
+    {
+     "kind": "bandit",
+     "x": 90,
+     "y": 375,
+     "face": 0
+    },
+    {
+     "url": "/art/r25/r25-folk/cult-acolyte.svg",
+     "sizeU": 86.4,
+     "x": 250,
+     "y": 80,
+     "face": 180
+    },
+    {
+     "url": "/art/r25/r25-folk/cult-hierophant.svg",
+     "sizeU": 104,
+     "x": 370,
+     "y": 80,
+     "face": 180
+    },
+    {
+     "url": "/art/r25/r25-folk/pirate-deckhand.svg",
+     "sizeU": 86.4,
+     "x": 490,
+     "y": 80,
+     "face": 180
+    },
+    {
+     "url": "/art/r25/r25-folk/sea-raider.svg",
+     "sizeU": 92,
+     "x": 250,
+     "y": 185,
+     "face": 180
+    },
+    {
+     "url": "/art/r25/r25-folk/deserter-knight.svg",
+     "sizeU": 92,
+     "x": 370,
+     "y": 185,
+     "face": 180
+    },
+    {
+     "url": "/art/r25/r25-folk/poacher.svg",
+     "sizeU": 86.4,
+     "x": 490,
+     "y": 185,
+     "face": 180
+    },
+    {
+     "url": "/art/r25/r25-folk/dwarf-delver.svg",
+     "sizeU": 88,
+     "x": 250,
+     "y": 290,
+     "face": 180
+    }
+   ]
+  }
+ },
+ {
+  "out": "docs/clips/r25-folk/arena-folk-b.png",
+  "fn": "arena",
+  "spec": {
+   "theme": "dunes",
+   "W": 620,
+   "H": 494,
+   "zoom": 0.8,
+   "units": [
+    {
+     "kind": "paladin",
+     "x": 90,
+     "y": 90,
+     "face": 0,
+     "team": "hero"
+    },
+    {
+     "kind": "crossbowman",
+     "x": 90,
+     "y": 185,
+     "face": 0,
+     "team": "hero"
+    },
+    {
+     "kind": "banditSpear",
+     "x": 90,
+     "y": 280,
+     "face": 0
+    },
+    {
+     "kind": "bandit",
+     "x": 90,
+     "y": 375,
+     "face": 0
+    },
+    {
+     "url": "/art/r25/r25-folk/goblin-pothelm.svg",
+     "sizeU": 66,
+     "x": 250,
+     "y": 80,
+     "face": 180
+    },
+    {
+     "url": "/art/r25/r25-folk/orc-berserker.svg",
+     "sizeU": 100,
+     "x": 370,
+     "y": 80,
+     "face": 180
+    },
+    {
+     "url": "/art/r25/r25-folk/kobold.svg",
+     "sizeU": 62,
+     "x": 490,
+     "y": 80,
+     "face": 180
+    },
+    {
+     "url": "/art/r25/r25-folk/lizardfolk.svg",
+     "sizeU": 92,
+     "x": 250,
+     "y": 185,
+     "face": 180
+    },
+    {
+     "url": "/art/r25/r25-folk/gnoll.svg",
+     "sizeU": 96,
+     "x": 370,
+     "y": 185,
+     "face": 180
+    },
+    {
+     "url": "/art/r25/r25-folk/jackal-guard.svg",
+     "sizeU": 92,
+     "x": 490,
+     "y": 185,
+     "face": 180
+    }
+   ]
+  }
+ }
+]
