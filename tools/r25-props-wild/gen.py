@@ -176,28 +176,32 @@ def log(S):
         S.line(ell(21, 100, 8, 18)[0], '#A9773F', 2.5, 0.6), S.line(ell(22, 100, 3.5, 9)[0], '#A9773F', 2.5, 0.6)]))
 
 
-@piece('tree', 'wildwood', r=27, what='a tree seen from above: its crown, many small leaf clusters round the middle with dark gaps between them where a branch shows, kept to one cell')
+@piece('tree', 'wildwood', sc=2.3, r=44, cells=2, flat=True, what='a tree seen from above, two cells across: a broad crown of five big leafy masses (drawn as the leaf of the Ents is) round a dark middle where the boughs meet over the trunk, and its shadow thrown on the ground down and right of it')
 def tree(S):
-    # (round 25: "That's a bush. That's no tree. Get rid of top lightest puff. Maybe also smaller puffs.") A tree from
-    # above is not one dome with a pale cap: it is a ring of separate clusters on the ends of branches, each lit on its
-    # own upper left, with dark hollows between them into the middle, and a branch or two showing in those hollows.
+    # (round 25: "That's a bush. That's no tree. Get rid of top lightest puff. Maybe also smaller puffs.")
+    # (p25-rooms: round 25's was still one cell of many little puffs: a bush) A tree is BIG: the crown spans two cells,
+    # wider than the Elder Ent, so it stands over the party. Its leaf is drawn as the liked Ents' is: a big lobed outline
+    # and a few big masses in two greens. No top puff at all: five masses ring a dark middle, and in that middle the
+    # main boughs show, running in from each mass to where they meet over the trunk, so you read the tree's build from
+    # above. And it is tall: its shadow falls on the ground well down and right of it (painted under the sprite, soft;
+    # the game lays no round disc for it).
     import random
-    rnd = random.Random(4)
-    out = scallop(ring(100, 100, [82 + rnd.uniform(-6, 4) for _ in range(14)], rot=0.2), 1.25)
-    branches = ''.join(S.line(d, '#4A3424', w, 0.9) for d, w in (('M100 100 L56 64', 7), ('M100 100 L148 66', 6), ('M100 100 L144 142', 6), ('M100 100 L58 140', 5.5), ('M100 100 L100 40', 5)))
-    clusters = []
-    for i in range(6):
-        a = 0.6 + i / 6 * math.tau + rnd.uniform(-0.1, 0.1)
-        d = 50 + rnd.uniform(-3, 4)
-        clusters.append((100 + math.cos(a) * d, 100 + math.sin(a) * d, 30 + rnd.uniform(-2, 3), a))
-    clusters.append((96, 96, 22, None))
-    inner = [S.path(out, '#24391C'), branches]
-    for cx, cy, r, a in clusters:
-        lobe = scallop(ring(cx, cy, [r * rnd.uniform(0.88, 1.05) for _ in range(8)], rot=rnd.uniform(0, 1)), 1.3)
-        lit = 0.75 if a is None else 0.5 + 0.5 * math.cos(a + 2.35)  # clusters on the crown's lit side are lighter
-        c0 = ('#8AB650', '#5E8E38') if lit > 0.6 else ('#76A446', '#4E7A32') if lit > 0.3 else ('#64923E', '#42682C')
-        inner.append(tr(r * 0.2, r * 0.25, S.path(lobe, '#14240F', 0.5)))
-        inner.append(S.form(lobe, S.lg(*c0), shade=(r * 0.24, r * 0.28, 0.3), shade_col='#1E3418'))
+    rnd = random.Random(11)
+    S.defs.append('<radialGradient id="treesh"><stop offset="0" stop-color="#1A2612" stop-opacity="0.5"/><stop offset="0.72" stop-color="#1A2612" stop-opacity="0.4"/><stop offset="1" stop-color="#1A2612" stop-opacity="0"/></radialGradient>')
+    S.pre.append('<ellipse id="treeshade" cx="122" cy="126" rx="88" ry="84" fill="url(#treesh)"/>')
+    out = scallop(ring(100, 98, [84 + rnd.uniform(-5, 4) for _ in range(10)], rot=0.3), 1.2)
+    inner = [S.path(out, S.lg('#34562A', '#1C3214'))]
+    # the boughs, from each mass in to the trunk's top in the middle
+    for d, w in (('M100 100 C88 88 76 76 62 66', 8), ('M100 100 C110 86 120 72 132 60', 6.5), ('M100 100 C118 102 134 106 150 110', 5.5), ('M100 100 C108 116 116 130 124 144', 7), ('M100 100 C88 112 76 126 62 136', 6.5)):
+        inner.append(S.line(d, '#4A3424', w, 0.95))
+    inner.append(S.path(ell(100, 100, 9, 8)[0], '#5A4230'))
+    # the masses: five, big and of different sizes, each lit on its own upper left; the one towards the light lightest, the far one darkest
+    masses = ((60, 64, 42, 1.0), (134, 56, 34, 0.7), (156, 110, 28, 0.35), (126, 148, 37, 0.2), (58, 140, 34, 0.5))
+    for cx, cy, r, lit in masses:
+        lobe = scallop(ring(cx, cy, [r * rnd.uniform(0.9, 1.04) for _ in range(7)], rot=rnd.uniform(0, 1)), 1.18)
+        c0 = ('#86B652', '#5A9038') if lit > 0.8 else ('#70A046', '#4A7C30') if lit > 0.4 else ('#5A8A3A', '#386226')
+        inner.append(tr(r * 0.18, r * 0.22, S.path(lobe, '#122010', 0.5)))
+        inner.append(S.form(lobe, S.lg(*c0), shade=(r * 0.22, r * 0.26, 0.3), shade_col='#1E3418'))
     S.add(S.form(out, '#2E4A22', shade=None, inner=inner))
 
 
@@ -283,14 +287,19 @@ def shard(S, cx, cy, ang, ln, w, cols=CRY, dk=CRY_DK):
     ])
 
 
-@piece('crystals', 'frost', sc=1.45, r=20, what='three clean ice-blue crystals growing out of a rock seat, one big and two smaller, standing apart; each a six-sided prism with a lit face, a middle face and a shaded face')
+@piece('crystals', 'frost', sc=1.45, r=20, what='two clean ice-blue crystals growing out of a rock, one big and one smaller, leaning apart with open floor between them, their feet hidden in the rock; each a six-sided prism with a lit face and a shaded face')
 def crystals(S):
     # (round 25, the crystal lesson: "stacking different shards on top of each other doesn't look good") three crystals,
-    # apart, none over another; three flat faces each, no white ridge line
-    seat = blob(100, 112, [46, 42, 48, 44, 46, 40, 48, 42], rot=0.3)
-    S.add(S.form(seat, S.lg('#8E8A9A', '#4E4A5C'), shade=(10, 12, 0.3)))
-    for cx, cy, ang, ln, w in ((98, 112, 262, 84, 19), (86, 120, 212, 52, 13), (116, 118, 318, 56, 13)):
+    # apart, none over another; three flat faces each, no white ridge line.
+    # (p25-rooms, re-checked) round 25's three still crossed each other at their feet, the side ones' lines running over
+    # the middle one, on top of a rock seat. Now two, leaning well apart so nothing of one lies on the other, and the
+    # rock they grow from is drawn over their feet (they come out of it, not lie on it).
+    for cx, cy, ang, ln, w in ((92, 128, 252, 98, 20), (116, 130, 314, 62, 14)):
         S.piece(shard(S, cx, cy, ang, ln, w))
+    # the rock: low and wide, its lit top face towards the light, lying over the crystals' feet
+    seat = blob(104, 138, [48, 30, 26, 30, 50, 34, 28, 32], rot=0.05, sy=0.75)
+    top = blob(98, 132, [34, 20, 18, 20, 34, 22, 18, 20], rot=0.05, sy=0.7)
+    S.piece(S.form(seat, S.lg('#8E8A9A', '#4E4A5C'), shade=(8, 9, 0.3), inner=[S.top(top, S.lg('#A8A4B4', '#7E7A8E'), drop=(3, 5, 0.18))]))
 
 
 @piece('boulder-geode', 'warren', r=24, what='a grey boulder burst open along its shaded side: a seam of big violet crystals glowing in the split')
@@ -453,26 +462,50 @@ def beast_skull(S):
 
 
 @piece('ribcage', 'dunes', sc=2.4, r=24, cells=2, flat=True,
-       what='the ribs of a fallen giant, two cells long: a knuckled spine, five pairs of broad ribs arching out and down into the sand, each rib\'s own shadow on the sand under its arch')
+       what='the ribs of a fallen giant lying on its side, two cells long: its arched spine along one side, six long ribs sweeping over from it in one direction to the sand on the other side, an oval cage, the hollow of the chest in shade under them')
 def ribcage(S):
-    # (round 25: "Shadow under bad"; "could be done better") the row of round shadow discs is gone (flat: the game lays
-    # none); each rib throws its own shadow on the sand under its arch, painted outside the inked sprite. Fewer, broader
-    # ribs, strongly curved, their ends sunk in little drifts of sand, so they read as a giant's and not a fish's.
+    # (round 25: "Shadow under bad"; "could be done better") (p25-rooms: round 25's still read as a fish skeleton) A
+    # fish is a straight spine down the middle with thin ribs fanning out evenly on both sides. A great beast lies on its
+    # side: its spine is along ONE edge, arched like a back, a chain of knobbled vertebrae; its ribs all spring from that
+    # side and sweep over the chest together, all bowed the same way like the staves of a barrel, to land in the sand on
+    # the far side, long in the middle and short at both ends, so the whole is an oval cage. Under them the chest is a
+    # hollow in shade and each rib throws its shadow across it (painted outside the inked sprite: the game lays no disc
+    # for it). The same bone as the beast skull, so the two read as one creature.
+    BONE = ('#F2E6CC', '#C2AC84')
+    SAND = '#D6B079'
+    def spine_at(x):  # the back's arch
+        t = (x - 100) / 92.0
+        return 66 - 24 * (1 - t * t)
     ribs = []
-    for i, x0 in enumerate((46, 74, 102, 130, 156)):
-        ln = 62 - abs(i - 2) * 6
-        for side in (-1, 1):
-            pts = [(x0, 100 + side * 6), (x0 + 4, 100 + side * ln * 0.45), (x0 + 16, 100 + side * ln * 0.86), (x0 + 30, 100 + side * ln)]
-            ribs.append((pts, side))
-    shadows = ''.join(S.path(tube([(x + 9, y + 12) for x, y in pts], 13, 7), '#3A2A1A', 0.22) for pts, side in ribs)
-    S.pre.append('<g id="ribshade">%s</g>' % shadows)
-    for pts, side in ribs:
-        end = pts[-1]
-        S.piece(S.form(tube(pts, 15, 8), S.lg('#F4E8CE', '#C2AC84'), shade=(4, 5, 0.24), shade_col='#3A2A1A'))
-        S.piece(S.form(smooth(ring(end[0] + 2, end[1] + side * 2, [9, 7, 10, 7, 8], rot=0.3), k=0.9), S.lg('#E8C48A', '#C89A5E'), shade=None))
-    spine = tube([(20, 100), (60, 98), (100, 100), (140, 102), (182, 100)], 20, 12)
-    S.piece(S.form(spine, S.lg('#F4E8CE', '#C2AC84'), shade=(4, 5, 0.26), shade_col='#3A2A1A', inner=[
-        ''.join(S.line('M%s 91 L%s 109' % (f(x), f(x)), '#8E7656', 3, 0.45) for x in range(32, 180, 14))]))
+    for x0, ln in ((40, 74), (65, 102), (90, 120), (115, 122), (140, 106), (164, 80)):
+        y0 = spine_at(x0) + 6
+        bow = ln * 0.19
+        pts = [(x0, y0), (x0 + bow * 0.75, y0 + ln * 0.28), (x0 + bow, y0 + ln * 0.58), (x0 + bow * 0.65, y0 + ln * 0.86), (x0 + bow * 0.2, y0 + ln)]
+        ribs.append(pts)
+    tips = [p[-1] for p in ribs]
+    # the hollow of the chest: the sand inside the cage, in shade; then each rib's shadow across it (down and right)
+    hollow = smooth([(34, 66), (70, 46), (112, 42), (160, 52), (182, 76)] + [(x + 10, y - 6) for x, y in reversed(tips)] + [(30, 100)], k=0.9)
+    shade_ribs = ''.join(S.path(tube([(x + 9, y + 8) for x, y in pts], 13, 6), '#5A3E22', 0.24) for pts in ribs)
+    S.pre.append('<g id="ribshade">%s%s</g>' % (S.path(hollow, '#9A7448', 0.24), shade_ribs))
+    # the ribs, each one moulded bone, thick where it leaves the spine, tapering to its end in the sand
+    for pts in ribs:
+        S.piece(S.form(tube(pts, 13, 7), S.lg(*BONE), shade=(4, 4, 0.24), shade_col='#3A2A1A'))
+    # the spine along the back, over the ribs' heads: a chain of vertebrae following the arch, each with its knob
+    vert = ''
+    xs = list(range(16, 192, 15))
+    for k, x in enumerate(xs):
+        y = spine_at(x); a = math.atan2(spine_at(x + 1) - spine_at(x - 1), 2)
+        ca, sa = math.cos(a), math.sin(a)
+        R = lambda u, v: (x + u * ca - v * sa, y + u * sa + v * ca)
+        w = 7.5 if 2 <= k <= len(xs) - 3 else 6
+        vert += S.form(smooth([R(-w, -6), R(w, -6), R(w + 1, 6), R(-w - 1, 6)], k=0.6), S.lg(*BONE), shade=(3, 4, 0.22), shade_col='#3A2A1A')
+        vert += S.form(smooth([R(-3.5, -5), R(3.5, -5), R(2, -14), R(-2.5, -14)], k=0.7), S.lg(*BONE), shade=(2, 3, 0.2), shade_col='#3A2A1A')
+    S.piece(vert)
+    # sand drifted over the rib ends and over the spine's two ends: painted, soft, no line of its own
+    for x, y in tips:
+        S.decal(S.path(smooth(ring(x + 1, y + 1, [13, 10, 12, 9, 13, 10], rot=0.3), k=0.9), SAND))
+    for x in (16, 190):
+        S.decal(S.path(smooth(ring(x, spine_at(x) + 2, [15, 11, 14, 10, 15, 11], rot=0.1), k=0.9), SAND))
 
 
 @piece('ant-mound', 'dunes', r=24, what='a termite mound from above: a lumpy clay tower with chimneys, their mouths dark, small tunnel holes in the packed earth')

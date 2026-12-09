@@ -110,6 +110,10 @@ export const pillarBroken = {
 // ---- the fallen column: one cell per piece, so it can lie as long as wanted (a start, any number of middles, an end).
 // The shaft runs the whole cell (x -1.9 .. 201.9 at sc 1, exactly 80 room units), its flutes in the same places in every
 // piece so they run on from one to the next; the joints between drums are a plain straight groove.
+// (p25-rooms: "a row of round shadows") each piece's shadow is a line of small discs every 20 units along its length
+// (sh, in room units in the art's frame), their solid cores overlapping, so the game's one shadow layer joins them into
+// one even band under the whole column, from piece to piece, rounding off only at the start and the end.
+const SHAFT_SH = (from, to, r = 24) => { const o = []; for (let x = from; x <= to + 0.1; x += 20) o.push([x, 0, r]); return o; };
 const SH = { y0: 46, y1: 154 }; // the shaft's sides (about the standing column's width)
 const FL = [58, 74, 90, 106, 122, 138]; // flute lines, along the shaft
 function drum(A, x0, x1, { jointL = true, jointR = true } = {}) {
@@ -122,12 +126,12 @@ function drum(A, x0, x1, { jointL = true, jointR = true } = {}) {
   return out;
 }
 export const fallenMid = {
-  name: 'pillar-fallen-mid', title: 'Fallen pillar, middle', fam: 'pillars', cells: [1, 1], sc: 1.0, theme: 'crypt', flatSide: true,
+  name: 'pillar-fallen-mid', title: 'Fallen pillar, middle', fam: 'pillars', cells: [1, 1], sc: 1.0, theme: 'crypt', flatSide: true, sh: SHAFT_SH(-30, 30),
   what: 'One drum of a fallen column, a cell long: lay as many as wanted between the start and the end.',
   draw(A) { A.add(drum(A, -1.9, 201.9)); },
 };
 export const fallenStart = {
-  name: 'pillar-fallen-start', title: 'Fallen pillar, start', fam: 'pillars', cells: [1, 1], sc: 1.0, theme: 'crypt',
+  name: 'pillar-fallen-start', title: 'Fallen pillar, start', fam: 'pillars', cells: [1, 1], sc: 1.0, theme: 'crypt', sh: [[-30, -4, 27], ...SHAFT_SH(-10, 30)],
   what: 'The capital end of a fallen column: the square abacus block standing proud of the shaft, its moulding ring, then the shaft running on.',
   draw(A) {
     A.add(drum(A, 52, 201.9, { jointL: false }));
@@ -139,7 +143,7 @@ export const fallenStart = {
   },
 };
 export const fallenEnd = {
-  name: 'pillar-fallen-end', title: 'Fallen pillar, end', fam: 'pillars', cells: [1, 1], sc: 1.0, theme: 'crypt',
+  name: 'pillar-fallen-end', title: 'Fallen pillar, end', fam: 'pillars', cells: [1, 1], sc: 1.0, theme: 'crypt', sh: [...SHAFT_SH(-30, -10), [6, 0, 22]],
   what: 'The broken end of a fallen column: the shaft snapped off in a rough break, a chip or two beside it.',
   draw(A) {
     const R = rng(5), br = [];

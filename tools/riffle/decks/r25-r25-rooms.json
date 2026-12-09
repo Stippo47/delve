@@ -1,9 +1,102 @@
 {
- "title": "Art: rooms and props (r25)",
+ "title": "Art: rooms and props (r25, polished)",
  "topic": "art",
  "stack": "r25-art",
  "order": 3,
  "cards": [
+  {
+   "id": "polished",
+   "kind": "report",
+   "rarity": "rare",
+   "title": "Polished: the weak spots",
+   "text": "The spots round 25 itself flagged, fixed. Each part shows before, then after.",
+   "why": "Mine posts, the market street, the ship's sea, the fallen pillar's shadow, the ribcage, the tree; crystals checked again. The door arches need one line in the game; the picture shows it made in a preview only.",
+   "images": [
+    "../../../docs/clips/p25-rooms/after/market-street/room.png"
+   ],
+   "parts": [
+    {
+     "id": "mine",
+     "title": "Mine: posts, not pegs",
+     "text": "Each post runs from the floor into a beam along the top, with boards behind: a timber frame along the wall.",
+     "images": [
+      "../../../docs/clips/p25-rooms/before/mine-rails/fight.png",
+      "../../../docs/clips/p25-rooms/after/mine-rails/fight.png",
+      "../../../docs/clips/p25-rooms/after/mine-rails/room.png"
+     ]
+    },
+    {
+     "id": "market",
+     "title": "Market street: a street",
+     "text": "Different houses and open shops, goods out on the pavement, setts laid across the way through.",
+     "images": [
+      "../../../docs/clips/p25-rooms/before/market-street/room.png",
+      "../../../docs/clips/p25-rooms/after/market-street/room.png",
+      "../../../docs/clips/p25-rooms/after/market-street/fight.png"
+     ]
+    },
+    {
+     "id": "ship",
+     "title": "Ship deck: more sea",
+     "text": "A low rail, foam and open sea past it; doors in deckhouses. Third: one game line makes all beyond sea.",
+     "images": [
+      "../../../docs/clips/p25-rooms/before/ship-deck/room.png",
+      "../../../docs/clips/p25-rooms/after/ship-deck/room.png",
+      "../../../docs/clips/p25-rooms/after/ship-deck-wired/fight.png"
+     ]
+    },
+    {
+     "id": "fallen",
+     "title": "Fallen pillar shadow",
+     "text": "One even shadow along the whole column now, rounding off only at its two ends.",
+     "images": [
+      "../../../docs/clips/p25-rooms/before/pillar-fallen-row.png",
+      "../../../docs/clips/p25-rooms/after/pillar-fallen-row.png",
+      "../../../docs/clips/p25-rooms/after/pillar-fallen-row-arena.png"
+     ]
+    },
+    {
+     "id": "ribcage",
+     "title": "Ribcage: not a fish",
+     "text": "A giant lying on its side: the arched spine along one edge, ribs sweeping over from it.",
+     "images": [
+      "../../../docs/clips/p25-rooms/before/ribcage-arena.png",
+      "../../../docs/clips/p25-rooms/after/ribcage-arena.png",
+      "../../../docs/clips/p25-rooms/after/remains-arena.png"
+     ]
+    },
+    {
+     "id": "tree",
+     "title": "Tree: not a bush",
+     "text": "Two cells across, bigger than the Elder Ent: five big masses round the boughs, its shadow aside.",
+     "images": [
+      "../../../docs/clips/p25-rooms/before/tree-arena.png",
+      "../../../docs/clips/p25-rooms/after/tree-arena.png",
+      "../../../docs/clips/p25-rooms/after/tree.png"
+     ]
+    },
+    {
+     "id": "crystals",
+     "title": "Crystals, re-checked",
+     "text": "In the cave one crystal per spot from a crevice; the prop is two crystals apart, feet in the rock.",
+     "images": [
+      "../../../docs/clips/p25-rooms/before/crystal-cave/room.png",
+      "../../../docs/clips/p25-rooms/after/crystal-cave/room.png",
+      "../../../docs/clips/p25-rooms/before/crystals.png",
+      "../../../docs/clips/p25-rooms/after/crystals.png"
+     ]
+    },
+    {
+     "id": "doors",
+     "title": "Door arches: one line",
+     "text": "The arch tops rise past the floor picture. One game line (56 not 48) and they sit in the wall.",
+     "images": [
+      "../../../docs/clips/p25-rooms/before/throne-hall/room.png",
+      "../../../docs/clips/p25-rooms/after/throne-hall-pad56/room.png"
+     ]
+    }
+   ]
+  },
   {
    "id": "walls-a",
    "kind": "report",
@@ -54,10 +147,10 @@
     {
      "id": "mine-rails",
      "title": "Mine with rails",
-     "text": "Walls: rough rock held up by timber sets, posts up the face and a beam along the top.",
+     "text": "Polished: each post runs up into a beam along the top, boards behind, so the timber reads as a frame.",
      "images": [
-      "../../../docs/clips/r25-rooms/mine-rails/room.png",
-      "../../../docs/clips/r25-rooms/mine-rails/fight.png"
+      "../../../docs/clips/p25-rooms/after/mine-rails/room.png",
+      "../../../docs/clips/p25-rooms/after/mine-rails/fight.png"
      ]
     },
     {
@@ -81,10 +174,10 @@
     {
      "id": "crystal-cave",
      "title": "Crystal cave",
-     "text": "One clean crystal at a time, sometimes a small one beside it; never stacked shards.",
+     "text": "Polished: one clean crystal per spot, growing out of a dark crevice; no small one beside it.",
      "images": [
-      "../../../docs/clips/r25-rooms/crystal-cave/room.png",
-      "../../../docs/clips/r25-rooms/crystal-cave/fight.png"
+      "../../../docs/clips/p25-rooms/after/crystal-cave/room.png",
+      "../../../docs/clips/p25-rooms/after/crystal-cave/fight.png"
      ]
     },
     {
@@ -175,19 +268,19 @@
     {
      "id": "ship-deck",
      "title": "Ship deck",
-     "text": "An open rail on stanchions above a low bulwark: the sea shows all along the side.",
+     "text": "Polished: a low rail with open sea and foam past it; the doors stand in deckhouses as tall as they are.",
      "images": [
-      "../../../docs/clips/r25-rooms/ship-deck/room.png",
-      "../../../docs/clips/r25-rooms/ship-deck/fight.png"
+      "../../../docs/clips/p25-rooms/after/ship-deck/room.png",
+      "../../../docs/clips/p25-rooms/after/ship-deck/fight.png"
      ]
     },
     {
      "id": "market-street",
      "title": "Market street",
-     "text": "Was a problem. House fronts now: plaster, timber, shutters, plain awnings, tiled eaves.",
+     "text": "Polished: a row of different houses and open shops, goods out on the pavement, setts laid across.",
      "images": [
-      "../../../docs/clips/r25-rooms/market-street/room.png",
-      "../../../docs/clips/r25-rooms/market-street/fight.png"
+      "../../../docs/clips/p25-rooms/after/market-street/room.png",
+      "../../../docs/clips/p25-rooms/after/market-street/fight.png"
      ]
     }
    ]
@@ -235,8 +328,8 @@
     {
      "id": "mine-rails",
      "label": "Mine with rails",
-     "image": "../../../docs/clips/r25-rooms/mine-rails/room.png",
-     "text": "Walls: rough rock held up by timber sets, posts up the face and a beam along the top."
+     "image": "../../../docs/clips/p25-rooms/after/mine-rails/room.png",
+     "text": "Polished: each post runs up into a beam along the top, boards behind, so the timber reads as a frame."
     },
     {
      "id": "ice-cave",
@@ -253,8 +346,8 @@
     {
      "id": "crystal-cave",
      "label": "Crystal cave",
-     "image": "../../../docs/clips/r25-rooms/crystal-cave/room.png",
-     "text": "One clean crystal at a time, sometimes a small one beside it; never stacked shards."
+     "image": "../../../docs/clips/p25-rooms/after/crystal-cave/room.png",
+     "text": "Polished: one clean crystal per spot, growing out of a dark crevice; no small one beside it."
     },
     {
      "id": "mushroom-grotto",
@@ -307,14 +400,14 @@
     {
      "id": "ship-deck",
      "label": "Ship deck",
-     "image": "../../../docs/clips/r25-rooms/ship-deck/room.png",
-     "text": "An open rail on stanchions above a low bulwark: the sea shows all along the side."
+     "image": "../../../docs/clips/p25-rooms/after/ship-deck/room.png",
+     "text": "Polished: a low rail with open sea and foam past it; the doors stand in deckhouses as tall as they are."
     },
     {
      "id": "market-street",
      "label": "Market street",
-     "image": "../../../docs/clips/r25-rooms/market-street/room.png",
-     "text": "Was a problem. House fronts now: plaster, timber, shutters, plain awnings, tiled eaves."
+     "image": "../../../docs/clips/p25-rooms/after/market-street/room.png",
+     "text": "Polished: a row of different houses and open shops, goods out on the pavement, setts laid across."
     }
    ]
   },
@@ -353,8 +446,8 @@
     {
      "id": "pillar-fallen-row",
      "label": "Fallen pillar, laid out",
-     "image": "../../../docs/clips/r25-rooms/props-dungeon/pillar-fallen-row.png",
-     "text": "A start, two middles and an end, a cell each: lay as many middles as wanted."
+     "image": "../../../docs/clips/p25-rooms/after/pillar-fallen-row.png",
+     "text": "Polished: one even shadow along its whole length now, not a round one under each piece."
     },
     {
      "id": "pillar-fallen-start",
@@ -563,7 +656,7 @@
    "text": "Each piece in a room beside the party, a foe, a kept crate and barrel.",
    "why": "How they sit next to the fighters and the props you kept, at the size you play at.",
    "images": [
-    "../../../docs/clips/r25-rooms/props-dungeon/pillar-fallen-row-arena.png"
+    "../../../docs/clips/p25-rooms/after/pillar-fallen-row-arena.png"
    ],
    "parts": [
     {
@@ -681,9 +774,9 @@
    "items": [
     {
      "id": "tree",
-     "label": "Tree",
-     "image": "../../../docs/clips/r25-rooms/props-wild/tree.png",
-     "text": "Six clusters round the middle, dark hollows between; no pale top puff."
+     "label": "Tree (2x2)",
+     "image": "../../../docs/clips/p25-rooms/after/tree.png",
+     "text": "Polished: two cells across, five big masses (the Ents' leaf) round the boughs, its shadow thrown aside."
     },
     {
      "id": "stump",
@@ -718,8 +811,8 @@
     {
      "id": "ribcage",
      "label": "Ribcage",
-     "image": "../../../docs/clips/r25-rooms/props-wild/ribcage.png",
-     "text": "Each rib's own shadow under its arch, ends sunk in sand."
+     "image": "../../../docs/clips/p25-rooms/after/ribcage.png",
+     "text": "Polished: a giant on its side: arched spine on one edge, ribs sweeping over it; same bone as the skull."
     },
     {
      "id": "lily-pads",
@@ -742,8 +835,8 @@
     {
      "id": "crystals",
      "label": "Crystals",
-     "image": "../../../docs/clips/r25-rooms/props-wild/crystals.png",
-     "text": "Three clean crystals, apart."
+     "image": "../../../docs/clips/p25-rooms/after/crystals.png",
+     "text": "Polished: two crystals leaning apart, their feet in the rock; nothing lies over anything."
     },
     {
      "id": "boulder-moss",

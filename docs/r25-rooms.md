@@ -102,15 +102,37 @@ its SVG (`<circle class="fx-anchor" data-fx="candle-flame">`) for the effects sy
 ## Cut
 - Fallen bookcase and the barrel cluster (asked). The round 24 cage stays cut.
 
+## What round 25 itself flagged (round 25 polish, lane p25-rooms)
+The weak spots listed below in round 25's own report, fixed with the same tools. Pictures in
+`docs/clips/p25-rooms/before/` and `docs/clips/p25-rooms/after/` (git-ignored; copies in ~/Dev/delve/docs/clips/p25-rooms).
+Deck `tools/riffle/decks/r25-r25-rooms.json` remade by `make-deck.py` ("polished": a first card with each fix, before
+then after; the polished pieces' new pictures everywhere else in it). Not sent.
+
+| Weak spot | What changed | Before | After |
+|---|---|---|---|
+| Mine posts on the side walls read as pegs | A post alone on a face seen side-on is a short stub, whatever its size. Each timber set is now one frame you can follow: a post (wider, inked, its shadow on the rock) from the floor's edge up the whole face into a cap beam that runs along the lip over every post, and lagging boards laid behind the posts across most bays (a third left open so the rock shows). The side walls read as a timbered wall | `before/mine-rails/room.png`, `fight.png` | `after/mine-rails/room.png`, `fight.png` |
+| Market street a walled square, not a busy street (PROBLEM twice) | The walls are a row of different houses: each its own width, plaster and roof colour; open shops (dark inside, a counter, baskets and crates of apples, oranges, cabbages, plums, bread on it, plain canvas awnings of six muted colours with a scalloped edge, folds not stripes) and more goods stacked out on the pavement; shuttered windows with flower boxes; house doors with a step. The floor has a direction: setts laid across the way through (as a street's are), flagged pavements with a kerb, a broad worn band along the way from door to door, a little straw, leaves and dropped fruit by the pavements. Past the houses, roofs in the dark instead of cave rock | `before/market-street/room.png`, `fight.png` | `after/market-street/room.png`, `fight.png` |
+| Ship deck: the dark void past the rail ("Could have more outside the deck walls") | A ship's rail is low: the long sides are a low bulwark and cap rail, the hull's edge, a broken line of foam and open sea with swells out to the picture's edge, the sea darkening into the screen's own dark colour (env.js envVoid) so there is no seam. The doors stand in deckhouses (planked walls as tall as the doors, board roofs, mitred ends; doors close together share one), so the doors still sit in walls their height. A notch of sea inside the room is that same deep sea | `before/ship-deck/room.png`, `fight.png` | `after/ship-deck/room.png`, `fight.png` |
+| ...and all of the screen past it sea | Needs one game line (left unmade): js/render.js drawScene, `ctx.fillStyle = voidColor(w);` becomes `ctx.fillStyle = w.voidCol \|\| voidColor(w);`, and a wiring sets `w.voidCol` from the place's `voidCol` (the ship: `SH.sea`). Shown in a preview only (`shoot.mjs --wire-void`, which patches that line in the page) | `after/ship-deck/fight.png` | `after/ship-deck-wired/room.png`, `fight.png` |
+| Fallen column: a row of round shadows | Each piece's shadow is a line of small discs every 20 units along its length (`sh` in pieces.json, the art's frame, r 24; the capital block one of 27, the broken end one of 22). Their solid cores overlap, and the game's one shadow layer joins them: one even band under the whole column, piece to piece, rounding off only at the two ends. Shot laid out as a start, three middles and an end (`tools/r25-props-dungeon/fallen-row.mjs`) | `before/pillar-fallen-row.png`, `-arena.png` | `after/pillar-fallen-row.png`, `-arena.png` |
+| Ribcage still reads as a fish skeleton | A fish is a straight spine down the middle with thin ribs fanning out evenly both sides. Now a giant lying on its side: an arched spine (a chain of knobbled vertebrae) along one edge only, six long ribs springing from it and all sweeping over the same way like barrel staves, long in the middle and short at both ends (an oval cage), their ends lost in soft sand (painted, no ink); the hollow of the chest in shade under them and each rib's shadow across it. Same bone as the beast skull: together they read as one creature (`after/remains-arena.png`) | `before/ribcage.png`, `-arena.png` | `after/ribcage.png`, `-arena.png`, `remains-arena.png` |
+| Tree, re-checked against "That's a bush. That's no tree" | Round 25's was still one cell of many small puffs, as big as a barrel: a bush. Now two cells across (bigger than the Elder Ent), its leaf drawn as the liked Ents' is: a big lobed outline, five big masses of different sizes in two greens, no top puff; the masses ring a dark middle where the main boughs run in to the trunk's top, so you read the tree's build from above; its shadow falls soft, down and right of it (painted under the sprite; `flat`, no game disc). Beside the Ents: `ref/ent-elder-tree.png` | `before/tree.png`, `-arena.png` | `after/tree.png`, `-arena.png` |
+| Crystal cave, re-checked against the crystal lesson | The small crystal that sometimes stood beside a big one is gone: one clean crystal per spot, a little bigger, one hue per spot (mostly the cave's ice blue), growing out of a soft dark crevice in the face and darkening into it, so its foot is lost in the rock (no cap, no cut end). Kept clear of doors and of the joins of free-standing walls | `before/crystal-cave/room.png` | `after/crystal-cave/room.png`, `fight.png` |
+| Crystals prop, re-checked | Round 25's three crossed each other at their feet (the side ones' lines running over the middle one). Now two, leaning well apart, their feet hidden in a low wide rock drawn over them | `before/crystals.png`, `-arena.png` | `after/crystals.png`, `-arena.png` |
+| Door frame crowns rise 8 above the walls | No way within the art: the floor picture (render.js's cache) ends 48 past the room and the crown is at 56; the door art is the game's for every room. The one line: js/render.js floor(), `const pad = 48;` becomes `const pad = 56;`. Left unmade. places.js follows it on its own (`PREVIEW.pad`: every wall's top grows by the difference, so face 40 + top 16 meets the crown). Shown in a preview only (`shoot.mjs --pad 56`) | `before/throne-hall/room.png` | `after/throne-hall-pad56/room.png`, `mine-rails-pad56/`, `market-street-pad56/` |
+
 ## What still looks off
-- **Mine walls**: the timber posts on the side walls still read a little like pegs (a post is short seen from above,
-  even on the taller face); the cap beam carries it on the far wall.
-- **Market street** is calm now but reads more as a walled square than a busy street; the shops only show where a front
-  falls clear of the doors.
+- **Market street** is a street now on its walls and floor, but the room is still a closed rectangle with walls on all
+  four sides (the game's layout): a street that runs on past both ends would need long, narrow rooms with the doors at
+  the ends, which is room logic, not art.
+- **Mine posts** read as a timber frame now, but a post on a side wall is still short on screen (the face is only 40
+  deep, foreshortened); it is the beam and the boards that carry it.
+- **Ship deck** past the floor picture: without the one render.js line above, the sea fades into the screen's dark at
+  48 units; it reads as deep water at night, not as open sea to the screen's edge.
+- **Door crowns** stay 8 proud of the walls until render.js's pad is 56.
 - **Mitres between joined runs** and the room wall are exact for straight runs; a run touching two walls at once (not
   made by today's layout) was not tried.
-- **Ship deck**: past the 48-unit floor picture the screen shows the Sewers' dark void, not more sea.
-- **The fallen column's pieces** each get the game's round shadow disc, so a long column has a row of soft blobs under it.
 - **Statue colour** comes from a colour ramp over the Paladin's art; a hand-tuned bronze could pick out the sword and
   shield better.
-- **Ribcage** can still pass for a big fish skeleton at a glance.
+- **Wiring the props**: `sh` (a line of shadow discs) and `flat` are preview fields (tools/r25-props-dungeon/shots.mjs
+  patches render.js's one pillar-disc line to honour them); the game draws one disc per obstacle today.

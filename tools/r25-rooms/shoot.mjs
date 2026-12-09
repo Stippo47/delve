@@ -15,6 +15,8 @@ const opt = (k, d) => { const i = args.indexOf('--' + k); return i >= 0 ? args[i
 const site = +opt('port', 9110), out = path.resolve(opt('out', 'docs/clips/r25-rooms')), seed = +opt('seed', 5), dpr = +opt('dpr', 3);
 const only = opt('only', '') ? opt('only', '').split(',') : null, before = args.includes('--before'), r24 = args.includes('--r24');
 const views = opt('views', 'room,fight').split(',');
+const wireVoid = args.includes('--wire-void'), padTo = +opt('pad', 48); // --pad 56: render.js's floor cache pad (the door crowns), see places.js paintPlace
+                         // (p25-rooms) the screen past the floor picture in the place's own colour, see places.js PREVIEW.wiredVoid
 const mod = r24 ? './tools/r24-floors/places.js' : './tools/r25-rooms/places.js';
 const FOES = {
   wildwood: ['wolf', 'goblin', 'slime', 'bandit', 'sproutling'], crypt: ['rattler', 'rattlerBow', 'ghost', 'gaper', 'rat'],
@@ -29,12 +31,20 @@ const edge = await openEdge({ flags: ['--headless=new', '--disable-gpu', '--hide
 const errors = [];
 try {
   const ctx = await edge.browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: dpr });
+  if (wireVoid || padTo !== 48) await ctx.route('**/js/render.js', async (route) => { // preview-only patches of one line each
+    const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1')), '..', '..');
+    let t = fs.readFileSync(path.join(root, 'js', 'render.js'), 'utf8');
+    const swap = (a, b) => { if (!t.includes(a)) throw new Error('patch point gone: ' + a); t = t.replace(a, b); };
+    if (wireVoid) swap('ctx.fillStyle = voidColor(w); ctx.fillRect(0, 0, view.cw, view.ch);', 'ctx.fillStyle = w.voidCol || voidColor(w); ctx.fillRect(0, 0, view.cw, view.ch);');
+    if (padTo !== 48) swap('const pad = 48; // the walls round the room', `const pad = ${padTo}; // the walls round the room`);
+    await route.fulfill({ status: 200, contentType: 'text/javascript', body: t });
+  });
   const page = await ctx.newPage();
   page.on('pageerror', (e) => errors.push('' + e));
   page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') errors.push(m.text()); });
   await page.goto(`http://localhost:${site}/?seed=${seed}&env=1`);
   await page.waitForFunction(() => window.GAME && GAME.ready && GAME.state === 'camp', null, { timeout: 180000 });
-  const places = await page.evaluate(async (mod) => { const P = await import(mod); P.install(); return Object.values(P.PLACES).map((p) => ({ id: p.id, theme: p.theme, foes: p.foes || null, layout: p.layout || null })); }, mod);
+  const places = await page.evaluate(async ([mod, wv, pad]) => { const P = await import(mod); P.install(); P.PREVIEW.wiredVoid = wv; P.PREVIEW.pad = pad; return Object.values(P.PLACES).map((p) => ({ id: p.id, theme: p.theme, foes: p.foes || null, layout: p.layout || null })); }, [mod, wireVoid, padTo]);
   if (before) { // today's rooms: one per dungeon
     const seen = new Set(); for (const p of places) { if (seen.has(p.theme)) p.skip = true; seen.add(p.theme); }
   }
@@ -96,7 +106,7 @@ try {
       await new Promise((r) => setTimeout(r, 700));
       await page.evaluate(() => GAME.recFrame(0));
       await new Promise((r) => setTimeout(r, 150));
-      const dir = path.join(out, before ? 'before-' + pl.theme : r24 ? 'r24-' + pl.id : pl.id); fs.mkdirSync(dir, { recursive: true });
+      const dir = path.join(out, (before ? 'before-' + pl.theme : r24 ? 'r24-' + pl.id : pl.id) + (wireVoid ? '-wired' : '') + (padTo !== 48 ? '-pad' + padTo : '')); fs.mkdirSync(dir, { recursive: true });
       const file = path.join(dir, v + '.png');
       await page.screenshot({ path: file });
       console.log(pl.id, v, Date.now() - t0, 'ms', path.relative(process.cwd(), file));

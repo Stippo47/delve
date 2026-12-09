@@ -1,21 +1,30 @@
 # Round 25, lane r25-rooms: writes the draft deck tools/riffle/decks/r25-r25-rooms.json (not sent).
 #   python tools/r25-rooms/make-deck.py
+# (p25-rooms: polished) the pieces redone in the polish pass show their new pictures from docs/clips/p25-rooms/after/
+# (before ones in docs/clips/p25-rooms/before/), and a first card lists each fix with its before and after.
 import json
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 C = '../../../docs/clips/r25-rooms/'
+P = '../../../docs/clips/p25-rooms/after/'
+B = '../../../docs/clips/p25-rooms/before/'
+POLISHED_PLACES = {'mine-rails', 'crystal-cave', 'ship-deck', 'market-street'}
+POLISHED_WILD = {'tree', 'ribcage', 'crystals'}
+place_img = lambda pid, v: (P if pid in POLISHED_PLACES else C) + pid + '/' + v + '.png'
+wild_img = lambda pid, sfx='': (P if pid in POLISHED_WILD else C + 'props-wild/') + pid + sfx + '.png'
+dun_img = lambda pid, sfx='': (P if pid == 'pillar-fallen-row' else C + 'props-dungeon/') + pid + sfx + '.png'
 
 PLACES = [
     ('mossy-ruins', 'Mossy ruins', 'Moss now grows as long cushions along the wall tops and a damp band at the foot; no drips.'),
     ('forest-clearing', 'Forest clearing', 'Was a problem. Now the forest edge: trunks up the wall, ferns at their feet, the canopy over.'),
     ('swamp', 'Swamp', 'Kept; walls as tall as the doors, block tops are rock now.'),
     ('bandit-camp', 'Bandit camp', 'Kept; the palisade is as tall as the doors.'),
-    ('mine-rails', 'Mine with rails', 'Walls: rough rock held up by timber sets, posts up the face and a beam along the top.'),
+    ('mine-rails', 'Mine with rails', 'Polished: each post runs up into a beam along the top, boards behind, so the timber reads as a frame.'),
     ('ice-cave', 'Ice cave', 'Kept; walls as tall as the doors, block tops are ice now.'),
     ('lava-cave', 'Lava cave', 'The glow runs in the floor plates\' own seams and goes on up the wall as a crack.'),
-    ('crystal-cave', 'Crystal cave', 'One clean crystal at a time, sometimes a small one beside it; never stacked shards.'),
+    ('crystal-cave', 'Crystal cave', 'Polished: one clean crystal per spot, growing out of a dark crevice; no small one beside it.'),
     ('mushroom-grotto', 'Mushroom grotto', 'Kept; caps no longer peek out from under the doors.'),
     ('library', 'Library', 'Bookcases that join the walls mesh with them; rugs differ in size, shape and colour.'),
     ('throne-hall', 'Throne hall', 'New walls: dark plinth, big courses, a cornice, long banners hanging down the face.'),
@@ -24,8 +33,8 @@ PLACES = [
     ('courtyard', 'Castle courtyard', 'Kept; a wall walk wide enough for its merlons.'),
     ('flooded-cellar', 'Flooded cellar', 'Each puddle is one still shape now, kept apart; no stacked lobes.'),
     ('sewer-works', 'Sewer works', 'Kept; walls as tall as the doors.'),
-    ('ship-deck', 'Ship deck', 'An open rail on stanchions above a low bulwark: the sea shows all along the side.'),
-    ('market-street', 'Market street', 'Was a problem. House fronts now: plaster, timber, shutters, plain awnings, tiled eaves.'),
+    ('ship-deck', 'Ship deck', 'Polished: a low rail with open sea and foam past it; the doors stand in deckhouses as tall as they are.'),
+    ('market-street', 'Market street', 'Polished: a row of different houses and open shops, goods out on the pavement, setts laid across.'),
 ]
 
 DUN = {
@@ -33,7 +42,7 @@ DUN = {
         ('pillar', 'Pillar', 'Matte now: no sheen, no white ring, no crescent.'),
         ('pillar-cracked', 'Cracked pillar', 'One crack from the bite across the top, going on down onto the plinth in line.'),
         ('pillar-broken', 'Broken pillar', 'Same lessons; a rougher break of a few big facets.'),
-        ('pillar-fallen-row', 'Fallen pillar, laid out', 'A start, two middles and an end, a cell each: lay as many middles as wanted.'),
+        ('pillar-fallen-row', 'Fallen pillar, laid out', 'Polished: one even shadow along its whole length now, not a round one under each piece.'),
         ('pillar-fallen-start', 'Fallen pillar: start', 'The capital end: the square block, its ring, then the shaft.'),
         ('pillar-fallen-mid', 'Fallen pillar: middle', 'One drum, flutes in the same place on every piece, a straight joint.'),
         ('pillar-fallen-end', 'Fallen pillar: end', 'The snapped end: a rough break, chips.'),
@@ -68,17 +77,17 @@ DUN = {
     ]),
 }
 WILD = [
-    ('tree', 'Tree', 'Six clusters round the middle, dark hollows between; no pale top puff.'),
+    ('tree', 'Tree (2x2)', 'Polished: two cells across, five big masses (the Ents\' leaf) round the boughs, its shadow thrown aside.'),
     ('stump', 'Stump', 'Highlight gone.'),
     ('lava-vent', 'Lava vent', 'A low mound of ropey black lava, lava in its crater; no baked glow.'),
     ('basalt', 'Basalt columns', 'Columns packed like a honeycomb at different heights.'),
     ('cactus', 'Barrel cactus', 'One big barrel filling its cell, the flower with a soft rim.'),
     ('beast-skull', 'Beast skull', 'One moulded skull, ringed horns grown out of it, deep sockets.'),
-    ('ribcage', 'Ribcage', 'Each rib\'s own shadow under its arch, ends sunk in sand.'),
+    ('ribcage', 'Ribcage', 'Polished: a giant on its side: arched spine on one edge, ribs sweeping over it; same bone as the skull.'),
     ('lily-pads', 'Lily pads', 'On a pool of still water now, not on the ground.'),
     ('web', 'Web', 'Thicker strands with a soft grey-blue edge, no black ink.'),
     ('boulder-cracked', 'Cracked boulder', 'The crack follows the form: thin on the top, wider down the side.'),
-    ('crystals', 'Crystals', 'Three clean crystals, apart.'),
+    ('crystals', 'Crystals', 'Polished: two crystals leaning apart, their feet in the rock; nothing lies over anything.'),
     ('boulder-moss', 'Mossy boulder', 'Line highlight gone.'),
     ('mushroom-big', 'Toadstool', 'As picked.'),
     ('log', 'Fallen log', 'Line highlight gone.'),
@@ -97,6 +106,31 @@ def cut(s, n):
 
 
 cards = []
+FIXES = [
+    ('mine', 'Mine: posts, not pegs', 'Each post runs from the floor into a beam along the top, with boards behind: a timber frame along the wall.',
+     [B + 'mine-rails/fight.png', P + 'mine-rails/fight.png', P + 'mine-rails/room.png']),
+    ('market', 'Market street: a street', 'Different houses and open shops, goods out on the pavement, setts laid across the way through.',
+     [B + 'market-street/room.png', P + 'market-street/room.png', P + 'market-street/fight.png']),
+    ('ship', 'Ship deck: more sea', 'A low rail, foam and open sea past it; doors in deckhouses. Third: one game line makes all beyond sea.',
+     [B + 'ship-deck/room.png', P + 'ship-deck/room.png', P + 'ship-deck-wired/fight.png']),
+    ('fallen', 'Fallen pillar shadow', 'One even shadow along the whole column now, rounding off only at its two ends.',
+     [B + 'pillar-fallen-row.png', P + 'pillar-fallen-row.png', P + 'pillar-fallen-row-arena.png']),
+    ('ribcage', 'Ribcage: not a fish', 'A giant lying on its side: the arched spine along one edge, ribs sweeping over from it.',
+     [B + 'ribcage-arena.png', P + 'ribcage-arena.png', P + 'remains-arena.png']),
+    ('tree', 'Tree: not a bush', 'Two cells across, bigger than the Elder Ent: five big masses round the boughs, its shadow aside.',
+     [B + 'tree-arena.png', P + 'tree-arena.png', P + 'tree.png']),
+    ('crystals', 'Crystals, re-checked', 'In the cave one crystal per spot from a crevice; the prop is two crystals apart, feet in the rock.',
+     [B + 'crystal-cave/room.png', P + 'crystal-cave/room.png', B + 'crystals.png', P + 'crystals.png']),
+    ('doors', 'Door arches: one line', 'The arch tops rise past the floor picture. One game line (56 not 48) and they sit in the wall.',
+     [B + 'throne-hall/room.png', P + 'throne-hall-pad56/room.png']),
+]
+cards.append({
+    'id': 'polished', 'kind': 'report', 'rarity': 'rare', 'title': cut('Polished: the weak spots', 26),
+    'text': cut('The spots round 25 itself flagged, fixed. Each part shows before, then after.', 110),
+    'why': cut('Mine posts, the market street, the ship\'s sea, the fallen pillar\'s shadow, the ribcage, the tree; crystals checked again. The door arches need one line in the game; the picture shows it made in a preview only.', 300),
+    'images': [P + 'market-street/room.png'],
+    'parts': [{'id': i, 'title': cut(t, 26), 'text': cut(x, 110), 'images': im} for i, t, x, im in FIXES],
+})
 PICKS = {'pillars': ['pillar', 'pillar-cracked', 'pillar-fallen-row', 'statue'], 'wood': ['crates', 'barrel-water', 'table-long', 'mine-cart', 'mine-cart-empty'], 'graves': ['grave', 'sarcophagus', 'bones'], 'stone': ['well', 'anvil', 'wall-broken']}
 for half, sl in (('a', PLACES[:9]), ('b', PLACES[9:])):
   cards.append({
@@ -104,14 +138,14 @@ for half, sl in (('a', PLACES[:9]), ('b', PLACES[9:])):
     'text': cut('Every place\'s walls now reach as far as the doors\' arches, and wall runs that join a wall mesh with it.', 110),
     'why': cut('The face is 40 deep (was 14 to 16), the top 8: the most the floor picture holds. Joined wall runs: their faces turn the corner into the wall, their top runs on into its top. Each place is shown in one test room: doors, a joined run, a free run, both corners.', 300),
     'images': [C + 'ossuary/room.png'],
-    'parts': [{'id': pid, 'title': name, 'text': cut(note, 110), 'images': [C + pid + '/room.png', C + pid + '/fight.png']} for pid, name, note in sl],
+    'parts': [{'id': pid, 'title': name, 'text': cut(note, 110), 'images': [place_img(pid, 'room'), place_img(pid, 'fight')]} for pid, name, note in sl],
 })
 cards.append({
     'id': 'rooms', 'kind': 'board', 'rarity': 'rare', 'title': cut('Rooms: keep which?', 26),
     'text': cut('The 18 places redone, each in the same test room with a fight.', 110),
     'why': cut('Tick the ones that pass; comment on any that don\'t.', 300),
     'pick': ['ossuary', 'library', 'ship-deck', 'lava-cave', 'throne-hall', 'temple'],
-    'items': [{'id': pid, 'label': name, 'image': C + pid + '/room.png', 'text': note} for pid, name, note in PLACES],
+    'items': [{'id': pid, 'label': name, 'image': place_img(pid, 'room'), 'text': note} for pid, name, note in PLACES],
 })
 for key, (title, items) in DUN.items():
     cards.append({
@@ -119,13 +153,13 @@ for key, (title, items) in DUN.items():
         'text': cut('Large, through the game\'s own renderer; each has a game-size shot beside the party.', 110),
         'why': cut('Same rules for all: no sheen or line highlight, matte paint, joins checked, things on the grid (2x2 where asked).', 300),
         'pick': PICKS[key],
-        'items': [{'id': pid, 'label': name, 'image': C + 'props-dungeon/' + pid + '.png', 'text': note} for pid, name, note in items],
+        'items': [{'id': pid, 'label': name, 'image': dun_img(pid), 'text': note} for pid, name, note in items],
     })
 cards.append({
     'id': 'dungeon-arena', 'kind': 'report', 'rarity': 'common', 'title': cut('Dungeon props, game size', 26),
     'text': cut('Each piece in a room beside the party, a foe, a kept crate and barrel.', 110),
     'why': cut('How they sit next to the fighters and the props you kept, at the size you play at.', 300),
-    'images': [C + 'props-dungeon/pillar-fallen-row-arena.png'],
+    'images': [dun_img('pillar-fallen-row', '-arena')],
     'parts': [{'id': pid, 'title': name, 'text': cut(note, 110), 'images': [C + 'props-dungeon/' + pid + '-arena.png']}
               for k, (t, items) in DUN.items() for pid, name, note in items if pid not in ('pillar-fallen-row',)][:12],
 })
@@ -134,9 +168,9 @@ cards.append({
     'text': cut('The ones you named redone; line highlights gone from all of them.', 110),
     'why': cut('Large, through the game\'s renderer, on their own floor. Game-size shots are in the clips folder beside each.', 300),
     'pick': ['tree', 'cactus', 'beast-skull', 'lily-pads', 'web'],
-    'items': [{'id': pid, 'label': name, 'image': C + 'props-wild/' + pid + '.png', 'text': note} for pid, name, note in WILD],
+    'items': [{'id': pid, 'label': name, 'image': wild_img(pid), 'text': note} for pid, name, note in WILD],
 })
-deck = {'title': 'Art: rooms and props (r25)', 'topic': 'art', 'stack': 'r25-art', 'order': 3, 'cards': cards}
+deck = {'title': 'Art: rooms and props (r25, polished)', 'topic': 'art', 'stack': 'r25-art', 'order': 3, 'cards': cards}
 out = os.path.join(ROOT, 'tools', 'riffle', 'decks', 'r25-r25-rooms.json')
 with open(out, 'w', encoding='utf-8', newline='\n') as fh:
     json.dump(deck, fh, indent=1, ensure_ascii=False)

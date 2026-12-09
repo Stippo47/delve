@@ -9,9 +9,12 @@ const { shade, mix, rgba, TAU, LD, stone, lying, bev, smooth, blobPts, rrect, ta
 const { base, patches, edgeBand, ashlar, bond, plates, crack, pebbles, leaves, puddle, bone, skull } = F;
 import { OUTLINES, inkFor } from '../../js/util.js';
 import { OUTLINE } from '../../js/render.js';
+import { envVoid } from '../../js/env.js';
 
 export const PLACES = {};
 const def = (p) => { PLACES[p.id] = p; };
+// an 'rgb(r,g,b)' or '#rrggbb' colour as '#rrggbb' (env.js gives either)
+const toHexCol = (c) => (c[0] === '#' ? c : K.toHex(c.match(/[\d.]+/g).slice(0, 3).map(Number)));
 
 // ---------------------------------------------------------------- shared bits
 // Paint fn(lg) on a layer of its own (same transform), then lay it down at alpha a: see-through, overlaps never stack.
@@ -194,26 +197,41 @@ def({
     for (const [x, y] of R.scatter(240, 26, 0.25)) if (R.routeDist(x, y) > 60) pebbles(g, x, y, R, '#B4A088', 3);
   },
   wall: {
-    // (round 25: "Walls meh") rough rock held up by proper timber sets now that the face has height: a cap beam along
-    // the lip, posts standing up the face from the floor to it, the rock bulging between them
-    D: 16, T: 18, ink: MN.rock, top: MN.top, over: 6,
+    // (round 25: "Walls meh") rough rock held up by proper timber sets now that the face has height.
+    // (p25-rooms: "the posts on the side walls read as pegs") a post alone on a face seen side-on is a short stub. Each
+    // set is now one frame you can follow: a heavy post standing on the floor's edge, up the whole face into a
+    // cap beam that runs along the lip over every post, and boards laid behind the posts (lagging) holding back the rock
+    // over most of each bay's height, so the timber reads as one structure along the wall, not pegs stuck in it.
+    D: 16, T: 18, ink: MN.rock, top: MN.top, over: 8,
     strip(g, S) {
       K.rockwall({ base: MN.rock, top: MN.top, mass: MN.mass, bw: [44, 80], over: 5 })(g, S);
       if (!S.edge) return;
-      const { D } = S, [lu, lv] = K.lightNow();
-      const wood = (x, y, w, h, c, along) => { // one squared timber, lit across its width
+      const { D } = S, [lu, lv] = K.lightNow(), ink = rgba(shade(MN.post, -0.62), 0.85);
+      const wood = (x, y, w, h, c, along, o = {}) => { // one squared timber, lit across its width, its shadow on what is behind
         const gr = along ? g.createLinearGradient(0, y, 0, y + h) : g.createLinearGradient(x, 0, x + w, 0), l = along ? lv : lu;
-        gr.addColorStop(0, shade(c, l < 0 ? 0.12 : -0.2)); gr.addColorStop(1, shade(c, l < 0 ? -0.2 : 0.12));
-        g.fillStyle = 'rgba(20,12,8,0.3)'; g.fillRect(x - lu * 2.5, y - lv * 2.5, w, h);
+        gr.addColorStop(0, shade(c, l < 0 ? 0.14 : -0.22)); gr.addColorStop(1, shade(c, l < 0 ? -0.22 : 0.14));
+        if (o.sh !== false) { g.fillStyle = 'rgba(20,12,8,0.34)'; rrect(g, x - lu * 3.2, y - lv * 3.2, w, h, 2); g.fill(); }
+        if (OUTLINES) { g.fillStyle = ink; rrect(g, x - 1.2, y - 1.2, w + 2.4, h + 2.4, 3); g.fill(); }
         g.fillStyle = gr; rrect(g, x, y, w, h, 2); g.fill();
-        g.strokeStyle = rgba(shade(c, -0.45), 0.35); g.lineWidth = 1; g.beginPath(); g.moveTo(along ? x + 6 : x + w * 0.5, along ? y + h * 0.5 : y + 6); g.lineTo(along ? x + w - 6 : x + w * 0.5, along ? y + h * 0.5 : y + h - 6); g.stroke();
+        g.strokeStyle = rgba(shade(c, -0.45), 0.3); g.lineWidth = 1.1; g.beginPath(); // one grain line down its length
+        if (along) { g.moveTo(x + 8, y + h * 0.5); g.lineTo(x + w - 8, y + h * 0.5); } else { g.moveTo(x + w * 0.5, y + 6); g.lineTo(x + w * 0.5, y + h - 6); }
+        g.stroke();
       };
-      const every = 150;
-      for (let u = 60 + S.rnd() * 40; u < S.len - 30; u += every * (0.9 + S.rnd() * 0.2)) { if (K.nearDoor(S, u, 80)) continue; wood(u - 7, -2, 14, D - 8, MN.post, false); }
-      // the cap beam, broken where a door stands
+      const posts = [];
+      for (let u = 70 + S.rnd() * 30; u < S.len - 40; u += 128 + S.rnd() * 24) if (!K.nearDoor(S, u, 84)) posts.push(u);
+      // lagging: two or three boards across the upper bay between neighbouring posts, behind them
+      for (let i = 0; i + 1 < posts.length; i++) {
+        const a = posts[i], b = posts[i + 1]; if (b - a > 190 || S.rnd() < 0.33) continue;
+        const nb = S.rnd() < 0.35 ? 3 : 4;
+        for (let k = 0; k < nb; k++) { const v = D - 15.5 - k * 7.4, sk = (S.rnd() - 0.5) * 6; wood(a + sk, v, b - a, 6.6, shade(MN.beam, -0.1 + (S.rnd() - 0.5) * 0.1), true, { sh: k === nb - 1 }); }
+      }
+      for (const u of posts) {
+        wood(u - 9, -4, 18, D - 3, MN.post, false); // the post, from the floor up into the cap beam
+      }
+      // the cap beam over the posts' heads along the lip, broken where a door stands
       for (let a = S.x0; a < S.x1;) {
         let b = a; while (b < S.x1 && !K.nearDoor(S, b, 70)) b += 6;
-        if (b - a > 20) wood(a, D - 11, b - a, 10, MN.beam, true);
+        if (b - a > 20) wood(a, D - 9, b - a, 13, MN.beam, true);
         a = b + 6; while (a < S.x1 && K.nearDoor(S, a, 70)) a += 6;
       }
     },
@@ -510,14 +528,18 @@ def({
 const CC = { s: '#9C93AA', s2: '#918AA0', wall: '#6E6584', top: '#857C9A', mass: '#1A1624', cry: ['#9FD8E6', '#B9A8E8', '#8FC4E8'] };
 // (round 25: "stacking different shards on top of each other doesn't look good") one clean crystal: a six-sided prism
 // seen side-on, three long faces (lit, middle, shaded) running into a short pointed tip; base at (x,y), pointing along a
-function crystal(g, x, y, a, L, Wd, col) {
+function crystal(g, x, y, a, L, Wd, col, sunk = 0) { // sunk: how much of its length darkens into the rock it grows from
   const c = Math.cos(a), s = Math.sin(a), px = -s, py = c, P = (t, w) => [x + c * t + px * w, y + s * t + py * w];
-  const tipAt = L - Wd * 0.9, out = [P(0, -Wd), P(tipAt, -Wd), P(L, 0), P(tipAt, Wd), P(0, Wd)];
+  const tipAt = L - Wd * 0.9, out = [P(0, -Wd * 0.8), P(tipAt, -Wd), P(L, 0), P(tipAt, Wd), P(0, Wd * 0.8)];
   const [lx, ly] = K.lightNow(), side = px * lx + py * ly > 0 ? 1 : -1; // which long side faces the light
   if (OUTLINES) { g.strokeStyle = inkFor(col); g.lineWidth = OUTLINE * 1.6; g.lineJoin = 'round'; K.poly(g, out); g.stroke(); }
   K.poly(g, out); g.fillStyle = shade(col, -0.05); g.fill(); // the middle face
-  K.poly(g, [P(0, side * Wd), P(tipAt, side * Wd), P(L, 0), P(tipAt * 0.98, side * Wd * 0.35), P(0, side * Wd * 0.35)]); g.fillStyle = shade(col, 0.2); g.fill();
-  K.poly(g, [P(0, -side * Wd), P(tipAt, -side * Wd), P(L, 0), P(tipAt * 0.98, -side * Wd * 0.35), P(0, -side * Wd * 0.35)]); g.fillStyle = shade(col, -0.24); g.fill();
+  K.poly(g, [P(0, side * Wd * 0.8), P(tipAt, side * Wd), P(L, 0), P(tipAt * 0.98, side * Wd * 0.35), P(0, side * Wd * 0.3)]); g.fillStyle = shade(col, 0.2); g.fill();
+  K.poly(g, [P(0, -side * Wd * 0.8), P(tipAt, -side * Wd), P(L, 0), P(tipAt * 0.98, -side * Wd * 0.35), P(0, -side * Wd * 0.3)]); g.fillStyle = shade(col, -0.24); g.fill();
+  if (sunk > 0) { // the foot fades into the crevice's dark (its ink too)
+    const gr = g.createLinearGradient(x, y, x + c * L * sunk, y + s * L * sunk); gr.addColorStop(0, 'rgba(18,14,30,0.85)'); gr.addColorStop(1, 'rgba(18,14,30,0)');
+    g.save(); g.lineWidth = OUTLINE * 3.4; g.lineJoin = 'round'; K.poly(g, out); g.clip(); g.fillStyle = gr; g.fillRect(x - L - Wd * 2, y - L - Wd * 2, (L + Wd * 2) * 2, (L + Wd * 2) * 2); g.restore();
+  }
 }
 def({
   id: 'crystal-cave', name: 'Crystal cave', theme: 'frost',
@@ -536,15 +558,21 @@ def({
     D: 16, T: 18, ink: CC.wall, top: CC.top, over: 26, ownInk: true, blockTop: K.rockTop({ top: CC.top }),
     strip(g, S) {
       K.rockwall({ base: CC.wall, top: CC.top, mass: CC.mass, bw: [40, 70], facets: true, over: 5 })(g, S);
-      // (round 25) a crystal or two now and then, growing out of the face towards the floor: one big prism, sometimes a
-      // smaller one beside it with clear space between, never a pile of shards
+      // (round 25) a crystal now and then, growing out of the face towards the floor.
+      // (p25-rooms, the crystal lesson re-checked: "stacking different shards on top of each other doesn't look good")
+      // the smaller crystal that sometimes stood beside a big one is gone: one clean crystal per spot, a little bigger,
+      // its foot sunk in a lump of the wall's own rock so it grows out of the wall instead of lying on it; one hue per
+      // spot, mostly the cave's ice blue
       if (!S.edge) return;
-      for (let u = 60 + S.rnd() * 80; u < S.len - 40; u += 150 + S.rnd() * 130) {
-        if (K.nearDoor(S, u, 96)) continue;
-        const col = CC.cry[Math.floor(S.rnd() * CC.cry.length)], lean = (S.rnd() - 0.5) * 0.5;
-        const L = 36 + S.rnd() * 8, Wd = 11.5 + S.rnd() * 2;
-        if (S.rnd() < 0.55) { const sd = S.rnd() < 0.5 ? -1 : 1; crystal(g, u + sd * 24, S.D * 0.8, -Math.PI / 2 + lean + sd * 0.45, L * 0.6, Wd * 0.65, shade(col, 0.04)); }
-        crystal(g, u, S.D * 0.92, -Math.PI / 2 + lean, L, Wd, col);
+      for (let u = 60 + S.rnd() * 80; u < S.len - 40; u += 170 + S.rnd() * 130) {
+        if (K.nearDoor(S, u, 96) || K.nearBlock(S, u, 40)) continue;
+        const col = S.rnd() < 0.75 ? CC.cry[0] : CC.cry[1], lean = (S.rnd() - 0.5) * 0.4;
+        const L = 40 + S.rnd() * 6, Wd = 13 + S.rnd() * 2, v0 = S.D * 0.86;
+        // it grows out of a crevice: a soft dark hollow in the face round its foot, and the crystal darkening into it,
+        // so its end is lost in the rock (no cap, no cut end)
+        const cg = g.createRadialGradient(u, v0, 0, u, v0, Wd * 1.7); cg.addColorStop(0, 'rgba(18,14,30,0.6)'); cg.addColorStop(0.55, 'rgba(18,14,30,0.35)'); cg.addColorStop(1, 'rgba(18,14,30,0)');
+        g.fillStyle = cg; g.beginPath(); g.ellipse(u, v0, Wd * 1.7, Wd * 1.1, 0, 0, TAU); g.fill();
+        crystal(g, u, v0, -Math.PI / 2 + lean, L, Wd, col, 0.42);
       }
     },
   },
@@ -779,110 +807,245 @@ def({
     }
     K.edgeFade(g, R, '#3A2818', 0.12, 40);
   },
-  // (round 25: "Could have more outside the deck walls") the ship's side is a low bulwark with an open rail above it on
-  // turned stanchions, so the sea shows through all along the wall, at the doors' height; the cap rail is the top
+  // (round 25: "Could have more outside the deck walls") the ship's side was a bulwark with an open rail as tall as the
+  // doors, the sea only between its stanchions, and past the floor picture's 48 units the screen's flat dark.
+  // (p25-rooms) A ship's rail is low: the long sides are now a low bulwark and cap rail, then the hull's edge, a line of
+  // foam where it meets the water, and open sea out to the picture's edge, darkening into the screen's own dark colour
+  // there (envVoid), so the sea runs on past it with no seam. The doors stand in deckhouses (the fore and aft cabins:
+  // planked walls as tall as the doors, a roof of boards, mitred ends), so the doors still sit in walls their height.
   wall: { D: 15, T: 16, ink: SH.rail, top: SH.railTop,
     strip(g, S) {
-      const { D, T } = S;
+      const { D, T } = S, [lu, lv] = K.lightNow(), F = D + T; // F: the picture's edge (48)
       if (S.block) { K.boards({ base: SH.rail, top: SH.railTop, strakes: 2, bl: 120 })(g, S); return; }
-      const low = Math.round(D * 0.32), cap = 7, lu = K.lightNow()[0];
-      // the sea beyond, seen between the stanchions: deep teal, long soft swells
-      g.fillStyle = SH.sea; g.fillRect(S.x0, low, S.x1 - S.x0, D - cap - low);
-      g.strokeStyle = 'rgba(170,225,225,0.18)'; g.lineWidth = 2.2; g.lineCap = 'round';
-      for (let u = Math.floor(S.x0 / 46) * 46; u < S.x1; u += 46) for (const v of [low + 6, low + 14, low + 21]) { const o = hash(u, v + S.len) * 30; g.beginPath(); g.moveTo(u + o, v); g.quadraticCurveTo(u + o + 9, v - 2.5, u + o + 18, v); g.stroke(); }
-      g.fillStyle = 'rgba(10,20,24,0.35)'; g.fillRect(S.x0, D - cap - 4, S.x1 - S.x0, 4); // the cap rail's shadow on the water
-      // the bulwark: two strakes of planking at the foot
-      K.boards({ base: SH.rail, top: SH.railTop, strakes: 2, bl: 160 })(g, { ...S, D: low, T: 0 });
-      // stanchions: turned posts from the bulwark to the cap rail, lit across
-      for (let u = Math.floor(S.x0 / 34) * 34 + 17; u < S.x1; u += 34) {
-        const c = K.faceCol(SH.railTop, S.k * 0.4), gr = g.createLinearGradient(u - 4, 0, u + 4, 0);
-        gr.addColorStop(0, shade(c, lu < 0 ? 0.14 : -0.22)); gr.addColorStop(1, shade(c, lu < 0 ? -0.22 : 0.14));
-        g.fillStyle = gr; g.beginPath(); g.moveTo(u - 3, low); g.quadraticCurveTo(u - 5, (low + D - cap) / 2, u - 3, D - cap); g.lineTo(u + 3, D - cap); g.quadraticCurveTo(u + 5, (low + D - cap) / 2, u + 3, low); g.closePath(); g.fill();
+      const BW = 13, CAP = 8, HULL = BW + CAP, SEA = HULL + 3;
+      const voidC = PREVIEW.wiredVoid ? SH.sea : toHexCol(envVoid(S.R.w)); // (see PREVIEW.wiredVoid)
+      // the sea: from the hull out to the edge, the deep teal darkening into the screen's dark
+      const sg = g.createLinearGradient(0, SEA, 0, F); sg.addColorStop(0, shade(SH.sea, 0.06)); sg.addColorStop(0.55, SH.sea); sg.addColorStop(1, voidC);
+      g.fillStyle = sg; g.fillRect(S.x0, HULL, S.x1 - S.x0, F - HULL + 1);
+      // long soft swells running along the ship, fading out with the depth
+      g.lineCap = 'round';
+      for (let u = Math.floor(S.x0 / 52) * 52; u < S.x1; u += 52) for (const [v, a] of [[SEA + 7, 0.2], [SEA + 13, 0.14], [SEA + 19, 0.08]]) {
+        const o = hash(u, v + S.len) * 34, L = 16 + hash(u + 3, v) * 14;
+        g.strokeStyle = `rgba(170,225,225,${a})`; g.lineWidth = 2; g.beginPath(); g.moveTo(u + o, v); g.quadraticCurveTo(u + o + L / 2, v - 2.4, u + o + L, v); g.stroke();
       }
-      // the cap rail: its side along the lip, then its top
-      g.fillStyle = K.faceCol(shade(SH.rail, 0.05), S.k); g.fillRect(S.x0, D - cap, S.x1 - S.x0, cap);
-      g.strokeStyle = `rgba(255,240,210,${0.1 + 0.1 * Math.max(0, S.k)})`; g.lineWidth = 1.4; g.beginPath(); g.moveTo(S.x0, D); g.lineTo(S.x1, D); g.stroke();
-      if (T > 0) {
-        stone(g, () => { g.beginPath(); g.rect(S.x0 - 5, D + 0.5, S.x1 - S.x0 + 10, T - 1); }, [0, D, 200, T], SH.railTop, { d: 1.6, hk: 0.18, lk: 0.18, k: 0.03 });
-        g.strokeStyle = 'rgba(0,0,0,0.16)'; g.lineWidth = 1.2; for (let x = Math.floor(S.x0 / 170) * 170 + 60; x < S.x1; x += 170) { g.beginPath(); g.moveTo(x, D + 1.5); g.lineTo(x, D + T - 1.5); g.stroke(); }
+      // foam where the hull meets the water: a broken pale band hugging it
+      g.fillStyle = 'rgba(214,236,232,0.55)';
+      g.beginPath(); g.moveTo(S.x0 - 10, HULL); for (let u = Math.floor(S.x0 / 9) * 9 - 9; u <= S.x1 + 9; u += 9) g.lineTo(u, SEA + 1.2 + hash(Math.round(u), S.len + 1.7) * 2.6); g.lineTo(S.x1 + 10, HULL); g.closePath(); g.fill();
+      g.fillStyle = 'rgba(214,236,232,0.3)';
+      for (let u = Math.floor(S.x0 / 23) * 23; u < S.x1; u += 23) { const h = hash(Math.round(u), S.len + 4.4); if (h < 0.5) continue; g.beginPath(); g.ellipse(u + h * 10, SEA + 4.5 + h * 2, 4 + h * 4, 1.4, 0, 0, TAU); g.fill(); }
+      // the hull's dark outer edge and its shadow on the water
+      g.fillStyle = 'rgba(8,16,18,0.4)'; g.fillRect(S.x0, HULL, S.x1 - S.x0, 3.2);
+      g.fillStyle = shade(SH.rail, -0.42); g.fillRect(S.x0, HULL - 1.5, S.x1 - S.x0, 2.4);
+      // the bulwark: two strakes of planking, then the cap rail's top
+      K.boards({ base: SH.rail, top: SH.railTop, strakes: 2, bl: 160 })(g, { ...S, D: BW, T: 0 });
+      stone(g, () => { g.beginPath(); g.rect(S.x0 - 5, BW + 0.4, S.x1 - S.x0 + 10, CAP - 0.8); }, [0, BW, 200, CAP], SH.railTop, { d: 1.6, hk: 0.18, lk: 0.18, k: 0.03 });
+      g.strokeStyle = 'rgba(0,0,0,0.16)'; g.lineWidth = 1.2; for (let x = Math.floor(S.x0 / 170) * 170 + 60; x < S.x1; x += 170) { g.beginPath(); g.moveTo(x, BW + 1.5); g.lineTo(x, HULL - 1.5); g.stroke(); }
+      if (OUTLINES) { g.strokeStyle = S.ink; g.lineWidth = OUTLINE; g.beginPath(); g.moveTo(S.x0, HULL); g.lineTo(S.x1, HULL); g.stroke(); }
+      // the deckhouses: round every door (and doors close together share one), as deep as the doors
+      const spans = [];
+      for (let u = S.x0; u < S.x1; u += 4) {
+        if (!K.nearDoor(S, u, 104)) continue;
+        const last = spans[spans.length - 1];
+        if (last && u - last[1] < 130) last[1] = u; else spans.push([u, u]);
+      }
+      const DD = 40;
+      for (let [a, b] of spans) {
+        a -= 4; b += 4;
+        const front = [[a, 0], [b, 0], [b - DD, DD], [a + DD, DD]], top = [[a + DD, DD], [b - DD, DD], [b - DD, F + 2], [a + DD, F + 2]];
+        const endL = [[a, 0], [a + DD, DD], [a + DD, F + 2], [a, F + 2]], endR = [[b, 0], [b - DD, DD], [b - DD, F + 2], [b, F + 2]];
+        const planks = (q, k, horiz) => { // a face of planks, lit as a face turned k to the light
+          g.save(); K.poly(g, q); g.clip();
+          const c = K.faceCol(mix(SH.rail, SH.railTop, 0.45), k); g.fillStyle = c; g.fillRect(a - 2, -2, b - a + 4, F + 6);
+          g.strokeStyle = 'rgba(0,0,0,0.2)'; g.lineWidth = 1.4;
+          if (horiz) for (let v = 8; v < DD; v += 8) { g.beginPath(); g.moveTo(a, v); g.lineTo(b, v); g.stroke(); }
+          else for (let v = 8; v < F; v += 8) { g.beginPath(); g.moveTo(a, v); g.lineTo(b, v); g.stroke(); }
+          const fg = g.createLinearGradient(0, 0, 0, DD); fg.addColorStop(0, 'rgba(0,0,0,0.16)'); fg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = fg; g.fillRect(a - 2, 0, b - a + 4, DD);
+          g.restore();
+        };
+        planks(front, S.k, true);
+        planks(endL, -lu * 0.6, true);
+        planks(endR, lu * 0.6, true);
+        // the roof: boards across, a ridge of darker trim at its eaves
+        g.save(); K.poly(g, top); g.clip();
+        stone(g, () => { g.beginPath(); g.rect(a, DD, b - a, F - DD + 2); }, [a, DD, b - a, F - DD], shade(SH.railTop, -0.04), { d: 1.6, hk: 0.16, lk: 0.18, k: 0.03 });
+        g.strokeStyle = 'rgba(0,0,0,0.16)'; g.lineWidth = 1.2; for (let x = a + DD + 30; x < b - DD; x += 30) { g.beginPath(); g.moveTo(x, DD + 1); g.lineTo(x, F + 2); g.stroke(); }
+        g.restore();
+        if (OUTLINES) { g.strokeStyle = S.ink; g.lineWidth = OUTLINE; g.lineJoin = 'round'; g.beginPath(); g.moveTo(a, F + 2); g.lineTo(a, 0); g.moveTo(b, 0); g.lineTo(b, F + 2); g.moveTo(a + DD, F + 2); g.lineTo(a + DD, DD); g.lineTo(b - DD, DD); g.lineTo(b - DD, F + 2); g.stroke(); }
+        g.strokeStyle = `rgba(255,240,210,${0.08 + 0.08 * Math.max(0, S.k)})`; g.lineWidth = 1.2; g.beginPath(); g.moveTo(a, 0); g.lineTo(a + DD, DD); g.moveTo(b, 0); g.lineTo(b - DD, DD); g.stroke();
       }
     },
   },
   mass: SH.sea,
-  massPaint(g, R, pad) { // the sea: deep teal with long soft swells
+  voidCol: SH.sea, // what the screen past the floor picture should show (only with the render.js line in PREVIEW.wiredVoid)
+  massPaint(g, R, pad) { // (p25-rooms) the open sea past the hull: as deep as the sea at the picture's edge (the screen's
+    // own dark, so a notch of sea inside the room matches what lies past the walls), with faint long swells
     const x0 = -pad, y0 = -pad, X = R.W + pad, Y = R.H + pad;
-    g.fillStyle = SH.sea; g.fillRect(x0, y0, X - x0, Y - y0);
-    g.strokeStyle = 'rgba(160,220,220,0.12)'; g.lineWidth = 3; g.lineCap = 'round';
+    g.fillStyle = PREVIEW.wiredVoid ? SH.sea : toHexCol(envVoid(R.w)); g.fillRect(x0, y0, X - x0, Y - y0);
+    g.strokeStyle = 'rgba(160,220,220,0.06)'; g.lineWidth = 3; g.lineCap = 'round';
     for (let i = 0; i < (X - x0) * (Y - y0) / 5000; i++) { const x = x0 + hash(i, 1.1) * (X - x0), y = y0 + hash(i, 2.2) * (Y - y0), L = 20 + hash(i, 3.3) * 30; g.beginPath(); g.moveTo(x - L / 2, y); g.quadraticCurveTo(x, y - 5, x + L / 2, y); g.stroke(); }
   },
+
 });
 
 // ======================================================================== 16. Market street (the Wildwood's town)
-// Setts in rows with a gutter of flags along each wall; shopfronts for walls, striped awnings over their tops.
-const MK = { roof: '#A8705A', sett: '#BBAF98', sett2: '#B3A68E', grout: '#A09479', gutter: '#A89C84', wall: '#A08A6E', top: '#B89E7E', mass: '#2E241E', awn: [['#B85E52', '#E8DCC4'], ['#5E7E9A', '#E8DCC4'], ['#7E8E52', '#E8DCC4'], ['#C49A4E', '#F0E2C4']] };
+// (p25-rooms: round 24 PROBLEM, round 25 still "a walled square, not a busy street") A street is a way through with
+// trade along both sides. The floor now runs somewhere: cobbles with a dished drain down the middle following the way
+// from the door in to the doors out, flagged pavements with a kerb along the house fronts. The walls are a row of
+// different houses (each its own width, plaster, roof and front): open shops with their counters out, goods in baskets
+// and crates on the counter and spilling onto the pavement, plain canvas awnings of different colours over them;
+// shuttered windows with flower boxes; house doors with a step. Muted colours, big shapes, no fairground stripes.
+const MK = { sett: '#B9AE98', sett2: '#B0A48C', grout: '#978B72', flag: '#C4B8A0', kerb: '#A39880', drain: '#9A8E76', wall: '#A08A6E', top: '#B89E7E', mass: '#2E241E',
+  timber: '#5E4632', plaster: ['#E2D5B8', '#DCC39C', '#E4CDBE', '#CBCDB6', '#D8CCB0', '#E8DFCC'],
+  roof: ['#A8634C', '#8E5444', '#6E7684', '#9A7452', '#B0745A'],
+  awn: ['#A8584A', '#C49A4E', '#5E7894', '#7A8E56', '#D8CCB0', '#8E5E7A'],
+  goods: [['#C8503C', '#B0402E'], ['#E2953A', '#C87A28'], ['#8DB060', '#6E9446'], ['#D8AA62', '#B88844'], ['#8E6AA0', '#6E4E84'], ['#E6D26A', '#C8B040']] };
+// one basket (or crate) of goods, sitting at (x,y) in the strip's axes (u along, v up the face), w wide: its body and a
+// heap of round goods in it, lit from the light, all big enough to read at game size
+function goodsBasket(g, x, y, w, kind, crate, lu, lv) {
+  const h = w * (crate ? 0.72 : 0.8), body = crate ? '#9A7650' : '#A8844E', [c0, c1] = MK.goods[kind % MK.goods.length];
+  g.fillStyle = 'rgba(30,20,12,0.28)'; rrect(g, x - w / 2 - lu * 2, y - lv * 2 - h * 0.1, w, h, crate ? 2.5 : h * 0.42); g.fill();
+  if (OUTLINES) { g.fillStyle = rgba(shade(body, -0.6), 0.8); rrect(g, x - w / 2 - 1.1, y - h * 0.1 - 1.1, w + 2.2, h + 2.2, crate ? 3 : h * 0.42 + 1); g.fill(); }
+  const gr = g.createLinearGradient(x - w / 2, 0, x + w / 2, 0); gr.addColorStop(0, shade(body, lu < 0 ? 0.12 : -0.15)); gr.addColorStop(1, shade(body, lu < 0 ? -0.15 : 0.12));
+  g.fillStyle = gr; rrect(g, x - w / 2, y - h * 0.1, w, h, crate ? 2.5 : h * 0.42); g.fill();
+  // the goods: round heads in two rows filling its mouth
+  const r = w * 0.17, n = Math.max(2, Math.round(w / (r * 2.4)));
+  for (let row = 0; row < 2; row++) for (let i = 0; i < n - row; i++) {
+    const cx = x - w / 2 + r * 1.3 + (i + row * 0.5) * (w - r * 2.6) / Math.max(1, n - 1), cy = y + h * 0.32 + row * r * 1.05;
+    const rg = g.createRadialGradient(cx + lu * r * 0.4, cy + lv * r * 0.4, r * 0.1, cx, cy, r); rg.addColorStop(0, shade(c0, 0.15)); rg.addColorStop(1, c1);
+    g.fillStyle = rg; g.beginPath(); g.arc(cx, cy, r, 0, TAU); g.fill();
+  }
+}
+function marketFront(g, S) {
+  const { D, T } = S, [lu, lv] = K.lightNow(), k = S.k * 0.35;
+  const timber = K.faceCol(MK.timber, k), ink = rgba(shade(MK.timber, -0.5), 0.8);
+  // the houses: cut the run at seeded widths (the same cut whichever strip draws it)
+  const seedE = Math.round(S.e.p0[0] * 0.37 + S.e.p0[1] * 0.71 + S.len * 0.13);
+  const houses = []; for (let u = S.x0 - 40, i = 0; u < S.x1; i++) { const w = 110 + Math.floor(hash(i + 0.3, seedE) * 5) * 16; houses.push([u, w, i]); u += w; }
+  for (const [u, w, i] of houses) {
+    const h = hash(i + 0.7, seedE + 1.9), hh = hash(i + 2.1, seedE + 0.4);
+    const pc = K.faceCol(MK.plaster[Math.floor(hash(i, seedE + 5.5) * MK.plaster.length)], k);
+    const gr = g.createLinearGradient(0, 0, 0, D); gr.addColorStop(0, shade(pc, -0.14)); gr.addColorStop(1, pc);
+    g.fillStyle = gr; g.fillRect(u, 0, w, D);
+    const mid = u + w / 2, near = S.edge && K.nearDoor(S, mid, 70 + w / 2);
+    const type = near ? 'plain' : h < 0.55 ? 'shop' : h < 0.8 ? 'window' : 'door';
+    if (type === 'shop') {
+      const x0 = u + 12, x1 = u + w - 12, aw = MK.awn[Math.floor(hh * MK.awn.length)];
+      // the open front: dark inside, the counter's front at the foot, goods on the counter and on the pavement
+      g.fillStyle = '#3A2E26'; g.fillRect(x0, 2, x1 - x0, D - 12);
+      const cg = K.faceCol('#8E6C4A', k); g.fillStyle = cg; g.fillRect(x0 - 2, 0, x1 - x0 + 4, 9);
+      g.fillStyle = shade(cg, 0.14); g.fillRect(x0 - 2, 8, x1 - x0 + 4, 2.4);
+      const nb = Math.max(2, Math.floor((x1 - x0) / 30));
+      for (let j = 0; j < nb; j++) goodsBasket(g, x0 + (j + 0.5) * (x1 - x0) / nb, 8, 19 + hash(j, i + seedE) * 4, Math.floor(hash(j + 9, i * 3 + seedE) * 6), hash(j, i + 0.5) < 0.4, lu, lv);
+      // two more on the pavement in front of the counter (over the floor's edge)
+      // out on the pavement at one end of the counter (or both): a little stack, a crate and a basket or two side by side
+      for (const f of [0.16, 0.84]) {
+        if (hash(f * 10 + i, seedE) > (f < 0.5 ? 0.85 : 0.45)) continue;
+        const n = 2 + Math.floor(hash(f * 3 + i, seedE + 1.1) * 2), dir = f < 0.5 ? 1 : -1;
+        for (let j = 0; j < n; j++) goodsBasket(g, x0 + (x1 - x0) * f + dir * j * 23, -16 - (j % 2) * 3, 21, Math.floor(hash(f * 7 + i + j * 2.3, seedE + 3) * 6), hash(f + i + j, 2.2) < 0.45, lu, lv);
+      }
+      // the awning: plain canvas from the eaves out over the counter, its lower edge in soft scallops
+      const top = D - 3, bot = D - 13, ac = K.faceCol(aw, k * 0.8);
+      const shape = () => { g.beginPath(); g.moveTo(x0 - 6, top); g.lineTo(x1 + 6, top); g.lineTo(x1 + 6, bot); const n = Math.max(3, Math.round((x1 - x0 + 12) / 16)), st = (x1 - x0 + 12) / n; for (let x = x1 + 6; x > x0 - 6 + 0.1; x -= st) g.quadraticCurveTo(x - st / 2, bot - 5, x - st, bot); g.closePath(); };
+      g.fillStyle = 'rgba(20,12,8,0.3)'; g.save(); g.translate(-lu * 3, -lv * 3 - 2); shape(); g.fill(); g.restore();
+      if (OUTLINES) { g.save(); g.strokeStyle = rgba(shade(aw, -0.55), 0.85); g.lineWidth = 2.2; g.lineJoin = 'round'; shape(); g.stroke(); g.restore(); }
+      const ag = g.createLinearGradient(0, bot, 0, top); ag.addColorStop(0, shade(ac, -0.12)); ag.addColorStop(1, shade(ac, 0.06)); g.fillStyle = ag; shape(); g.fill();
+      g.strokeStyle = rgba(shade(aw, -0.4), 0.35); g.lineWidth = 1.2; for (let x = x0 + 14; x < x1 - 4; x += 22) { g.beginPath(); g.moveTo(x, top - 1); g.lineTo(x + 1, bot + 2); g.stroke(); } // the canvas' folds, not stripes
+    } else if (type === 'window') {
+      const cx = mid, ww = 24, wv = 13, wh = D - 22;
+      g.fillStyle = '#3A3430'; g.fillRect(cx - ww / 2, wv, ww, wh);
+      g.fillStyle = 'rgba(170,190,200,0.3)'; g.fillRect(cx - ww / 2 + 2, wv + 2, ww * 0.4, wh - 4);
+      g.fillStyle = timber; g.fillRect(cx - 1, wv, 2, wh);
+      const shc = K.faceCol(['#6E8A6A', '#7A6A92', '#9A6A4E', '#5E7A94'][Math.floor(hh * 4)], k);
+      for (const sx of [-1, 1]) { g.fillStyle = shc; g.fillRect(cx + sx * (ww / 2 + 6) - 6, wv - 1, 12, wh + 2); g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(cx + sx * (ww / 2 + 6) - 1, wv, 1.6, wh); }
+      // the flower box under it: a board and a row of blooms
+      g.fillStyle = K.faceCol('#7A5A3E', k); g.fillRect(cx - ww / 2 - 4, wv - 7, ww + 8, 7);
+      const fl = ['#D8586A', '#E8B040', '#E6E0D0', '#B86AA8'][Math.floor(hash(i, 4.4) * 4)];
+      for (let x = cx - ww / 2 - 2; x <= cx + ww / 2 + 2; x += 6) { g.fillStyle = '#6E8E44'; g.beginPath(); g.arc(x, wv - 1, 3.2, 0, TAU); g.fill(); g.fillStyle = fl; g.beginPath(); g.arc(x + 1, wv - 0.5, 2.3, 0, TAU); g.fill(); }
+    } else if (type === 'door') {
+      const cx = mid + (hh - 0.5) * (w - 60);
+      g.fillStyle = timber; g.fillRect(cx - 13, 0, 26, D - 9);
+      const dc = K.faceCol(['#6E4A32', '#5E6E50', '#7A3E34', '#4E5E74'][Math.floor(hh * 4)], k);
+      g.fillStyle = dc; g.fillRect(cx - 10, 0, 20, D - 12);
+      g.strokeStyle = 'rgba(0,0,0,0.25)'; g.lineWidth = 1.2; for (const x of [-3.3, 3.3]) { g.beginPath(); g.moveTo(cx + x, 1); g.lineTo(cx + x, D - 13); g.stroke(); }
+      g.fillStyle = '#C8A860'; g.beginPath(); g.arc(cx + 6, (D - 12) * 0.5, 1.6, 0, TAU); g.fill();
+      stone(g, () => rrect(g, cx - 16, -7, 32, 8, 2), [cx - 16, -7, 32, 8], shade(MK.flag, -0.04), { d: 1.4, hk: 0.14, lk: 0.14 }); // the step
+    }
+    // the framing: a post at each end of the house, the sill and the beam under the eaves
+    g.fillStyle = timber; g.fillRect(u - 3, 0, 6, D);
+    if (OUTLINES) { g.fillStyle = ink; g.fillRect(u - 3.6, 0, 1.2, D); }
+  }
+  g.fillStyle = shade(timber, -0.1); g.fillRect(S.x0, 0, S.x1 - S.x0, 3.5);
+  g.fillStyle = timber; g.fillRect(S.x0, D - 4, S.x1 - S.x0, 4);
+  // the roofs: each house its own tiles, rows of soft scallops, a dark seam between houses
+  if (T > 0) for (const [u, w, i] of houses) {
+    const rc = MK.roof[Math.floor(hash(i + 4.2, seedE + 7.7) * MK.roof.length)];
+    g.save(); g.beginPath(); g.rect(u, D, w, T + 2); g.clip();
+    g.fillStyle = shade(rc, -0.22); g.fillRect(u, D, w, T + 2);
+    for (let r = 0; r < 3; r++) { const v = D + r * T / 3, c = shade(rc, 0.06 - r * 0.07);
+      g.fillStyle = c; g.beginPath(); g.moveTo(u - 10, D + T + 2); g.lineTo(u - 10, v + 2);
+      for (let x = Math.floor(u / 10) * 10 - 10 + (r % 2) * 5; x < u + w + 10; x += 10) g.quadraticCurveTo(x + 5, v - 2, x + 10, v + 2);
+      g.lineTo(u + w + 10, D + T + 2); g.closePath(); g.fill(); }
+    g.restore();
+    g.fillStyle = 'rgba(20,10,8,0.35)'; g.fillRect(u - 1, D, 2, T);
+  }
+}
 def({
   id: 'market-street', name: 'Market street', theme: 'wildwood',
-  blurb: 'Setts in rows, flagged gutters along the walls; shopfronts with striped awnings for walls.',
+  blurb: 'A cobbled street with a drain down the middle and flagged pavements; a row of houses and open shops, goods out.',
   floor(g, R) {
-    bond(g, R, { tw: 58, th: 40, gap: 5, cols: [MK.sett, MK.sett2], grout: MK.grout, r: 8, vary: 0.035, shift: 0.5, o: { d: 1.8, hk: 0.09, lk: 0.09 } });
-    // a gutter of long flags along every wall
+    // setts laid across the street (their long side across the way through, as a street's are), not in a square's grid
+    bond(g, R, { tw: 30, th: 46, gap: 4.5, cols: [MK.sett, MK.sett2], grout: MK.grout, r: 7, vary: 0.04, shift: 0.5, o: { d: 1.7, hk: 0.09, lk: 0.09 } });
+    // the way the traffic goes, from the door in to each door out: the setts there worn paler and smoother, a broad soft
+    // band (not a line), so the street has a direction
+    g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+    for (const f of R.routes) {
+      const pts = []; for (let t = 0; t <= 1.0001; t += 0.02) pts.push(f(t));
+      for (const [wd, a] of [[150, 0.05], [100, 0.06], [56, 0.06]]) { g.strokeStyle = `rgba(240,232,212,${a})`; g.lineWidth = wd; g.beginPath(); pts.forEach((p, i) => (i ? g.lineTo(...p) : g.moveTo(...p))); g.stroke(); }
+    }
+    g.restore();
+    // the pavements: long flags along every house front, a kerb of darker stones on the street side
     for (const e of R.edges) {
-      const n = Math.max(1, Math.round(e.len / 72));
+      const n = Math.max(1, Math.round(e.len / 64));
       for (let i = 0; i < n; i++) {
         const a = i / n, b = (i + 1) / n, P = (t, o) => [e.p0[0] + (e.p1[0] - e.p0[0]) * t - e.o[0] * o, e.p0[1] + (e.p1[1] - e.p0[1]) * t - e.o[1] * o];
-        const q = [P(a, 0), P(b, 0), P(b, 30), P(a, 30)], xs = q.map((p) => p[0]), ys = q.map((p) => p[1]);
-        const box = [Math.min(...xs), Math.min(...ys), Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)];
-        stone(g, () => rrect(g, box[0] + 2, box[1] + 2, box[2] - 4, box[3] - 4, 4), box, shade(MK.gutter, (R.rnd() - 0.5) * 0.06), { d: 2, hk: 0.1, lk: 0.12 });
+        const box = (o0, o1) => { const q = [P(a, o0), P(b, o0), P(b, o1), P(a, o1)], xs = q.map((p) => p[0]), ys = q.map((p) => p[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)]; };
+        const fb = box(0, 30), kb = box(30, 38);
+        g.fillStyle = MK.grout; g.fillRect(...box(0, 38));
+        stone(g, () => rrect(g, fb[0] + 1.5, fb[1] + 1.5, fb[2] - 3, fb[3] - 3, 3), fb, shade(MK.flag, (R.rnd() - 0.5) * 0.05), { d: 1.8, hk: 0.1, lk: 0.12 });
+        stone(g, () => rrect(g, kb[0] + 1, kb[1] + 1, kb[2] - 2, kb[3] - 2, 2), kb, shade(MK.kerb, (R.rnd() - 0.5) * 0.05), { d: 1.4, hk: 0.12, lk: 0.16 });
       }
     }
+    // what a market leaves on the street: straw, a cabbage leaf, a dropped apple; kept few and by the pavements
+    for (const [x, y] of R.along(150, () => 44 + R.rnd() * 40, 0.6)) {
+      const r = R.rnd();
+      if (r < 0.45) { g.strokeStyle = rgba('#D8BC70', 0.8); g.lineWidth = 1.6; g.lineCap = 'round'; for (let k = 0; k < 5; k++) { const a = R.rnd() * TAU, L = 6 + R.rnd() * 6; g.beginPath(); g.moveTo(x + (R.rnd() - 0.5) * 10, y + (R.rnd() - 0.5) * 10); g.lineTo(x + Math.cos(a) * L, y + Math.sin(a) * L); g.stroke(); } }
+      else if (r < 0.75) F.leaves(g, x, y, R, ['#8DB060', '#7A9E50'], 2);
+      else { const c = ['#C8503C', '#E2953A'][Math.floor(R.rnd() * 2)]; lying(g, () => { g.beginPath(); g.arc(x, y, 4, 0, TAU); }, c, [x - 4, y - 4, 8, 8], { d: 1, sh: 1.6, hk: 0.2, lk: 0.2 }); }
+    }
   },
-  // (round 25: market street marked PROBLEM) the loud striped awnings over a stone wall read as a fairground. The street
-  // is lined with house fronts now, as tall as the doors: timber framing over pale plaster, a sill beam at the foot, now
-  // a shuttered window, now a shop's counter under a plain canvas awning; the roofs' tiled eaves are the top.
   wall: {
-    D: 15, T: 20, ink: MK.wall, top: MK.top, D25: 34, T25: 14,
-    strip(g, S) {
-      const { D, T } = S, [lu, lv] = K.lightNow(), timber = K.faceCol('#6E5038', S.k * 0.3);
-      const plaster = ['#E2D6BC', '#D9CBB0', '#E6DCC6', '#D2C4A8'];
-      // the fronts: each house its own plaster, a post at each end
-      for (let u = Math.floor(S.x0 / 130) * 130; u < S.x1; u += 130) {
-        const i = Math.abs(Math.round(u / 130 + S.len * 0.37)) % plaster.length, c = K.faceCol(plaster[i], S.k * 0.35);
-        const gr = g.createLinearGradient(0, 0, 0, D); gr.addColorStop(0, shade(c, -0.12)); gr.addColorStop(1, c);
-        g.fillStyle = gr; g.fillRect(u, 0, 130, D);
-        if (!S.edge) continue;
-        const h = hash(u, S.len + 3.3);
-        if (!K.nearDoor(S, u + 65, 90)) {
-          if (h < 0.45) { // a window: dark glass between two shutters
-            g.fillStyle = '#3A3430'; g.fillRect(u + 52, 12, 26, D - 22);
-            g.fillStyle = 'rgba(180,200,210,0.25)'; g.fillRect(u + 54, 14, 10, D - 26);
-            for (const sx of [44, 78]) { g.fillStyle = K.faceCol('#7A8A6A', S.k * 0.3); g.fillRect(u + sx, 11, 8, D - 20); }
-          } else if (h < 0.8) { // a shop: an open counter under a plain awning hanging from the eaves
-            g.fillStyle = '#4A3A30'; g.fillRect(u + 24, 4, 82, D - 16);
-            g.fillStyle = K.faceCol('#9A7A54', S.k * 0.3); g.fillRect(u + 22, 2, 86, 6);
-            const aw = h < 0.6 ? '#9A6A5A' : '#6E8098', ac = K.faceCol(aw, S.k * 0.3), top = D - 2, bot = D - 15;
-            const shape = () => { g.beginPath(); g.moveTo(u + 18, top); g.lineTo(u + 112, top); g.lineTo(u + 112, bot); for (let x = u + 112; x > u + 18; x -= 15.6) g.quadraticCurveTo(x - 7.8, bot - 4, x - 15.6, bot); g.closePath(); };
-            g.fillStyle = 'rgba(20,12,8,0.25)'; g.save(); g.translate(-lu * 3, -lv * 3); shape(); g.fill(); g.restore();
-            const ag = g.createLinearGradient(0, bot, 0, top); ag.addColorStop(0, shade(ac, -0.1)); ag.addColorStop(1, shade(ac, 0.06)); g.fillStyle = ag; shape(); g.fill();
-          }
-        }
-        // the framing: posts at the house's ends
-        g.fillStyle = timber; g.fillRect(u - 3, 0, 6, D);
-      }
-      // the sill beam at the foot and the beam under the eaves
-      g.fillStyle = shade(timber, -0.1); g.fillRect(S.x0, 0, S.x1 - S.x0, 4);
-      g.fillStyle = timber; g.fillRect(S.x0, D - 4, S.x1 - S.x0, 4);
-      // the eaves: rows of roof tiles, each row's edge a soft scallop
-      if (T > 0) {
-        g.fillStyle = shade(MK.roof, -0.2); g.fillRect(S.x0, D, S.x1 - S.x0, T);
-        for (let r = 0; r < 3; r++) { const v = D + r * T / 3, c = shade(MK.roof, 0.04 - r * 0.06);
-          g.fillStyle = c; g.beginPath(); g.moveTo(S.x0 - 10, D + T); g.lineTo(S.x0 - 10, v + 2);
-          for (let x = Math.floor(S.x0 / 12) * 12 - 12 + (r % 2) * 6; x < S.x1 + 12; x += 12) g.quadraticCurveTo(x + 6, v - 2, x + 12, v + 2);
-          g.lineTo(S.x1 + 12, D + T); g.closePath(); g.fill(); }
-      }
+    D: 15, T: 20, ink: MK.wall, top: MK.top, D25: 34, T25: 14, over: 24,
+    strip: marketFront,
+    blockTop(g, b, S) { // a house in the middle of the street: its roof, tiles in rows along its length
+      const rc = MK.roof[Math.floor(S.rnd() * MK.roof.length)];
+      g.fillStyle = litFill(g, b, rc, 0.06); g.fillRect(...b);
+      g.strokeStyle = 'rgba(0,0,0,0.16)'; g.lineWidth = 1.3; const long = b[2] > b[3];
+      for (let t = 7; t < (long ? b[3] : b[2]); t += 7) { g.beginPath(); if (long) { g.moveTo(b[0], b[1] + t); g.lineTo(b[0] + b[2], b[1] + t); } else { g.moveTo(b[0] + t, b[1]); g.lineTo(b[0] + t, b[1] + b[3]); } g.stroke(); }
+      g.strokeStyle = shade(rc, -0.35); g.lineWidth = 3; g.beginPath(); if (long) { g.moveTo(b[0], b[1] + b[3] / 2); g.lineTo(b[0] + b[2], b[1] + b[3] / 2); } else { g.moveTo(b[0] + b[2] / 2, b[1]); g.lineTo(b[0] + b[2] / 2, b[1] + b[3]); } g.stroke(); // the ridge
     },
-    blockTop(g, b, S) { g.fillStyle = litFill(g, b, MK.roof, 0.06); g.fillRect(...b); g.strokeStyle = 'rgba(0,0,0,0.14)'; g.lineWidth = 1.3; const long = b[2] > b[3]; for (let t = 6; t < (long ? b[3] : b[2]); t += 8) { g.beginPath(); if (long) { g.moveTo(b[0], b[1] + t); g.lineTo(b[0] + b[2], b[1] + t); } else { g.moveTo(b[0] + t, b[1]); g.lineTo(b[0] + t, b[1] + b[3]); } g.stroke(); } },
   },
   mass: MK.mass,
+  massPaint(g, R, pad) { // (p25-rooms) what lies past the houses is more town: roofs in the dark, not cave rock
+    const x0 = -pad, y0 = -pad, X = R.W + pad, Y = R.H + pad;
+    g.fillStyle = shade(MK.mass, -0.1); g.fillRect(x0, y0, X - x0, Y - y0);
+    for (let j = 0, y = y0; y < Y; j++, y += 96) for (let i = 0, x = x0 - hash(j, 1.7) * 80; x < X; i++) {
+      const w = 90 + Math.floor(hash(i, j + 0.3) * 4) * 22, rc = shade(MK.roof[Math.floor(hash(i + 0.5, j) * MK.roof.length)], -0.62);
+      g.fillStyle = rc; g.fillRect(x + 3, y + 3, w - 6, 90);
+      g.strokeStyle = 'rgba(0,0,0,0.22)'; g.lineWidth = 2; for (let t = y + 14; t < y + 90; t += 12) { g.beginPath(); g.moveTo(x + 3, t); g.lineTo(x + w - 3, t); g.stroke(); }
+      g.strokeStyle = 'rgba(255,240,220,0.07)'; g.lineWidth = 4; g.beginPath(); g.moveTo(x + 3, y + 48); g.lineTo(x + w - 3, y + 48); g.stroke(); // the ridge
+      x += w;
+    }
+  },
 });
 
 // ======================================================================== 17. Bandit camp (the Wildwood)
@@ -956,6 +1119,7 @@ export function paintPlace(g, w, id, pad = 48) {
   const P = PLACES[id]; if (!P) return;
   const seed = [...id].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) | 0, 7);
   const R = K.roomOf(w, seed);
+  if (PREVIEW.wiredVoid && P.voidCol) w.voidCol = P.voidCol;
   g.save();
   if (P.massPaint) P.massPaint(g, R, pad + 4); else K.massLumps(g, R, pad + 4, P.mass);
   g.save();
@@ -966,13 +1130,20 @@ export function paintPlace(g, w, id, pad = 48) {
   g.restore();
   // (round 25) every wall as tall as the doors: door-shut.svg's opening peaks 43 room units past the floor's edge and its
   // frame's crown 56; the floor cache reaches 48 past it (render.js floor: pad 48), so face + top = 48
-  const WL = { ...P.wall, D: P.wall.D25 ?? 40, T: P.wall.T25 ?? 8 };
+  // (p25-rooms) the door frame's crown rises 8 past that. Within this art there is no room for it: the cache ends at 48.
+  // PREVIEW.pad is the floor cache's pad (render.js floor(): `const pad = 48;`); shoot.mjs --pad 56 patches that one
+  // line in the page and sets this, and every wall's top grows by the difference, so the crown sits flush in the wall.
+  const WL = { ...P.wall, D: P.wall.D25 ?? 40, T: (P.wall.T25 ?? 8) + (PREVIEW.pad - 48) };
   K.paintWalls(g, R, WL, seed);
   g.restore();
 }
 // Preview only: every room world gets the place's painter (render.js calls w.paintGround while it fills the floor
 // cache). On Object.prototype so no game file changes; set PREVIEW.id to switch.
-export const PREVIEW = { id: null };
+// PREVIEW.wiredVoid (p25-rooms): shoot.mjs --wire-void patches render.js in the page so the screen past the floor
+// picture is filled with w.voidCol when a room has one (drawScene: `ctx.fillStyle = w.voidCol || voidColor(w);`, the one
+// line a wiring would add), and paintPlace sets w.voidCol from the place's voidCol (the ship deck: its sea). Off, the
+// places fade into the screen's own dark instead, as today's renderer leaves it.
+export const PREVIEW = { id: null, wiredVoid: false, pad: 48 };
 export function install() {
   if (Object.getOwnPropertyDescriptor(Object.prototype, 'paintGround')) return;
   Object.defineProperty(Object.prototype, 'paintGround', {

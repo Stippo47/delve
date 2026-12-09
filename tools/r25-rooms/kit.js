@@ -512,6 +512,12 @@ export function nearDoor(S, u, reach = 84) {
   const x = S.e.p0[0] + S.e.d[0] * u, y = S.e.p0[1] + S.e.d[1] * u;
   return S.R.holes.some((h) => h[2] === 64 && Math.hypot(x - h[0], y - h[1]) < reach);
 }
+// (p25-rooms) is a point u along strip S within reach of a free-standing wall that joins it (its mitre covers the face there)?
+export function nearBlock(S, u, reach = 40) {
+  if (!S.R || !S.edge) return false;
+  const x = S.e.p0[0] + S.e.d[0] * u, y = S.e.p0[1] + S.e.d[1] * u;
+  return S.R.blocks.some((b) => Math.hypot(Math.max(b.x - x, 0, x - b.x - b.w), Math.max(b.y - y, 0, y - b.y - b.h)) < reach);
+}
 // (round 25) a rock block's top: no cut joints, a few big soft lumps of the wall's rock (caves, banks)
 export function rockTop(o) {
   return (g, b, S) => {

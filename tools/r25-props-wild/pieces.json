@@ -63,12 +63,12 @@
  },
  "tree": {
   "theme": "wildwood",
-  "sc": 1.2,
-  "r": 27,
+  "sc": 2.3,
+  "r": 44,
   "sh": null,
-  "what": "a tree seen from above: its crown, many small leaf clusters round the middle with dark gaps between them where a branch shows, kept to one cell",
-  "flat": false,
-  "cells": 1
+  "what": "a tree seen from above, two cells across: a broad crown of five big leafy masses (drawn as the leaf of the Ents is) round a dark middle where the boughs meet over the trunk, and its shadow thrown on the ground down and right of it",
+  "flat": true,
+  "cells": 2
  },
  "bramble": {
   "theme": "wildwood",
@@ -93,7 +93,7 @@
   "sc": 1.45,
   "r": 20,
   "sh": null,
-  "what": "three clean ice-blue crystals growing out of a rock seat, one big and two smaller, standing apart; each a six-sided prism with a lit face, a middle face and a shaded face",
+  "what": "two clean ice-blue crystals growing out of a rock, one big and one smaller, leaning apart with open floor between them, their feet hidden in the rock; each a six-sided prism with a lit face and a shaded face",
   "flat": false,
   "cells": 1
  },
@@ -165,7 +165,7 @@
   "sc": 2.4,
   "r": 24,
   "sh": null,
-  "what": "the ribs of a fallen giant, two cells long: a knuckled spine, five pairs of broad ribs arching out and down into the sand, each rib's own shadow on the sand under its arch",
+  "what": "the ribs of a fallen giant lying on its side, two cells long: its arched spine along one side, six long ribs sweeping over from it in one direction to the sand on the other side, an oval cage, the hollow of the chest in shade under them",
   "flat": true,
   "cells": 2
  },
