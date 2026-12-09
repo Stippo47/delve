@@ -1,0 +1,164 @@
+{
+ "wandmat": [
+  "twig",
+  "wood",
+  "bone",
+  "copper",
+  "iron",
+  "silver",
+  "gold",
+  "crystal"
+ ],
+ "wandgrade": [
+  "g0",
+  "g1",
+  "g2",
+  "g3",
+  "g4"
+ ],
+ "wandcond": [
+  "cracked",
+  "mended",
+  "shattered"
+ ],
+ "staffgrade": [
+  "g0",
+  "g1",
+  "g2",
+  "g3",
+  "g4"
+ ],
+ "crookgrade": [
+  "g0",
+  "g1",
+  "g2",
+  "g3",
+  "g4"
+ ],
+ "orbgrade": [
+  "g1",
+  "g2",
+  "g3",
+  "g4"
+ ],
+ "cond": [
+  "whole",
+  "worn",
+  "cracked",
+  "mended",
+  "shattered"
+ ],
+ "decor": [
+  "wrap",
+  "bands",
+  "studs",
+  "gilt",
+  "ribbons",
+  "beads",
+  "bells"
+ ],
+ "fam-wand": [
+  "wand-amber",
+  "wand-star",
+  "wand-forked",
+  "wand-thorn"
+ ],
+ "fam-rod": [
+  "rod-lightning",
+  "rod-cluster",
+  "rod-cage"
+ ],
+ "fam-sceptre": [
+  "sceptre-orb",
+  "sceptre-crown",
+  "sceptre-sun",
+  "sceptre-horned"
+ ],
+ "fam-staff": [
+  "staff-crystal",
+  "staff-skull",
+  "staff-bowl",
+  "staff-flake",
+  "staff-drift",
+  "staff-fork",
+  "staff-curl",
+  "staff-spine",
+  "staff-cradle",
+  "staff-totem",
+  "staff-crook"
+ ],
+ "fam-orb": [
+  "orb-glass",
+  "orb-claw",
+  "orb-ringed"
+ ],
+ "fam-tome": [
+  "tome-book",
+  "tome-grimoire",
+  "tome-open",
+  "tome-scroll"
+ ],
+ "fam-fetish": [
+  "fetish-doll",
+  "fetish-idol",
+  "fetish-rattle"
+ ],
+ "fam-censer": [
+  "censer-thurible",
+  "censer-lantern",
+  "censer-skull"
+ ],
+ "fam-symbol": [
+  "symbol-sun",
+  "symbol-star",
+  "symbol-wheel"
+ ],
+ "fam-flask": [
+  "flask-cone",
+  "flask-round",
+  "flask-vial",
+  "flask-bottle"
+ ],
+ "mix": [
+  "ember",
+  "grave",
+  "sunrod",
+  "pact",
+  "thorn",
+  "seer",
+  "frostrod",
+  "chime"
+ ],
+ "schools": [
+  "fire",
+  "frost",
+  "water",
+  "earth",
+  "air",
+  "storm",
+  "plant",
+  "radiant",
+  "dark",
+  "alchemy",
+  "blood",
+  "mind"
+ ],
+ "schoolNotes": {
+  "fire": "My pick: keep. Licks climb and sway; embers drift up.",
+  "frost": "My pick: keep. Flakes fall slowly, spikes grow and snap.",
+  "water": "My pick: keep. Drops swell and fall; a stream circles.",
+  "earth": "My pick: keep. Heavy pebbles orbit and tumble.",
+  "air": "My pick: keep. Fast whirling streaks, a feather tumbling.",
+  "storm": "My pick: keep. Flickering arcs, no outline.",
+  "plant": "My pick: keep. Leaves sprout, unfurl, fall away.",
+  "radiant": "My pick: keep. Glints open and close, light rises.",
+  "dark": "My pick: keep. Pale soul wisps wind up in a helix, tails waving.",
+  "alchemy": "My pick: keep. Bubbles swell and pop into droplets.",
+  "hex": "Could be better: the runes are thick and soft at game size.",
+  "occult": "Could be better: the dark flames read as red blots small.",
+  "eldritch": "Could be better: feelers clump on a short blade.",
+  "blood": "My pick: keep. Drops spiral in like a siphon.",
+  "mind": "My pick: keep. Broken rings pulse out, motes weave.",
+  "nature": "Could be better: close to plants; the swirl helps."
+ }
+}
