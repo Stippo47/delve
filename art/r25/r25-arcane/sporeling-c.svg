@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">
+<!-- SPORELING, option C (lane spore26, round 26): mostly cap: a broad violet bell cap that is the whole creature seen from above, a little wider than long, its margin ribbed with grooves running in toward the crown (painted, flat, like a bonnet mushroom's), and only two tiny feet of mushroom flesh showing under its front edge. No hands, no arms, no face. The feet are #arm-l/#arm-r so the game's attack moves them (a little stomp). #arm-l/#arm-r, #body. Parts in draw order inside #sprite; the game draws the outline. Facing = DOWN (+y), centre (100,100). -->
+<defs>
+<radialGradient id="gHand" cx="0.38" cy="0.35" r="0.75"><stop offset="0" stop-color="#F8D4B2"/><stop offset="1" stop-color="#DFA57F"/></radialGradient><linearGradient id="gUnder" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A2E2A" stop-opacity="0.5"/><stop offset="0.45" stop-color="#5A2E2A" stop-opacity="0"/></linearGradient><linearGradient id="gFace" x1="0" y1="95" x2="0" y2="153" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#B07560"/><stop offset="0.2" stop-color="#D9A27F"/><stop offset="0.45" stop-color="#F2C7A0"/><stop offset="0.85" stop-color="#F4CBA6"/><stop offset="1" stop-color="#E6B590"/></linearGradient><linearGradient id="gFaceSide" x1="100" y1="0" x2="156" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8A4E36" stop-opacity="0"/><stop offset="1" stop-color="#8A4E36" stop-opacity="0.28"/></linearGradient>
+<path id="s1" d="M 66 154 A 12 10 0 1 0 90 154 A 12 10 0 1 0 66 154 Z"/>
+<linearGradient id="g1" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#F4EEE3"/><stop offset="1" stop-color="#D9C397"/></linearGradient>
+<linearGradient id="g2" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8F7032" stop-opacity="0"/><stop offset="1" stop-color="#8F7032" stop-opacity="0.42"/></linearGradient>
+<path id="s2" d="M 110 154 A 12 10 0 1 0 134 154 A 12 10 0 1 0 110 154 Z"/>
+<clipPath id="u2"><use href="#s1"/></clipPath>
+<path id="s3" d="M 38 98 A 62 54 0 1 0 162 98 A 62 54 0 1 0 38 98 Z"/>
+<clipPath id="u3"><use href="#s1"/><use href="#s2"/></clipPath>
+<linearGradient id="g3" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#8E79BD"/><stop offset="1" stop-color="#694EA5"/></linearGradient>
+<linearGradient id="g4" x1="0.45" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#362857" stop-opacity="0"/><stop offset="1" stop-color="#362857" stop-opacity="0.42"/></linearGradient>
+<clipPath id="c3"><use href="#s3"/></clipPath>
+</defs>
+<g id="sprite">
+<g id="arm-l" data-pivot="80 140"><!-- a tiny foot -->
+<use href="#s1" fill="url(#g1)"/><use href="#s1" fill="url(#g2)"/>
+</g>
+<g id="arm-r" data-pivot="120 140"><!-- a tiny foot -->
+<g clip-path="url(#u2)"><use href="#s2" transform="translate(0 3) " fill="#2B2230" opacity="0.3"/></g><use href="#s2" fill="url(#g1)"/><use href="#s2" fill="url(#g2)"/>
+</g>
+<g id="body">
+<g clip-path="url(#u3)"><use href="#s3" transform="translate(0 5) " fill="#2B2230" opacity="0.3"/></g><use href="#s3" fill="url(#g3)"/><use href="#s3" fill="url(#g4)"/><g clip-path="url(#c3)"><path d="M 104.8 124.7 L 109.9 152.4 M 114.1 122.1 L 128.7 147.1 M 121.9 117.1 L 144.7 136.9 M 127.6 110.3 L 156.3 123 M 130.6 102.2 L 162.5 106.6 M 130.6 93.8 L 162.5 89.4 M 127.6 85.7 L 156.3 73 M 121.9 78.9 L 144.7 59.1 M 114.1 73.9 L 128.7 48.9 M 104.8 71.3 L 109.9 43.6 M 95.2 71.3 L 90.1 43.6 M 85.9 73.9 L 71.3 48.9 M 78.1 78.9 L 55.3 59.1 M 72.4 85.7 L 43.7 73 M 69.4 93.8 L 37.5 89.4 M 69.4 102.2 L 37.5 106.6 M 72.4 110.3 L 43.7 123 M 78.1 117.1 L 55.3 136.9 M 85.9 122.1 L 71.3 147.1 M 95.2 124.7 L 90.1 152.4" fill="none" stroke="#6A529E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/></g>
+</g>
+</g>
+</svg>
