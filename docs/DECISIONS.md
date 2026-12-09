@@ -1947,3 +1947,10 @@ scorpion strike, centipede crawl, wings), iron golem head/hand builder, elementa
 dresser.html (lane dress25): dress the plain person in any mix of the r25 gear, school effects animated, idle/attack
 poses, random with kept slots, share codes; gear-body.js wearBody tunic bug fixed, gear-casters dressFolk stacks.
 Known for wiring later: casting items' arm-r-weapon part isn't posed by poseFor. Links from lab.html. 0.71.3.
+
+## Round 26 (2026-12-09): holds and attack motions
+The designer, word for word, after the Dresser: "Oh I don't like how the weapons animate when they attack or if I like
+where the hands are held, play around with that. Aswell as alternative draw rules like hands and weapon above body always
+and with its own outline separately, but maybe held further from body". Lane hold26: labelled hold and attack variants
+behind ?hold= / ?atk= (game and Dresser), filmed with sword+shield, two-handed axe, spear, staff, bow. Also running:
+fix26 (door crowns flush, sea void, casting items follow the arm, behind switches) and spore26 (sporeling options).
