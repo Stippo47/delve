@@ -17,7 +17,7 @@ import { initBattleUI, openSetup, buildBattleDock, updateBattleDock, showBattleR
 // lane C (convoy): the wagon mode
 import { newConvoy, updateConvoy, turnBack, applyConvoy, buy as convoyBuy, autoShop, setOff } from './convoy.js';
 import { initConvoyUI, openSetOut, openRoadside, convoyHud, hideConvoyHud, showConvoyResult } from './convoy-ui.js';
-import { VIDEO, loadScenario, startShowRun, warmVideo, videoClock, videoTail, videoCamera, videoOverlay, videoPage } from './video.js'; // (round 20, lane show20: video mode)
+import { VIDEO, loadScenario, startShowRun, warmVideo, videoClock, videoTail, videoCamera, videoOverlay, videoPage, videoPreStep, videoPreDraw } from './video.js'; // (round 20, lane show20: video mode)
 import { updateShow } from './show.js'; // (round 20, lane show20)
 // round 20 (lane survive20): the Horde, a survivors mode
 import { newSurvive, updateSurvive, giveUp, noteBest } from './survive.js';
@@ -388,9 +388,10 @@ function drawRun(dt, live) {
         if (h > 0) stepOf(run)(run, h);
       } else acc += dt * (live ? save.speed : 1);
       let n = 0;
-      while (acc >= STEP && n < 16) { stepOf(run)(run, STEP); acc -= STEP; n++; if (run.summary || run.phase === 'roadside') break; } // (lane C: stepOf)
+      while (acc >= STEP && n < 16) { if (vid) videoPreStep(run); /* (round 27, lane formula27) */ stepOf(run)(run, STEP); acc -= STEP; n++; if (run.summary || run.phase === 'roadside') break; } // (lane C: stepOf)
       if (acc > STEP * 16) acc = 0;
     }
+    if (vid) videoPreDraw(run, acc / STEP); // (round 27, lane formula27): between two steps, in slow motion
     draw(ctx, run.world);
     if (vid) videoOverlay(ctx, run); // (round 20, lane show20)
     if (paused) drawSelection(ctx, performance.now() / 1000);

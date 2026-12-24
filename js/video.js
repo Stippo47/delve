@@ -16,6 +16,7 @@ import { portrait } from './inspect.js';
 import { step } from './sim.js';
 import { setSeed } from './util.js';
 import { WIN, drawCrown, winScreen } from './wincard.js'; // (round 23, lane fixes23: the winner screen redone)
+import { DUEL_T, duelClock, duelShot, duelPunch, duelPreStep, duelPreDraw, duelRestore, duelDone, drawDuel, duelTags } from './video-duel.js'; // (round 27, lane formula27): &intro=duel, the formula every battle video follows
 import { INTRO_CAM, drawIntro } from './video-intros.js'; // (round 24, lane video24: more openings)
 
 const P = new URLSearchParams(typeof location !== 'undefined' ? location.search : '');
@@ -68,7 +69,7 @@ export function startShowRun(save, scn, seed, names = null) {
   // (round 21, lane show21) which opening, and how long it holds the fight back
   s.intro = s.card ? VIDEO.intro : 'none'; s.fz = 0;
   s.introCam = INTRO_CAM[s.intro] || s.intro; // (round 24, lane video24: a new opening rides an old one's camera and clock)
-  s.introT = s.introCam === 'card' ? CARD_T : s.introCam === 'board' ? BOARD_T : 0;
+  s.introT = s.introCam === 'card' ? CARD_T : s.introCam === 'board' ? BOARD_T : s.intro === 'duel' ? DUEL_T : 0; // (round 27, lane formula27)
   if (s.introCam === 'drop') dropPlan(run);
   return run;
 }
@@ -99,6 +100,7 @@ export function warmVideo(run) { for (const s of [...run.setup.a, ...run.setup.b
 // How much sim time this frame gets: none while the title card is up, half during the slow killing blow.
 export function videoClock(run, dt) {
   const s = run.show; s.vt += dt;
+  if (s.intro === 'duel') return duelClock(run, dt, VIDEO); // (round 27, lane formula27)
   if (s.vt < s.introT) return 0; // (round 21, lane show21: whichever opening, s.introT long)
   if (VIDEO.rp === 'freeze' && !VIDEO.replay && run.phase !== 'fight' && s.fz < FREEZE_T) { s.fz += dt; return 0; } // (round 21, lane show21: the last blow held still)
   if (VIDEO.replay && VIDEO.rp === 'close' && VIDEO.slow && s.steps < VIDEO.slow + 18) return dt * 0.4; // (round 21, lane show21: the close replay, slower than the old one)
@@ -184,6 +186,7 @@ export const isWide = () => !!view.cw && !view.rot;
 // After the fight, the part above the winner's card (it sits at 0.62 of the height).
 function freeRect(run, after = false) {
   const cw = view.cw || 360, ch = view.ch || 640, s = run.show;
+  if (s.intro === 'duel') return { x0: 0, y0: isWide() ? 64 : 88, x1: cw, y1: ch }; // (round 27, lane formula27): under the title bar
   const F = !s.labels ? { x0: 0, y0: 0, x1: cw, y1: ch } : isWide() ? { x0: 0, y0: TOPBAR, x1: cw, y1: ch } : { x0: 0, y0: LABEL_SPACE, x1: cw, y1: ch - LABEL_SPACE };
   if (after) F.y1 = Math.min(F.y1, ch * 0.6);
   return F;
@@ -237,7 +240,7 @@ function videoCamera24(run, dt) {
     if (!C.legacy) { C.mx = C.x; C.my = C.y; C.mz = Math.exp(C.lz); }
     const k = 1 - Math.exp(-dt / ek[0]), kz = 1 - Math.exp(-dt / ek[1]);
     C.mx += (tx - C.mx) * k; C.my += (ty - C.my) * k; C.mz += (zoom - C.mz) * kz;
-    const [cx, cy] = clampXY(C.mx, C.my, C.mz), kl = 1 - Math.exp(-dt / LAG_T);
+    const [cx, cy] = clampXY(C.mx, C.my, C.mz), kl = 1 - Math.exp(-dt / (shot && shot.lag || LAG_T)); // (round 27, lane formula27): shot.lag
     C.x += (cx - C.x) * kl; C.y += (cy - C.y) * kl; C.lz = Math.log(C.mz);
     C.ax = C.gx = tx; C.ay = C.gy = ty; C.az = C.gz = Math.log(zoom); C.vax = C.vay = 0; C.pax = C.pay = null;
   } else {
@@ -264,7 +267,7 @@ function videoCamera24(run, dt) {
   C.legacy = legacy; C.px = px; C.py = py; C.pz = pz;
   C.dbg = { tx, ty, ex, ey, zoom, along, across, base, legacy }; // (for the film tools: what it aimed at)
   // 5. where the room's centre goes on screen: the free part's middle
-  const z = Math.exp(C.lz), sc = base * z, cw = view.cw || 360, ch = view.ch || 640, fx = (F.x0 + F.x1) / 2, fy = (F.y0 + F.y1) / 2;
+  const z = Math.exp(C.lz) * (s.intro === 'duel' ? duelPunch(run) : 1), sc = base * z, cw = view.cw || 360, ch = view.ch || 640, fx = (F.x0 + F.x1) / 2, fy = (F.y0 + F.y1) / 2;
   view.zoom = z; view.camSlack = 0;
   w.camAt = view.rot ? { x: C.x + (fy - ch / 2) / sc, y: C.y - (fx - cw / 2) / sc } : { x: C.x - (fx - cw / 2) / sc, y: C.y - (fy - ch / 2) / sc };
   w.camExact = true; // (render.js takes it as it is: no second ease, no second fit)
@@ -278,6 +281,7 @@ const unitAt = (run, sd, i) => (i >= 0 && run.sides[sd] && run.sides[sd][i]) || 
 function framing(run) {
   const s = run.show, w = run.world;
   if (VIDEO.shotFn) { const o = VIDEO.shotFn(run); if (o) return o; } // (round 22, lane tell22: a film tool's own camera, tools/tell22/close.mjs; never set in the game)
+  if (s.intro === 'duel') return duelShot(run, VIDEO); // (round 27, lane formula27)
   if (s.introCam === 'board' && s.vt < BOARD_FOLD) return { x: w.W / 2, y: w.H / 2, ex: w.W / 2 + 30, ey: w.H / 2 + 30, lo: 0.2, still: true, wide: true /* (round 22, lane fixes22: the whole room, not pulled back) */, ease: [0.05, 0.05] };
   const b = s.blow || VIDEO.focus; if (!b) return null;
   const v = unitAt(run, b.side, b.v), kk = unitAt(run, b.side === 'a' ? 'b' : 'a', b.k);
@@ -468,6 +472,7 @@ function rewindMark(g, run, cw, ch) {
 export function videoOverlay(ctx, run) {
   const g = ctx, cw = view.cw, ch = view.ch, s = run.show;
   g.save(); g.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
+  if (s.intro === 'duel') { duelTags(g, run, cw, ch, introHelp()); duelRestore(run); drawDuel(g, run, cw, ch, introHelp(), VIDEO); g.restore(); return; } // (round 27, lane formula27)
   dropBack(run); // (round 21, lane show21: everyone back as they were, before anything steps)
   const carding = s.intro === 'card' && s.vt < CARD_T; // (round 21, lane show21: only round 20's own card)
   if (s.introCam === 'drop' && s.vt < s.introT + 0.6) dropDust(g, run); // (round 21, lane show21)
@@ -597,7 +602,7 @@ export function panelLabel(g, run, sd, R, fade, o = {}) {
 }
 // (round 24, lane video24) what js/video-intros.js draws with
 let HELP = null;
-function introHelp() { return HELP || (HELP = { view, toScreen, rr, ease, panel, topLine, tile, gtext, kindsOf, nameOf, barRect, labelSlots, panelLabel, isWide, GFONT, SIDE_C, SIDE_D, RANK_RIM, BOARD_FOLD, LH }); }
+export function introHelp() { return HELP || (HELP = { view, toScreen, rr, ease, panel, topLine, tile, gtext, kindsOf, nameOf, barRect, labelSlots, panelLabel, isWide, GFONT, SIDE_C, SIDE_D, RANK_RIM, BOARD_FOLD, LH, labelNums, teamName, pic /* (round 27, lane formula27) */ }); }
 // &intro=board: each side's line-up on a card at its own edge, as the battle setup page lists it (a row a kind: its
 // face, its name, how many), sliding in; from BOARD_FOLD the cards fold down into the side labels.
 function boardCards(g, run, cw, ch) {
@@ -697,7 +702,8 @@ function replayChip(g, run, cw, ch) {
   for (const dx of [0, 15]) { const px = x + 18 + dx; g.beginPath(); g.moveTo(px + sz, cy - sz); g.lineTo(px - 2, cy); g.lineTo(px + sz, cy + sz); g.closePath(); g.fill(); }
   g.restore();
 }
-export const videoDone = (run) => run.phase !== 'fight' && (run.endT || 0) > END_T;
+export const videoPreStep = (run) => { if (run.show.intro === 'duel') duelPreStep(run); }, videoPreDraw = (run, a) => { if (run.show.intro === 'duel') duelPreDraw(run, a); }; // (round 27, lane formula27)
+export const videoDone = (run) => run.show.intro === 'duel' ? duelDone(run) : run.phase !== 'fight' && (run.endT || 0) > END_T;
 
 // The page: nothing but the room.
 export function videoPage() {

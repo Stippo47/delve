@@ -32,7 +32,7 @@ export async function begin(o) {
   eng.play = (name, op, when, project) => { if (skip.has(name)) return false; const ok = real(name, op, when, project); if (ok) plays.push([+((when + ((op && op.delay) || 0))).toFixed(3), name]); return ok; };
   S = { c, eng, o, fps: o.fps, i: 0, pass: 1, marks: {}, plays, bed: await track(c, o.music), sting: await track(c, o.sting) };
   drain();
-  window.FILMSND = { frame, restart, finish };
+  window.FILMSND = { frame, restart, finish, cue, idle, stingNow }; S.fights = []; S.cues = []; // (round 27, lane formula27: cue, idle, fights)
   return { ok: true, bed: !!S.bed, sting: !!S.sting };
 }
 // where a sound is on screen: left/right, and quieter off screen (as main.js hearAt)
@@ -42,8 +42,35 @@ function project(x, y) {
   const off = Math.max(0, Math.abs(sx - view.cw / 2) - view.cw / 2, Math.abs(sy - view.ch / 2) - view.ch / 2);
   return { pan: Math.max(-1, Math.min(1, (sx / view.cw) * 2 - 1)) * 0.5, gain: Math.max(0.3, 1 - off / 400) };
 }
+// Round 27 (lane formula27): films in the formula (js/video-duel.js, begin({ duel: true })): one or several battles, with
+// bracket screens between. idle() is a frame with no fight in it; cue() a sound of the screen's own, now (or in `at` s).
+function idle() { drain(); S.i++; }
+function cue(name, vol = 1, rate = 1, at = 0) { S.cues.push([S.i / S.fps + at, name, vol, rate]); }
+function duelFrame(t, run) {
+  const s = run.show; let F = S.fights.at(-1);
+  if (!F || F.s !== s) S.fights.push(F = { s, t0: t });
+  const slow = !!VIDEO.slow && run.phase === 'fight' && s.steps >= VIDEO.slow - 50;
+  if (slow && F.slow == null) F.slow = t;
+  if (run.phase !== 'fight' && F.blow == null) F.blow = t;
+  S.eng.rateMul = slow || (F.blow != null && t - F.blow < 0.8) ? 0.72 : 1;
+  S.eng.frame({ state: 'run', run, speed: 1, quiet: false, project }, t, 1 / S.fps);
+  S.i++;
+}
+function duelSounds(end) {
+  for (const [t, n, v, r] of S.cues) voice(n, t, v, r);
+  S.fights.forEach((F, i) => {
+    const t = F.t0, last = i === S.fights.length - 1, blow = F.blow ?? end, slow = F.slow ?? blow, out = last ? end : S.fights[i + 1].t0;
+    voice('swing_big', t, 1.4, 0.7); voice('swing_big', t + 0.08, 1.4, 0.8); voice('impact', t + 0.52, 0.75, 1.25); // the halves, the VS
+    voice('swing_big', t + 2.2, 1.2, 0.95); // into the bar
+    if (blow - slow > 0.8) voice('riser', blow - 2, 0.4);
+    voice('impact', blow, 1); voice('swing_big', blow + 1, 1, 0.75); voice('sparkle', blow + 1.5, 0.7);
+    if (S.bed) bedPart(t, blow, { offset: (i * 31) % Math.max(1, S.bed.duration - 40), muffle: slow < blow ? [[slow, blow, 600, 0.55]] : null });
+    if (S.bed && !last) bedPart(blow + 1.2, out, { offset: (i * 31 + 20) % Math.max(1, S.bed.duration - 40), vol: 0.6, lift: true });
+  });
+}
 // after each filmed frame
 function frame() {
+  if (S.o.duel) return duelFrame(S.i / S.fps, window.GAME.run); // (round 27, lane formula27)
   const t = S.i / S.fps, run = window.GAME.run, s = run.show;
   const slow = VIDEO.replay ? run.phase === 'fight' : !!VIDEO.slow && s.steps >= VIDEO.slow - 70 && s.steps < VIDEO.slow + 20;
   if (slow && S.marks['slow' + S.pass] == null) S.marks['slow' + S.pass] = t;
@@ -52,6 +79,7 @@ function frame() {
   S.eng.frame({ state: 'run', run, speed: 1, quiet: false, project }, t, 1 / S.fps);
   S.i++;
 }
+function stingNow() { S.stingAt = S.i / S.fps; }
 // the replay: the fight built again and stepped (unheard) to just before the blow
 function restart() { drain(); S.pass = 2; S.marks.replay = S.i / S.fps; }
 
@@ -81,8 +109,9 @@ function bedPart(from, to, { offset = 0, rate = 1, vol = 1, muffle = null, lift 
   src.start(from, offset); src.stop(to + 0.2);
 }
 export async function finish() {
-  const M = S.marks, end = S.i / S.fps, card = !!S.o.card;
+  const M = S.o.duel ? { fights: S.fights.map(({ t0, slow, blow }) => ({ t0, slow, blow })) } : S.marks, end = S.i / S.fps, card = !!S.o.card;
   const fightStart = card ? CARD_T : 0, blow1 = M.blow1 ?? end, slow1 = M.slow1 ?? blow1;
+  const duel = !!S.o.duel; if (duel) duelSounds(end); else { // (round 27, lane formula27)
   if (card) { [1.4, 1.4 + 2 / 3, 1.4 + 4 / 3].forEach((t, k) => voice('count', t, 0.8, k === 2 ? 1.12 : 1)); voice('go', CARD_T - 0.05, 0.9); }
   // the riser into the killing blow (it ends on it), then the impact
   if (blow1 - slow1 > 0.8) voice('riser', blow1 - 2.0, 0.45);
@@ -94,9 +123,10 @@ export async function finish() {
     bedPart(0, blow1, { muffle: [...(card ? [[0, fightStart, 900, 0.45]] : []), [slow1, blow1, 700, 0.6]] });
     if (M.replay != null) bedPart(M.replay + 0.15, crownAt, { offset: Math.max(0, blow1 - 6), rate: Math.pow(2, 2 / 12), vol: 1.05, lift: true });
   }
+  }
   if (S.sting) {
     const c = S.c, src = c.createBufferSource(), g = c.createGain(); src.buffer = S.sting;
-    const V = (S.o.musicVol ?? 0.13 /* (round 23, lane fixes23: 6 dB down) */) * (S.o.stingVol ?? 1.5), at = crownAt + 0.35;
+    const V = (S.o.musicVol ?? 0.13 /* (round 23, lane fixes23: 6 dB down) */) * (S.o.stingVol ?? 1.5), at = duel ? S.stingAt ?? (S.fights.at(-1).blow ?? end) + 1.1 : crownAt + 0.35;
     g.gain.setValueAtTime(V, at); g.gain.setValueAtTime(V, Math.max(at, end - 0.6)); g.gain.linearRampToValueAtTime(0, end);
     src.connect(g).connect(S.eng.sfxBus); src.start(at); S.plays.push([+at.toFixed(3), 'sting:' + S.o.sting]);
   }

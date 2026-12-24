@@ -800,6 +800,14 @@ function drawUnit(ctx, u, w) {
   if (TELL.anim) glintFront(ctx, u, w); // (round 22, lane tell22)
 }
 
+// Round 27 (lane formula27): one fighter drawn on its own, off the room, for the videos' opening and title bar
+// (video-duel.js): at (x, y) in the context's own units, k of them to a room unit, its picture made once at kMade.
+export function drawActor(ctx, u, w, x, y, k, kMade = k) {
+  const was = view.scale, rot = view.rot; view.scale = kMade; view.rot = false;
+  ctx.save(); ctx.translate(x, y); ctx.scale(k, k);
+  try { drawUnit(ctx, u, w); } finally { ctx.restore(); view.scale = was; view.rot = rot; }
+}
+
 // Round 19 (lane sys19; the designer: "Thrown hammer looks different than held hammer", Warhelm "Throws a different
 // hammer than what he holds"): a weapon of the hero's own that leaves the hand (thrown, flung, circling, lying where it
 // fell) is drawn as the very part he holds it with: his art's weapon part (def.style.weaponPart, or a part named
