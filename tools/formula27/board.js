@@ -137,3 +137,4 @@ export function sheet(i) { // one look: the opening above, the fight with its ti
   return c;
 }
 export function all() { const s = 0.5, cw = W * s, chh = (84 + H + 16 + 330) * s, cols = 2, rows = Math.ceil(LOOKS.length / cols), [c, g] = cv(cw * cols + 60, (chh + 20) * rows + 20); g.fillStyle = '#17171C'; g.fillRect(0, 0, c.width, c.height); g.imageSmoothingQuality = 'high'; LOOKS.forEach((_, i) => g.drawImage(sheet(i), 20 + (i % cols) * (cw + 20), 20 + Math.floor(i / cols) * (chh + 20), cw, chh)); return c; }
+export { put, flat, cutout, text, poly, rnd, rad, grain, floor, cv };
