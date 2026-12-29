@@ -133,7 +133,7 @@ export function noteWorld(w) {
       const team = u && u.team === 'hero' ? 'hero' : 'enemy';
       let col = SLASH_COL[team];
       if (shape === 'scythe') col = SLASH_COL.scythe; else if (shape === 'spade') col = SLASH_COL.spade; else if (shape === 'smack') col = u && u.kind === 'fireSlime' ? SLASH_COL.fire : SLASH_COL.smack; else if (u && u.kind === 'ghost') col = SLASH_COL.ghost;
-      if (CLR.on) col = clrCut(u); // (round 27, lane formula27: in the videos a cut is its side's colour)
+      if (CLR.L.cut) col = clrCut(u); // (round 27, lane formula27: in the videos a cut is its side's colour)
       if (t.aoe && !t.aoe.look && u && u.def.style && u.def.style.slamPose) { const T = tipPath(u); if (T) { const p = T.at(1); t.aoe.x = p.x; t.aoe.y = p.y; } } // round 19 (lane melee19): the crater where the hammer's head comes down
       if (t.aoe) { push({ type: 'slam', u, x: t.aoe.x, y: t.aoe.y, r: t.aoe.r, a: t.a, max: 0.42, seed: Math.round(t.x * 7 + t.y), look: t.aoe.look || (u && u.def.style && u.def.style.slam) }); continue; } // (lane H2: look, a hero's own slam: fx2 SLAM2)
       // arm-l is on the +normal side of the facing, arm-r on the -normal side (the art's left/right, front = +y)
@@ -225,7 +225,7 @@ function tipSlash(ctx, m, k, u) {
   // a cut: the band the blade sweeps, from its root to its point, its head running ahead and its tail catching up
   const N = 14, hk = 0.4, tk = 0.16, head = easeOut(k01(k / hk)), tail = sm(k01((k - tk) / (1 - tk)));
   if (head - tail < 0.02) return true;
-  const outer = [], inner = [], th = (sty.slashTh || 0.45) * (CLR.on ? 0.62 : 1); // (how far down the blade the band reaches at its thickest)
+  const outer = [], inner = [], th = (sty.slashTh || 0.45) * (CLR.L.cut ? 0.62 : 1); // (how far down the blade the band reaches at its thickest)
   for (let i = 0; i <= N; i++) { const q = tail + (head - tail) * i / N, p = T.at(q), b = T.at(q, sty.tipBase || sty.tip), f = Math.pow(i / N, 0.85) * th * (1 - 0.3 * k);
     outer.push(p); inner.push({ x: p.x + (b.x - p.x) * f, y: p.y + (b.y - p.y) * f }); }
   const path = () => { ctx.beginPath(); outer.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y))); for (let i = N; i >= 0; i--) ctx.lineTo(inner[i].x, inner[i].y); ctx.closePath(); };
@@ -294,7 +294,7 @@ function slash(ctx, m, k) {
   else if (sh === 'scythe') { th = 20; R *= 1.12; extra = 0.7; } // round 9: a wider line
   else if (sh === 'smack') { th = 20; R *= 0.9; extra = 0; }
   else if (sh === 'twinBlade') { th = 16; extra = 0.3; }
-  if (CLR.on) { th *= 0.62; pointed = true; } // (round 27, lane formula27)
+  if (CLR.L.cut) { th *= 0.62; pointed = true; } // (round 27, lane formula27)
   const span = span0 + extra, a0 = m.a - m.dir * span / 2;
   // the heavy blow: round 9 "remove that last frame": the tail catches the head sooner and nothing lingers after
   const hk = sh === 'heavy' || sh === 'spade' ? 0.36 : 0.42, tk = sh === 'heavy' || sh === 'spade' ? 0.12 : 0.18;

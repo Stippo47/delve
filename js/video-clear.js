@@ -10,13 +10,23 @@
 //   - a death: a cut of white, the side's long pieces thrown out over the floor, the body flung up, turning, and down hard
 // Nothing here uses the sim's dice or changes it.
 import { C, TAU, k01, lerp, outC, rnd, fill } from './video-look.js';
-export const CLR = { on: false, side: () => null, falls: [], t: 0, right: [1, 0], down: [0, 1] };
-export const clrOn = (run, rot) => { CLR.on = true; CLR.side = (u) => run.world.battle.side[u.team] || null; CLR.right = rot ? [0, 1] : [1, 0]; CLR.down = rot ? [-1, 0] : [0, 1]; CLR.falls = run.show.falls || (run.show.falls = []); CLR.t = run.show.vt; };
-export const clrOff = () => { CLR.on = false; };
+// The designer, of all of that at once: "i dont like the battle readability change". So the fight draws as the game does,
+// with only the deaths kept; each part is a switch, off, for stills: &look=edge,white,floor,spot,under,apart,cut,shadow,wash,zone,close
+const LOOK = Object.fromEntries((new URLSearchParams(typeof location !== 'undefined' ? location.search : '').get('look') || '').split(',').filter(Boolean).map((k) => [k, true])), NONE = {};
+export const lookOf = () => LOOK;
+export const CLR = { on: false, L: NONE, side: () => null, falls: [], t: 0, right: [1, 0], down: [0, 1] };
+export const clrOn = (run, rot) => { CLR.on = true; CLR.L = LOOK; CLR.side = (u) => run.world.battle.side[u.team] || null; CLR.right = rot ? [0, 1] : [1, 0]; CLR.down = rot ? [-1, 0] : [0, 1]; CLR.falls = run.show.falls || (run.show.falls = []); CLR.t = run.show.vt; };
+export const clrOff = () => { CLR.on = false; CLR.L = NONE; };
 const EDGE = { a: '#4FA6FF', b: '#FF5560' }, CUT = { a: ['#8FCBFF', '#FFFFFF'], b: ['#FF9D93', '#FFFFFF'] };
-export const clrEdge = (u) => { const s = CLR.side(u); return s ? { color: EDGE[s], a: 1, w: 1.45 } : null; };
+export const clrEdge = (u) => { const s = CLR.side(u); return s ? { color: LOOK.white ? '#FFFFFF' : EDGE[s], a: 1, w: LOOK.white ? 1.7 : 1.45 } : null; };
 export const clrCut = (u) => CUT[u && CLR.side(u)] || CUT.a;
-export const clrFloor = (g, w) => { g.fillStyle = 'rgba(20,13,42,0.4)'; g.fillRect(-400, -400, w.W + 800, w.H + 800); };
+export const clrFloor = (g, w) => { if (LOOK.spot) return spot(g, w); g.fillStyle = 'rgba(20,13,42,0.4)'; g.fillRect(-400, -400, w.W + 800, w.H + 800); };
+
+// The room dark but for a pool of light round the fight.
+function spot(g, w) {
+  const P = w.units.filter((u) => !u.dead && !u.downed && !u.hidden); if (!P.length) return; const x = P.reduce((a, u) => a + u.x, 0) / P.length, y = P.reduce((a, u) => a + u.y, 0) / P.length, r = 150 + Math.max(...P.map((u) => Math.hypot(u.x - x, u.y - y)));
+  const q = g.createRadialGradient(x, y, r * 0.55, x, y, r * 1.35); q.addColorStop(0, 'rgba(10,6,28,0)'); q.addColorStop(1, 'rgba(10,6,28,0.78)'); g.fillStyle = q; g.fillRect(-900, -900, w.W + 1800, w.H + 1800);
+}
 
 // A patch a spell leaves: one flat pool of its colour, its edge long pieces going round.
 export function clrZone(g, x, y, r, col, t) {

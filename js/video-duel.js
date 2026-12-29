@@ -16,7 +16,7 @@
 import { view, drawActor } from './render.js';
 import { DEFS } from './units.js';
 import { standing } from './battle.js';
-import { CLR, clrOn, noteFalls, apart } from './video-clear.js';
+import { CLR, clrOn, clrOff, noteFalls, apart } from './video-clear.js';
 import { WIN_SPOTS, winStar, winRain, winWords, crownOn } from './video-win.js';
 import { TAU, INK, C, k01, lerp, outC, inOut, back, rnd, poly, fill, seam, half, burst, border, vs, word, rule, fit, tally, tallyW, sticker, font } from './video-look.js';
 
@@ -87,12 +87,12 @@ export function duelPreDraw(run, a) {
       if (o.act && o.act === r.act && typeof o.act.t === 'number' && typeof r.actT === 'number') set(o.act, 't', lerp(r.actT, o.act.t, a));
     }
   }
-  noteFalls(run); clrOn(run, view.rot); apart(run, dt, set);
+  noteFalls(run); clrOn(run, view.rot); if (CLR.L.apart) apart(run, dt, set);
   // (slowed down, the white of the killing blow would hang on the body: a tenth of a second of it is enough)
   if (after(run) > 0.1) for (const c of w.corpses) if ((c.age ?? 1) < 0.08) set(c, 'age', 0.08);
   party(run, set);
 }
-export function duelRestore(run) { CLR.on = false; const p = run.show.put; if (p) for (let i = p.length - 1; i >= 0; i--) p[i][0][p[i][1]] = p[i][2]; run.show.put = null; }
+export function duelRestore(run) { clrOff(); const p = run.show.put; if (p) for (let i = p.length - 1; i >= 0; i--) p[i][0][p[i][1]] = p[i][2]; run.show.put = null; }
 
 // The winners: a hop with a full spin, a wiggle, or two quick bounces, each on its own beat and taking turns.
 function party(run, set) {

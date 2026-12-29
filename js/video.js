@@ -17,6 +17,7 @@ import { step } from './sim.js';
 import { setSeed } from './util.js';
 import { WIN, drawCrown, winScreen } from './wincard.js'; // (round 23, lane fixes23: the winner screen redone)
 import { DUEL_T, duelClock, duelShot, duelPunch, duelPreStep, duelPreDraw, duelRestore, duelDone, drawDuel, duelTags, WIN_AT, barFoot } from './video-duel.js'; // (round 27, lane formula27): &intro=duel, the formula every battle video follows
+import { lookOf } from './video-clear.js'; // (round 27, lane formula27)
 import { INTRO_CAM, drawIntro } from './video-intros.js'; // (round 24, lane video24: more openings)
 
 const P = new URLSearchParams(typeof location !== 'undefined' ? location.search : '');
@@ -221,11 +222,11 @@ function videoCamera24(run, dt) {
     const dx = [], dy = [];
     for (const p of pts) { dx.push([Math.abs(p.x - tx) + p.r, p.keep]); dy.push([Math.abs(p.y - ty) + p.r, p.keep]); }
     const ext = (arr) => { const kept = arr.filter((a) => a[1]).map((a) => a[0]), rest = arr.map((a) => a[0]).sort((a, b) => a - b); return Math.max(0, ...kept, rest[Math.floor(rest.length * 0.8)] || 0); };
-    const pk = s.intro === 'duel' ? DUEL_PAD : 1; ex = ext(dx) + PAD_X * pk; ey = ext(dy) + PAD_Y * pk;
+    const pk = s.intro === 'duel' && lookOf().close ? DUEL_PAD : 1; ex = ext(dx) + PAD_X * pk; ey = ext(dy) + PAD_Y * pk;
   }
   let zoom;
   if (shot) { const scale = Math.min(across / (2 * ey), along / (2 * ex)); zoom = Math.max(shot.lo ?? 0.2, Math.min(shot.hi ?? 2.6, (scale / base) * (shot.k || 1))); if (!shot.wide) zoom = Math.max(0.42 * ZOOM_K, zoom * ZOOM_K); }
-  else { const scale = Math.min((across - 2 * MARGIN) / (2 * ey), (along - 2 * MARGIN) / (2 * ex)); zoom = Math.max(0.42 * ZOOM_K, Math.min(s.intro === 'duel' ? DUEL_HI : VIDEO.replay ? 1.5 : 1.3, (scale / base) * (VIDEO.replay ? 1.3 : 1)) * ZOOM_K); }
+  else { const scale = Math.min((across - 2 * MARGIN) / (2 * ey), (along - 2 * MARGIN) / (2 * ex)); zoom = Math.max(0.42 * ZOOM_K, Math.min(s.intro === 'duel' && lookOf().close ? DUEL_HI : VIDEO.replay ? 1.5 : 1.3, (scale / base) * (VIDEO.replay ? 1.3 : 1)) * ZOOM_K); }
   // (after the last blow the winners are framed above the winner's card: freeRect)
   // the room's centre as the camera sees it, clamped to the walls for a zoom
   // (it may look past a wall by up to a third of the half view, so a fight in a corner sits nearer the middle; it used to
