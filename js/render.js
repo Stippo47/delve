@@ -1,6 +1,7 @@
 // Canvas renderer for one room. Everything is drawn in room units, scaled and (in portrait) turned so the
 // way out is at the top. One screen shows one chunk across (ACROSS units); a camera follows the party both ways.
 import { getSprite, headR, tinted, getProp } from './sprites.js';
+import { CLR, clrEdge, clrFloor, fallPose, fallsUnder, fallsOver, fallShake } from './video-clear.js'; // (round 27, lane formula27: the videos' clear look; CLR.on is off in the game)
 import { getRig, drawRig, poseFor, LIMP, composeRig, drawComposed, bowNock, inkOf } from './parts.js'; // (round 19, lane looks19: inkOf)
 import { DEFS } from './units.js';
 import { FXA, FXP, fxSplit, fxDraw, fxMuted, setFxU } from './fxa.js'; import { FXO, FXUNDER, fxInkReset, sortParticles } from './fxo.js'; // (round 23, lane calm23: ?fxo= an effect's outline, ?fxlayer=under)
@@ -188,10 +189,11 @@ function drawShadows(ctx, w, tf) {
   for (const u of w.units) if ((!u.ethereal || u.hiddenIn) && u.shadowK !== 0 && !u.hidden && !u.downed /* (round 19, lane corpses19: a body on the floor, drawBodies) */) {
     if (u.def.shadows) { for (const [x, y, r] of u.def.shadows(u)) disc(x, y, r * 1.75, 1); continue; }
     const ft = footOf(u); // a thing that stands (the totem): its shadow at its foot, the size of its foot
+    if (CLR.on) { const o = u.vr * 0.3 + (u.hop || 0) * 0.35; disc(u.x + (CLR.right[0] + CLR.down[0]) * o, u.y + (CLR.right[1] + CLR.down[1]) * o, u.vr * 1.62 * bigOf(u), 1); continue; } // (round 27, lane formula27: one hard shadow, down and to the right)
     if (ft) disc(u.x + ft.x, u.y + ft.y, ft.r, 1); else disc(u.x, u.y, shadowSize(u) * (u.shadowK ?? 1), 1);
   }
   // a body in the air leaves its shadow on the floor
-  for (const cp of w.corpses) if (cp.z > 2) disc(cp.x, cp.y, cp.vr * 1.3, clamp(cp.t / 4, 0, 1) * 0.8);
+  for (const cp of w.corpses) if (cp.z > 2 && !(CLR.on && cp._fall)) disc(cp.x, cp.y, cp.vr * 1.3, clamp(cp.t / 4, 0, 1) * 0.8);
   // round 19 (lane sys19): the rest of the room's shadows, in the same layer. Obstacles and crates (they had a softer
   // shadow of their own), the chest and the pedestal; a lobbed thing (kits2.js lob: bread, flasks, bombs, a totem or a
   // hive on its way) on the floor under it, shrinking and fading as it rises (height.js projZ; it drew two of its own);
@@ -206,7 +208,7 @@ function drawShadows(ctx, w, tf) {
   x0 = Math.max(0, Math.floor(x0)); y0 = Math.max(0, Math.floor(y0)); x1 = Math.min(lw, Math.ceil(x1)); y1 = Math.min(lh, Math.ceil(y1));
   SH.box = x1 > x0 && y1 > y0 ? [x0, y0, x1, y1] : null;
   if (!SH.box) return;
-  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = SHADOW_A;
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = CLR.on ? 0.55 : SHADOW_A;
   ctx.drawImage(SH.c, x0, y0, x1 - x0, y1 - y0, x0 / h, y0 / h, (x1 - x0) / h, (y1 - y0) / h);
   ctx.restore();
 }
@@ -268,7 +270,7 @@ function drawScene(ctx, w) {
   ctx.setTransform(d, 0, 0, d, 0, 0);
   ctx.fillStyle = (SEAVOID && w.voidCol) || voidColor(w); ctx.fillRect(0, 0, view.cw, view.ch); // (round 26, lane fix26: a place's own void colour, ?seavoid=1)
   // screen shake, kept small (round 6: punchy hits without heavy shake)
-  const sk = Math.min(w.shake, 8) * 0.45;
+  const sk = CLR.on ? fallShake() / d * view.dpr : Math.min(w.shake, 8) * 0.45; // (round 27, lane formula27: in the videos' clear look only a death shakes the room)
   const sh = sk > 0 ? (Math.random() - 0.5) * sk : 0, sv = sk > 0 ? (Math.random() - 0.5) * sk : 0;
   const tf = [d * m[0], d * m[1], d * m[2], d * m[3], d * (m[4] + sh), d * (m[5] + sv)];
   if (view.pixel) { const ex = Math.round(tf[4]), fy = Math.round(tf[5]); PXL.snap = [ex - Math.round(d * m[4]), fy - Math.round(d * m[5])]; tf[4] = ex; tf[5] = fy; } // (round 19, lane looks19: the camera on whole pixels)
@@ -282,6 +284,7 @@ function drawScene(ctx, w) {
   if (view.pixel) ctx.imageSmoothingEnabled = !NEAREST;
   }
   const dt = Math.min(0.05, Math.max(0, w.time - (w._lastDraw ?? w.time))); // (round 19, lane corpses19: up here, as the downed are drawn now; w._dt is still set where it was, as the arena's drawing reads it)
+  if (CLR.on) clrFloor(ctx, w); // (round 27, lane formula27)
   drawBodies(ctx, w, dt); // (round 19, lane corpses19: the bodies first, on the bare floor, under everything)
   drawDoors(ctx, w);
   for (const r of w.walls) if (r.temp != null) { if (r.kind === 'ice') drawIceWall(ctx, r, w.time); else if (WALL2[r.kind]) WALL2[r.kind](ctx, r, w.time); /* round 15 (lane N): a wall with its own look (the Earth Mage's stone) */ else drawWallThemed(ctx, r, w); } // the rest are in the floor cache
@@ -309,7 +312,7 @@ function drawScene(ctx, w) {
   for (const p of w.pillars) if (!p.painted) drawPillar(ctx, p, w); // (lane W: p.painted = already in the ground's picture, convoy.js)
   // crates on the grid (layout.js): square obstacles, colliding as the wall rectangle they are (48 across at sc 1)
   for (const r of w.walls) if (r.prop) { const x = r.x + r.w / 2, y = r.y + r.h / 2; prop(ctx, r.prop, x, y, PROP_BOX, { sc: r.w / 48 }); }
-  if (w.battle) { // whose side: a thin ring on the floor round each unit's feet (an outline round the body is kept for protection)
+  if (w.battle && !CLR.on) { // whose side: a thin ring on the floor round each unit's feet (an outline round the body is kept for protection)
     ctx.lineWidth = 2.4;
     for (const u of w.units) { const c = SIDE_RING[w.battle.side[u.team]]; if (!c || u.dead || u.downed /* (round 19, lane corpses19: the downed's, with the bodies) */ || u.ethereal || (u.linkTo && u.def.segment)) continue; const rg = ringOf(u, w); ctx.strokeStyle = c; if (rg) { ctx.globalAlpha = rg[0]; ctx.lineWidth = rg[1]; } ctx.beginPath(); ctx.arc(u.x, u.y, u.vr * 1.12 + 3, 0, TAU); ctx.stroke(); if (rg) { ctx.globalAlpha = 1; ctx.lineWidth = 2.4; } } // (round 13, lane E: one ring for a chain, its head's) (round 21, lane clarity21: ringOf, a swarm's faint)
   }
@@ -325,24 +328,32 @@ function drawScene(ctx, w) {
   // (round 23, lane calm23: ?fxlayer=under, fxo.js): explosions and bursts here, under the fighters: the sim's bursts in the air
   // (a shot's burst, novas), the renderer's blasts, strikes and hit stars, death bursts, and the particles a burst throws out
   if (FXUNDER) { setFxU(1); try { sortParticles(w.particles); for (const p of w.particles) if (p._fu && !skipParticle(p, w)) drawParticle(ctx, p); ctx.globalAlpha = 1; drawAirFx(ctx, w); drawLocal(ctx, dt); } finally { setFxU(0); fxr(); } }
+  if (CLR.on) { // (round 27, lane formula27): what a status gives off, the spells in the air and every particle under the fighters too
+    fallsUnder(ctx);
+    for (const u of order) if (!u.downed) { drawStatusFx(ctx, u, w.time); drawStatusMarks(ctx, u, w.time, w); drawMarks3(ctx, u, w); drawBodyFx(ctx, u, w); }
+    setFxU(2); for (const p of w.particles) if (!p._fu && !skipParticle(p, w)) drawParticle(ctx, p); ctx.globalAlpha = 1; drawAirFx(ctx, w); setFxU(0); fxr();
+  }
   // chains, rays and rings that lie under the units (round 9)
   // a rat drawn by hand gets its springy tail; the rat king's art (art round 8) has its own tails knotted in it
   for (const u of order) { if (u.downed) continue; /* (round 19, lane corpses19: drawn with the bodies) */ if ((u.kind === 'rat' || u.def.spriteOf === 'rat') && !u.def.art) drawTail(ctx, u, dt); if (!drawFoe(ctx, u, w, dt, RH)) drawUnit(ctx, u, w);
+    if (CLR.on) continue;
     if (FXA === 1) { drawStatusFx(ctx, u, w.time); fxr(); /* (round 23, lane calm23) */ drawStatusMarks(ctx, u, w.time, w); drawMarks3(ctx, u, w); /* round 15 (lane N): Shackled's irons */ drawBodyFx(ctx, u, w); fxr(); }
     else { fxSplit(ctx, (c) => { drawStatusFx(c, u, w.time); drawBodyFx(c, u, w); }, [u.x, u.y, u.vr * 1.6 + 70]); drawStatusMarks(ctx, u, w.time, w); drawMarks3(ctx, u, w); } /* (round 22, lane fxa22: ?fxa=, fxa.js): what a status or buff gives off fades, in a square round the unit; its marks don't */ }
-  for (const c of w.corpses) if (inAir(c)) drawCorpse(ctx, c); // (round 19, lane corpses19: a body still flying from its killing blow, over what's on the floor, till it lands)
+  if (CLR.on) for (const f of CLR.falls) if (!f.up && fallPose(f).air) drawFall(ctx, f, w);
+  for (const c of w.corpses) if (inAir(c) && !(CLR.on && c._fall)) drawCorpse(ctx, c); // (round 19, lane corpses19: a body still flying from its killing blow, over what's on the floor, till it lands)
   if (w.drawOver) w.drawOver(ctx, w, view); // lane W (convoy.js): the forest's canopy, over the units at the edge (a cached picture)
   fxr(); if (FXUNDER) setFxU(2); // (round 23, lane calm23: ?fxlayer=under: over the fighters, all but the bursts drawn under them)
   fxSplit(ctx, (c) => { // (round 22, lane fxa22: ?fxa=, fxa.js): a shot's trail fades, the shot doesn't (the fading pass draws it through fxMuted); the particles fade
   for (const p of w.projectiles) projectile(FXP === 1 ? fxMuted(c) : c, p, w.time);
-  if (fxDraw(true)) { if (CALM) calmParticles(c, w.particles, (p) => !skipParticle(p, w), drawParticle); /* (round 22, lane calm22: ?calm=, calm.js) */ else for (const p of w.particles) if (!skipParticle(p, w) && !(FXUNDER && p._fu)) /* (round 23, lane calm23) */ drawParticle(c, p); } // (round 21, lane clarity21: a swarm's dust thinned in a crowd)
+  if (!CLR.on && fxDraw(true)) { if (CALM) calmParticles(c, w.particles, (p) => !skipParticle(p, w), drawParticle); /* (round 22, lane calm22: ?calm=, calm.js) */ else for (const p of w.particles) if (!skipParticle(p, w) && !(FXUNDER && p._fu)) /* (round 23, lane calm23) */ drawParticle(c, p); } // (round 21, lane clarity21: a swarm's dust thinned in a crowd)
   c.globalAlpha = 1;
   if (w.arenaAir && fxDraw(false)) w.arenaAir(c, w); // lane B (bosses2): a boss arena's things in the air (falling fire, snow)
-  drawAirFx(c, w);
+  if (!CLR.on) drawAirFx(c, w);
   }); fxr(); // (round 23, lane calm23)
   // a ray a caster holds on its target (Life Drain, round 9): over the target, under the caster
   for (const f of w.fx) if (f.type === 'beam' && f.over && !f.over.dead && !f.over.downed /* (round 19, lane corpses19) */ && w.units.includes(f.over)) { drawBeam(ctx, f, w.time); drawUnit(ctx, f.over, w); }
   fxSplit(ctx, (c) => drawLocal(c, dt)); if (FXUNDER) setFxU(0); fxr(); // (round 22, lane fxa22: ?fxa=, fxa.js) (round 23, lane calm23: FXU, fxr)
+  if (CLR.on) fallsOver(ctx); // (round 27, lane formula27)
   // melee swings and blasts are drawn as weapon arcs and bursts by fxkit.js (drawLocal), round 8
   drawMood(ctx, w, view.cw, view.ch, view.dpr);
   return order;
@@ -358,6 +369,7 @@ const screenDepth = (u) => (view.rot ? -u.x : u.y);
 // casts no shadow, as a body on the floor doesn't (drawShadows); its shadow would lie over it now.
 const inAir = (c) => c.z > 0 || c.vz > 0;
 function drawBodies(ctx, w, dt) {
+  if (CLR.on) { for (const c of w.corpses) if (!c._fall && !inAir(c)) drawCorpse(ctx, c); for (const f of CLR.falls) if (!f.up && !fallPose(f).air) drawFall(ctx, f, w); return; } // (round 27, lane formula27: no rings round anyone down)
   for (const c of w.corpses) if (!inAir(c)) drawCorpse(ctx, c);
   const down = w.units.filter((u) => u.downed && !u.dead);
   if (!down.length) { if (w.drawBodies) w.drawBodies(ctx, w, view); return; }
@@ -368,6 +380,21 @@ function drawBodies(ctx, w, dt) {
     if (!drawFoe(ctx, u, w, dt, RH)) drawUnit(ctx, u, w); drawStatusFx(ctx, u, w.time); drawStatusMarks(ctx, u, w.time, w); drawMarks3(ctx, u, w); drawBodyFx(ctx, u, w);
   }
   if (w.drawBodies) w.drawBodies(ctx, w, view);
+}
+
+// Round 27 (lane formula27): one who fell, in the videos' clear look (video-clear.js fallPose): flung up towards the camera and
+// turning, white for a moment, lit while it flies, then dark and still where it comes down.
+function drawFall(ctx, f, w) {
+  const u = f.u, P = fallPose(f), art = u.def.art; if (P.fade <= 0 || u.def.noCorpse || u.def.draw) return;
+  if (f.c && !w.corpses.includes(f.c)) return;
+  const x = P.x, y = P.y, k = 1 + 0.85 * P.h, sizeU = u.vr * 220 / ((art && u.def.headR) || headR(SPRITE_KIND[u.kind] || u.kind)), [ux, uy] = upVec();
+  if (P.h > 0.01) { const q = u.vr * (1.05 + 0.25 * P.h), o = u.vr * (0.2 + 1.1 * P.h); ctx.globalAlpha = 0.42 * P.fade; ctx.fillStyle = '#120A22'; ctx.beginPath(); ctx.arc(x + (CLR.right[0] + CLR.down[0]) * o * 0.8, y + (CLR.right[1] + CLR.down[1]) * o * 0.8, q, 0, TAU); ctx.fill(); }
+  ctx.save(); ctx.translate(x + ux * u.vr * 1.5 * P.h, y + uy * u.vr * 1.5 * P.h); ctx.rotate(u.facing - Math.PI / 2 + P.turn); ctx.scale(k, k); ctx.globalAlpha = P.fade;
+  if (art) {
+    const set = getRig(artOf(u), sizeU * view.scale * view.dpr * 1.04, sizeU * bigOf(u)); if (set) { ctx.scale(sizeU / 220, sizeU / 220); ctx.translate(-100, -100);
+      if (P.flash) drawRig(ctx, set, LIMP, { mode: 'flash' }); else { if (P.lit < 1) { ctx.globalAlpha = P.fade * 0.85; drawComposed(ctx, bodyLook(set, true, DEAD_DARK)); } if (P.lit > 0) { ctx.globalAlpha = P.lit; drawComposed(ctx, bodyLook(set, false)); } } }
+  } else { const spr = getSprite(SPRITE_KIND[u.kind] || u.kind, sizeU * view.scale * view.dpr, sizeU); if (spr) ctx.drawImage(P.flash ? spr.flash : P.lit > 0.5 ? spr.img : tinted(spr, darkCol(DEAD_DARK)), -sizeU / 2, -sizeU / 2, sizeU, sizeU); }
+  ctx.restore(); ctx.globalAlpha = 1;
 }
 
 // The way in (behind the party) and the doors ahead, each marked with what kind of room it leads to.
@@ -753,6 +780,7 @@ function washesOf(u, w, fx = false) {
   if (fx) return out; // (round 23, lane fixes23)
   if (u.elite && u.team === 'enemy') out.push(['#FFD27A', u.major || u.mini ? 0.16 : 0.09]);
   const hw = hpWash(u, w.time); if (hw) out.push(hw);
+  if (CLR.on) return out.map(([c, a]) => [c, a * 0.25]); // (round 27, lane formula27: its own colours first)
   return out;
 }
 // (round 23, lane fixes23; the designer: "Any tint from effects should override damage tint completely.") Whether an
@@ -764,6 +792,7 @@ setFxTinted((u, w) => { if (u._fxTT === w.time) return u._fxT; u._fxTT = w.time;
 // Elites and majors no longer wear one: they are bigger (bigOf), with a faint tint (washesOf) and a twinkle (fxkit).
 function borderOf(u, w) {
   if (u.downed) return null;
+  if (CLR.on) return clrEdge(u); // (round 27, lane formula27: whose side, in the videos)
   if (u.buffs && u.buffs.some((b) => b.id === 'unstoppable')) return { color: '#FFF4B8', a: 0.85 + 0.15 * Math.sin(w.time * 9) };
   if (u.guardBy && u.guardT > 0 && !u.guardBy.dead && !u.guardBy.downed) return { color: '#F2C14E', a: 0.8 + 0.2 * Math.sin(w.time * 5) };
   { const b = u.buffs && u.buffs.find((x) => x.border); if (b) return { color: b.border, a: 0.85 + 0.15 * Math.sin(w.time * 9) }; } // lane H1 (round 13) hook: any buff can say it protects, with its border's colour (Old Bones; lane H2's Warded)
@@ -875,7 +904,7 @@ function drawPartsUnit(ctx, u, w) {
   if (u.act && u.act.type === 'dash' && !u.act.dv && u.kind === 'twinfang') afterimages(ctx, u, w, set, pose, sizeU); // (round 18: her Dash is one of dashes.js's now: dashGhosts above)
   else u._trail = null;
   // (round 15, lane E: def.ownLook, a summon drawn in its own colours: the code drawings it replaces were never turned blue-grey)
-  drawRig(ctx, set, pose, { mode, alpha, dark: downDark ? DARK_MAX : darkOf(u) /* (round 21, lane clarity21) (round 22, lane fixes22: downDark) */, washes: downDark ? [] : HIT_OWN.wash ? HIT_OWN.wash(u, w, struck, washesOf) : struck ? [['#FFFFFF', 0.55 * Math.min(1, u.flashT / 0.12)]] : washesOf(u, w), /* (round 19, lane art-hitfx: ?hitfx=) */ shift: isOurs(u) && u.kind !== 'minion' && !u.def.ownLook, /* round 10: the raised dead stay plain grey */ border: mode === 'normal' && !u.downed /* (round 22, lane fixes22) */ ? (HIT_OWN.rim && HIT_OWN.rim(u, w, struck)) || borderOf(u, w) || (TELL.anim ? rimOf(u, w) : null) /* (round 22, lane tell22: the warning's rim) */ : null });
+  drawRig(ctx, set, pose, { mode, alpha, dark: downDark ? DARK_MAX : darkOf(u) /* (round 21, lane clarity21) (round 22, lane fixes22: downDark) */, washes: downDark ? [] : HIT_OWN.wash ? HIT_OWN.wash(u, w, struck, washesOf) : struck ? [['#FFFFFF', (CLR.on ? 0.36 : 0.55) * Math.min(1, u.flashT / 0.12)]] : washesOf(u, w), /* (round 19, lane art-hitfx: ?hitfx=) */ shift: isOurs(u) && u.kind !== 'minion' && !u.def.ownLook, /* round 10: the raised dead stay plain grey */ border: mode === 'normal' && !u.downed /* (round 22, lane fixes22) */ ? (HIT_OWN.rim && HIT_OWN.rim(u, w, struck)) || borderOf(u, w) || (TELL.anim ? rimOf(u, w) : null) /* (round 22, lane tell22: the warning's rim) */ : null });
   if (pose.glow && mode === 'normal' && !u.downed) castGlow(ctx, pose.glow, w.time); // (round 22, lane fixes22: && !u.downed, as mode was grey for them)
   if (TELL.anim && mode === 'normal' && !u.downed) glint(ctx, u, w, set, pose, k); // (round 22, lane tell22: a glint on the weapon's point as the blow comes)
   if (u.kind === 'archer' && mode === 'normal' && !u.downed) nockedArrow(ctx, u, set, pose, sizeU);
@@ -1045,6 +1074,7 @@ function drawCorpse(ctx, c) {
 const STATUS = [['burn', '#FF7A2F'], ['chill', '#7FD6F5'], ['poison', '#9BCB3C']];
 const SHOW_BARS = false; // health and status bars live in the HUD now (designer, round 2)
 function drawOverlay(ctx, u, dt = 0) {
+  if (CLR.on) return; // (round 27, lane formula27: the title bar says it)
   if (u.downed || (u.linkTo && u.def.segment) || (u.partOf && u.partOf.bodies)) return; // (round 13, lane E: a chain's links carry no bar: its health is its head's; round 15, the Mob: one bar, on its lead)
   upright(ctx, u.x, u.y, () => {
     if (u.team === 'enemy' || w_battle || u.barAlways) drawEnemyHp(ctx, u, dt); // hpstyle.js: only once it's hurt, in the player's chosen style

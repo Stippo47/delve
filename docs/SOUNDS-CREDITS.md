@@ -88,3 +88,9 @@ pack, Battle sound effects).
 | 82027 | Body Fall Over.wav by raubana | https://freesound.org/people/raubana/sounds/82027/ |
 | 85568 | DRAGON_ROAR.wav by JoelAudio | https://freesound.org/people/JoelAudio/sounds/85568/ |
 | 876169 | Healing Spell Chime (Fantasy RPG) by Assetsmith | https://freesound.org/people/Assetsmith/sounds/876169/ |
+
+## The battle films' own sounds (round 27)
+
+`tools/formula27/snd/*.m4a`, laid together by `tools/formula27/snd.mjs` (which names every recording used) from the CC0 packs
+above: Impact Sounds and RPG Audio by Kenney; 80 CC0 RPG SFX, 100 CC0 SFX, 100 CC0 SFX #2 and 25 CC0 bang / firework SFX by
+rubberduck; Swishes Sound Pack and RPG Sound Pack by artisticdude. The low drops and the air are made in the script.

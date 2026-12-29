@@ -16,7 +16,7 @@ import { portrait } from './inspect.js';
 import { step } from './sim.js';
 import { setSeed } from './util.js';
 import { WIN, drawCrown, winScreen } from './wincard.js'; // (round 23, lane fixes23: the winner screen redone)
-import { DUEL_T, duelClock, duelShot, duelPunch, duelPreStep, duelPreDraw, duelRestore, duelDone, drawDuel, duelTags, duelBits, barFoot } from './video-duel.js'; // (round 27, lane formula27): &intro=duel, the formula every battle video follows
+import { DUEL_T, duelClock, duelShot, duelPunch, duelPreStep, duelPreDraw, duelRestore, duelDone, drawDuel, duelTags, WIN_AT, barFoot } from './video-duel.js'; // (round 27, lane formula27): &intro=duel, the formula every battle video follows
 import { INTRO_CAM, drawIntro } from './video-intros.js'; // (round 24, lane video24: more openings)
 
 const P = new URLSearchParams(typeof location !== 'undefined' ? location.search : '');
@@ -173,6 +173,7 @@ function videoCameraOld(run, dt) {
 //     leaves more room round the fight than before.
 // The opening's moves, the last blow and the close replay take the same path as before (eased the same, no dead zone).
 const MARGIN = 16;            // screen px kept blank round the framed fight
+const DUEL_PAD = 0.4, DUEL_HI = 1.75; // (round 27, lane formula27: the formula's films look closer)
 const PAD_X = 70, PAD_Y = 60;  // room units round the fight's extent (were 60 / 50): with the margin, about a sixth more room round a close fight
 const AIM_T = 0.35;           // the aim's smoothing (s)
 const DEAD = 0.1;             // the dead zone, as a share of the half view
@@ -220,11 +221,11 @@ function videoCamera24(run, dt) {
     const dx = [], dy = [];
     for (const p of pts) { dx.push([Math.abs(p.x - tx) + p.r, p.keep]); dy.push([Math.abs(p.y - ty) + p.r, p.keep]); }
     const ext = (arr) => { const kept = arr.filter((a) => a[1]).map((a) => a[0]), rest = arr.map((a) => a[0]).sort((a, b) => a - b); return Math.max(0, ...kept, rest[Math.floor(rest.length * 0.8)] || 0); };
-    ex = ext(dx) + PAD_X; ey = ext(dy) + PAD_Y;
+    const pk = s.intro === 'duel' ? DUEL_PAD : 1; ex = ext(dx) + PAD_X * pk; ey = ext(dy) + PAD_Y * pk;
   }
   let zoom;
   if (shot) { const scale = Math.min(across / (2 * ey), along / (2 * ex)); zoom = Math.max(shot.lo ?? 0.2, Math.min(shot.hi ?? 2.6, (scale / base) * (shot.k || 1))); if (!shot.wide) zoom = Math.max(0.42 * ZOOM_K, zoom * ZOOM_K); }
-  else { const scale = Math.min((across - 2 * MARGIN) / (2 * ey), (along - 2 * MARGIN) / (2 * ex)); zoom = Math.max(0.42 * ZOOM_K, Math.min(VIDEO.replay ? 1.5 : 1.3, (scale / base) * (VIDEO.replay ? 1.3 : 1)) * ZOOM_K); }
+  else { const scale = Math.min((across - 2 * MARGIN) / (2 * ey), (along - 2 * MARGIN) / (2 * ex)); zoom = Math.max(0.42 * ZOOM_K, Math.min(s.intro === 'duel' ? DUEL_HI : VIDEO.replay ? 1.5 : 1.3, (scale / base) * (VIDEO.replay ? 1.3 : 1)) * ZOOM_K); }
   // (after the last blow the winners are framed above the winner's card: freeRect)
   // the room's centre as the camera sees it, clamped to the walls for a zoom
   // (it may look past a wall by up to a third of the half view, so a fight in a corner sits nearer the middle; it used to
@@ -472,7 +473,7 @@ function rewindMark(g, run, cw, ch) {
 export function videoOverlay(ctx, run) {
   const g = ctx, cw = view.cw, ch = view.ch, s = run.show;
   g.save(); g.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
-  if (s.intro === 'duel') { duelTags(g, run, cw, ch, introHelp()); duelRestore(run); duelBits(g, run, cw); drawDuel(g, run, cw, ch, introHelp(), VIDEO); g.restore(); return; } // (round 27, lane formula27)
+  if (s.intro === 'duel') { if (run.phase === 'fight' || s.vt - (s.endVt ?? s.vt) < WIN_AT) duelTags(g, run, cw, ch, introHelp()); duelRestore(run); drawDuel(g, run, cw, ch, introHelp(), VIDEO); g.restore(); return; } // (round 27, lane formula27)
   dropBack(run); // (round 21, lane show21: everyone back as they were, before anything steps)
   const carding = s.intro === 'card' && s.vt < CARD_T; // (round 21, lane show21: only round 20's own card)
   if (s.introCam === 'drop' && s.vt < s.introT + 0.6) dropDust(g, run); // (round 21, lane show21)

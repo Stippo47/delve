@@ -14,6 +14,9 @@ import { Engine, settings } from '../../js/audio.js';
 import { drain } from '../../js/sfx.js';
 import { view } from '../../js/render.js';
 import { VIDEO } from '../../js/video.js';
+import { CLR, FLY } from '../../js/video-clear.js'; // (round 27, lane formula27)
+import { WIN_AT } from '../../js/video-duel.js';
+const OWN = ['fall0', 'fall1', 'fall2', 'land0', 'land1', 'land2', 'cut0', 'cut1', 'cut2', 'stamp0', 'stamp1', 'stamp2', 'last', 'sweep', 'fold', 'vs', 'tile', 'crown']; // the formula's own (tools/formula27/snd.mjs)
 
 const CARD_T = 3.4; // js/video.js: the title card; 3, 2, 1 at 1.4 s and every two thirds of a second after
 let S = null;
@@ -29,8 +32,9 @@ export async function begin(o) {
   Object.assign(settings, { master: 0.8, sfx: 0.8, music: o.music === 'game' ? 0.5 : 0, mute: false });
   const eng = new Engine(c); await eng.ready;
   const plays = [], real = eng.play.bind(eng), skip = o.music === 'game' ? new Set() : new Set(['won', 'lost', 'clear', 'floor', 'retreated', 'room']);
-  eng.play = (name, op, when, project) => { if (skip.has(name)) return false; const ok = real(name, op, when, project); if (ok) plays.push([+((when + ((op && op.delay) || 0))).toFixed(3), name]); return ok; };
-  S = { c, eng, o, fps: o.fps, i: 0, pass: 1, marks: {}, plays, bed: await track(c, o.music), sting: await track(c, o.sting) };
+  eng.play = (name, op, when, project) => { if (skip.has(name)) return false; const ok = real(name, op, when, project); if (ok) { const at = when + ((op && op.delay) || 0); plays.push([+at.toFixed(3), name]); if (o.duel && /^(hit_|strike|stab|slash|crit)/.test(name) && at - (S.cutT ?? -9) > 0.1) { S.cutT = at; S.cues.push([at, 'cut' + S.cutN++ % 3, name === 'crit' ? 0.42 : 0.24, S.eng.rateMul]); } } return ok; }; // (duel: a blade with weight under each hit)
+  S = { c, eng, o, fps: o.fps, i: 0, pass: 1, marks: {}, plays, bed: await track(c, o.music), sting: await track(c, o.sting), cutN: 0 };
+  if (o.duel) for (const n of OWN) eng.buffers[n] = [await c.decodeAudioData(await (await fetch(`tools/formula27/snd/${n}.m4a`)).arrayBuffer())];
   drain();
   window.FILMSND = { frame, restart, finish, cue, idle, stingNow }; S.fights = []; S.cues = []; // (round 27, lane formula27: cue, idle, fights)
   return { ok: true, bed: !!S.bed, sting: !!S.sting };
@@ -52,6 +56,10 @@ function duelFrame(t, run) {
   const slow = !!VIDEO.slow && run.phase === 'fight' && s.steps >= VIDEO.slow - 50;
   if (slow && F.slow == null) F.slow = t;
   if (run.phase !== 'fight' && F.blow == null) F.blow = t;
+  for (const f of CLR.falls || []) { // each death as it is drawn: the blow, then the body landing
+    if (!f.heard) { f.heard = 1; if (!f.solo) S.cues.push([t, 'fall' + f.n % 3, 0.75, 0.94 + (f.n % 4) * 0.05]); }
+    if (f.heard === 1 && !f.up && CLR.t - f.t >= FLY) { f.heard = 2; S.cues.push([t, 'land' + f.n % 3, f.solo ? 0.85 : 0.5, f.solo ? 0.8 : 1]); }
+  }
   S.eng.rateMul = slow || (F.blow != null && t - F.blow < 0.8) ? 0.72 : 1;
   S.eng.frame({ state: 'run', run, speed: 1, quiet: false, project }, t, 1 / S.fps);
   S.i++;
@@ -60,12 +68,15 @@ function duelSounds(end) {
   for (const [t, n, v, r] of S.cues) voice(n, t, v, r);
   S.fights.forEach((F, i) => {
     const t = F.t0, last = i === S.fights.length - 1, blow = F.blow ?? end, slow = F.slow ?? blow, out = last ? end : S.fights[i + 1].t0;
-    voice('swing_big', t, 1.4, 0.7); voice('swing_big', t + 0.08, 1.4, 0.8); voice('impact', t + 0.52, 0.75, 1.25); // the halves, the VS
-    voice('swing_big', t + 2.2, 1.2, 0.95); // into the bar
+    voice('sweep', t, 0.6); voice('vs', t + 0.5, 0.95); // the halves, the VS
+    voice('fold', t + 2.12, 0.6); // into the bar
     if (blow - slow > 0.8) voice('riser', blow - 2, 0.4);
-    voice('impact', blow, 1); voice('swing_big', blow + 1, 1, 0.75); voice('sparkle', blow + 1.5, 0.7);
+    voice('last', blow, 1.25);
+    const W = blow + WIN_AT; voice('sweep', W - 0.12, 0.6); // the winner's screen: it opens, the letters land, the crown
+    for (let k = 0; k < 5; k++) voice('stamp' + k % 3, W + 0.68 + k * 0.045, 0.3, 1 + k * 0.04); for (let k = 0; k < 4; k++) voice('stamp' + (k + 1) % 3, W + 0.98 + k * 0.06, 0.55, 0.85 + k * 0.05);
+    voice('crown', W + 1.2, 0.5); voice('sparkle', W + 1.3, 0.5);
     if (S.bed) bedPart(t, blow, { offset: (i * 31) % Math.max(1, S.bed.duration - 40), muffle: slow < blow ? [[slow, blow, 600, 0.55]] : null });
-    if (S.bed && !last) bedPart(blow + 1.2, out, { offset: (i * 31 + 20) % Math.max(1, S.bed.duration - 40), vol: 0.6, lift: true });
+    if (S.bed && !last) bedPart(blow + WIN_AT, out, { offset: (i * 31 + 20) % Math.max(1, S.bed.duration - 40), vol: 0.6, lift: true });
   });
 }
 // after each filmed frame
@@ -126,7 +137,7 @@ export async function finish() {
   }
   if (S.sting) {
     const c = S.c, src = c.createBufferSource(), g = c.createGain(); src.buffer = S.sting;
-    const V = (S.o.musicVol ?? 0.13 /* (round 23, lane fixes23: 6 dB down) */) * (S.o.stingVol ?? 1.5), at = duel ? S.stingAt ?? (S.fights.at(-1).blow ?? end) + 1.1 : crownAt + 0.35;
+    const V = (S.o.musicVol ?? 0.13 /* (round 23, lane fixes23: 6 dB down) */) * (S.o.stingVol ?? 1.5), at = duel ? S.stingAt ?? (S.fights.at(-1).blow ?? end) + WIN_AT + 0.1 : crownAt + 0.35;
     g.gain.setValueAtTime(V, at); g.gain.setValueAtTime(V, Math.max(at, end - 0.6)); g.gain.linearRampToValueAtTime(0, end);
     src.connect(g).connect(S.eng.sfxBus); src.start(at); S.plays.push([+at.toFixed(3), 'sting:' + S.o.sting]);
   }

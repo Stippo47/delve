@@ -1,6 +1,7 @@
 // Effects drawing: w.fx (ring, zone, beam, wall, wave, pillar), projectiles of every kind, the looks of the newer
 // statuses, and the renderer's own small touches (impact stars, coin sparkles). Everything is drawn in room units
 // with the one outline thickness (OUTLINE) where a thing has an outline. Show, don't tell: no words, no bars.
+import { CLR, clrZone } from './video-clear.js'; // (round 27, lane formula27)
 import { INK, TAU, clamp, OUTLINES, inkFor } from './util.js'; // (round 19, lane looks19: inkFor, the outline in the thing's own colour)
 import { OUTLINE, view } from './render.js';
 import { STYLE } from './parts.js';
@@ -199,7 +200,7 @@ function zone(ctx, f, T) {
       ctx.globalAlpha = 1; drawPuddle(ctx, 'earth', x, y, r * 0.8, T, a, seed); // the tendrils: zoneAir
       break;
     }
-    case 'holy': { // Consecrate: a warm glow of holy ground, motes rising, and (round 9) no cracks; a faint ring at its edge
+    case 'holy': if (CLR.on) { clrZone(ctx, x, y, r, '#FFC93C', T); break; } { // Consecrate: a warm glow of holy ground, motes rising, and (round 9) no cracks; a faint ring at its edge
       const pulse = 0.85 + 0.15 * Math.sin(T * 4 + seed);
       ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDisc(ctx, x, y, r * 1.05, EL.holy[1], 0.26 * pulse);
       ctx.strokeStyle = rgba(EL.holy[2], 0.3 * pulse); ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, y, r * 0.98, 0, TAU); ctx.stroke();

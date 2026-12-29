@@ -386,7 +386,7 @@ export function paintRig(g, set, pose, mode = 'normal', ink = null, shift = fals
   const Ls = holdOrder(overLast(underFirst(set.layers, pose && pose.under), pose && pose.over), pose, set), str = set.string ? stringPts(set, pose) : null, strLayer = set.string && set.string.layer;
   if (border && mode === 'normal') {
     const ga = g.globalAlpha; g.globalAlpha = ga * (border.a ?? 1);
-    for (const L of Ls) { if (hidden(pose, L)) continue; const b = bordered(L, set.k, border.color, set.line || LINE), p = b.pad / set.k;
+    for (const L of Ls) { if (hidden(pose, L)) continue; const b = bordered(L, set.k, border.color, (set.line || LINE) * (border.w || 1)), p = b.pad / set.k;
       g.save(); place(g, L, pOf(pose, L)); place(g, L, swayOf(pose, L)); g.drawImage(b.c, L.x - p, L.y - p, L.w + p * 2, L.h + p * 2); g.restore(); }
     g.globalAlpha = ga;
   }

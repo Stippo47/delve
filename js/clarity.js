@@ -21,6 +21,7 @@ import { readFlag, clamp } from './util.js';
 import { HEROES } from './heroes.js';
 import { DRAW2 } from './fx2.js';
 import { MARK_GATE } from './fxkit.js';
+import { CLR } from './video-clear.js';
 
 export const CLARITY = readFlag('hpdark', 'delve.hpdark');
 const part = (k) => CLARITY && readFlag('clr_' + k, 'delve.clr_' + k);
@@ -48,6 +49,7 @@ let fxTinted = null; export const setFxTinted = (f) => { fxTinted = f; };
 // (render.js drawCorpse, boss-draw.js deadWash).
 export const DEAD_DARK = 0.5, DEAD_ALPHA = 0.42; // (DEAD_ALPHA: render.js DEAD_A, the round 7 faintness of the dead)
 export function darkOf(u) {
+  if (CLR.on) return 0; // (round 27, lane formula27: the title bar shows health in the videos)
   if (!CL.dark || !u || u.downed || u.dead || !(u.maxHp > 0) || u.def.noBar || (u.linkTo && u.def.segment) || u.exiting) return 0;
   if (fxTinted && curW && fxTinted(u, curW)) return 0; // (round 23, lane fixes23)
   const s = Math.round(darkAt(u.hp / u.maxHp) / DARK_MAX * DARK_STEPS);
