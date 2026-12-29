@@ -16,7 +16,7 @@ import { portrait } from './inspect.js';
 import { step } from './sim.js';
 import { setSeed } from './util.js';
 import { WIN, drawCrown, winScreen } from './wincard.js'; // (round 23, lane fixes23: the winner screen redone)
-import { DUEL_T, duelClock, duelShot, duelPunch, duelPreStep, duelPreDraw, duelRestore, duelDone, drawDuel, duelTags } from './video-duel.js'; // (round 27, lane formula27): &intro=duel, the formula every battle video follows
+import { DUEL_T, duelClock, duelShot, duelPunch, duelPreStep, duelPreDraw, duelRestore, duelDone, drawDuel, duelTags, duelBits, barFoot } from './video-duel.js'; // (round 27, lane formula27): &intro=duel, the formula every battle video follows
 import { INTRO_CAM, drawIntro } from './video-intros.js'; // (round 24, lane video24: more openings)
 
 const P = new URLSearchParams(typeof location !== 'undefined' ? location.search : '');
@@ -186,7 +186,7 @@ export const isWide = () => !!view.cw && !view.rot;
 // After the fight, the part above the winner's card (it sits at 0.62 of the height).
 function freeRect(run, after = false) {
   const cw = view.cw || 360, ch = view.ch || 640, s = run.show;
-  if (s.intro === 'duel') return { x0: 0, y0: isWide() ? 64 : 88, x1: cw, y1: ch }; // (round 27, lane formula27): under the title bar
+  if (s.intro === 'duel') return { x0: 0, y0: barFoot(cw), x1: cw, y1: ch }; // (round 27, lane formula27): under the title bar
   const F = !s.labels ? { x0: 0, y0: 0, x1: cw, y1: ch } : isWide() ? { x0: 0, y0: TOPBAR, x1: cw, y1: ch } : { x0: 0, y0: LABEL_SPACE, x1: cw, y1: ch - LABEL_SPACE };
   if (after) F.y1 = Math.min(F.y1, ch * 0.6);
   return F;
@@ -472,7 +472,7 @@ function rewindMark(g, run, cw, ch) {
 export function videoOverlay(ctx, run) {
   const g = ctx, cw = view.cw, ch = view.ch, s = run.show;
   g.save(); g.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
-  if (s.intro === 'duel') { duelTags(g, run, cw, ch, introHelp()); duelRestore(run); drawDuel(g, run, cw, ch, introHelp(), VIDEO); g.restore(); return; } // (round 27, lane formula27)
+  if (s.intro === 'duel') { duelTags(g, run, cw, ch, introHelp()); duelRestore(run); duelBits(g, run, cw); drawDuel(g, run, cw, ch, introHelp(), VIDEO); g.restore(); return; } // (round 27, lane formula27)
   dropBack(run); // (round 21, lane show21: everyone back as they were, before anything steps)
   const carding = s.intro === 'card' && s.vt < CARD_T; // (round 21, lane show21: only round 20's own card)
   if (s.introCam === 'drop' && s.vt < s.introT + 0.6) dropDust(g, run); // (round 21, lane show21)

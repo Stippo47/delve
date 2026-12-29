@@ -59,7 +59,7 @@ export async function filmFight(P, scn, ref, { enc = null, stills = null, wipe =
   }, [scn, ref, names, { speed, wipe }]);
   // the fighters' pictures are drawn big in the opening: made ready before the first frame
   for (let i = 0; i < 6; i++) { await page.waitForTimeout(150); await page.evaluate(async () => { const s = GAME.run.show, D = await import('./js/video-duel.js'), was = s.vt; s.vt = D.FOLD - 0.4; s.duelT = s.vt; GAME.recFrame(0); s.vt = was; s.duelT = 0; }); }
-  await page.evaluate(() => { const s = GAME.run.show; s.vt = 0; s.c24 = null; s.duelT = 0; for (const L of Object.values(s.cast)) for (const A of L) if (A.u) { A.u.anim = null; A.u._pose = null; } });
+  await page.evaluate(() => { const s = GAME.run.show; s.vt = 0; s.c24 = null; s.duelT = 0; s.hpv = s.hpw = s.bits = s.cnt = null; for (const L of Object.values(s.cast)) for (const A of L) if (A.u) { A.u.anim = null; A.u._pose = null; } });
   if (sound) await page.evaluate((o) => import('./tools/sound20/film-audio.js').then((A) => A.begin(o)), sound);
   const want = stills ? stills.at.map((t) => Math.round(t * fps)) : [], marks = {};
   let i = 0;

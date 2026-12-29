@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" width="220" height="220">
-<!-- GOBLIN (round 6, game copy: the round-4 goblin with its eyes taken out, drawn at 0.875 inside the box so it fills the game's goblin hit circle; the design file is design/class-round6/enemies/greenskin-goblin.svg at 0.72). Parts: #arm-r (dagger + fist, before #body), #body, #arm-l (empty claw). Facing = DOWN (+y). -->
+<!-- GOBLIN (round 6, game copy: the round-4 goblin with its eyes taken out, drawn at 0.875 inside the box so it fills the game's goblin hit circle; the design file is design/class-round6/enemies/greenskin-goblin.svg at 0.72). Round 27: the hands redrawn, on forearms: a fist closed round the dagger, an open hand clawing forwards. Parts, both arms under the body: #arm-r (dagger + fist), #arm-l (empty claw), #body. Facing = DOWN (+y). -->
 <defs>
 <linearGradient id="g1" x1="0" y1="0" x2="0.3" y2="1.0"><stop offset="0" stop-color="#7A5236"/><stop offset="1" stop-color="#4E3220"/></linearGradient>
 <path id="p2" d="M-0.5 -19 H0.5 A3.5 3.5 0 0 1 4 -15.5 V3.5 A3.5 3.5 0 0 1 0.5 7 H-0.5 A3.5 3.5 0 0 1 -4 3.5 V-15.5 A3.5 3.5 0 0 1 -0.5 -19 Z" transform="translate(150 154) rotate(-12)"/>
@@ -13,11 +13,7 @@
 <clipPath id="c10"><use href="#p9"/></clipPath>
 <linearGradient id="g11" x1="0" y1="0" x2="0.3" y2="1.0"><stop offset="0" stop-color="#BFD957"/><stop offset="1" stop-color="#8EAA2E"/></linearGradient>
 <path id="p12" d="M-4 -10.5 H4 A8 8 0 0 1 12 -2.5 V2.5 A8 8 0 0 1 4 10.5 H-4 A8 8 0 0 1 -12 2.5 V-2.5 A8 8 0 0 1 -4 -10.5 Z" transform="translate(150 150) rotate(-12)"/>
-<clipPath id="c13"><use href="#p2"/><use href="#p6"/><use href="#p9"/></clipPath>
-<clipPath id="c14"><use href="#p12"/></clipPath>
 <path id="p15" d="M6.3 -6.5 A4.2 4.2 0 1 0 14.7 -6.5 A4.2 4.2 0 1 0 6.3 -6.5 Z M6.3 0 A4.2 4.2 0 1 0 14.7 0 A4.2 4.2 0 1 0 6.3 0 Z M6.3 6.5 A4.2 4.2 0 1 0 14.7 6.5 A4.2 4.2 0 1 0 6.3 6.5 Z" transform="translate(150 150) rotate(-12)"/>
-<clipPath id="c16"><use href="#p15"/></clipPath>
-<linearGradient id="g17" x1="0" y1="0" x2="1" y2="0.25"><stop offset="0.45" stop-color="#1A1030" stop-opacity="0"/><stop offset="1" stop-color="#1A1030" stop-opacity="0.2"/></linearGradient>
 <path id="p18" d="M13 -9.5 L20 -6.5 L13 -3.5 Z M13 -3 L20 0 L13 3 Z M13 3.5 L20 6.5 L13 9.5 Z" transform="translate(150 150) rotate(-12)"/>
 <linearGradient id="g19" x1="0" y1="0" x2="0.3" y2="1.0"><stop offset="0" stop-color="#9A7A4E"/><stop offset="1" stop-color="#6E5434"/></linearGradient>
 <path id="p20" d="M100 80 C112.7 80 127.7 79 138 82 C148.3 85 157.7 92 162 98 C166.3 104 166 112 164 118 C162 124 160.7 130.3 150 134 C139.3 137.7 116.7 140 100 140 C83.3 140 60.7 137.7 50 134 C39.3 130.3 38 124 36 118 C34 112 33.7 104 38 98 C42.3 92 51.7 85 62 82 C72.3 79 87.3 80 100 80 Z"/>
@@ -35,27 +31,33 @@
 <path id="p32" d="M90 124 C91 118.7 96.7 118 100 118 C103.3 118 109 118.7 110 124 C111 129.3 107.7 143 106 150 C104.3 157 102 166 100 166 C98 166 95.7 157 94 150 C92.3 143 89 129.3 90 124 Z"/>
 <clipPath id="c33"><use href="#p2"/><use href="#p6"/><use href="#p9"/><use href="#p12"/><use href="#p15"/><use href="#p18"/><use href="#p20"/><use href="#p23"/><use href="#p25"/><use href="#p27"/></clipPath>
 <clipPath id="c34"><use href="#p32"/></clipPath>
-<path id="p35" d="M-4 -10.5 H4 A8 8 0 0 1 12 -2.5 V2.5 A8 8 0 0 1 4 10.5 H-4 A8 8 0 0 1 -12 2.5 V-2.5 A8 8 0 0 1 -4 -10.5 Z" transform="translate(52 146) rotate(8)"/>
-<clipPath id="c36"><use href="#p2"/><use href="#p6"/><use href="#p9"/><use href="#p12"/><use href="#p15"/><use href="#p18"/><use href="#p20"/><use href="#p23"/><use href="#p25"/><use href="#p27"/><use href="#p32"/></clipPath>
-<clipPath id="c37"><use href="#p35"/></clipPath>
-<path id="p38" d="M-14.7 -6.5 A4.2 4.2 0 1 0 -6.3 -6.5 A4.2 4.2 0 1 0 -14.7 -6.5 Z M-14.7 0 A4.2 4.2 0 1 0 -6.3 0 A4.2 4.2 0 1 0 -14.7 0 Z M-14.7 6.5 A4.2 4.2 0 1 0 -6.3 6.5 A4.2 4.2 0 1 0 -14.7 6.5 Z" transform="translate(52 146) rotate(8)"/>
-<clipPath id="c39"><use href="#p38"/></clipPath>
-<path id="p40" d="M-13 -9.5 L-20 -6.5 L-13 -3.5 Z M-13 -3 L-20 0 L-13 3 Z M-13 3.5 L-20 6.5 L-13 9.5 Z" transform="translate(52 146) rotate(8)"/>
 </defs>
 <g id="sprite">
 <g id="arm-r" data-pivot="143.8 107"><g transform="translate(100 100) scale(0.875) translate(-100 -100)">
+<g><path d="M132 88 C144 86 157 92 159 106 C160 118 159 132 157 143 C152 147 146 147 142 144 C140 130 134 110 132 88 Z" transform="translate(0 2.5)" fill="#2B2230" opacity="0.3"/><path d="M132 88 C144 86 157 92 159 106 C160 118 159 132 157 143 C152 147 146 147 142 144 C140 130 134 110 132 88 Z" fill="url(#g11)"/><path d="M132 88 C144 86 157 92 159 106 C160 118 159 132 157 143 C152 147 146 147 142 144 C140 130 134 110 132 88 Z" fill="url(#g4)"/></g>
 <use href="#p2" fill="url(#g1)"/>
 <g clip-path="url(#c3)"><use href="#p2" fill="url(#g4)"/></g>
 <use href="#p6" fill="url(#g5)"/>
 <g clip-path="url(#c7)"><use href="#p6" fill="url(#g4)"/></g>
 <use href="#p9" fill="url(#g8)"/>
 <g clip-path="url(#c10)"><circle cx="4" cy="24" r="4" fill="#9A5A3A" opacity="0.55" transform="translate(150 154) rotate(-12)"/><use href="#p9" fill="url(#g4)"/></g>
-<g clip-path="url(#c13)"><use href="#p12" transform="translate(0 3)" fill="#2B2230" opacity="0.3"/></g>
-<use href="#p12" fill="url(#g11)"/>
-<g clip-path="url(#c14)"><use href="#p12" fill="url(#g4)"/></g>
-<use href="#p15" fill="url(#g11)"/>
-<g clip-path="url(#c16)"><use href="#p15" fill="url(#g17)"/></g>
-<use href="#p18" fill="#F2E6C4"/>
+<g transform="translate(150 151) rotate(-12)">
+<g><path d="M-3 -12 H4 C10 -12 13 -8 13 -2 V4 C13 10 9 13 3 13 H-3 C-9 13 -12 9 -12 3 V-3 C-12 -9 -9 -12 -3 -12 Z" transform="translate(0 2.5)" fill="#2B2230" opacity="0.3"/><path d="M-3 -12 H4 C10 -12 13 -8 13 -2 V4 C13 10 9 13 3 13 H-3 C-9 13 -12 9 -12 3 V-3 C-12 -9 -9 -12 -3 -12 Z" fill="url(#g11)"/><path d="M-3 -12 H4 C10 -12 13 -8 13 -2 V4 C13 10 9 13 3 13 H-3 C-9 13 -12 9 -12 3 V-3 C-12 -9 -9 -12 -3 -12 Z" fill="url(#g4)"/></g>
+<g><path d="M0.0 -12 H10.5 A4.0 4.0 0 0 1 14.5 -8.0 V-8.0 A4.0 4.0 0 0 1 10.5 -4 H0.0 A4.0 4.0 0 0 1 -4 -8.0 V-8.0 A4.0 4.0 0 0 1 0.0 -12 Z" transform="translate(0 1.6)" fill="#2B2230" opacity="0.3"/><path d="M0.0 -12 H10.5 A4.0 4.0 0 0 1 14.5 -8.0 V-8.0 A4.0 4.0 0 0 1 10.5 -4 H0.0 A4.0 4.0 0 0 1 -4 -8.0 V-8.0 A4.0 4.0 0 0 1 0.0 -12 Z" fill="url(#g11)"/><path d="M0.0 -12 H10.5 A4.0 4.0 0 0 1 14.5 -8.0 V-8.0 A4.0 4.0 0 0 1 10.5 -4 H0.0 A4.0 4.0 0 0 1 -4 -8.0 V-8.0 A4.0 4.0 0 0 1 0.0 -12 Z" fill="url(#g4)"/></g>
+<g><path d="M0.0 -4 H10.5 A4.0 4.0 0 0 1 14.5 0.0 V0.0 A4.0 4.0 0 0 1 10.5 4 H0.0 A4.0 4.0 0 0 1 -4 0.0 V0.0 A4.0 4.0 0 0 1 0.0 -4 Z" transform="translate(0 1.6)" fill="#2B2230" opacity="0.3"/><path d="M0.0 -4 H10.5 A4.0 4.0 0 0 1 14.5 0.0 V0.0 A4.0 4.0 0 0 1 10.5 4 H0.0 A4.0 4.0 0 0 1 -4 0.0 V0.0 A4.0 4.0 0 0 1 0.0 -4 Z" fill="url(#g11)"/><path d="M0.0 -4 H10.5 A4.0 4.0 0 0 1 14.5 0.0 V0.0 A4.0 4.0 0 0 1 10.5 4 H0.0 A4.0 4.0 0 0 1 -4 0.0 V0.0 A4.0 4.0 0 0 1 0.0 -4 Z" fill="url(#g4)"/></g>
+<g><path d="M0.0 4 H10.5 A4.0 4.0 0 0 1 14.5 8.0 V8.0 A4.0 4.0 0 0 1 10.5 12 H0.0 A4.0 4.0 0 0 1 -4 8.0 V8.0 A4.0 4.0 0 0 1 0.0 4 Z" transform="translate(0 1.6)" fill="#2B2230" opacity="0.3"/><path d="M0.0 4 H10.5 A4.0 4.0 0 0 1 14.5 8.0 V8.0 A4.0 4.0 0 0 1 10.5 12 H0.0 A4.0 4.0 0 0 1 -4 8.0 V8.0 A4.0 4.0 0 0 1 0.0 4 Z" fill="url(#g11)"/><path d="M0.0 4 H10.5 A4.0 4.0 0 0 1 14.5 8.0 V8.0 A4.0 4.0 0 0 1 10.5 12 H0.0 A4.0 4.0 0 0 1 -4 8.0 V8.0 A4.0 4.0 0 0 1 0.0 4 Z" fill="url(#g4)"/></g>
+<g transform="rotate(24 -6 0)"><path d="M-9.0 -4 H-3.0 A4.0 4.0 0 0 1 1 0.0 V0.0 A4.0 4.0 0 0 1 -3.0 4 H-9.0 A4.0 4.0 0 0 1 -13 0.0 V0.0 A4.0 4.0 0 0 1 -9.0 -4 Z" transform="translate(0 1.6)" fill="#2B2230" opacity="0.3"/><path d="M-9.0 -4 H-3.0 A4.0 4.0 0 0 1 1 0.0 V0.0 A4.0 4.0 0 0 1 -3.0 4 H-9.0 A4.0 4.0 0 0 1 -13 0.0 V0.0 A4.0 4.0 0 0 1 -9.0 -4 Z" fill="url(#g11)"/><path d="M-9.0 -4 H-3.0 A4.0 4.0 0 0 1 1 0.0 V0.0 A4.0 4.0 0 0 1 -3.0 4 H-9.0 A4.0 4.0 0 0 1 -13 0.0 V0.0 A4.0 4.0 0 0 1 -9.0 -4 Z" fill="url(#g4)"/></g>
+</g>
+</g></g>
+<g id="arm-l" data-pivot="56.2 107"><g transform="translate(100 100) scale(0.875) translate(-100 -100)">
+<g><path d="M68 88 C56 86 43 92 41 106 C40 116 41 128 43 138 C48 142 55 142 59 139 C62 126 66 108 68 88 Z" transform="translate(0 2.5)" fill="#2B2230" opacity="0.3"/><path d="M68 88 C56 86 43 92 41 106 C40 116 41 128 43 138 C48 142 55 142 59 139 C62 126 66 108 68 88 Z" fill="url(#g11)"/><path d="M68 88 C56 86 43 92 41 106 C40 116 41 128 43 138 C48 142 55 142 59 139 C62 126 66 108 68 88 Z" fill="url(#g4)"/></g>
+<g transform="translate(50 143) rotate(6) scale(1.08)">
+<g transform="translate(8 -1) rotate(-62)"><path d="M-3.24 8.40 C-3.60 14.00 -0.90 17.00 1.08 18.50 C3.24 15.50 3.78 12.00 3.24 8.40 Z" fill="#F2E6C4"/><g><path d="M0.0 -4 H0.0 A4.5 4.5 0 0 1 4.5 0.5 V6.5 A4.5 4.5 0 0 1 0.0 11 H0.0 A4.5 4.5 0 0 1 -4.5 6.5 V0.5 A4.5 4.5 0 0 1 0.0 -4 Z" transform="translate(0 1.6)" fill="#2B2230" opacity="0.3"/><path d="M0.0 -4 H0.0 A4.5 4.5 0 0 1 4.5 0.5 V6.5 A4.5 4.5 0 0 1 0.0 11 H0.0 A4.5 4.5 0 0 1 -4.5 6.5 V0.5 A4.5 4.5 0 0 1 0.0 -4 Z" fill="url(#g11)"/><path d="M0.0 -4 H0.0 A4.5 4.5 0 0 1 4.5 0.5 V6.5 A4.5 4.5 0 0 1 0.0 11 H0.0 A4.5 4.5 0 0 1 -4.5 6.5 V0.5 A4.5 4.5 0 0 1 0.0 -4 Z" fill="url(#g4)"/></g></g>
+<g transform="translate(-8.2 6) rotate(20)"><path d="M-3.53 7.40 C-3.92 13.00 -0.98 16.00 1.18 17.50 C3.53 14.50 4.12 11.00 3.53 7.40 Z" fill="#F2E6C4"/><g><path d="M0.0 -4 H0.0 A4.9 4.9 0 0 1 4.9 0.9000000000000004 V5.1 A4.9 4.9 0 0 1 0.0 10 H0.0 A4.9 4.9 0 0 1 -4.9 5.1 V0.9000000000000004 A4.9 4.9 0 0 1 0.0 -4 Z" transform="translate(0 1.6)" fill="#2B2230" opacity="0.3"/><path d="M0.0 -4 H0.0 A4.9 4.9 0 0 1 4.9 0.9000000000000004 V5.1 A4.9 4.9 0 0 1 0.0 10 H0.0 A4.9 4.9 0 0 1 -4.9 5.1 V0.9000000000000004 A4.9 4.9 0 0 1 0.0 -4 Z" fill="url(#g11)"/><path d="M0.0 -4 H0.0 A4.9 4.9 0 0 1 4.9 0.9000000000000004 V5.1 A4.9 4.9 0 0 1 0.0 10 H0.0 A4.9 4.9 0 0 1 -4.9 5.1 V0.9000000000000004 A4.9 4.9 0 0 1 0.0 -4 Z" fill="url(#g4)"/></g></g>
+<g transform="translate(0.3 7.5) rotate(0)"><path d="M-3.53 9.40 C-3.92 15.00 -0.98 18.00 1.18 19.50 C3.53 16.50 4.12 13.00 3.53 9.40 Z" fill="#F2E6C4"/><g><path d="M0.0 -4 H0.0 A4.9 4.9 0 0 1 4.9 0.9000000000000004 V7.1 A4.9 4.9 0 0 1 0.0 12 H0.0 A4.9 4.9 0 0 1 -4.9 7.1 V0.9000000000000004 A4.9 4.9 0 0 1 0.0 -4 Z" transform="translate(0 1.6)" fill="#2B2230" opacity="0.3"/><path d="M0.0 -4 H0.0 A4.9 4.9 0 0 1 4.9 0.9000000000000004 V7.1 A4.9 4.9 0 0 1 0.0 12 H0.0 A4.9 4.9 0 0 1 -4.9 7.1 V0.9000000000000004 A4.9 4.9 0 0 1 0.0 -4 Z" fill="url(#g11)"/><path d="M0.0 -4 H0.0 A4.9 4.9 0 0 1 4.9 0.9000000000000004 V7.1 A4.9 4.9 0 0 1 0.0 12 H0.0 A4.9 4.9 0 0 1 -4.9 7.1 V0.9000000000000004 A4.9 4.9 0 0 1 0.0 -4 Z" fill="url(#g4)"/></g></g>
+<g transform="translate(8.2 5.5) rotate(-20)"><path d="M-3.53 6.90 C-3.92 12.50 -0.98 15.50 1.18 17.00 C3.53 14.00 4.12 10.50 3.53 6.90 Z" fill="#F2E6C4"/><g><path d="M0.0 -4 H0.0 A4.9 4.9 0 0 1 4.9 0.9000000000000004 V4.6 A4.9 4.9 0 0 1 0.0 9.5 H0.0 A4.9 4.9 0 0 1 -4.9 4.6 V0.9000000000000004 A4.9 4.9 0 0 1 0.0 -4 Z" transform="translate(0 1.6)" fill="#2B2230" opacity="0.3"/><path d="M0.0 -4 H0.0 A4.9 4.9 0 0 1 4.9 0.9000000000000004 V4.6 A4.9 4.9 0 0 1 0.0 9.5 H0.0 A4.9 4.9 0 0 1 -4.9 4.6 V0.9000000000000004 A4.9 4.9 0 0 1 0.0 -4 Z" fill="url(#g11)"/><path d="M0.0 -4 H0.0 A4.9 4.9 0 0 1 4.9 0.9000000000000004 V4.6 A4.9 4.9 0 0 1 0.0 9.5 H0.0 A4.9 4.9 0 0 1 -4.9 4.6 V0.9000000000000004 A4.9 4.9 0 0 1 0.0 -4 Z" fill="url(#g4)"/></g></g>
+<g><path d="M-4 -11 H4 C9 -11 11.5 -7 11.5 -1 C11.5 6 8 10 0 10 C-8 10 -11.5 6 -11.5 -1 C-11.5 -7 -9 -11 -4 -11 Z" transform="translate(0 2)" fill="#2B2230" opacity="0.3"/><path d="M-4 -11 H4 C9 -11 11.5 -7 11.5 -1 C11.5 6 8 10 0 10 C-8 10 -11.5 6 -11.5 -1 C-11.5 -7 -9 -11 -4 -11 Z" fill="url(#g11)"/><path d="M-4 -11 H4 C9 -11 11.5 -7 11.5 -1 C11.5 6 8 10 0 10 C-8 10 -11.5 6 -11.5 -1 C-11.5 -7 -9 -11 -4 -11 Z" fill="url(#g4)"/></g>
+</g>
 </g></g>
 <g id="body"><g transform="translate(100 100) scale(0.875) translate(-100 -100)">
 <g clip-path="url(#c21)"><use href="#p20" transform="translate(0 4)" fill="#2B2230" opacity="0.3"/></g>
@@ -73,14 +75,6 @@
 <g clip-path="url(#c33)"><use href="#p32" transform="translate(0 3)" fill="#2B2230" opacity="0.3"/></g>
 <use href="#p32" fill="url(#g31)"/>
 <g clip-path="url(#c34)"><use href="#p32" fill="url(#g4)"/></g>
-</g></g>
-<g id="arm-l" data-pivot="56.2 107"><g transform="translate(100 100) scale(0.875) translate(-100 -100)">
-<g clip-path="url(#c36)"><use href="#p35" transform="translate(0 3)" fill="#2B2230" opacity="0.3"/></g>
-<use href="#p35" fill="url(#g11)"/>
-<g clip-path="url(#c37)"><use href="#p35" fill="url(#g4)"/></g>
-<use href="#p38" fill="url(#g11)"/>
-<g clip-path="url(#c39)"><use href="#p38" fill="url(#g17)"/></g>
-<use href="#p40" fill="#F2E6C4"/>
 </g></g>
 </g>
 </svg>
